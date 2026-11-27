@@ -464,7 +464,7 @@ export const noDynamicCommandString = createRule<RuleOptions, MessageIds>({
       for (let node = pending.pop(); node !== undefined; node = pending.pop()) {
         if (isProvenString(node)) continue;
         if (node.type === AST_NODE_TYPES.TemplateLiteral) {
-          pending.push(...node.expressions);
+          for (const expression of node.expressions) pending.push(expression);
           continue;
         }
         if (

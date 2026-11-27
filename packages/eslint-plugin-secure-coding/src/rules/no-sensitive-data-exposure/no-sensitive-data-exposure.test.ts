@@ -49,6 +49,7 @@ describe('no-sensitive-data-exposure', () => {
         },
         // Errors without sensitive data
         {
+          name: 'a generic failure message names no secret',
           code: `throw new Error('Operation failed');`,
         },
         {

@@ -92,6 +92,7 @@ ruleTester.run(
       { code: 'console.log(policy.wildcardPolicy)' },
       // A literal naming a form field is not the field's value.
       {
+        name: 'the word email in a validation message is prose, not an address',
         code: "console.error('Validation failed - email: must be a valid address')",
       },
       // A call is not value-preserving: the digest is logged, not the address.

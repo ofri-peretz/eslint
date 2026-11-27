@@ -94,8 +94,9 @@ function referencesOf(
 ): TSESLint.Scope.Reference[] {
   const refs: TSESLint.Scope.Reference[] = [];
   for (const variable of sourceCode.getDeclaredVariables(declaration)) {
-    if (variable.identifiers.some((id) => id === binding))
-      refs.push(...variable.references);
+    if (variable.identifiers.some((id) => id === binding)) {
+      for (const ref of variable.references) refs.push(ref);
+    }
   }
   return refs;
 }

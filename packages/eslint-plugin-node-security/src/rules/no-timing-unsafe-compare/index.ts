@@ -279,7 +279,10 @@ function someNode(
   while (stack.length > 0) {
     const value = stack.pop();
     if (Array.isArray(value)) {
-      stack.push(...value);
+      // Not `stack.push(...value)`: `Program.tokens` and `comments` are arrays
+      // with one entry per token, and a spread past the engine's argument
+      // limit throws a RangeError that aborts the whole lint run.
+      for (const item of value) stack.push(item);
       continue;
     }
     if (typeof value !== 'object' || value === null) continue;

@@ -171,8 +171,13 @@ function toLook(first: First): Look {
  * question asked of it is "is that exactly one?", so the minimum is not kept.
  */
 function maxLength(node: Node | readonly Alternative[]): number {
-  if (Array.isArray(node))
-    return Math.max(...(node as readonly Alternative[]).map(maxLength));
+  if (Array.isArray(node)) {
+    let longest = -Infinity;
+    for (const alternative of node as readonly Alternative[]) {
+      longest = Math.max(longest, maxLength(alternative));
+    }
+    return longest;
+  }
   const n = node as Node;
   switch (n.type) {
     case 'Assertion':

@@ -53,6 +53,7 @@ describe('no-insecure-comparison', () => {
         },
         // Test files (when allowInTests is true)
         {
+          name: 'loose equality of two plain variables is reported',
           code: 'if (x == y) {}',
           filename: 'test.spec.ts',
           options: [{ allowInTests: true }],
