@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1682,
+  "releaseCount": 1688,
   "packageCount": 68,
-  "entryCount": 3618,
+  "entryCount": 3626,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-postgresql-security",
+      "short": "oxlint-plugin-postgresql-security",
+      "version": "3.0.8",
+      "date": "2026-11-29T19:59:17Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-postgresql-security@3.0.8`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-postgresql-security",
+      "short": "eslint-plugin-postgresql-security",
+      "version": "3.0.8",
+      "date": "2026-11-29T19:56:48Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unsafe-query` no longer reports SQL fragments built from literals and bound placeholders behind a conditional, `ORDER BY` values guarded by an in-function allowlist check, or module-level and const-table constant fragments. Look-alike unsafe shapes still report.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-node-security",
       "short": "oxlint-plugin-node-security",
@@ -34352,6 +34382,26 @@
     {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
+      "version": "1.0.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "breaking",
+          "title": "1.0.0, the rule set and its options are stable",
+          "pr": null
+        },
+        {
+          "kind": "fix",
+          "title": "stop `no-identity-from-metadata` from crashing on an ambient `declare function`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-grpc-security",
+      "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
       "date": null,
       "isApp": false,
@@ -34435,6 +34485,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-import-next",
+      "short": "eslint-plugin-import-next",
+      "version": "4.2.3",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "report whole-file findings at a fixed line, not the `Program` node's own loc",
           "pr": null
         }
       ]
@@ -34757,6 +34822,26 @@
     {
       "package": "oxlint-plugin-grpc-security",
       "short": "oxlint-plugin-grpc-security",
+      "version": "1.0.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "breaking",
+          "title": "1.0.0, the rule set and its options are stable",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-grpc-security@1.0.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-grpc-security",
+      "short": "oxlint-plugin-grpc-security",
       "version": "0.5.0",
       "date": null,
       "isApp": false,
@@ -34850,6 +34935,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-grpc-security@0.1.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-import-next",
+      "short": "oxlint-plugin-import-next",
+      "version": "4.2.3",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.3`",
           "pr": null
         }
       ]
