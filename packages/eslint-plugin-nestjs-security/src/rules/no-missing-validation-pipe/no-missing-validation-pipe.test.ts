@@ -1246,3 +1246,38 @@ class UsersController {
     ]),
   });
 });
+
+describe('a Zod pipe stays a validation pipe only', () => {
+  const route = (decorator: string, param: string): string => `
+@Controller('users')
+class UsersController {
+  ${decorator}
+  @Post()
+  create(${param}) {}
+}`;
+
+  ruleTester.run(
+    'no-missing-validation-pipe (zod boundaries)',
+    noMissingValidationPipe,
+    {
+      valid: nest([]),
+      invalid: nest([
+        {
+          name: 'a foreign-module pipe named like the schema pipe does not enforce a schema option',
+          code: `import { StandardSchemaValidationPipe } from 'some-other-lib';\n${route('@UsePipes(new StandardSchemaValidationPipe())', '@Body({ schema }) dto: any')}`,
+          errors: [{ messageId: 'schemaWithoutPipe' }],
+        },
+        {
+          name: 'a nested member of the nestjs-zod namespace is not a pipe export',
+          code: `import * as z from 'nestjs-zod';\n${route('@UsePipes(new z.nested.ZodValidationPipe(s))', '@Body() dto: any')}`,
+          errors: [{ messageId: 'missingValidation' }],
+        },
+        {
+          name: 'the nestjs-zod namespace itself is not a pipe',
+          code: `import * as z from 'nestjs-zod';\n${route('@UsePipes(z)', '@Body() dto: any')}`,
+          errors: [{ messageId: 'missingValidation' }],
+        },
+      ]),
+    },
+  );
+});
