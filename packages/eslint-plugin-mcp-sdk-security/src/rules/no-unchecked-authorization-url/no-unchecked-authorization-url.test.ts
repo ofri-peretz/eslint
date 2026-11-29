@@ -162,6 +162,20 @@ export class P { async redirectToAuthorization(url: URL) { await open(url.toStri
       errors: [err],
     },
     {
+      name: "a one-scheme denylist (!== 'javascript:') is not an allowlist",
+      code: provider(
+        "if (authorizationUrl.protocol !== 'javascript:') await open(authorizationUrl.href);",
+      ),
+      errors: [err],
+    },
+    {
+      name: "a reversed loose denylist ('file:' != url.protocol) is not an allowlist",
+      code: provider(
+        "if ('file:' != authorizationUrl.protocol) await open(authorizationUrl.href);",
+      ),
+      errors: [err],
+    },
+    {
       name: 'open(url.href) with no scheme check',
       code: provider('await open(authorizationUrl.href);'),
       errors: [err],

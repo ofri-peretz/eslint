@@ -52,12 +52,11 @@ class NodeOAuthClientProvider implements OAuthClientProvider {
   async redirectToAuthorization(authorizationUrl: URL) {
     // ❌ the server's URL reaches the OS launcher unchecked
     await open(authorizationUrl.toString());
+    // ❌ the same through a process or electron
+    exec(`xdg-open ${authorizationUrl}`);
+    shell.openExternal(authorizationUrl.href);
   }
 }
-
-// ❌ the same through a process or electron
-exec(`xdg-open ${authorizationUrl}`);
-shell.openExternal(authorizationUrl.href);
 ```
 
 ## ✅ Correct

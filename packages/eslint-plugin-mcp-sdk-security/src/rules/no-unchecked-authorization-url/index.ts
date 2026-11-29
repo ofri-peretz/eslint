@@ -73,6 +73,7 @@ const PROCESS_SINKS = new Set([
 const URL_STRINGS = new Set(['href', 'toString', 'toJSON']);
 
 /** Methods whose literal argument is a scheme prefix check. */
+const WEB_SCHEMES = new Set(['https:', 'http:']);
 const PREFIX_CHECKS = new Set(['startsWith']);
 
 /** Methods whose argument is checked against a set. */
@@ -197,10 +198,17 @@ export const noUncheckedAuthorizationUrl = createRule<[], MessageIds>({
     ): boolean {
       if (node.type === 'BinaryExpression') {
         if (!['===', '!==', '==', '!='].includes(node.operator)) return false;
+        // `!==` is an allowlist only against a web scheme (`!== 'https:'` then
+        // throw); `!== 'javascript:'` is a one-scheme denylist and lets file:
+        // and custom handlers through.
+        const negated = node.operator === '!==' || node.operator === '!=';
+        const scheme = (other: TSESTree.Node): boolean => {
+          const value = staticString(other);
+          return value !== null && (!negated || WEB_SCHEMES.has(value));
+        };
         return (
-          (isProtocolOf(node.left, param) &&
-            staticString(node.right) !== null) ||
-          (isProtocolOf(node.right, param) && staticString(node.left) !== null)
+          (isProtocolOf(node.left, param) && scheme(node.right)) ||
+          (isProtocolOf(node.right, param) && scheme(node.left))
         );
       }
       if (node.type !== 'CallExpression') return false;
