@@ -6046,6 +6046,35 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0213",
+      "added": "2026-11-29",
+      "title": "An MCP OAuth client opens the server-supplied authorization URL",
+      "rationale": "The MCP server names authorization_endpoint; open() shells out, so with no scheme allowlist a malicious server runs a command on the client (CVE-2025-6514, mcp-remote 0.0.5-0.1.14).",
+      "cwe": "CWE-78",
+      "severity": {
+        "cvss": 9.6,
+        "vector": null,
+        "source": "rule meta (mcp-sdk-security/no-unchecked-authorization-url)"
+      },
+      "references": [
+        {
+          "id": "CVE-2025-6514",
+          "verified": false
+        }
+      ],
+      "occurrences": [],
+      "code": "import { OAuthClientProvider } from '@modelcontextprotocol/sdk/client/auth.js';\nimport open from 'open';\nexport class Provider implements OAuthClientProvider {\n  async redirectToAuthorization(authorizationUrl: URL): Promise<void> {\n    await open(authorizationUrl.toString());\n  }\n}",
+      "coverage": [
+        {
+          "rule": "mcp-sdk-security/no-unchecked-authorization-url",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-mcp-sdk-security/src/rules/no-unchecked-authorization-url/no-unchecked-authorization-url.test.ts"
+        }
+      ],
+      "kind": "defect",
+      "peers": []
     }
   ]
 }

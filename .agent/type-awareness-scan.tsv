@@ -515,6 +515,7 @@ mcp-sdk-security	no-predictable-session-id	unaware
 mcp-sdk-security	no-shared-stateless-transport	unaware	
 mcp-sdk-security	no-sql-injection-in-tool	unaware	
 mcp-sdk-security	no-ssrf-in-tool	unaware	
+mcp-sdk-security	no-unchecked-authorization-url	unaware	
 mcp-sdk-security	no-untrusted-stdio-command	unaware	
 mcp-sdk-security	no-untrusted-tool-metadata-in-prompt	unaware	
 mcp-sdk-security	require-http-transport-hardening	unaware	

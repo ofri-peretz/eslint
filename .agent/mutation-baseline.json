@@ -1582,6 +1582,44 @@
         }
       },
       "pending": []
+    },
+    "mcp-sdk-security": {
+      "rules": {
+        "no-unchecked-authorization-url": {
+          "score": 79.8,
+          "killed": 201,
+          "survived": 51,
+          "noCoverage": 0,
+          "timeout": 1
+        }
+      },
+      "pending": [
+        "no-code-injection-in-tool",
+        "no-command-injection-in-tool",
+        "no-credential-leak-in-tool",
+        "no-duplicate-tool-name",
+        "no-path-traversal-in-tool",
+        "no-predictable-session-id",
+        "no-shared-stateless-transport",
+        "no-sql-injection-in-tool",
+        "no-ssrf-in-tool",
+        "no-tool-description-injection",
+        "no-untrusted-stdio-command",
+        "no-untrusted-tool-metadata-in-prompt",
+        "no-unvalidated-tool-args",
+        "require-http-transport-hardening",
+        "require-tool-input-schema",
+        "utils/fs-module",
+        "utils/guards",
+        "utils/http-clients",
+        "utils/instances",
+        "utils/mcp-evidence",
+        "utils/module-resolver",
+        "utils/tool-handlers",
+        "utils/tool-registration",
+        "utils/value-flow",
+        "utils/zod"
+      ]
     }
   }
 }

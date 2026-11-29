@@ -24,7 +24,7 @@
 
 ## Covered natively by oxlint
 
-None of these 15 rules has an oxlint built-in equivalent. Every rule here is new to oxlint.
+None of these 16 rules has an oxlint built-in equivalent. Every rule here is new to oxlint.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -63,6 +63,7 @@ export default defineConfig({
       'mcp-sdk-security/no-sql-injection-in-tool': 'error',
       'mcp-sdk-security/no-ssrf-in-tool': 'error',
       'mcp-sdk-security/no-tool-description-injection': 'error',
+      'mcp-sdk-security/no-unchecked-authorization-url': 'error',
       'mcp-sdk-security/no-untrusted-stdio-command': 'error',
       'mcp-sdk-security/no-untrusted-tool-metadata-in-prompt': 'error',
       'mcp-sdk-security/no-unvalidated-tool-args': 'error',
@@ -88,6 +89,7 @@ export default defineConfig({
     "mcp-sdk-security/no-sql-injection-in-tool": "error",
     "mcp-sdk-security/no-ssrf-in-tool": "error",
     "mcp-sdk-security/no-tool-description-injection": "error",
+    "mcp-sdk-security/no-unchecked-authorization-url": "error",
     "mcp-sdk-security/no-untrusted-stdio-command": "error",
     "mcp-sdk-security/no-untrusted-tool-metadata-in-prompt": "error",
     "mcp-sdk-security/no-unvalidated-tool-args": "error",
@@ -138,6 +140,7 @@ Install [`eslint-plugin-mcp-sdk-security`](https://www.npmjs.com/package/eslint-
 | [no-sql-injection-in-tool](https://eslint.interlace.tools/docs/security/plugin-mcp-sdk-security/rules/no-sql-injection-in-tool?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-mcp-sdk-security)                         |  CWE-89  | A03:2021 |      | Disallow an MCP tool argument reaching the text of a SQL query instead of its parameters.                    | 🟢  | 💼  |     |     |     |     |
 | [no-ssrf-in-tool](https://eslint.interlace.tools/docs/security/plugin-mcp-sdk-security/rules/no-ssrf-in-tool?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-mcp-sdk-security)                                           | CWE-918  | A10:2021 |      | Disallow an MCP tool argument choosing the host an outbound HTTP request is sent to.                         | 🟢  | 💼  |     |     |     |     |
 | [no-tool-description-injection](https://eslint.interlace.tools/docs/security/plugin-mcp-sdk-security/rules/no-tool-description-injection?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-mcp-sdk-security)               | CWE-1427 | A03:2021 |      | Disallow MCP tool, prompt and resource descriptions built from text a client, a remote service or a file co… | 🟢  | 💼  |     |     |     |     |
+| [no-unchecked-authorization-url](https://eslint.interlace.tools/docs/security/plugin-mcp-sdk-security/rules/no-unchecked-authorization-url?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-mcp-sdk-security)             |  CWE-78  | A03:2021 |      | Disallow an MCP OAuth client opening the server-supplied authorization URL with no scheme allowlist.         | 🟢  | 💼  |     |     |     |     |
 | [no-untrusted-stdio-command](https://eslint.interlace.tools/docs/security/plugin-mcp-sdk-security/rules/no-untrusted-stdio-command?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-mcp-sdk-security)                     |  CWE-78  | A03:2021 |      | Disallow an MCP client spawning a stdio server whose command comes from a tool argument, a network response… | 🟢  | 💼  |     |     |     |     |
 | [no-untrusted-tool-metadata-in-prompt](https://eslint.interlace.tools/docs/security/plugin-mcp-sdk-security/rules/no-untrusted-tool-metadata-in-prompt?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-mcp-sdk-security) | CWE-1427 | A03:2021 |      | Disallow an MCP client writing a server's tool, prompt or resource metadata into an LLM prompt instead of i… | 🟢  | 💼  |     |     |     |     |
 | [no-unvalidated-tool-args](https://eslint.interlace.tools/docs/security/plugin-mcp-sdk-security/rules/no-unvalidated-tool-args?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-mcp-sdk-security)                         |  CWE-20  | A03:2021 |      | Disallow a tool handler reading an argument its declared input schema does not include.                      | 🟢  | 💼  |     |     |     |     |
