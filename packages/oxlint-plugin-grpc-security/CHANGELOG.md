@@ -5,6 +5,18 @@ All notable changes to `oxlint-plugin-grpc-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 0.5.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-credential-metadata-logging` and `require-call-deadline`
+
+  `no-credential-metadata-logging` (in `recommended`) reports a `console` or logging-library call that receives gRPC metadata, its `getMap()` / `toJSON()`, or the value of an `authorization`, `cookie` or API-key header. `require-call-deadline` (`strict` only) reports a gRPC client call with no `deadline` in its options, and stays silent wherever an options object it cannot read might carry one.
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-grpc-security@0.5.0`
+
 ## 0.4.0
 
 ### Minor Changes

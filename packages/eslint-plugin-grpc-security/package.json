@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-grpc-security",
-  "version": "0.4.0",
+  "version": "0.5.0",
   "description": "ESLint gRPC security rules — catches server reflection registered with no guard, a caller identity read from client-settable metadata, message size limits removed, caught errors sent to the client, plaintext transport that is exposed or carries secrets, credentials written to logs, and calls with no deadline.",
   "type": "commonjs",
   "sideEffects": false,
@@ -71,7 +71,7 @@
     }
   },
   "dependencies": {
-    "@interlace/eslint-devkit": "^2.5.1"
+    "@interlace/eslint-devkit": "^2.5.3"
   },
   "devDependencies": {
     "@typescript-eslint/parser": "^8.68.0",
