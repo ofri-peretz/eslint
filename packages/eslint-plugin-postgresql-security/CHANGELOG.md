@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-postgresql-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.10
+
+### Patch Changes
+
+- **🐛 Fix** — `no-unsafe-query` no longer reports `${q.where}` / `${q.suffix}` when `q` is the result of a same-file helper that builds those properties only from constant SQL fragments and numeric `$N` placeholders. Exported or async helpers, returns that are not object literals, spreads, properties built from parameters or request data, and callers that overwrite or pass on the object still report.
+
 ## 3.0.9
 
 ### Patch Changes
