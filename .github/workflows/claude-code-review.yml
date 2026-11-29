@@ -221,3 +221,28 @@ jobs:
               4. Say in the summary how many files you actually read. A review
                  that silently covered a fraction of a large PR is worse than
                  one that says which fraction.
+
+  # Outsiders' fork PRs never see secrets under `pull_request`. A workflow that reads the Claude
+  # token and runs on an event an outsider can start (a comment, an issue, pull_request_target)
+  # would hand them our quota, so this job fails the PR that adds one. No secrets, runs always.
+  trigger-guard:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - name: No Claude-token workflow runs on an outsider's event
+        shell: ruby {0}
+        run: |
+          require "yaml"
+          bad_events = %w[pull_request_target issue_comment issues pull_request_review
+                          pull_request_review_comment discussion discussion_comment workflow_run]
+          bad = Dir[".github/workflows/*.{yml,yaml}"].flat_map do |f|
+            src = File.read(f, encoding: "UTF-8")
+            next [] unless src.match?(/CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY/)
+            doc = YAML.safe_load(src, aliases: true) || {}
+            on = doc.key?("on") ? doc["on"] : doc[true] # YAML 1.1 reads a bare `on` key as true
+            events = on.is_a?(Hash) ? on.keys : Array(on)
+            (events.map(&:to_s) & bad_events).map { |e| "::error file=#{f}::`#{e}` lets an outsider start a run that holds the Claude token" }
+          end
+          puts bad
+          exit(bad.empty? ? 0 : 1)
