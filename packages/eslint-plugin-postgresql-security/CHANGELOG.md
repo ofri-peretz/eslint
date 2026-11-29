@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-postgresql-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.8
+
+### Patch Changes
+
+- **🐛 Fix** — `no-unsafe-query` no longer reports SQL fragments built from literals and bound placeholders behind a conditional, `ORDER BY` values guarded by an in-function allowlist check, or module-level and const-table constant fragments. Look-alike unsafe shapes still report.
+
 ## 3.0.7
 
 ### Patch Changes
