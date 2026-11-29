@@ -37,7 +37,7 @@
       "rules": 16,
       "description": "ESLint MongoDB security rules for MongoDB and Mongoose — detects NoSQL operator injection, unsafe queries and regex, hardcoded connection strings, and missing TLS",
       "category": "security",
-      "version": "10.1.4",
+      "version": "10.1.5",
       "published": true
     },
     {
