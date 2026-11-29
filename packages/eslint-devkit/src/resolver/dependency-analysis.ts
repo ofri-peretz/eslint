@@ -1267,7 +1267,7 @@ export function computeSCCsFromFile(
   // replacing it. Existing sccIndex entries are preserved so previously
   // processed files retain their cycle membership information.
   const offset = cache.sccs.length;
-  cache.sccs.push(...newResults);
+  for (const result of newResults) cache.sccs.push(result);
   cache.sccComputed = true;
 
   for (let i = 0; i < newResults.length; i++) {
@@ -1838,7 +1838,7 @@ export function findAllCircularDependencies(
       depth + 1,
       visited,
     );
-    allCycles.push(...cycles);
+    for (const cycle of cycles) allCycles.push(cycle);
   }
 
   // If no cycles found for this file in this search, mark as non-cyclic

@@ -117,7 +117,8 @@ jobs:
           git commit -m "docs(workspace): control-band breach — draft intent
 
           A metric left its control band. scripts/control-bands.ts wrote the
-          diagnosis as a Stage 1 intent; see AI_NATIVE_SDLC.md."
+          diagnosis as a Stage 1 intent; see AI_NATIVE_SDLC.md." \
+            -m "Verified-by: none (a draft intent a workflow wrote: run $GITHUB_RUN_ID)"
           git push -u origin "$BRANCH"
           gh pr create \
             --base main --head "$BRANCH" \

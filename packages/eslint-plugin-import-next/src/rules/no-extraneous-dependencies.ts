@@ -130,7 +130,7 @@ function mergeManifests(manifests: PackageJson[]): PackageJson {
     Object.assign(merged.devDependencies, json.devDependencies);
     Object.assign(merged.optionalDependencies, json.optionalDependencies);
     Object.assign(merged.peerDependencies, json.peerDependencies);
-    merged.bundledDependencies.push(...bundledList(json));
+    for (const name of bundledList(json)) merged.bundledDependencies.push(name);
   }
   return merged;
 }

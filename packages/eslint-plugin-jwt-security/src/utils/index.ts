@@ -924,7 +924,7 @@ function flattenObject(
       opaqueSpreads.push(element);
       continue;
     }
-    properties.push(...spread.properties);
+    for (const property of spread.properties) properties.push(property);
     // `...user` (a parameter, a call, a row) is opaque itself; a resolved
     // object that carries opaque spreads of its own passes those on.
     if (spread.opaque) {

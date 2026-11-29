@@ -92,6 +92,7 @@ describe('no-dynamic-command-string', () => {
         code: `const SCRIPTS = { build: 'npm run build' }; spawn('sh', ['-c', SCRIPTS.build]);`,
       },
       {
+        name: 'a frozen table of fixed scripts spells every command it can run',
         code: `const SCRIPTS = Object.freeze({ build: 'npm run build' }); spawn('sh', ['-c', SCRIPTS.build]);`,
       },
       // Literal keys spell the same object.
