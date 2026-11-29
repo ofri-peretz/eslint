@@ -5,6 +5,8 @@
  */
 
 /**
+ * @provenBy {"file":".github/actions/commit-via-pr/action.yml","find":" -m \"Verified-by: none (data a workflow recorded: run $GITHUB_RUN_ID)\"","replace":""}
+ *
  * Lock: every commit a workflow or composite action writes carries a provedone receipt.
  *
  * The data workflows open their PRs with RELEASE_BOT_PAT, so the PR author is the owner and
