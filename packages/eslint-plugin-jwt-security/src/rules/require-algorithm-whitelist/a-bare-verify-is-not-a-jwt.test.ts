@@ -38,8 +38,14 @@ ruleTester.run(
   {
     valid: [
       // The file gate on its own: no JWT library is loaded at all.
-      `import { verify } from './signature.js';\nexport const check = (a, b) => verify(a, b);`,
-      `function verify(a, b) { return ed25519.check(a, b); }\nexport const check = (a, b) => verify(a, b);`,
+      {
+        name: 'a bare verify imported from a local module, no JWT library in the file',
+        code: `import { verify } from './signature.js';\nexport const check = (a, b) => verify(a, b);`,
+      },
+      {
+        name: 'a bare verify declared in the file itself, no JWT library in the file',
+        code: `function verify(a, b) { return ed25519.check(a, b); }\nexport const check = (a, b) => verify(a, b);`,
+      },
 
       // …and the same shapes with a JWT library present, which is what the
       // callee-binding gate is for.
