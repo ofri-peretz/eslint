@@ -53,6 +53,7 @@ describe('no-sensitive-data-exposure', () => {
           code: `throw new Error('Operation failed');`,
         },
         {
+          name: 'an error message with no secret in it',
           code: `new Error('Invalid input');`,
         },
         // Variables with sensitive names not in logs
