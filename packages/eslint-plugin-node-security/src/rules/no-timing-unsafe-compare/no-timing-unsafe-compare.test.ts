@@ -229,6 +229,7 @@ if ((pick())(presented, storedToken) === 0) { ok(); }`,
             errors: [{ messageId: 'timingUnsafeCompare' }],
           },
           {
+            name: 'a request token against a bracket-read env secret is a timing oracle',
             code: "if (userToken === process['env'].API_TOKEN) grant();",
             errors: [{ messageId: 'timingUnsafeCompare' }],
           },

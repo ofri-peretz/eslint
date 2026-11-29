@@ -255,7 +255,7 @@ export const noStaticRootExposure = createRule<RuleOptions, MessageIds>({
         ) {
           const segments = segmentsOf(arg.value);
           if (segments.includes('..')) hasTraversal = true;
-          literalSegments.push(...segments);
+          for (const segment of segments) literalSegments.push(segment);
           continue;
         }
         hasNonLiteral = true;

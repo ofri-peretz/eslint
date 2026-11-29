@@ -5,10 +5,10 @@ packages:
   - eslint-plugin-grpc-security
   - oxlint-plugin-grpc-security
 cases:
-  - ILB-0207
-  - ILB-0208
   - ILB-0209
   - ILB-0210
+  - ILB-0211
+  - ILB-0212
 ---
 
 # Intent — gRPC credentials stay out of logs, and client calls end
@@ -60,7 +60,7 @@ months (CWE-532). A call with no deadline against a stalled server never ends
 - `npx vitest run` in `packages/eslint-plugin-grpc-security` passes at 100% coverage,
   and both rules' invalid cases fail against a no-op rule.
 - `npm run fidelity -- grpc-security` reports 0 FP and 0 FN for all eight models.
-- `npx tsx scripts/case-registry.mts --check` verifies ILB-0207 to ILB-0210.
+- `npx tsx scripts/case-registry.mts --check` verifies ILB-0209 to ILB-0212.
 - The seven protocol-ctf gRPC lab files lint with exactly two findings under
   `recommended`.
 

@@ -269,7 +269,7 @@ export const noErrorDetailsInResponse = createRule<RuleOptions, MessageIds>({
           }
           continue;
         }
-        findings.push(...valueFindings(prop.value));
+        for (const finding of valueFindings(prop.value)) findings.push(finding);
       }
       return findings;
     }

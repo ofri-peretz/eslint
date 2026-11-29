@@ -224,6 +224,9 @@ const DESCRIPTOR_SEGMENTS = [
   'ids',
   'name',
   'path',
+  // `tokenRef` is the NAME of the environment variable that holds the token
+  // (release-it logs ``${tokenRef} is not set``): a reference, not the value.
+  'ref',
   'count',
   'length',
   'size',

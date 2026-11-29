@@ -5,6 +5,8 @@
  *   LibreChat  `Memory set for key "${key}" (${tokenCount} tokens)`
  *   Infisical  `logger.info({ environment, secretPath, projectId }, 'Secret webhook job started')`
  *   Budibase   `Secret ${secretName} is not set`
+ *   release-it `${tokenRef} is not set` (lib/plugin/github/GitHub.js), where
+ *              `tokenRef` names the environment variable that holds the token
  *
  * The comparison is against the whole final segment of the name, so the
  * secret itself (`secret`, `accessToken`, `tokenValue`) keeps being reported.
@@ -39,6 +41,10 @@ describe('no-sensitive-data-exposure: a handle, a place and a count are not the 
       {
         name: 'Budibase: the name of the variable that holds the secret',
         code: 'throw new Error(`Secret ${secretName} is not set`);',
+      },
+      {
+        name: 'release-it: the name of the environment variable that holds the token',
+        code: 'throw new Error(`Environment variable "${tokenRef}" is required`);',
       },
       {
         name: 'a token id is the lookup handle',
@@ -80,6 +86,17 @@ describe('no-sensitive-data-exposure: a handle, a place and a count are not the 
       {
         name: 'a password hash property still reports',
         code: 'console.log("user", user.passwordHash);',
+        errors: exposure,
+      },
+      {
+        name: 'a refresh token is a credential, not a reference to one',
+        code: 'console.log("auth", refreshToken);',
+        errors: exposure,
+      },
+      {
+        name: 'a reference segment opted out of keeps reporting',
+        code: 'console.log("auth", tokenRef);',
+        options: [{ descriptorSegments: ['msg'] }],
         errors: exposure,
       },
       {

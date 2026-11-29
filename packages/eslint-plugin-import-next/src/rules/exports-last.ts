@@ -91,8 +91,10 @@ export const exportsLast = createRule<RuleOptions, MessageIds>({
           }
         });
 
-        if (nonExportIndices.length > 0) {
-          lastNonExportIndex = Math.max(...nonExportIndices);
+        // Not `Math.max(...nonExportIndices)`: a spread past the engine's
+        // argument limit (one entry per statement) throws a RangeError.
+        for (const index of nonExportIndices) {
+          lastNonExportIndex = Math.max(lastNonExportIndex, index);
         }
 
         // Check if any export appears before the last non-export

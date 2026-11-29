@@ -56,7 +56,7 @@ export function sqlHoles(node: TSESTree.Node, prefix = ''): SqlHole[] {
       text += quasi.value.raw;
       const expression = value.expressions[index];
       if (expression === undefined) return;
-      holes.push(...sqlHoles(expression, text));
+      for (const hole of sqlHoles(expression, text)) holes.push(hole);
       // A literal spliced in is text like any other.
       text += textOf(expression);
     });

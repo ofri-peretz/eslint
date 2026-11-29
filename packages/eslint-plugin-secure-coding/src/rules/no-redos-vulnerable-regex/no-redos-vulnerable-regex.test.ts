@@ -336,6 +336,7 @@ describe('no-redos-vulnerable-regex', () => {
         valid: [],
         invalid: [
           {
+            name: 'a nested quantifier around an interpolated pattern is vulnerable',
             code: 'const re = new RegExp(`^(${pattern}+)+$`);',
             errors: [{ messageId: 'redosVulnerable' }],
           },

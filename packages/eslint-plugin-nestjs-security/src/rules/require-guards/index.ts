@@ -481,7 +481,7 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
         const own = guardNames(current.decorators);
         if (own !== null) {
           found = true;
-          collected.push(...own);
+          for (const name of own) collected.push(name);
         }
         const superName: string | null = superClassName(current);
         current = superName ? (classesByName.get(superName) ?? null) : null;
@@ -517,8 +517,11 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
           return;
         }
         const path = staticString(node);
-        if (path !== null)
-          out.push(...path.toLowerCase().split('/').filter(Boolean));
+        if (path !== null) {
+          for (const segment of path.toLowerCase().split('/')) {
+            if (segment) out.push(segment);
+          }
+        }
       };
       for (const arg of call.arguments) {
         if (arg.type !== AST_NODE_TYPES.ObjectExpression) {
