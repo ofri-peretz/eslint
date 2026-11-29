@@ -52,3 +52,22 @@ their explicit consent** — tell us the name or handle you want used, or ask to
 anonymous, and we will honour either. For coordinated-disclosure guidance, see
 GitHub's documentation:
 https://docs.github.com/en/code-security/security-advisories/guidance-on-reporting-and-writing-information-about-vulnerabilities
+
+## Research authorization & responsible use
+
+The packages in this repository are **defensive** security tools: static analysis
+that flags risky code and points to a fix. They are developed and maintained as
+authorized security research, which is permitted under Anthropic's Usage Policy —
+any AI assistance used in their development is bounded to that defensive purpose.
+
+Two things stay separate, and both hold here:
+
+- Being authorized makes the work **permitted**.
+- It does not change what is **built**: detection and remediation, never
+  exploitation, mass-targeting, or detection-evasion tooling.
+
+When research on or with these rules turns up a vulnerability in a third-party
+package, it is disclosed privately to that maintainer under coordinated disclosure,
+and no unfixed finding is named anywhere in this repository. The full authorization
+and scope statement for that research lives in the security-research workspace:
+[`security-research/AUTHORIZATION.md`](https://github.com/ofri-peretz/security-research/blob/main/AUTHORIZATION.md).
