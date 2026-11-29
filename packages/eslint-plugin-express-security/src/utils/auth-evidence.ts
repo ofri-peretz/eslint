@@ -107,6 +107,15 @@ function delegatesRequestToGuard(
   if (request?.type !== AST_NODE_TYPES.Identifier) return false;
   let found = false;
   walk(fn.body, (node) => {
+    // A nested function may run later (setTimeout, .then) or never, after
+    // next() has already let the request through: it proves nothing.
+    if (
+      node.type === AST_NODE_TYPES.ArrowFunctionExpression ||
+      node.type === AST_NODE_TYPES.FunctionExpression ||
+      node.type === AST_NODE_TYPES.FunctionDeclaration
+    ) {
+      return false;
+    }
     if (
       node.type === AST_NODE_TYPES.CallExpression &&
       node.arguments.some(

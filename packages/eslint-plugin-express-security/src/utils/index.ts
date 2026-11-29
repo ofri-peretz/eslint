@@ -43,9 +43,10 @@ const REQUEST_RECEIVER = /^(req|request)$/i;
  */
 export function walk(
   node: TSESTree.Node,
-  visit: (n: TSESTree.Node) => void,
+  // Return `false` from `visit` to skip that node's children.
+  visit: (n: TSESTree.Node) => boolean | void,
 ): void {
-  visit(node);
+  if (visit(node) === false) return;
   for (const key of Object.keys(node)) {
     if (key === 'parent') continue;
     const value = (node as unknown as Record<string, unknown>)[key];

@@ -62,6 +62,15 @@ describe('require-route-authentication: inline guard middleware', () => {
     ],
     invalid: [
       {
+        name: 'guard call deferred to a nested callback',
+        code: `app.use((req, res, next) => {
+          setTimeout(() => validateSession(req, res, next), 0);
+          next();
+        });
+        ${ROUTE}`,
+        errors: [{ messageId: 'missingAuthentication' }],
+      },
+      {
         name: 'inline middleware that never calls a guard',
         code: `app.use((req, res, next) => { console.log(req.path); next(); });
         ${ROUTE}`,
