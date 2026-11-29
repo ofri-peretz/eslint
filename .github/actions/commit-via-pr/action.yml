@@ -95,7 +95,8 @@ runs:
         git checkout -B "$BRANCH"
         # shellcheck disable=SC2086
         git add $PATHS
-        git commit -m "$MESSAGE"
+        # The PR is opened with RELEASE_BOT_PAT, so the receipts check reads this commit (#1836).
+        git commit -m "$MESSAGE" -m "Verified-by: none (data a workflow recorded: run $GITHUB_RUN_ID)"
         git push --force-with-lease="$BRANCH:$LEASE" origin "$BRANCH"
 
         # `--base main --limit 1` matters: a bare `--head` lookup does not filter
