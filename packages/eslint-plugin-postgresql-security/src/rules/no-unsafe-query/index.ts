@@ -926,6 +926,62 @@ function isLookupTable(
   );
 }
 
+/** An argument a function is called with, and the scope of that call. */
+interface CallArgument {
+  node: TSESTree.Node;
+  scope: TSESLint.Scope.Scope;
+}
+
+/**
+ * Every argument a file-local function is called with for one parameter.
+ *
+ * `async function rank(sort, …) { … ORDER BY ${sort} }`, called only as
+ * `rank('ASC', …)` and `rank('DESC', …)`, can print nothing but those. That
+ * holds only when the call sites are all visible: the function is a plain
+ * declaration that is not exported, it is referenced only as the callee of
+ * calls, and every call passes the parameter positionally. Anything else —
+ * exported, passed as a value, never called, a spread, a missing argument,
+ * a default or destructured parameter — returns `null`: nothing is known.
+ */
+function parameterArguments(
+  variable: TSESLint.Scope.Variable,
+): CallArgument[] | null {
+  const def = variable.defs[0];
+  if (variable.defs.length !== 1 || def?.type !== 'Parameter') return null;
+  const fn = def.node;
+  if (fn.type !== AST_NODE_TYPES.FunctionDeclaration || fn.id === null)
+    return null;
+  const index = fn.params.indexOf(def.name as TSESTree.Parameter);
+  if (index < 0 || variable.references.some((ref) => ref.isWrite()))
+    return null;
+  if (
+    fn.parent?.type === AST_NODE_TYPES.ExportNamedDeclaration ||
+    fn.parent?.type === AST_NODE_TYPES.ExportDefaultDeclaration
+  ) {
+    return null;
+  }
+  // A declaration always binds its own name in the scope that encloses it.
+  const fnVariable = resolveVariable(fn.id.name, variable.scope.upper)!;
+  const args: CallArgument[] = [];
+  for (const ref of fnVariable.references) {
+    const id = ref.identifier;
+    const call = id.parent;
+    if (call?.type !== AST_NODE_TYPES.CallExpression || call.callee !== id)
+      return null;
+    const argument = call.arguments[index];
+    if (
+      argument === undefined ||
+      call.arguments
+        .slice(0, index + 1)
+        .some((a) => a.type === AST_NODE_TYPES.SpreadElement)
+    ) {
+      return null;
+    }
+    args.push({ node: argument, scope: ref.from });
+  }
+  return args.length === 0 ? null : args;
+}
+
 /**
  * Every value a local binding can hold: its initialiser and the right-hand
  * side of every `=` / `+=` written to it. `null` when the binding is not a
@@ -1125,7 +1181,15 @@ function isRawValue(
     // as every value it can hold: `let v = ''; v = format('%L', x);`.
     if (variable === null || depth >= MAX_VALUE_HOPS) return true;
     const values = writtenValues(variable);
-    if (values === null || values.length === 0) return true;
+    if (values === null) {
+      // A parameter holds what its in-file callers pass: constants prove it safe.
+      const args = parameterArguments(variable);
+      return (
+        args === null ||
+        args.some((a) => isRawValue(a.node, a.scope, null, depth + 1))
+      );
+    }
+    if (values.length === 0) return true;
     return values.some((w) => isRawValue(w, scope, variable, depth + 1));
   }
   // `cond ? 'WHERE …' : ''` and `a || ''` yield one of their branches (the
