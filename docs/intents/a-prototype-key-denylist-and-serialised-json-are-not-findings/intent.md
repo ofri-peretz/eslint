@@ -4,8 +4,8 @@ opened: 2026-11-26
 packages:
   - eslint-plugin-secure-coding
 cases:
-  - ILB-0203
-  - ILB-0204
+  - ILB-0207
+  - ILB-0208
 ---
 
 # Intent — a prototype-key denylist and serialised JSON are not findings
@@ -47,5 +47,5 @@ the remediation teaches its users to turn the rule off.
 
 - `denylist-guard.test.ts` and `json-serialised-literal.test.ts` pass, and
   their valid cases fail on the unfixed rules.
-- ILB-0203 and ILB-0204 are `silent` in `npm run case-registry`.
+- ILB-0207 and ILB-0208 are `silent` in `npm run case-registry`.
 - Every existing test of both rules passes unchanged.
