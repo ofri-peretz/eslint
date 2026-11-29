@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-postgresql-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.9
+
+### Patch Changes
+
+- **🐛 Fix** — `no-unsafe-query` no longer reports an interpolated parameter that only constants can reach. A function-local `sort` parameter, called in the same file only with string literals (`rank('ASC', …)`, `rank('DESC', …)`), is as constant as the literals. Exported functions, functions used as values, uncalled functions, spreads and reassigned or defaulted parameters still report.
+
 ## 3.0.8
 
 ### Patch Changes
