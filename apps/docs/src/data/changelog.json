@@ -5,6 +5,21 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "eslint-plugin-mongodb-security",
+      "short": "eslint-plugin-mongodb-security",
+      "version": "10.1.5",
+      "date": "2026-11-29T09:18:53Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "two adoption-scan false-positive classes, read from the schema module and the filter",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-import-next",
       "short": "oxlint-plugin-import-next",
       "version": "4.2.2",
@@ -34505,21 +34520,6 @@
         {
           "kind": "docs",
           "title": "ship an AGENTS.md that tells AI assistants how to enable the plugin and what each preset catches",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-mongodb-security",
-      "short": "eslint-plugin-mongodb-security",
-      "version": "10.1.5",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "two adoption-scan false-positive classes, read from the schema module and the filter",
           "pr": null
         }
       ]
