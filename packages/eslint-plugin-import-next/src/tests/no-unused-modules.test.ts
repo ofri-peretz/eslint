@@ -78,6 +78,18 @@ ruleTester.run('no-unused-modules', noUnusedModules, {
       options: [{ allowImportOnly: true }],
       errors: [{ messageId: 'missingExports' }],
     },
+
+    {
+      // Regression: a leading `/** ... */` comment with nothing else before
+      // the first statement moves @typescript-eslint/parser's `Program.loc`
+      // past it — reporting on `context.sourceCode.ast` put this at line 2,
+      // oxlint's own parser kept Program at line 1, and the one-line drift
+      // read as a parity divergence though both engines agreed the module
+      // exports nothing.
+      name: 'a leading comment before the first statement still reports at line 1',
+      code: `/** @overlay-reviewed */\nconst foo = 1;`,
+      errors: [{ messageId: 'missingExports', line: 1, column: 1 }],
+    },
   ],
 });
 

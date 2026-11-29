@@ -118,6 +118,17 @@ ruleTester.run('unambiguous', unambiguous, {
       code: `let x = 1; var y = 2;`,
       errors: [{ messageId: 'ambiguous' }],
     },
+
+    {
+      // Regression: a leading `/** ... */` comment with nothing else before
+      // the first statement moves @typescript-eslint/parser's `Program.loc`
+      // past it — reporting on `node` put this at line 2, oxlint's own
+      // parser kept Program at line 1, and the one-line drift read as a
+      // parity divergence though both engines agreed the file is ambiguous.
+      name: 'a leading comment before the first statement still reports at line 1',
+      code: `/** @overlay-reviewed */\nconst banner = 'x';`,
+      errors: [{ messageId: 'ambiguous', line: 1, column: 1 }],
+    },
   ],
 });
 

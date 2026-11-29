@@ -53,7 +53,12 @@ export function functionOf(
   sourceCode: SourceCode,
 ): FunctionNode | undefined {
   const def = definitionOf(id, sourceCode);
-  if (def?.type === 'FunctionName') return def.node as FunctionNode;
+  if (def?.type === 'FunctionName') {
+    // `declare function f(...): T;` is a `FunctionName` def too, but its node
+    // has no body — a bodiless ambient signature, not something to follow.
+    const node = def.node as TSESTree.Node;
+    return isFunction(node) ? node : undefined;
+  }
   if (def?.type !== 'Variable') return undefined;
   const init = (def.node as TSESTree.VariableDeclarator).init;
   return init !== null && isFunction(init) ? init : undefined;
