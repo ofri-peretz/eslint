@@ -69,7 +69,7 @@
       "rules": 8,
       "description": "ESLint gRPC security rules — catches server reflection registered with no guard, a caller identity read from client-settable metadata, message size limits removed, caught errors sent to the client, plaintext transport that is exposed or carries secrets, credentials written to logs, and calls with no deadline",
       "category": "security",
-      "version": "0.5.0",
+      "version": "1.0.0",
       "published": true
     },
     {
@@ -189,7 +189,7 @@
       "rules": 59,
       "description": "ESLint import rules — eslint-plugin-import replacement for ESLint 10 (and 8, 9): same import/* rule names and settings (node, typescript and custom-alias resolvers), passes 95% of its own test cases",
       "category": "architecture",
-      "version": "4.2.2",
+      "version": "4.2.3",
       "published": true
     },
     {
