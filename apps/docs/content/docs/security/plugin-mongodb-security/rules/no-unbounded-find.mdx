@@ -100,6 +100,20 @@ db.collection('users').find({}, { limit: 100 });
 User.find({}, null, { limit: 100 });
 ```
 
+## What Counts As Bounded
+
+- A filter whose top-level `_id` is an equality or a single `$in` / `$eq`
+  (`find({ _id: id })`, `find({ _id: { $in: ids } })`): `_id` is unique, so the
+  result cannot exceed the list. A spread after the `_id` key can overwrite it,
+  and `$ne`, `$gt`, `$nin`, `$exists` or `_id` under `$or` bound nothing.
+- A result consumed as a cursor: `.cursor()`, `.stream()`, `.eachAsync()`,
+  `.forEach()`, `.next()`, `.hasNext()` or `for await (... of Model.find())`.
+
+**Remaining gap:** a per-parent lookup (`find({ projectId })`) or a table scan
+read by a CLI is still reported. How many rows a parent owns is a fact about
+the data, not the code, so the rule keeps the missing `limit()` as its contract.
+A filter held in a variable is not read.
+
 <WhenNotToUse />
 
 <FalseNegativeCTA />

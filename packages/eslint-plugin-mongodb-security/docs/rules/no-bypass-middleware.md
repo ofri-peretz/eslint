@@ -110,6 +110,32 @@ It stays silent on:
   Mongoose model has pre/post middleware to bypass in the first place.
 - Other ORMs that share the method vocabulary.
 
+## What The Rule Reads
+
+Middleware is registered in the schema module, not in the service that calls
+the model, so the rule follows the receiver to it: the import behind
+`@InjectModel(X.name)`, the `X` of an injected `Model<X>`, an imported
+binding, or a `mongoose.model(name, schema)` whose `new Schema(...)` is in the
+same file. It reads that module and every project module it imports (up to 250
+files, parsed with your configured parser) and reports only if one of them
+registers a write hook the call does not itself run.
+
+- `updateOne` runs `pre('updateOne')`, `findByIdAndUpdate` runs
+  `pre('findOneAndUpdate')`, `findByIdAndDelete` runs `pre('findOneAndDelete')`:
+  not bypassed. Every other write hook (`save`, `validate`, a different
+  method's) is skipped by the call.
+- A `find` or `count` hook is not a write hook.
+- `schema.plugin(...)`, or `schema.pre(event, fn)` with an event that is not a
+  literal, may install any hook: the call is reported.
+- A model that cannot be traced to a readable module (a function parameter, an
+  unresolved import, a graph past the cap) is reported, as before.
+
+**Remaining gap:** a hook registered where the model's import graph does not
+reach is not seen. `MongooseModule.forFeatureAsync({ useFactory })` in a Nest
+module file and a global `mongoose.plugin(...)` in bootstrap code import the
+schema, not the other way round. A model whose only hook lives there is not
+reported.
+
 ## Known False Negatives
 
 ### Dynamic Method Calls

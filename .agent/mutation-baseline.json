@@ -239,9 +239,9 @@
     "mongodb-security": {
       "rules": {
         "no-bypass-middleware": {
-          "score": 88.4,
-          "killed": 23,
-          "survived": 3,
+          "score": 100,
+          "killed": 68,
+          "survived": 0,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -281,11 +281,11 @@
           "timeout": 0
         },
         "no-unbounded-find": {
-          "score": 87.5,
-          "killed": 83,
-          "survived": 12,
+          "score": 95.6,
+          "killed": 196,
+          "survived": 9,
           "noCoverage": 0,
-          "timeout": 1
+          "timeout": 2
         },
         "no-unsafe-populate": {
           "score": 96.2,
