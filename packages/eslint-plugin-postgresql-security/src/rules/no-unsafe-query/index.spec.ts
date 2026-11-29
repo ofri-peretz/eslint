@@ -193,6 +193,97 @@ SELECT z."value" FROM "legacy_zset" z WHERE z."_key" = ANY($1::TEXT[])
             db.query(\`SELECT * FROM z ORDER BY z.score \${dir}\`);
           `,
         },
+        {
+          name: 'NodeBB: helper returns a local object whose where/suffix are constant fragments and $N placeholders',
+          code: `
+            module.sortedSetLexCount = async function (key, min, max) {
+              const q = buildLexQuery(key, min, max);
+              return await module.pool.query({
+                name: \`sortedSetLexCount\${q.suffix}\`,
+                text: \`SELECT COUNT(*) c FROM "legacy_zset" z WHERE \${q.where}\`,
+                values: q.values,
+              });
+            };
+            async function sortedSetLex(key, min, max, start, count) {
+              const q = buildLexQuery(key, min, max);
+              q.values.push(start);
+              return await module.pool.query({
+                name: \`sortedSetLex\${q.suffix}\`,
+                text: \`SELECT z."value" v FROM "legacy_zset" z WHERE \${q.where} LIMIT $\${q.values.length}::INTEGER\`,
+                values: q.values,
+              });
+            }
+            function buildLexQuery(key, min, max) {
+              const q = { suffix: '', where: \`o."_key" = $1::TEXT\`, values: [key] };
+              if (min !== '-') {
+                if (min.match(/^\\(/)) {
+                  q.values.push(min.slice(1));
+                  q.suffix += 'GT';
+                  q.where += \` AND z."value" > $\${q.values.length}::TEXT COLLATE "C"\`;
+                } else {
+                  q.values.push(min);
+                  q.suffix += 'GE';
+                  q.where += ' AND z."value" >= $' + q.values.length + '::TEXT';
+                }
+              }
+              return q;
+            }
+          `,
+        },
+        {
+          name: 'helper bound to a const arrow function',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            const build = () => ({ where: 'a = $1' });
+          `,
+        },
+        {
+          name: 'helper appends a logical fallback and a placeholder index to its own text',
+          code: `
+            const q = build(n);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(n) {
+              const q = { where: 'a = $1' };
+              q.where = q.where + ' AND b = $' + (n ? 1 : 2) + (q.where || ' z');
+              q.where += n ? q.where : ' y';
+              return q;
+            }
+          `,
+        },
+        {
+          name: 'helper counts its own values array in a placeholder',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: '', values: [] };
+              q.values.push(1);
+              q.where += 'a = $' + q.values.length;
+              return q;
+            }
+          `,
+        },
+        {
+          name: 'helper placeholder index is a number conversion',
+          code: `
+            const q = build(x);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(x) {
+              return { where: \`a = $\${Math.floor(x)}\` };
+            }
+          `,
+        },
+        {
+          name: 'helper returns an object literal directly, with a conditional of constants',
+          code: `
+            const q = clause(a);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function clause(a) {
+              return { where: a ? 'x = $1' : 'y = $1' };
+            }
+          `,
+        },
       ]),
       invalid: pg([
         {
@@ -308,6 +399,397 @@ SELECT z."value" FROM "legacy_zset" z WHERE z."_key" = ANY($1::TEXT[])
           code: `
             const dir = flag ? sortDir : 'ASC';
             db.query(\`SELECT * FROM z ORDER BY z.score \${dir}\`);
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper appends a parameter to the where fragment',
+          code: `
+            const q = build(req.query.c);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(cond) {
+              const q = { where: 'a = $1' };
+              q.where += \` AND \${cond}\`;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper property is built from a non-constant in the literal',
+          code: `
+            const q = build(req.query.c);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(cond) {
+              return { where: \`a = \${cond}\` };
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'exported helper: callers outside the file are unknown',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            export function build() {
+              return { where: 'a = $1' };
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper with a return that is not an object literal',
+          code: `
+            const q = build(flag);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(flag) {
+              if (flag) return other();
+              return { where: 'a = $1' };
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'caller overwrites the property with request data',
+          code: `
+            const q = build();
+            q.where = req.query.w;
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              return { where: 'a = $1' };
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'caller hands the result to another function that can change it',
+          code: `
+            const q = build();
+            tweak(q);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              return { where: 'a = $1' };
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'caller writes through a computed key',
+          code: `
+            const q = build();
+            q[field] = req.query.w;
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              return { where: 'a = $1' };
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper object spreads another object over the property',
+          code: `
+            const q = build(extra);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(extra) {
+              return { where: 'a = $1', ...extra };
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'caller appends to the property',
+          code: `
+            const q = build();
+            q.where += req.query.w;
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'caller subtracts from the property',
+          code: `
+            const q = build();
+            q.where -= 1;
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'caller increments the property',
+          code: `
+            const q = build();
+            q.where++;
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'caller deletes the property',
+          code: `
+            const q = build();
+            delete q.where;
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper property assigned with an operator that is not a concatenation',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: 'a' };
+              q.where *= 2;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper returns a parameter',
+          code: `
+            const q = build(x);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(x) { return x; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper returns an object bound to a call',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { const q = make(); return q; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper returns an object bound outside itself',
+          code: `
+            const q = build();
+            const o = { where: 'a' };
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return o; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper object does not define the property',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { other: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper property is a getter',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { get where() { return req.query.w; } }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper with no return',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { log(); }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'async helper',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            async function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'generator helper',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function* build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'export default helper',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            export default function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'exported const arrow helper',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            export const build = () => ({ where: 'a' });
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'result bound to a call that is not a plain function name',
+          code: `
+            const q = db.build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'result of a call that is not a function in this file',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'result object is reassigned',
+          code: `
+            let q = build();
+            q = other();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'result aliased',
+          code: `
+            const q = build();
+            const r = q;
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'computed property read of the result',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q[col]}\`);
+            function build() { return { where: 'a' }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text uses a non-concatenation operator',
+          code: `
+            const q = build(a);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(a) { return { where: a == 1 } ; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text reads another member of an object literal',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() { return { where: other.sql }; }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text reads a different member of its own object',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: 'a', tail: x };
+              q.where += q.tail;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text uses the length of something that is not its own array',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: 'a', values: [] };
+              q.where += '$' + other.values.length;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text uses the length of its own non-array',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: 'a', values: x };
+              q.where += '$' + q.values.length;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text uses the length of a computed member',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: 'a', values: [] };
+              q.where += '$' + q[i].length;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text uses the length of an array another write replaces',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: 'a', values: [] };
+              q.values = x;
+              q.where += '$' + q.values.length;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'helper text uses the length of a call result',
+          code: `
+            const q = build();
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build() {
+              const q = { where: 'a' };
+              q.where += '$' + f().length;
+              return q;
+            }
+          `,
+          errors: [{ messageId: 'unsafeTemplateLiteral' }],
+        },
+        {
+          name: 'placeholder index is not a number',
+          code: `
+            const q = build(req.query.n);
+            db.query(\`SELECT * FROM t WHERE \${q.where}\`);
+            function build(n) {
+              return { where: 'a = $' + n };
+            }
           `,
           errors: [{ messageId: 'unsafeTemplateLiteral' }],
         },
