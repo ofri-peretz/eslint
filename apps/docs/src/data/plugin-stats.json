@@ -61,7 +61,7 @@
       "rules": 13,
       "description": "ESLint Postgres security rules for the pg PostgreSQL driver — detects SQL injection, unreleased clients, floating queries, unsafe search_path, and insecure SSL",
       "category": "security",
-      "version": "3.0.7",
+      "version": "3.0.8",
       "published": true
     },
     {
@@ -69,7 +69,7 @@
       "rules": 8,
       "description": "ESLint gRPC security rules — catches server reflection registered with no guard, a caller identity read from client-settable metadata, message size limits removed, caught errors sent to the client, plaintext transport that is exposed or carries secrets, credentials written to logs, and calls with no deadline",
       "category": "security",
-      "version": "0.0.0",
+      "version": "0.5.0",
       "published": true
     },
     {
