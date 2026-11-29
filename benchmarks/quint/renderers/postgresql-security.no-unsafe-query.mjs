@@ -69,6 +69,13 @@ export function render(c) {
     [pre, v] = [`  let v = '';\n  v = ${expr};\n`, 'v'];
   if (c.binding === 'ViaHelper')
     [pre, v] = [`  const pick = () => ${expr};\n`, 'pick()'];
+  if (c.binding === 'ViaCond')
+    [pre, v] = [`  const v = name ? ${expr} : '';\n`, 'v'];
+  if (c.binding === 'ViaGuard')
+    [pre, v] = [
+      `  const v = ${expr};\n  if (!['a', 'b'].includes(v)) throw new Error('bad');\n`,
+      'v',
+    ];
   const q =
     c.position === 'Concat'
       ? `'SELECT * FROM users WHERE c = ' + ${v}`
