@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1676,
+  "releaseCount": 1678,
   "packageCount": 68,
-  "entryCount": 3612,
+  "entryCount": 3614,
   "oldestYear": 2024,
   "releases": [
     {
@@ -34510,6 +34510,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-mongodb-security",
+      "short": "eslint-plugin-mongodb-security",
+      "version": "10.1.5",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "two adoption-scan false-positive classes, read from the schema module and the filter",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -34805,6 +34820,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-mongodb-security",
+      "short": "oxlint-plugin-mongodb-security",
+      "version": "10.1.5",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mongodb-security@10.1.5`",
           "pr": null
         }
       ]
