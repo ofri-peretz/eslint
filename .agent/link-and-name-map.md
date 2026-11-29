@@ -42,7 +42,7 @@ rule id an adopter copies out of a preset names the plugin key they register.
 | `eslint-plugin-mcp-sdk-security` | 2.1.6 | `mcp-sdk-security/` | — | `plugin-mcp-sdk-security` | security | `mcp` | ✅ | ✅ | ✅ |
 | `eslint-plugin-modernization` | 4.0.6 | `modernization/` | — | `plugin-modernization` | quality | `—` | ✅ | ✅ | ✅ |
 | `eslint-plugin-modularity` | 3.0.5 | `modularity/` | — | `plugin-modularity` | quality | `—` | ✅ | ✅ | ✅ |
-| `eslint-plugin-mongodb-security` | 10.1.4 | `mongodb-security/` | — | `plugin-mongodb-security` | security | `mongodb` | ✅ | ✅ | ✅ |
+| `eslint-plugin-mongodb-security` | 10.1.5 | `mongodb-security/` | — | `plugin-mongodb-security` | security | `mongodb` | ✅ | ✅ | ✅ |
 | `eslint-plugin-mysql-security` | 2.0.5 | `mysql-security/` | — | `plugin-mysql-security` | security | `mysql` | ✅ | ✅ | ✅ |
 | `eslint-plugin-nestjs-security` | 4.3.3 | `nestjs-security/` | — | `plugin-nestjs-security` | security | `nestjs` | ✅ | ✅ | ✅ |
 | `eslint-plugin-node-security` | 6.3.9 | `node-security/` | — | `plugin-node-security` | security | `node` | ✅ | ✅ | ✅ |
