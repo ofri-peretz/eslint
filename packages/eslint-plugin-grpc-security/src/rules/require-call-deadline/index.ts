@@ -65,6 +65,15 @@ function isChannelCredentials(
   );
 }
 
+/** `deadline: undefined | null | void 0` is present but sets no deadline: gRPC ignores it. */
+function setsNoDeadline(node: TSESTree.Node): boolean {
+  return (
+    (node.type === 'Identifier' && node.name === 'undefined') ||
+    (node.type === 'Literal' && node.value === null) ||
+    (node.type === 'UnaryExpression' && node.operator === 'void')
+  );
+}
+
 function classify(arg: TSESTree.Node, sourceCode: SourceCode): ArgKind {
   const value = followConst(arg, sourceCode);
   if (isFunction(value)) return 'callback';
@@ -72,7 +81,9 @@ function classify(arg: TSESTree.Node, sourceCode: SourceCode): ArgKind {
   if (value.type === 'ObjectExpression') {
     const read = readObjectProperty(value, 'deadline', sourceCode);
     // A spread the file cannot read may carry the deadline.
-    if (read.kind === 'value') return 'deadline';
+    if (read.kind === 'value') {
+      return setsNoDeadline(read.node) ? 'value' : 'deadline';
+    }
     return value.properties.some((p) => p.type === 'SpreadElement')
       ? 'unknown'
       : 'value';

@@ -79,6 +79,21 @@ ruleTester.run('require-call-deadline', requireCallDeadline, {
   ],
   invalid: [
     {
+      name: 'a deadline key set to undefined sets no deadline',
+      code: `${CLIENT}\nclient.Get({ id: 1 }, { deadline: undefined }, (err, res) => {});`,
+      errors: ERR,
+    },
+    {
+      name: 'a deadline key set to null sets no deadline',
+      code: `${CLIENT}\nclient.Get({ id: 1 }, { deadline: null }, (err, res) => {});`,
+      errors: ERR,
+    },
+    {
+      name: 'a deadline key set to void 0 sets no deadline',
+      code: `${CLIENT}\nclient.Get({ id: 1 }, { deadline: void 0 }, (err, res) => {});`,
+      errors: ERR,
+    },
+    {
       name: 'a unary call with only a callback',
       code: `${CLIENT}\nclient.Get({ id: 1 }, (err, res) => {});`,
       errors: ERR,
