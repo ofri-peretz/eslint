@@ -92,7 +92,7 @@ withCanonicalDocsUrls('plugin-mongodb-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-mongodb-security',
-    version: '10.1.4',
+    version: '10.1.5',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
