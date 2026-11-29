@@ -16,6 +16,7 @@ import {
   formatLLMMessage,
   MessageIcons,
   isTestFilePath,
+  objectKeyName,
   propertyName,
 } from '@interlace/eslint-devkit';
 import { analyzeMongoScope } from '../../utils/receiver';
@@ -31,6 +32,61 @@ type RuleOptions = [Options?];
 // not be flagged here. The CWE-400 concern is unbounded multi-doc reads, which
 // is `find()` only.
 const FIND_METHODS = new Set(['find']);
+
+/**
+ * Cursor methods that read a result set one document, or one batch, at a time.
+ * A scan consumed this way holds a batch in memory, not the collection, so the
+ * missing `limit()` is not the CWE-400 shape: `.cursor()`/`.stream()`/
+ * `.eachAsync()` on a Mongoose query, `.forEach()`/`.next()`/`.hasNext()` on
+ * the driver's cursor.
+ */
+const STREAMING_METHODS = new Set([
+  'cursor',
+  'stream',
+  'eachAsync',
+  'forEach',
+  'next',
+  'hasNext',
+]);
+
+/** `_id`, however the key is spelled. */
+function isIdKey(property: TSESTree.Property): boolean {
+  return objectKeyName(property) === '_id';
+}
+
+/**
+ * Is the result set bounded by the filter itself? `_id` is unique, so
+ * `{ _id: id }` matches at most one document and `{ _id: { $in: ids } }` at
+ * most `ids.length`; every other key of the same object only narrows that. A
+ * list of ids is already in memory, so reading it back is not unbounded.
+ *
+ * `$ne`, `$gt`, `$nin`, `$exists` and the like on `_id` bound nothing, and a
+ * spread after the `_id` key can overwrite it, so neither counts.
+ */
+function isBoundedById(filter: TSESTree.Node | undefined): boolean {
+  if (filter?.type !== AST_NODE_TYPES.ObjectExpression) return false;
+  const properties = filter.properties;
+  const at = properties.findIndex(
+    (p) => p.type === AST_NODE_TYPES.Property && isIdKey(p),
+  );
+  if (at === -1) return false;
+  if (
+    properties
+      .slice(at + 1)
+      .some((p) => p.type === AST_NODE_TYPES.SpreadElement)
+  ) {
+    return false;
+  }
+  const id = properties[at] as TSESTree.Property;
+  if (id.value.type !== AST_NODE_TYPES.ObjectExpression) return true;
+  const operators = id.value.properties;
+  return (
+    operators.length === 1 &&
+    operators[0].type === AST_NODE_TYPES.Property &&
+    (objectKeyName(operators[0]) === '$in' ||
+      objectKeyName(operators[0]) === '$eq')
+  );
+}
 
 export const noUnboundedFind = createRule<RuleOptions, MessageIds>({
   name: 'no-unbounded-find',
@@ -112,6 +168,8 @@ export const noUnboundedFind = createRule<RuleOptions, MessageIds>({
           return;
         }
 
+        if (isBoundedById(node.arguments[0])) return;
+
         // Walk the full chain: find().a().b().limit() — accept .limit() at
         // any depth. Earlier versions only checked parent/grandparent, which
         // missed long chains like `.select(...).limit(100).toArray()`.
@@ -119,7 +177,8 @@ export const noUnboundedFind = createRule<RuleOptions, MessageIds>({
         while (cursor) {
           if (
             cursor.type === AST_NODE_TYPES.MemberExpression &&
-            propertyName(cursor) === 'limit'
+            (propertyName(cursor) === 'limit' ||
+              STREAMING_METHODS.has(propertyName(cursor) ?? ''))
           )
             return;
           if (
@@ -147,6 +206,24 @@ export const noUnboundedFind = createRule<RuleOptions, MessageIds>({
             continue;
           }
           break;
+        }
+
+        // `for await (const doc of Model.find(q).lean())` iterates a cursor.
+        let outer: TSESTree.Node = node;
+        while (
+          (outer.parent?.type === AST_NODE_TYPES.MemberExpression &&
+            outer.parent.object === outer) ||
+          (outer.parent?.type === AST_NODE_TYPES.CallExpression &&
+            outer.parent.callee === outer)
+        ) {
+          outer = outer.parent;
+        }
+        if (
+          outer.parent?.type === AST_NODE_TYPES.ForOfStatement &&
+          outer.parent.await &&
+          outer.parent.right === outer
+        ) {
+          return;
         }
 
         // `{ limit: N }` in the options object: the 2nd argument for the

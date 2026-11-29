@@ -20,6 +20,13 @@ import {
 } from '@interlace/eslint-devkit';
 import { analyzeMongoScope } from '../../utils/receiver';
 import {
+  hooksInFile,
+  hooksReachableFrom,
+  modelOrigin,
+  resolveSpecifier,
+  type HookFacts,
+} from '../../utils/schema-hooks';
+import {
   fileUsesMongoose,
   isNativeCollectionHandle,
 } from '../../utils/mongo-evidence';
@@ -43,6 +50,57 @@ const BYPASS_METHODS = new Set([
   'insertMany',
   'bulkWrite',
 ]);
+
+/**
+ * The middleware event each method runs. `findByIdAndUpdate` runs the
+ * `findOneAndUpdate` hook; `bulkWrite` and the rest run only their own.
+ */
+const TRIGGERS: Readonly<Record<string, string>> = {
+  updateOne: 'updateOne',
+  updateMany: 'updateMany',
+  deleteOne: 'deleteOne',
+  deleteMany: 'deleteMany',
+  findOneAndUpdate: 'findOneAndUpdate',
+  findByIdAndUpdate: 'findOneAndUpdate',
+  findOneAndDelete: 'findOneAndDelete',
+  findByIdAndDelete: 'findOneAndDelete',
+  findOneAndReplace: 'findOneAndReplace',
+  insertMany: 'insertMany',
+  bulkWrite: 'bulkWrite',
+};
+
+/**
+ * The events a write can be guarded by. A `find` or `count` hook is not
+ * something an update "bypasses": it never ran on a write.
+ */
+const WRITE_EVENTS: ReadonlySet<string> = new Set([
+  'save',
+  'validate',
+  'remove',
+  'updateOne',
+  'updateMany',
+  'deleteOne',
+  'deleteMany',
+  'findOneAndUpdate',
+  'findOneAndDelete',
+  'findOneAndReplace',
+  'replaceOne',
+  'insertMany',
+  'bulkWrite',
+]);
+
+/**
+ * Does `method` skip a write hook the model registers? The hook it triggers
+ * itself is not skipped, so `findByIdAndDelete` on a model whose only hook is
+ * `pre('findOneAndDelete')` bypasses nothing.
+ */
+function skipsAHook(method: string, hooks: HookFacts): boolean {
+  if (hooks.opaque) return true;
+  for (const event of hooks.events) {
+    if (WRITE_EVENTS.has(event) && event !== TRIGGERS[method]) return true;
+  }
+  return false;
+}
 
 export const noBypassMiddleware = createRule<RuleOptions, MessageIds>({
   name: 'no-bypass-middleware',
@@ -79,6 +137,30 @@ export const noBypassMiddleware = createRule<RuleOptions, MessageIds>({
   defaultOptions: [{ allowInTests: true }],
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     let mongo: ReturnType<typeof analyzeMongoScope>;
+    // Hooks per imported specifier, for this file: a service calls a dozen
+    // methods on one model and the module graph is read once.
+    let hooksBySpecifier: Map<string, HookFacts | null>;
+
+    /**
+     * Hooks the receiver's model can have, or `null` when the model cannot be
+     * traced to code this file can read (the rule then keeps reporting).
+     */
+    const hooksOf = (receiver: TSESTree.Node): HookFacts | null => {
+      const program = context.sourceCode.ast;
+      const origin = modelOrigin(receiver, program);
+      if (origin === null) return null;
+      if (origin.kind === 'file') return hooksInFile(program);
+      if (hooksBySpecifier.has(origin.specifier)) {
+        return hooksBySpecifier.get(origin.specifier) as HookFacts | null;
+      }
+      const resolved = resolveSpecifier(origin.specifier, context.filename);
+      const facts =
+        resolved === null
+          ? null
+          : hooksReachableFrom(resolved, context.languageOptions?.parser);
+      hooksBySpecifier.set(origin.specifier, facts);
+      return facts;
+    };
 
     return {
       before() {
@@ -100,6 +182,7 @@ export const noBypassMiddleware = createRule<RuleOptions, MessageIds>({
         }
 
         mongo = analyzeMongoScope(context.sourceCode.ast);
+        hooksBySpecifier = new Map();
         return true;
       },
       CallExpression(node: TSESTree.CallExpression) {
@@ -122,6 +205,11 @@ export const noBypassMiddleware = createRule<RuleOptions, MessageIds>({
           // own collection, even in a file that also uses Mongoose models:
           // there is no middleware on that object to bypass.
           if (isNativeCollectionHandle(node.callee.object)) return;
+          // A model whose schema module is readable and registers no hook this
+          // method skips has no middleware to bypass. The hook lives in the
+          // schema module, not in the service that calls the model.
+          const hooks = hooksOf(node.callee.object);
+          if (hooks !== null && !skipsAHook(methodName, hooks)) return;
           context.report({
             node,
             messageId: 'bypassMiddleware',
