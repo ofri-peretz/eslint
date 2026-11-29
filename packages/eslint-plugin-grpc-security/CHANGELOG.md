@@ -5,6 +5,36 @@ All notable changes to `eslint-plugin-grpc-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.0
+
+### Major Changes
+
+- **💥 Breaking** — 1.0.0, the rule set and its options are stable
+
+  No rule or option changes from 0.5.0. From 1.0.0, renaming or removing a rule, moving a rule into `recommended`, or changing an option's default is a major release. The eight rules are `no-credential-metadata-logging`, `no-error-detail-leak`, `no-identity-from-metadata`, `no-insecure-channel-credentials`, `no-insecure-server-credentials`, `no-unbounded-message-size`, `no-unguarded-reflection` and `require-call-deadline`.
+
+  ## Migration
+
+  Nothing to change: the rules, options and configs are the same as 0.5.0. Bump the range.
+
+  ```diff
+  - "eslint-plugin-grpc-security": "^0.5.0"
+  + "eslint-plugin-grpc-security": "^1.0.0"
+  ```
+
+### Patch Changes
+
+- **🐛 Fix** — stop `no-identity-from-metadata` from crashing on an ambient `declare function`
+
+  The rule's value-following helper, `functionOf`, resolved a `FunctionName` scope definition
+  straight into a `FunctionNode` without checking that the node actually had a body. A TypeScript
+  ambient signature (`declare function f(...): T;`) is also a `FunctionName` definition, but its
+  AST node has no `body` — following it into `returnsOf` read `.type` off `undefined` and crashed
+  the linter instead of reporting nothing.
+
+  `functionOf` now validates the node with the existing `isFunction` guard before returning it, the
+  same check already applied to the sibling `Variable`-definition branch.
+
 ## 0.5.0
 
 ### Minor Changes
