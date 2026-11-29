@@ -55,6 +55,9 @@ jobs:
     timeout-minutes: 330 # under the 360 ceiling, with room to upload
     strategy:
       fail-fast: false # one unreachable repo must not lose the other 19 shards
+      # The account's concurrent-job limit is shared with every repo's PR CI; 20 at once
+      # queued all of interlace's PR runs on 2026-11-29. Six leaves the rest free.
+      max-parallel: 6
       matrix:
         shard:
           [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
