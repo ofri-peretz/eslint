@@ -7,7 +7,7 @@ module postgresql_security_no_unsafe_query {
   type Source = Literal | NumberConst | ReqBody | Param | EnvVar
   type Transform = NoTransform | Trim | Join | ToNumber | ParseInt | EscapeLiteral | FormatL | StringCall
   type Position = Interp | Concat | PlaceholderIndex
-  type Binding = Inline | ViaConst | ViaLet | ViaHelper
+  type Binding = Inline | ViaConst | ViaLet | ViaHelper | ViaCond | ViaGuard
   type Sink = PoolQuery | ClientQuery | PgpAny | SqlUnsafe
 
   var source: Source
@@ -39,8 +39,12 @@ module postgresql_security_no_unsafe_query {
       | _ => match s { | NumberConst => true | _ => false }
     }
 
-  pure def shouldReport(s: Source, t: Transform, p: Position): bool =
-    match p {
+  // `ViaCond` is `cond ? value : ''`: a conditional yields one of its branches,
+  // so it is exactly as safe as the value. `ViaGuard` is `if (!ALLOWED.includes(v))
+  // throw …` before the query: whatever the value was, only a fixed allowed
+  // constant gets past the check.
+  pure def shouldReport(s: Source, t: Transform, p: Position, b: Binding): bool =
+    if (b == ViaGuard) false else match p {
       // `$${x}` is safe when x is numeric (a real placeholder) or static/escaped
       // (then it is merely malformed SQL, not injection).
       | PlaceholderIndex => not(placeholderSafe(s, t) or staticSafe(s, t))
@@ -51,11 +55,11 @@ module postgresql_security_no_unsafe_query {
     nondet s = Set(Literal, NumberConst, ReqBody, Param, EnvVar).oneOf()
     nondet t = Set(NoTransform, Trim, Join, ToNumber, ParseInt, EscapeLiteral, FormatL, StringCall).oneOf()
     nondet p = Set(Interp, Concat, PlaceholderIndex).oneOf()
-    nondet b = Set(Inline, ViaConst, ViaLet, ViaHelper).oneOf()
+    nondet b = Set(Inline, ViaConst, ViaLet, ViaHelper, ViaCond, ViaGuard).oneOf()
     nondet k = Set(PoolQuery, ClientQuery, PgpAny, SqlUnsafe).oneOf()
     all {
       source' = s, transform' = t, position' = p, binding' = b, sink' = k,
-      expected' = shouldReport(s, t, p),
+      expected' = shouldReport(s, t, p, b),
     }
   }
 

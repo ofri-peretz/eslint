@@ -1023,8 +1023,9 @@ function isConstantMember(
   scope: TSESLint.Scope.Scope,
 ): boolean {
   const key = propertyName(node);
-  if (key === null || node.object.type !== AST_NODE_TYPES.Identifier)
-    return false;
+  if (key === null) return false;
+  if (isTableEntryMember(node.object, key, scope)) return true;
+  if (node.object.type !== AST_NODE_TYPES.Identifier) return false;
   const variable = resolveVariable(node.object.name, scope);
   if (variable === null) return false;
 
@@ -1117,6 +1118,9 @@ function isRawValue(
   if (part.type === AST_NODE_TYPES.Identifier) {
     const variable = resolveVariable(part.name, scope);
     if (variable !== null && variable === self) return false;
+    // `if (!ALLOWED.includes(sortBy)) throw …;` earlier in the same function
+    // leaves `sortBy` one of the allowed constants.
+    if (variable !== null && isAllowlisted(part, variable, scope)) return false;
     // A local binding — `const` or a `let` written several times — is as safe
     // as every value it can hold: `let v = ''; v = format('%L', x);`.
     if (variable === null || depth >= MAX_VALUE_HOPS) return true;
@@ -1124,7 +1128,301 @@ function isRawValue(
     if (values === null || values.length === 0) return true;
     return values.some((w) => isRawValue(w, scope, variable, depth + 1));
   }
+  // `cond ? 'WHERE …' : ''` and `a || ''` yield one of their branches (the
+  // test never reaches the text), so they are as safe as the worst branch.
+  if (part.type === AST_NODE_TYPES.ConditionalExpression) {
+    return (
+      isRawValue(part.consequent, scope, self, depth + 1) ||
+      isRawValue(part.alternate, scope, self, depth + 1)
+    );
+  }
+  if (part.type === AST_NODE_TYPES.LogicalExpression) {
+    return (
+      isRawValue(part.left, scope, self, depth + 1) ||
+      isRawValue(part.right, scope, self, depth + 1)
+    );
+  }
   return true;
+}
+
+/** The statements a node holds as a list, in order. */
+function statementList(node: TSESTree.Node): TSESTree.Node[] | null {
+  switch (node.type) {
+    case AST_NODE_TYPES.BlockStatement:
+    case AST_NODE_TYPES.Program:
+    case AST_NODE_TYPES.StaticBlock:
+      return node.body;
+    case AST_NODE_TYPES.SwitchCase:
+      return node.consequent;
+    default:
+      return null;
+  }
+}
+
+/** Does this statement always leave the statement list it sits in? */
+function exits(node: TSESTree.Node): boolean {
+  switch (node.type) {
+    case AST_NODE_TYPES.ThrowStatement:
+    case AST_NODE_TYPES.ReturnStatement:
+    case AST_NODE_TYPES.ContinueStatement:
+    case AST_NODE_TYPES.BreakStatement:
+      return true;
+    case AST_NODE_TYPES.BlockStatement:
+      return node.body.some(exits);
+    default:
+      return false;
+  }
+}
+
+const READ_ONLY_LIST_METHODS = new Set([
+  'includes',
+  'has',
+  'indexOf',
+  'join',
+  'length',
+]);
+
+/**
+ * Is `receiver.<method>(x)` a membership test in a list of fixed values — an
+ * inline array, or a `const` array / `new Set([...])` of fixed values that
+ * nothing mutates or hands away?
+ */
+function isFixedAllowlist(
+  receiver: TSESTree.Node,
+  method: string,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  const fixedElements = (
+    list: TSESTree.Node | undefined,
+    s: TSESLint.Scope.Scope,
+  ): boolean =>
+    list !== undefined &&
+    unwrapTypeSyntax(list).type === AST_NODE_TYPES.ArrayExpression &&
+    (unwrapTypeSyntax(list) as TSESTree.ArrayExpression).elements.every(
+      (e) =>
+        e !== null &&
+        e.type !== AST_NODE_TYPES.SpreadElement &&
+        isStaticExpression({ node: e, scope: s }),
+    );
+  const target = unwrapTypeSyntax(receiver);
+  if (target.type === AST_NODE_TYPES.ArrayExpression) {
+    return method === 'includes' && fixedElements(target, scope);
+  }
+  if (target.type !== AST_NODE_TYPES.Identifier) return false;
+  const variable = resolveVariable(target.name, scope);
+  const def = variable?.defs[0];
+  if (
+    variable === null ||
+    def?.type !== 'Variable' ||
+    (def.parent as TSESTree.VariableDeclaration).kind !== 'const'
+  ) {
+    return false;
+  }
+  const init = unwrapTypeSyntax(singleInit(variable));
+  let fixed = false;
+  if (init?.type === AST_NODE_TYPES.ArrayExpression) {
+    fixed = method === 'includes' && fixedElements(init, variable.scope);
+  } else if (
+    init?.type === AST_NODE_TYPES.NewExpression &&
+    init.callee.type === AST_NODE_TYPES.Identifier &&
+    init.callee.name === 'Set' &&
+    isGlobal('Set', variable.scope)
+  ) {
+    fixed =
+      method === 'has' && fixedElements(init.arguments[0], variable.scope);
+  }
+  return (
+    fixed &&
+    variable.references.every((ref) => {
+      if (ref.isWrite()) return true;
+      const member = ref.identifier.parent;
+      return (
+        member?.type === AST_NODE_TYPES.MemberExpression &&
+        member.object === ref.identifier &&
+        READ_ONLY_LIST_METHODS.has(propertyName(member) ?? '')
+      );
+    })
+  );
+}
+
+/**
+ * Is this `if (!ALLOWED.includes(x)) <exit or reset>` a statement after which
+ * `x` can only be one of the allowed constants?
+ *
+ * The consequent must leave the list (`throw`, `return`, `continue`, `break`)
+ * or reset `x` to a fixed value, there is no `else`, and no write to `x`
+ * follows the check outside that consequent or reaches it from a closure.
+ */
+function guardsVariable(
+  statement: TSESTree.Node,
+  variable: TSESLint.Scope.Variable,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  if (statement.type !== AST_NODE_TYPES.IfStatement || statement.alternate)
+    return false;
+  const { test, consequent } = statement;
+  if (test.type !== AST_NODE_TYPES.UnaryExpression || test.operator !== '!')
+    return false;
+  const call = test.argument;
+  if (
+    call.type !== AST_NODE_TYPES.CallExpression ||
+    call.callee.type !== AST_NODE_TYPES.MemberExpression ||
+    call.arguments.length !== 1
+  ) {
+    return false;
+  }
+  const subject = call.arguments[0]!;
+  const method = propertyName(call.callee);
+  if (
+    method === null ||
+    subject.type !== AST_NODE_TYPES.Identifier ||
+    !variable.references.some((ref) => ref.identifier === subject) ||
+    !isFixedAllowlist(call.callee.object, method, scope)
+  ) {
+    return false;
+  }
+  const isReset = (node: TSESTree.Node): boolean => {
+    if (node.type !== AST_NODE_TYPES.ExpressionStatement) return false;
+    const e = node.expression;
+    return (
+      e.type === AST_NODE_TYPES.AssignmentExpression &&
+      e.operator === '=' &&
+      variable.references.some((ref) => ref.identifier === e.left) &&
+      isStaticExpression({ node: e.right, scope })
+    );
+  };
+  const resets =
+    consequent.type === AST_NODE_TYPES.BlockStatement
+      ? consequent.body.length > 0 && consequent.body.every(isReset)
+      : isReset(consequent);
+  if (!exits(consequent) && !resets) return false;
+  return variable.references.every((ref) => {
+    if (!ref.isWrite()) return true;
+    if (ref.from.variableScope !== variable.scope.variableScope) return false;
+    const at = ref.identifier.range[0];
+    return (
+      at < statement.range[0] ||
+      (at >= consequent.range[0] && at < consequent.range[1])
+    );
+  });
+}
+
+/**
+ * Does an allowlist check earlier in the same function guard this use of
+ * `variable`? Only the statement lists the use is nested in are searched, and
+ * never past a function boundary.
+ */
+function isAllowlisted(
+  use: TSESTree.Identifier,
+  variable: TSESLint.Scope.Variable,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  for (let node: TSESTree.Node = use; node.parent; node = node.parent) {
+    const parent: TSESTree.Node = node.parent;
+    if (
+      parent.type === AST_NODE_TYPES.FunctionDeclaration ||
+      parent.type === AST_NODE_TYPES.FunctionExpression ||
+      parent.type === AST_NODE_TYPES.ArrowFunctionExpression
+    ) {
+      return false;
+    }
+    const list = statementList(parent);
+    if (list === null) continue;
+    const before = list.slice(0, list.indexOf(node));
+    if (before.some((s) => guardsVariable(s, variable, scope))) return true;
+  }
+  return false;
+}
+
+/** Is this read of a container the head of a write — `T[k].x = …`, `T.a.b++`? */
+function mutatesDeep(id: TSESTree.Identifier): boolean {
+  let node: TSESTree.Node = id;
+  while (
+    node.parent?.type === AST_NODE_TYPES.MemberExpression &&
+    node.parent.object === node
+  ) {
+    node = node.parent;
+  }
+  const parent = node.parent;
+  return (
+    (parent?.type === AST_NODE_TYPES.AssignmentExpression &&
+      parent.left === node) ||
+    parent?.type === AST_NODE_TYPES.UpdateExpression ||
+    (parent?.type === AST_NODE_TYPES.UnaryExpression &&
+      parent.operator === 'delete')
+  );
+}
+
+/**
+ * Is `node.<key>` a fixed member of an entry picked out of a `const` table of
+ * object literals — `const filter = FILTERS[k]; filter.sql`, or
+ * `FILTERS[k].sql` — where every entry has a fixed `key`?
+ */
+function isTableEntryMember(
+  node: TSESTree.Node,
+  key: string,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  let entry = unwrapTypeSyntax(node);
+  if (entry.type === AST_NODE_TYPES.Identifier) {
+    const alias = resolveVariable(entry.name, scope);
+    const init = unwrapTypeSyntax(singleInit(alias));
+    if (alias === null || init === null) return false;
+    // The picked entry is shared with the table: writing through it counts.
+    if (
+      alias.references.some(
+        (ref) =>
+          !ref.isWrite() &&
+          (changesOrEscapes(ref.identifier as TSESTree.Identifier) ||
+            mutatesDeep(ref.identifier as TSESTree.Identifier)),
+      )
+    ) {
+      return false;
+    }
+    entry = init;
+  }
+  if (
+    entry.type !== AST_NODE_TYPES.MemberExpression ||
+    !entry.computed ||
+    entry.object.type !== AST_NODE_TYPES.Identifier
+  ) {
+    return false;
+  }
+  const table = resolveVariable(entry.object.name, scope);
+  const def = table?.defs[0];
+  if (
+    table === null ||
+    def?.type !== 'Variable' ||
+    (def.parent as TSESTree.VariableDeclaration).kind !== 'const'
+  ) {
+    return false;
+  }
+  const init = unwrapTypeSyntax(singleInit(table));
+  if (init?.type !== AST_NODE_TYPES.ObjectExpression) return false;
+  const fixedEntries =
+    init.properties.length > 0 &&
+    init.properties.every((p) => {
+      if (p.type !== AST_NODE_TYPES.Property) return false;
+      const value = unwrapTypeSyntax(p.value);
+      if (value.type !== AST_NODE_TYPES.ObjectExpression) return false;
+      const member = value.properties.find(
+        (m): m is TSESTree.Property =>
+          m.type === AST_NODE_TYPES.Property && objectKeyName(m) === key,
+      );
+      return (
+        member !== undefined &&
+        isStaticExpression({ node: member.value, scope: table.scope })
+      );
+    });
+  return (
+    fixedEntries &&
+    !table.references.some(
+      (ref) =>
+        !ref.isWrite() &&
+        (changesOrEscapes(ref.identifier as TSESTree.Identifier) ||
+          mutatesDeep(ref.identifier as TSESTree.Identifier)),
+    )
+  );
 }
 
 /**
