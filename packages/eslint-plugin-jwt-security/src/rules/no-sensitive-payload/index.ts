@@ -30,7 +30,11 @@ import {
 } from '../../utils';
 import type { ResolvedObject } from '../../utils';
 import { mayCarryField } from '../../utils/type-info';
-import { findVariable, resolveTerminal } from '../../utils/value-flow';
+import {
+  findVariable,
+  resolveTerminal,
+  thisMethodReturn,
+} from '../../utils/value-flow';
 import type { NoSensitivePayloadOptions } from '../../types';
 
 type MessageIds = 'sensitivePayloadField' | 'wholeRecordSpread';
@@ -151,6 +155,29 @@ export const noSensitivePayload = createRule<RuleOptions, MessageIds>({
       );
     };
 
+    /**
+     * Whether a spread copies a record this file builds from an object
+     * literal: `this.m()` where `m` is a method of the same class whose only
+     * `return` is a literal with every key visible. The keys ARE the fields
+     * the token gets, so the spread is no more opaque than writing them out;
+     * a sensitive key among them is reported at the spread like any other.
+     */
+    const isSameClassLiteral = (spread: TSESTree.SpreadElement): boolean => {
+      const source = resolveTerminal(spread.argument, sourceCode);
+      if (source.type !== AST_NODE_TYPES.CallExpression) return false;
+      const returned = thisMethodReturn(source);
+      const record =
+        returned === null ? null : resolveObject(returned, sourceCode);
+      return (
+        record !== null &&
+        !record.opaque &&
+        record.properties.every((prop) => {
+          const key = objectKeyName(prop);
+          return key !== null && !allSensitiveFields.has(key.toLowerCase());
+        })
+      );
+    };
+
     return {
       before() {
         const options = context.options[0] ?? {};
@@ -196,6 +223,7 @@ export const noSensitivePayload = createRule<RuleOptions, MessageIds>({
         for (const spread of payload.opaqueSpreads) {
           if (
             !isAuthorizationParams(spread, payload) &&
+            !isSameClassLiteral(spread) &&
             mayCarryField(spread.argument, sourceCode, allSensitiveFields)
           ) {
             context.report({ node: spread, messageId: 'wholeRecordSpread' });
