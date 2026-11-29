@@ -10,6 +10,8 @@ cases:
 
 # Intent — an MCP OAuth client never opens an unchecked authorization URL
 
+**Status:** review · **Opened:** 2026-11-29 · **Owner:** @ofri-peretz
+
 ## What is wanted
 
 `mcp-sdk-security/no-unchecked-authorization-url` reports an
