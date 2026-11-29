@@ -1,0 +1,55 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Gate protection (triggerlist protect)
+
+# A PR that edits a gate file (the `gates` the base branch's .sdlc/checklist.yaml lists: lock
+# tests, lefthook.yml, REVIEW.md, the checklist, the review workflow) together with the code those
+# gates judge can loosen a gate and pass it in one change. The hookset pre-push preset runs
+# `npm run hook:triggerlist` locally; this is the copy a push without hooks cannot skip.
+# Observe mode: a flagged PR gets a warning and a summary, never a red check. Moving to
+# `--enforce` takes a decision read from the warnings this job leaves (burgee's triggerlist
+# intent, the same job burgee runs since burgee#1897).
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+concurrency:
+  group: triggerlist-protect-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  protect:
+    name: triggerlist protect
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      # Full history: protect diffs the base commit against the PR's merge commit.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      # triggerlist needs Node 22.13+. The published CLI is enough: no npm ci.
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version: 24
+
+      - name: Protect the gates
+        shell: bash
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -o pipefail
+          npx --yes triggerlist@1 protect "$BASE_SHA" 2>&1 | tee "$RUNNER_TEMP/protect.log"
+          npx --yes triggerlist@1 protect "$BASE_SHA" --json > "$RUNNER_TEMP/protect.json"
+          # The warning is the observe-mode record the enforce decision is read from.
+          node -e 'const r = require(process.argv[1]); if (r.data.flagged) console.log(`::warning title=triggerlist protect::${r.data.gates.length} gate file(s) changed with ${r.data.code.length} other file(s); observe mode, not failing`)' "$RUNNER_TEMP/protect.json"
+
+      - name: Summary
+        if: always()
+        run: |
+          # A tilde fence: the repo's quoting lock rejects backticks near double-quoted strings.
+          { printf '## triggerlist protect\n\n~~~\n'; cat "$RUNNER_TEMP/protect.log" || echo '(no output)'; printf '~~~\n'; } >> "$GITHUB_STEP_SUMMARY"
