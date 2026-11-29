@@ -599,7 +599,7 @@ export const noInsecureComparison = createRule<RuleOptions, MessageIds>({
               ) {
                 pattern = pattern.parent;
               }
-              out.push(...destructuringKeys(pattern, def.name));
+              for (const key of destructuringKeys(pattern, def.name)) out.push(key);
             }
             return;
           }

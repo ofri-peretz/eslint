@@ -328,7 +328,9 @@ export const jsxNoTargetBlank = createRule<RuleOptions, MessageIds>({
           'href',
         );
         elementsToCheck = [];
-        if (links) elementsToCheck.push(...linkAttributes.keys());
+        if (links) {
+          for (const name of linkAttributes.keys()) elementsToCheck.push(name);
+        }
         if (forms) {
           elementsToCheck.push(
             ...componentAttributes(

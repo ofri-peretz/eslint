@@ -273,7 +273,7 @@ function collectLoggedValues(root: TSESTree.Node): TSESTree.Node[] {
     if (node.type === AST_NODE_TYPES.TSAsExpression) {
       pending.push(node.expression);
     } else if (node.type === AST_NODE_TYPES.TemplateLiteral) {
-      pending.push(...node.expressions);
+      for (const expression of node.expressions) pending.push(expression);
     } else if (
       node.type === AST_NODE_TYPES.BinaryExpression &&
       VALUE_PRESERVING_BINARY.has(node.operator)

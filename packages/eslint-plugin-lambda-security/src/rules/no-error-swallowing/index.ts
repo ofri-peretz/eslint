@@ -129,8 +129,9 @@ export const noErrorSwallowing = createRule<RuleOptions, MessageIds>({
         for (const key of Object.keys(node)) {
           if (key === 'parent') continue;
           const value = (node as unknown as Record<string, unknown>)[key];
-          if (Array.isArray(value)) stack.push(...(value as TSESTree.Node[]));
-          else if (value && typeof value === 'object')
+          if (Array.isArray(value)) {
+            for (const item of value as TSESTree.Node[]) stack.push(item);
+          } else if (value && typeof value === 'object')
             stack.push(value as TSESTree.Node);
         }
       }
