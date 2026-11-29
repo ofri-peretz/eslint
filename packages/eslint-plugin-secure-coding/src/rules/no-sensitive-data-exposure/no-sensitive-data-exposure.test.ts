@@ -63,6 +63,7 @@ describe('no-sensitive-data-exposure', () => {
         },
         // Non-logging function calls with sensitive data (not flagged)
         {
+          name: 'prose that mentions a password passed to a non-logging call',
           code: `processData('password value');`,
         },
         {

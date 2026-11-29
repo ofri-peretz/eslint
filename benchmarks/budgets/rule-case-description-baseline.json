@@ -389,7 +389,7 @@
     "secure-coding/no-pii-in-logs": 43,
     "secure-coding/no-privilege-escalation": 85,
     "secure-coding/no-redos-vulnerable-regex": 46,
-    "secure-coding/no-sensitive-data-exposure": 74,
+    "secure-coding/no-sensitive-data-exposure": 73,
     "secure-coding/no-sql-injection": 83,
     "secure-coding/no-template-injection": 14,
     "secure-coding/no-unchecked-loop-condition": 101,

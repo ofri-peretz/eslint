@@ -97,6 +97,14 @@ describe('no-sensitive-data-exposure: a name for how a secret is reached', () =>
         code: 'logger.info({ provider, isApiKeyOptional }, "resolved");',
       },
       {
+        name: 'archestra session-token.ts: which kind of token was preferred',
+        code: 'logger.info({ userId, tokenPreference }, "resolved");',
+      },
+      {
+        name: 'whether an api key is enabled',
+        code: 'logger.info({ provider, apiKeyEnabled }, "resolved");',
+      },
+      {
         name: 'field names, or an empty object, either way round',
         code: 'logger.info({ tokenKeys: token ? {} : Object.keys(token) }, "received");',
       },
