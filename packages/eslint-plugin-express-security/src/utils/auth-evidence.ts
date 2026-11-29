@@ -17,7 +17,7 @@
 
 import type { TSESTree } from '@interlace/eslint-devkit';
 import { AST_NODE_TYPES, propertyName } from '@interlace/eslint-devkit';
-import { readsPrincipal } from './index';
+import { readsPrincipal, walk } from './index';
 
 /**
  * Middleware whose name says "this request is authenticated".
@@ -73,6 +73,53 @@ const CREDENTIAL_STORES: ReadonlySet<string> = new Set([
   'cookieparser',
 ]);
 
+function namesAssertAuth(names: string[], extra: ReadonlySet<string>): boolean {
+  if (names.length === 1 && CREDENTIAL_STORES.has(names[0].toLowerCase())) {
+    return false;
+  }
+  if (names.some((name) => AUTH_MIDDLEWARE.test(name))) return true;
+  return names.some((name) =>
+    [...extra].some((wanted) => name.includes(wanted)),
+  );
+}
+
+/**
+ * An inline middleware that hands the request to a guard.
+ *
+ * ```js
+ * app.use((req, res, next) => {
+ *   if (!isPublic(req.path)) return validateSession(req, res, next);
+ *   ...
+ * });
+ * ```
+ *
+ * The arrow has no name to read, so the reference check sees nothing. What it
+ * does show, by binding rather than by spelling, is the request parameter
+ * passed on as an argument to an auth-shaped callee: the guard runs on this
+ * very request. A call that does not receive `req` (`logAuth('x')`) proves
+ * nothing about the caller and does not count.
+ */
+function delegatesRequestToGuard(
+  fn: TSESTree.ArrowFunctionExpression | TSESTree.FunctionExpression,
+  extra: ReadonlySet<string>,
+): boolean {
+  const [request] = fn.params;
+  if (request?.type !== AST_NODE_TYPES.Identifier) return false;
+  let found = false;
+  walk(fn.body, (node) => {
+    if (
+      node.type === AST_NODE_TYPES.CallExpression &&
+      node.arguments.some(
+        (a) => a.type === AST_NODE_TYPES.Identifier && a.name === request.name,
+      ) &&
+      namesAssertAuth(referenceNames(node.callee), extra)
+    ) {
+      found = true;
+    }
+  });
+  return found;
+}
+
 /**
  * Does this middleware argument assert an authenticated principal?
  *
@@ -92,14 +139,13 @@ export function isAuthMiddlewareArg(
   ) {
     return false;
   }
-  const names = referenceNames(arg);
-  if (names.length === 1 && CREDENTIAL_STORES.has(names[0].toLowerCase())) {
-    return false;
+  if (
+    arg.type === AST_NODE_TYPES.ArrowFunctionExpression ||
+    arg.type === AST_NODE_TYPES.FunctionExpression
+  ) {
+    return delegatesRequestToGuard(arg, extra);
   }
-  if (names.some((name) => AUTH_MIDDLEWARE.test(name))) return true;
-  return names.some((name) =>
-    [...extra].some((wanted) => name.includes(wanted)),
-  );
+  return namesAssertAuth(referenceNames(arg), extra);
 }
 
 /**
