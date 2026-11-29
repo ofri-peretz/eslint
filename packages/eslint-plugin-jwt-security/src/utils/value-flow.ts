@@ -141,6 +141,44 @@ export function soleReturn(fn: TSESTree.Node): TSESTree.Node | null {
   return returns.length === 1 ? returns[0]!.argument : null;
 }
 
+/**
+ * The value a `this.method(...)` call returns, when the method is declared in
+ * the enclosing class and has exactly one `return`.
+ *
+ * This is the class-member twin of following a same-file function: the call
+ * names a method the file itself defines, so its body is as visible as a
+ * function's. Anything else (a non-`this` receiver, a computed or inherited
+ * member, a getter, an accessor with two returns) is `null`.
+ */
+export function thisMethodReturn(
+  call: TSESTree.CallExpression,
+): TSESTree.Node | null {
+  const callee = call.callee;
+  if (
+    callee.type !== AST_NODE_TYPES.MemberExpression ||
+    callee.object.type !== AST_NODE_TYPES.ThisExpression
+  ) {
+    return null;
+  }
+  const name = propertyName(callee);
+  if (name === null) return null;
+  let current: TSESTree.Node | null | undefined = call.parent;
+  while (current && current.type !== AST_NODE_TYPES.ClassBody) {
+    current = current.parent;
+  }
+  if (!current) return null;
+  for (const member of current.body) {
+    if (
+      member.type === AST_NODE_TYPES.MethodDefinition &&
+      member.kind === 'method' &&
+      objectKeyName(member) === name
+    ) {
+      return soleReturn(member.value);
+    }
+  }
+  return null;
+}
+
 /** Every `return` of one function body, not descending into nested functions. */
 function collectReturns(
   node: TSESTree.Node,

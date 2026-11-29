@@ -414,8 +414,132 @@ jwt.sign({ ...claims }, key);`,
 const config = { claims: { iss: 'api' } };
 jwt.sign({ ...config.claims, sub }, key);`,
       },
+      {
+        // homebridge-config-ui-x auth.service.ts: the spread is the result of
+        // a method of the same class that returns an explicit literal.
+        name: 'a spread of a same-class method that returns a literal of harmless claims',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService {
+  constructor(private jwtService: JwtService) {}
+  async authenticate(u) {
+    return { username: u.username, admin: u.admin, otpLegacySecret: u.otp || false };
+  }
+  async signIn(u) {
+    const user = await this.authenticate(u);
+    return this.jwtService.sign({ ...user, sessionStartedAt: 1 });
+  }
+}`,
+      },
+      {
+        name: 'a same-class method declared with a quoted name',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService {
+  constructor(private jwtService: JwtService) {}
+  async ['authenticate'](u) {
+    return { username: u.username };
+  }
+  async signIn(u) {
+    const user = await this.authenticate(u);
+    return this.jwtService.sign({ ...user, at: 1 });
+  }
+}`,
+      },
     ],
     invalid: [
+      {
+        name: 'a same-class method whose returned literal carries a sensitive key',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService {
+  constructor(private jwtService: JwtService) {}
+  async authenticate(u) {
+    return { username: u.username, password: u.hash };
+  }
+  async signIn(u) {
+    const user = await this.authenticate(u);
+    return this.jwtService.sign({ ...user, at: 1 });
+  }
+}`,
+        errors: [{ messageId: 'wholeRecordSpread' }],
+      },
+      {
+        name: 'a same-class method whose returned literal has a key that cannot be read',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService {
+  constructor(private jwtService: JwtService) {}
+  async authenticate(u, k) {
+    return { [k]: u.value };
+  }
+  async signIn(u, k) {
+    const user = await this.authenticate(u, k);
+    return this.jwtService.sign({ ...user, at: 1 });
+  }
+}`,
+        errors: [{ messageId: 'wholeRecordSpread' }],
+      },
+      {
+        name: 'a this-method call outside any class cannot be followed',
+        code: `import jwt from 'jsonwebtoken';
+async function signIn(u) {
+  const user = await this.authenticate(u);
+  return jwt.sign({ ...user, at: 1 }, key);
+}`,
+        errors: [{ messageId: 'wholeRecordSpread' }],
+      },
+      {
+        name: 'a this-method the class does not declare (inherited) cannot be followed',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService extends Base {
+  constructor(private jwtService: JwtService) {}
+  async signIn(u) {
+    const user = await this.authenticate(u);
+    return this.jwtService.sign({ ...user, at: 1 });
+  }
+}`,
+        errors: [{ messageId: 'wholeRecordSpread' }],
+      },
+      {
+        name: 'a this-method named by a runtime value cannot be followed',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService {
+  constructor(private jwtService: JwtService) {}
+  async signIn(u, m) {
+    const user = await this[m](u);
+    return this.jwtService.sign({ ...user, at: 1 });
+  }
+}`,
+        errors: [{ messageId: 'wholeRecordSpread' }],
+      },
+      {
+        name: 'a same-class method with a second, opaque return',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService {
+  constructor(private jwtService: JwtService) {}
+  async authenticate(u) {
+    if (u.legacy) return u;
+    return { username: u.username };
+  }
+  async signIn(u) {
+    const user = await this.authenticate(u);
+    return this.jwtService.sign({ ...user, at: 1 });
+  }
+}`,
+        errors: [{ messageId: 'wholeRecordSpread' }],
+      },
+      {
+        name: 'a same-class method that returns a record with an opaque spread',
+        code: `import { JwtService } from '@nestjs/jwt';
+class AuthService {
+  constructor(private jwtService: JwtService) {}
+  async authenticate(u) {
+    return { ...u, username: u.username };
+  }
+  async signIn(u) {
+    const user = await this.authenticate(u);
+    return this.jwtService.sign({ ...user, at: 1 });
+  }
+}`,
+        errors: [{ messageId: 'wholeRecordSpread' }],
+      },
       {
         // @found FN-6b, harness-reproduced FP/FN audit 2026-10-10 (benchmarks/audits/2026-10-10-fp-fn-jwt-security.md)
         name: 'FN: the whole user record spread into the token',
