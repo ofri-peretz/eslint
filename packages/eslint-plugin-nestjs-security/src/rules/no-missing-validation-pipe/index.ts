@@ -56,6 +56,35 @@ type MessageIds =
  */
 const ZOD_PIPE_MODULE = /^(nestjs-zod|@anatine\/zod-nestjs)(\/|$)/;
 
+/** A pipe a decorator can install, and how to recognise it from its binding. */
+interface PipeRef {
+  /** Spelling accepted when the binding cannot be traced to any import. */
+  name: string;
+  matches(target: TSESTree.Node, scope: TSESLint.Scope.Scope): boolean;
+}
+
+/**
+ * The validation pipe: `ValidationPipe` from `@nestjs/common`, or a pipe a Zod
+ * package exports (`ZodValidationPipe` from `nestjs-zod` or
+ * `@anatine/zod-nestjs`). The import decides; a same-named class from
+ * anywhere else is not one.
+ */
+const VALIDATION_PIPE: PipeRef = {
+  name: 'ValidationPipe',
+  matches: (target, scope) => {
+    if (isModuleExport(target, scope, '@nestjs/common', 'ValidationPipe')) {
+      return true;
+    }
+    const binding = resolveModuleBinding(target, scope);
+    return (
+      binding !== undefined &&
+      ZOD_PIPE_MODULE.test(binding.module) &&
+      binding.path.length === 1 &&
+      binding.path[0].endsWith('Pipe')
+    );
+  },
+};
+
 /** `app.useGlobalPipes(…)` or an `APP_PIPE` provider — the project scan's own test. */
 const GLOBAL_PIPE_REGISTRATION = /\buseGlobalPipes\s*\(|\bAPP_PIPE\b/;
 
@@ -279,7 +308,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
      */
     function usesPipe(
       decorators: TSESTree.Decorator[] | undefined,
-      pipe: string,
+      pipe: PipeRef,
     ): boolean {
       const dec = findDecorator(decorators, 'UsePipes');
       const call = dec ? decoratorCall(dec) : null;
@@ -293,48 +322,21 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
         // ever silences, and a guess here costs a false positive.
         if (
           resolveModuleBinding(target, scope) === undefined
-            ? expressionName(target) === pipe
-            : isPipeExport(target, scope, pipe)
+            ? expressionName(target) === pipe.name
+            : pipe.matches(target, scope)
         ) {
           return true;
         }
         // `const pipe = new ZodValidationPipe(schema); @UsePipes(pipe)`: the
         // instance is read where it was built.
-        if (arg.type !== AST_NODE_TYPES.Identifier) return false;
         const built = valueFollow.follow(
           valueFollow.valueAt(arg, valueFollow.envOf(context)),
         );
         return (
           built.node.type === AST_NODE_TYPES.NewExpression &&
-          isPipeExport(
-            built.node.callee,
-            built.env.scopeOf(built.node.callee),
-            pipe,
-          )
+          pipe.matches(built.node.callee, built.env.scopeOf(built.node.callee))
         );
       });
-    }
-
-    /**
-     * Whether `target` is the named `@nestjs/common` pipe or, when the pipe
-     * asked for is `ValidationPipe`, a validation pipe a Zod package exports
-     * (`ZodValidationPipe` from `nestjs-zod` or `@anatine/zod-nestjs`). The
-     * import decides; a same-named class from anywhere else is not one.
-     */
-    function isPipeExport(
-      target: TSESTree.Node,
-      scope: TSESLint.Scope.Scope,
-      pipe: string,
-    ): boolean {
-      if (isModuleExport(target, scope, '@nestjs/common', pipe)) return true;
-      if (pipe !== 'ValidationPipe') return false;
-      const binding = resolveModuleBinding(target, scope);
-      return (
-        binding !== undefined &&
-        ZOD_PIPE_MODULE.test(binding.module) &&
-        binding.path.length === 1 &&
-        binding.path[0].endsWith('Pipe')
-      );
     }
 
     /**
@@ -345,7 +347,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
      */
     function installsPipe(
       start: valueFollow.Value,
-      pipe: string,
+      pipe: PipeRef,
       depth = 0,
     ): boolean {
       // `const D = applyDecorators(D)` would otherwise never end.
@@ -357,7 +359,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
         return node.arguments.some((arg) => {
           const target =
             arg.type === AST_NODE_TYPES.NewExpression ? arg.callee : arg;
-          return isPipeExport(target, env.scopeOf(target), pipe);
+          return pipe.matches(target, env.scopeOf(target));
         });
       }
       return (
@@ -389,7 +391,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
      */
     function wrapsPipe(
       decorators: TSESTree.Decorator[],
-      pipe: string,
+      pipe: PipeRef,
     ): boolean {
       const env = valueFollow.envOf(context);
       return decorators.some((dec) => {
@@ -425,6 +427,11 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
      * the option: `ValidationPipe` validates a class and ignores it.
      */
     const SCHEMA_PIPE = 'StandardSchemaValidationPipe';
+    const SCHEMA_PIPE_REF: PipeRef = {
+      name: SCHEMA_PIPE,
+      matches: (target, scope) =>
+        isModuleExport(target, scope, '@nestjs/common', SCHEMA_PIPE),
+    };
 
     /**
      * What a parameter decorator's arguments say: the pipes it carries, and
@@ -651,15 +658,15 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
 
         // Skip if class or method has ValidationPipe
         if (
-          usesPipe(cls.decorators, 'ValidationPipe') ||
-          usesPipe(node.decorators, 'ValidationPipe') ||
-          wrapsPipe(cls.decorators, 'ValidationPipe') ||
-          wrapsPipe(node.decorators, 'ValidationPipe')
+          usesPipe(cls.decorators, VALIDATION_PIPE) ||
+          usesPipe(node.decorators, VALIDATION_PIPE) ||
+          wrapsPipe(cls.decorators, VALIDATION_PIPE) ||
+          wrapsPipe(node.decorators, VALIDATION_PIPE)
         )
           return;
         const routeSchemaPipe =
-          usesPipe(cls.decorators, SCHEMA_PIPE) ||
-          usesPipe(node.decorators, SCHEMA_PIPE);
+          usesPipe(cls.decorators, SCHEMA_PIPE_REF) ||
+          usesPipe(node.decorators, SCHEMA_PIPE_REF);
 
         // TypeScript forbids decorating an overload, so a decorated route
         // handler always has a real body; both value shapes expose `params`.
