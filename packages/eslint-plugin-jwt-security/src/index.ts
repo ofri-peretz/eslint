@@ -84,7 +84,7 @@ withCanonicalDocsUrls('plugin-jwt-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-jwt-security',
-    version: '4.0.10',
+    version: '4.0.11',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
