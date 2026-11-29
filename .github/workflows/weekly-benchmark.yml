@@ -457,6 +457,8 @@ jobs:
             echo
             echo "Corpus commits:"
             cat oos/COMMITS.txt
+            echo
+            echo "Verified-by: none (data a workflow recorded: run $GITHUB_RUN_ID)"
           } > /tmp/bench-commit-msg.txt
           git commit -F /tmp/bench-commit-msg.txt
           # --autostash: the hour-long run dirties tracked files outside the
