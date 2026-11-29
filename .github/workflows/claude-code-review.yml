@@ -242,7 +242,7 @@ jobs:
             doc = YAML.safe_load(src, aliases: true) || {}
             on = doc.key?("on") ? doc["on"] : doc[true] # YAML 1.1 reads a bare `on` key as true
             events = on.is_a?(Hash) ? on.keys : Array(on)
-            (events.map(&:to_s) & bad_events).map { |e| "::error file=#{f}::`#{e}` lets an outsider start a run that holds the Claude token" }
+            (events.map(&:to_s) & bad_events).map { |e| "::error file=#{f}::\`#{e}\` lets an outsider start a run that holds the Claude token" }
           end
           puts bad
           exit(bad.empty? ? 0 : 1)
