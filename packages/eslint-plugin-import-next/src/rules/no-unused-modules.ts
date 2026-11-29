@@ -215,8 +215,14 @@ export const noUnusedModules = createRule<RuleOptions, MessageIds>({
         // contain imports", so it is still reported.
         const importOnly = allowImportOnly && hasImports;
         if (!skipped && !hasExports && !importOnly) {
+          // A fixed `{ line: 1, column: 0 }`, not the `Program` node: this is
+          // a whole-file verdict, and `Program`'s own loc is parser-dependent
+          // — under @typescript-eslint/parser a leading `/** ... */` comment
+          // with nothing else before the first statement pushes `Program.loc`
+          // past it, while oxlint's parser keeps it at line 1. That one-line
+          // drift showed up as a false divergence in the oxlint parity bench.
           context.report({
-            node: context.sourceCode.ast,
+            loc: { line: 1, column: 0 },
             messageId: 'missingExports',
           });
         }

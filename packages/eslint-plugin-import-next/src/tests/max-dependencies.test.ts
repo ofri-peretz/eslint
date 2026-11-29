@@ -74,6 +74,32 @@ describe('max-dependencies', () => {
           filename: '/test/file.ts',
           errors: [{ messageId: 'maxDependencies' }],
         },
+        {
+          // Regression: a leading run of `//` comments with nothing else
+          // before the first statement moves @typescript-eslint/parser's
+          // `Program.loc` past them — reporting on `node` put this at the
+          // first import's line, oxlint's own parser kept Program at line 1,
+          // and the drift read as a parity divergence (benchmarks/corpus's
+          // own max-dependencies fixture, generated from this exact case).
+          name: 'a leading run of comments before the first statement still reports at line 1',
+          code: `// one
+// two
+// three
+            import react from 'react';
+            import lodash from 'lodash';
+            import axios from 'axios';
+            import moment from 'moment';
+            import express from 'express';
+            import webpack from 'webpack';
+            import babel from 'babel-core';
+            import jest from 'jest';
+            import eslint from 'eslint';
+            import prettier from 'prettier';
+            import typescript from 'typescript';
+          `,
+          filename: '/test/file.ts',
+          errors: [{ messageId: 'maxDependencies', line: 1, column: 1 }],
+        },
       ],
     });
   });

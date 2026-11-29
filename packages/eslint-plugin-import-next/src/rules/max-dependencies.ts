@@ -217,14 +217,21 @@ export const maxDependencies = createRule<RuleOptions, MessageIds>({
         }
       },
 
-      'Program:exit'(node: TSESTree.Program) {
+      'Program:exit'() {
         const dependencyCount = dependencies.size;
 
         if (dependencyCount > max) {
           const dependencyList = Array.from(dependencies).join(', ');
 
+          // A fixed `{ line: 1, column: 0 }`, not `node`: this is a
+          // whole-file verdict, and `Program`'s own loc is parser-dependent
+          // — under @typescript-eslint/parser a leading run of `//` comments
+          // with nothing else before the first statement pushes
+          // `Program.loc` past them, while oxlint's parser keeps it at line
+          // 1. That one-line drift showed up as a false divergence in the
+          // oxlint parity bench.
           context.report({
-            node,
+            loc: { line: 1, column: 0 },
             messageId: 'maxDependencies',
             data: {
               count: dependencyCount,

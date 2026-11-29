@@ -120,6 +120,16 @@ server.addService(svc, {
       code: `function norm(u) { return u; }\n${handler(`norm()`)}`,
     },
     {
+      // Regression: `declare function` has no body to follow — `fn.body` is
+      // `undefined`, not `null`, and `functionOf` returned the ambient
+      // signature unchecked. `returnsOf` then read `.type` off that
+      // `undefined` and crashed the linter instead of reporting nothing.
+      // Harvested verbatim from node-security's own no-timing-unsafe-compare
+      // fixtures, which is how the parity bench's deep-parity job found it.
+      name: 'a normalizer with no implementation in this file is not followed, and does not crash',
+      code: `declare function sha256(input: string): string;\n${handler(`sha256(call.metadata.get('foo')[0])`)}`,
+    },
+    {
       name: 'a resolver built by a factory is not followed',
       code: `const who = makeWho();\n${handler(`who(call.metadata)`)}`,
     },
