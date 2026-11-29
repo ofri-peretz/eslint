@@ -173,7 +173,10 @@ if ((pick())(presented, storedToken) === 0) { ok(); }`,
           // okta/okta-auth-js lib/oidc/dpop.ts:185. `revokedToken` is a
           // `'access' | 'refresh'` union tag; it matched only because the name
           // contains `token`. Nothing on the right an attacker wants to learn.
-          `if (revokedToken === 'access') { shouldClear = true; }`,
+          {
+            name: 'a union tag named for a token compared with its own literal',
+            code: `if (revokedToken === 'access') { shouldClear = true; }`,
+          },
           `if (revokedToken === 'refresh' && refreshToken && !accessToken) { shouldClear = true; }`,
           // Same file, same line: a discriminant check on a member expression.
           `if (accessToken.tokenType === 'DPoP') { use(accessToken); }`,

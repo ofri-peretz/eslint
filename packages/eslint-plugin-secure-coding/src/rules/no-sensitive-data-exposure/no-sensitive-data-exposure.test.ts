@@ -53,6 +53,7 @@ describe('no-sensitive-data-exposure', () => {
           code: `throw new Error('Operation failed');`,
         },
         {
+          name: 'an error message with no secret in it',
           code: `new Error('Invalid input');`,
         },
         // Variables with sensitive names not in logs
@@ -62,6 +63,7 @@ describe('no-sensitive-data-exposure', () => {
         },
         // Non-logging function calls with sensitive data (not flagged)
         {
+          name: 'prose that mentions a password passed to a non-logging call',
           code: `processData('password value');`,
         },
         {

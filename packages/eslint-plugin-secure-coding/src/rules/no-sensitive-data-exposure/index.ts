@@ -96,7 +96,18 @@ const INTERPOLATION = '\u0001';
  */
 const OPTION_KEYWORDS = new Set(['true', 'false', 'null', 'undefined']);
 
-function literalCarriesSecret(text: string, patterns: string[]): boolean {
+/**
+ * `AccountModel.setPassword: completed` — a log line's code-location prefix:
+ * a `Class.method` path ending in the colon. The method's own name
+ * (`setPassword`, `getByToken`) is what the secret-word test would read as a
+ * label, and what follows it is a status. Only a camelCase method name after a
+ * PascalCase receiver is taken for a location, so `config.password: hunter2`
+ * and `User.password: hunter2` stay labels with values.
+ */
+const CODE_LOCATION_LABEL = /\b[A-Z][\w$]*\.[a-z][\w$]*[A-Z][\w$]*(?=:)/g;
+
+function literalCarriesSecret(rawText: string, patterns: string[]): boolean {
+  const text = rawText.replace(CODE_LOCATION_LABEL, ' ');
   const normalized = text.replace(/([a-z])([A-Z])/g, '$1 $2').toLowerCase();
   return patterns.some((pattern) => {
     const escaped = pattern
@@ -232,6 +243,24 @@ const DESCRIPTOR_SEGMENTS = [
   'size',
   'type',
   'kind',
+  // How a secret was obtained, where it is fetched from, how much of the
+  // budget it uses and which of several was picked: each describes the
+  // secret, none is it. `tokenEndpoint` is a URL, `tokenEndpointAuthMethod` a
+  // registered method name, `originalTokenEstimate` an LLM-usage figure,
+  // `apiKeySource` where the key came from (`env`, `database`),
+  // `tokenInjectionMode` a setting, `tokenPreference` a choice among kinds.
+  'endpoint',
+  'origin',
+  'method',
+  'source',
+  'mode',
+  'preference',
+  'estimate',
+  'provider',
+  // A credential's status: `isApiKeyOptional`, `tokenRequired`.
+  'optional',
+  'required',
+  'enabled',
 ];
 
 /**
@@ -248,9 +277,23 @@ const DESCRIPTOR_SEGMENTS = [
  * lock service hands each new holder, so stale holders can be refused
  * (nestjs/locks logs `lock.fencingToken` when leadership changes). A
  * cancellation token is the signal object .NET and VS Code pass to stop work.
- * Neither can be replayed to authenticate as anyone.
+ * Neither can be replayed to authenticate as anyone. A page token
+ * (`nextPageToken`, Jira, Google and AWS list APIs) is the cursor a list call
+ * hands back to continue where it stopped; it names a position, not a caller.
  */
-const NON_CREDENTIAL_TOKEN_KINDS = /\b(fencing|cancellation)[_ ]token\b/g;
+const NON_CREDENTIAL_TOKEN_KINDS =
+  /\b(fencing|cancellation|page|continuation|pagination)[_ ]token\b/g;
+
+/** The final word of an identifier: `tokenEndpointUrl` gives `url`. */
+function lastSegment(name: string): string {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
+    .toLowerCase()
+    .split(/[^a-z0-9]+/)
+    .filter(Boolean)
+    .slice(-1)
+    .join('');
+}
 
 function identifierNamesSecret(
   name: string,
@@ -265,14 +308,7 @@ function identifierNamesSecret(
     patterns,
   );
   if (!matched) return null;
-  const last = name
-    .replace(/([a-z0-9])([A-Z])/g, '$1 $2')
-    .toLowerCase()
-    .split(/[^a-z0-9]+/)
-    .filter(Boolean)
-    .slice(-1)
-    .join('');
-  return descriptors.has(last) ? null : matched;
+  return descriptors.has(lastSegment(name)) ? null : matched;
 }
 
 /**
@@ -325,6 +361,11 @@ function memberCarriesSecret(
   // file's own object literal DECLARES the key, the author named the field and
   // the receiver's name no longer speaks for it.
   if (skipReceiverName) return null;
+  // The property taken says what the value is. `secretResult.error` is the
+  // error, `token.clientId` the client's id: a descriptor on the property
+  // means the receiver's name no longer speaks for it, exactly as `.length`
+  // and `.status` above.
+  if (propName && descriptors.has(lastSegment(propName))) return null;
   return node.object.type === AST_NODE_TYPES.Identifier
     ? identifierNamesSecret(node.object.name, patterns, descriptors)
     : null;
@@ -686,7 +727,8 @@ export const noSensitiveDataExposure = createRule<RuleOptions, MessageIds>({
               node: property.value,
               scope: context.sourceCode.getScope(arg),
             }) ||
-            isNonReplayableValue(property.value)
+            isNonReplayableValue(property.value) ||
+            valueNamesADescriptor(property.value)
           ) {
             continue;
           }
@@ -749,12 +791,33 @@ export const noSensitiveDataExposure = createRule<RuleOptions, MessageIds>({
           const prop = propertyName(value);
           return prop !== null && VALUE_FREE_PROPERTIES.has(prop);
         }
-        case AST_NODE_TYPES.CallExpression:
+        case AST_NODE_TYPES.ConditionalExpression:
+          // `token ? Object.keys(token) : []`: each arm is a fact or empty.
           return (
-            value.callee.type === AST_NODE_TYPES.Identifier &&
-            value.callee.name === 'Boolean' &&
+            (isNonReplayableValue(value.consequent, seen) ||
+              isEmptyOrStatic(value.consequent)) &&
+            (isNonReplayableValue(value.alternate, seen) ||
+              isEmptyOrStatic(value.alternate))
+          );
+        case AST_NODE_TYPES.CallExpression: {
+          // `Object.keys(tokenData)` lists the NAMES of a secret object's
+          // fields (`access_token`, `expires_in`), never what they hold.
+          const callee = value.callee;
+          if (
+            callee.type === AST_NODE_TYPES.MemberExpression &&
+            callee.object.type === AST_NODE_TYPES.Identifier &&
+            callee.object.name === 'Object' &&
+            propertyName(callee) === 'keys' &&
+            !isShadowed('Object', value)
+          ) {
+            return true;
+          }
+          return (
+            callee.type === AST_NODE_TYPES.Identifier &&
+            callee.name === 'Boolean' &&
             !isShadowed('Boolean', value)
           );
+        }
         case AST_NODE_TYPES.Identifier: {
           const init = resolveBindingInit(value);
           return init ? isNonReplayableValue(init, seen) : false;
@@ -762,6 +825,39 @@ export const noSensitiveDataExposure = createRule<RuleOptions, MessageIds>({
         default:
           return false;
       }
+    }
+
+    /**
+     * Is the VALUE a name, a path, an id: `{ secret: name }` logs the name of
+     * the secret under a key that calls it the secret. The value's own final
+     * word is a descriptor, read the way a key's is.
+     */
+    function valueNamesADescriptor(node: TSESTree.Node): boolean {
+      const value = unwrapTypeSyntax(node) as TSESTree.Node;
+      const name =
+        value.type === AST_NODE_TYPES.Identifier
+          ? value.name
+          : value.type === AST_NODE_TYPES.MemberExpression && !value.computed
+            ? propertyName(value)
+            : null;
+      return name !== null && descriptors.has(lastSegment(name));
+    }
+
+    /** `[]`, `{}`, `null`, `'n/a'`: nothing a secret could be in. */
+    function isEmptyOrStatic(node: TSESTree.Node): boolean {
+      const value = unwrapTypeSyntax(node) as TSESTree.Node;
+      if (
+        (value.type === AST_NODE_TYPES.ArrayExpression &&
+          value.elements.length === 0) ||
+        (value.type === AST_NODE_TYPES.ObjectExpression &&
+          value.properties.length === 0)
+      ) {
+        return true;
+      }
+      return isStaticExpression({
+        node: value,
+        scope: context.sourceCode.getScope(value),
+      });
     }
 
     /** Does anything in scope declare this name, rather than it being the global? */

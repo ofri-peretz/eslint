@@ -415,6 +415,23 @@ const CONDITIONAL_REQUEST_HEADERS: ReadonlySet<string> = new Set([
 /** Header getters that take the header name: Fetch `get`, Express `get`/`header`. */
 const HEADER_GETTERS: ReadonlySet<string> = new Set(['get', 'header']);
 
+/**
+ * String methods that return the same text, cut or re-cased: the result of one
+ * on a value the caller sent is a value the caller can compute.
+ */
+const STRING_TRANSFORMS: ReadonlySet<string> = new Set([
+  'replace',
+  'replaceAll',
+  'trim',
+  'trimStart',
+  'trimEnd',
+  'slice',
+  'substring',
+  'substr',
+  'toLowerCase',
+  'toUpperCase',
+]);
+
 /** A pattern written as a plain word, not a regular expression. */
 const PLAIN_PATTERN = /^[A-Za-z0-9_-]+$/;
 
@@ -1061,7 +1078,7 @@ export const noTimingUnsafeCompare = createRule<RuleOptions, MessageIds>({
         description:
           'Using === to compare secrets enables timing attacks. The comparison short-circuits on first mismatch, leaking information about the secret.',
         severity: 'HIGH',
-        fix: 'Use crypto.timingSafeEqual() for constant-time comparison',
+        fix: "Check the lengths match, then compare Buffer.from(a, 'utf16le') and Buffer.from(b, 'utf16le') with crypto.timingSafeEqual() (utf8 merges lone surrogates)",
         documentationLink:
           'https://nodejs.org/api/crypto.html#cryptotimingsafeequala-b',
       }),
@@ -1707,6 +1724,36 @@ export const noTimingUnsafeCompare = createRule<RuleOptions, MessageIds>({
           const init = bindingInit(sourceCode, node);
           if (init !== undefined) return isServerHeld(init, visited);
           return isServerElement(node, visited);
+        }
+        case AST_NODE_TYPES.CallExpression: {
+          const callee = unwrapChain(node.callee);
+          // `lookup.get(request)`, `lookup` a `Map`/`WeakMap` this file
+          // creates: the request picked WHICH entry, and the entry is what
+          // the server stored under it.
+          if (
+            callee.type === AST_NODE_TYPES.MemberExpression &&
+            propertyName(callee) === 'get' &&
+            callee.object.type === AST_NODE_TYPES.Identifier
+          ) {
+            const table = bindingInit(sourceCode, callee.object);
+            if (
+              table?.type === AST_NODE_TYPES.NewExpression &&
+              table.callee.type === AST_NODE_TYPES.Identifier &&
+              (table.callee.name === 'Map' || table.callee.name === 'WeakMap')
+            ) {
+              return true;
+            }
+          }
+          // A function of server-held values only is server-held:
+          // `sha256(response.body)` of bytes the server fetched.
+          return (
+            !readsUntrusted(callee) &&
+            node.arguments.every(
+              (argument) =>
+                argument.type !== AST_NODE_TYPES.SpreadElement &&
+                isServerHeld(argument, visited),
+            )
+          );
         }
         default:
           return false;
@@ -2708,9 +2755,21 @@ export const noTimingUnsafeCompare = createRule<RuleOptions, MessageIds>({
             return false;
           }
           const init = bindingInit(sourceCode, bare);
-          return (
+          if (
             init?.type === AST_NODE_TYPES.AssignmentExpression &&
             readsRequest(assignedValue(init))
+          ) {
+            return true;
+          }
+          // `const bearer = authorization.replace(/^Bearer /, '')`: a string
+          // transform of a request value is still the request's value, one
+          // the caller can compute from what they sent.
+          const transformed = init && unwrapChain(init);
+          return (
+            transformed?.type === AST_NODE_TYPES.CallExpression &&
+            transformed.callee.type === AST_NODE_TYPES.MemberExpression &&
+            STRING_TRANSFORMS.has(propertyName(transformed.callee) ?? '') &&
+            readsUntrusted(transformed.callee.object)
           );
         };
         // A short pattern matches on word boundaries, a long one anywhere (see
