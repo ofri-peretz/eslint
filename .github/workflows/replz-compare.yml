@@ -49,7 +49,7 @@ jobs:
         # side: whatever differs between them is this PR's change.
         run: |
           set -o pipefail
-          npx --yes replz@1.1.0 compare --base "$BASE_SHA" 2>&1 | tee "$RUNNER_TEMP/compare.log"
+          npx --yes replz@1.2.1 compare --base "$BASE_SHA" 2>&1 | tee "$RUNNER_TEMP/compare.log"
 
       - name: Summary
         if: always()
