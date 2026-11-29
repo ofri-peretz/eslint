@@ -50,6 +50,12 @@ type MessageIds =
   | 'schemaWithoutPipe'
   | 'shapeWithoutClass';
 
+/**
+ * Packages whose pipes validate a request against a Zod schema. A pipe is
+ * theirs by the module it was imported from, never by its spelling.
+ */
+const ZOD_PIPE_MODULE = /^(nestjs-zod|@anatine\/zod-nestjs)(\/|$)/;
+
 /** `app.useGlobalPipes(…)` or an `APP_PIPE` provider — the project scan's own test. */
 const GLOBAL_PIPE_REGISTRATION = /\buseGlobalPipes\s*\(|\bAPP_PIPE\b/;
 
@@ -285,10 +291,50 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
         // A pipe hung off an object this file cannot trace (`ns.ValidationPipe`
         // with no `ns` import) gets the benefit of the doubt: this check only
         // ever silences, and a guess here costs a false positive.
-        return resolveModuleBinding(target, scope) === undefined
-          ? expressionName(target) === pipe
-          : isModuleExport(target, scope, '@nestjs/common', pipe);
+        if (
+          resolveModuleBinding(target, scope) === undefined
+            ? expressionName(target) === pipe
+            : isPipeExport(target, scope, pipe)
+        ) {
+          return true;
+        }
+        // `const pipe = new ZodValidationPipe(schema); @UsePipes(pipe)`: the
+        // instance is read where it was built.
+        if (arg.type !== AST_NODE_TYPES.Identifier) return false;
+        const built = valueFollow.follow(
+          valueFollow.valueAt(arg, valueFollow.envOf(context)),
+        );
+        return (
+          built.node.type === AST_NODE_TYPES.NewExpression &&
+          isPipeExport(
+            built.node.callee,
+            built.env.scopeOf(built.node.callee),
+            pipe,
+          )
+        );
       });
+    }
+
+    /**
+     * Whether `target` is the named `@nestjs/common` pipe or, when the pipe
+     * asked for is `ValidationPipe`, a validation pipe a Zod package exports
+     * (`ZodValidationPipe` from `nestjs-zod` or `@anatine/zod-nestjs`). The
+     * import decides; a same-named class from anywhere else is not one.
+     */
+    function isPipeExport(
+      target: TSESTree.Node,
+      scope: TSESLint.Scope.Scope,
+      pipe: string,
+    ): boolean {
+      if (isModuleExport(target, scope, '@nestjs/common', pipe)) return true;
+      if (pipe !== 'ValidationPipe') return false;
+      const binding = resolveModuleBinding(target, scope);
+      return (
+        binding !== undefined &&
+        ZOD_PIPE_MODULE.test(binding.module) &&
+        binding.path.length === 1 &&
+        binding.path[0].endsWith('Pipe')
+      );
     }
 
     /**
@@ -311,12 +357,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
         return node.arguments.some((arg) => {
           const target =
             arg.type === AST_NODE_TYPES.NewExpression ? arg.callee : arg;
-          return isModuleExport(
-            target,
-            env.scopeOf(target),
-            '@nestjs/common',
-            pipe,
-          );
+          return isPipeExport(target, env.scopeOf(target), pipe);
         });
       }
       return (
