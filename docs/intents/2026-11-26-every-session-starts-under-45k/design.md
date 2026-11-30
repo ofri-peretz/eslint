@@ -87,3 +87,31 @@ and `pr-shepherd`.
 ## Out of scope
 
 - The size of Claude Code's own system prompt and built-in tools: the 38,290-token floor.
+
+## Second round, 2026-11-29
+
+The owner chose to turn off `superpowers` in Interlace folders, and asked for anything else that cuts
+token use.
+
+**Plugins.** `superpowers@claude-plugins-official`, `headroom@headroom-marketplace` and
+`sentry-mcp@sentry-mcp` are set to `false` under `enabledPlugins` in the same 50
+`.claude/settings.local.json` files. headroom's proxy was already rejected in the intent, and Sentry is
+a Snappy tool. A headless session confirms that superpowers no longer loads.
+
+| Step                        | Runs (tokens)          | Median |
+| --------------------------- | ---------------------- | -----: |
+| Before this round           | 49,235, 49,288, 49,282 | 49,282 |
+| superpowers off             | 51,993, 49,286, 49,918 | 49,918 |
+| headroom and sentry-mcp off | 49,328, 49,321, 49,325 | 49,325 |
+
+None of them moved the median beyond run-to-run noise. They stay off because they are unused in
+Interlace, not for tokens. R1 is still 4.3k over. What remains is mostly Claude Code's own tool
+definitions and skill listing, plus the deferred-tool names of the connectors that scheduled tasks
+call (Vercel, Supabase, PostHog, Gmail, Calendar).
+
+**R3, by frequency instead of a pre-check.** The larger lever is how many sessions start, not what
+each one loads. `gmail-tagging` went from every 10 minutes (144 sessions a day) to every 30 minutes
+(48 a day). That is two thirds fewer. Its search window is `newer_than:1h`, so each thread is still
+seen at least once and nothing is missed; tagging can lag by up to 30 minutes. `pr-shepherd` stays at
+30 minutes, because landing PRs fast is its purpose. Halving it is the next cut if slower landing is
+acceptable.

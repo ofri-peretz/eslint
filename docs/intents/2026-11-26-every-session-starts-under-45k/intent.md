@@ -97,3 +97,7 @@ Built at the owner's request; the details are in [`design.md`](./design.md). Fix
 criterion is met. The Snappy-parity check passed. The pre-check criterion is not feasible with the
 scheduled-tasks app as it stands. The next cuts are plugin choices, listed under Owner steps in the
 design.
+
+Second round, same day: three unused plugins turned off in Interlace folders, with no measurable
+change, and `gmail-tagging` moved from every 10 to every 30 minutes (144 to 48 sessions a day,
+no missed threads). The details are in the design.
