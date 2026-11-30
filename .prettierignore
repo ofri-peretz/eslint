@@ -34,3 +34,6 @@
 /.claude/hooks/verify-before-stop.mjs
 /.claude/hooks/codegraph.mjs
 /.claude/hooks/worktree-sweep.mjs
+# Vendored byte-for-byte from hookset (`hookset check` requires it identical to the canonical
+# copy), which ships it with double quotes. Fix upstream in burgee, not here.
+/.claude/hooks/format-on-edit.mjs

@@ -37,6 +37,8 @@ import { commands, globToRegExp } from "./guard-bash.mjs";
 import { isTestCommand } from "./stop-after-3.mjs";
 
 const DOCS = /\.(md|mdx|txt)$/i;
+// Claude Code's own state: settings.local.json and the `.tmp.<pid>.<ms>` files it writes atomically.
+const MACHINE = /(^|\/)\.claude\/settings\.local\.json|\.tmp\.[^/]*$/;
 
 /**
  * The uncommitted paths `git status` lists, staged, unstaged and untracked, relative to the repo
@@ -61,10 +63,10 @@ export function changedPaths(dir) {
   return paths;
 }
 
-/** True when `path` is code this hook judges: not docs, not a glob the repo ignores. */
+/** True when `path` is code this hook judges: not docs, not Claude Code's own files, not a glob the repo ignores. */
 export function counts(path, ignore = []) {
   const rel = path.replaceAll("\\", "/");
-  return !DOCS.test(rel) && !ignore.some((g) => globToRegExp(g).test(rel));
+  return !DOCS.test(rel) && !MACHINE.test(rel) && !ignore.some((g) => globToRegExp(g).test(rel));
 }
 
 /** The work tree's root, so a hook whose cwd is a package still reads root-relative paths. */
@@ -279,6 +281,12 @@ function selfTest() {
   writeFileSync(join(dir, "other.ts"), "export const o = 1;\n");
   if (decideStop(session, dir, false))
     bad.push("code another writer changed should not send the turn back");
+  mkdirSync(join(dir, ".claude"), { recursive: true });
+  edit(".claude/settings.local.json.tmp.123.1700000000000", "{}");
+  edit(".claude/settings.local.json", "{}");
+  edit("cache.tmp.9.1", "x");
+  if (decideStop(session, dir, false))
+    bad.push("Claude Code's settings.local.json and *.tmp.* files should not count");
   edit("notes.md", "x");
   if (decideStop(session, dir, false))
     bad.push("a docs-only change should end the turn");
@@ -338,7 +346,7 @@ function selfTest() {
   rmSync(stateFile(session), { force: true });
   rmSync(dir, { recursive: true, force: true });
   process.stdout.write(
-    bad.length ? `${bad.join("\n")}\n${bad.length} failing\n` : "ok: 19 cases\n",
+    bad.length ? `${bad.join("\n")}\n${bad.length} failing\n` : "ok: 20 cases\n",
   );
   process.exit(bad.length ? 1 : 0);
 }
