@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1710,
+  "releaseCount": 1712,
   "packageCount": 68,
-  "entryCount": 3649,
+  "entryCount": 3651,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.3.7",
+      "date": "2026-11-30T03:12:25Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.3.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.3.7",
+      "date": "2026-11-30T03:10:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`require-guards` no longer reports a route guarded by a project decorator that wraps `UseGuards`. `export function SuperUser() { return applyDecorators(UseGuards(JwtAuthGuard, SuperUserGuard)); }` is now followed to where it is written, in the same file or across relative imports and `export *` barrels, and its guards count as applied (so `requiredGuards` and the throttler-only rule still see them). A helper that guards on only some paths, sets metadata only, takes `UseGuards` from another package, or cannot be resolved (a path alias) is still not assumed to guard. Found on line/abc-user-feedback, which registers no global guard and guards its admin routes this way.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-node-security",
       "short": "oxlint-plugin-node-security",
