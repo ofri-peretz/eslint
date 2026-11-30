@@ -3867,6 +3867,7 @@
       "no-static-iv",
       "no-timing-unsafe-compare",
       "no-toctou-vulnerability",
+      "no-unanchored-ws-origin-check",
       "no-unbounded-decompression",
       "no-unsafe-buffer-alloc",
       "no-unsafe-dynamic-require",
@@ -3881,7 +3882,8 @@
       "require-secure-credential-storage",
       "require-secure-deletion",
       "require-storage-encryption",
-      "require-stream-error-handler"
+      "require-stream-error-handler",
+      "require-ws-message-authorization"
     ],
     "openai-security": [
       "no-browser-api-key-exposure",
