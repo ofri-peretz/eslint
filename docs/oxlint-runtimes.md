@@ -5,8 +5,8 @@
 Every rule declares `meta.interop.runtimes`. A rule lists `oxlint` only when its
 own test suite passes on oxlint's `RuleTester` as well as ESLint's
 (`vitest.dual-rule-tester.ts`), and it is not type-aware. Measured on oxlint
-`1.94.0`: **597 of 628** rules run on
-both engines. The 31 below run on ESLint only. In oxlint or Vite+ they still load,
+`1.94.0`: **597 of 630** rules run on
+both engines. The 33 below run on ESLint only. In oxlint or Vite+ they still load,
 but nothing guarantees they report the same findings, so do not rely on them there.
 
 Re-measure with `npm run oxlint:runtimes:survey`, then `npm run oxlint:runtimes`.
@@ -34,6 +34,8 @@ Re-measure with `npm run oxlint:runtimes:survey`, then `npm run oxlint:runtimes`
 | `modularity/enforce-naming`                      | 1 of 27 of its test cases fail on oxlint, e.g. const data = {};: Should have 1 error but had 0: []                                                                                                                                             |
 | `nestjs-security/no-missing-validation-pipe`     | Type-aware: reads TypeScript parser services, which oxlint does not provide (undecoratedDto resolves the @Body() DTO and its decorators' origin when parserOptions.project is set; syntax-only behaviour is unchanged without it).             |
 | `nestjs-security/require-guards`                 | 41 of 86 of its test cases fail on oxlint, e.g. a role checked by hand inside the handler instead of by a guard: Should have 1 error but had 0: []                                                                                             |
+| `node-security/no-unanchored-ws-origin-check`    | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |
+| `node-security/require-ws-message-authorization` | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |
 | `postgresql-security/no-unsafe-query`            | 1 of 437 of its test cases fail on oxlint, e.g. FP: a numeric auto-initialised enum member folds to a constant: Cannot read properties of null (reading 'type')                                                                                |
 | `react-a11y/accessible-emoji`                    | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |
 | `react-a11y/label-has-for`                       | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |

@@ -60,6 +60,8 @@ describe('eslint-plugin-node-security plugin interface', () => {
       'no-insecure-http-parser',
       'require-stream-error-handler',
       'require-emitter-error-handler',
+      'require-ws-message-authorization',
+      'no-unanchored-ws-origin-check',
     ]);
   });
 

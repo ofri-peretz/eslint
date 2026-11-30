@@ -6075,6 +6075,102 @@
       ],
       "kind": "defect",
       "peers": []
+    },
+    {
+      "id": "ILB-0214",
+      "added": "2026-11-30",
+      "title": "WebSocket message handler reads a message-chosen record with no per-message authorization",
+      "rationale": "A WebSocket authenticates once; every later message names its own target. The ws-1 lab's join handler checks only that the room exists and sends its history, so a guest reads the staff room. Observed in the security-research ws-1 lab.",
+      "cwe": "CWE-639",
+      "severity": {
+        "cvss": 6.5,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/639.html"],
+      "occurrences": [],
+      "code": "import { WebSocketServer } from 'ws';\nconst wss = new WebSocketServer({ port: 8080 });\nwss.on('connection', (ws) => {\n  ws.on('message', (raw) => {\n    const msg = JSON.parse(raw);\n    if (!ws.user) return;\n    if (!HISTORY[msg.room]) return send({ error: 'no such room' });\n    send({ type: 'joined', history: HISTORY[msg.room] });\n  });\n});",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/require-ws-message-authorization",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/require-ws-message-authorization/require-ws-message-authorization.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0215",
+      "added": "2026-11-30",
+      "title": "WebSocket message handler checks the room against the connection user first",
+      "rationale": "The reference fix for the ws-1 lab: join performs the same membership check against ws.user that say already does. A rule that reported this would be asking for a check the code already makes.",
+      "cwe": "CWE-639",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/639.html"],
+      "occurrences": [],
+      "code": "import { WebSocketServer } from 'ws';\nconst wss = new WebSocketServer({ port: 8080 });\nwss.on('connection', (ws) => {\n  ws.on('message', (raw) => {\n    const msg = JSON.parse(raw);\n    if (!ws.user) return;\n    if (!HISTORY[msg.room]) return send({ error: 'no such room' });\n    if (!USERS[ws.user].rooms.includes(msg.room)) return send({ error: 'not a member' });\n    send({ type: 'joined', history: HISTORY[msg.room] });\n  });\n});",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/require-ws-message-authorization",
+          "expect": "silent",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/require-ws-message-authorization/require-ws-message-authorization.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0216",
+      "added": "2026-11-30",
+      "title": "WebSocket Origin allowlist regex without a $ anchor",
+      "rationale": "Browsers send cookies on cross-site WebSocket handshakes, so the Origin check is the only CSWSH defence. /^https:\\/\\/console\\.corp\\.local/ admits https://console.corp.local.attacker.example. Observed in the security-research ws-2 lab.",
+      "cwe": "CWE-1385",
+      "severity": {
+        "cvss": 8.1,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/1385.html"],
+      "occurrences": [],
+      "code": "const TRUSTED_ORIGIN = /^https:\\/\\/console\\.corp\\.local/;\nserver.on('upgrade', (req, socket, head) => {\n  const origin = req.headers.origin ?? '';\n  if (!TRUSTED_ORIGIN.test(origin)) return socket.destroy();\n  wss.handleUpgrade(req, socket, head, (ws) => {});\n});",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/no-unanchored-ws-origin-check",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/no-unanchored-ws-origin-check/no-unanchored-ws-origin-check.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0217",
+      "added": "2026-11-30",
+      "title": "WebSocket Origin allowlist regex anchored at both ends",
+      "rationale": "The reference fix for the ws-2 lab: with ^ and $ the regex admits exactly the console origin.",
+      "cwe": "CWE-1385",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/1385.html"],
+      "occurrences": [],
+      "code": "const TRUSTED_ORIGIN = /^https:\\/\\/console\\.corp\\.local$/;\nserver.on('upgrade', (req, socket, head) => {\n  const origin = req.headers.origin ?? '';\n  if (!TRUSTED_ORIGIN.test(origin)) return socket.destroy();\n  wss.handleUpgrade(req, socket, head, (ws) => {});\n});",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/no-unanchored-ws-origin-check",
+          "expect": "silent",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/no-unanchored-ws-origin-check/no-unanchored-ws-origin-check.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

@@ -1529,6 +1529,16 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "no-unanchored-ws-origin-check": {
+      "environment": "node",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-ws-message-authorization": {
+      "environment": "node",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     }
   },
   "eslint-plugin-openai-security": {

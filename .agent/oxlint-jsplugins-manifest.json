@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-11-29",
+  "generatedAt": "2026-11-30",
   "totalPlugins": 33,
-  "totalRules": 532,
-  "oxlintCompatible": 532,
+  "totalRules": 534,
+  "oxlintCompatible": 534,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1834,7 +1834,7 @@
       "short": "node-security",
       "shim": "tools/oxlint-plugins/interlace-node-security.cjs",
       "subpath": "eslint-plugin-node-security/oxlint",
-      "ruleCount": 45,
+      "ruleCount": 47,
       "rules": [
         {
           "name": "detect-child-process",
@@ -2017,6 +2017,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-unanchored-ws-origin-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-unbounded-decompression",
           "portability": "compatible",
           "blockers": [],
@@ -2102,6 +2108,12 @@
         },
         {
           "name": "require-stream-error-handler",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-ws-message-authorization",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
