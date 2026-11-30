@@ -9,15 +9,15 @@
   "plugins": {
     "security": [
       {
-        "name": "eslint-plugin-browser-security",
-        "slug": "browser-security",
+        "name": "eslint-plugin-node-security",
+        "slug": "node-security",
         "coverage": 85,
         "status": "production",
         "category": "security"
       },
       {
-        "name": "eslint-plugin-node-security",
-        "slug": "node-security",
+        "name": "eslint-plugin-browser-security",
+        "slug": "browser-security",
         "coverage": 85,
         "status": "production",
         "category": "security"
@@ -235,7 +235,7 @@
     "qualityPlugins": 75
   },
   "meta": {
-    "generatedAt": "2026-11-30T00:15:26.265Z",
+    "generatedAt": "2026-11-30T15:25:21.266Z",
     "source": "estimated",
     "ttl": 14400
   }
