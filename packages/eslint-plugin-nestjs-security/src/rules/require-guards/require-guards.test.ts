@@ -1609,7 +1609,8 @@ export function Throttled() {
   return applyDecorators(UseGuards(ThrottlerGuard));
 }
 import { UseGuards as Foreign } from 'some-other-lib';
-export function NotNest() { return Foreign(JwtAuthGuard); }`,
+export function NotNest() { return Foreign(JwtAuthGuard); }
+export function ForeignWrap() { return Foreign(UseGuards(JwtAuthGuard)); }`,
   );
   write(
     'lib/index.ts',
@@ -1705,6 +1706,12 @@ class TenantController {
         name: 'a UseGuards from another package is not the NestJS one',
         filename: at,
         code: controller('@NotNest()', from('NotNest')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a call that is not applyDecorators does not pass its arguments through',
+        filename: at,
+        code: controller('@ForeignWrap()', from('ForeignWrap')),
         errors: [{ messageId: 'missingGuards' }],
       },
       {
