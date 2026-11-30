@@ -454,7 +454,7 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
           ? stmt.declaration
           : stmt) ?? stmt,
     );
-    const declared = topLevel.flatMap((stmt) =>
+    const topLevelBindings = topLevel.flatMap((stmt) =>
       stmt.type === AST_NODE_TYPES.VariableDeclaration
         ? stmt.declarations.flatMap((d) =>
             d.id.type === AST_NODE_TYPES.Identifier && d.init
@@ -465,11 +465,11 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
           ? [{ name: stmt.id.name, init: stmt as TSESTree.Node }]
           : [],
     );
-    for (const { name, init } of declared) {
+    for (const { name, init } of topLevelBindings) {
       const value = staticString(init);
       if (value !== null) stringConstants.set(name, value);
     }
-    for (const { name, init } of declared) {
+    for (const { name, init } of topLevelBindings) {
       const call = factoryResult(init);
       if (
         call?.type !== AST_NODE_TYPES.CallExpression ||
