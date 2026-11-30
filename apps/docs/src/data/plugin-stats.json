@@ -181,7 +181,7 @@
       "rules": 11,
       "description": "ESLint NestJS security rules — detects missing auth guards, missing validation pipes, unthrottled routes, and exposed private fields",
       "category": "framework",
-      "version": "4.3.6",
+      "version": "4.3.7",
       "published": true
     },
     {
