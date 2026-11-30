@@ -61,3 +61,24 @@ can apply, because the program verifies identity.
 These do not go through this process. Report them through Anthropic's bug bounty on HackerOne
 ([responsible disclosure policy](https://www.anthropic.com/responsible-disclosure-policy)).
 Confirm which channel is current before you submit.
+
+## Commercial use
+
+We may sell security-scanning work one day. The Usage Policy applies the same way to paid work:
+it "applies to anyone who submits inputs to Anthropic's products or services" and does not bar
+any industry ([Usage Policy](https://www.anthropic.com/legal/aup)). Which contract governs the
+work depends on how we reach Claude:
+
+| Access                                       | Terms                                                                |
+| -------------------------------------------- | -------------------------------------------------------------------- |
+| API key, Console, Bedrock or Vertex          | [Commercial Terms](https://www.anthropic.com/legal/commercial-terms) |
+| Claude Team or Enterprise plan               | Commercial Terms                                                     |
+| Claude Free, Pro, Max or Ultra (incl. OAuth) | [Consumer Terms](https://www.anthropic.com/legal/consumer-terms)     |
+
+Claude Code follows the same split, and Anthropic says developers building products "should use
+API key authentication" ([Claude Code legal](https://code.claude.com/docs/en/legal-and-compliance)).
+So a product we sell runs on an API key or a Team/Enterprise plan, not a personal subscription.
+The Consumer Terms also forbid reselling the service.
+
+Unresolved: the Usage Policy asks for human review and AI disclosure on high-risk uses, and the
+page does not say whether a security scanner counts. Ask Anthropic before we launch one.
