@@ -1,6 +1,6 @@
 {
   "name": "oxlint-plugin-security",
-  "version": "0.2.50",
+  "version": "0.2.51",
   "description": "Drop-in replacement for eslint-plugin-security on oxlint and Vite+: the same security/<rule> IDs, backed by Interlace's security rules.",
   "private": true,
   "type": "commonjs",
@@ -42,7 +42,7 @@
     "build": "tsx ../../scripts/build-package.ts"
   },
   "dependencies": {
-    "eslint-plugin-node-security": "6.3.13",
+    "eslint-plugin-node-security": "6.4.0",
     "eslint-plugin-secure-coding": "6.5.10"
   },
   "devDependencies": {
