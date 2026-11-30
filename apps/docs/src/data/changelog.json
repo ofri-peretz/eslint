@@ -5,6 +5,66 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-mcp-sdk-security",
+      "short": "oxlint-plugin-mcp-sdk-security",
+      "version": "2.2.0",
+      "date": "2026-11-30T00:55:13Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.2.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-express-security",
+      "short": "oxlint-plugin-express-security",
+      "version": "4.4.5",
+      "date": "2026-11-30T00:52:42Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.4.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-mcp-sdk-security",
+      "short": "eslint-plugin-mcp-sdk-security",
+      "version": "2.2.0",
+      "date": "2026-11-30T00:52:24Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `no-unchecked-authorization-url` (CWE-78, CVE-2025-6514): reports an OAuth client provider's `redirectToAuthorization` opening the server-supplied URL through `open()`, `child_process` or `shell.openExternal` with no scheme allowlist. On in `recommended` and `strict`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-express-security",
+      "short": "eslint-plugin-express-security",
+      "version": "4.4.5",
+      "date": "2026-11-30T00:50:44Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`require-route-authentication` no longer reports routes behind an inline `app.use((req, res, next) => ...)` guard. An arrow or function middleware that passes its request parameter to an auth-shaped callee (`validateSessionMiddleware(req, res, next)`) now counts as router-wide authentication, decided by the request binding reaching the guard call. A call that does not receive the request does not count.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-nestjs-security",
       "short": "oxlint-plugin-nestjs-security",
       "version": "4.3.5",
@@ -34630,21 +34690,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-express-security",
-      "short": "eslint-plugin-express-security",
-      "version": "4.4.5",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`require-route-authentication` no longer reports routes behind an inline `app.use((req, res, next) => ...)` guard. An arrow or function middleware that passes its request parameter to an auth-shaped callee (`validateSessionMiddleware(req, res, next)`) now counts as router-wide authentication, decided by the request binding reaching the guard call. A call that does not receive the request does not count.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -34880,21 +34925,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-mcp-sdk-security",
-      "short": "eslint-plugin-mcp-sdk-security",
-      "version": "2.2.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add `no-unchecked-authorization-url` (CWE-78, CVE-2025-6514): reports an OAuth client provider's `redirectToAuthorization` opening the server-supplied URL through `open()`, `child_process` or `shell.openExternal` with no scheme allowlist. On in `recommended` and `strict`.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
       "version": "4.0.3",
@@ -35065,21 +35095,6 @@
       ]
     },
     {
-      "package": "oxlint-plugin-express-security",
-      "short": "oxlint-plugin-express-security",
-      "version": "4.4.5",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.4.5`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "oxlint-plugin-grpc-security",
       "short": "oxlint-plugin-grpc-security",
       "version": "0.5.0",
@@ -35205,21 +35220,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-import-next@4.1.2`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-mcp-sdk-security",
-      "short": "oxlint-plugin-mcp-sdk-security",
-      "version": "2.2.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.2.0`",
           "pr": null
         }
       ]
