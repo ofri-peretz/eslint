@@ -35,6 +35,8 @@ npm run dev --workspace docs                  # docs on :3000 (build @interlace/
 | release or reconcile versions                 | `npm run release:status`; [docs/CI_AND_RELEASE.md](./docs/CI_AND_RELEASE.md)                                    |
 | preview the docs in a container or sandbox    | [docs/LOCAL_PREVIEW.md](./docs/LOCAL_PREVIEW.md)                                                                |
 
+Bug hunting in code we don't own: [docs/SECURITY_RESEARCH.md](./docs/SECURITY_RESEARCH.md).
+
 ## A rule no gate holds yet
 
 Plugin scope is decided by the detection gate, not the vulnerability class: a rule that only
