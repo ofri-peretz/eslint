@@ -5,6 +5,16 @@ All notable changes to `oxlint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.4.0
+
+### Minor Changes
+
+- **✨ Feature** — Add `require-ws-message-authorization` (CWE-639) and `no-unanchored-ws-origin-check` (CWE-1385), both in `strict`. The first reports a `ws` message handler that serves a record chosen by the message without checking it against the connection's user. The second reports a WebSocket Origin allowlist regex missing its `^` or `$` anchor.
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-node-security@6.4.0`
+
 ## 6.3.13
 
 ### Patch Changes
