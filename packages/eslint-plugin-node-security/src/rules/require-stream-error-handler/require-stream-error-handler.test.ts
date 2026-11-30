@@ -142,7 +142,10 @@ ruleTester.run('require-stream-error-handler', requireStreamErrorHandler, {
     // name, and must not throw.
     "getStream().on('error', log);",
     // A listener call with no arguments at all.
-    'const s = getStream(); s.on();',
+    {
+      name: 'an on() call with no arguments registers no listener and is not judged',
+      code: 'const s = getStream(); s.on();',
+    },
   ],
 
   invalid: [
