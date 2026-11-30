@@ -11,7 +11,7 @@ cases: []
 > subagent-gateway plugin, headroom, CodeGraph and anything else, bearing in mind that much of the
 > work now runs on a schedule overnight.
 
-**Status:** draft · **Opened:** 2026-11-26 · **Owner:** @ofri-peretz
+**Status:** approved · **Opened:** 2026-11-26 · **Owner:** @ofri-peretz
 
 ---
 
@@ -89,3 +89,11 @@ list` and the skill list in a Snappy folder before and after.
   at least half, with no missed work. Missed work would show as a PR left unshepherded or a thread
   left untagged in that week.
 - No two heavy scheduled tasks start within 15 minutes of each other between 22:00 and 07:00.
+
+## Progress, 2026-11-29
+
+Built at the owner's request; the details are in [`design.md`](./design.md). Fixed context went from
+57,561 to 49,282 tokens (median of 3), so the 45k criterion is **not met yet**. The no-collision
+criterion is met. The Snappy-parity check passed. The pre-check criterion is not feasible with the
+scheduled-tasks app as it stands. The next cuts are plugin choices, listed under Owner steps in the
+design.
