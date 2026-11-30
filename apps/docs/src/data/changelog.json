@@ -5,6 +5,36 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.3.12",
+      "date": "2026-11-30T03:40:06Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.3.12`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.3.12",
+      "date": "2026-11-30T03:38:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Simplify the error-forward and returned-pipe checks in `require-stream-error-handler` and add tests that pin them; no behaviour change.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-nestjs-security",
       "short": "oxlint-plugin-nestjs-security",
       "version": "4.3.7",
@@ -35065,21 +35095,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-node-security",
-      "short": "eslint-plugin-node-security",
-      "version": "6.3.12",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Simplify the error-forward and returned-pipe checks in `require-stream-error-handler` and add tests that pin them; no behaviour change.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -35375,21 +35390,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-node-security",
-      "short": "oxlint-plugin-node-security",
-      "version": "6.3.12",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.3.12`",
           "pr": null
         }
       ]
