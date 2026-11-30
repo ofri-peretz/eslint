@@ -22,6 +22,7 @@ import {
   isTestFilePath,
   objectKeyName,
   staticString,
+  valueFollow,
 } from '@interlace/eslint-devkit';
 import {
   decoratorCall,
@@ -545,14 +546,106 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
     function guardNames(
       decorators: TSESTree.Decorator[] | undefined,
     ): string[] | null {
+      // typescript-estree always sets `decorators` to an array.
+      const wrapped = wrappedGuardNames(decorators as TSESTree.Decorator[]);
       const dec = findDecorator(decorators, 'UseGuards');
-      if (!dec) return null;
+      if (!dec) return wrapped;
       const call = decoratorCall(dec);
       // A bare `@UseGuards` reference names no guard.
-      if (!call) return [];
+      if (!call) return wrapped ?? [];
       // `AuthGuard`, `new RolesGuard()`, `AuthGuard('jwt')` and `passport.AuthGuard`
       // all resolve to the guard's own name.
-      return call.arguments.map(expressionName);
+      return [...(wrapped ?? []), ...call.arguments.map(expressionName)];
+    }
+
+    /**
+     * The guards `node`, read where it was written, installs through
+     * `UseGuards(...)` or an `applyDecorators(...)` composing one; `null` when
+     * it installs none. `env` is the file the node sits in, which for a helper
+     * imported from another module is that module, so its own imports decide
+     * what `UseGuards` is.
+     */
+    function guardsInstalledBy(
+      start: valueFollow.Value,
+      depth = 0,
+    ): string[] | null {
+      // `const D = applyDecorators(D)` would otherwise never end.
+      if (depth > 2) return null;
+      const { node, env } = valueFollow.follow(start);
+      if (node.type !== AST_NODE_TYPES.CallExpression) return null;
+      const scope = env.scopeOf(node);
+      if (isModuleExport(node.callee, scope, '@nestjs/common', 'UseGuards')) {
+        return node.arguments.map(expressionName);
+      }
+      if (
+        !isModuleExport(node.callee, scope, '@nestjs/common', 'applyDecorators')
+      ) {
+        return null;
+      }
+      const found = node.arguments.flatMap((arg) => {
+        const inner = guardsInstalledBy(
+          valueFollow.valueAt(arg, env),
+          depth + 1,
+        );
+        return inner === null ? [] : [inner];
+      });
+      return found.length === 0 ? null : found.flat();
+    }
+
+    /**
+     * Guards applied by a project decorator that wraps `UseGuards`:
+     *
+     *   export function SuperUser() {
+     *     return applyDecorators(UseGuards(JwtAuthGuard, SuperUserGuard));
+     *   }
+     *
+     * The helper is followed to its definition, in this file or across
+     * relative imports and `export *` barrels, and read there; its name says
+     * nothing. line/abc-user-feedback guards its admin routes with `@SuperUser()`
+     * from another file, and every one was reported as unguarded. A helper this
+     * cannot reach (a path alias, a package), or one that does not install a
+     * guard on every path out of it, is not assumed to guard.
+     */
+    function wrappedGuardNames(
+      decorators: TSESTree.Decorator[],
+    ): string[] | null {
+      const env = valueFollow.envOf(context);
+      const collected: string[] = [];
+      let found = false;
+      for (const dec of decorators) {
+        const call = decoratorCall(dec);
+        const callee = call ? call.callee : dec.expression;
+        if (callee.type !== AST_NODE_TYPES.Identifier) continue;
+        const helper = valueFollow.follow(valueFollow.valueAt(callee, env));
+        let installed: string[][] | null;
+        if (!call) {
+          // `@Guarded` with `export const Guarded = UseGuards(...)`.
+          const names = guardsInstalledBy(helper);
+          installed = names === null ? null : [names];
+        } else {
+          const fn = helper.node;
+          if (
+            fn.type !== AST_NODE_TYPES.FunctionDeclaration &&
+            fn.type !== AST_NODE_TYPES.FunctionExpression &&
+            fn.type !== AST_NODE_TYPES.ArrowFunctionExpression
+          ) {
+            continue;
+          }
+          // Every way out of the helper must install a guard.
+          const results = valueFollow.returnedValues(fn);
+          if (results === null) continue;
+          const perResult = results.map((result) =>
+            guardsInstalledBy(valueFollow.valueAt(result, helper.env)),
+          );
+          installed = perResult.every((names) => names !== null)
+            ? (perResult as string[][])
+            : null;
+        }
+        if (installed === null) continue;
+        found = true;
+        for (const names of installed) collected.push(...names);
+      }
+      return found ? collected : null;
     }
 
     /**
