@@ -1,4 +1,7 @@
 import { RuleTester } from '@typescript-eslint/rule-tester';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { requireGuards } from './index';
 
 /**
@@ -1558,4 +1561,185 @@ ruleTester.run('require-guards (in-file public proof)', requireGuards, {
       errors: [{ messageId: 'missingGuards' }],
     },
   ]),
+});
+
+/**
+ * A project decorator around `UseGuards`, followed to where it is written.
+ * line/abc-user-feedback guards its admin routes with `@SuperUser()`
+ * (`applyDecorators(UseGuards(JwtAuthGuard, SuperUserGuard))`, in another
+ * file), and `require-guards` reported each of them. That repository registers
+ * no global guard at all (no `APP_GUARD`, no `useGlobalGuards`), so the fix is
+ * to read the wrapper, not to assume a global one.
+ */
+describe('a decorator that wraps UseGuards', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nest-guards-wrapper-'));
+  const write = (name: string, text: string): string => {
+    const file = join(root, name);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+    return file;
+  };
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+  write(
+    'lib/super-user.decorator.ts',
+    `import { applyDecorators, UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from './jwt-auth.guard';
+import { SuperUserGuard } from './super-user.guard';
+export function SuperUser() {
+  return applyDecorators(UseGuards(JwtAuthGuard, SuperUserGuard));
+}`,
+  );
+  write(
+    'lib/compose.ts',
+    `import { applyDecorators, SetMetadata, UseGuards, Controller } from '@nestjs/common';
+import { SuperUser } from './super-user.decorator';
+export const Guarded = UseGuards(JwtAuthGuard);
+export const Nested = () => applyDecorators(SuperUser());
+export const Loop: any = applyDecorators(Loop);
+export const OnlyMetadata = () => applyDecorators(SetMetadata('roles', ['admin']));
+export function Sometimes(on: boolean) {
+  if (on) return applyDecorators(UseGuards(JwtAuthGuard));
+  return applyDecorators(SetMetadata('x', 1));
+}
+export function FallsOff(on: boolean) {
+  if (on) return applyDecorators(UseGuards(JwtAuthGuard));
+}
+export function Throttled() {
+  return applyDecorators(UseGuards(ThrottlerGuard));
+}
+import { UseGuards as Foreign } from 'some-other-lib';
+export function NotNest() { return Foreign(JwtAuthGuard); }`,
+  );
+  write(
+    'lib/index.ts',
+    `export * from './super-user.decorator';
+export * from './compose';`,
+  );
+  const controller = (decorator: string, imports: string): string => `
+${imports}
+@Controller('tenants')
+class TenantController {
+  ${decorator}
+  @Put()
+  update() {}
+}`;
+  const at = join(root, 'tenants/tenant.controller.ts');
+  const from = (names: string) => `import { ${names} } from '../lib';`;
+
+  ruleTester.run('require-guards (wrapped UseGuards)', requireGuards, {
+    valid: nest([
+      {
+        name: 'a helper imported through an export * barrel',
+        filename: at,
+        code: controller('@SuperUser()', from('SuperUser')),
+      },
+      {
+        name: 'a helper imported from its own file',
+        filename: at,
+        code: controller(
+          '@SuperUser()',
+          `import { SuperUser } from '../lib/super-user.decorator';`,
+        ),
+      },
+      {
+        name: 'a constant bound to UseGuards, used bare',
+        filename: at,
+        code: controller('@Guarded', from('Guarded')),
+      },
+      {
+        name: 'a helper that wraps another helper',
+        filename: at,
+        code: controller('@Nested()', from('Nested')),
+      },
+      {
+        name: 'a helper on the controller class',
+        filename: at,
+        code: `${from('SuperUser')}
+@SuperUser()
+@Controller('tenants')
+class TenantController {
+  @Put()
+  update() {}
+}`,
+      },
+      {
+        name: 'a helper defined in the same file',
+        code: `
+import { applyDecorators, UseGuards } from '@nestjs/common';
+function Admin() { return applyDecorators(UseGuards(AdminGuard)); }
+@Controller('tenants')
+class TenantController {
+  @Admin()
+  @Put()
+  update() {}
+}`,
+      },
+    ]),
+    invalid: nest([
+      {
+        name: 'the same route with no decorator is still reported',
+        filename: at,
+        code: controller('', from('SuperUser')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that only sets metadata guards nothing',
+        filename: at,
+        code: controller('@OnlyMetadata()', from('OnlyMetadata')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that guards on only some paths is not proof',
+        filename: at,
+        code: controller('@Sometimes(true)', from('Sometimes')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that can fall off its end without returning is not proof',
+        filename: at,
+        code: controller('@FallsOff(true)', from('FallsOff')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a UseGuards from another package is not the NestJS one',
+        filename: at,
+        code: controller('@NotNest()', from('NotNest')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a self-referencing helper terminates and proves nothing',
+        filename: at,
+        code: controller('@Loop', from('Loop')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that only installs a throttler is not authentication',
+        filename: at,
+        // On a path that names itself privileged; elsewhere a throttler alone
+        // is read as a deliberately public route and stays silent.
+        code: controller('@Throttled()', from('Throttled')).replace(
+          "'tenants'",
+          "'admin/tenants'",
+        ),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that cannot be resolved (path alias) is not assumed to guard',
+        filename: at,
+        code: controller(
+          '@SuperUser()',
+          `import { SuperUser } from '@app/auth';`,
+        ),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a wrapped guard does not satisfy a different required guard',
+        filename: at,
+        code: controller('@SuperUser()', from('SuperUser')),
+        options: [{ requiredGuards: ['RolesGuard'] }],
+        errors: [{ messageId: 'missingRequiredGuard' }],
+      },
+    ]),
+  });
 });
