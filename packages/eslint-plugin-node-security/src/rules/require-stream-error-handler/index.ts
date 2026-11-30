@@ -285,6 +285,9 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
       }
       const forward = propertyName(member);
       if (forward !== 'destroy' && forward !== 'emit') return false;
+      if (forward === 'emit' && !isErrorEvent(member.parent.arguments[0])) {
+        return false;
+      }
       for (
         let node: TSESTree.Node | undefined = member.parent.parent;
         node;

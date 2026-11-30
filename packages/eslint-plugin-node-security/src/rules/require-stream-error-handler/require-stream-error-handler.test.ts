@@ -134,7 +134,10 @@ ruleTester.run('require-stream-error-handler', requireStreamErrorHandler, {
     'obj[fn](fs.createReadStream(p));',
     // `.pipe()` with no destination argument, and with a spread.
     'const s = getStream(); s.pipe();',
-    'const s = getStream(); s.pipe(...targets);',
+    {
+      name: 'a spread pipe argument names no single destination to judge',
+      code: 'const s = getStream(); s.pipe(...targets);',
+    },
     // An 'error' listener on a non-identifier receiver is not attributable to a
     // name, and must not throw.
     "getStream().on('error', log);",

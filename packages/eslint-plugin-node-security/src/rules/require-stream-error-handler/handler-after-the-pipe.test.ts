@@ -202,6 +202,40 @@ describe('require-stream-error-handler — handler after the pipe', () => {
         errors: reports,
       },
       {
+        name: 'a non-error emit inside an error listener is not an error forward',
+        code: `
+          const fs = require('fs');
+          function copy(src) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            src.on('error', e => out.emit('data', e));
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a destroy reference that is never called is not an error forward',
+        code: `
+          const fs = require('fs');
+          function copy(src) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            src.on('error', e => { out.destroy; });
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'one forwarding reference among unrelated ones still covers, a lone unrelated one does not',
+        code: `
+          const fs = require('fs');
+          function copy(src) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            out.on('finish', () => {});
+            src.on('error', e => out.end(e));
+          }
+        `,
+        errors: reports,
+      },
+      {
         // @source Countly api/utils/countlyFs.js:815 (saveFile), :872 (saveStream)
         name: 'real bug: bare is.pipe(os) with no handler on either end',
         code: `
