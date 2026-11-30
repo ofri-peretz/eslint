@@ -25,10 +25,17 @@
       {
         "file": "mcp-tool-helper-shell.js",
         "description": "Low-level MCP Server: a Zod-parsed tool argument is interpolated into a shell command inside a helper the handler calls"
+      },
+      {
+        "file": "mcp-oauth-open-authorization-url.js",
+        "description": "MCP OAuth client provider opens the server-supplied authorization URL with open() and no scheme check (CVE-2025-6514)"
       }
     ],
     "safe": [
-      { "file": "exec-static.js", "description": "exec with a static command" },
+      {
+        "file": "exec-static.js",
+        "description": "exec with a static command"
+      },
       {
         "file": "execFile-array.js",
         "description": "execFile with array arguments"
@@ -40,6 +47,10 @@
       {
         "file": "mcp-tool-helper-enum.js",
         "description": "Low-level MCP Server: a Zod-parsed closed-set argument reaches a helper as an argv element of a fixed binary"
+      },
+      {
+        "file": "mcp-oauth-https-authorization-url.js",
+        "description": "MCP OAuth client provider refuses any authorization URL whose protocol is not https: before opening it"
       }
     ]
   }

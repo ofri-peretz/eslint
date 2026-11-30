@@ -15,12 +15,10 @@ normalize:
   # Node prints its process id in warnings.
   - '\(node:\d+\)'
 approved:
-  # eslint#1832 adds benchmarks/corpus/CWE-532 and two rules. The full-plugin config this
-  # compare runs also turns on the strict-only grpc-security/require-call-deadline, which
-  # correctly reports the deadline-less call in CWE-319/safe/grpc-bearer-over-tls-channel.js
-  # (safe for CWE-319: the channel is TLS). New corpus inputs and one true finding; no other
-  # rule changed.
+  # eslint#1911 adds the CWE-078 MCP OAuth fixtures. The only change is import-next/unambiguous
+  # reporting the new safe fixture (an ES module with no import/export), the same finding every
+  # corpus fixture already gets; no rule's output on an existing input moved.
   - input: corpus.txt
-    base: 032b3ff1559f
-    head: c7e367b5bac0
-    reason: CWE-532 gRPC fixtures added, and require-call-deadline reports a call with no deadline (new rule, correct finding)
+    base: b53e72512920
+    head: ab9e51e96623
+    reason: new CWE-078 MCP OAuth fixtures; import-next/unambiguous reports the new file like every other fixture

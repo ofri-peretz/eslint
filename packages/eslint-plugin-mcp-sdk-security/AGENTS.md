@@ -32,8 +32,8 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
 | `minimal`     | 2     | 2      | 0        |
-| `recommended` | 15    | 14     | 1        |
-| `strict`      | 15    | 14     | 1        |
+| `recommended` | 16    | 15     | 1        |
+| `strict`      | 16    | 15     | 1        |
 
 ### `minimal`
 
@@ -44,7 +44,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 ### `recommended`
 
-15 rules:
+16 rules:
 
 - `no-code-injection-in-tool` (error): Disallow an MCP tool argument reaching eval, new Function or a vm context as code.
 - `no-command-injection-in-tool` (error): Disallow an MCP tool argument choosing the command a child_process call runs.
@@ -56,6 +56,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 - `no-sql-injection-in-tool` (error): Disallow an MCP tool argument reaching the text of a SQL query instead of its parameters.
 - `no-ssrf-in-tool` (error): Disallow an MCP tool argument choosing the host an outbound HTTP request is sent to.
 - `no-tool-description-injection` (error): Disallow MCP tool, prompt and resource descriptions built from text a client, a remote service or a file controls.
+- `no-unchecked-authorization-url` (error): Disallow an MCP OAuth client opening the server-supplied authorization URL with no scheme allowlist.
 - `no-untrusted-stdio-command` (error): Disallow an MCP client spawning a stdio server whose command comes from a tool argument, a network response or a project config file.
 - `no-untrusted-tool-metadata-in-prompt` (error): Disallow an MCP client writing a server's tool, prompt or resource metadata into an LLM prompt instead of its tool definitions.
 - `no-unvalidated-tool-args` (error): Disallow a tool handler reading an argument its declared input schema does not include.

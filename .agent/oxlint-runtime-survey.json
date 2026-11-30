@@ -1130,7 +1130,7 @@
       "examples": []
     },
     "eslint-plugin-mcp-sdk-security/no-credential-leak-in-tool": {
-      "cases": 32,
+      "cases": 47,
       "failed": 0,
       "examples": []
     },
@@ -1142,17 +1142,17 @@
       ]
     },
     "eslint-plugin-mcp-sdk-security/no-path-traversal-in-tool": {
-      "cases": 99,
+      "cases": 114,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-mcp-sdk-security/no-predictable-session-id": {
-      "cases": 80,
+      "cases": 85,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-mcp-sdk-security/no-shared-stateless-transport": {
-      "cases": 31,
+      "cases": 34,
       "failed": 0,
       "examples": []
     },
@@ -1178,13 +1178,18 @@
         "FN kept: a description read relative to the working directory, here or in another module: Should have 3 errors but had 2: ["
       ]
     },
+    "eslint-plugin-mcp-sdk-security/no-unchecked-authorization-url": {
+      "cases": 34,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-mcp-sdk-security/no-untrusted-stdio-command": {
       "cases": 108,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-mcp-sdk-security/no-untrusted-tool-metadata-in-prompt": {
-      "cases": 20,
+      "cases": 30,
       "failed": 0,
       "examples": []
     },
@@ -1196,7 +1201,7 @@
       ]
     },
     "eslint-plugin-mcp-sdk-security/require-http-transport-hardening": {
-      "cases": 98,
+      "cases": 109,
       "failed": 0,
       "examples": []
     },

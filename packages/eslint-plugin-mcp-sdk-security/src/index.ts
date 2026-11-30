@@ -29,6 +29,7 @@ import { noSharedStatelessTransport } from './rules/no-shared-stateless-transpor
 import { noSqlInjectionInTool } from './rules/no-sql-injection-in-tool';
 import { noSsrfInTool } from './rules/no-ssrf-in-tool';
 import { noToolDescriptionInjection } from './rules/no-tool-description-injection';
+import { noUncheckedAuthorizationUrl } from './rules/no-unchecked-authorization-url';
 import { noUntrustedStdioCommand } from './rules/no-untrusted-stdio-command';
 import { noUntrustedToolMetadataInPrompt } from './rules/no-untrusted-tool-metadata-in-prompt';
 import { noUnvalidatedToolArgs } from './rules/no-unvalidated-tool-args';
@@ -45,6 +46,7 @@ export { noSharedStatelessTransport } from './rules/no-shared-stateless-transpor
 export { noSqlInjectionInTool } from './rules/no-sql-injection-in-tool';
 export { noSsrfInTool } from './rules/no-ssrf-in-tool';
 export { noToolDescriptionInjection } from './rules/no-tool-description-injection';
+export { noUncheckedAuthorizationUrl } from './rules/no-unchecked-authorization-url';
 export { noUntrustedStdioCommand } from './rules/no-untrusted-stdio-command';
 export { noUntrustedToolMetadataInPrompt } from './rules/no-untrusted-tool-metadata-in-prompt';
 export { noUnvalidatedToolArgs } from './rules/no-unvalidated-tool-args';
@@ -61,8 +63,8 @@ export { requireToolInputSchema } from './rules/require-tool-input-schema';
  *   - model-facing text: descriptions built from client, remote or file text;
  *   - HTTP transports: DNS-rebinding protection, authentication, stateless
  *     sharing and session IDs;
- *   - clients: server metadata written into a prompt, and the command a stdio
- *     transport spawns.
+ *   - clients: server metadata written into a prompt, the command a stdio
+ *     transport spawns, and the authorization URL an OAuth provider opens.
  */
 export const rules: Record<
   string,
@@ -88,6 +90,8 @@ export const rules: Record<
   'no-ssrf-in-tool': noSsrfInTool,
   // CWE-1427: Improper Neutralization of Input Used for LLM Prompting
   'no-tool-description-injection': noToolDescriptionInjection,
+  // CWE-78: OS Command Injection — the client opening the server's authorization URL (CVE-2025-6514)
+  'no-unchecked-authorization-url': noUncheckedAuthorizationUrl,
   // CWE-78: OS Command Injection — the client spawning a server
   'no-untrusted-stdio-command': noUntrustedStdioCommand,
   // CWE-1427: tool poisoning — server metadata in a client prompt
@@ -154,6 +158,7 @@ const recommendedRules: TSESLint.FlatConfig.Rules = {
   'mcp-sdk-security/no-sql-injection-in-tool': 'error',
   'mcp-sdk-security/no-ssrf-in-tool': 'error',
   'mcp-sdk-security/no-tool-description-injection': 'error',
+  'mcp-sdk-security/no-unchecked-authorization-url': 'error',
   'mcp-sdk-security/no-untrusted-stdio-command': 'error',
   'mcp-sdk-security/no-untrusted-tool-metadata-in-prompt': 'error',
   'mcp-sdk-security/no-unvalidated-tool-args': 'error',
