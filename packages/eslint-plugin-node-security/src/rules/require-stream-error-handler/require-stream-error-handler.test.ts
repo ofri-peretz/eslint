@@ -103,7 +103,10 @@ ruleTester.run('require-stream-error-handler', requireStreamErrorHandler, {
     },
     // A destructured constructor is a bare identifier callee, and a handled
     // name is still handled however the constructor was imported.
-    "const s = createReadStream(p); s.on('error', log); s.pipe(res);",
+    {
+      name: 'a destructured createReadStream with an error listener is handled',
+      code: "const s = createReadStream(p); s.on('error', log); s.pipe(res);",
+    },
     // A bare identifier with no visible binding: the handler may be attached in
     // another module. Unproven is not unhandled.
     {

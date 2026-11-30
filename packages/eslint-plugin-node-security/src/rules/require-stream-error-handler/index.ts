@@ -54,6 +54,7 @@ import {
   isTestFilePath,
   propertyName,
   resolveModuleBinding,
+  staticString,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'unhandledStreamError';
@@ -169,6 +170,11 @@ function returnsToCaller(node: TSESTree.CallExpression): boolean {
   );
 }
 
+/** Is this argument the literal event name `'error'`? */
+function isErrorEvent(node: TSESTree.Node | undefined): boolean {
+  return staticString(node) === 'error';
+}
+
 export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
   name: 'require-stream-error-handler',
   meta: {
@@ -224,6 +230,10 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
     let handledNodes: Set<TSESTree.Node | null>;
     /** Bindings handed to the caller with `return name`. */
     let returned: Set<TSESLint.Scope.Variable>;
+    /** Bindings handed to a call, by identity: the callee may listen. */
+    let escapedVariables: Set<TSESLint.Scope.Variable>;
+    /** `const s = a.pipe(b)`: `s` is `b`, so what covers `s` covers `b`. */
+    let pipeResults: Map<TSESTree.CallExpression, TSESLint.Scope.Variable>;
 
     function variableOf(
       identifier: TSESTree.Identifier,
@@ -239,6 +249,65 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
       }
       return undefined;
     }
+    /**
+     * Is the stream a bound pipe result reaches covered after the pipe?
+     * `.pipe(dest)` returns `dest`, so a listener on the result, returning
+     * it, handing it to a call, or forwarding another stream's error into it
+     * (`src.on('error', e => result.destroy(e))`) all reach the destination.
+     * None of them reaches the SOURCE, which is judged on its own.
+     */
+    function pipeResultCovered(variable: TSESLint.Scope.Variable): boolean {
+      if (
+        handledVariables.has(variable) ||
+        returned.has(variable) ||
+        escapedVariables.has(variable)
+      ) {
+        return true;
+      }
+      return variable.references.some((reference) =>
+        isErrorForward(reference.identifier),
+      );
+    }
+
+    /**
+     * Is this identifier the receiver of `.destroy(e)` / `.emit('error', e)`
+     * inside the callback of an `'error'` listener on some stream?
+     */
+    function isErrorForward(identifier: TSESTree.Node): boolean {
+      const member = identifier.parent;
+      if (
+        member?.type !== AST_NODE_TYPES.MemberExpression ||
+        member.object !== identifier ||
+        member.parent?.type !== AST_NODE_TYPES.CallExpression ||
+        member.parent.callee !== member
+      ) {
+        return false;
+      }
+      const forward = propertyName(member);
+      if (forward !== 'destroy' && forward !== 'emit') return false;
+      for (
+        let node: TSESTree.Node | undefined = member.parent.parent;
+        node;
+        node = node.parent
+      ) {
+        if (
+          node.type !== AST_NODE_TYPES.FunctionExpression &&
+          node.type !== AST_NODE_TYPES.ArrowFunctionExpression
+        ) {
+          continue;
+        }
+        const registration = node.parent;
+        return (
+          registration?.type === AST_NODE_TYPES.CallExpression &&
+          registration.arguments[1] === node &&
+          registration.callee.type === AST_NODE_TYPES.MemberExpression &&
+          LISTENER_METHODS.has(propertyName(registration.callee) ?? '') &&
+          isErrorEvent(registration.arguments[0])
+        );
+      }
+      return false;
+    }
+
     let streamBindings: Set<string>;
     let pending: { node: TSESTree.CallExpression; offender: TSESTree.Node }[];
 
@@ -360,6 +429,8 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
         escaped = new Set<string>();
         handledNodes = new Set();
         returned = new Set();
+        escapedVariables = new Set();
+        pipeResults = new Map();
         /** Names bound to a stream constructor. */
         streamBindings = new Set<string>();
         /** Pipes to judge at Program:exit, once every listener is known. */
@@ -426,6 +497,19 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
           for (const argument of node.arguments) {
             if (argument.type === AST_NODE_TYPES.Identifier) {
               escaped.add(argument.name);
+              const variable = variableOf(argument);
+              if (variable !== undefined) escapedVariables.add(variable);
+            } else if (argument.type === AST_NODE_TYPES.ObjectExpression) {
+              // `createInterface({ input: stream })` hands the stream over too.
+              for (const property of argument.properties) {
+                if (
+                  property.type === AST_NODE_TYPES.Property &&
+                  property.value.type === AST_NODE_TYPES.Identifier
+                ) {
+                  const variable = variableOf(property.value);
+                  if (variable !== undefined) escapedVariables.add(variable);
+                }
+              }
             }
           }
         }
@@ -436,11 +520,7 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
 
         // `s.on('error', …)` — record the name as handled.
         if (LISTENER_METHODS.has(method)) {
-          const event = node.arguments[0];
-          if (
-            event?.type === AST_NODE_TYPES.Literal &&
-            event.value === 'error'
-          ) {
+          if (isErrorEvent(node.arguments[0])) {
             const listened = listenedStream(callee.object);
             if (listened?.type === AST_NODE_TYPES.Identifier) {
               // The variable, not the name: a same-named stream in another
@@ -456,6 +536,18 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
         }
 
         if (method !== 'pipe') return;
+        const parent = node.parent;
+        if (
+          parent?.type === AST_NODE_TYPES.VariableDeclarator &&
+          parent.init === node &&
+          parent.id.type === AST_NODE_TYPES.Identifier
+        ) {
+          // A declarator's own id always has a variable in scope.
+          pipeResults.set(
+            node,
+            variableOf(parent.id) as TSESLint.Scope.Variable,
+          );
+        }
         pending.push({ node, offender: node });
       },
 
@@ -472,8 +564,11 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
           // into it (`platform-express/adapters/express-adapter.ts:829`); the
           // caller attaches the error handler. The SOURCE is not handed back,
           // so it is still judged here.
+          const result = pipeResults.get(node);
           const destination =
-            destinationArg === undefined || returnsToCaller(node)
+            destinationArg === undefined ||
+            returnsToCaller(node) ||
+            (result !== undefined && pipeResultCovered(result))
               ? null
               : unhandledStream(destinationArg);
           const offender = source ?? destination;
