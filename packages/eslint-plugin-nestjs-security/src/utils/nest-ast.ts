@@ -316,7 +316,9 @@ export function memberName(
 }
 
 /** The class's declared superclass name, if it extends a plain identifier. */
-export function superClassName(cls: ClassNode | null): string | null {
+export function superClassName(
+  cls: ClassNode | null | undefined,
+): string | null {
   const sup = cls?.superClass;
   return sup && sup.type === AST_NODE_TYPES.Identifier ? sup.name : null;
 }

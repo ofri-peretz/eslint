@@ -1340,3 +1340,222 @@ ruleTester.run(
     ]),
   },
 );
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Intentionally public routes that one file proves, by binding rather than by
+// name: a decorator the file itself builds from NestJS's `SetMetadata`, and a
+// guard the file itself registers app-wide through `APP_GUARD`. The project
+// scan only reads `*.module.ts`, `main.ts` and `bootstrap.ts`, so neither was
+// visible to it.
+// ─────────────────────────────────────────────────────────────────────────────
+const route = `@Controller('catalog') class CatalogController {`;
+ruleTester.run('require-guards (in-file public proof)', requireGuards, {
+  valid: nest([
+    {
+      name: 'an arrow decorator that is SetMetadata(<public key>, true) is a public marker',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        export const IS_PUBLIC_KEY = 'isPublic';
+        export const Open = () => SetMetadata(IS_PUBLIC_KEY, true);
+        ${route} @Open() @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a function declaration returning SetMetadata with a literal key',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        export function Open() { return SetMetadata('skip-auth', true); }
+        ${route} @Open() @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a SetMetadata import alias is followed, and a class-level marker covers every route',
+      code: `
+        import { Controller, Get, SetMetadata as Meta } from '@nestjs/common';
+        const Open = () => Meta('public', true);
+        @Open() @Controller('catalog') class CatalogController { @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a bare (uncalled) marker reference counts like a call',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = SetMetadata('isPublic', true);
+        ${route} @Open @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a guard bound to APP_GUARD in the same file is a global guard',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ controllers: [CatalogController], providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+    },
+    {
+      name: 'an aliased APP_GUARD and a factory provider are global guards',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD as GLOBAL_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: GLOBAL_GUARD, useFactory: () => new JwtGuard() }] })
+        class CatalogModule {}
+      `,
+    },
+    {
+      name: 'a global guard that only extends a non-throttler base is still a guard',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        class JwtGuard extends AuthBase {}
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+    },
+  ]),
+  invalid: nest([
+    {
+      name: 'a SetMetadata marker with a non-public key is not a public marker',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = () => SetMetadata('featured', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'SetMetadata(<public key>, false) marks the route as not public',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = () => SetMetadata('isPublic', false);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: "a SetMetadata that is not NestJS's own proves nothing",
+      code: `
+        import { Controller, Get } from '@nestjs/common';
+        import { SetMetadata } from './my-metadata';
+        const Open = () => SetMetadata('isPublic', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a metadata key that is not a static string cannot be shown public',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = (key: string) => SetMetadata(key, true);
+        ${route} @Open('isPublic') @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a decorator factory that is not a call to SetMetadata proves nothing',
+      code: `
+        import { Controller, Get } from '@nestjs/common';
+        const Open = () => makeMarker('isPublic', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'allowPublicDecorator: false turns the in-file marker off too',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = () => SetMetadata('isPublic', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      options: [{ allowPublicDecorator: false }],
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'an APP_GUARD that is not from @nestjs/core proves nothing',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from './tokens';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a throttler bound to APP_GUARD authenticates nobody',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a class that extends a throttler authenticates nobody either',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        class RateGuard extends ThrottlerGuard {}
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: RateGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'APP_PIPE is not a guard',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_PIPE } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_PIPE, useClass: ValidationPipe }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'declarations that are not a marker (re-export, no initialiser, no arguments) prove nothing',
+      code: `
+        import { Controller, Get, Module, SetMetadata } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        let Pending;
+        const Empty = () => SetMetadata();
+        const NoValue = () => SetMetadata('isPublic');
+        export { Pending };
+        ${route} @Empty() @NoValue() @Get() list() {} }
+        @Module({ providers: [{ ...base, [dynamicKey]: 1, provide: APP_GUARD, useFactory: undefined, useClass: ThrottlerGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'detectGlobalGuards: false ignores the in-file registration',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+      options: [{ detectGlobalGuards: false }],
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a required guard is not satisfied by an unnamed global one',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+      options: [{ requiredGuards: ['RolesGuard'] }],
+      errors: [{ messageId: 'missingGuards' }],
+    },
+  ]),
+});

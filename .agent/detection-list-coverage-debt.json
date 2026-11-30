@@ -164,7 +164,6 @@
     "healthz",
     "logout",
     "readiness",
-    "registration",
     "reset-password",
     "robots",
     "robots.txt",
