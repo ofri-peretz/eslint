@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-mcp-sdk-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.2.0
+
+### Minor Changes
+
+- **✨ Feature** — Add `no-unchecked-authorization-url` (CWE-78, CVE-2025-6514): reports an OAuth client provider's `redirectToAuthorization` opening the server-supplied URL through `open()`, `child_process` or `shell.openExternal` with no scheme allowlist. On in `recommended` and `strict`.
+
 ## 2.1.6
 
 ### Patch Changes
