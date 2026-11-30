@@ -273,14 +273,12 @@
   ],
   "packages/eslint-plugin-node-security/src/rules/no-zip-slip/index.ts#DEFAULT_ARCHIVE_MODULES": [
     "7zip-min",
-    "archiver",
     "extract-zip",
     "gunzip-maybe",
     "node-7z",
     "node-stream-zip",
     "tar-fs",
     "unzip-stream",
-    "yazl",
     "zip-stream"
   ],
   "packages/eslint-plugin-react-a11y/src/rules/control-has-associated-label.ts#DEFAULT_IGNORE_ELEMENTS": [

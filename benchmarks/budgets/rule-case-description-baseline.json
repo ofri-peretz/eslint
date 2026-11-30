@@ -250,7 +250,7 @@
     "node-security/no-unsafe-dynamic-require": 63,
     "node-security/no-weak-cipher-algorithm": 20,
     "node-security/no-weak-hash-algorithm": 68,
-    "node-security/no-zip-slip": 39,
+    "node-security/no-zip-slip": 38,
     "node-security/prefer-native-crypto": 43,
     "node-security/require-aead-tag-verification": 19,
     "node-security/require-dependency-integrity": 38,
