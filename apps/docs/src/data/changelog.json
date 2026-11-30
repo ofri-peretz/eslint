@@ -5,6 +5,41 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.4.0",
+      "date": "2026-11-30T15:38:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `require-ws-message-authorization` (CWE-639) and `no-unanchored-ws-origin-check` (CWE-1385), both in `strict`. The first reports a `ws` message handler that serves a record chosen by the message without checking it against the connection's user. The second reports a WebSocket Origin allowlist regex missing its `^` or `$` anchor.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.4.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.4.0",
+      "date": "2026-11-30T15:36:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `require-ws-message-authorization` (CWE-639) and `no-unanchored-ws-origin-check` (CWE-1385), both in `strict`. The first reports a `ws` message handler that serves a record chosen by the message without checking it against the connection's user. The second reports a WebSocket Origin allowlist regex missing its `^` or `$` anchor.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-secure-coding",
       "short": "oxlint-plugin-secure-coding",
       "version": "6.5.10",
@@ -35185,21 +35220,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-node-security",
-      "short": "eslint-plugin-node-security",
-      "version": "6.4.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add `require-ws-message-authorization` (CWE-639) and `no-unanchored-ws-origin-check` (CWE-1385), both in `strict`. The first reports a `ws` message handler that serves a record chosen by the message without checking it against the connection's user. The second reports a WebSocket Origin allowlist regex missing its `^` or `$` anchor.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -35495,26 +35515,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-node-security",
-      "short": "oxlint-plugin-node-security",
-      "version": "6.4.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add `require-ws-message-authorization` (CWE-639) and `no-unanchored-ws-origin-check` (CWE-1385), both in `strict`. The first reports a `ws` message handler that serves a record chosen by the message without checking it against the connection's user. The second reports a WebSocket Origin allowlist regex missing its `^` or `$` anchor.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.4.0`",
           "pr": null
         }
       ]
