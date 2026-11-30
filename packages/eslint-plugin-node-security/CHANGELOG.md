@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.3.13
+
+### Patch Changes
+
+- **🐛 Fix** — Simplify the error-forward and returned-pipe checks in `require-stream-error-handler` and add tests that pin them; no behaviour change.
+
 ## 6.3.12
 
 ### Patch Changes
