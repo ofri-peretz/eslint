@@ -120,7 +120,10 @@ ruleTester.run('require-stream-error-handler', requireStreamErrorHandler, {
     },
     // A computed callee names no method statically, so it constructs nothing
     // this rule can identify.
-    'const s = factories[kind](p); s.pipe(res);',
+    {
+      name: 'a stream built by a computed factory call is not provably a stream constructor',
+      code: 'const s = factories[kind](p); s.pipe(res);',
+    },
     // A property access is neither an inline construction nor a name this file
     // binds, so there is nothing to attribute a missing listener to.
     {

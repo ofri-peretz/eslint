@@ -155,10 +155,8 @@ function returnsToCaller(node: TSESTree.CallExpression): boolean {
     ) {
       fn = fn.parent;
     }
-  } else if (
-    parent?.type === AST_NODE_TYPES.ArrowFunctionExpression &&
-    parent.body === node
-  ) {
+  } else if (parent?.type === AST_NODE_TYPES.ArrowFunctionExpression) {
+    // A call's parent can only be an arrow as its expression body.
     fn = parent;
   }
   if (!fn) return false;
@@ -301,7 +299,7 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
         }
         const registration = node.parent;
         return (
-          registration?.type === AST_NODE_TYPES.CallExpression &&
+          registration.type === AST_NODE_TYPES.CallExpression &&
           registration.arguments[1] === node &&
           registration.callee.type === AST_NODE_TYPES.MemberExpression &&
           LISTENER_METHODS.has(propertyName(registration.callee) ?? '') &&

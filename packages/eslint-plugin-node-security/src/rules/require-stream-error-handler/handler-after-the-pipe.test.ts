@@ -29,6 +29,16 @@ describe('require-stream-error-handler — handler after the pipe', () => {
   ruleTester.run('handler-after-the-pipe', requireStreamErrorHandler, {
     valid: [
       {
+        name: 'the source error is forwarded from a function-expression listener',
+        code: `
+          const fs = require('fs');
+          function load(decipher) {
+            const plain = decipher.pipe(fs.createWriteStream('/tmp/x'));
+            decipher.on('error', function (e) { plain.destroy(e); });
+          }
+        `,
+      },
+      {
         name: 'the pipe result is bound and listened to: it is the destination',
         code: `
           const fs = require('fs');
@@ -153,6 +163,50 @@ describe('require-stream-error-handler — handler after the pipe', () => {
       },
     ],
     invalid: [
+      {
+        name: 'a forward from a callback stored in a variable is not registered as a listener',
+        code: `
+          const fs = require('fs');
+          function copy(src) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            const forward = (e) => out.destroy(e);
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a callback in the third argument of a listener call is not the listener',
+        code: `
+          const fs = require('fs');
+          function copy(src) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            src.on('error', 1, () => out.destroy());
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a callback passed to a bare function named like an event call is not a listener',
+        code: `
+          const fs = require('fs');
+          function copy(src, on) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            on('error', () => out.destroy());
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a callback registered with off() does not forward errors',
+        code: `
+          const fs = require('fs');
+          function copy(src) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            src.off('error', () => out.destroy());
+          }
+        `,
+        errors: reports,
+      },
       {
         name: 'a forward from a non-error listener is not an error forward',
         code: `
