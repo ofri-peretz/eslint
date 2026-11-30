@@ -5,6 +5,13 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.3.11
+
+### Patch Changes
+
+- **🐛 Fix** — `require-stream-error-handler` no longer reports a `.pipe()` destination whose pipe result is bound (`const s = a.pipe(b)`) and then listened to, returned, handed to a call, or given the source's error with `src.on('error', e => s.destroy(e))`. A handler on one end still does not cover the other: an uncovered source is reported.
+- **🐛 Fix** — no-zip-slip no longer reports code that creates an archive
+
 ## 6.3.10
 
 ### Patch Changes
