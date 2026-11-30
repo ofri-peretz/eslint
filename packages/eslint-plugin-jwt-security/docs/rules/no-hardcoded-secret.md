@@ -166,7 +166,7 @@ jwt.sign(payload, config.secret); // Member expression treated as safe
 
 ### Reassignable Bindings
 
-**Why**: the key is read through a same-file `const` (including `const SECRET = process.env.JWT_SECRET || 'secret'`) and a `let` that is never reassigned, but a `let` / `var` that is reassigned may hold something else by the time it is used, so its initial value proves nothing.
+**Why**: the key is read through a same-file `const` (including `const SECRET = process.env.JWT_SECRET || 'secret'`, `process.env.S ? process.env.S : 'secret'`, and a default destructured from `process.env`, `const { JWT_SECRET = 'secret' } = process.env`) and a `let` that is never reassigned, but a `let` / `var` that is reassigned may hold something else by the time it is used, so its initial value proves nothing.
 
 ```typescript
 // ⚠️ NOT DETECTED - the let is reassigned

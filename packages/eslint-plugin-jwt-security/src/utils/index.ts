@@ -1483,6 +1483,47 @@ function keyValuesOf(
     .map((prop) => prop.value);
 }
 
+/**
+ * `const { JWT_SECRET = 'fallback' } = process.env`: the default of a binding
+ * destructured straight from `process.env`. Proven by the binding (a `const`
+ * declarator whose init is `process.env`), never by the identifier's name.
+ */
+function destructuredEnvDefault(
+  node: TSESTree.Identifier,
+  sourceCode: SourceCodeLike,
+): TSESTree.Expression | null {
+  const def = findVariable(sourceCode, node)?.defs[0];
+  if (
+    def === undefined ||
+    def.type !== 'Variable' ||
+    def.parent.kind !== 'const' ||
+    def.node.id.type !== AST_NODE_TYPES.ObjectPattern ||
+    def.node.init === null
+  ) {
+    return null;
+  }
+  const init = unwrapTypeSyntax(def.node.init);
+  if (
+    init.type !== AST_NODE_TYPES.MemberExpression ||
+    init.object.type !== AST_NODE_TYPES.Identifier ||
+    init.object.name !== 'process' ||
+    propertyName(init) !== 'env'
+  ) {
+    return null;
+  }
+  for (const prop of def.node.id.properties) {
+    if (
+      prop.type === AST_NODE_TYPES.Property &&
+      prop.value.type === AST_NODE_TYPES.AssignmentPattern &&
+      prop.value.left.type === AST_NODE_TYPES.Identifier &&
+      prop.value.left.name === node.name
+    ) {
+      return prop.value.right;
+    }
+  }
+  return null;
+}
+
 /** A string literal (or byte-wrapped one) that could become the key. */
 export interface KeyLiteral {
   readonly literal: TSESTree.Literal | TSESTree.TemplateLiteral;
@@ -1515,6 +1556,17 @@ export function keyLiterals(
       ...keyLiterals(value.left, sourceCode, depth + 1),
       ...keyLiterals(value.right, sourceCode, depth + 1),
     ];
+  }
+  if (value.type === AST_NODE_TYPES.ConditionalExpression) {
+    // `process.env.S ? process.env.S : 'secret'`: the fallback arm ships.
+    return [
+      ...keyLiterals(value.consequent, sourceCode, depth + 1),
+      ...keyLiterals(value.alternate, sourceCode, depth + 1),
+    ];
+  }
+  if (value.type === AST_NODE_TYPES.Identifier) {
+    const fallback = destructuredEnvDefault(value, sourceCode);
+    if (fallback !== null) return keyLiterals(fallback, sourceCode, depth + 1);
   }
   // A const, a never-reassigned let, a member of an object literal, a
   // same-file function's return: follow it one value-flow step at a time.
