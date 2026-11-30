@@ -165,7 +165,7 @@
       "rules": 28,
       "description": "ESLint Express security rules — detects permissive CORS, missing CSRF protection, missing helmet headers, insecure cookies, and GraphQL introspection in production",
       "category": "framework",
-      "version": "4.4.5",
+      "version": "4.4.6",
       "published": true
     },
     {
