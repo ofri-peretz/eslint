@@ -375,15 +375,18 @@ describe('no-redos-vulnerable-regex', () => {
         valid: [],
         invalid: [
           {
+            name: 'a bounded {2,4} range under an unbounded + is exponential, as in the circulating email validator',
             code: String.raw`const EMAIL_RE = /^([a-zA-Z0-9_\.\-])+\@(([a-zA-Z0-9\-])+\.)+([a-zA-Z0-9]{2,4})+$/;`,
             errors: [{ messageId: 'redosVulnerable' }],
           },
           {
+            name: 'a bounded {2,4} range under + in a base64 chunk pattern is still exponential',
             code: String.raw`const CHUNKS = /^([A-Za-z0-9+/]{2,4})+={0,2}$/;`,
             errors: [{ messageId: 'redosVulnerable' }],
           },
           // Lazy variant: the rewritten quantifier has to keep the `?`.
           {
+            name: 'a lazy {2,4}? under + keeps its ambiguity once the range is relaxed',
             code: String.raw`const LAZY = /^([a-z]{2,4}?)+$/;`,
             errors: [{ messageId: 'redosVulnerable' }],
           },
@@ -781,6 +784,7 @@ describe('no-redos-vulnerable-regex', () => {
           // relaxation rewrites both, so the edit list has to be ordered before
           // it is applied — with one range the comparator is never called.
           {
+            name: 'two relaxed bounded ranges under + are both reported through one finding',
             code: 'export const re = /^([a-z]{2,4})+([0-9]{2,4})+$/;',
             errors: [{ messageId: 'redosVulnerable' }],
           },
