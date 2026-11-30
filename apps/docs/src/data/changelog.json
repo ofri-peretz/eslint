@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1704,
+  "releaseCount": 1710,
   "packageCount": 68,
-  "entryCount": 3642,
+  "entryCount": 3649,
   "oldestYear": 2024,
   "releases": [
     {
@@ -34812,6 +34812,21 @@
     {
       "package": "eslint-plugin-jwt-security",
       "short": "eslint-plugin-jwt-security",
+      "version": "4.0.13",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-hardcoded-secret` now reports a literal fallback reached through a same-file ternary (`process.env.S ? process.env.S : 'secret'`) or a default destructured from `process.env` (`const { JWT_SECRET = 'secret' } = process.env`). A secret imported from another file is still out of scope: a file that only exports the fallback has no JWT call to anchor on, and the rule never decides from the variable's name.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-jwt-security",
+      "short": "eslint-plugin-jwt-security",
       "version": "2.2.9",
       "date": null,
       "isApp": false,
@@ -34935,6 +34950,41 @@
         {
           "kind": "docs",
           "title": "ship an AGENTS.md that tells AI assistants how to enable the plugin and what each preset catches",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.3.6",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`require-guards` no longer reports routes that one file proves public. A decorator the file builds as `SetMetadata(<public key>, true)` from `@nestjs/common` now counts as a public marker, and a guard the file binds to `APP_GUARD` from `@nestjs/core` now counts as a global guard (a throttler still does not). The project scan only reads `*.module.ts`, `main.ts` and `bootstrap.ts`, so neither was visible to it.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.3.11",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`require-stream-error-handler` no longer reports a `.pipe()` destination whose pipe result is bound (`const s = a.pipe(b)`) and then listened to, returned, handed to a call, or given the source's error with `src.on('error', e => s.destroy(e))`. A handler on one end still does not cover the other: an uncovered source is reported.",
+          "pr": null
+        },
+        {
+          "kind": "fix",
+          "title": "no-zip-slip no longer reports code that creates an archive",
           "pr": null
         }
       ]
@@ -35225,6 +35275,21 @@
       ]
     },
     {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.0.13",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.0.13`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-modernization",
       "short": "oxlint-plugin-modernization",
       "version": "4.0.3",
@@ -35235,6 +35300,36 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.3.6",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.3.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.3.11",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.3.11`",
           "pr": null
         }
       ]
