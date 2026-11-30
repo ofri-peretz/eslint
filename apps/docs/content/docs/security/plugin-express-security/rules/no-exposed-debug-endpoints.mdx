@@ -270,8 +270,17 @@ swaggerUi.register('/api-docs', app);
 
 ## Health probes
 
-`/health` itself is still reported: a health route that returns memory, configuration or
-dependency detail is a disclosure. A path segment spelled as a **probe** is the load-balancer
+`/health` is reported unless its handler is provably a probe: a health route that returns memory,
+configuration or dependency detail is a disclosure. A route registered as `(path, handler)` whose
+inline handler only sends **data written in the source** through its own response parameter
+(`res.json({ status: 'ok' })`, `res.sendStatus(200)`, `res.status(200).send('OK')`) is excused:
+it has no way to carry `process`, `os`, configuration or a stack. Any other shape still reports
+whatever the path says: a named or imported handler, a middleware before the handler, a
+variable, a spread, a template substitution, a branch, or a path that also names `/debug` or
+`/admin`. A `/test` route behind auth middleware is not modelled and still reports; disable
+the rule there explicitly.
+
+Separately, a path segment spelled as a **probe** is the load-balancer
 contract and is excused: `health-check`, `healthcheck`, `health_check`, `healthz`
 (case-insensitive). The segment is removed before matching, so `/health-check/debug` still
 reaches `/debug`.

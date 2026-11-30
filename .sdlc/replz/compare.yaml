@@ -15,10 +15,12 @@ normalize:
   # Node prints its process id in warnings.
   - '\(node:\d+\)'
 approved:
-  # eslint#1911 adds the CWE-078 MCP OAuth fixtures. The only change is import-next/unambiguous
-  # reporting the new safe fixture (an ES module with no import/export), the same finding every
-  # corpus fixture already gets; no rule's output on an existing input moved.
+  # eslint#1939 stops express-security/no-exposed-debug-endpoints reporting a /health route whose
+  # inline handler only sends static data. The one finding that disappears is static-root-dirname.js
+  # line 14, `app.get('/health', (req, res) => res.send('ok'))`: a liveness probe, not a debug
+  # endpoint. That fixture's target is express.static(__dirname) on line 12, which this rule never
+  # reported, so no CWE recall moves.
   - input: corpus.txt
-    base: b53e72512920
-    head: ab9e51e96623
-    reason: new CWE-078 MCP OAuth fixtures; import-next/unambiguous reports the new file like every other fixture
+    base: ab9e51e96623
+    head: 2c54c5286925
+    reason: a static /health probe is no longer reported as a debug endpoint; the fixture's CWE-548 target is the express.static(__dirname) line

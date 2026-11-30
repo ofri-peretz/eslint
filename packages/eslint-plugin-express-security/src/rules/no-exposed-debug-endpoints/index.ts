@@ -108,6 +108,92 @@ function fileMatches(filename: string, pattern: string): boolean {
   return new RegExp(`(?:^|/)${body}$`).test(path);
 }
 
+/** `res` methods that only shape or send what they are handed. */
+const RESPONSE_METHODS: ReadonlySet<string> = new Set([
+  'status',
+  'sendStatus',
+  'send',
+  'json',
+  'end',
+  'type',
+  'set',
+  'header',
+]);
+
+/**
+ * Is this expression data written out in the source: a literal, a template with
+ * no substitution, or an object or array made only of such values?
+ */
+function isStaticData(node: TSESTree.Node): boolean {
+  if (node.type === 'Literal') return true;
+  if (node.type === 'TemplateLiteral') return node.expressions.length === 0;
+  if (node.type === 'ArrayExpression') {
+    return node.elements.every((el) => el !== null && isStaticData(el));
+  }
+  // A getter or method has a function for its value, which is not static data.
+  return (
+    node.type === 'ObjectExpression' &&
+    node.properties.every(
+      (prop) =>
+        prop.type === 'Property' && !prop.computed && isStaticData(prop.value),
+    )
+  );
+}
+
+/** Is this expression `res.<method>(static data)`, possibly chained (`res.status(200).json({ ok: true })`)? */
+function isStaticResponse(node: TSESTree.Node, res: string): boolean {
+  if (
+    node.type !== 'CallExpression' ||
+    node.callee.type !== 'MemberExpression' ||
+    !namesOneOf(propertyName(node.callee), RESPONSE_METHODS) ||
+    !node.arguments.every(isStaticData)
+  ) {
+    return false;
+  }
+  const target = node.callee.object;
+  return target.type === 'Identifier'
+    ? target.name === res
+    : isStaticResponse(target, res);
+}
+
+/**
+ * Does this route registration answer with data written in the source and
+ * nothing else?
+ *
+ * This is the whole definition of a probe the rule accepts: `(path, handler)`
+ * where the handler is written inline and every statement in it sends static
+ * data through its own response parameter. Such a handler has no way to carry
+ * `process`, `os`, configuration, a stack or a dependency's state, so it
+ * discloses nothing a debug endpoint exists to disclose. Anything else (an
+ * extra middleware, a router, a handler that reads a variable, branches or
+ * awaits) is not proven and keeps the finding.
+ */
+function answersWithStaticData(node: TSESTree.CallExpression): boolean {
+  const handler = node.arguments[1];
+  if (
+    node.arguments.length !== 2 ||
+    (handler.type !== 'ArrowFunctionExpression' &&
+      handler.type !== 'FunctionExpression')
+  ) {
+    return false;
+  }
+  const resParam = handler.params[1];
+  if (resParam?.type !== 'Identifier') return false;
+  const res = resParam.name;
+  if (handler.body.type !== 'BlockStatement') {
+    return isStaticResponse(handler.body, res);
+  }
+  return handler.body.body.every((statement) => {
+    if (statement.type === 'ExpressionStatement') {
+      return isStaticResponse(statement.expression, res);
+    }
+    return (
+      statement.type === 'ReturnStatement' &&
+      (statement.argument === null || isStaticResponse(statement.argument, res))
+    );
+  });
+}
+
 /** `NODE_ENV` values that name an environment other than production. */
 const NON_PRODUCTION_ENVS = new Set(['development', 'dev', 'test', 'local']);
 
@@ -415,8 +501,21 @@ export const noExposedDebugEndpoints = createRule<RuleOptions, MessageIds>({
                   .filter((segment) => !HEALTH_PROBE_SEGMENTS.has(segment))
                   .join('/')
               : written;
+          const matched = debugPaths.filter((dp) =>
+            path.includes(dp.toLowerCase()),
+          );
+          // `/health` is on the default list because a health route can report
+          // the host. One that only sends static data cannot, so it is not a
+          // debug endpoint. A route that also matches another entry
+          // (`/health/debug`) or that the handler's shape does not prove
+          // static keeps the finding.
           if (
-            debugPaths.some((dp) => path.includes(dp.toLowerCase())) &&
+            matched.length > 0 &&
+            !(
+              usingDefaultPaths &&
+              matched.every((dp) => dp === '/health') &&
+              answersWithStaticData(node)
+            ) &&
             !registeredOutsideProductionOnly(node)
           ) {
             context.report({ node: pathArg, messageId: 'violationDetected' });
