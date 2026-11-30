@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1698,
+  "releaseCount": 1700,
   "packageCount": 68,
-  "entryCount": 3636,
+  "entryCount": 3638,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.3.5",
+      "date": "2026-11-30T00:06:48Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.3.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.3.5",
+      "date": "2026-11-30T00:05:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-missing-validation-pipe` recognises a Zod validation pipe through one `PipeRef` predicate instead of a name-keyed branch, with tests that pin the import-path boundary (nested and bare `nestjs-zod` namespace members are not pipes; a foreign `StandardSchemaValidationPipe` does not enforce a schema).",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-nestjs-security",
       "short": "oxlint-plugin-nestjs-security",
