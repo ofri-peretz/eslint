@@ -51,6 +51,50 @@ export interface BacktrackingReport {
   exponential: boolean;
 }
 
+/**
+ * A greedy run that cannot be made to fail by what follows it.
+ *
+ * `^#[ \t]+(.+)$` under `m` is linear: greedy `.+` runs to the line end, `$`
+ * matches exactly there, so the tail never fails, nothing backtracks into
+ * `.+`, and `[ \t]+` and `.+` never trade characters. Measured:
+ * `'#' + ' \t'.repeat(40000) + '\r'` matches in 0.0 ms.
+ *
+ * Three conditions, all structural:
+ *  - `q` is greedy, unbounded, and repeats one character-like element;
+ *  - everything after `q`, up through every enclosing group, is a `$`
+ *    assertion and nothing else, and no quantifier encloses `q` (a loop would
+ *    send the match round again);
+ *  - the greedy run stops only where `$` holds. It stops at the end of input or
+ *    before a character outside its set, so every such character must be a
+ *    position `$` accepts: a line terminator under `m`, nothing otherwise. That
+ *    is why `.+$` without `m` is NOT covered (it stops at `\r` and `$` fails
+ *    there) while `[^]+$` and `.+$` under `s` are.
+ */
+function runsToAcceptingEnd(q: Quantifier, f: Flags): boolean {
+  if (!q.greedy || q.max !== Infinity || !isCharacterLike(q.element)) {
+    return false;
+  }
+  let node: Node = q;
+  for (;;) {
+    // Never null: the walk stops at the Pattern, the only parentless node.
+    const parent = node.parent as Node;
+    if (parent.type === 'Quantifier') return false;
+    if (parent.type === 'Assertion') return false;
+    if (parent.type === 'Alternative') {
+      const after = parent.elements.slice(
+        parent.elements.indexOf(node as never) + 1,
+      );
+      if (!after.every((e) => e.type === 'Assertion' && e.kind === 'end')) {
+        return false;
+      }
+    }
+    if (parent.type === 'Pattern') break;
+    node = parent;
+  }
+  const stops = toCharSet(q.element, f).negate();
+  return stops.isSubsetOf(f.multiline ? lineTerminatorChars(f) : emptyChars(f));
+}
+
 /** What an element consumes, and what a lookaround next to it requires of the character there. */
 interface Step {
   consume: CharSet;
@@ -320,7 +364,12 @@ export function analyse(input: { pattern: Pattern; flags: Flags }): {
     ) {
       if (!alreadySeen(seen.self, inner, outer))
         reports.push({ type: 'Self', exponential: degree(outer) });
-    } else if (!alreadySeen(seen.trade, start, other)) {
+    } else if (
+      // Not a trade at all: `other` is a greedy run to the line end that
+      // nothing after it can fail. See runsToAcceptingEnd.
+      !runsToAcceptingEnd(other, f) &&
+      !alreadySeen(seen.trade, start, other)
+    ) {
       reports.push({
         type: 'Trade',
         exponential: degree(closestAncestor(start, other)),
