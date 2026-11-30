@@ -3,7 +3,8 @@ name: Verification Scorecard
 # How well this repository's checks catch bugs, from git history alone (replz scorecard, burgee):
 # escapes traced from reverts and fixes, provedone receipts, and replz recall. No model runs. A
 # measure that leaves its band in .sdlc/bands/verification-scorecard.json fails the run with the
-# `next:` fix it points at.
+# `next:` fix it points at. `--ci` also reads the window's workflow runs through gh and scores
+# pass^3 per check from its re-runs; `minPassK` holds the least reliable one.
 
 on:
   schedule:
@@ -21,7 +22,10 @@ jobs:
   score:
     name: Score the checks
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      actions: read
     steps:
       # Full history: SZZ blames the lines each fix changed back to the pull request that wrote them.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -34,9 +38,11 @@ jobs:
 
       - name: Score
         shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
         run: |
           set -o pipefail
-          npx --yes replz@1 scorecard --ref HEAD --ratchet .sdlc/bands/verification-scorecard.json 2>&1 | tee scorecard.log
+          npx --yes replz@1 scorecard --ref HEAD --ci --ratchet .sdlc/bands/verification-scorecard.json 2>&1 | tee scorecard.log
 
       - name: Summary
         if: always()
