@@ -76,7 +76,7 @@ withCanonicalDocsUrls('plugin-nestjs-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-nestjs-security',
-    version: '4.3.5',
+    version: '4.3.6',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
