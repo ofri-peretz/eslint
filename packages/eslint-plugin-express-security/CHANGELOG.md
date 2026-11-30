@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-express-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.4.5
+
+### Patch Changes
+
+- **🐛 Fix** — `require-route-authentication` no longer reports routes behind an inline `app.use((req, res, next) => ...)` guard. An arrow or function middleware that passes its request parameter to an auth-shaped callee (`validateSessionMiddleware(req, res, next)`) now counts as router-wide authentication, decided by the request binding reaching the guard call. A call that does not receive the request does not count.
+
 ## 4.4.4
 
 ### Patch Changes
