@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-jwt-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.0.13
+
+### Patch Changes
+
+- **🐛 Fix** — `no-hardcoded-secret` now reports a literal fallback reached through a same-file ternary (`process.env.S ? process.env.S : 'secret'`) or a default destructured from `process.env` (`const { JWT_SECRET = 'secret' } = process.env`). A secret imported from another file is still out of scope: a file that only exports the fallback has no JWT call to anchor on, and the rule never decides from the variable's name.
+
 ## 4.0.12
 
 ### Patch Changes

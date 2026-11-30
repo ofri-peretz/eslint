@@ -24,6 +24,43 @@ describe('no-hardcoded-secret', () => {
   describe('Valid Code - Safe Key Sources', () => {
     ruleTester.run('valid - environment and config', noHardcodedSecret, {
       valid: [
+        {
+          name: 'process.env alone through a const',
+          code: `import jwt from 'jsonwebtoken';
+const secret = process.env.JWT_SECRET;
+jwt.sign(u, secret);`,
+        },
+        {
+          name: 'throw-if-missing instead of a fallback',
+          code: `import jwt from 'jsonwebtoken';
+const secret = process.env.JWT_SECRET;
+if (!secret) throw new Error('JWT_SECRET is required');
+jwt.sign(u, secret);`,
+        },
+        {
+          name: 'a ?? throw fallback is not a literal',
+          code: `import jwt from 'jsonwebtoken';
+const secret = process.env.JWT_SECRET ?? (() => { throw new Error('missing'); })();
+jwt.sign(u, secret);`,
+        },
+        {
+          name: 'a destructured process.env binding without a default',
+          code: `import jwt from 'jsonwebtoken';
+const { JWT_SECRET } = process.env;
+jwt.sign(u, JWT_SECRET);`,
+        },
+        {
+          name: 'a destructured default from a config object, not process.env',
+          code: `import jwt from 'jsonwebtoken';
+const { JWT_SECRET = 'abc' } = loadConfig();
+jwt.sign(u, JWT_SECRET);`,
+        },
+        {
+          name: 'a ternary whose arms are both env reads',
+          code: `import jwt from 'jsonwebtoken';
+const secret = process.env.A ? process.env.A : process.env.B;
+jwt.sign(u, secret);`,
+        },
         // Environment variable
         {
           name: 'the secret comes from the environment',
@@ -242,6 +279,41 @@ await new SignJWT({ sub }).setProtectedHeader({ alg: 'ES256' }).sign(await loadP
       },
     ],
     invalid: [
+      {
+        name: 'a same-file exported const with a literal || fallback (WhatsApp-Clone-Server)',
+        code: `import * as jwt from 'jsonwebtoken';
+export const secret = process.env.JWT_SECRET || '70p53cr37';
+export function sign(username: string) { return jwt.sign(username, secret); }`,
+        errors: [{ messageId: 'hardcodedSecret' }],
+      },
+      {
+        name: 'a const with a literal ?? fallback, used by a named sign import',
+        code: `import { sign } from 'jsonwebtoken';
+const secret = process.env.JWT_SECRET ?? '70p53cr37';
+sign(username, secret);`,
+        errors: [{ messageId: 'hardcodedSecret' }],
+      },
+      {
+        name: 'a ternary env read with a literal else arm',
+        code: `import jwt from 'jsonwebtoken';
+const secret = process.env.JWT_SECRET ? process.env.JWT_SECRET : 'abc';
+jwt.sign(u, secret);`,
+        errors: [{ messageId: 'hardcodedSecret' }],
+      },
+      {
+        name: "a destructured process['env'] default literal",
+        code: `import jwt from 'jsonwebtoken';
+const { JWT_SECRET = 'abc' } = process['env'];
+jwt.sign(u, JWT_SECRET);`,
+        errors: [{ messageId: 'hardcodedSecret' }],
+      },
+      {
+        name: 'a destructured process.env default literal',
+        code: `import jwt from 'jsonwebtoken';
+const { JWT_SECRET = 'abc' } = process.env;
+jwt.sign(u, JWT_SECRET);`,
+        errors: [{ messageId: 'hardcodedSecret' }],
+      },
       {
         name: 'FN-1: an env var with a hardcoded || fallback',
         code: `import jwt from 'jsonwebtoken';

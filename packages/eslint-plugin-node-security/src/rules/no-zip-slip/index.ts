@@ -207,6 +207,17 @@ const TEXT_SINKS: ReadonlySet<string> = new Set([
  */
 const NODE_TAR_EXTRACT: ReadonlySet<string> = new Set(['extract', 'x']);
 
+/**
+ * @protocol-constant The `fs` and `fs/promises` functions that only READ the
+ * path they are given, as Node documents them. Reading a joined path writes
+ * nothing, so it is not an extraction.
+ */
+const FS_READERS: ReadonlySet<string> = new Set([
+  'readFile',
+  'readFileSync',
+  'createReadStream',
+]);
+
 /** Extractor methods whose FIRST argument is the destination directory. */
 const DESTINATION_FIRST: ReadonlySet<string> = new Set([
   'extractAllTo',
@@ -580,6 +591,117 @@ export const noZipSlip = createRule<RuleOptions, MessageIds>({
         );
       }
       return false;
+    };
+
+    /** Is this callee one of `fs`'s read-only functions, however it is spelled? */
+    const isFsReader = (callee: TSESTree.Expression): boolean => {
+      const binding = resolveModuleBinding(
+        callee,
+        context.sourceCode.getScope(callee),
+      );
+      if (binding === undefined) return false;
+      const path =
+        binding.module === 'fs/promises' ||
+        binding.module === 'node:fs/promises'
+          ? binding.path
+          : binding.module === 'fs' && binding.path[0] === 'promises'
+            ? binding.path.slice(1)
+            : binding.module === 'fs'
+              ? binding.path
+              : [];
+      return path.length === 1 && FS_READERS.has(path[0]);
+    };
+
+    /**
+     * Is this receiver an archive handle that was constructed EMPTY — so it
+     * holds nothing an attacker wrote and every method on it adds to it?
+     *
+     * Judged from the declaration, not the name: a `const` written once whose
+     * initializer is a call to what an archive module exports, with no
+     * argument that could be an existing archive. `new Lib()` and
+     * `lib('zip', { level: 9 })` qualify; `new Lib(upload)` opens something
+     * and `new Lib('./a.zip')` does too.
+     */
+    const isFreshArchiveHandle = (receiver: TSESTree.Node): boolean => {
+      if (receiver.type !== 'Identifier') return false;
+      let variable: TSESLint.Scope.Variable | undefined;
+      for (
+        let scope: TSESLint.Scope.Scope | null =
+          context.sourceCode.getScope(receiver);
+        scope && !variable;
+        scope = scope.upper
+      ) {
+        variable = scope.variables.find((v) => v.name === receiver.name);
+      }
+      const def = variable?.defs[0];
+      if (
+        variable === undefined ||
+        variable.defs.length !== 1 ||
+        def?.node.type !== 'VariableDeclarator' ||
+        def.node.id.type !== 'Identifier' ||
+        variable.references.some((ref) => ref.isWrite() && !ref.init)
+      ) {
+        return false;
+      }
+      const init = def.node.init;
+      if (init?.type !== 'NewExpression' && init?.type !== 'CallExpression') {
+        return false;
+      }
+      const binding = resolveModuleBinding(
+        init.callee,
+        context.sourceCode.getScope(init.callee),
+      );
+      if (
+        binding === undefined ||
+        !isArchiveModule(binding.module) ||
+        binding.path.length !== 0
+      ) {
+        return false;
+      }
+      // `new Lib(x)` opens x; a plain factory call takes a format and options.
+      return init.arguments.every((arg) =>
+        init.type === 'NewExpression'
+          ? arg.type === 'ObjectExpression'
+          : arg.type === 'ObjectExpression' || arg.type === 'Literal',
+      );
+    };
+
+    /**
+     * Does this path only ever feed archive CREATION: a filesystem read, or a
+     * method of an empty archive handle? Zip slip is a write of an entry name
+     * under a destination; building an archive reads a file and names the
+     * entry. Followed through a `const`, and every read of it must qualify, so
+     * a path that is also written still reports.
+     *
+     * @source WikiDocs — archiver, JSZip and adm-zip building a download.
+     */
+    const feedsArchiveCreation = (node: TSESTree.Node): boolean => {
+      const parent = node.parent;
+      if (parent?.type === 'CallExpression' && parent.callee !== node) {
+        const callee = parent.callee;
+        return (
+          isFsReader(callee) ||
+          (callee.type === 'MemberExpression' &&
+            isFreshArchiveHandle(callee.object))
+        );
+      }
+      if (
+        parent?.type !== 'VariableDeclarator' ||
+        parent.init !== node ||
+        parent.id.type !== 'Identifier'
+      ) {
+        return false;
+      }
+      const reads = context.sourceCode
+        .getDeclaredVariables(parent)
+        .flatMap((variable) => variable.references)
+        .filter((ref) => !ref.init);
+      return (
+        reads.length > 0 &&
+        reads.every(
+          (ref) => ref.isRead() && feedsArchiveCreation(ref.identifier),
+        )
+      );
     };
 
     // Safety checks are implemented directly in the handlers
@@ -1133,7 +1255,11 @@ export const noZipSlip = createRule<RuleOptions, MessageIds>({
               // `fs.readdirSync` Dirent, whose name the local filesystem
               // authored, and `require.resolve(args.path)` is not an archive
               // at all.
-              if (!isPathValidated(arg) && !consumedAsText(node)) {
+              if (
+                !isPathValidated(arg) &&
+                !consumedAsText(node) &&
+                !feedsArchiveCreation(node)
+              ) {
                 pending.push(() => {
                   if (!hasArchiveContext) return;
                   if (isCanonicalizedInPlace(arg)) return;

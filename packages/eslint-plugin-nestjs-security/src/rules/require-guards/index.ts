@@ -22,6 +22,7 @@ import {
   isTestFilePath,
   objectKeyName,
   staticString,
+  valueFollow,
 } from '@interlace/eslint-devkit';
 import {
   decoratorCall,
@@ -30,6 +31,7 @@ import {
   expressionName,
   findDecorator,
   hasDecorator,
+  isModuleExport,
   DEFAULT_AUTH_DECORATORS,
   collectImportOrigins,
   isAccessControlDecorator,
@@ -90,6 +92,37 @@ const PUBLIC_DECORATORS = new Set([
   // @nestjs/terminus marks a liveness/readiness probe, which is public by design.
   'HealthCheck',
 ]);
+
+// @vocabulary NestJS custom provider API: the keys that name a provider's class
+const PROVIDER_CLASS_KEYS: ReadonlySet<string> = new Set([
+  'useClass',
+  'useExisting',
+]);
+
+/** A metadata key that names "this route skips authentication". */
+const PUBLIC_METADATA_KEY = /public|skipauth|noauth|anonymous/;
+
+/**
+ * The call a decorator factory returns: `() => X`, `() => { return X; }`,
+ * `function f() { return X; }`, or the call itself when the constant is bound
+ * straight to it (`const Open = SetMetadata('isPublic', true)`).
+ */
+function factoryResult(init: TSESTree.Node): TSESTree.Node | null {
+  if (init.type === AST_NODE_TYPES.CallExpression) return init;
+  if (
+    init.type !== AST_NODE_TYPES.ArrowFunctionExpression &&
+    init.type !== AST_NODE_TYPES.FunctionExpression &&
+    init.type !== AST_NODE_TYPES.FunctionDeclaration
+  ) {
+    return null;
+  }
+  if (init.body.type !== AST_NODE_TYPES.BlockStatement) return init.body;
+  const [only] = init.body.body;
+  return init.body.body.length === 1 &&
+    only.type === AST_NODE_TYPES.ReturnStatement
+    ? only.argument
+    : null;
+}
 
 /**
  * Routes that cannot require authentication, because they are how a caller
@@ -410,6 +443,63 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
     );
 
     const origins = collectImportOrigins(context.sourceCode.ast);
+
+    // Top-level `const KEY = 'literal'`, so `SetMetadata(IS_PUBLIC_KEY, true)`
+    // can be read when the key is a constant of this file.
+    const stringConstants = new Map<string, string>();
+    /** Decorators this file builds as `SetMetadata(<public key>, true)`. */
+    const localPublicMarkers = new Set<string>();
+    const topLevel = context.sourceCode.ast.body.map(
+      (stmt) =>
+        (stmt.type === AST_NODE_TYPES.ExportNamedDeclaration
+          ? stmt.declaration
+          : stmt) ?? stmt,
+    );
+    const topLevelBindings = topLevel.flatMap((stmt) =>
+      stmt.type === AST_NODE_TYPES.VariableDeclaration
+        ? stmt.declarations.flatMap((d) =>
+            d.id.type === AST_NODE_TYPES.Identifier && d.init
+              ? [{ name: d.id.name, init: d.init as TSESTree.Node }]
+              : [],
+          )
+        : stmt.type === AST_NODE_TYPES.FunctionDeclaration && stmt.id
+          ? [{ name: stmt.id.name, init: stmt as TSESTree.Node }]
+          : [],
+    );
+    for (const { name, init } of topLevelBindings) {
+      const value = staticString(init);
+      if (value !== null) stringConstants.set(name, value);
+    }
+    for (const { name, init } of topLevelBindings) {
+      const call = factoryResult(init);
+      if (
+        call?.type !== AST_NODE_TYPES.CallExpression ||
+        !isModuleExport(
+          call.callee,
+          context.sourceCode.getScope(call),
+          '@nestjs/common',
+          'SetMetadata',
+        )
+      ) {
+        continue;
+      }
+      const [key, value] = call.arguments;
+      const keyText =
+        key?.type === AST_NODE_TYPES.Identifier
+          ? stringConstants.get(key.name)
+          : staticString(key ?? null);
+      if (
+        keyText !== undefined &&
+        keyText !== null &&
+        PUBLIC_METADATA_KEY.test(
+          keyText.toLowerCase().replace(/[^a-z]/g, ''),
+        ) &&
+        value?.type === AST_NODE_TYPES.Literal &&
+        value.value === true
+      ) {
+        localPublicMarkers.add(name);
+      }
+    }
     // `UseGuards` stays in the set: `isAuth` below excludes it explicitly,
     // because its arguments are inspected rather than taken as proof.
     const authNames = new Set([...DEFAULT_AUTH_DECORATORS, ...authDecorators]);
@@ -456,14 +546,106 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
     function guardNames(
       decorators: TSESTree.Decorator[] | undefined,
     ): string[] | null {
+      // typescript-estree always sets `decorators` to an array.
+      const wrapped = wrappedGuardNames(decorators as TSESTree.Decorator[]);
       const dec = findDecorator(decorators, 'UseGuards');
-      if (!dec) return null;
+      if (!dec) return wrapped;
       const call = decoratorCall(dec);
       // A bare `@UseGuards` reference names no guard.
-      if (!call) return [];
+      if (!call) return wrapped ?? [];
       // `AuthGuard`, `new RolesGuard()`, `AuthGuard('jwt')` and `passport.AuthGuard`
       // all resolve to the guard's own name.
-      return call.arguments.map(expressionName);
+      return [...(wrapped ?? []), ...call.arguments.map(expressionName)];
+    }
+
+    /**
+     * The guards `node`, read where it was written, installs through
+     * `UseGuards(...)` or an `applyDecorators(...)` composing one; `null` when
+     * it installs none. `env` is the file the node sits in, which for a helper
+     * imported from another module is that module, so its own imports decide
+     * what `UseGuards` is.
+     */
+    function guardsInstalledBy(
+      start: valueFollow.Value,
+      depth = 0,
+    ): string[] | null {
+      // `const D = applyDecorators(D)` would otherwise never end.
+      if (depth > 2) return null;
+      const { node, env } = valueFollow.follow(start);
+      if (node.type !== AST_NODE_TYPES.CallExpression) return null;
+      const scope = env.scopeOf(node);
+      if (isModuleExport(node.callee, scope, '@nestjs/common', 'UseGuards')) {
+        return node.arguments.map(expressionName);
+      }
+      if (
+        !isModuleExport(node.callee, scope, '@nestjs/common', 'applyDecorators')
+      ) {
+        return null;
+      }
+      const found = node.arguments.flatMap((arg) => {
+        const inner = guardsInstalledBy(
+          valueFollow.valueAt(arg, env),
+          depth + 1,
+        );
+        return inner === null ? [] : [inner];
+      });
+      return found.length === 0 ? null : found.flat();
+    }
+
+    /**
+     * Guards applied by a project decorator that wraps `UseGuards`:
+     *
+     *   export function SuperUser() {
+     *     return applyDecorators(UseGuards(JwtAuthGuard, SuperUserGuard));
+     *   }
+     *
+     * The helper is followed to its definition, in this file or across
+     * relative imports and `export *` barrels, and read there; its name says
+     * nothing. line/abc-user-feedback guards its admin routes with `@SuperUser()`
+     * from another file, and every one was reported as unguarded. A helper this
+     * cannot reach (a path alias, a package), or one that does not install a
+     * guard on every path out of it, is not assumed to guard.
+     */
+    function wrappedGuardNames(
+      decorators: TSESTree.Decorator[],
+    ): string[] | null {
+      const env = valueFollow.envOf(context);
+      const collected: string[] = [];
+      let found = false;
+      for (const dec of decorators) {
+        const call = decoratorCall(dec);
+        const callee = call ? call.callee : dec.expression;
+        if (callee.type !== AST_NODE_TYPES.Identifier) continue;
+        const helper = valueFollow.follow(valueFollow.valueAt(callee, env));
+        let installed: string[][] | null;
+        if (!call) {
+          // `@Guarded` with `export const Guarded = UseGuards(...)`.
+          const names = guardsInstalledBy(helper);
+          installed = names === null ? null : [names];
+        } else {
+          const fn = helper.node;
+          if (
+            fn.type !== AST_NODE_TYPES.FunctionDeclaration &&
+            fn.type !== AST_NODE_TYPES.FunctionExpression &&
+            fn.type !== AST_NODE_TYPES.ArrowFunctionExpression
+          ) {
+            continue;
+          }
+          // Every way out of the helper must install a guard.
+          const results = valueFollow.returnedValues(fn);
+          if (results === null) continue;
+          const perResult = results.map((result) =>
+            guardsInstalledBy(valueFollow.valueAt(result, helper.env)),
+          );
+          installed = perResult.every((names) => names !== null)
+            ? (perResult as string[][])
+            : null;
+        }
+        if (installed === null) continue;
+        found = true;
+        for (const names of installed) collected.push(...names);
+      }
+      return found ? collected : null;
     }
 
     /**
@@ -494,7 +676,22 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
       decorators: TSESTree.Decorator[] | undefined,
     ): boolean {
       if (!allowPublicDecorator) return false;
-      return hasDecorator(decorators, PUBLIC_DECORATORS);
+      return (
+        hasDecorator(decorators, PUBLIC_DECORATORS) ||
+        // Only a bare identifier is this file's own marker: `ns.Open` is
+        // another module's `Open`, whatever it is called.
+        // A route handler or controller always has a decorators array here.
+        (decorators as TSESTree.Decorator[]).some((dec) => {
+          const target =
+            dec.expression.type === AST_NODE_TYPES.CallExpression
+              ? dec.expression.callee
+              : dec.expression;
+          return (
+            target.type === AST_NODE_TYPES.Identifier &&
+            localPublicMarkers.has(target.name)
+          );
+        })
+      );
     }
 
     /**
@@ -855,6 +1052,20 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
       return found;
     }
 
+    /**
+     * Provider objects in this file that bind `APP_GUARD`, each as the name of
+     * the class it uses (empty for a factory or value, whose guard cannot be
+     * read). The project scan reads only module and bootstrap files, so a
+     * registration made in a controller's own file was invisible to it.
+     */
+    const globalGuardClasses: string[] = [];
+    function throttles(name: string): boolean {
+      return (
+        NON_AUTH_GUARD.test(name) ||
+        NON_AUTH_GUARD.test(superClassName(classesByName.get(name)) ?? '')
+      );
+    }
+
     function registerClass(node: ClassNode): void {
       if (node.id?.name) {
         classesByName.set(node.id.name, node);
@@ -864,6 +1075,30 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
     return {
       ClassDeclaration: registerClass,
       ClassExpression: registerClass,
+
+      Property(node: TSESTree.Property) {
+        if (
+          !detectGlobalGuards ||
+          node.parent.type !== AST_NODE_TYPES.ObjectExpression ||
+          objectKeyName(node) !== 'provide' ||
+          !isModuleExport(
+            node.value,
+            context.sourceCode.getScope(node),
+            '@nestjs/core',
+            'APP_GUARD',
+          )
+        ) {
+          return;
+        }
+        const used = node.parent.properties.find(
+          (prop): prop is TSESTree.Property =>
+            prop.type === AST_NODE_TYPES.Property &&
+            PROVIDER_CLASS_KEYS.has(objectKeyName(prop) ?? ''),
+        );
+        globalGuardClasses.push(
+          used?.value.type === AST_NODE_TYPES.Identifier ? used.value.name : '',
+        );
+      },
 
       MethodDefinition(node: TSESTree.MethodDefinition) {
         const cls = enclosingClass(node);
@@ -882,6 +1117,14 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
       },
 
       'Program:exit'() {
+        // Same rule as the project-wide registration: a global guard clears
+        // the file unless the config demands one specific guard.
+        if (
+          requiredGuards.length === 0 &&
+          globalGuardClasses.some((name) => !throttles(name))
+        ) {
+          return;
+        }
         for (const { node, cls, name } of pending) {
           // A project-specific auth decorator (@Auth, @Authenticated, ...) is
           // access control even though it never mentions @UseGuards.

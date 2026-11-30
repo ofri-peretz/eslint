@@ -1,4 +1,7 @@
 import { RuleTester } from '@typescript-eslint/rule-tester';
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { dirname, join } from 'node:path';
 import { requireGuards } from './index';
 
 /**
@@ -1340,3 +1343,410 @@ ruleTester.run(
     ]),
   },
 );
+
+// ─────────────────────────────────────────────────────────────────────────────
+// Intentionally public routes that one file proves, by binding rather than by
+// name: a decorator the file itself builds from NestJS's `SetMetadata`, and a
+// guard the file itself registers app-wide through `APP_GUARD`. The project
+// scan only reads `*.module.ts`, `main.ts` and `bootstrap.ts`, so neither was
+// visible to it.
+// ─────────────────────────────────────────────────────────────────────────────
+const route = `@Controller('catalog') class CatalogController {`;
+ruleTester.run('require-guards (in-file public proof)', requireGuards, {
+  valid: nest([
+    {
+      name: 'an arrow decorator that is SetMetadata(<public key>, true) is a public marker',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        export const IS_PUBLIC_KEY = 'isPublic';
+        export const Open = () => SetMetadata(IS_PUBLIC_KEY, true);
+        ${route} @Open() @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a function declaration returning SetMetadata with a literal key',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        export function Open() { return SetMetadata('skip-auth', true); }
+        ${route} @Open() @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a SetMetadata import alias is followed, and a class-level marker covers every route',
+      code: `
+        import { Controller, Get, SetMetadata as Meta } from '@nestjs/common';
+        const Open = () => Meta('public', true);
+        @Open() @Controller('catalog') class CatalogController { @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a bare (uncalled) marker reference counts like a call',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = SetMetadata('isPublic', true);
+        ${route} @Open @Get() list() {} }
+      `,
+    },
+    {
+      name: 'a guard bound to APP_GUARD in the same file is a global guard',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ controllers: [CatalogController], providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+    },
+    {
+      name: 'an aliased APP_GUARD and a factory provider are global guards',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD as GLOBAL_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: GLOBAL_GUARD, useFactory: () => new JwtGuard() }] })
+        class CatalogModule {}
+      `,
+    },
+    {
+      name: 'a global guard that only extends a non-throttler base is still a guard',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        class JwtGuard extends AuthBase {}
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+    },
+  ]),
+  invalid: nest([
+    {
+      name: 'a SetMetadata marker with a non-public key is not a public marker',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = () => SetMetadata('featured', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'SetMetadata(<public key>, false) marks the route as not public',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = () => SetMetadata('isPublic', false);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: "a SetMetadata that is not NestJS's own proves nothing",
+      code: `
+        import { Controller, Get } from '@nestjs/common';
+        import { SetMetadata } from './my-metadata';
+        const Open = () => SetMetadata('isPublic', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a metadata key that is not a static string cannot be shown public',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = (key: string) => SetMetadata(key, true);
+        ${route} @Open('isPublic') @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a decorator factory that is not a call to SetMetadata proves nothing',
+      code: `
+        import { Controller, Get } from '@nestjs/common';
+        const Open = () => makeMarker('isPublic', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'allowPublicDecorator: false turns the in-file marker off too',
+      code: `
+        import { Controller, Get, SetMetadata } from '@nestjs/common';
+        const Open = () => SetMetadata('isPublic', true);
+        ${route} @Open() @Get() list() {} }
+      `,
+      options: [{ allowPublicDecorator: false }],
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'an APP_GUARD that is not from @nestjs/core proves nothing',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from './tokens';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a throttler bound to APP_GUARD authenticates nobody',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: ThrottlerGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a class that extends a throttler authenticates nobody either',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        class RateGuard extends ThrottlerGuard {}
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: RateGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'APP_PIPE is not a guard',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_PIPE } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_PIPE, useClass: ValidationPipe }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'declarations that are not a marker (re-export, no initialiser, no arguments) prove nothing',
+      code: `
+        import { Controller, Get, Module, SetMetadata } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        let Pending;
+        const Empty = () => SetMetadata();
+        const NoValue = () => SetMetadata('isPublic');
+        export { Pending };
+        ${route} @Empty() @NoValue() @Get() list() {} }
+        @Module({ providers: [{ ...base, [dynamicKey]: 1, provide: APP_GUARD, useFactory: undefined, useClass: ThrottlerGuard }] })
+        class CatalogModule {}
+      `,
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'detectGlobalGuards: false ignores the in-file registration',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+      options: [{ detectGlobalGuards: false }],
+      errors: [{ messageId: 'missingGuards' }],
+    },
+    {
+      name: 'a required guard is not satisfied by an unnamed global one',
+      code: `
+        import { Controller, Get, Module } from '@nestjs/common';
+        import { APP_GUARD } from '@nestjs/core';
+        ${route} @Get() list() {} }
+        @Module({ providers: [{ provide: APP_GUARD, useClass: JwtGuard }] })
+        class CatalogModule {}
+      `,
+      options: [{ requiredGuards: ['RolesGuard'] }],
+      errors: [{ messageId: 'missingGuards' }],
+    },
+  ]),
+});
+
+/**
+ * A project decorator around `UseGuards`, followed to where it is written.
+ * line/abc-user-feedback guards its admin routes with `@SuperUser()`
+ * (`applyDecorators(UseGuards(JwtAuthGuard, SuperUserGuard))`, in another
+ * file), and `require-guards` reported each of them. That repository registers
+ * no global guard at all (no `APP_GUARD`, no `useGlobalGuards`), so the fix is
+ * to read the wrapper, not to assume a global one.
+ */
+describe('a decorator that wraps UseGuards', () => {
+  const root = mkdtempSync(join(tmpdir(), 'nest-guards-wrapper-'));
+  const write = (name: string, text: string): string => {
+    const file = join(root, name);
+    mkdirSync(dirname(file), { recursive: true });
+    writeFileSync(file, text);
+    return file;
+  };
+  afterAll(() => rmSync(root, { recursive: true, force: true }));
+
+  write(
+    'lib/super-user.decorator.ts',
+    `import { applyDecorators, UseGuards } from '@nestjs/common';
+import { JwtAuthGuard } from './jwt-auth.guard';
+import { SuperUserGuard } from './super-user.guard';
+export function SuperUser() {
+  return applyDecorators(UseGuards(JwtAuthGuard, SuperUserGuard));
+}`,
+  );
+  write(
+    'lib/compose.ts',
+    `import { applyDecorators, SetMetadata, UseGuards, Controller } from '@nestjs/common';
+import { SuperUser } from './super-user.decorator';
+export const Guarded = UseGuards(JwtAuthGuard);
+export const Nested = () => applyDecorators(SuperUser());
+export const Loop: any = applyDecorators(Loop);
+export const OnlyMetadata = () => applyDecorators(SetMetadata('roles', ['admin']));
+export function Sometimes(on: boolean) {
+  if (on) return applyDecorators(UseGuards(JwtAuthGuard));
+  return applyDecorators(SetMetadata('x', 1));
+}
+export function FallsOff(on: boolean) {
+  if (on) return applyDecorators(UseGuards(JwtAuthGuard));
+}
+export function Throttled() {
+  return applyDecorators(UseGuards(ThrottlerGuard));
+}
+import { UseGuards as Foreign } from 'some-other-lib';
+export function NotNest() { return Foreign(JwtAuthGuard); }
+export function ForeignWrap() { return Foreign(UseGuards(JwtAuthGuard)); }`,
+  );
+  write(
+    'lib/index.ts',
+    `export * from './super-user.decorator';
+export * from './compose';`,
+  );
+  const controller = (decorator: string, imports: string): string => `
+${imports}
+@Controller('tenants')
+class TenantController {
+  ${decorator}
+  @Put()
+  update() {}
+}`;
+  const at = join(root, 'tenants/tenant.controller.ts');
+  const from = (names: string) => `import { ${names} } from '../lib';`;
+
+  ruleTester.run('require-guards (wrapped UseGuards)', requireGuards, {
+    valid: nest([
+      {
+        name: 'a helper imported through an export * barrel',
+        filename: at,
+        code: controller('@SuperUser()', from('SuperUser')),
+      },
+      {
+        name: 'a helper imported from its own file',
+        filename: at,
+        code: controller(
+          '@SuperUser()',
+          `import { SuperUser } from '../lib/super-user.decorator';`,
+        ),
+      },
+      {
+        name: 'a constant bound to UseGuards, used bare',
+        filename: at,
+        code: controller('@Guarded', from('Guarded')),
+      },
+      {
+        name: 'a helper that wraps another helper',
+        filename: at,
+        code: controller('@Nested()', from('Nested')),
+      },
+      {
+        name: 'a helper on the controller class',
+        filename: at,
+        code: `${from('SuperUser')}
+@SuperUser()
+@Controller('tenants')
+class TenantController {
+  @Put()
+  update() {}
+}`,
+      },
+      {
+        name: 'a helper defined in the same file',
+        code: `
+import { applyDecorators, UseGuards } from '@nestjs/common';
+function Admin() { return applyDecorators(UseGuards(AdminGuard)); }
+@Controller('tenants')
+class TenantController {
+  @Admin()
+  @Put()
+  update() {}
+}`,
+      },
+    ]),
+    invalid: nest([
+      {
+        name: 'the same route with no decorator is still reported',
+        filename: at,
+        code: controller('', from('SuperUser')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that only sets metadata guards nothing',
+        filename: at,
+        code: controller('@OnlyMetadata()', from('OnlyMetadata')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that guards on only some paths is not proof',
+        filename: at,
+        code: controller('@Sometimes(true)', from('Sometimes')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that can fall off its end without returning is not proof',
+        filename: at,
+        code: controller('@FallsOff(true)', from('FallsOff')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a UseGuards from another package is not the NestJS one',
+        filename: at,
+        code: controller('@NotNest()', from('NotNest')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a call that is not applyDecorators does not pass its arguments through',
+        filename: at,
+        code: controller('@ForeignWrap()', from('ForeignWrap')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a self-referencing helper terminates and proves nothing',
+        filename: at,
+        code: controller('@Loop', from('Loop')),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that only installs a throttler is not authentication',
+        filename: at,
+        // On a path that names itself privileged; elsewhere a throttler alone
+        // is read as a deliberately public route and stays silent.
+        code: controller('@Throttled()', from('Throttled')).replace(
+          "'tenants'",
+          "'admin/tenants'",
+        ),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a helper that cannot be resolved (path alias) is not assumed to guard',
+        filename: at,
+        code: controller(
+          '@SuperUser()',
+          `import { SuperUser } from '@app/auth';`,
+        ),
+        errors: [{ messageId: 'missingGuards' }],
+      },
+      {
+        name: 'a wrapped guard does not satisfy a different required guard',
+        filename: at,
+        code: controller('@SuperUser()', from('SuperUser')),
+        options: [{ requiredGuards: ['RolesGuard'] }],
+        errors: [{ messageId: 'missingRequiredGuard' }],
+      },
+    ]),
+  });
+});

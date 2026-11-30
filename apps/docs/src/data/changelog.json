@@ -1,9 +1,164 @@
 {
-  "releaseCount": 1700,
+  "releaseCount": 1710,
   "packageCount": 68,
-  "entryCount": 3638,
+  "entryCount": 3649,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.3.11",
+      "date": "2026-11-30T02:30:32Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.3.11`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.3.6",
+      "date": "2026-11-30T02:29:32Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.3.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.0.13",
+      "date": "2026-11-30T02:29:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.0.13`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-jwt-security",
+      "short": "eslint-plugin-jwt-security",
+      "version": "4.0.13",
+      "date": "2026-11-30T02:27:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-hardcoded-secret` now reports a literal fallback reached through a same-file ternary (`process.env.S ? process.env.S : 'secret'`) or a default destructured from `process.env` (`const { JWT_SECRET = 'secret' } = process.env`). A secret imported from another file is still out of scope: a file that only exports the fallback has no JWT call to anchor on, and the rule never decides from the variable's name.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.3.6",
+      "date": "2026-11-30T02:27:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`require-guards` no longer reports routes that one file proves public. A decorator the file builds as `SetMetadata(<public key>, true)` from `@nestjs/common` now counts as a public marker, and a guard the file binds to `APP_GUARD` from `@nestjs/core` now counts as a global guard (a throttler still does not). The project scan only reads `*.module.ts`, `main.ts` and `bootstrap.ts`, so neither was visible to it.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.3.11",
+      "date": "2026-11-30T02:27:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`require-stream-error-handler` no longer reports a `.pipe()` destination whose pipe result is bound (`const s = a.pipe(b)`) and then listened to, returned, handed to a call, or given the source's error with `src.on('error', e => s.destroy(e))`. A handler on one end still does not cover the other: an uncovered source is reported.",
+          "pr": null
+        },
+        {
+          "kind": "fix",
+          "title": "no-zip-slip no longer reports code that creates an archive",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-mcp-sdk-security",
+      "short": "oxlint-plugin-mcp-sdk-security",
+      "version": "2.2.0",
+      "date": "2026-11-30T00:55:13Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.2.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-express-security",
+      "short": "oxlint-plugin-express-security",
+      "version": "4.4.5",
+      "date": "2026-11-30T00:52:42Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.4.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-mcp-sdk-security",
+      "short": "eslint-plugin-mcp-sdk-security",
+      "version": "2.2.0",
+      "date": "2026-11-30T00:52:24Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `no-unchecked-authorization-url` (CWE-78, CVE-2025-6514): reports an OAuth client provider's `redirectToAuthorization` opening the server-supplied URL through `open()`, `child_process` or `shell.openExternal` with no scheme allowlist. On in `recommended` and `strict`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-express-security",
+      "short": "eslint-plugin-express-security",
+      "version": "4.4.5",
+      "date": "2026-11-30T00:50:44Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`require-route-authentication` no longer reports routes behind an inline `app.use((req, res, next) => ...)` guard. An arrow or function middleware that passes its request parameter to an auth-shaped callee (`validateSessionMiddleware(req, res, next)`) now counts as router-wide authentication, decided by the request binding reaching the guard call. A call that does not receive the request does not count.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-nestjs-security",
       "short": "oxlint-plugin-nestjs-security",
