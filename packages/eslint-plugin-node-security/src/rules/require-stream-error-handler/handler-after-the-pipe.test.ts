@@ -74,13 +74,57 @@ describe('require-stream-error-handler — handler after the pipe', () => {
         `,
       },
       {
+        name: 'a pipe returned from an arrow assigned inside a callback is handed to its caller',
+        code: `
+          const fs = require('fs');
+          function setup(use, src) {
+            use(function () {
+              const make = () => src.pipe(fs.createWriteStream('/tmp/out'));
+              return make;
+            });
+          }
+        `,
+      },
+      {
+        name: 'a pipe returned from a block-bodied arrow assigned inside a callback is handed to its caller',
+        code: `
+          const fs = require('fs');
+          function setup(use, src) {
+            use(function () {
+              const make = () => { return src.pipe(fs.createWriteStream('/tmp/out')); };
+              return make;
+            });
+          }
+        `,
+      },
+      {
+        name: 'the source error is forwarded into the destination binding by emit',
+        code: `
+          const { Transform } = require('stream');
+          function copy(readable) {
+            const out = readable.pipe(new Transform());
+            readable.on('error', err => out.emit('error', err));
+          }
+        `,
+      },
+      {
+        name: 'one forwarding reference among unrelated ones covers the destination',
+        code: `
+          const fs = require('fs');
+          function copy(src) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            out.end();
+            src.once('error', (e) => { out.destroy(e); });
+          }
+        `,
+      },
+      {
         name: 'the source error is forwarded into the destination binding',
         code: `
           const fs = require('fs');
-          function load(decipher, handoff) {
+          function load(decipher) {
             const plain = decipher.pipe(fs.createWriteStream('/tmp/x'));
             decipher.on('error', (e) => plain.destroy(e));
-            handoff(plain);
           }
         `,
       },
@@ -231,6 +275,51 @@ describe('require-stream-error-handler — handler after the pipe', () => {
             const out = src.pipe(fs.createWriteStream('/tmp/out'));
             out.on('finish', () => {});
             src.on('error', e => out.end(e));
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a destroy method handed to another call is not an error forward',
+        code: `
+          const fs = require('fs');
+          function copy(src, log) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            src.on('error', e => { log(out.destroy); });
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a destroy method read off the alias and invoked through call() is not an error forward',
+        code: `
+          const fs = require('fs');
+          function copy(src, log) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            src.on('error', e => { out.destroy.call(null, e); });
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a property read on the alias is not an error forward',
+        code: `
+          const fs = require('fs');
+          function copy(src, log) {
+            const out = src.pipe(fs.createWriteStream('/tmp/out'));
+            src.on('error', e => { log(out.writable); });
+          }
+        `,
+        errors: reports,
+      },
+      {
+        name: 'a handled source piped as a bare statement still leaves the destination unhandled',
+        code: `
+          const fs = require('fs');
+          function copy(from, to) {
+            const src = fs.createReadStream(from);
+            src.on('error', () => {});
+            src.pipe(fs.createWriteStream(to));
           }
         `,
         errors: reports,

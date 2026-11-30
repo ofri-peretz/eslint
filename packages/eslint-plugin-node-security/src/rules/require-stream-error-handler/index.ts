@@ -162,10 +162,10 @@ function returnsToCaller(node: TSESTree.CallExpression): boolean {
     fn = parent;
   }
   if (!fn) return false;
-  const holder = fn.parent;
+  const holder = fn.parent as TSESTree.Node; // a function always has a parent
   return !(
-    (holder?.type === AST_NODE_TYPES.CallExpression ||
-      holder?.type === AST_NODE_TYPES.NewExpression) &&
+    (holder.type === AST_NODE_TYPES.CallExpression ||
+      holder.type === AST_NODE_TYPES.NewExpression) &&
     holder.arguments.includes(fn as TSESTree.CallExpressionArgument)
   );
 }
@@ -274,22 +274,22 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
      * inside the callback of an `'error'` listener on some stream?
      */
     function isErrorForward(identifier: TSESTree.Node): boolean {
-      const member = identifier.parent;
+      // `<identifier>.destroy(...)`: the call is the member's parent and its
+      // callee's object is this very identifier.
+      const call = (identifier.parent as TSESTree.Node).parent as TSESTree.Node;
       if (
-        member?.type !== AST_NODE_TYPES.MemberExpression ||
-        member.object !== identifier ||
-        member.parent?.type !== AST_NODE_TYPES.CallExpression ||
-        member.parent.callee !== member
+        call.type !== AST_NODE_TYPES.CallExpression ||
+        (call.callee as TSESTree.MemberExpression).object !== identifier
       ) {
         return false;
       }
-      const forward = propertyName(member);
+      const forward = propertyName(call.callee as TSESTree.MemberExpression);
       if (forward !== 'destroy' && forward !== 'emit') return false;
-      if (forward === 'emit' && !isErrorEvent(member.parent.arguments[0])) {
+      if (forward === 'emit' && !isErrorEvent(call.arguments[0])) {
         return false;
       }
       for (
-        let node: TSESTree.Node | undefined = member.parent.parent;
+        let node: TSESTree.Node | undefined = call.parent;
         node;
         node = node.parent
       ) {
