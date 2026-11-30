@@ -292,6 +292,7 @@ describe('no-zip-slip', () => {
         },
         // Safe destinations
         {
+          name: 'a method extraction into a safe relative directory reports nothing',
           code: 'zip.extractAllTo("./uploads/extracted");',
         },
         // Internal operations
