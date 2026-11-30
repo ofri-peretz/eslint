@@ -41,6 +41,7 @@ describe('no-ssrf', () => {
           code: 'import axios from "axios";\naxios.get("https://api.stripe.com/charges");',
         },
         {
+          name: 'needle called with a fixed URL',
           code: 'import needle from "needle";\nneedle.get("https://api.example.com/data");',
         },
         // Template literal without expressions — safe

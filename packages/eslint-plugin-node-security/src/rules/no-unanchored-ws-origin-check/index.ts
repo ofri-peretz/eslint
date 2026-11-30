@@ -192,8 +192,7 @@ export const noUnanchoredWsOriginCheck = createRule<RuleOptions, MessageIds>({
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-unanchored-ws-origin-check.md',
-      description:
-        'Disallow a WebSocket Origin allowlist regex without ^ and $ anchors',
+      description: 'Disallow unanchored WebSocket Origin regexes',
       cwe: 'CWE-1385',
       cvss: 8.1,
     },

@@ -124,7 +124,7 @@ export const requireWsMessageAuthorization = createRule<
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/require-ws-message-authorization.md',
       description:
-        'Require a ws message handler to check a message-chosen record against the connection user',
+        'Require ws message handlers to authorize message-chosen keys',
       cwe: 'CWE-639',
       cvss: 8.1,
     },

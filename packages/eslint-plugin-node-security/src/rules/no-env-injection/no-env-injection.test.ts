@@ -48,7 +48,10 @@ describe('no-env-injection', () => {
       },
       // A request-derived VALUE under a key the source names is a different
       // (and far weaker) concern — this rule judges the key.
-      `function h(req) { process.env.APP_LOCALE = req.body.locale; }`,
+      {
+        name: 'a request-derived value under a fixed key is not key injection',
+        code: `function h(req) { process.env.APP_LOCALE = req.body.locale; }`,
+      },
       // Not process.env.
       `function h(req) { config[req.body.key] = req.body.value; }`,
       `function h(req) { process.argv[req.body.key] = 1; }`,

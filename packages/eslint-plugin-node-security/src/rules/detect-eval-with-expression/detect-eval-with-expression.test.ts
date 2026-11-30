@@ -110,6 +110,7 @@ describe('detect-eval-with-expression', () => {
             errors: [{ messageId: 'strategyRefactor' }],
           },
           {
+            name: 'eval of a variable inside try/catch is still reported',
             code: `
             try {
               eval(code);

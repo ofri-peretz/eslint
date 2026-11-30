@@ -78,8 +78,7 @@ export const lockFile = createRule<RuleOptions, MessageIds>({
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/lock-file.md',
-      description:
-        'Ensure package lock file exists for the configured package manager',
+      description: 'Require a package lock file',
       cwe: 'CWE-829',
       cvss: 7.5,
     },

@@ -1,6 +1,6 @@
 ---
 title: no-unanchored-ws-origin-check
-description: Disallow a WebSocket Origin allowlist regex without ^ and $ anchors
+description: Disallow unanchored WebSocket Origin regexes
 tags: ['security', 'websocket', 'origin', 'cswsh', 'cwe-1385', 'nodejs']
 category: security
 severity: high
@@ -15,7 +15,7 @@ autofix: false
 
 <!-- @rule-summary -->
 
-Disallow a WebSocket Origin allowlist regex without ^ and $ anchors
+Disallow unanchored WebSocket Origin regexes
 <!-- @/rule-summary -->
 
 Detects a WebSocket handshake that admits an Origin through a regex missing its `^` or `$` anchor. This rule is part of [`eslint-plugin-node-security`](https://www.npmjs.com/package/eslint-plugin-node-security) and provides LLM-optimized error messages with fix suggestions.

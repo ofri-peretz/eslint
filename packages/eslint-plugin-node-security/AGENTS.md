@@ -39,7 +39,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 31 rules:
 
 - `detect-child-process` (error): Detects child_process usage that may allow command injection.
-- `detect-eval-with-expression` (error): Detects strings turned into running code: eval(variable), the Function constructor, and vm / vm2 sinks mistaken for sandboxes.
+- `detect-eval-with-expression` (error): Detects strings run as code: eval(variable), new Function, and vm / vm2.
 - `detect-non-literal-fs-filename` (warn): Detects a variable in an fs call's filename, which may let an attacker reach any file.
 - `no-unsafe-dynamic-require` (error): Prevent unsafe dynamic require() calls that could enable code injection.
 - `no-buffer-overread` (warn): Detects buffer access beyond bounds.
@@ -49,14 +49,14 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 - `no-zip-slip` (error): Detects zip slip/archive extraction vulnerabilities.
 - `no-arbitrary-file-access` (error): Prevent file access from user input.
 - `no-data-in-temp-storage` (error): Prevent sensitive data in temp directories.
-- `no-ssrf` (warn): Flags HTTP calls whose URL is read off a request object (a user-input-named identifier only with reportUnresolvedUrls): a heuristic.
-- `no-shell-injection` (error): Disallow concatenated or templated shell command arguments (CWE-78).
-- `no-dynamic-command-string` (error): Disallow dynamically built command strings passed to a shell flag or a non-escaping command-runner (CWE-77).
-- `no-env-injection` (error): Disallow writing process.env under a caller-controlled key, which can overwrite PATH, NODE_OPTIONS or LD_PRELOAD (CWE-99).
+- `no-ssrf` (warn): Flags HTTP calls whose URL is read off a request object (heuristic).
+- `no-shell-injection` (error): Disallow concatenated or templated shell command arguments.
+- `no-dynamic-command-string` (error): Disallow dynamic command strings passed to a shell or non-escaping runner.
+- `no-env-injection` (error): Disallow writing process.env under a caller-controlled key, which can overwrite PATH, NODE_OPTIONS or LD_PRELOAD.
 - `no-dynamic-algorithm-selection` (error): Disallow dynamic algorithm names in Node.js crypto functions (CWE-327).
 - `no-timing-unsafe-compare` (warn): Disallow timing-unsafe comparison of secrets.
 - `detect-suspicious-dependencies` (warn): Detect typosquatting in package names.
-- `require-dependency-integrity` (error): Require SRI (Subresource Integrity) for CDN resources.
+- `require-dependency-integrity` (error): Require SRI for CDN resources.
 - `no-weak-hash-algorithm` (error): Disallow weak hash algorithms (MD5, SHA1, MD4).
 - `no-weak-cipher-algorithm` (error): Disallow weak cipher algorithms (DES, 3DES, RC4, Blowfish).
 - `no-weak-dh-parameters` (error): Disallow Diffie-Hellman and ECDH parameters below a safe strength.
@@ -74,7 +74,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 Everything in `recommended` plus 16 more (some shared rules run at a different severity here):
 
-- `lock-file` (error): Ensure package lock file exists for the configured package manager.
+- `lock-file` (error): Require a package lock file.
 - `no-dynamic-dependency-loading` (error): Prevent runtime dependency injection with dynamic paths.
 - `require-secure-credential-storage` (error): Enforce secure storage patterns for credentials.
 - `require-secure-deletion` (error): Require secure data deletion patterns.
@@ -88,8 +88,8 @@ Everything in `recommended` plus 16 more (some shared rules run at a different s
 - `no-sha1-hash` (error): Disallow sha1() from crypto-hash package (use sha256 or sha512).
 - `prefer-native-crypto` (error): Prefer native crypto over third-party libraries.
 - `require-emitter-error-handler` (error): Require an 'error' listener on http(s) requests and spawned processes.
-- `require-ws-message-authorization` (error): Require a ws message handler to check a message-chosen record against the connection user.
-- `no-unanchored-ws-origin-check` (error): Disallow a WebSocket Origin allowlist regex without ^ and $ anchors.
+- `require-ws-message-authorization` (error): Require ws message handlers to authorize message-chosen keys.
+- `no-unanchored-ws-origin-check` (error): Disallow unanchored WebSocket Origin regexes.
 
 ## Other Interlace plugins by dependency
 

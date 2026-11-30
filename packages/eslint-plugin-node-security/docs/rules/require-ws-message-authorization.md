@@ -1,6 +1,6 @@
 ---
 title: require-ws-message-authorization
-description: Require a ws message handler to check a message-chosen record against the connection user
+description: Require ws message handlers to authorize message-chosen keys
 tags: ['security', 'websocket', 'authorization', 'cwe-639', 'nodejs', 'idor']
 category: security
 severity: high
@@ -15,7 +15,7 @@ autofix: false
 
 <!-- @rule-summary -->
 
-Require a ws message handler to check a message-chosen record against the connection user
+Require ws message handlers to authorize message-chosen keys
 <!-- @/rule-summary -->
 
 Detects a `ws` message handler that reads or writes a record chosen by the message without checking that record against the connection's user. This rule is part of [`eslint-plugin-node-security`](https://www.npmjs.com/package/eslint-plugin-node-security) and provides LLM-optimized error messages with fix suggestions.
