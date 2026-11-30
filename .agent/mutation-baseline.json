@@ -569,6 +569,13 @@
           "noCoverage": 0,
           "timeout": 1
         },
+        "no-unanchored-ws-origin-check": {
+          "score": 77.9,
+          "killed": 189,
+          "survived": 54,
+          "noCoverage": 0,
+          "timeout": 2
+        },
         "no-unbounded-decompression": {
           "score": 93,
           "killed": 174,
@@ -674,6 +681,13 @@
           "noCoverage": 1,
           "timeout": 3
         },
+        "require-ws-message-authorization": {
+          "score": 80,
+          "killed": 214,
+          "survived": 55,
+          "noCoverage": 0,
+          "timeout": 7
+        },
         "utils/const-value": {
           "score": 91.5,
           "killed": 140,
@@ -715,6 +729,13 @@
           "survived": 36,
           "noCoverage": 0,
           "timeout": 1
+        },
+        "utils/ws-server": {
+          "score": 78,
+          "killed": 32,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
         }
       }
     },

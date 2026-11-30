@@ -1,0 +1,21 @@
+{
+  "cwe": "CWE-1385",
+  "name": "Missing Origin Validation in WebSockets",
+  "owasp": "A01:2021",
+  "severity": "HIGH",
+  "expectedPlugins": ["eslint-plugin-node-security"],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "ws-2-lab-server.js",
+        "description": "security-research protocol-ctf ws-2 lab server, verbatim: the upgrade handler admits any Origin that starts with the console's, so https://console.corp.local.attacker.example passes"
+      }
+    ],
+    "safe": [
+      {
+        "file": "ws-2-lab-fixed-server.js",
+        "description": "The ws-2 lab server with TRUSTED_ORIGIN anchored at both ends"
+      }
+    ]
+  }
+}

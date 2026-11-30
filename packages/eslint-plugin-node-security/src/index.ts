@@ -55,6 +55,8 @@ import { noUnboundedDecompression } from './rules/no-unbounded-decompression';
 import { noInsecureHttpParser } from './rules/no-insecure-http-parser';
 import { requireStreamErrorHandler } from './rules/require-stream-error-handler';
 import { requireEmitterErrorHandler } from './rules/require-emitter-error-handler';
+import { requireWsMessageAuthorization } from './rules/require-ws-message-authorization';
+import { noUnanchoredWsOriginCheck } from './rules/no-unanchored-ws-origin-check';
 
 import { TSESLint, withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 
@@ -113,6 +115,8 @@ export const rules: Record<
   'no-insecure-http-parser': noInsecureHttpParser,
   'require-stream-error-handler': requireStreamErrorHandler,
   'require-emitter-error-handler': requireEmitterErrorHandler,
+  'require-ws-message-authorization': requireWsMessageAuthorization,
+  'no-unanchored-ws-origin-check': noUnanchoredWsOriginCheck,
 };
 
 /**

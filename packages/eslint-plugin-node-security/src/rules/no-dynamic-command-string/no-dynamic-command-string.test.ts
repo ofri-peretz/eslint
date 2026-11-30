@@ -97,6 +97,7 @@ describe('no-dynamic-command-string', () => {
       },
       // Literal keys spell the same object.
       {
+        name: 'a quoted-key table of template-literal scripts is still fixed',
         code: `const SCRIPTS = { 'build': \`npm run build\` }; spawn('sh', ['-c', SCRIPTS.build]);`,
       },
       // A shell NAME in the argv vector is not a shell INVOCATION: no command

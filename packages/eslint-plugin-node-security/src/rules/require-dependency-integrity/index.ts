@@ -167,7 +167,7 @@ export const requireDependencyIntegrity = createRule<RuleOptions, MessageIds>({
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/require-dependency-integrity.md',
-      description: 'Require SRI (Subresource Integrity) for CDN resources',
+      description: 'Require SRI for CDN resources',
       cwe: 'CWE-494',
       cvss: 8.1,
     },

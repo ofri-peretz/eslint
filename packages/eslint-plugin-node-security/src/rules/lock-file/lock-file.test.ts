@@ -155,6 +155,7 @@ ruleTester.run('lock-file', lockFile, {
     // `any` and list all three candidate names, which is what the schema's
     // `default: 'any'` promises a reader.
     {
+      name: 'with no option, a project without any lock file reports all three candidates',
       code: 'const invalidNoOption = 1',
       filename: projectWithoutLockFile(),
       errors: [
@@ -261,34 +262,55 @@ ruleTester.run('lock-file: published libraries commit no lock file', lockFile, {
       // @found real-source scan of the expressjs/* packages, 2026-11-24
       name: 'a published package declaring `files` (express) is not reported',
       code: 'const expressShape = 1',
-      filename: projectWithManifest({ name: 'express', version: '5.1.0', files: ['index.js', 'lib/'] }),
+      filename: projectWithManifest({
+        name: 'express',
+        version: '5.1.0',
+        files: ['index.js', 'lib/'],
+      }),
     },
     {
       // @source expressjs/body-parser index.js:7 (package.json declares `exports`)
       // @found real-source scan of the expressjs/* packages, 2026-11-24
       name: 'a published package declaring `exports` (body-parser) is not reported',
       code: 'const bodyParserShape = 1',
-      filename: projectWithManifest({ name: 'body-parser', version: '2.2.0', exports: './index.js' }),
+      filename: projectWithManifest({
+        name: 'body-parser',
+        version: '2.2.0',
+        exports: './index.js',
+      }),
     },
     {
       // @source expressjs/cors lib/index.js:1 (package.json declares `main`)
       // @found real-source scan of the expressjs/* packages, 2026-11-24
       name: 'a published package declaring `main` (cors) is not reported',
       code: 'const corsShape = 1',
-      filename: projectWithManifest({ name: 'cors', version: '2.8.5', main: './lib/index.js' }),
+      filename: projectWithManifest({
+        name: 'cors',
+        version: '2.8.5',
+        main: './lib/index.js',
+      }),
     },
   ],
   invalid: [
     {
       name: 'a private package still needs its lock file, whatever it declares',
       code: 'const privateWithEntry = 1',
-      filename: projectWithManifest({ name: 'app', private: true, main: 'index.js', files: ['dist'] }),
+      filename: projectWithManifest({
+        name: 'app',
+        private: true,
+        main: 'index.js',
+        files: ['dist'],
+      }),
       errors: [{ messageId: 'violationDetected' }],
     },
     {
       name: 'an app manifest with no entry point or files list is still reported',
       code: 'const appShape = 1',
-      filename: projectWithManifest({ name: 'app', version: '1.0.0', scripts: { start: 'node .' } }),
+      filename: projectWithManifest({
+        name: 'app',
+        version: '1.0.0',
+        scripts: { start: 'node .' },
+      }),
       errors: [{ messageId: 'violationDetected' }],
     },
     {

@@ -1,0 +1,21 @@
+{
+  "cwe": "CWE-639",
+  "name": "Authorization Bypass Through User-Controlled Key",
+  "owasp": "A01:2021",
+  "severity": "HIGH",
+  "expectedPlugins": ["eslint-plugin-node-security"],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "ws-1-lab-server.js",
+        "description": "security-research protocol-ctf ws-1 lab server, verbatim: the join handler sends any room's history to any logged-in user, checking only that the room exists"
+      }
+    ],
+    "safe": [
+      {
+        "file": "ws-1-lab-fixed-server.js",
+        "description": "The ws-1 lab server with the say handler's membership check against ws.user copied into join"
+      }
+    ]
+  }
+}

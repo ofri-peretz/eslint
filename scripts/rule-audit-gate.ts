@@ -95,23 +95,13 @@ function currentRules(only?: Set<string>): Record<string, string[]> {
 export function changedRules(): string[] {
   const diff = execFileSync(
     'git',
-    ['diff', '--cached', '--name-only', '--diff-filter=ACMR'],
+    ['diff', '--cached', '--name-status', '--diff-filter=ACMR'],
     {
       cwd: REPO_ROOT,
       encoding: 'utf8',
     },
   );
-  const hits = new Set<string>();
-  const wholePlugins = new Set<string>();
-  for (const file of diff.split('\n')) {
-    const rule = /^packages\/eslint-plugin-([^/]+)\/src\/rules\/([^/]+)\//.exec(
-      file,
-    );
-    if (rule && PLUGINS.includes(rule[1])) hits.add(`${rule[1]}/${rule[2]}`);
-    const util = /^packages\/eslint-plugin-([^/]+)\/src\/utils\//.exec(file);
-    if (util && PLUGINS.includes(util[1])) wholePlugins.add(util[1]);
-  }
-  for (const plugin of wholePlugins) {
+  return rulesFromDiff(diff, (plugin) => {
     const dir = path.join(
       REPO_ROOT,
       'packages',
@@ -119,12 +109,37 @@ export function changedRules(): string[] {
       'src',
       'rules',
     );
-    if (!fs.existsSync(dir)) continue;
-    for (const rule of fs.readdirSync(dir)) {
-      if (fs.existsSync(path.join(dir, rule, 'index.ts')))
-        hits.add(`${plugin}/${rule}`);
-    }
+    if (!fs.existsSync(dir)) return [];
+    return fs
+      .readdirSync(dir)
+      .filter((rule) => fs.existsSync(path.join(dir, rule, 'index.ts')));
+  });
+}
+
+/**
+ * `git diff --name-status` lines to `plugin/rule` keys. An ADDED util is not
+ * widened to its plugin: no rule outside this commit imports a file that did
+ * not exist, and the rules inside it are already listed by their own paths.
+ */
+export function rulesFromDiff(
+  nameStatus: string,
+  rulesOf: (plugin: string) => string[],
+): string[] {
+  const hits = new Set<string>();
+  const wholePlugins = new Set<string>();
+  for (const line of nameStatus.split('\n')) {
+    const [status = '', ...paths] = line.split('\t');
+    const file = paths.at(-1) ?? '';
+    const rule = /^packages\/eslint-plugin-([^/]+)\/src\/rules\/([^/]+)\//.exec(
+      file,
+    );
+    if (rule && PLUGINS.includes(rule[1])) hits.add(`${rule[1]}/${rule[2]}`);
+    const util = /^packages\/eslint-plugin-([^/]+)\/src\/utils\//.exec(file);
+    if (util && PLUGINS.includes(util[1]) && status !== 'A')
+      wholePlugins.add(util[1]);
   }
+  for (const plugin of wholePlugins)
+    for (const rule of rulesOf(plugin)) hits.add(`${plugin}/${rule}`);
   return [...hits];
 }
 
@@ -245,4 +260,8 @@ function countDelta(
   return { added, removed };
 }
 
-main();
+if (
+  process.argv[1] &&
+  url.pathToFileURL(process.argv[1]).href === import.meta.url
+)
+  main();

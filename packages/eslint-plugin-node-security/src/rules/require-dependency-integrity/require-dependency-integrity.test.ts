@@ -23,7 +23,10 @@ ruleTester.run('require-dependency-integrity', requireDependencyIntegrity, {
       code: 'const link = \'<link href="https://cdnjs.cloudflare.com/style.css" integrity="sha256-xyz">\'',
     },
     // Non-CDN resources
-    { code: 'const script = \'<script src="/local/app.js"></script>\'' },
+    {
+      name: 'a local script path is not a CDN resource',
+      code: 'const script = \'<script src="/local/app.js"></script>\'',
+    },
     {
       code: 'const x = 1',
       name: 'code with no CDN resource tag has nothing to check',

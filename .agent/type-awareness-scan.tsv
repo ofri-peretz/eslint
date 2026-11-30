@@ -534,3 +534,5 @@ conventions	guidance-budget	unaware
 conventions	no-duplicated-guidance	unaware	
 conventions	procedure-in-memory	unaware	
 conventions	subagent-declares-model	unaware	
+node-security	no-unanchored-ws-origin-check	unaware	
+node-security	require-ws-message-authorization	unaware	

@@ -228,8 +228,7 @@ export const noShellInjection = createRule<RuleOptions, MessageIds>({
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-shell-injection.md',
-      description:
-        'Disallow concatenated or templated shell command arguments (CWE-78)',
+      description: 'Disallow concatenated or templated shell command arguments',
       cwe: 'CWE-78',
       cvss: 9.8,
     },
