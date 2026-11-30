@@ -5,6 +5,36 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-express-security",
+      "short": "oxlint-plugin-express-security",
+      "version": "4.4.6",
+      "date": "2026-11-30T05:34:58Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.4.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-express-security",
+      "short": "eslint-plugin-express-security",
+      "version": "4.4.6",
+      "date": "2026-11-30T05:33:16Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-exposed-debug-endpoints` no longer reports a `/health` route whose inline handler only sends data written in the source",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-node-security",
       "short": "oxlint-plugin-node-security",
       "version": "6.3.13",
@@ -34875,21 +34905,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-express-security",
-      "short": "eslint-plugin-express-security",
-      "version": "4.4.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-exposed-debug-endpoints` no longer reports a `/health` route whose inline handler only sends data written in the source",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -35290,21 +35305,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-express-security",
-      "short": "oxlint-plugin-express-security",
-      "version": "4.4.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.4.6`",
           "pr": null
         }
       ]
