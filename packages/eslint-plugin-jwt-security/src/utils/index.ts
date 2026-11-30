@@ -418,15 +418,6 @@ const NON_JWT_CONSTRUCTORS: ReadonlySet<string> = new Set([
   'Headers',
 ]);
 
-/** `new TextDecoder()` as the receiver of a call. */
-function receiverIsForeignConstruction(receiver: TSESTree.Node): boolean {
-  return (
-    receiver.type === AST_NODE_TYPES.NewExpression &&
-    receiver.callee.type === AST_NODE_TYPES.Identifier &&
-    NON_JWT_CONSTRUCTORS.has(receiver.callee.name)
-  );
-}
-
 /**
  * Whether a BARE callee — `verify(a, b)`, not `jwt.verify(a, b)` — resolves to
  * something that is not a JWT library's.
@@ -512,13 +503,6 @@ export function isJwtLibraryCall(
 
   // Check member expression: jwt.verify(), jose.jwtVerify()
   if (node.callee.type === 'MemberExpression') {
-    // `new TextDecoder().decode(bytes)` shares a method name with JWT decoding
-    // and nothing else. A receiver constructed from a global built-in is not a
-    // JWT client, and auth0's express-openid-connect has exactly this line in
-    // `lib/appSession.js` — reported as decoding a token without verifying it.
-    if (receiverIsForeignConstruction(node.callee.object)) {
-      return false;
-    }
     // A dynamic `jwt[m](...)` names no method and matches nothing.
     const method = propertyName(node.callee);
     if (method !== null) {
@@ -1166,6 +1150,13 @@ function receiverIsForeignValue(
         ? importedNameOf(sourceCode, receiver)
         : null;
   if (namespace !== null && NON_JWT_NAMESPACES.has(namespace)) return true;
+
+  // `new util.TextDecoder().decode(bytes)`: a construction whose constructor is
+  // reached through a non-JWT module is judged exactly as the same construction
+  // held in a const is.
+  if (receiver.type === AST_NODE_TYPES.NewExpression) {
+    return valueIsForeign(receiver);
+  }
 
   const root = chainRoot(receiver);
   if (root.type === AST_NODE_TYPES.ThisExpression) {

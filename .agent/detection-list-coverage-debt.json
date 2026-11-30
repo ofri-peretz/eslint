@@ -67,7 +67,6 @@
   ],
   "packages/eslint-plugin-express-security/src/rules/require-route-authentication/index.ts#DEFAULT_CRITICAL_PATHS": [
     "2fa",
-    "api-key",
     "apikey",
     "backup",
     "charge",

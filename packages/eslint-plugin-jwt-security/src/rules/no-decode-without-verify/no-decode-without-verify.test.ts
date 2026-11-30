@@ -1003,3 +1003,97 @@ authorize(user.sub);`,
     },
   ],
 });
+
+// A TextDecoder is text decoding, not JWT decoding, however it is reached:
+// built through a namespace, imported from util, or held in a binding.
+ruleTester.run(
+  'no-decode-without-verify — TextDecoder resolved within the file',
+  noDecodeWithoutVerify,
+  {
+    valid: [
+      {
+        name: 'a TextDecoder held in a const and decoded later',
+        code: `import jwt from 'jsonwebtoken';
+const decoder = new TextDecoder();
+export const text = (buf) => decoder.decode(buf);`,
+      },
+      {
+        name: 'a TextDecoder with an encoding label',
+        code: `import jwt from 'jsonwebtoken';
+const decoder = new TextDecoder('utf-8', { fatal: true });
+export const text = (buf) => decoder.decode(buf);`,
+      },
+      {
+        name: 'new util.TextDecoder() through a namespace import',
+        code: `import jwt from 'jsonwebtoken';
+import * as util from 'util';
+export const text = (bytes) => new util.TextDecoder().decode(bytes);`,
+      },
+      {
+        name: 'new util.TextDecoder() through a default import of node:util',
+        code: `import jwt from 'jsonwebtoken';
+import util from 'node:util';
+const decoder = new util.TextDecoder();
+export const text = (bytes) => decoder.decode(bytes);`,
+      },
+      {
+        name: 'TextDecoder imported from util',
+        code: `import jwt from 'jsonwebtoken';
+import { TextDecoder } from 'util';
+export const text = (bytes) => new TextDecoder().decode(bytes);`,
+      },
+      {
+        name: 'TextDecoder imported from node:util and held in a const',
+        code: `import jwt from 'jsonwebtoken';
+import { TextDecoder as Decoder } from 'node:util';
+const d = new Decoder();
+export const text = (bytes) => d.decode(bytes);`,
+      },
+      {
+        name: 'a TextDecoder from require("util")',
+        code: `const jwt = require('jsonwebtoken');
+const { TextDecoder } = require('util');
+const d = new TextDecoder();
+module.exports = (bytes) => d.decode(bytes);`,
+      },
+    ],
+    invalid: [
+      {
+        name: 'jwt.decode still reports beside a TextDecoder',
+        code: `import jwt from 'jsonwebtoken';
+const decoder = new TextDecoder();
+export const text = (buf) => decoder.decode(buf);
+export const claims = jwt.decode(token);
+use(claims.sub);`,
+        errors: [{ messageId: 'decodeWithoutVerify' }],
+      },
+      {
+        name: 'decode on an injected client named decoder still reports',
+        code: `import jwt from 'jsonwebtoken';
+export const claims = (decoder, token) => {
+  const c = decoder.decode(token);
+  return c.sub;
+};`,
+        errors: [{ messageId: 'decodeWithoutVerify' }],
+      },
+      {
+        name: 'jose decodeJwt still reports beside util.TextDecoder',
+        code: `import { decodeJwt } from 'jose';
+import * as util from 'util';
+const d = new util.TextDecoder();
+export const claims = decodeJwt(token);
+use(claims.sub, d);`,
+        errors: [{ messageId: 'decodeWithoutVerify' }],
+      },
+      {
+        name: 'jwt-decode still reports when TextDecoder is imported from util',
+        code: `import { jwtDecode } from 'jwt-decode';
+import { TextDecoder } from 'util';
+const d = new TextDecoder();
+export const claims = jwtDecode(token);
+use(claims.role, d);`,
+        errors: [{ messageId: 'decodeWithoutVerify' }],
+      },
+    ],
+  },
+);

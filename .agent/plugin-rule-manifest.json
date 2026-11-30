@@ -1072,6 +1072,12 @@
       "confidence": "enforcement",
       "notes": "A tool/prompt/resource description or title followed back to a client (tool args, request params, an HTTP request), a remote response, or a file's contents. Server-local runtime text is silent since the 2026-10-11 real-code scan; helpers forwarding a parameter are judged at the call site."
     },
+    "no-unchecked-authorization-url": {
+      "environment": "mcp",
+      "detection": "data-flow-lightweight",
+      "confidence": "enforcement",
+      "notes": "An OAuthClientProvider redirectToAuthorization URL reaching open(), a child_process call or shell.openExternal with no scheme allowlist (CVE-2025-6514)."
+    },
     "no-untrusted-stdio-command": {
       "environment": "mcp",
       "detection": "data-flow-lightweight",

@@ -37,15 +37,15 @@
         "category": "security"
       },
       {
-        "name": "eslint-plugin-mongodb-security",
-        "slug": "mongodb-security",
+        "name": "eslint-plugin-mcp-sdk-security",
+        "slug": "mcp-sdk-security",
         "coverage": 85,
         "status": "production",
         "category": "security"
       },
       {
-        "name": "eslint-plugin-mcp-sdk-security",
-        "slug": "mcp-sdk-security",
+        "name": "eslint-plugin-mongodb-security",
+        "slug": "mongodb-security",
         "coverage": 85,
         "status": "production",
         "category": "security"
@@ -235,7 +235,7 @@
     "qualityPlugins": 75
   },
   "meta": {
-    "generatedAt": "2026-11-29T05:30:50.222Z",
+    "generatedAt": "2026-11-30T00:15:26.265Z",
     "source": "estimated",
     "ttl": 14400
   }

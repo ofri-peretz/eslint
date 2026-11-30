@@ -1,9 +1,159 @@
 {
-  "releaseCount": 1690,
+  "releaseCount": 1700,
   "packageCount": 68,
-  "entryCount": 3628,
+  "entryCount": 3638,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.3.5",
+      "date": "2026-11-30T00:06:48Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.3.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.3.5",
+      "date": "2026-11-30T00:05:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-missing-validation-pipe` recognises a Zod validation pipe through one `PipeRef` predicate instead of a name-keyed branch, with tests that pin the import-path boundary (nested and bare `nestjs-zod` namespace members are not pipes; a foreign `StandardSchemaValidationPipe` does not enforce a schema).",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.3.4",
+      "date": "2026-11-29T23:30:28Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.3.4`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.3.4",
+      "date": "2026-11-29T23:28:54Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-missing-validation-pipe` no longer reports routes validated by a Zod pipe. `@UsePipes(new ZodValidationPipe(schema))` (handler or controller, directly, through a local instance, `applyDecorators` or a helper) now counts, decided by the import from `nestjs-zod` or `@anatine/zod-nestjs`, never by the name alone.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-postgresql-security",
+      "short": "oxlint-plugin-postgresql-security",
+      "version": "3.0.10",
+      "date": "2026-11-29T23:28:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-postgresql-security@3.0.10`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-postgresql-security",
+      "short": "eslint-plugin-postgresql-security",
+      "version": "3.0.10",
+      "date": "2026-11-29T23:21:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unsafe-query` no longer reports `${q.where}` / `${q.suffix}` when `q` is the result of a same-file helper that builds those properties only from constant SQL fragments and numeric `$N` placeholders. Exported or async helpers, returns that are not object literals, spreads, properties built from parameters or request data, and callers that overwrite or pass on the object still report.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.0.12",
+      "date": "2026-11-29T22:37:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.0.12`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-postgresql-security",
+      "short": "oxlint-plugin-postgresql-security",
+      "version": "3.0.9",
+      "date": "2026-11-29T22:37:05Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-postgresql-security@3.0.9`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-postgresql-security",
+      "short": "eslint-plugin-postgresql-security",
+      "version": "3.0.9",
+      "date": "2026-11-29T22:35:35Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unsafe-query` no longer reports an interpolated parameter that only constants can reach. A function-local `sort` parameter, called in the same file only with string literals (`rank('ASC', …)`, `rank('DESC', …)`), is as constant as the literals. Exported functions, functions used as values, uncalled functions, spreads and reassigned or defaulted parameters still report.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-jwt-security",
+      "short": "eslint-plugin-jwt-security",
+      "version": "4.0.12",
+      "date": "2026-11-29T22:35:31Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "no-decode-without-verify ignores TextDecoder.decode, including an inline `new util.TextDecoder().decode(bytes)` whose constructor is reached through a non-JWT module.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-jwt-security",
       "short": "oxlint-plugin-jwt-security",

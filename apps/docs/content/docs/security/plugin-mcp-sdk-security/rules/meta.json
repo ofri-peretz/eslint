@@ -12,6 +12,7 @@
     "no-sql-injection-in-tool",
     "no-ssrf-in-tool",
     "no-tool-description-injection",
+    "no-unchecked-authorization-url",
     "no-untrusted-stdio-command",
     "no-untrusted-tool-metadata-in-prompt",
     "no-unvalidated-tool-args",

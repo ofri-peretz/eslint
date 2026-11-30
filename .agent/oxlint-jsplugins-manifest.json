@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-11-26",
+  "generatedAt": "2026-11-29",
   "totalPlugins": 33,
-  "totalRules": 531,
-  "oxlintCompatible": 531,
+  "totalRules": 532,
+  "oxlintCompatible": 532,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1444,7 +1444,7 @@
       "short": "mcp-sdk-security",
       "shim": "tools/oxlint-plugins/interlace-mcp-sdk-security.cjs",
       "subpath": "eslint-plugin-mcp-sdk-security/oxlint",
-      "ruleCount": 15,
+      "ruleCount": 16,
       "rules": [
         {
           "name": "no-code-injection-in-tool",
@@ -1502,6 +1502,12 @@
         },
         {
           "name": "no-tool-description-injection",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-unchecked-authorization-url",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3761,6 +3767,7 @@
       "no-sql-injection-in-tool",
       "no-ssrf-in-tool",
       "no-tool-description-injection",
+      "no-unchecked-authorization-url",
       "no-untrusted-stdio-command",
       "no-untrusted-tool-metadata-in-prompt",
       "no-unvalidated-tool-args",

@@ -926,6 +926,62 @@ function isLookupTable(
   );
 }
 
+/** An argument a function is called with, and the scope of that call. */
+interface CallArgument {
+  node: TSESTree.Node;
+  scope: TSESLint.Scope.Scope;
+}
+
+/**
+ * Every argument a file-local function is called with for one parameter.
+ *
+ * `async function rank(sort, …) { … ORDER BY ${sort} }`, called only as
+ * `rank('ASC', …)` and `rank('DESC', …)`, can print nothing but those. That
+ * holds only when the call sites are all visible: the function is a plain
+ * declaration that is not exported, it is referenced only as the callee of
+ * calls, and every call passes the parameter positionally. Anything else —
+ * exported, passed as a value, never called, a spread, a missing argument,
+ * a default or destructured parameter — returns `null`: nothing is known.
+ */
+function parameterArguments(
+  variable: TSESLint.Scope.Variable,
+): CallArgument[] | null {
+  const def = variable.defs[0];
+  if (variable.defs.length !== 1 || def?.type !== 'Parameter') return null;
+  const fn = def.node;
+  if (fn.type !== AST_NODE_TYPES.FunctionDeclaration || fn.id === null)
+    return null;
+  const index = fn.params.indexOf(def.name as TSESTree.Parameter);
+  if (index < 0 || variable.references.some((ref) => ref.isWrite()))
+    return null;
+  if (
+    fn.parent?.type === AST_NODE_TYPES.ExportNamedDeclaration ||
+    fn.parent?.type === AST_NODE_TYPES.ExportDefaultDeclaration
+  ) {
+    return null;
+  }
+  // A declaration always binds its own name in the scope that encloses it.
+  const fnVariable = resolveVariable(fn.id.name, variable.scope.upper)!;
+  const args: CallArgument[] = [];
+  for (const ref of fnVariable.references) {
+    const id = ref.identifier;
+    const call = id.parent;
+    if (call?.type !== AST_NODE_TYPES.CallExpression || call.callee !== id)
+      return null;
+    const argument = call.arguments[index];
+    if (
+      argument === undefined ||
+      call.arguments
+        .slice(0, index + 1)
+        .some((a) => a.type === AST_NODE_TYPES.SpreadElement)
+    ) {
+      return null;
+    }
+    args.push({ node: argument, scope: ref.from });
+  }
+  return args.length === 0 ? null : args;
+}
+
 /**
  * Every value a local binding can hold: its initialiser and the right-hand
  * side of every `=` / `+=` written to it. `null` when the binding is not a
@@ -1066,6 +1122,291 @@ function isConstantMember(
   );
 }
 
+/** An object a same-file helper hands back, and the binding it lives in. */
+interface HelperOwner {
+  literal: TSESTree.ObjectExpression;
+  /** The local `const q = { … }` the helper returns, or `null` for `return { … }`. */
+  variable: TSESLint.Scope.Variable | null;
+}
+
+/** A value one property of a helper's object can hold. */
+interface HelperWrite {
+  node: TSESTree.Node;
+  scope: TSESLint.Scope.Scope;
+  /** `=` (or the literal itself) replaces the text; `+=` appends to it. */
+  op: '=' | '+=';
+  owner: HelperOwner;
+}
+
+/** Is this write to `<id>.<key>` one that sets or appends to the text? */
+function memberWrite(
+  member: TSESTree.MemberExpression,
+): '=' | '+=' | 'other' | null {
+  const parent = member.parent;
+  if (
+    parent?.type === AST_NODE_TYPES.AssignmentExpression &&
+    parent.left === member
+  ) {
+    return parent.operator === '=' || parent.operator === '+='
+      ? parent.operator
+      : 'other';
+  }
+  return parent?.type === AST_NODE_TYPES.UpdateExpression ||
+    (parent?.type === AST_NODE_TYPES.UnaryExpression &&
+      parent.operator === 'delete')
+    ? 'other'
+    : null;
+}
+
+/**
+ * Everything `<variable>.<key>` can hold, or `null` when some use of the
+ * variable could change it unseen. A read of any other member
+ * (`q.values.push(x)`), or `return q`, changes nothing about `key`; passing
+ * the object on, aliasing it or writing through a computed key might.
+ */
+function propertyWrites(
+  variable: TSESLint.Scope.Variable,
+  key: string,
+): Omit<HelperWrite, 'owner'>[] | null {
+  const writes: Omit<HelperWrite, 'owner'>[] = [];
+  for (const ref of variable.references) {
+    const id = ref.identifier;
+    const member = id.parent;
+    if (ref.isWrite()) continue; // the declaration
+    if (member?.type === AST_NODE_TYPES.ReturnStatement) continue;
+    if (
+      member?.type !== AST_NODE_TYPES.MemberExpression ||
+      member.object !== id ||
+      propertyName(member) === null
+    ) {
+      return null;
+    }
+    if (propertyName(member) !== key) continue;
+    const op = memberWrite(member);
+    if (op === 'other') return null;
+    if (op !== null) {
+      const assignment = member.parent as TSESTree.AssignmentExpression;
+      writes.push({ node: assignment.right, scope: ref.from, op });
+    }
+  }
+  return writes;
+}
+
+/**
+ * Every value `key` can hold on the objects a same-file helper returns, or
+ * `null` when a return is not an object literal (or a local const bound to
+ * one), a spread could overwrite the key, or the key is not in the literal.
+ */
+function helperProperty(
+  fn:
+    | TSESTree.FunctionDeclaration
+    | TSESTree.FunctionExpression
+    | TSESTree.ArrowFunctionExpression,
+  inner: TSESLint.Scope.Scope,
+  key: string,
+): HelperWrite[] | null {
+  const returns = returnExpressions(fn);
+  if (returns.length === 0) return null;
+  const found: HelperWrite[] = [];
+  for (const r of returns) {
+    const value = unwrapTypeSyntax(r);
+    let owner: HelperOwner;
+    if (value.type === AST_NODE_TYPES.ObjectExpression) {
+      owner = { literal: value, variable: null };
+    } else if (value.type === AST_NODE_TYPES.Identifier) {
+      const variable = resolveVariable(value.name, inner);
+      const init = unwrapTypeSyntax(singleInit(variable));
+      if (
+        variable === null ||
+        variable.scope !== inner ||
+        init === null ||
+        init.type !== AST_NODE_TYPES.ObjectExpression
+      ) {
+        return null;
+      }
+      owner = { literal: init, variable };
+    } else {
+      return null;
+    }
+    const { properties } = owner.literal;
+    const own = properties.filter(
+      (p) => p.type === AST_NODE_TYPES.Property && objectKeyName(p) === key,
+    ) as TSESTree.Property[];
+    if (
+      own.length === 0 ||
+      properties.some(
+        (p) =>
+          p.type === AST_NODE_TYPES.SpreadElement ||
+          (p.type === AST_NODE_TYPES.Property &&
+            objectKeyName(p) === key &&
+            (p.kind !== 'init' || p.method)),
+      )
+    ) {
+      return null;
+    }
+    for (const p of own) {
+      found.push({ node: p.value, scope: inner, op: '=', owner });
+    }
+    if (owner.variable !== null) {
+      const more = propertyWrites(owner.variable, key);
+      if (more === null) return null;
+      found.push(...more.map((w) => ({ ...w, owner })));
+    }
+  }
+  return found;
+}
+
+/**
+ * Is this text built only from constants and `$N` placeholders: literals,
+ * templates and concatenations of them, conditionals between them, numbers
+ * (the placeholder index), and the object's own earlier text
+ * (`q.where += …`)?
+ */
+function isConstantFragment(
+  node: TSESTree.Node,
+  write: HelperWrite,
+  key: string,
+): boolean {
+  const part = unwrapTypeSyntax(node);
+  const { scope, owner } = write;
+  if (isStaticExpression({ node: part, scope })) return true;
+  if (isNumeric(part, scope, new Set())) return true;
+  const again = (n: TSESTree.Node): boolean =>
+    isConstantFragment(n, write, key);
+  switch (part.type) {
+    case AST_NODE_TYPES.TemplateLiteral:
+      return part.expressions.every(again);
+    case AST_NODE_TYPES.BinaryExpression:
+      return part.operator === '+' && again(part.left) && again(part.right);
+    case AST_NODE_TYPES.ConditionalExpression:
+      return again(part.consequent) && again(part.alternate);
+    case AST_NODE_TYPES.LogicalExpression:
+      return again(part.left) && again(part.right);
+    case AST_NODE_TYPES.MemberExpression: {
+      if (owner.variable === null) return false;
+      // `q.where += q.where + …` is as constant as its parts.
+      if (isOwnerRef(part.object, scope, owner))
+        return propertyName(part) === key;
+      return (
+        propertyName(part) === 'length' && isOwnArray(part.object, scope, owner)
+      );
+    }
+    default:
+      return false;
+  }
+}
+
+/** Is `<owner>.<key>` always an array — only ever set to an array literal? */
+function isOwnArray(
+  node: TSESTree.Node,
+  scope: TSESLint.Scope.Scope,
+  owner: HelperOwner,
+): boolean {
+  const key =
+    node.type === AST_NODE_TYPES.MemberExpression ? propertyName(node) : null;
+  if (
+    key === null ||
+    node.type !== AST_NODE_TYPES.MemberExpression ||
+    !isOwnerRef(node.object, scope, owner)
+  ) {
+    return false;
+  }
+  const initial = owner.literal.properties.find(
+    (p): p is TSESTree.Property =>
+      p.type === AST_NODE_TYPES.Property && objectKeyName(p) === key,
+  );
+  const writes = propertyWrites(owner.variable!, key);
+  return (
+    initial !== undefined &&
+    unwrapTypeSyntax(initial.value).type === AST_NODE_TYPES.ArrayExpression &&
+    writes !== null &&
+    writes.length === 0
+  );
+}
+
+/** Does this node read the local object the helper builds? */
+function isOwnerRef(
+  node: TSESTree.Node,
+  scope: TSESLint.Scope.Scope,
+  owner: HelperOwner,
+): boolean {
+  return (
+    node.type === AST_NODE_TYPES.Identifier &&
+    resolveVariable(node.name, scope) === owner.variable
+  );
+}
+
+/**
+ * The writes behind `q.<key>` when `const q = helper(…)` binds the result of a
+ * same-file, unexported, synchronous helper — and nothing in this file
+ * changes `q.<key>` afterwards.
+ */
+function helperResultWrites(
+  member: TSESTree.MemberExpression,
+  scope: TSESLint.Scope.Scope,
+): HelperWrite[] | null {
+  const key = propertyName(member);
+  if (key === null || member.object.type !== AST_NODE_TYPES.Identifier)
+    return null;
+  const bound = resolveVariable(member.object.name, scope);
+  const call = unwrapTypeSyntax(singleInit(bound));
+  if (
+    bound === null ||
+    call === null ||
+    call.type !== AST_NODE_TYPES.CallExpression ||
+    call.callee.type !== AST_NODE_TYPES.Identifier
+  ) {
+    return null;
+  }
+  const helper = resolveVariable(call.callee.name, scope);
+  const fn = helper === null ? null : functionImplementation(helper);
+  const declaration =
+    fn?.type === AST_NODE_TYPES.FunctionDeclaration ? fn : fn?.parent?.parent;
+  if (
+    helper === null ||
+    fn === null ||
+    fn.async ||
+    fn.generator ||
+    declaration?.parent?.type === AST_NODE_TYPES.ExportNamedDeclaration ||
+    declaration?.parent?.type === AST_NODE_TYPES.ExportDefaultDeclaration
+  ) {
+    return null;
+  }
+  // `const q = build()` is the only write; then only reads and `q.other.push()`.
+  const callerWrites = propertyWrites(bound, key);
+  return callerWrites !== null && callerWrites.length === 0
+    ? helperProperty(fn, functionScopeOf(fn, helper.scope)!, key)
+    : null;
+}
+
+/** Is `q.<key>` text a same-file helper builds only from constants? */
+function isHelperText(
+  member: TSESTree.MemberExpression,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  const writes = helperResultWrites(member, scope);
+  const key = propertyName(member)!;
+  return (
+    writes !== null && writes.every((w) => isConstantFragment(w.node, w, key))
+  );
+}
+
+/** Is `q.<key>` an array a same-file helper builds — so its `.length` is a number? */
+function isHelperArray(
+  member: TSESTree.MemberExpression,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  const writes = helperResultWrites(member, scope);
+  return (
+    writes !== null &&
+    writes.every(
+      (w) =>
+        w.op === '=' &&
+        unwrapTypeSyntax(w.node).type === AST_NODE_TYPES.ArrayExpression,
+    )
+  );
+}
+
 /**
  * Is this interpolated value one the file cannot prove safe?
  *
@@ -1104,7 +1445,9 @@ function isRawValue(
     // The length of a value this file can see is a number.
     if (
       propertyName(part) === 'length' &&
-      !isRawValue(part.object, scope, null, depth + 1)
+      (!isRawValue(part.object, scope, null, depth + 1) ||
+        (part.object.type === AST_NODE_TYPES.MemberExpression &&
+          isHelperArray(part.object, scope)))
     ) {
       return false;
     }
@@ -1113,7 +1456,7 @@ function isRawValue(
     if (part.computed && isLookupTable(part.object, scope, 'object')) {
       return false;
     }
-    return !isConstantMember(part, scope);
+    return !isConstantMember(part, scope) && !isHelperText(part, scope);
   }
   if (part.type === AST_NODE_TYPES.Identifier) {
     const variable = resolveVariable(part.name, scope);
@@ -1125,7 +1468,15 @@ function isRawValue(
     // as every value it can hold: `let v = ''; v = format('%L', x);`.
     if (variable === null || depth >= MAX_VALUE_HOPS) return true;
     const values = writtenValues(variable);
-    if (values === null || values.length === 0) return true;
+    if (values === null) {
+      // A parameter holds what its in-file callers pass: constants prove it safe.
+      const args = parameterArguments(variable);
+      return (
+        args === null ||
+        args.some((a) => isRawValue(a.node, a.scope, null, depth + 1))
+      );
+    }
+    if (values.length === 0) return true;
     return values.some((w) => isRawValue(w, scope, variable, depth + 1));
   }
   // `cond ? 'WHERE …' : ''` and `a || ''` yield one of their branches (the

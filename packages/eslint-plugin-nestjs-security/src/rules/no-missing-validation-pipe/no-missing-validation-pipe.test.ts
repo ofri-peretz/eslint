@@ -1105,3 +1105,179 @@ const Check = (ValidationPipe) => UsePipes(new ValidationPipe());`,
     },
   );
 });
+
+describe('a Zod validation pipe counts as validation', () => {
+  const ctl = (imports: string, body: string): string => `
+${imports}
+${body}`;
+  const zodImport = `import { ZodValidationPipe } from 'nestjs-zod';`;
+  const route = (decorator: string, param = '@Body() dto: any'): string => `
+@Controller('users')
+class UsersController {
+  ${decorator}
+  @Post()
+  create(${param}) {}
+}`;
+
+  ruleTester.run('no-missing-validation-pipe (zod)', noMissingValidationPipe, {
+    valid: nest([
+      {
+        name: '@UsePipes(new ZodValidationPipe(schema)) on the handler',
+        code: ctl(zodImport, route('@UsePipes(new ZodValidationPipe(schema))')),
+      },
+      {
+        name: '@UsePipes(ZodValidationPipe) on the controller class',
+        code: ctl(
+          zodImport,
+          `@UsePipes(ZodValidationPipe)
+@Controller('users')
+class UsersController {
+  @Post()
+  create(@Body() dto: any) {}
+}`,
+        ),
+      },
+      {
+        name: 'a Zod pipe imported under an alias',
+        code: ctl(
+          `import { ZodValidationPipe as ZPipe } from 'nestjs-zod';`,
+          route('@UsePipes(new ZPipe(schema))'),
+        ),
+      },
+      {
+        name: 'a pipe from @anatine/zod-nestjs',
+        code: ctl(
+          `import { ZodValidationPipe } from '@anatine/zod-nestjs';`,
+          route('@UsePipes(new ZodValidationPipe(schema))'),
+        ),
+      },
+      {
+        name: 'any pipe exported by nestjs-zod, whatever it is called',
+        code: ctl(
+          `import { ZodSerializerPipe } from 'nestjs-zod';`,
+          route('@UsePipes(new ZodSerializerPipe())'),
+        ),
+      },
+      {
+        name: 'a pipe instance held in a local const',
+        code: ctl(
+          `${zodImport}\nconst pipe = new ZodValidationPipe(schema);`,
+          route('@UsePipes(pipe)'),
+        ),
+      },
+      {
+        name: 'a Zod pipe next to a transform-only pipe',
+        code: ctl(
+          `${zodImport}\nimport { ParseIntPipe } from '@nestjs/common';`,
+          route('@UsePipes(ParseIntPipe, new ZodValidationPipe(schema))'),
+        ),
+      },
+      {
+        name: '@Body(new ZodValidationPipe(schema))',
+        code: ctl(
+          zodImport,
+          route('', '@Body(new ZodValidationPipe(schema)) dto: any'),
+        ),
+      },
+      {
+        name: 'a Zod pipe composed through applyDecorators',
+        code: ctl(
+          `${zodImport}\nimport { applyDecorators, UsePipes } from '@nestjs/common';\nconst Validated = () => applyDecorators(UsePipes(new ZodValidationPipe(schema)));`,
+          route('@Validated()'),
+        ),
+      },
+      {
+        name: 'a helper returning UsePipes(new ZodValidationPipe())',
+        code: ctl(
+          `${zodImport}\nimport { UsePipes } from '@nestjs/common';\nfunction UseZod(s: unknown) { return UsePipes(new ZodValidationPipe(s)); }`,
+          route('@UseZod(schema)'),
+        ),
+      },
+      {
+        name: 'nestjs-zod pipe registered globally through APP_PIPE, DTO from createZodDto',
+        code: ctl(
+          `${zodImport}\nimport { createZodDto } from 'nestjs-zod';\nimport { APP_PIPE } from '@nestjs/core';\nconst providers = [{ provide: APP_PIPE, useClass: ZodValidationPipe }];\nclass CreateUserDto extends createZodDto(schema) {}`,
+          route('', '@Body() dto: CreateUserDto'),
+        ),
+      },
+      {
+        name: 'app.useGlobalPipes(new ZodValidationPipe()) with a createZodDto DTO',
+        code: ctl(
+          `${zodImport}\nimport { createZodDto } from 'nestjs-zod';\napp.useGlobalPipes(new ZodValidationPipe());\nclass CreateUserDto extends createZodDto(schema) {}`,
+          route('', '@Body() dto: CreateUserDto'),
+        ),
+      },
+    ]),
+    invalid: nest([
+      {
+        name: 'no pipe at all',
+        code: route(''),
+        errors: [{ messageId: 'missingValidation' }],
+      },
+      {
+        name: 'a non-validation pipe alone',
+        code: ctl(
+          `import { ParseIntPipe } from '@nestjs/common';`,
+          route('@UsePipes(ParseIntPipe)'),
+        ),
+        errors: [{ messageId: 'missingValidation' }],
+      },
+      {
+        name: 'a ZodValidationPipe name with no import is not trusted',
+        code: route('@UsePipes(new ZodValidationPipe(schema))'),
+        errors: [{ messageId: 'missingValidation' }],
+      },
+      {
+        name: 'a ZodValidationPipe imported from an unrelated package',
+        code: ctl(
+          `import { ZodValidationPipe } from 'some-other-lib';`,
+          route('@UsePipes(new ZodValidationPipe(schema))'),
+        ),
+        errors: [{ messageId: 'missingValidation' }],
+      },
+      {
+        name: 'a non-pipe export of nestjs-zod',
+        code: ctl(
+          `import { createZodDto } from 'nestjs-zod';`,
+          route('@UsePipes(createZodDto)'),
+        ),
+        errors: [{ messageId: 'missingValidation' }],
+      },
+    ]),
+  });
+});
+
+describe('a Zod pipe stays a validation pipe only', () => {
+  const route = (decorator: string, param: string): string => `
+@Controller('users')
+class UsersController {
+  ${decorator}
+  @Post()
+  create(${param}) {}
+}`;
+
+  ruleTester.run(
+    'no-missing-validation-pipe (zod boundaries)',
+    noMissingValidationPipe,
+    {
+      valid: nest([]),
+      invalid: nest([
+        {
+          name: 'a foreign-module pipe named like the schema pipe does not enforce a schema option',
+          code: `import { StandardSchemaValidationPipe } from 'some-other-lib';\n${route('@UsePipes(new StandardSchemaValidationPipe())', '@Body({ schema }) dto: any')}`,
+          errors: [{ messageId: 'schemaWithoutPipe' }],
+        },
+        {
+          name: 'a nested member of the nestjs-zod namespace is not a pipe export',
+          code: `import * as z from 'nestjs-zod';\n${route('@UsePipes(new z.nested.ZodValidationPipe(s))', '@Body() dto: any')}`,
+          errors: [{ messageId: 'missingValidation' }],
+        },
+        {
+          name: 'the nestjs-zod namespace itself is not a pipe',
+          code: `import * as z from 'nestjs-zod';\n${route('@UsePipes(z)', '@Body() dto: any')}`,
+          errors: [{ messageId: 'missingValidation' }],
+        },
+      ]),
+    },
+  );
+});

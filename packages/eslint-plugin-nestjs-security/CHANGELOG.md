@@ -5,6 +5,18 @@ All notable changes to `eslint-plugin-nestjs-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.3.5
+
+### Patch Changes
+
+- **🐛 Fix** — `no-missing-validation-pipe` recognises a Zod validation pipe through one `PipeRef` predicate instead of a name-keyed branch, with tests that pin the import-path boundary (nested and bare `nestjs-zod` namespace members are not pipes; a foreign `StandardSchemaValidationPipe` does not enforce a schema).
+
+## 4.3.4
+
+### Patch Changes
+
+- **🐛 Fix** — `no-missing-validation-pipe` no longer reports routes validated by a Zod pipe. `@UsePipes(new ZodValidationPipe(schema))` (handler or controller, directly, through a local instance, `applyDecorators` or a helper) now counts, decided by the import from `nestjs-zod` or `@anatine/zod-nestjs`, never by the name alone.
+
 ## 4.3.3
 
 ### Patch Changes
