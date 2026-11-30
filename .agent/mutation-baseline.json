@@ -1620,6 +1620,54 @@
         "utils/value-flow",
         "utils/zod"
       ]
+    },
+    "express-security": {
+      "rules": {
+        "no-exposed-debug-endpoints": {
+          "score": 90.3,
+          "killed": 435,
+          "survived": 47,
+          "noCoverage": 0,
+          "timeout": 3
+        }
+      },
+      "pending": [
+        "no-client-controlled-authorization",
+        "no-cors-credentials-wildcard",
+        "no-disabled-helmet-protections",
+        "no-error-details-in-response",
+        "no-express-unsafe-regex-route",
+        "no-graphql-introspection-production",
+        "no-host-header-in-links",
+        "no-idor-resource-access",
+        "no-insecure-cookie-options",
+        "no-missing-cors-check",
+        "no-missing-csrf-protection",
+        "no-missing-security-headers",
+        "no-permissive-cors",
+        "no-permissive-trust-proxy",
+        "no-sensitive-data-in-query",
+        "no-static-root-exposure",
+        "no-unsafe-csp-directives",
+        "no-user-controlled-redirect",
+        "no-user-controlled-render-locals",
+        "require-case-insensitive-path-guard",
+        "require-csrf-protection",
+        "require-express-body-parser-limits",
+        "require-helmet",
+        "require-query-type-guard",
+        "require-rate-limiting",
+        "require-route-authentication",
+        "require-strict-transport-security",
+        "utils/app-composition",
+        "utils/app-receiver",
+        "utils/auth-evidence",
+        "utils/credential-evidence",
+        "utils/environment",
+        "utils/express-evidence",
+        "utils/import-bindings",
+        "utils/route-shapes"
+      ]
     }
   }
 }
