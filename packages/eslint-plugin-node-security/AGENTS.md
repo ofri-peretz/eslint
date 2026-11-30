@@ -32,7 +32,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
 | `recommended` | 31    | 25     | 6        |
-| `strict`      | 45    | 45     | 0        |
+| `strict`      | 47    | 47     | 0        |
 
 ### `recommended`
 
@@ -72,7 +72,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 ### `strict`
 
-Everything in `recommended` plus 14 more (some shared rules run at a different severity here):
+Everything in `recommended` plus 16 more (some shared rules run at a different severity here):
 
 - `lock-file` (error): Ensure package lock file exists for the configured package manager.
 - `no-dynamic-dependency-loading` (error): Prevent runtime dependency injection with dynamic paths.
@@ -88,6 +88,8 @@ Everything in `recommended` plus 14 more (some shared rules run at a different s
 - `no-sha1-hash` (error): Disallow sha1() from crypto-hash package (use sha256 or sha512).
 - `prefer-native-crypto` (error): Prefer native crypto over third-party libraries.
 - `require-emitter-error-handler` (error): Require an 'error' listener on http(s) requests and spawned processes.
+- `require-ws-message-authorization` (error): Require a ws message handler to check a message-chosen record against the connection user.
+- `no-unanchored-ws-origin-check` (error): Disallow a WebSocket Origin allowlist regex without ^ and $ anchors.
 
 ## Other Interlace plugins by dependency
 

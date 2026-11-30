@@ -15,12 +15,10 @@ normalize:
   # Node prints its process id in warnings.
   - '\(node:\d+\)'
 approved:
-  # eslint#1939 stops express-security/no-exposed-debug-endpoints reporting a /health route whose
-  # inline handler only sends static data. The one finding that disappears is static-root-dirname.js
-  # line 14, `app.get('/health', (req, res) => res.send('ok'))`: a liveness probe, not a debug
-  # endpoint. That fixture's target is express.static(__dirname) on line 12, which this rule never
-  # reported, so no CWE recall moves.
+  # eslint#1952 adds the CWE-1385/CWE-639 ws corpus files. The one changed line is a new safe fixture,
+  # ws-2-lab-fixed-server.js, picking up import-next/no-unused-modules (a standalone server module
+  # with no exports); no existing finding moved.
   - input: corpus.txt
-    base: ab9e51e96623
-    head: 2c54c5286925
-    reason: a static /health probe is no longer reported as a debug endpoint; the fixture's CWE-548 target is the express.static(__dirname) line
+    base: 2c54c5286925
+    head: 1c427c5f635c
+    reason: new ws corpus fixture ws-2-lab-fixed-server.js gets an import-next/no-unused-modules finding; no existing finding changed

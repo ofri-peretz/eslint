@@ -13,6 +13,8 @@ cases:
 
 # Intent — a ws server that trusts the message or an unanchored Origin is reported
 
+**Status:** review · **Opened:** 2026-11-30 · **Owner:** @ofri-peretz
+
 ## What is wanted
 
 Two rules in `eslint-plugin-node-security`, one per protocol-ctf lab finding:

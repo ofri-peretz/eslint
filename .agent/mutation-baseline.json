@@ -729,6 +729,13 @@
           "survived": 36,
           "noCoverage": 0,
           "timeout": 1
+        },
+        "utils/ws-server": {
+          "score": 78,
+          "killed": 32,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
         }
       }
     },

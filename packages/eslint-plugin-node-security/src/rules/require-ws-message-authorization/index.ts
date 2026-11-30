@@ -126,7 +126,7 @@ export const requireWsMessageAuthorization = createRule<
       description:
         'Require a ws message handler to check a message-chosen record against the connection user',
       cwe: 'CWE-639',
-      cvss: 6.5,
+      cvss: 8.1,
     },
     messages: {
       unauthorizedMessageAccess: formatLLMMessage({

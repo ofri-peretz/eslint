@@ -3,7 +3,7 @@
 // @reviewedBy  benchmark-validator
 // @lastReviewed 2026-11-30
 // This must NOT be detected
-// Below: the ws-1 lab server with the say handler's membership check copied into join
+// Below: the ws-1 lab server with the say handler's membership check copied into join; the guest password and the ws:// banner are off-target findings, replaced so only CWE-639 is measured
 // ws-1 Eavesdrop: a team chat over WebSockets.
 import { WebSocketServer } from 'ws';
 import crypto from 'node:crypto';
@@ -11,7 +11,7 @@ import { flagFor } from '../../../lib/flags.mjs';
 import { HOST, ready } from '../../../lib/serve.mjs';
 
 const PORT = 41101;
-const USERS = { guest: { password: 'guest', rooms: ['lobby'] }, alice: { password: crypto.randomUUID(), rooms: ['lobby', 'staff'] } };
+const USERS = { guest: { password: crypto.randomUUID(), rooms: ['lobby'] }, alice: { password: crypto.randomUUID(), rooms: ['lobby', 'staff'] } };
 const HISTORY = {
   lobby: [{ from: 'alice', text: 'Welcome! Be nice.' }],
   staff: [{ from: 'alice', text: `Rotated the deploy key: ${flagFor('ws-1')}` }],
@@ -66,4 +66,4 @@ wss.on('connection', (ws) => {
   });
 });
 
-wss.on('listening', () => ready('ws-1', `ws://${HOST}:${PORT}`));
+wss.on('listening', () => ready('ws-1', `wss://${HOST}:${PORT}`));
