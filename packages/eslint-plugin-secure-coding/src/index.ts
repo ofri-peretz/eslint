@@ -173,7 +173,7 @@ withCanonicalDocsUrls('plugin-secure-coding', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-secure-coding',
-    version: '6.5.9',
+    version: '6.5.10',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;

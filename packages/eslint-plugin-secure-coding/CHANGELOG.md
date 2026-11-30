@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-secure-coding` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.5.10
+
+### Patch Changes
+
+- **🐛 Fix** — `no-redos-vulnerable-regex`: stop reporting a cross-quantifier trade when the second quantifier is a greedy run to the line end that only `$` follows (`/^#[ \t]+(.+)$/m`). The check is structural: the run's complement must be a subset of what `$` accepts.
+
 ## 6.5.9
 
 ### Patch Changes
