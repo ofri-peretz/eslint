@@ -84,7 +84,7 @@ export function fingerprint(cwd, ignore = [], owned = null) {
   const mine = owned && new Set(owned);
   const paths = changedPaths(dir)
     .filter((p) => counts(p, ignore) && (!mine || mine.has(p)))
-    .sort();
+    .toSorted();
   if (paths.length === 0) return null;
   const hash = createHash("sha256");
   for (const p of paths) {
@@ -142,7 +142,7 @@ export function own(session, dir, paths) {
 function contents(dir, ignore) {
   const root = rootOf(dir);
   const out = {};
-  for (const p of changedPaths(root).filter((p) => counts(p, ignore))) {
+  for (const p of changedPaths(root).filter((path) => counts(path, ignore))) {
     const file = join(root, p);
     out[p] = existsSync(file)
       ? createHash("sha256").update(readFileSync(file)).digest("hex")
