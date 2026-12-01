@@ -378,12 +378,6 @@
     "corpus": "nest-corpus2"
   },
   {
-    "name": "nhost",
-    "repo": "https://github.com/nhost/nhost.git",
-    "commit": "b711a092180f931f876350cc0068b753318889dc",
-    "corpus": "lambda-corpus"
-  },
-  {
     "name": "node-backend-arch",
     "repo": "https://github.com/afteracademy/nodejs-backend-architecture-typescript.git",
     "commit": "9a49d09c77d9c58772cb724f4c4fa144a66b68d4",

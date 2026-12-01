@@ -7,10 +7,11 @@ subtracting the removed repositories' own contributions, never by re-recording
 the whole corpus, because a fresh full re-measure would silently absorb any
 regression that landed since the last recording.
 
-| Date       | Change                    | Repository                                                 | Pin                                        | Reason           |
-| ---------- | ------------------------- | ---------------------------------------------------------- | ------------------------------------------ | ---------------- |
-| 2026-10-19 | removed (107 → 106 repos) | `autobe` — `https://github.com/wrtnlabs/autobe`            | `f5de9927c8eee6805afa3aeafd204f4c45037e49` | upstream deleted |
-| 2026-11-15 | removed (106 → 105 repos) | `reactpress` — `https://github.com/fecommunity/reactpress` | `39ea6e0ff5cc7a570ee7673da1c79d8228fe3f2a` | upstream deleted |
+| Date       | Change                    | Repository                                                 | Pin                                        | Reason                       |
+| ---------- | ------------------------- | ---------------------------------------------------------- | ------------------------------------------ | ---------------------------- |
+| 2026-10-19 | removed (107 → 106 repos) | `autobe` — `https://github.com/wrtnlabs/autobe`            | `f5de9927c8eee6805afa3aeafd204f4c45037e49` | upstream deleted             |
+| 2026-11-15 | removed (106 → 105 repos) | `reactpress` — `https://github.com/fecommunity/reactpress` | `39ea6e0ff5cc7a570ee7673da1c79d8228fe3f2a` | upstream deleted             |
+| 2026-12-01 | removed (105 → 104 repos) | `nhost` — `https://github.com/nhost/nhost`                 | `b711a092180f931f876350cc0068b753318889dc` | ships an antivirus test file |
 
 ## 2026-10-19 — autobe removed
 
@@ -263,3 +264,41 @@ these five rules:
 The `no-missing-csrf-protection` ceiling still holds eight findings in tududi
 (`areasService.delete(userId, uid)` read as a `DELETE` route). They were already
 there in the 2026-11-14 run and are not raised here.
+
+## 2026-12-01 — nhost removed
+
+The repository still exists. It is removed by choice. nhost tracks ClamAV's
+EICAR antivirus test file at `services/storage/clamd/testdata/eicarcom2.zip`,
+and endpoint antivirus quarantines it each time a clone writes it to disk. That
+happened on 2026-12-01 under `tmp/lambda-corpus/`. Keeping nhost in the corpus
+means every local run of this suite or `ILB-Preset-Budget` writes that file
+again.
+
+nhost's contribution was measured on its own with `run.ts` on `main` at
+`b218833b8`, pointed at a single-root corpus via `ILB_CORPUS_TRUTH_DIR`. The
+checkout was a depth-1 partial clone (`--filter=blob:none`) of the pinned
+commit, with a sparse checkout that excludes
+`services/storage/clamd/testdata/` and every `*eicar*` path. The EICAR blob was
+therefore never fetched or written. The only tracked file under the excluded
+directory is `eicarcom2.zip`, which is not a source file, so the scanned set is
+the same one CI's full checkout sees.
+
+| Rules measured with   | Rules | Files | Findings | Off-SDK |
+| --------------------- | ----: | ----: | -------: | ------: |
+| `main` at `b218833b8` |   164 | 3,751 |       55 |       2 |
+
+Both off-SDK findings are `jwt-security/no-decode-without-verify`.
+
+Baseline arithmetic:
+
+- `jwt-security/no-decode-without-verify`: `22 − 2 = 20`. Every other rule's
+  ceiling is `ceiling − 0 = ceiling`.
+- `filesScanned`: 105,166 − 3,751 = **101,415**.
+- `corpusHash`: `sha256:6f53d929…4675` (105 pins) became
+  `sha256:85168d1a…8554` (104 pins). It is re-derived from `name@commit` of the
+  remaining pins, the same way `corpusHash()` computes it, and the old value
+  reproduces exactly from the old `repos.json`.
+
+Unlike the two earlier removals, nhost is also dropped from
+`benchmarks/corpus-index.json` (131 → 130 repos). The local `oos/nhost` clone
+it indexed has been deleted, and keeping the entry would invite re-cloning it.
