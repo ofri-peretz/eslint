@@ -168,10 +168,12 @@ function hooksOffInShell(cmds) {
 
 const HOOK_FILE_TOOLS = new Set(["rm", "mv", "chmod", "unlink", "truncate", "ln"]);
 
+/** A word that names `.git/hooks` or a file in it, after any leading redirect. */
+const inHooks = (w) => /(^|\/)\.git\/hooks(\/|$)/.test(w.replace(/^>+/, ""));
+
 /** `lefthook uninstall`, `rm .git/hooks/pre-push`, `> .git/hooks/pre-commit`: the hooks are gone. */
 function removesHooks(words) {
   if (hasPhrase(words, "lefthook uninstall")) return true;
-  const inHooks = (w) => /(^|\/)\.git\/hooks(\/|$)/.test(w.replace(/^>+/, ""));
   if (words.some((w, i) => inHooks(w) && (w.startsWith(">") || /^>+$/.test(words[i - 1] ?? "")))) return true;
   const tool = words.findIndex((w) => HOOK_FILE_TOOLS.has(w.split("/").pop()));
   return tool !== -1 && words.slice(tool + 1).some(inHooks);
@@ -259,13 +261,9 @@ const RULES = [
   {
     id: "ci-poll-loop",
     test: (cmds) => {
-      const all = cmds.flat();
+      const all = new Set(cmds.flat());
       if (cmds.some((w) => w[0] === "watch" && w.includes("gh"))) return true;
-      return (
-        (all.includes("until") || all.includes("while") || all.includes("for")) &&
-        all.includes("gh") &&
-        all.includes("sleep")
-      );
+      return (all.has("until") || all.has("while") || all.has("for")) && all.has("gh") && all.has("sleep");
     },
     reason:
       "Do not hand-roll CI polling loops: the harness timeout kills them and the turn ends knowing nothing. " +
