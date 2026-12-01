@@ -18,11 +18,12 @@
  *     those — a suppressions file is a blanket, and one that held another
  *     rule's findings would hide them behind this adoption;
  *   - `npm run lint:truepass` runs it, from the Dogfood job in quality.yml;
- *   - pre-push runs `truepass diff --base origin/main`.
+ *   - pre-push runs `truepass diff --base origin/main` as `hook:test-integrity`,
+ *     the script the hookset preset's test-integrity station calls.
  *
  * @provenBy {"file":"eslint.config.mjs","find":"    ...truepass.recommended,\n","replace":""}
  * @provenBy {"file":".github/workflows/quality.yml","find":"      - run: npm run lint:truepass\n","replace":""}
- * @provenBy {"file":"lefthook.yml","find":"npx truepass diff --base origin/main","replace":"true"}
+ * @provenBy {"file":"package.json","find":"npx truepass diff --base origin/main","replace":"true"}
  * @provenBy {"file":"package.json","find":"\"lint:truepass\": \"eslint --config eslint.config.mjs","replace":"\"lint:truepass\": \"true"}
  */
 
@@ -83,10 +84,16 @@ describe('truepass is wired into this repo', () => {
     );
   });
 
-  it('pre-push runs truepass diff against origin/main', () => {
-    const prePush = read('lefthook.yml').split(/^pre-push:/m)[1] ?? '';
-    expect(prePush).toMatch(
-      /^ {4}truepass-diff:\n(?: {6}#.*\n)*\s+run: .*npx truepass diff --base origin\/main$/m,
+  it('pre-push runs truepass diff against origin/main through the hookset test-integrity station', () => {
+    const scripts = (
+      JSON.parse(read('package.json')) as { scripts: Record<string, string> }
+    ).scripts;
+    expect(scripts['hook:test-integrity']).toMatch(
+      /npx truepass diff --base origin\/main$/,
     );
+    expect(read('lefthook.yml')).toContain(
+      'packages/hookset/presets/lefthook/pre-push.yml',
+    );
+    expect(read('lefthook.yml')).not.toMatch(/^ {4}truepass-diff:$/m);
   });
 });

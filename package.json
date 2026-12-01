@@ -29,6 +29,7 @@
     "hook:staged": "sh -c \"npm run --silent oxlint\" hook-staged",
     "hook:verify": "perl -e \"alarm 300; exec @ARGV\" -- npm run --silent typecheck",
     "hook:provedone": "provedone gate --mode enforce",
+    "hook:test-integrity": "perl -e \"alarm 120; exec @ARGV\" -- npx truepass diff --base origin/main",
     "hook:triggerlist": "triggerlist protect origin/main",
     "lint:triage-sampling": "tsx scripts/lint-triage-sampling.ts",
     "lint:taxonomy": "tsx scripts/lint-plugin-taxonomy.ts",
