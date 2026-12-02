@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-01T14:02:53.033Z",
+  "generatedAt": "2026-12-02T03:58:36.369Z",
   "summary": {
-    "distinctCwes": 119,
-    "totalRules": 294,
+    "distinctCwes": 121,
+    "totalRules": 309,
     "unmappedRules": 12,
     "top25Covered": 20,
     "top25Gaps": 5
@@ -76,6 +76,7 @@
     "CWE-78": {
       "rules": [
         "mcp-sdk-security/no-command-injection-in-tool",
+        "mcp-sdk-security/no-unchecked-authorization-url",
         "mcp-sdk-security/no-untrusted-stdio-command",
         "node-security/detect-child-process",
         "node-security/no-shell-injection"
@@ -248,6 +249,7 @@
     "CWE-209": {
       "rules": [
         "express-security/no-error-details-in-response",
+        "grpc-security/no-error-detail-leak",
         "lambda-security/no-exposed-error-details"
       ],
       "top25": false,
@@ -255,7 +257,9 @@
     },
     "CWE-248": {
       "rules": [
-        "node-security/require-stream-error-handler"
+        "node-security/require-emitter-error-handler",
+        "node-security/require-stream-error-handler",
+        "secure-coding/no-unguarded-uri-decode"
       ],
       "top25": false,
       "owaspTop10": false
@@ -288,6 +292,13 @@
       "top25": true,
       "owaspTop10": false
     },
+    "CWE-290": {
+      "rules": [
+        "grpc-security/no-identity-from-metadata"
+      ],
+      "top25": false,
+      "owaspTop10": false
+    },
     "CWE-294": {
       "rules": [
         "jwt-security/no-timestamp-manipulation",
@@ -310,6 +321,7 @@
     "CWE-306": {
       "rules": [
         "express-security/require-route-authentication",
+        "grpc-security/no-unguarded-reflection",
         "mcp-sdk-security/require-http-transport-hardening",
         "nestjs-security/require-guards"
       ],
@@ -341,6 +353,8 @@
         "browser-security/require-https-only",
         "browser-security/require-websocket-wss",
         "express-security/require-strict-transport-security",
+        "grpc-security/no-insecure-channel-credentials",
+        "grpc-security/no-insecure-server-credentials",
         "knex-security/require-tls",
         "mysql-security/require-tls",
         "postgresql-security/no-insecure-ssl",
@@ -381,7 +395,8 @@
     },
     "CWE-330": {
       "rules": [
-        "mcp-sdk-security/no-predictable-session-id"
+        "mcp-sdk-security/no-predictable-session-id",
+        "node-security/no-modulo-biased-random"
       ],
       "top25": false,
       "owaspTop10": false
@@ -479,6 +494,7 @@
     "CWE-400": {
       "rules": [
         "express-security/require-express-body-parser-limits",
+        "grpc-security/require-call-deadline",
         "lambda-security/require-timeout-handling",
         "mongodb-security/no-unbounded-find",
         "mongodb-security/no-unsafe-regex-query",
@@ -612,6 +628,7 @@
     },
     "CWE-532": {
       "rules": [
+        "grpc-security/no-credential-metadata-logging",
         "lambda-security/no-env-logging",
         "secure-coding/no-sensitive-data-exposure"
       ],
@@ -627,6 +644,7 @@
     },
     "CWE-598": {
       "rules": [
+        "browser-security/no-credentials-in-query-params",
         "express-security/no-sensitive-data-in-query"
       ],
       "top25": false,
@@ -688,7 +706,8 @@
     },
     "CWE-639": {
       "rules": [
-        "express-security/no-idor-resource-access"
+        "express-security/no-idor-resource-access",
+        "node-security/require-ws-message-authorization"
       ],
       "top25": false,
       "owaspTop10": false
@@ -786,8 +805,10 @@
     "CWE-770": {
       "rules": [
         "express-security/require-rate-limiting",
+        "grpc-security/no-unbounded-message-size",
         "lambda-security/no-unbounded-batch-processing",
         "nestjs-security/require-throttler",
+        "nestjs-security/require-upload-size-limit",
         "secure-coding/no-unlimited-resource-allocation",
         "vercel-ai-security/require-max-tokens"
       ],
@@ -810,7 +831,6 @@
     },
     "CWE-798": {
       "rules": [
-        "browser-security/no-credentials-in-query-params",
         "jwt-security/no-hardcoded-secret",
         "knex-security/no-hardcoded-credentials",
         "lambda-security/no-hardcoded-credentials-sdk",
@@ -1017,6 +1037,13 @@
     "CWE-1333": {
       "rules": [
         "express-security/no-express-unsafe-regex-route"
+      ],
+      "top25": false,
+      "owaspTop10": false
+    },
+    "CWE-1385": {
+      "rules": [
+        "node-security/no-unanchored-ws-origin-check"
       ],
       "top25": false,
       "owaspTop10": false
