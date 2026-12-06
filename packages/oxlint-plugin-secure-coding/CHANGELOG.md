@@ -5,6 +5,13 @@ All notable changes to `oxlint-plugin-secure-coding` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.5.11
+
+### Patch Changes
+
+- **🐛 Fix** — Stop four false positives reported from real repositories: `no-xpath-injection` on jsonata expressions, `no-hardcoded-credentials` on Supabase anon keys and documented `example` values, and `no-redos-vulnerable-regex` on patterns wrapped in `new RE2(...)`.
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-secure-coding@6.5.11`
+
 ## 6.5.10
 
 ### Patch Changes
