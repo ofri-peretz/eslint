@@ -56,6 +56,11 @@ jobs:
         with:
           node-version: ${{ matrix.node }}
           cache: npm
+      # Node 22.13 bundles npm 10, which refuses the lockfile npm 11 writes for
+      # nested overrides ("minimatch@11.0.10 does not satisfy 11.0.3"). Install
+      # with the npm package.json pins, as every .nvmrc job already does.
+      - name: Use the npm package.json pins
+        run: npm install -g "$(node -p "require('./package.json').packageManager")"
       - run: npm ci
       # tsx, not `node`: 22.13 does not strip types from the sharder's .mts.
       - name: Run shard ${{ matrix.shard }} of 4 on Node ${{ matrix.node }}
@@ -81,7 +86,12 @@ jobs:
       fail-fast: false
       matrix:
         node: ['20.19.0']
-        package: [eslint-plugin-import-next, eslint-plugin-react-features, eslint-devkit]
+        package:
+          [
+            eslint-plugin-import-next,
+            eslint-plugin-react-features,
+            eslint-devkit,
+          ]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
