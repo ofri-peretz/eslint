@@ -1,28 +1,52 @@
 # OSV-Scanner exceptions for the Supply-chain floor (quality.yml). Each one is time-boxed:
-# past `ignoreUntil` the finding fails the gate again, so an exception cannot rot silently.
+# past `effectiveUntil` the finding fails the gate again, so an exception cannot rot silently.
 
 [[IgnoredVulns]]
 id = "GHSA-g3hv-75wg-m249"
-ignoreUntil = 2026-12-04
+effectiveUntil = 2026-12-20
 reason = """
-minimatch < 11.0.1 (medium). The only fixed line is 11.x, and the linters this repo is built
-on have not moved to it: eslint 10.14.0 requires ^10.2.6, @eslint/config-array ^10.2.4,
-@typescript-eslint/typescript-estree ^10.2.2. Forcing 11 through `overrides` would also reach
-the v3 API that eslint-plugin-import / jsx-a11y / react still call, and break them.
-No published package of ours depends on minimatch; it reaches only lint tooling and the
-benchmark/compat lockfiles that pin old ESLint on purpose, and the patterns it matches are
-this repo's own config globs, not user input. Revisit when eslint ships on minimatch 11, or
-by the date above.
+minimatch < 11.0.1 (medium). The root workspace moved to 11 on 2026-12-06 (eslint 10.16 and
+typescript-eslint 8.74 ship on it); two kinds of copy stay below 11:
+- the benchmark and compat lockfiles (benchmarks/suites/**, packages/*/benchmark) pin old
+  ESLint and old plugins on purpose, to measure them as users run them;
+- @microsoft/eslint-plugin-sdl pins eslint-plugin-n 17.10.3 exactly, which asks for
+  minimatch ^9 (no 9.x fix exists), and sdl is only a comparison baseline here.
+11 removed `makeRe()` and the `AST` class, so forcing it under those pins through `overrides`
+can break them. No published package of ours depends on minimatch, and the patterns these
+copies match are this repo's own config globs, not user input. Revisit by the date above.
 """
 
 [[IgnoredVulns]]
-id = "GHSA-fc5q-39xc-vjpf"
-ignoreUntil = 2026-12-18
+id = "GHSA-c859-jr93-m5j4"
+effectiveUntil = 2026-12-20
 reason = """
-picomatch <= 4.0.7 (high, ReDoS on single-branch repeated extglobs). Published 2026-11-17 with
-no fixed version: every release is affected. It reaches only build, test and docs tooling
-(@changesets/cli, fumadocs-core, fumadocs-mdx, markdownlint-cli2, vite, vite-plugin-dts,
-vitest, and the cyclonedx and benchmark lockfiles). No published package of ours depends on
-it, and the globs it compiles are this repo's own config, not user input. Bump as soon as a
-fixed picomatch ships, or by the date above.
+minimatch < 11.0.8 (medium), published 2026-12-05. Same copies and same reasoning as
+GHSA-g3hv-75wg-m249 above: the root workspace is on 11.0.10; what remains is the pinned
+benchmark/compat lockfiles and sdl's eslint-plugin-n.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-c6wh-w8c3-cv3g"
+effectiveUntil = 2026-12-20
+reason = """
+glob < 14.0.6, only in benchmarks/suites/ilb-arena/eslint8-compat, which installs ESLint 8
+exactly as its users still run it (ESLint 8 depends on glob 7). The fixture lints our own test
+files; no published package of ours depends on it.
+"""
+
+[[PackageOverrides]]
+name = "tar"
+ecosystem = "npm"
+version = "7.5.24"
+effectiveUntil = 2026-12-20
+vulnerability.ignore = true
+reason = """
+tar 7.5.24 (the last 7.x) has ~20 advisories published 2026-12-05 whose only fix is tar 8.0,
+a rewrite with a new API (promises only, no Node streams, `onReadEntry` renamed, `sync` option
+removed). Every copy here comes from install-time tooling that calls the 7.x API: node-gyp,
+cacache (cyclonedx), sqlite3 and @openai/agents-core (dev, rule-test fixtures). Forcing 8 via
+`overrides` breaks them, and none of them extracts an archive from user input: they unpack the
+npm registry's own tarballs during `npm ci`. No published package of ours depends on tar.
+Pinned to 7.5.24 so any newer 7.x or a new advisory against another version still fails.
+Bump when node-gyp/sqlite3 move to tar 8, or by the date above.
 """
