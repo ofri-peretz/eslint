@@ -1,7 +1,7 @@
 {
-  "generatedAt": "2026-11-01T14:02:53.576Z",
+  "generatedAt": "2026-12-02T03:58:37.028Z",
   "summary": {
-    "totalRules": 294,
+    "totalRules": 309,
     "ssdfPracticesHit": 2,
     "asvsSectionsHit": 6,
     "capecPatternsHit": 17
@@ -91,6 +91,7 @@
         "CWE-1021",
         "CWE-1021",
         "CWE-1021",
+        "CWE-1021",
         "CWE-1021"
       ],
       "ssdf": [],
@@ -141,8 +142,8 @@
       "ruleId": "browser-security/no-credentials-in-query-params",
       "plugin": "browser-security",
       "cwes": [
-        "CWE-798",
-        "CWE-798"
+        "CWE-598",
+        "CWE-598"
       ],
       "ssdf": [],
       "asvs": [],
@@ -152,10 +153,7 @@
         "PW.6"
       ],
       "derivedAsvs": [],
-      "derivedCapec": [
-        "CAPEC-560",
-        "CAPEC-CWE-798"
-      ]
+      "derivedCapec": []
     },
     {
       "ruleId": "browser-security/no-disabled-certificate-validation",
@@ -642,6 +640,7 @@
       "ruleId": "browser-security/no-unsafe-inline-csp",
       "plugin": "browser-security",
       "cwes": [
+        "CWE-79",
         "CWE-79",
         "CWE-79"
       ],
@@ -1549,6 +1548,142 @@
       "derivedCapec": []
     },
     {
+      "ruleId": "grpc-security/no-credential-metadata-logging",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-532",
+        "CWE-532"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "grpc-security/no-error-detail-leak",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-209",
+        "CWE-209"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "grpc-security/no-identity-from-metadata",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-290",
+        "CWE-290"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "grpc-security/no-insecure-channel-credentials",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-319",
+        "CWE-319"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "grpc-security/no-insecure-server-credentials",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-319",
+        "CWE-319"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "grpc-security/no-unbounded-message-size",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-770",
+        "CWE-770"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "grpc-security/no-unguarded-reflection",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-306",
+        "CWE-306"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "grpc-security/require-call-deadline",
+      "plugin": "grpc-security",
+      "cwes": [
+        "CWE-400",
+        "CWE-400"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
       "ruleId": "jwt-security/no-algorithm-confusion",
       "plugin": "jwt-security",
       "cwes": [
@@ -2315,6 +2450,26 @@
       "derivedCapec": []
     },
     {
+      "ruleId": "mcp-sdk-security/no-unchecked-authorization-url",
+      "plugin": "mcp-sdk-security",
+      "cwes": [
+        "CWE-78",
+        "CWE-78"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": [
+        "CAPEC-88",
+        "CAPEC-248"
+      ]
+    },
+    {
       "ruleId": "mcp-sdk-security/no-untrusted-stdio-command",
       "plugin": "mcp-sdk-security",
       "cwes": [
@@ -2799,6 +2954,8 @@
       "cwes": [
         "CWE-20",
         "CWE-20",
+        "CWE-20",
+        "CWE-20",
         "CWE-20"
       ],
       "ssdf": [],
@@ -2834,6 +2991,7 @@
       "ruleId": "nestjs-security/no-res-bypass-serialization",
       "plugin": "nestjs-security",
       "cwes": [
+        "CWE-200",
         "CWE-200",
         "CWE-200"
       ],
@@ -2915,6 +3073,24 @@
       "ruleId": "nestjs-security/require-throttler",
       "plugin": "nestjs-security",
       "cwes": [
+        "CWE-770",
+        "CWE-770"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "nestjs-security/require-upload-size-limit",
+      "plugin": "nestjs-security",
+      "cwes": [
+        "CWE-770",
         "CWE-770",
         "CWE-770"
       ],
@@ -3357,6 +3533,23 @@
       "derivedCapec": []
     },
     {
+      "ruleId": "node-security/no-modulo-biased-random",
+      "plugin": "node-security",
+      "cwes": [
+        "CWE-330",
+        "CWE-330"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
       "ruleId": "node-security/no-self-signed-certs",
       "plugin": "node-security",
       "cwes": [
@@ -3472,6 +3665,23 @@
       "cwes": [
         "CWE-367",
         "CWE-367"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "node-security/no-unanchored-ws-origin-check",
+      "plugin": "node-security",
+      "cwes": [
+        "CWE-1385",
+        "CWE-1385"
       ],
       "ssdf": [],
       "asvs": [],
@@ -3669,6 +3879,23 @@
       "derivedCapec": []
     },
     {
+      "ruleId": "node-security/require-emitter-error-handler",
+      "plugin": "node-security",
+      "cwes": [
+        "CWE-248",
+        "CWE-248"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
       "ruleId": "node-security/require-secure-credential-storage",
       "plugin": "node-security",
       "cwes": [
@@ -3726,6 +3953,23 @@
       "cwes": [
         "CWE-248",
         "CWE-248"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
+      "ruleId": "node-security/require-ws-message-authorization",
+      "plugin": "node-security",
+      "cwes": [
+        "CWE-639",
+        "CWE-639"
       ],
       "ssdf": [],
       "asvs": [],
@@ -4347,6 +4591,7 @@
       "cwes": [
         "CWE-116",
         "CWE-79",
+        "CWE-79",
         "CWE-116",
         "CWE-116"
       ],
@@ -4608,6 +4853,24 @@
       "derivedCapec": []
     },
     {
+      "ruleId": "secure-coding/no-unguarded-uri-decode",
+      "plugin": "secure-coding",
+      "cwes": [
+        "CWE-248",
+        "CWE-248",
+        "CWE-248"
+      ],
+      "ssdf": [],
+      "asvs": [],
+      "capec": [],
+      "derivedSsdf": [
+        "PW.4",
+        "PW.6"
+      ],
+      "derivedAsvs": [],
+      "derivedCapec": []
+    },
+    {
       "ruleId": "secure-coding/no-unlimited-resource-allocation",
       "plugin": "secure-coding",
       "cwes": [
@@ -4632,7 +4895,6 @@
       "ruleId": "secure-coding/no-unsafe-deserialization",
       "plugin": "secure-coding",
       "cwes": [
-        "CWE-502",
         "CWE-502",
         "CWE-502",
         "CWE-502",

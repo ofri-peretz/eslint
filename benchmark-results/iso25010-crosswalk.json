@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-11-01T14:02:53.865Z",
+  "generatedAt": "2026-12-02T03:58:37.367Z",
   "summary": {
-    "qualityRules": 66,
+    "qualityRules": 76,
     "mapped": 3,
-    "coveragePct": 5
+    "coveragePct": 4
   },
   "rules": [
     {
@@ -93,6 +93,31 @@
     },
     {
       "ruleId": "conventions/deprecation/no-deprecated-api",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/guidance/enforced-rule-in-prose",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/guidance/guidance-budget",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/guidance/no-duplicated-guidance",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/guidance/procedure-in-memory",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/guidance/subagent-declares-model",
       "plugin": "conventions",
       "mappings": []
     },
@@ -302,6 +327,16 @@
       "mappings": []
     },
     {
+      "ruleId": "reliability/error-handling/no-unhandled-promise.executor-resolve.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/error-handling/no-unhandled-promise.try-catch-wrapper.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
       "ruleId": "reliability/error-handling/no-unhandled-promise",
       "plugin": "reliability",
       "mappings": [
@@ -338,6 +373,21 @@
     },
     {
       "ruleId": "reliability/reliability/no-missing-null-checks",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-unbounded-cause-recursion.mutation-edges.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-unbounded-cause-recursion.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-unbounded-cause-recursion",
       "plugin": "reliability",
       "mappings": []
     },
