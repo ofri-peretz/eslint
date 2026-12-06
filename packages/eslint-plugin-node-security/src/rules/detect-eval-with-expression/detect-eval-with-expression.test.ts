@@ -130,6 +130,7 @@ describe('detect-eval-with-expression', () => {
       valid: [],
       invalid: [
         {
+          name: 'two eval calls with variable code are both reported',
           code: `
             eval(code1);
             eval(code2);

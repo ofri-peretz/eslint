@@ -218,7 +218,7 @@
     "nestjs-security/require-throttler": 31,
     "nestjs-security/require-validation-pipe-whitelist": 28,
     "node-security/detect-child-process": 115,
-    "node-security/detect-eval-with-expression": 128,
+    "node-security/detect-eval-with-expression": 127,
     "node-security/detect-non-literal-fs-filename": 87,
     "node-security/detect-suspicious-dependencies": 39,
     "node-security/lock-file": 1,

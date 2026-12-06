@@ -113,10 +113,11 @@ The rule provides **LLM-optimized error messages** (Compact 2-line format) with 
 
 ## Configuration
 
-| Option                    | Type       | Default | Description                                                    |
-| ------------------------- | ---------- | ------- | -------------------------------------------------------------- |
-| `allowLiteralStrings`     | `boolean`  | `false` | Allow every eval-like sink with a program the author wrote out |
-| `additionalEvalFunctions` | `string[]` | `[]`    | Additional functions to treat as eval-like                     |
+| Option                    | Type       | Default | Description                                                      |
+| ------------------------- | ---------- | ------- | ---------------------------------------------------------------- |
+| `allowLiteralStrings`     | `boolean`  | `false` | Allow every eval-like sink with a program the author wrote out   |
+| `allowInTests`            | `boolean`  | `true`  | Skip test files (`*.test.*`, `*.spec.*`, `__tests__/`, `tests/`) |
+| `additionalEvalFunctions` | `string[]` | `[]`    | Additional functions to treat as eval-like                       |
 
 `eval('…')` with a string literal is never reported: there is nothing dynamic in it to
 inject. With the default `allowLiteralStrings: false`, every _other_ author-written
@@ -377,5 +378,6 @@ runScript(req.body.code);
 | Option                    | Type                                                   | Default  | Description                                                                                                                                                     |
 | ------------------------- | ------------------------------------------------------ | -------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `allowLiteralStrings`     | `boolean`                                              | `false`  | Allow every eval-like sink, `new Function` included, with a literal or single-write-constant program. `eval('literal')` is silent either way (false = stricter) |
+| `allowInTests`            | `boolean`                                              | `true`   | Skip test files; set `false` to check them too                                                                                                                  |
 | `additionalEvalFunctions` | `string[]`                                             | `[]`     | Additional functions to treat as eval-like                                                                                                                      |
 | `strategy`                | `"remove"` \| `"refactor"` \| `"validate"` \| `"auto"` | `"auto"` | Strategy for fixing eval usage (auto = smart detection)                                                                                                         |
