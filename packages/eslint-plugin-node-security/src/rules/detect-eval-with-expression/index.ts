@@ -21,7 +21,7 @@ import {
   namesOneOf,
   propertyName,
 } from '@interlace/eslint-devkit';
-import { createRule } from '@interlace/eslint-devkit';
+import { createRule, isTestFilePath } from '@interlace/eslint-devkit';
 import {
   constInitializerOf,
   resolveConstantString,
@@ -55,6 +55,12 @@ export interface Options {
 
   /** Additional functions to treat as eval-like */
   additionalEvalFunctions?: string[];
+
+  /**
+   * Skip test files (`*.test.*`, `*.spec.*`, `__tests__/`, `tests/`). Test code
+   * evaluates the repository's own source, not a request. Default: true
+   */
+  allowInTests?: boolean;
 
   /** Strategy for fixing eval usage: 'remove', 'refactor', 'validate', or 'auto' */
   strategy?: 'remove' | 'refactor' | 'validate' | 'auto';
@@ -407,6 +413,11 @@ export const detectEvalWithExpression = createRule<RuleOptions, MessageIds>({
             default: false,
             description: 'Allow eval with literal strings (false = stricter)',
           },
+          allowInTests: {
+            type: 'boolean',
+            default: true,
+            description: 'Allow eval-like sinks in test files',
+          },
           additionalEvalFunctions: {
             type: 'array',
             items: { type: 'string' },
@@ -428,6 +439,7 @@ export const detectEvalWithExpression = createRule<RuleOptions, MessageIds>({
   defaultOptions: [
     {
       allowLiteralStrings: false,
+      allowInTests: true,
       additionalEvalFunctions: [],
       strategy: 'auto',
     },
@@ -665,6 +677,10 @@ export const detectEvalWithExpression = createRule<RuleOptions, MessageIds>({
         isGlobalBinding(node.callee) &&
         !isGlobalObjectProbe(node.arguments) &&
         !isDynamicImportWrapper(node.arguments) &&
+        // `try { new Function(src); } catch (e) { if (e instanceof
+        // SyntaxError) … }` builds a function and throws it away: a syntax
+        // probe, the same shape `new vm.Script` is excused for below.
+        !isSyntaxProbe(node) &&
         // `new Function('price', 'total = price * 2')` is an eval-like sink
         // whose parameters and body the author wrote out: with literals
         // allowed, it is as exempt as `eval('…')`.
@@ -929,6 +945,12 @@ export const detectEvalWithExpression = createRule<RuleOptions, MessageIds>({
     return {
       before() {
         const options = context.options[0] || {};
+        if (
+          (options.allowInTests ?? true) &&
+          isTestFilePath(context.filename)
+        ) {
+          return false;
+        }
         ({
           allowLiteralStrings = false,
           additionalEvalFunctions = [],
@@ -972,6 +994,7 @@ export const detectEvalWithExpression = createRule<RuleOptions, MessageIds>({
         vm2SandboxCandidates = [];
         pendingVmCalls = [];
         pendingVmNews = [];
+        return true;
       },
       CallExpression(node: TSESTree.CallExpression) {
         checkCallExpression(node);

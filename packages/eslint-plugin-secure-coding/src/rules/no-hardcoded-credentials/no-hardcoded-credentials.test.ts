@@ -111,6 +111,7 @@ describe('no-hardcoded-credentials', () => {
         },
         // Ignored patterns
         {
+          name: 'a value matching ignorePatterns is not reported',
           code: 'const testKey = "test-api-key-12345";',
           options: [{ ignorePatterns: ['^test-'] }],
         },

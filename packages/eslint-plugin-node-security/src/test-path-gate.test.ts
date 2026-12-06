@@ -1,7 +1,7 @@
 /**
  * The test-path gate, rule by rule.
  *
- * Five rules exempt test files through an option (`allowInTests` /
+ * Six rules exempt test files through an option (`allowInTests` /
  * `ignoreInTests`), each with its own default. Every gate is one line —
  * `if (isTestFile) return {}` or `if (isTestFile) return;` — and each rule's
  * own suite exercised it from only one side, so mutation testing found the
@@ -16,6 +16,7 @@
 import parser from '@typescript-eslint/parser';
 import { Linter, type Rule } from 'eslint';
 import { describe, expect, it } from 'vitest';
+import { detectEvalWithExpression } from './rules/detect-eval-with-expression';
 import { noMathRandomCrypto } from './rules/no-math-random-crypto';
 import { noSelfSignedCerts } from './rules/no-self-signed-certs';
 import { noToctouVulnerability } from './rules/no-toctou-vulnerability';
@@ -32,6 +33,12 @@ interface Gate {
 }
 
 const GATES: Record<string, Gate> = {
+  'detect-eval-with-expression': {
+    rule: detectEvalWithExpression,
+    option: 'allowInTests',
+    exemptByDefault: true,
+    code: 'eval(userInput);',
+  },
   'no-math-random-crypto': {
     rule: noMathRandomCrypto,
     option: 'allowInTests',

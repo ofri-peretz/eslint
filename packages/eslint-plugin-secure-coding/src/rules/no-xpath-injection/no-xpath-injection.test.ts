@@ -66,6 +66,7 @@ describe('no-xpath-injection', () => {
         // does flow to an evaluator.
         {
           options: [{ reportDangerousConstructs: true }],
+          name: 'a @xpath-safe annotation silences the reportDangerousConstructs check',
           code: '/** @xpath-safe */\nconst q = `//users/..`;\ndocument.evaluate(q, doc);',
         },
         // reachesXpathSink: parent is neither a call, a declarator, nor a

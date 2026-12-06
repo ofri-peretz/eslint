@@ -656,6 +656,38 @@ export const noXpathInjection = createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * `expression.evaluate(input)` where `expression` is a JSONata expression.
+     *
+     * JSONata compiles a query with `jsonata(source)` and runs it with
+     * `.evaluate(input)`: the same verb as `document.evaluate`, on an object that
+     * is bound to the `jsonata` package in plain sight. The receiver's origin is
+     * the evidence, not the method's name.
+     */
+    function isJsonataEvaluate(callee: TSESTree.MemberExpression): boolean {
+      return (
+        propertyName(callee) === 'evaluate' && isJsonataReceiver(callee.object)
+      );
+    }
+
+    /** Is this receiver a JSONata expression (`jsonata(src)` or a binding of it)? */
+    function isJsonataReceiver(receiver: TSESTree.Node): boolean {
+      let value: TSESTree.Node | null = receiver;
+      if (receiver.type === AST_NODE_TYPES.Identifier) {
+        let scope: TSESLint.Scope.Scope | null = sourceCode.getScope(receiver);
+        while (scope && !scope.set.has(receiver.name)) scope = scope.upper;
+        const def = scope?.set.get(receiver.name)?.defs[0]?.node;
+        value =
+          def?.type === AST_NODE_TYPES.VariableDeclarator ? def.init : null;
+      }
+      return (
+        value?.type === AST_NODE_TYPES.CallExpression &&
+        value.callee.type === AST_NODE_TYPES.Identifier &&
+        resolveModuleBinding(value.callee, sourceCode.getScope(value.callee))
+          ?.module === 'jsonata'
+      );
+    }
+
+    /**
      * Check if this is an XPath-related operation
      */
     const isXpathOperation = (node: TSESTree.CallExpression): boolean => {
@@ -676,6 +708,7 @@ export const noXpathInjection = createRule<RuleOptions, MessageIds>({
         namesOneOf(propertyName(callee), xpathFunctions)
       ) {
         if (isOwnMethodCall(callee)) return false;
+        if (isJsonataEvaluate(callee)) return false;
         if (propertyName(callee) !== 'select') {
           return true;
         }
