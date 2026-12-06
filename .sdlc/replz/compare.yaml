@@ -15,10 +15,11 @@ normalize:
   # Node prints its process id in warnings.
   - '\(node:\d+\)'
 approved:
-  # eslint#1952 adds the CWE-1385/CWE-639 ws corpus files. The one changed line is a new safe fixture,
-  # ws-2-lab-fixed-server.js, picking up import-next/no-unused-modules (a standalone server module
-  # with no exports); no existing finding moved.
+  # The all-packages dependency bump (#1977) re-resolves the lockfile, and `open` is no longer hoisted
+  # into node_modules. The one changed line is the safe fixture mcp-oauth-https-authorization-url.js,
+  # which requires `open` without declaring it: import-next reports it as unresolved now, where it
+  # was reported as an undeclared (extraneous) dependency before. No rule's behaviour changed.
   - input: corpus.txt
-    base: 2c54c5286925
-    head: f98be8c120b7
-    reason: new ws corpus fixtures (ws-1/ws-2 lab servers) add findings, e.g. ws-2-lab-fixed-server.js gets an import-next/no-unused-modules finding; no existing finding changed
+    base: f98be8c120b7
+    head: 382302e3d72a
+    reason: the dependency bump un-hoists `open`, so the corpus fixture that requires it without declaring it moves from import-next/no-extraneous-dependencies to import-next/no-unresolved; no rule changed

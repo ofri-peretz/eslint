@@ -179,7 +179,10 @@ if ((pick())(presented, storedToken) === 0) { ok(); }`,
           },
           `if (revokedToken === 'refresh' && refreshToken && !accessToken) { shouldClear = true; }`,
           // Same file, same line: a discriminant check on a member expression.
-          `if (accessToken.tokenType === 'DPoP') { use(accessToken); }`,
+          {
+            name: "a token's type tag compared with a literal is a discriminant, not a secret",
+            code: `if (accessToken.tokenType === 'DPoP') { use(accessToken); }`,
+          },
           // A hardcoded credential compared to a literal is CWE-798, reported by
           // secure-coding/no-hardcoded-credentials. It is not a timing attack —
           // constant-time comparison against a secret printed in the source

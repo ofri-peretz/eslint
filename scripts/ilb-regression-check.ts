@@ -518,12 +518,10 @@ if (baselineRulesSnapshot && Object.keys(baselineRulesSnapshot).length > 0) {
     const unmeasuredRisers = significant.filter(
       (d) => d.delta >= 100 && !measured.has(d.rule),
     );
-    if (unmeasuredRisers.length > 0) {
-      for (const d of unmeasuredRisers) {
-        warns.push(
-          `Rule \`${d.rule}\` gained ${d.delta} Wild hits but has no Arena/Juliet fixture — unmeasured FP risk`,
-        );
-      }
+    for (const d of unmeasuredRisers) {
+      warns.push(
+        `Rule \`${d.rule}\` gained ${d.delta} Wild hits but has no Arena/Juliet fixture — unmeasured FP risk`,
+      );
     }
   }
 }

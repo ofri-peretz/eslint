@@ -400,6 +400,20 @@ const VERIFIED_OXLINT_RANGE = { min: '1.74.0', maxKnown: '1.94.x' };
 // source_code,scope,fix,selector}.ts at the new tag, then update both
 // VERIFIED_OXLINT_RANGE and these hashes in the same commit.
 const VERIFIED_OXLINT_RUNTIME_HASHES = {
+  // Re-verified at 1.96.0 (2026-12-06) by `verify-oxlint-runtime.ts`: all 33
+  // probes pass. Same `dist/` file names as 1.94.0; `plugins.js`,
+  // `plugins-dev.js` and `rolldown-runtime.js` are BYTE-IDENTICAL to 1.94.0.
+  // `;`-split diff of 1.94.0 against 1.96.0 on the two that changed:
+  //   1. `bindings.js`: identical once the version literal is normalised.
+  //   2. `lint.js`: the changes are in the raw-transfer deserializer
+  //      (`src-js/generated/deserialize.js`): an object-literal method gets its
+  //      own `ObjectMethodProperty`/`ObjectMethodKind` deserializer (the
+  //      `Property` node it yields is the same shape), and `Program.body` is
+  //      filled in place instead of through `push(...)`. Plus a minifier rename
+  //      (`ArrayIsArray$5` -> `$6`). No `context`, `sourceCode`, scope, fixer,
+  //      token or comment code changes, and no plugin API is added, removed or
+  //      renamed.
+  //
   // Re-verified at 1.94.0 (2026-11-25) by `verify-oxlint-runtime.ts`: all 33
   // probes pass. Same `dist/` file names as 1.90.0; `plugins.js`,
   // `plugins-dev.js` and `rolldown-runtime.js` are BYTE-IDENTICAL to 1.90.0.
@@ -583,9 +597,9 @@ const VERIFIED_OXLINT_RUNTIME_HASHES = {
     '81e4c275f6200ab4b6aed66ba2836b2a8e68756a8609ced02daf91e226377e2d',
   'plugins-dev.js':
     '302c9eab05f5f7248144f34c180ada857ae04d1eff0b082c9771bad84e5cd835',
-  'lint.js': '56558f5c42c38f94067dacbe4037af377cf0fe03d6f164bea37ae08012643f5b',
+  'lint.js': 'd288f6cb25e376bc205669452da19510f4698d9416c8e5a9606e3b8495ce069c',
   'bindings.js':
-    '54de4a39ad4f8cade857d7842b7a07cd35f2d6ffc7fe02d21ef4fd1a7fa75241',
+    '3baffc9995f7b4f4ec5712de3d6e29abfb3487790e100e0812747a5440a9b130',
   'rolldown-runtime.js':
     '7b9ef7786935babcbc9adc68738939f2618e889a9e1f0a34be0e1cf28016765c',
 };

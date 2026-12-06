@@ -24,11 +24,6 @@
       "count": 1
     }
   },
-  "apps/docs/src/__tests__/code-block-labeller-lock.test.tsx": {
-    "truepass/no-fixed-sleep": {
-      "count": 1
-    }
-  },
   "packages/eslint-devkit/src/messaging/formatters-ai.test.ts": {
     "truepass/no-unexplained-skip": {
       "count": 2
