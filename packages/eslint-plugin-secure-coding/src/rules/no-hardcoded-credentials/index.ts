@@ -20,6 +20,7 @@ import {
   staticString,
   propertyName,
   objectKeyName,
+  AST_NODE_TYPES,
 } from '@interlace/eslint-devkit';
 import {
   createModuleEvidence,
@@ -908,6 +909,32 @@ export function isPublishableKeyValue(value: string): boolean {
 }
 
 /**
+ * Is this a JWT whose own claims say `role: "anon"`?
+ *
+ * Supabase issues one such token per project, the `anon` key, and ships it to
+ * every browser: it carries no privilege beyond what row-level security grants
+ * an unauthenticated caller. The role is read from the token's payload, not
+ * guessed from the slot name, so a `service_role` token, a value that does not
+ * decode, and a JWT with any other role keep reporting.
+ */
+export function isAnonRoleJwt(value: string): boolean {
+  const parts = value.split('.');
+  if (parts.length !== 3) return false;
+  try {
+    const payload: unknown = JSON.parse(
+      Buffer.from(parts[1] as string, 'base64url').toString('utf8'),
+    );
+    return (
+      typeof payload === 'object' &&
+      payload !== null &&
+      (payload as { role?: unknown }).role === 'anon'
+    );
+  } catch {
+    return false;
+  }
+}
+
+/**
  * Values that are secret whatever slot they sit in. Checked before any
  * allowlist path, so no vendor context can ever exempt one.
  */
@@ -1588,12 +1615,57 @@ export const noHardcodedCredentials = createRule<RuleOptions, MessageIds>({
     }
 
     /**
+     * Is this literal a sample value inside an API description?
+     *
+     * `example` and `examples` are the keywords OpenAPI, JSON Schema and
+     * `@nestjs/swagger` decorators (`@ApiProperty({ example: '...' })`) use to
+     * show a reader what a field looks like, and `.example('...')` is the Joi
+     * spelling. A literal anywhere under one of them is rendered in generated
+     * documentation; the field it illustrates holds a real value at run time.
+     */
+    function isDocumentedExample(node: TSESTree.Node): boolean {
+      let child: TSESTree.Node = node;
+      for (let up = node.parent; up !== undefined; up = up.parent) {
+        if (
+          up.type === AST_NODE_TYPES.Property &&
+          up.value === child &&
+          (objectKeyName(up) === 'example' || objectKeyName(up) === 'examples')
+        ) {
+          return true;
+        }
+        if (
+          up.type === AST_NODE_TYPES.CallExpression &&
+          up.callee.type === AST_NODE_TYPES.MemberExpression &&
+          propertyName(up.callee) === 'example' &&
+          up.arguments.includes(child as TSESTree.CallExpressionArgument)
+        ) {
+          return true;
+        }
+        // Only properties, objects and arrays nest inside a sample value.
+        if (
+          up.type !== AST_NODE_TYPES.Property &&
+          up.type !== AST_NODE_TYPES.ObjectExpression &&
+          up.type !== AST_NODE_TYPES.ArrayExpression
+        ) {
+          return false;
+        }
+        child = up;
+      }
+      return false;
+    }
+
+    /**
      * Is this value a key its vendor intends to publish?
      *
      * Two independent paths, and a veto in front of both — see the PUBLISHABLE
      * KEYS note at the top of this file.
      */
     function isPublishableKey(value: string, parent: TSESTree.Node): boolean {
+      // Public by what the value itself says, ahead of the secret-side veto
+      // that would otherwise match their shape.
+      if (isAnonRoleJwt(value)) {
+        return true;
+      }
       // Secret-side by value: no vendor context can exempt these.
       if (SECRET_SIDE_VALUE.test(value)) return false;
       if (isPublishableKeyValue(value)) return true;
@@ -2010,6 +2082,11 @@ export const noHardcodedCredentials = createRule<RuleOptions, MessageIds>({
       // Literal, so the assertion is honest and an unreachable guard would not
       // be — see the same call shape on `inferCredentialTypeFromContext`.
       if (isPublishableKey(value, parent!)) {
+        return;
+      }
+
+      // A sample inside an API description is documentation, not a credential.
+      if (isDocumentedExample(node)) {
         return;
       }
 
