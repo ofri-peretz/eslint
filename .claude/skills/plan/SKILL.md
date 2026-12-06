@@ -1,6 +1,6 @@
 ---
 name: plan
-description: Turn an idea into intent.md and spec.md before any code, stopping at the human gate. Use when asked to plan, scope or design a change bigger than one obvious edit.
+description: Turn an idea into intent.md and spec.md before code, stopping at the human gate. Use to plan, scope or design a change bigger than one obvious edit.
 ---
 
 # Plan a change: intent, then spec, then stop
