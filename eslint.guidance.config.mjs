@@ -19,6 +19,8 @@ import { configs as conventions } from 'eslint-plugin-conventions';
 export default [
   {
     ignores: [
+      // Vendored verbatim from mattpocock/skills (THIRD_PARTY_NOTICES.md); upstream wording, not ours.
+      '**/skills/{grill-me,grilling,domain-modeling}/**',
       '**/dist/**',
       '**/node_modules/**',
       '**/coverage/**',
