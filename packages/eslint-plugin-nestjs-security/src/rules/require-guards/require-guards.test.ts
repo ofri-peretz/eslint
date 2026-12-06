@@ -1750,3 +1750,150 @@ class TenantController {
     ]),
   });
 });
+
+// ─────────────────────────────────────────────────────────────────────────────
+// A guard NestJS cannot run (intent nestjs-nest-v12.5.0-unrunnable-guard).
+// Before nest 12.5.0 / 11.2.10, `pickEnhancer` handed back a value with no
+// `canActivate` and the consumer skipped it: the route served unguarded. Decided
+// from the declaration in this file, never from the name.
+// ─────────────────────────────────────────────────────────────────────────────
+const unrunnableFixture = `
+import { Controller, Get, UseGuards, mixin } from '@nestjs/common';
+export function RoleGuard(role: string) {
+  class RoleGuardMixin {
+    canActivate() {
+      return role === 'admin';
+    }
+  }
+  return mixin(RoleGuardMixin);
+}
+export abstract class AuthPort {
+  abstract canActivate(): boolean;
+}
+@Controller('users')
+export class UsersController {
+  @UseGuards(RoleGuard) @Get('a') a() {}
+  @UseGuards(AuthPort) @Get('b') b() {}
+  @Get('c') c() {}
+}`;
+ruleTester.run('require-guards (unrunnable guard)', requireGuards, {
+  valid: [
+    {
+      name: 'a factory called with its argument returns a runnable guard',
+      code: `
+import { Controller, Get, UseGuards, mixin } from '@nestjs/common';
+export function RoleGuard(role: string) {
+  class M { canActivate() { return role === 'admin'; } }
+  return mixin(M);
+}
+@Controller('users')
+export class UsersController {
+  @UseGuards(RoleGuard('admin')) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'a class inheriting canActivate from a same-file base runs',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+class BaseGuard { canActivate() { return true; } }
+class AdminGuard extends BaseGuard {}
+@Controller('users')
+export class UsersController {
+  @UseGuards(AdminGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'a base class this file cannot read is not guessed unrunnable',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+import { AuthGuard } from '@nestjs/passport';
+class JwtGuard extends AuthGuard('jwt') {}
+@Controller('users')
+export class UsersController {
+  @UseGuards(JwtGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'canActivate as a class property runs',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+class KeyGuard { canActivate = () => true; }
+@Controller('users')
+export class UsersController {
+  @UseGuards(KeyGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'one runnable guard beside an unrunnable one still guards',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+abstract class Port { abstract canActivate(): boolean; }
+class RealGuard { canActivate() { return true; } }
+@Controller('users')
+export class UsersController {
+  @UseGuards(Port, RealGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'an imported binding is not followed, so it stays accepted',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+import { RoleGuard } from './role.guard';
+@Controller('users')
+export class UsersController {
+  @UseGuards(RoleGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+  ],
+  invalid: [
+    {
+      name: 'the intent fixture reports lines 16, 17 and 18',
+      code: unrunnableFixture,
+      options: [{ detectGlobalGuards: false }],
+      errors: [
+        {
+          messageId: 'unrunnableGuard',
+          line: 16,
+          data: { name: 'a', guard: 'RoleGuard' },
+        },
+        {
+          messageId: 'unrunnableGuard',
+          line: 17,
+          data: { name: 'b', guard: 'AuthPort' },
+        },
+        { messageId: 'missingGuards', line: 18 },
+      ],
+    },
+    {
+      name: 'an unrunnable guard on the controller leaves its routes open',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+class NoopGuard {}
+@UseGuards(NoopGuard)
+@Controller('users')
+export class UsersController {
+  @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+      errors: [
+        {
+          messageId: 'unrunnableGuard',
+          data: { name: 'a', guard: 'NoopGuard' },
+        },
+      ],
+    },
+  ],
+});
+
+describe('unrunnableGuard metadata', () => {
+  it('is reported as missing authentication, CWE-306 at 7.5', () => {
+    expect(requireGuards.meta.messages.unrunnableGuard).toContain('CWE-306');
+    expect(requireGuards.meta.messages.unrunnableGuard).toContain('7.5');
+  });
+});
