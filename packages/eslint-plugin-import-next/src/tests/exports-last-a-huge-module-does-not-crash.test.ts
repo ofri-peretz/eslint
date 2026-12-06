@@ -30,11 +30,12 @@ const lint = (code: string) =>
 
 describe('exports-last on an input far larger than any hand-written one', () => {
   it('checks a module of 200,000 statements without throwing', () => {
-    const statements = Array.from(
-      { length: 200_000 },
-      (_, i) => 'const v' + i + ' = ' + i + ';',
-    );
-    const code = statements.join('\n') + '\nexport const last = 1;';
+    // Empty statements: the bug needs one array entry per statement, not
+    // statements that are costly to parse. 200,000 is past V8's spread limit
+    // (about 130,000 arguments), and the file lints in about 3 s rather
+    // than the ~17 s that 200,000 declarations took, which ran past the 30 s
+    // timeout under coverage in CI.
+    const code = ';\n'.repeat(200_000) + 'export const last = 1;';
     const messages = lint(code);
     expect(messages.filter((message) => message.fatal)).toEqual([]);
   });
