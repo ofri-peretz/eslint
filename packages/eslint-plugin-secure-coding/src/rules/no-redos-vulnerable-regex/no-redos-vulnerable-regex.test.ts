@@ -472,6 +472,7 @@ describe('no-redos-vulnerable-regex', () => {
         invalid: [
           // One binding hop.
           {
+            name: 'a pattern source held in a constant is analysed at the RegExp call',
             code: [
               String.raw`const DISPLAY_NAME_SOURCE = '^(\\w+\\s*)+$';`,
               'export const matcher = new RegExp(DISPLAY_NAME_SOURCE);',

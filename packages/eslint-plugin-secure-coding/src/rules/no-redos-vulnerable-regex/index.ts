@@ -113,6 +113,7 @@ import {
   formatLLMMessage,
   MessageIcons,
   propertyName,
+  resolveModuleBinding,
 } from '@interlace/eslint-devkit';
 import { createRule } from '@interlace/eslint-devkit';
 import { RegExpParser } from '../../regex-parser';
@@ -750,8 +751,28 @@ export const noRedosVulnerableRegex = createRule<RuleOptions, MessageIds>({
     /**
      * Check literal regex patterns for ReDoS vulnerabilities
      */
+    function isRe2Argument(node: TSESTree.Node): boolean {
+      const parent = node.parent;
+      return (
+        (parent?.type === AST_NODE_TYPES.NewExpression ||
+          parent?.type === AST_NODE_TYPES.CallExpression) &&
+        parent.arguments[0] === node &&
+        parent.callee.type === AST_NODE_TYPES.Identifier &&
+        resolveModuleBinding(
+          parent.callee,
+          context.sourceCode.getScope(parent.callee),
+        )?.module === 're2'
+      );
+    }
+
     function checkLiteralRegExp(node: TSESTree.Node) {
       if (!isRegExpLiteral(node)) {
+        return;
+      }
+
+      // `new RE2(/…/)` compiles the pattern to a linear-time automaton, so no
+      // pattern can backtrack catastrophically there.
+      if (isRe2Argument(node)) {
         return;
       }
 

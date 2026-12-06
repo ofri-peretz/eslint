@@ -388,7 +388,7 @@
     "secure-coding/no-missing-authentication": 85,
     "secure-coding/no-pii-in-logs": 43,
     "secure-coding/no-privilege-escalation": 85,
-    "secure-coding/no-redos-vulnerable-regex": 42,
+    "secure-coding/no-redos-vulnerable-regex": 41,
     "secure-coding/no-sensitive-data-exposure": 73,
     "secure-coding/no-sql-injection": 83,
     "secure-coding/no-template-injection": 14,
