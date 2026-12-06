@@ -19,6 +19,14 @@ import { noTimingUnsafeCompare } from './index';
  *
  * The inputs are synthesised and shaped only by size: no fixture is copied.
  */
+/**
+ * 100,000 one-statement lines of `0;` hold 200,000 tokens, past V8's spread
+ * limit (about 130,000 arguments). They parse in a fraction of the time that
+ * 60,000 declarations took (~9 s each locally), which ran past the 30 s
+ * timeout under coverage in CI.
+ */
+const filler = () => '0;\n'.repeat(100_000);
+
 const lint = (code: string, filename: string) =>
   new Linter({ configType: 'flat' }).verify(
     code,
@@ -36,12 +44,8 @@ const lint = (code: string, filename: string) =>
   );
 
 describe('no-timing-unsafe-compare on a file far larger than any hand-written one', () => {
-  it('lints a module of 60,000 statements (300,000+ tokens) without throwing', () => {
-    const code = Array.from(
-      { length: 60_000 },
-      (_, index) => `const value${index} = call(${index});`,
-    ).join('\n');
-    const messages = lint(code, 'big.service.ts');
+  it('lints a module of 100,000 statements (200,000 tokens) without throwing', () => {
+    const messages = lint(filler(), 'big.service.ts');
     expect(messages.filter((message) => message.fatal)).toEqual([]);
   });
 
@@ -52,11 +56,7 @@ describe('no-timing-unsafe-compare on a file far larger than any hand-written on
   });
 
   it('still reports the comparison it exists for at the bottom of a huge file', () => {
-    const filler = Array.from(
-      { length: 60_000 },
-      (_, index) => `const value${index} = call(${index});`,
-    ).join('\n');
-    const code = `${filler}\nexport const check = (req: { headers: { authorization: string } }) => req.headers.authorization === process.env.API_SECRET;`;
+    const code = `${filler()}export const check = (req: { headers: { authorization: string } }) => req.headers.authorization === process.env.API_SECRET;`;
     const messages = lint(code, 'big.service.ts');
     expect(messages.some((message) => message.fatal)).toBe(false);
     expect(messages.map((message) => message.ruleId)).toContain(
