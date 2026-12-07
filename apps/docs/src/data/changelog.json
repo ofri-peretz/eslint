@@ -5,6 +5,36 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.5.0",
+      "date": "2026-12-07T21:44:37Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.5.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.5.0",
+      "date": "2026-12-07T21:41:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-missing-validation-pipe` reports `app.useGlobalPipes(new ValidationPipe())` when the project scan reads that the build emits no decorator metadata: without `design:paramtypes` the pipe validates nothing (NestJS 12.5.0 warns at startup). An `unknown` build reports nothing; `assumeDecoratorMetadata: true` silences it. The scan now reads a package that does not depend on `@nestjs/core` as `unknown`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-import-next",
       "short": "oxlint-plugin-import-next",
       "version": "4.2.4",
@@ -35760,21 +35790,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-nestjs-security",
-      "short": "eslint-plugin-nestjs-security",
-      "version": "4.5.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "`no-missing-validation-pipe` reports `app.useGlobalPipes(new ValidationPipe())` when the project scan reads that the build emits no decorator metadata: without `design:paramtypes` the pipe validates nothing (NestJS 12.5.0 warns at startup). An `unknown` build reports nothing; `assumeDecoratorMetadata: true` silences it. The scan now reads a package that does not depend on `@nestjs/core` as `unknown`.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -36070,21 +36085,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-nestjs-security",
-      "short": "oxlint-plugin-nestjs-security",
-      "version": "4.5.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.5.0`",
           "pr": null
         }
       ]
