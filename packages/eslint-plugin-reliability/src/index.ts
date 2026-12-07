@@ -20,6 +20,11 @@ import { requireNetworkTimeout } from './rules/reliability/require-network-timeo
 import { noAwaitInLoop } from './rules/reliability/no-await-in-loop';
 import { noJsdocTerminatorInExample } from './rules/reliability/no-jsdoc-terminator-in-example';
 import { noUnboundedCauseRecursion } from './rules/reliability/no-unbounded-cause-recursion';
+import { noIdenticalOperands } from './rules/reliability/no-identical-operands';
+import { noCombinedCaseValues } from './rules/reliability/no-combined-case-values';
+import { noTransposedAssignmentOperator } from './rules/reliability/no-transposed-assignment-operator';
+import { noOverwrittenIncrement } from './rules/reliability/no-overwritten-increment';
+import { noUnthrownError } from './rules/reliability/no-unthrown-error';
 import { noAllIdenticalBranches } from './rules/reliability/no-all-identical-branches';
 import { noDuplicateBranchBody } from './rules/reliability/no-duplicate-branch-body';
 import { noOverwrittenElement } from './rules/reliability/no-overwritten-element';
@@ -37,6 +42,11 @@ export const rules = {
   'no-await-in-loop': noAwaitInLoop,
   'no-jsdoc-terminator-in-example': noJsdocTerminatorInExample,
   'no-unbounded-cause-recursion': noUnboundedCauseRecursion,
+  'no-identical-operands': noIdenticalOperands,
+  'no-combined-case-values': noCombinedCaseValues,
+  'no-transposed-assignment-operator': noTransposedAssignmentOperator,
+  'no-overwritten-increment': noOverwrittenIncrement,
+  'no-unthrown-error': noUnthrownError,
   'no-all-identical-branches': noAllIdenticalBranches,
   'no-duplicate-branch-body': noDuplicateBranchBody,
   'no-overwritten-element': noOverwrittenElement,
@@ -54,6 +64,11 @@ export const rules = {
   'reliability/no-await-in-loop': noAwaitInLoop,
   'reliability/no-jsdoc-terminator-in-example': noJsdocTerminatorInExample,
   'reliability/no-unbounded-cause-recursion': noUnboundedCauseRecursion,
+  'reliability/no-identical-operands': noIdenticalOperands,
+  'reliability/no-combined-case-values': noCombinedCaseValues,
+  'reliability/no-transposed-assignment-operator': noTransposedAssignmentOperator,
+  'reliability/no-overwritten-increment': noOverwrittenIncrement,
+  'reliability/no-unthrown-error': noUnthrownError,
   'reliability/no-all-identical-branches': noAllIdenticalBranches,
   'reliability/no-duplicate-branch-body': noDuplicateBranchBody,
   'reliability/no-overwritten-element': noOverwrittenElement,
@@ -74,7 +89,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.1.1',
+    version: '5.2.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -88,6 +103,11 @@ export const configs = {
       'reliability/no-silent-errors': 'error',
       'reliability/no-missing-null-checks': 'warn',
       'reliability/require-network-timeout': 'error',
+      'reliability/no-identical-operands': 'error',
+      'reliability/no-combined-case-values': 'error',
+      'reliability/no-transposed-assignment-operator': 'error',
+      'reliability/no-overwritten-increment': 'error',
+      'reliability/no-unthrown-error': 'error',
       'reliability/no-all-identical-branches': 'error',
       'reliability/no-duplicate-branch-body': 'error',
       'reliability/no-overwritten-element': 'error',

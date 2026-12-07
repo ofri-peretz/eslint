@@ -433,6 +433,11 @@ react-a11y	label-has-for	unaware
 react-a11y	no-onchange	unaware	
 reliability	no-jsdoc-terminator-in-example	unaware	backfilled docs 2026-05-10
 reliability	no-unbounded-cause-recursion	unaware	
+reliability	no-identical-operands	unaware	
+reliability	no-combined-case-values	unaware	
+reliability	no-transposed-assignment-operator	unaware	
+reliability	no-overwritten-increment	unaware	
+reliability	no-unthrown-error	unaware	
 reliability	no-all-identical-branches	unaware	
 reliability	no-duplicate-branch-body	unaware	
 reliability	no-overwritten-element	unaware	

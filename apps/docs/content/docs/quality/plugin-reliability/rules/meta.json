@@ -6,17 +6,22 @@
     "error-message",
     "no-all-identical-branches",
     "no-await-in-loop",
+    "no-combined-case-values",
     "no-duplicate-branch-body",
+    "no-identical-operands",
     "no-jsdoc-terminator-in-example",
     "no-label-in-switch",
     "no-missing-error-context",
     "no-missing-null-checks",
     "no-overwritten-element",
+    "no-overwritten-increment",
     "no-silent-errors",
     "no-then-property",
+    "no-transposed-assignment-operator",
     "no-unbounded-cause-recursion",
     "no-unhandled-promise",
     "no-unsafe-type-narrowing",
+    "no-unthrown-error",
     "require-network-timeout"
   ]
 }

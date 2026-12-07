@@ -186,15 +186,15 @@
         "category": "quality"
       },
       {
-        "name": "eslint-plugin-maintainability",
-        "slug": "maintainability",
+        "name": "eslint-plugin-reliability",
+        "slug": "reliability",
         "coverage": 80,
         "status": "production",
         "category": "quality"
       },
       {
-        "name": "eslint-plugin-reliability",
-        "slug": "reliability",
+        "name": "eslint-plugin-maintainability",
+        "slug": "maintainability",
         "coverage": 80,
         "status": "production",
         "category": "quality"
@@ -235,7 +235,7 @@
     "qualityPlugins": 75
   },
   "meta": {
-    "generatedAt": "2026-11-30T15:25:21.266Z",
+    "generatedAt": "2026-12-07T04:11:35.238Z",
     "source": "estimated",
     "ttl": 14400
   }

@@ -1002,9 +1002,7 @@ class RegExpValidator {
       this.eatZero() ||
       this.eatHexEscapeSequence() ||
       this.eatRegExpUnicodeEscapeSequence() ||
-      (!this._unicodeMode &&
-        !this._unicodeMode &&
-        this.eatLegacyOctalEscapeSequence()) ||
+      (!this._unicodeMode && this.eatLegacyOctalEscapeSequence()) ||
       this.eatIdentityEscape()
     ) {
       this._handler.onCharacter(start - 1, this.index, this._lastIntValue);
@@ -1123,7 +1121,6 @@ class RegExpValidator {
     }
     let cp = 0;
     if (
-      !this._unicodeMode &&
       !this._unicodeMode &&
       this.currentCodePoint === LATIN_SMALL_LETTER_C &&
       (isDecimalDigit((cp = this.nextCodePoint)) || cp === LOW_LINE)

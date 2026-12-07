@@ -267,3 +267,125 @@ jwt.sign(p, Buffer.from('QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eXw==', 'base64'
     },
   ],
 });
+
+/*
+ * `@nestjs/authentication` 0.1.7 (nestjs/authentication#119) lets an HMAC
+ * secret under the hash's size through when `allowShortSecret: true` is set;
+ * before it, a short secret failed at startup. Intent:
+ * docs/intents/nestjs-authentication-0.1.7-allow-short-secret.
+ */
+ruleTester.run('nestjs-authentication allowShortSecret', noWeakSecret, {
+  valid: [
+    {
+      name: 'allowShortSecret: false keeps the minimum',
+      code: `import { JwtSigner } from '@nestjs/authentication';
+new JwtSigner({ key: process.env.JWT_SECRET, allowShortSecret: false });`,
+    },
+    {
+      name: 'a value that is not the literal true is not read',
+      code: `import { JwtVerifier } from '@nestjs/authentication';
+new JwtVerifier({ key: process.env.JWT_SECRET, allowShortSecret: flags.short });`,
+    },
+    {
+      name: 'a spread is not read',
+      code: `import { JwtSigner } from '@nestjs/authentication';
+new JwtSigner({ ...opts });`,
+    },
+    {
+      name: 'a locally named JwtSigner is not the package one',
+      code: `class JwtSigner { constructor(o) {} }
+new JwtSigner({ key: process.env.K, allowShortSecret: true });`,
+    },
+    {
+      name: 'allowShortSecret on an unrelated call',
+      code: `import { configure } from './local';
+configure({ allowShortSecret: true });`,
+    },
+    {
+      name: 'a class from another package with the same export name',
+      code: `import { JwtSigner } from 'other-auth';
+new JwtSigner({ key: process.env.K, allowShortSecret: true });`,
+    },
+    {
+      name: 'another export of @nestjs/authentication',
+      code: `import { PasswordResetHandler } from '@nestjs/authentication';
+new PasswordResetHandler({ allowShortSecret: true });`,
+    },
+    {
+      name: 'forRoot without accessToken options in source',
+      code: `import { AuthenticationModule } from '@nestjs/authentication';
+AuthenticationModule.forRoot(options);
+AuthenticationModule.forRoot({ accessToken: tokenOptions });
+AuthenticationModule.forRootAsync({ accessToken: { allowShortSecret: true } });`,
+    },
+    {
+      name: 'super() of a class that does not extend JwtBearerProvider',
+      code: `import { JwtBearerProvider, JwtSigner } from '@nestjs/authentication';
+class A extends JwtSigner { constructor() { super({ allowShortSecret: true }); } }
+class B extends Base { constructor() { super({ allowShortSecret: true }); } }`,
+    },
+    {
+      name: 'the project keeps a shared secret and says so in its config',
+      code: `import { JwtSigner } from '@nestjs/authentication';
+new JwtSigner({ key: process.env.K, allowShortSecret: true });`,
+      options: [{ allowNestAuthShortSecret: true }],
+    },
+  ],
+  invalid: [
+    {
+      name: "the intent's fixture: forRoot accessToken and a short literal key",
+      code: `import { AuthenticationModule, JwtSigner } from '@nestjs/authentication';
+AuthenticationModule.forRoot({
+  accessToken: { key: process.env.JWT_SECRET, allowShortSecret: true },
+});
+const signer = new JwtSigner({ key: 'shortsecret', allowShortSecret: true });`,
+      errors: [
+        {
+          messageId: 'nestAuthShortSecret',
+          line: 3,
+          data: { detail: '' },
+        },
+        {
+          messageId: 'nestAuthShortSecret',
+          line: 5,
+          data: { detail: ' The key here is 11 bytes.' },
+        },
+      ],
+    },
+    {
+      name: 'an aliased JwtVerifier',
+      code: `import { JwtVerifier as V } from '@nestjs/authentication';
+new V({ key: process.env.K, allowShortSecret: true });`,
+      errors: [{ messageId: 'nestAuthShortSecret' }],
+    },
+    {
+      name: 'super() of a class extending JwtBearerProvider',
+      code: `import { JwtBearerProvider } from '@nestjs/authentication';
+class Bearer extends JwtBearerProvider {
+  constructor() { super({ key: process.env.K, allowShortSecret: true }); }
+}`,
+      errors: [{ messageId: 'nestAuthShortSecret', line: 3 }],
+    },
+    {
+      name: 'a new JwtBearerProvider',
+      code: `import { JwtBearerProvider } from '@nestjs/authentication';
+new JwtBearerProvider({ key: \`k\`, allowShortSecret: true });`,
+      errors: [
+        {
+          messageId: 'nestAuthShortSecret',
+          data: { detail: ' The key here is 1 bytes.' },
+        },
+      ],
+    },
+    {
+      name: "a quoted, a computed and AuthenticationModule['forRoot'] spell the same call",
+      code: `import { AuthenticationModule, JwtSigner } from '@nestjs/authentication';
+new JwtSigner({ 'allowShortSecret': true });
+AuthenticationModule['forRoot']({ accessToken: { ['allowShortSecret']: true } });`,
+      errors: [
+        { messageId: 'nestAuthShortSecret', line: 2 },
+        { messageId: 'nestAuthShortSecret', line: 3 },
+      ],
+    },
+  ],
+});

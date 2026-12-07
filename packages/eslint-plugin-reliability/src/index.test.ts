@@ -24,6 +24,11 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('no-await-in-loop');
     expect(ruleKeys).toContain('no-jsdoc-terminator-in-example');
     expect(ruleKeys).toContain('no-unbounded-cause-recursion');
+    expect(ruleKeys).toContain('no-identical-operands');
+    expect(ruleKeys).toContain('no-combined-case-values');
+    expect(ruleKeys).toContain('no-transposed-assignment-operator');
+    expect(ruleKeys).toContain('no-overwritten-increment');
+    expect(ruleKeys).toContain('no-unthrown-error');
     expect(ruleKeys).toContain('no-all-identical-branches');
     expect(ruleKeys).toContain('no-duplicate-branch-body');
     expect(ruleKeys).toContain('no-overwritten-element');
@@ -41,13 +46,18 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-await-in-loop');
     expect(ruleKeys).toContain('reliability/no-jsdoc-terminator-in-example');
     expect(ruleKeys).toContain('reliability/no-unbounded-cause-recursion');
+    expect(ruleKeys).toContain('reliability/no-identical-operands');
+    expect(ruleKeys).toContain('reliability/no-combined-case-values');
+    expect(ruleKeys).toContain('reliability/no-transposed-assignment-operator');
+    expect(ruleKeys).toContain('reliability/no-overwritten-increment');
+    expect(ruleKeys).toContain('reliability/no-unthrown-error');
     expect(ruleKeys).toContain('reliability/no-all-identical-branches');
     expect(ruleKeys).toContain('reliability/no-duplicate-branch-body');
     expect(ruleKeys).toContain('reliability/no-overwritten-element');
     expect(ruleKeys).toContain('reliability/no-label-in-switch');
     expect(ruleKeys).toContain('reliability/no-then-property');
 
-    expect(ruleKeys.length).toBe(30); // 15 flat + 15 categorized
+    expect(ruleKeys.length).toBe(40); // 20 flat + 20 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

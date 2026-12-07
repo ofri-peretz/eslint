@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-07",
   "totalPlugins": 33,
-  "totalRules": 539,
-  "oxlintCompatible": 539,
+  "totalRules": 544,
+  "oxlintCompatible": 544,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -2983,7 +2983,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 15,
+      "ruleCount": 20,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3022,7 +3022,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-combined-case-values",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-duplicate-branch-body",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-identical-operands",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3052,7 +3064,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-overwritten-increment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-then-property",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-transposed-assignment-operator",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3065,6 +3089,12 @@
         },
         {
           "name": "reliability/no-unsafe-type-narrowing",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-unthrown-error",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4142,18 +4172,28 @@
       "error-handling/no-unhandled-promise",
       "error-message",
       "no-await-in-loop",
+      "no-combined-case-values",
+      "no-identical-operands",
       "no-jsdoc-terminator-in-example",
       "no-missing-error-context",
       "no-missing-null-checks",
+      "no-overwritten-increment",
       "no-silent-errors",
+      "no-transposed-assignment-operator",
       "no-unbounded-cause-recursion",
       "no-unhandled-promise",
       "no-unsafe-type-narrowing",
+      "no-unthrown-error",
       "reliability/no-await-in-loop",
+      "reliability/no-combined-case-values",
+      "reliability/no-identical-operands",
       "reliability/no-jsdoc-terminator-in-example",
       "reliability/no-missing-null-checks",
+      "reliability/no-overwritten-increment",
+      "reliability/no-transposed-assignment-operator",
       "reliability/no-unbounded-cause-recursion",
       "reliability/no-unsafe-type-narrowing",
+      "reliability/no-unthrown-error",
       "reliability/require-network-timeout",
       "require-network-timeout"
     ],

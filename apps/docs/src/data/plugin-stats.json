@@ -21,7 +21,7 @@
       "rules": 36,
       "description": "ESLint security rules for secure coding — detects LDAP, XPath, XXE, GraphQL and template injection, unsafe deserialization, ReDoS, missing authentication, and PII in logs",
       "category": "security",
-      "version": "6.5.12",
+      "version": "6.5.13",
       "published": true
     },
     {
@@ -53,7 +53,7 @@
       "rules": 13,
       "description": "ESLint JWT security rules — detects algorithm confusion (CVE-2022-23540), alg:none, weak or hardcoded secrets, and decode-without-verify",
       "category": "security",
-      "version": "4.0.13",
+      "version": "4.1.0",
       "published": true
     },
     {
@@ -202,10 +202,10 @@
     },
     {
       "name": "eslint-plugin-reliability",
-      "rules": 15,
+      "rules": 20,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.1.1",
+      "version": "5.2.0",
       "published": true
     },
     {
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 535,
+  "totalRules": 540,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-07"
