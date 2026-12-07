@@ -21,7 +21,7 @@
       "rules": 36,
       "description": "ESLint security rules for secure coding — detects LDAP, XPath, XXE, GraphQL and template injection, unsafe deserialization, ReDoS, missing authentication, and PII in logs",
       "category": "security",
-      "version": "6.5.11",
+      "version": "6.5.12",
       "published": true
     },
     {
@@ -201,19 +201,19 @@
       "published": true
     },
     {
+      "name": "eslint-plugin-reliability",
+      "rules": 15,
+      "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
+      "category": "quality",
+      "version": "5.1.1",
+      "published": true
+    },
+    {
       "name": "eslint-plugin-maintainability",
       "rules": 12,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
       "version": "4.0.8",
-      "published": true
-    },
-    {
-      "name": "eslint-plugin-reliability",
-      "rules": 10,
-      "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
-      "category": "quality",
-      "version": "5.1.1",
       "published": true
     },
     {
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 530,
+  "totalRules": 535,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-07"

@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-07",
   "totalPlugins": 33,
-  "totalRules": 534,
-  "oxlintCompatible": 534,
+  "totalRules": 539,
+  "oxlintCompatible": 539,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -2983,7 +2983,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 10,
+      "ruleCount": 15,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3010,7 +3010,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-all-identical-branches",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-await-in-loop",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-duplicate-branch-body",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3022,10 +3034,28 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-label-in-switch",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-missing-null-checks",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-overwritten-element",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-then-property",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
         },
         {
           "name": "reliability/no-unbounded-cause-recursion",

@@ -170,6 +170,15 @@ const MAP: Record<string, string> = {
   'sonarjs/prefer-native-lodash-alternative':
     'partial:import-next/prefer-modern-api',
   'sonarjs/no-ignored-exceptions': 'covered:maintainability/no-silent-errors',
+  'sonarjs/no-all-duplicated-branches':
+    'covered:reliability/no-all-identical-branches',
+  'sonarjs/no-duplicated-branches':
+    'covered:reliability/no-duplicate-branch-body',
+  'unicorn/no-duplicate-if-branches':
+    'covered:reliability/no-duplicate-branch-body',
+  'sonarjs/no-element-overwrite': 'covered:reliability/no-overwritten-element',
+  'sonarjs/no-case-label-in-switch': 'covered:reliability/no-label-in-switch',
+  'unicorn/no-thenable': 'covered:reliability/no-then-property',
   'sonarjs/no-try-promise': 'partial:reliability/no-unhandled-promise',
   'sonarjs/null-dereference': 'partial:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':

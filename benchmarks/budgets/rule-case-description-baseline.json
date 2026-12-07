@@ -32,7 +32,7 @@
     "browser-security/no-sensitive-indexeddb": 39,
     "browser-security/no-sensitive-localstorage": 57,
     "browser-security/no-sensitive-sessionstorage": 41,
-    "browser-security/no-tracking-without-consent": 52,
+    "browser-security/no-tracking-without-consent": 51,
     "browser-security/no-unencrypted-transmission": 51,
     "browser-security/no-unescaped-url-parameter": 128,
     "browser-security/no-unsafe-eval-csp": 37,

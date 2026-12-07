@@ -29,15 +29,20 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 3     | 2      | 1        |
+| `recommended` | 8     | 7      | 1        |
 
 ### `recommended`
 
-3 rules:
+8 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
 - `require-network-timeout` (error): Require timeout limits for network requests.
+- `no-all-identical-branches` (error): Disallow conditionals whose branches all do the same thing.
+- `no-duplicate-branch-body` (error): Disallow two branches of one if/else chain or switch with the same body.
+- `no-overwritten-element` (error): Disallow writing the same element or key twice in a row, which loses the first write.
+- `no-label-in-switch` (error): Disallow labels directly inside a switch case, usually a missing case keyword.
+- `no-then-property` (error): Disallow defining a then property, which makes a value look like a promise to await.
 
 ### Rules in no preset
 

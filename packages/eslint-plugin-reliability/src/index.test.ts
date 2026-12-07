@@ -12,7 +12,7 @@ describe('eslint-plugin-reliability plugin interface', () => {
   it('should export all reliability rules (both flat and categorized)', () => {
     expect(plugin.rules).toBeDefined();
     const ruleKeys = Object.keys(plugin.rules || {});
-    
+
     // Flat names
     expect(ruleKeys).toContain('no-unhandled-promise');
     expect(ruleKeys).toContain('no-silent-errors');
@@ -24,6 +24,11 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('no-await-in-loop');
     expect(ruleKeys).toContain('no-jsdoc-terminator-in-example');
     expect(ruleKeys).toContain('no-unbounded-cause-recursion');
+    expect(ruleKeys).toContain('no-all-identical-branches');
+    expect(ruleKeys).toContain('no-duplicate-branch-body');
+    expect(ruleKeys).toContain('no-overwritten-element');
+    expect(ruleKeys).toContain('no-label-in-switch');
+    expect(ruleKeys).toContain('no-then-property');
 
     // Categorized names
     expect(ruleKeys).toContain('error-handling/no-unhandled-promise');
@@ -36,8 +41,13 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-await-in-loop');
     expect(ruleKeys).toContain('reliability/no-jsdoc-terminator-in-example');
     expect(ruleKeys).toContain('reliability/no-unbounded-cause-recursion');
+    expect(ruleKeys).toContain('reliability/no-all-identical-branches');
+    expect(ruleKeys).toContain('reliability/no-duplicate-branch-body');
+    expect(ruleKeys).toContain('reliability/no-overwritten-element');
+    expect(ruleKeys).toContain('reliability/no-label-in-switch');
+    expect(ruleKeys).toContain('reliability/no-then-property');
 
-    expect(ruleKeys.length).toBe(20); // 10 flat + 10 categorized
+    expect(ruleKeys.length).toBe(30); // 15 flat + 15 categorized
   });
 
   it('should export rules matching plugin.rules', () => {
@@ -51,12 +61,12 @@ describe('eslint-plugin-reliability plugin interface', () => {
     it('should provide recommended configuration', () => {
       expect(configs['recommended']).toBeDefined();
       expect(configs['recommended'].plugins?.['reliability']).toBeDefined();
-      
+
       const recommendedRules = configs['recommended'].rules || {};
-      Object.keys(recommendedRules).forEach(ruleName => {
+      Object.keys(recommendedRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^reliability\//);
       });
-      
+
       // Verify at least one rule is configured
       expect(Object.keys(recommendedRules).length).toBeGreaterThan(0);
     });
@@ -64,8 +74,8 @@ describe('eslint-plugin-reliability plugin interface', () => {
     it('should have all recommended rules reference existing rules', () => {
       const recommendedRules = Object.keys(configs['recommended'].rules || {});
       const pluginRules = Object.keys(plugin.rules || {});
-      
-      recommendedRules.forEach(ruleName => {
+
+      recommendedRules.forEach((ruleName) => {
         const shortName = ruleName.replace('reliability/', '');
         expect(pluginRules).toContain(shortName);
       });
