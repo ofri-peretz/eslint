@@ -193,19 +193,19 @@
       "published": true
     },
     {
+      "name": "eslint-plugin-reliability",
+      "rules": 23,
+      "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
+      "category": "quality",
+      "version": "5.2.0",
+      "published": true
+    },
+    {
       "name": "eslint-plugin-conventions",
       "rules": 20,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
       "version": "7.3.0",
-      "published": true
-    },
-    {
-      "name": "eslint-plugin-reliability",
-      "rules": 18,
-      "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
-      "category": "quality",
-      "version": "5.2.0",
       "published": true
     },
     {
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 540,
+  "totalRules": 545,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-07"

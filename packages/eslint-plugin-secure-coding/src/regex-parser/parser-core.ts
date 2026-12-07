@@ -1942,25 +1942,15 @@ class RegExpParserState {
       strings: null,
       key,
     };
-    if (strings) {
-      parent.elements.push(
-        Object.assign(Object.assign({}, base), {
-          parent,
-          strings,
-          value,
-          negate,
-        }),
-      );
-    } else {
-      parent.elements.push(
-        Object.assign(Object.assign({}, base), {
-          parent,
-          strings,
-          value,
-          negate,
-        }),
-      );
-    }
+    // regexpp pushes the same node from both arms of an `if (strings)`; one push.
+    parent.elements.push(
+      Object.assign(Object.assign({}, base), {
+        parent,
+        strings,
+        value,
+        negate,
+      }),
+    );
   }
   onCharacter(start, end, value) {
     const parent = this._node;

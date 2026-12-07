@@ -69,6 +69,9 @@
   "packages/eslint-plugin-react-features/AGENTS.md": {
     "bytes": 4881
   },
+  "packages/eslint-plugin-reliability/AGENTS.md": {
+    "bytes": 3531
+  },
   "packages/eslint-plugin-secure-coding/AGENTS.md": {
     "bytes": 9252
   },

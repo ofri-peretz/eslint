@@ -6291,6 +6291,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0223",
+      "added": "2026-12-06",
+      "title": "Every branch of an if/else runs the same code",
+      "rationale": "An edit that meant to change one branch of a copied if/else leaves both branches identical, so the condition decides nothing and the intended difference is lost. sonarjs/no-all-duplicated-branches catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (isAdmin) { grant(user); } else { grant(user); }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-all-identical-branches",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-all-identical-branches.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0224",
+      "added": "2026-12-06",
+      "title": "Two branches of an if/else chain with the same body",
+      "rationale": "A copied else-if branch whose body was never edited runs the first branch's code for the second condition. sonarjs/no-duplicated-branches and unicorn/no-duplicate-if-branches catch it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (kind === 'a') { log(kind); save(a); } else if (kind === 'b') { log(kind); save(a); }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-duplicate-branch-body",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-duplicate-branch-body.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0225",
+      "added": "2026-12-06",
+      "title": "The same element written twice in a row",
+      "rationale": "`arr[i] = x; arr[i] = y;` loses the first write; the second line usually meant another index or key. sonarjs/no-element-overwrite catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "row[0] = id;\nrow[0] = name;",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-overwritten-element",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-overwritten-element.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0226",
+      "added": "2026-12-06",
+      "title": "A label in a switch case where a case keyword was dropped",
+      "rationale": "`two: drop();` inside a switch is a label, not a case, so the code runs as part of the case above it and value 2 falls to default. sonarjs/no-case-label-in-switch catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "switch (k) { case 1: save(); break; two: drop(); break; }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-label-in-switch",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-label-in-switch.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0227",
+      "added": "2026-12-06",
+      "title": "An object that defines then is awaited as a promise",
+      "rationale": "`await` and `Promise.resolve` call any `then` method they find, so an object or module exporting `then` hangs or resolves to the wrong value. unicorn/no-thenable catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const client = { then(cb) { cb(this); } };",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-then-property",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-then-property.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

@@ -233,10 +233,6 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
           context.report({
             node: literal,
             messageId: 'shortSecret',
-            data: {
-              length: String(secretValue.length),
-              minLength: String(minSecretLength),
-            },
           });
         }
         return;

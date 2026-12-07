@@ -47,9 +47,9 @@
           "timeout": 0
         },
         "no-weak-secret": {
-          "score": 89.4,
-          "killed": 76,
-          "survived": 9,
+          "score": 97.7,
+          "killed": 170,
+          "survived": 4,
           "noCoverage": 0,
           "timeout": 0
         },

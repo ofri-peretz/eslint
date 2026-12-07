@@ -98,14 +98,14 @@ const results = await Promise.all(userIds.map((id) => fetchUser(id)));
 
 ## Covered natively by oxlint
 
-oxlint already ships 2 of these 18 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
+oxlint already ships 2 of these 23 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
 
 | This plugin                    | oxlint built-in           |
 | :----------------------------- | :------------------------ |
 | `reliability/error-message`    | `unicorn/error-message`   |
 | `reliability/no-await-in-loop` | `eslint/no-await-in-loop` |
 
-What this package adds to oxlint is the other 16: every rule in the table below that is not listed here.
+What this package adds to oxlint is the other 21: every rule in the table below that is not listed here.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -135,13 +135,18 @@ export default defineConfig({
   lint: {
     jsPlugins: ['oxlint-plugin-reliability'],
     rules: {
+      'reliability/no-all-identical-branches': 'error',
       'reliability/no-await-in-promise-combinator': 'error',
       'reliability/no-combined-case-values': 'error',
+      'reliability/no-duplicate-branch-body': 'error',
       'reliability/no-identical-operands': 'error',
       'reliability/no-inline-listener-removal': 'error',
+      'reliability/no-label-in-switch': 'error',
+      'reliability/no-overwritten-element': 'error',
       'reliability/no-overwritten-increment': 'error',
       'reliability/no-silent-errors': 'error',
       'reliability/no-single-promise-combinator': 'error',
+      'reliability/no-then-property': 'error',
       'reliability/no-transposed-assignment-operator': 'error',
       'reliability/no-unthrown-error': 'error',
       'reliability/require-network-timeout': 'error',
@@ -156,13 +161,18 @@ export default defineConfig({
 {
   "jsPlugins": ["oxlint-plugin-reliability"],
   "rules": {
+    "reliability/no-all-identical-branches": "error",
     "reliability/no-await-in-promise-combinator": "error",
     "reliability/no-combined-case-values": "error",
+    "reliability/no-duplicate-branch-body": "error",
     "reliability/no-identical-operands": "error",
     "reliability/no-inline-listener-removal": "error",
+    "reliability/no-label-in-switch": "error",
+    "reliability/no-overwritten-element": "error",
     "reliability/no-overwritten-increment": "error",
     "reliability/no-silent-errors": "error",
     "reliability/no-single-promise-combinator": "error",
+    "reliability/no-then-property": "error",
     "reliability/no-transposed-assignment-operator": "error",
     "reliability/no-unthrown-error": "error",
     "reliability/require-network-timeout": "error"
@@ -202,17 +212,22 @@ Install [`eslint-plugin-reliability`](https://www.npmjs.com/package/eslint-plugi
 | Rule                                                                                                                                                                                                                     |   CWE    | OWASP | CVSS | Description                                                                                                  | 🧠  | 💼  | ⚠️  | 🔧  | 💡  | 🚫  |
 | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------: | :---: | :--: | :----------------------------------------------------------------------------------------------------------- | :-: | :-: | :-: | :-: | :-: | :-: |
 | [error-message](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/error-message?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                                         |          |       |      | Enforce providing a message when creating built-in Error objects for better debugging. This rule is part of… | 🟢  |     |     |     | 💡  |     |
+| [no-all-identical-branches](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-all-identical-branches?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                 |          |       |      | Disallow conditionals whose branches all do the same thing.                                                  | 🟢  | 💼  |     |     |     |     |
 | [no-await-in-loop](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-await-in-loop?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                                   |          |       |      | Disallow await inside loops without considering concurrency implications                                     | 🟢  |     |     |     | 💡  |     |
 | [no-await-in-promise-combinator](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-await-in-promise-combinator?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)       |          |       |      | Disallow awaiting an element of the array passed to Promise.all, allSettled, any or race.                    | 🟢  | 💼  |     |     |     |     |
 | [no-combined-case-values](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-combined-case-values?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                     |          |       |      | Disallow a comma or logical OR in a case test, which matches only one value.                                 | 🟢  | 💼  |     |     |     |     |
+| [no-duplicate-branch-body](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-duplicate-branch-body?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                   |          |       |      | Disallow two branches of one if/else chain or switch with the same body.                                     | 🟢  | 💼  |     |     |     |     |
 | [no-identical-operands](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-identical-operands?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                         |          |       |      | Disallow the same operand on both sides of an operator, or twice in a logical chain.                         | 🟢  | 💼  |     |     |     |     |
 | [no-inline-listener-removal](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-inline-listener-removal?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)               |          |       |      | Disallow passing a freshly created function to removeEventListener.                                          | 🟢  | 💼  |     |     |     |     |
 | [no-jsdoc-terminator-in-example](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-jsdoc-terminator-in-example?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)       |          |       |      | Detect `*/` sequences inside JSDoc `@example` blocks that prematurely close the JSDoc comment.               | 🟢  |     |     |     | 💡  |     |
+| [no-label-in-switch](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-label-in-switch?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                               |          |       |      | Disallow labels directly inside a switch case, usually a missing case keyword.                               | 🟢  | 💼  |     |     |     |     |
 | [no-missing-error-context](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-missing-error-context?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                   |          |       |      | Report a thrown value the code proves carries no message, or no stack trace when that is required.           | 🟢  |     |     |     | 💡  |     |
 | [no-missing-null-checks](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-missing-null-checks?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                       | CWE-476  |       |      | ESLint Rule: no-missing-null-checks with LLM-optimized suggestions and auto-fix capabilities.                | 🟢  |     | ⚠️  |     | 💡  |     |
+| [no-overwritten-element](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-overwritten-element?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                       |          |       |      | Disallow writing the same element or key twice in a row, which loses the first write.                        | 🟢  | 💼  |     |     |     |     |
 | [no-overwritten-increment](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-overwritten-increment?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                   |          |       |      | Disallow `x = x++`, which assigns the old value back and discards the step.                                  | 🟢  | 💼  |     |     | 💡  |     |
 | [no-silent-errors](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-silent-errors?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                                   |          |       |      | Report catch blocks that do nothing, so an error is never silently swallowed.                                | 🟢  | 💼  |     |     | 💡  |     |
 | [no-single-promise-combinator](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-single-promise-combinator?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)           |          |       |      | Disallow Promise.all, any or race over an array literal of one element.                                      | 🟢  | 💼  |     |     |     |     |
+| [no-then-property](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-then-property?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                                   |          |       |      | Disallow defining a then property, which makes a value look like a promise to await.                         | 🟢  | 💼  |     |     |     |     |
 | [no-transposed-assignment-operator](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-transposed-assignment-operator?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability) |          |       |      | Disallow `=+`, `=-` and `=!`, transposed compound operators that assign instead of update.                   | 🟢  | 💼  |     |     | 💡  |     |
 | [no-unbounded-cause-recursion](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-unbounded-cause-recursion?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)           | CWE-674  |       |      | Require a visited set or depth bound in a function that recurses down error.cause                            | 🟢  |     |     |     |     |     |
 | [no-unhandled-promise](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-unhandled-promise?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                           | CWE-1024 |       |      | Disallow unhandled Promise rejections with LLM-optimized suggestions for proper async error handling.        | 🟢  |     |     |     | 💡  |     |

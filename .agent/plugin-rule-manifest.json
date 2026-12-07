@@ -2301,6 +2301,31 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-all-identical-branches": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-duplicate-branch-body": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-overwritten-element": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-label-in-switch": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-then-property": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-await-in-promise-combinator": {
       "environment": "universal",
       "detection": "structural-pattern",
