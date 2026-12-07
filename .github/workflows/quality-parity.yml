@@ -23,9 +23,6 @@ on:
     # 06:23 UTC Wednesday — weekly, on a minute no other cron uses.
     - cron: '23 6 * * 3'
   workflow_dispatch:
-  # TEMP: registers the new workflow so workflow_dispatch works on the PR branch. Removed before merge.
-  push:
-    branches: [ci/quality-parity-weekly]
 
 permissions:
   contents: read
