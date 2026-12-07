@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-jwt-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.1.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-weak-secret` reports `allowShortSecret: true` of `@nestjs/authentication` 0.1.7 (on `JwtSigner`, `JwtVerifier`, `JwtBearerProvider`, a `super()` of a `JwtBearerProvider` subclass, and the `accessToken` of `AuthenticationModule.forRoot()`), naming the key's length when it is a literal. The new option `allowNestAuthShortSecret` turns it off for a secret other services already share.
+
 ## 4.0.13
 
 ### Patch Changes
