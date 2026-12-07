@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1756,
+  "releaseCount": 1758,
   "packageCount": 68,
-  "entryCount": 3702,
+  "entryCount": 3704,
   "oldestYear": 2024,
   "releases": [
     {
@@ -35760,6 +35760,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.5.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-missing-validation-pipe` reports `app.useGlobalPipes(new ValidationPipe())` when the project scan reads that the build emits no decorator metadata: without `design:paramtypes` the pipe validates nothing (NestJS 12.5.0 warns at startup). An `unknown` build reports nothing; `assumeDecoratorMetadata: true` silences it. The scan now reads a package that does not depend on `@nestjs/core` as `unknown`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -36055,6 +36070,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.5.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.5.0`",
           "pr": null
         }
       ]
