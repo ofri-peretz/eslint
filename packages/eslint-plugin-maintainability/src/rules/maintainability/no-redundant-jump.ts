@@ -45,10 +45,7 @@ const closes = (statement: TSESTree.Node): TSESTree.Node | null => {
     const parent = node.parent as TSESTree.Node;
     if (parent.type === AST_NODE_TYPES.BlockStatement) {
       if (parent.body.at(-1) !== node) return null;
-    } else if (
-      parent.type !== AST_NODE_TYPES.IfStatement ||
-      parent.test === node
-    ) {
+    } else if (parent.type !== AST_NODE_TYPES.IfStatement) {
       // A loop body without braces: `for (...) continue;`.
       return LOOPS.has(parent.type) ? parent : null;
     }
