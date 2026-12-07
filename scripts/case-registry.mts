@@ -263,6 +263,9 @@ function reportsFor(
           {
             files: ['**/*.{ts,tsx,js,jsx}'],
             plugins: { p: { rules: { [name]: rule } } as never },
+            // A case about a disable comment holds one that suppresses nothing; ESLint's
+            // unused-directive notice has a null ruleId and would read as a failed run.
+            linterOptions: { reportUnusedDisableDirectives: 'off' },
             languageOptions: {
               parser: tsparser as never,
               parserOptions: {

@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-07",
   "totalPlugins": 33,
-  "totalRules": 549,
-  "oxlintCompatible": 549,
+  "totalRules": 554,
+  "oxlintCompatible": 554,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -358,7 +358,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 20,
+      "ruleCount": 22,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -385,6 +385,12 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-blanket-eslint-disable",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-commented-code",
           "portability": "compatible",
           "blockers": [],
@@ -392,6 +398,12 @@
         },
         {
           "name": "conventions/no-console-spaces",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-empty-file",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1363,7 +1375,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 14,
+      "ruleCount": 17,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1426,7 +1438,19 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-negated-comparison",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-nested-ternary",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-jump",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1439,6 +1463,12 @@
         },
         {
           "name": "maintainability/no-unreadable-iife",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/prefer-direct-boolean-return",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3667,10 +3697,12 @@
       "expiring-todo-comments",
       "filename-case",
       "guidance-budget",
+      "no-blanket-eslint-disable",
       "no-commented-code",
       "no-console-spaces",
       "no-deprecated-api",
       "no-duplicated-guidance",
+      "no-empty-file",
       "no-json-schema-tags",
       "no-magic-numbers",
       "no-raw-cross-property-href",
@@ -3845,22 +3877,24 @@
       "maintainability/nested-complexity-hotspots",
       "maintainability/no-lonely-if",
       "maintainability/no-missing-error-context",
+      "maintainability/no-negated-comparison",
       "maintainability/no-nested-ternary",
-      "maintainability/no-redundant-promise-wrap",
+      "maintainability/no-redundant-jump",
       "maintainability/no-silent-errors",
       "maintainability/no-unhandled-promise",
       "maintainability/no-unreadable-iife",
-      "maintainability/prefer-merged-if",
+      "maintainability/prefer-direct-boolean-return",
       "max-parameters",
       "nested-complexity-hotspots",
       "no-lonely-if",
       "no-missing-error-context",
+      "no-negated-comparison",
       "no-nested-ternary",
-      "no-redundant-promise-wrap",
+      "no-redundant-jump",
       "no-silent-errors",
       "no-unhandled-promise",
       "no-unreadable-iife",
-      "prefer-merged-if"
+      "prefer-direct-boolean-return"
     ],
     "mcp-sdk-security": [
       "no-code-injection-in-tool",
@@ -4207,11 +4241,9 @@
       "error-message",
       "no-all-identical-branches",
       "no-await-in-loop",
-      "no-await-in-promise-combinator",
       "no-combined-case-values",
       "no-duplicate-branch-body",
       "no-identical-operands",
-      "no-inline-listener-removal",
       "no-jsdoc-terminator-in-example",
       "no-label-in-switch",
       "no-missing-error-context",
@@ -4219,7 +4251,6 @@
       "no-overwritten-element",
       "no-overwritten-increment",
       "no-silent-errors",
-      "no-single-promise-combinator",
       "no-then-property",
       "no-transposed-assignment-operator",
       "no-unbounded-cause-recursion",
@@ -4228,17 +4259,14 @@
       "no-unthrown-error",
       "reliability/no-all-identical-branches",
       "reliability/no-await-in-loop",
-      "reliability/no-await-in-promise-combinator",
       "reliability/no-combined-case-values",
       "reliability/no-duplicate-branch-body",
       "reliability/no-identical-operands",
-      "reliability/no-inline-listener-removal",
       "reliability/no-jsdoc-terminator-in-example",
       "reliability/no-label-in-switch",
       "reliability/no-missing-null-checks",
       "reliability/no-overwritten-element",
       "reliability/no-overwritten-increment",
-      "reliability/no-single-promise-combinator",
       "reliability/no-then-property",
       "reliability/no-transposed-assignment-operator",
       "reliability/no-unbounded-cause-recursion",

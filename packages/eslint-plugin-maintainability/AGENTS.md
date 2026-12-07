@@ -29,17 +29,20 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 5     | 0      | 5        |
+| `recommended` | 8     | 0      | 8        |
 
 ### `recommended`
 
-5 rules:
+8 rules:
 
 - `cognitive-complexity` (warn): Enforces a maximum cognitive complexity threshold with refactoring guidance.
 - `identical-functions` (warn): Detects duplicate function implementations with DRY refactoring suggestions.
 - `max-parameters` (warn): Detects functions with too many parameters.
 - `no-redundant-promise-wrap` (warn): Disallow returning Promise.resolve or Promise.reject from an async function.
 - `prefer-merged-if` (warn): Prefer one if with && over an if whose only statement is another if, neither with an else.
+- `prefer-direct-boolean-return` (warn): Prefer returning a condition over an if that returns true in one branch and false in the other.
+- `no-redundant-jump` (warn): Disallow a bare return or continue that is the last thing its function or loop does.
+- `no-negated-comparison` (warn): Disallow negating an equality comparison.
 
 ### Rules in no preset
 

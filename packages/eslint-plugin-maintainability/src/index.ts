@@ -18,6 +18,9 @@ import { consistentFunctionScoping } from './rules/maintainability/consistent-fu
 import { noUnreadableIife } from './rules/maintainability/no-unreadable-iife';
 import { noRedundantPromiseWrap } from './rules/maintainability/no-redundant-promise-wrap';
 import { preferMergedIf } from './rules/maintainability/prefer-merged-if';
+import { preferDirectBooleanReturn } from './rules/maintainability/prefer-direct-boolean-return';
+import { noRedundantJump } from './rules/maintainability/no-redundant-jump';
+import { noNegatedComparison } from './rules/maintainability/no-negated-comparison';
 
 // Error-handling rules (wired 2026-05-09 — implementations + docs both
 // existed but the plugin index didn't register them; users following the
@@ -40,6 +43,9 @@ export const rules = {
   'no-unreadable-iife': noUnreadableIife,
   'no-redundant-promise-wrap': noRedundantPromiseWrap,
   'prefer-merged-if': preferMergedIf,
+  'prefer-direct-boolean-return': preferDirectBooleanReturn,
+  'no-redundant-jump': noRedundantJump,
+  'no-negated-comparison': noNegatedComparison,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
@@ -56,6 +62,9 @@ export const rules = {
   'maintainability/no-unreadable-iife': noUnreadableIife,
   'maintainability/no-redundant-promise-wrap': noRedundantPromiseWrap,
   'maintainability/prefer-merged-if': preferMergedIf,
+  'maintainability/prefer-direct-boolean-return': preferDirectBooleanReturn,
+  'maintainability/no-redundant-jump': noRedundantJump,
+  'maintainability/no-negated-comparison': noNegatedComparison,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -72,7 +81,6 @@ export const rules = {
  */
 withCanonicalDocsUrls('plugin-maintainability', rules);
 
-
 export const plugin = {
   meta: {
     // Unscoped, matching package.json `name` and every other plugin in the
@@ -88,7 +96,7 @@ export const plugin = {
 export const configs = {
   recommended: {
     plugins: {
-      'maintainability': plugin,
+      maintainability: plugin,
     },
     rules: {
       'maintainability/cognitive-complexity': 'warn',
@@ -96,6 +104,9 @@ export const configs = {
       'maintainability/max-parameters': 'warn',
       'maintainability/no-redundant-promise-wrap': 'warn',
       'maintainability/prefer-merged-if': 'warn',
+      'maintainability/prefer-direct-boolean-return': 'warn',
+      'maintainability/no-redundant-jump': 'warn',
+      'maintainability/no-negated-comparison': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

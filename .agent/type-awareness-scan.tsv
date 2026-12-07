@@ -551,3 +551,8 @@ maintainability	prefer-merged-if	unaware
 reliability	no-await-in-promise-combinator	unaware	
 reliability	no-inline-listener-removal	unaware	
 reliability	no-single-promise-combinator	unaware	
+maintainability	prefer-direct-boolean-return	unaware	
+maintainability	no-redundant-jump	unaware	
+maintainability	no-negated-comparison	unaware	
+conventions	no-blanket-eslint-disable	unaware	
+conventions	no-empty-file	unaware	

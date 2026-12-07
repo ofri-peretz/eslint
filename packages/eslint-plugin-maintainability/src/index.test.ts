@@ -60,6 +60,9 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('no-unreadable-iife');
     expect(ruleKeys).toContain('no-redundant-promise-wrap');
     expect(ruleKeys).toContain('prefer-merged-if');
+    expect(ruleKeys).toContain('prefer-direct-boolean-return');
+    expect(ruleKeys).toContain('no-redundant-jump');
+    expect(ruleKeys).toContain('no-negated-comparison');
 
     // Categorized names
     expect(ruleKeys).toContain('maintainability/cognitive-complexity');
@@ -72,6 +75,9 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-unreadable-iife');
     expect(ruleKeys).toContain('maintainability/no-redundant-promise-wrap');
     expect(ruleKeys).toContain('maintainability/prefer-merged-if');
+    expect(ruleKeys).toContain('maintainability/prefer-direct-boolean-return');
+    expect(ruleKeys).toContain('maintainability/no-redundant-jump');
+    expect(ruleKeys).toContain('maintainability/no-negated-comparison');
 
     // Error-handling rules wired 2026-05-09 — implementations + docs both
     // existed but the plugin index didn't register them. Dual-exported
@@ -86,7 +92,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(28); // 14 flat + 14 categorized
+    expect(ruleKeys.length).toBe(34); // 17 flat + 17 categorized
   });
 
   it('should export rules matching plugin.rules', () => {
@@ -107,7 +113,9 @@ describe('eslint-plugin-maintainability plugin interface', () => {
         expect(ruleName).toMatch(/^maintainability\//);
       });
 
-      expect(recommendedRules['maintainability/cognitive-complexity']).toBe('warn');
+      expect(recommendedRules['maintainability/cognitive-complexity']).toBe(
+        'warn',
+      );
 
       // Verify at least one rule is configured
       expect(Object.keys(recommendedRules).length).toBeGreaterThan(0);
@@ -147,8 +155,9 @@ describe('eslint-plugin-maintainability plugin interface', () => {
             `configs.recommended.plugins (keys: ${Object.keys(registeredPlugins).join(', ')})`,
         ).toBe(true);
 
-        const resolvedRules = (registeredPlugins[pluginName] as { rules?: Record<string, unknown> })
-          ?.rules;
+        const resolvedRules = (
+          registeredPlugins[pluginName] as { rules?: Record<string, unknown> }
+        )?.rules;
         expect(
           resolvedRules?.[ruleName],
           `rule "${ruleId}" → "${ruleName}" not found in plugin "${pluginName}"`,
@@ -175,23 +184,28 @@ describe('eslint-plugin-maintainability plugin interface', () => {
       // Every exported rule is a real RuleModule (has a `create` function), so
       // the barrel can never export a dangling/undefined rule reference.
       for (const [name, rule] of Object.entries(plugin.rules ?? {})) {
-        expect(typeof (rule as { create?: unknown })?.create, `rule "${name}" has no create()`).toBe(
-          'function',
-        );
+        expect(
+          typeof (rule as { create?: unknown })?.create,
+          `rule "${name}" has no create()`,
+        ).toBe('function');
       }
     });
 
     it('registers only the UNSCOPED bare plugin key (no @interlace, no eslint-plugin- prefix)', () => {
       for (const config of Object.values(configs)) {
         for (const key of Object.keys(config.plugins ?? {})) {
-          expect(key.startsWith('@'), `plugin key "${key}" is @-scoped`).toBe(false);
+          expect(key.startsWith('@'), `plugin key "${key}" is @-scoped`).toBe(
+            false,
+          );
           expect(
             key.startsWith('eslint-plugin-'),
             `plugin key "${key}" carries the eslint-plugin- prefix`,
           ).toBe(false);
         }
       }
-      expect(Object.keys(configs['recommended'].plugins ?? {})).toEqual([PLUGIN_KEY]);
+      expect(Object.keys(configs['recommended'].plugins ?? {})).toEqual([
+        PLUGIN_KEY,
+      ]);
     });
 
     it('recommended config LOADS in real ESLint when enabled alongside another config', async () => {
@@ -201,7 +215,9 @@ describe('eslint-plugin-maintainability plugin interface', () => {
       // Load it for real — plugin/rule resolution errors throw inside lintText.
       const overrideConfig = [configs['recommended'], { rules: {} }] as never;
       const eslint = new ESLint({ overrideConfigFile: true, overrideConfig });
-      const results = await eslint.lintText('const x = 1;\n', { filePath: 'smoke.js' });
+      const results = await eslint.lintText('const x = 1;\n', {
+        filePath: 'smoke.js',
+      });
       expect(results).toHaveLength(1);
       expect(results[0]?.messages).toBeDefined();
     });

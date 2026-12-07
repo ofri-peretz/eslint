@@ -5,8 +5,8 @@
 Every rule declares `meta.interop.runtimes`. A rule lists `oxlint` only when its
 own test suite passes on oxlint's `RuleTester` as well as ESLint's
 (`vitest.dual-rule-tester.ts`), and it is not type-aware. Measured on oxlint
-`1.96.0`: **627 of 660** rules run on
-both engines. The 33 below run on ESLint only. In oxlint or Vite+ they still load,
+`1.96.0`: **634 of 668** rules run on
+both engines. The 34 below run on ESLint only. In oxlint or Vite+ they still load,
 but nothing guarantees they report the same findings, so do not rely on them there.
 
 Re-measure with `npm run oxlint:runtimes:survey`, then `npm run oxlint:runtimes`.
@@ -16,6 +16,7 @@ Re-measure with `npm run oxlint:runtimes:survey`, then `npm run oxlint:runtimes`
 | `conventions/enforced-rule-in-prose`             | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |
 | `conventions/filename-case`                      | 1 of 37 of its test cases fail on oxlint, e.g. const x = 1;: Should have no errors but had 1: [                                                                                                                                                |
 | `conventions/guidance-budget`                    | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |
+| `conventions/no-blanket-eslint-disable`          | 3 of 9 of its test cases fail on oxlint, e.g. a file-wide disable with no rules: Line/column pair translates to an out of range offset                                                                                                         |
 | `conventions/no-duplicated-guidance`             | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |
 | `conventions/procedure-in-memory`                | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |
 | `conventions/subagent-declares-model`            | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                              |

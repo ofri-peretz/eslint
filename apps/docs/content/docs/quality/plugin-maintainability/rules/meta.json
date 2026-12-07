@@ -11,11 +11,14 @@
     "nested-complexity-hotspots",
     "no-lonely-if",
     "no-missing-error-context",
+    "no-negated-comparison",
     "no-nested-ternary",
+    "no-redundant-jump",
     "no-redundant-promise-wrap",
     "no-silent-errors",
     "no-unhandled-promise",
     "no-unreadable-iife",
+    "prefer-direct-boolean-return",
     "prefer-merged-if"
   ]
 }
