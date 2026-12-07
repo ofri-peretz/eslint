@@ -67,30 +67,31 @@ coverage line move.
 Ranked by: does it catch a real bug (a typo, a copy-paste slip, a promise misuse
 that AI-written code makes often), is it in the competitor's recommended set, and
 does it fit one of our quality plugins. Equivalents across the two plugins ship as
-one rule.
+one rule. Our names say what the rule catches; they do not copy the
+competitor's name, and `interop.nativeEquivalent` records the match.
 
-|   # | Rule (ours)                            | Matches                                                                 | Plugin          | Why                                                                     |
-| --: | -------------------------------------- | ----------------------------------------------------------------------- | --------------- | ----------------------------------------------------------------------- |
-|   1 | `no-identical-expressions`             | sonarjs/no-identical-expressions, unicorn/no-duplicate-logical-operands | reliability     | `a === a`, `x && x`: copy-paste slip                                    |
-|   2 | `comma-or-logical-or-case`             | sonarjs/comma-or-logical-or-case                                        | reliability     | `case 1, 2:` matches only 2                                             |
-|   3 | `non-existent-operator`                | sonarjs/non-existent-operator                                           | reliability     | `x =+ 1` meant `x += 1`                                                 |
-|   4 | `no-useless-increment`                 | sonarjs/no-useless-increment                                            | reliability     | `i = i++` never changes `i`                                             |
-|   5 | `no-unthrown-error`                    | sonarjs/no-unthrown-error                                               | reliability     | `new Error()` built and dropped                                         |
-|   6 | `no-all-duplicated-branches`           | sonarjs/no-all-duplicated-branches                                      | reliability     | every branch the same: the condition is dead                            |
-|   7 | `no-duplicated-branches`               | sonarjs/no-duplicated-branches, unicorn/no-duplicate-if-branches        | reliability     | two branches with the same body                                         |
-|   8 | `no-element-overwrite`                 | sonarjs/no-element-overwrite                                            | reliability     | `a[i] = x; a[i] = y;`                                                   |
-|   9 | `no-case-label-in-switch`              | sonarjs/no-case-label-in-switch                                         | reliability     | `label:` inside a switch, a mistyped `case`                             |
-|  10 | `no-thenable`                          | unicorn/no-thenable                                                     | reliability     | an object with `then` hijacks `await`                                   |
-|  11 | `no-await-in-promise-methods`          | unicorn/no-await-in-promise-methods                                     | reliability     | `Promise.all([await a, await b])` runs serially                         |
-|  12 | `no-single-promise-in-promise-methods` | unicorn/no-single-promise-in-promise-methods                            | reliability     | `Promise.all([p])`                                                      |
-|  13 | `no-useless-promise-resolve-reject`    | unicorn/no-useless-promise-resolve-reject                               | maintainability | `return Promise.resolve(x)` in async                                    |
-|  14 | `no-invalid-remove-event-listener`     | unicorn/no-invalid-remove-event-listener                                | reliability     | removing a fresh function removes nothing                               |
-|  15 | `no-collapsible-if`                    | sonarjs/no-collapsible-if                                               | maintainability | nested ifs that are one `&&`                                            |
-|  16 | `prefer-single-boolean-return`         | sonarjs/prefer-single-boolean-return                                    | maintainability | `if (c) return true; return false;`                                     |
-|  17 | `no-redundant-jump`                    | sonarjs/no-redundant-jump, unicorn/no-useless-continue                  | maintainability | trailing `return;` / `continue;`                                        |
-|  18 | `no-inverted-boolean-check`            | sonarjs/no-inverted-boolean-check                                       | maintainability | `!(a === b)`                                                            |
-|  19 | `no-abusive-eslint-disable`            | unicorn/no-abusive-eslint-disable                                       | conventions     | a blanket `eslint-disable` hides every rule, a common AI-agent shortcut |
-|  20 | `no-empty-file`                        | unicorn/no-empty-file                                                   | conventions     | generated or emptied files left behind                                  |
+|   # | Rule (ours)                         | Matches                                                                 | Plugin          | Why                                                                     |
+| --: | ----------------------------------- | ----------------------------------------------------------------------- | --------------- | ----------------------------------------------------------------------- |
+|   1 | `no-identical-operands`             | sonarjs/no-identical-expressions, unicorn/no-duplicate-logical-operands | reliability     | `a === a`, `x && x`: copy-paste slip                                    |
+|   2 | `no-combined-case-values`           | sonarjs/comma-or-logical-or-case                                        | reliability     | `case 1, 2:` matches only 2                                             |
+|   3 | `no-transposed-assignment-operator` | sonarjs/non-existent-operator                                           | reliability     | `x =+ 1` meant `x += 1`                                                 |
+|   4 | `no-overwritten-increment`          | sonarjs/no-useless-increment                                            | reliability     | `i = i++` never changes `i`                                             |
+|   5 | `no-unthrown-error`                 | sonarjs/no-unthrown-error                                               | reliability     | `new Error()` built and dropped                                         |
+|   6 | `no-all-identical-branches`         | sonarjs/no-all-duplicated-branches                                      | reliability     | every branch the same: the condition is dead                            |
+|   7 | `no-duplicate-branch-body`          | sonarjs/no-duplicated-branches, unicorn/no-duplicate-if-branches        | reliability     | two branches with the same body                                         |
+|   8 | `no-overwritten-element`            | sonarjs/no-element-overwrite                                            | reliability     | `a[i] = x; a[i] = y;`                                                   |
+|   9 | `no-label-in-switch`                | sonarjs/no-case-label-in-switch                                         | reliability     | `label:` inside a switch, a mistyped `case`                             |
+|  10 | `no-then-property`                  | unicorn/no-thenable                                                     | reliability     | an object with `then` hijacks `await`                                   |
+|  11 | `no-await-in-promise-combinator`    | unicorn/no-await-in-promise-methods                                     | reliability     | `Promise.all([await a, await b])` runs serially                         |
+|  12 | `no-single-promise-combinator`      | unicorn/no-single-promise-in-promise-methods                            | reliability     | `Promise.all([p])`                                                      |
+|  13 | `no-redundant-promise-wrap`         | unicorn/no-useless-promise-resolve-reject                               | maintainability | `return Promise.resolve(x)` in async                                    |
+|  14 | `no-inline-listener-removal`        | unicorn/no-invalid-remove-event-listener                                | reliability     | removing a fresh function removes nothing                               |
+|  15 | `prefer-merged-if`                  | sonarjs/no-collapsible-if                                               | maintainability | nested ifs that are one `&&`                                            |
+|  16 | `prefer-direct-boolean-return`      | sonarjs/prefer-single-boolean-return                                    | maintainability | `if (c) return true; return false;`                                     |
+|  17 | `no-redundant-jump`                 | sonarjs/no-redundant-jump, unicorn/no-useless-continue                  | maintainability | trailing `return;` / `continue;`                                        |
+|  18 | `no-negated-comparison`             | sonarjs/no-inverted-boolean-check                                       | maintainability | `!(a === b)`                                                            |
+|  19 | `no-blanket-eslint-disable`         | unicorn/no-abusive-eslint-disable                                       | conventions     | a blanket `eslint-disable` hides every rule, a common AI-agent shortcut |
+|  20 | `no-empty-file`                     | unicorn/no-empty-file                                                   | conventions     | generated or emptied files left behind                                  |
 
 Next after 20: sonarjs `no-unused-collection`, `no-empty-collection`,
 `no-use-of-empty-return-value`, `misplaced-loop-counter`,
