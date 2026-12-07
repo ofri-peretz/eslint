@@ -46,7 +46,14 @@ import { tokenize } from '../../utils/sensitive-names';
 import { getProjectContext } from '../../utils/project-context';
 import { fileUsesNestjs } from '../../utils/nestjs-evidence';
 
-type MessageIds = 'missingGuards' | 'emptyGuards' | 'missingRequiredGuard';
+type MessageIds =
+  'missingGuards' | 'emptyGuards' | 'unrunnableGuard' | 'missingRequiredGuard';
+
+/**
+ * Prefixes a `@UseGuards` argument this file proves NestJS cannot run. `!`
+ * never starts an identifier, so a marked name cannot collide with a real one.
+ */
+const UNRUNNABLE = '!';
 
 export interface Options {
   /** Allow in test files. Default: true */
@@ -341,6 +348,17 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
         fix: 'Pass a guard class: @UseGuards(AuthGuard)',
         documentationLink: 'https://docs.nestjs.com/guards',
       }),
+      unrunnableGuard: formatLLMMessage({
+        icon: MessageIcons.SECURITY,
+        issueName: 'Guard That Cannot Run',
+        cwe: 'CWE-306',
+        cvss: 7.5,
+        description:
+          '{{guard}} on {{name}} has no canActivate NestJS can call: before nest 12.5.0 and 11.2.10 the route serves unguarded, after it NestJS throws',
+        severity: 'HIGH',
+        fix: 'Pass a class with its own canActivate: call a guard factory (@UseGuards({{guard}}(...))) or bind the concrete guard, not its abstract token',
+        documentationLink: 'https://docs.nestjs.com/guards',
+      }),
       missingRequiredGuard: formatLLMMessage({
         icon: MessageIcons.SECURITY,
         issueName: 'Missing Required Guard',
@@ -555,7 +573,64 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
       if (!call) return wrapped ?? [];
       // `AuthGuard`, `new RolesGuard()`, `AuthGuard('jwt')` and `passport.AuthGuard`
       // all resolve to the guard's own name.
-      return [...(wrapped ?? []), ...call.arguments.map(expressionName)];
+      return [
+        ...(wrapped ?? []),
+        ...call.arguments.map((arg) =>
+          cannotRun(arg)
+            ? `${UNRUNNABLE}${(arg as TSESTree.Identifier).name}`
+            : expressionName(arg),
+        ),
+      ];
+    }
+
+    /** Top-level function declarations of this file, by name. */
+    const functionsByName = new Map(
+      topLevel.flatMap((stmt) =>
+        stmt.type === AST_NODE_TYPES.FunctionDeclaration && stmt.id
+          ? [[stmt.id.name, stmt] as const]
+          : [],
+      ),
+    );
+
+    /**
+     * Whether `arg`, a bare name, is bound in this file to something NestJS
+     * cannot run as a guard: a function declaration passed uncalled (a guard
+     * factory; `new` on it yields the class it returns, not a guard), or a class
+     * whose chain, read within this file, declares no concrete `canActivate`
+     * (an abstract token). A chain that leaves the file, or a function that
+     * returns an object literal, may run, so it is not reported.
+     *
+     * ponytail: same-file only. Imported bindings need a cross-file read, an
+     * open design question in the intent.
+     */
+    function cannotRun(arg: TSESTree.Node): boolean {
+      if (arg.type !== AST_NODE_TYPES.Identifier) return false;
+      const fn = functionsByName.get(arg.name);
+      if (fn) {
+        const results = valueFollow.returnedValues(fn);
+        return (
+          results !== null &&
+          results.every((r) => r.type !== AST_NODE_TYPES.ObjectExpression)
+        );
+      }
+      const seen = new Set<ClassNode>();
+      let cls = classesByName.get(arg.name);
+      if (!cls) return false;
+      while (cls && !seen.has(cls)) {
+        seen.add(cls);
+        const runs = cls.body.body.some(
+          (m) =>
+            (m.type === AST_NODE_TYPES.MethodDefinition ||
+              m.type === AST_NODE_TYPES.PropertyDefinition) &&
+            memberName(m) === 'canActivate',
+        );
+        if (runs) return false;
+        if (!cls.superClass) return true;
+        const superName = superClassName(cls);
+        cls = superName ? classesByName.get(superName) : undefined;
+      }
+      // A superclass this file does not declare, or an `extends` cycle.
+      return false;
     }
 
     /**
@@ -1158,7 +1233,18 @@ export const requireGuards = createRule<RuleOptions, MessageIds>({
             continue;
           }
 
-          const declared = [...(classGuards ?? []), ...(methodGuards ?? [])];
+          const all = [...(classGuards ?? []), ...(methodGuards ?? [])];
+          const declared = all.filter((g) => !g.startsWith(UNRUNNABLE));
+          const unrunnable = all.find((g) => g.startsWith(UNRUNNABLE));
+          // Every guard named is one NestJS cannot run: the route is open.
+          if (declared.length === 0 && unrunnable !== undefined) {
+            context.report({
+              node,
+              messageId: 'unrunnableGuard',
+              data: { name, guard: unrunnable.slice(UNRUNNABLE.length) },
+            });
+            continue;
+          }
           // An argument this rule cannot name — `@UseGuards(...APP_GUARDS)`,
           // `guards[0]` — may be any guard, the required one included.
           if (declared.includes('')) continue;

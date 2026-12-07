@@ -289,6 +289,27 @@ this would have added were ghostfolio's passkey sign-in and sign-up, all public.
 The cost is a known false negative: a private route behind nothing but a
 throttler, outside an admin path, goes unreported.
 
+### A guard NestJS cannot run is not a guard
+
+```typescript
+export function RoleGuard(role: string) {
+  return mixin(class { canActivate() { return role === 'admin'; } });
+}
+export abstract class AuthPort { abstract canActivate(): boolean; }
+
+@UseGuards(RoleGuard) @Get('a') a() {} // ❌ the factory, not its result
+@UseGuards(AuthPort) @Get('b') b() {}  // ❌ no canActivate to call
+@UseGuards(RoleGuard('admin')) @Get('c') c() {} // ✅
+```
+
+Before nest 12.5.0 and 11.2.10 NestJS skipped a guard with no `canActivate`,
+so these routes served every caller; from those versions it throws
+`InvalidEnhancerException`. The rule reports `unrunnableGuard` when every guard
+on the route is a function declaration passed uncalled, or a class whose chain
+declares no concrete `canActivate`, both read in the same file. A binding
+imported from another file, or a class extending one this file does not
+declare, is not followed and stays accepted.
+
 ## When Not To Use It
 
 - If `app.useGlobalGuards()` runs in `main.ts` and the project scan cannot see

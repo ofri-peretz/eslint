@@ -91,7 +91,8 @@ twin). The rule doc, its generated page, the rule's fidelity model
 
 ## Success criteria
 
-- The fixture above reports lines 10, 11 and 12.
+- The fixture above reports lines 10, 11 and 12. _Same-file part built by the night loop on
+  2026-12-06 (`unrunnableGuard`); imported bindings wait on open question 1._
 - `npx vitest run --config vitest.config.mts` in the plugin: green at 100%.
 - `npm run fidelity -- nestjs-security/require_guards`: 0 failing, full domain.
 - `npm run mutation -- --plugin nestjs-security --rules require-guards`: no
