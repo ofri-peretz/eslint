@@ -29,15 +29,18 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 3     | 0      | 3        |
+| `recommended` | 6     | 0      | 6        |
 
 ### `recommended`
 
-3 rules:
+6 rules:
 
 - `cognitive-complexity` (warn): Enforces a maximum cognitive complexity threshold with refactoring guidance.
 - `identical-functions` (warn): Detects duplicate function implementations with DRY refactoring suggestions.
 - `max-parameters` (warn): Detects functions with too many parameters.
+- `prefer-direct-boolean-return` (warn): Prefer returning a condition over an if that returns true in one branch and false in the other.
+- `no-redundant-jump` (warn): Disallow a bare return or continue that is the last thing its function or loop does.
+- `no-negated-comparison` (warn): Disallow negating an equality comparison.
 
 ### Rules in no preset
 

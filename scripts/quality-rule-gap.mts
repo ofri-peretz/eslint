@@ -190,6 +190,15 @@ const MAP: Record<string, string> = {
   'sonarjs/no-element-overwrite': 'covered:reliability/no-overwritten-element',
   'sonarjs/no-case-label-in-switch': 'covered:reliability/no-label-in-switch',
   'unicorn/no-thenable': 'covered:reliability/no-then-property',
+  'sonarjs/prefer-single-boolean-return':
+    'covered:maintainability/prefer-direct-boolean-return',
+  'sonarjs/no-redundant-jump': 'covered:maintainability/no-redundant-jump',
+  'unicorn/no-useless-continue': 'covered:maintainability/no-redundant-jump',
+  'sonarjs/no-inverted-boolean-check':
+    'covered:maintainability/no-negated-comparison',
+  'unicorn/no-abusive-eslint-disable':
+    'covered:conventions/no-blanket-eslint-disable',
+  'unicorn/no-empty-file': 'covered:conventions/no-empty-file',
   'sonarjs/no-try-promise': 'partial:reliability/no-unhandled-promise',
   'sonarjs/null-dereference': 'partial:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':

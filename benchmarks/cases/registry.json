@@ -6411,6 +6411,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0233",
+      "added": "2026-12-07",
+      "title": "An if that returns true in one branch and false in the other",
+      "rationale": "`if (c) return true; return false;` restates its condition in four lines, and a later edit to one branch silently inverts the function. sonarjs/prefer-single-boolean-return catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function isAdult(age) { if (age >= 18) { return true; } else { return false; } }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/prefer-direct-boolean-return",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/prefer-direct-boolean-return.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0234",
+      "added": "2026-12-07",
+      "title": "A return or continue that is already the last statement",
+      "rationale": "A bare `return;` at the end of a function or `continue;` at the end of a loop body does nothing, and reads as if a statement after it was deleted. sonarjs/no-redundant-jump and unicorn/no-useless-continue catch it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (const item of items) { process(item); continue; }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-jump",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-jump.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0235",
+      "added": "2026-12-07",
+      "title": "A negated comparison that has a direct operator",
+      "rationale": "`!(a === b)` is `a !== b` with an extra step, and `!(a < b)` is easy to misread as `a > b`. sonarjs/no-inverted-boolean-check catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (!(status === 'ready')) { retry(); }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-negated-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-negated-comparison.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0236",
+      "added": "2026-12-07",
+      "title": "An eslint-disable comment that names no rule",
+      "rationale": "A blanket `eslint-disable` turns off every rule for the file or line, so security and correctness findings disappear along with the one that fired. unicorn/no-abusive-eslint-disable catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "/* eslint-disable */\nexport const run = (cmd) => exec(cmd);",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-blanket-eslint-disable",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-blanket-eslint-disable.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0237",
+      "added": "2026-12-07",
+      "title": "A source file with no code",
+      "rationale": "A file holding only comments or whitespace is a leftover from a move or a stub never filled in, and an import of it resolves to nothing. unicorn/no-empty-file catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "// TODO: move helpers here\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-empty-file",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-empty-file.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

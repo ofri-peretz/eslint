@@ -359,6 +359,16 @@
       "detection": "source-text",
       "confidence": "opt-in",
       "notes": "Markdown, guidance preset. A normalised prose line of at least minLength characters that also appears in an always-loaded file in the same directory or an ancestor up to the working directory; reported in the file whose path sorts later."
+    },
+    "no-blanket-eslint-disable": {
+      "environment": "universal",
+      "detection": "source-text",
+      "confidence": "review-prompt"
+    },
+    "no-empty-file": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-express-security": {
@@ -1009,6 +1019,21 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "prefer-direct-boolean-return": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-redundant-jump": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-negated-comparison": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-mcp-sdk-security": {

@@ -546,3 +546,8 @@ conventions	procedure-in-memory	unaware
 conventions	subagent-declares-model	unaware	
 node-security	no-unanchored-ws-origin-check	unaware	
 node-security	require-ws-message-authorization	unaware	
+maintainability	prefer-direct-boolean-return	unaware	
+maintainability	no-redundant-jump	unaware	
+maintainability	no-negated-comparison	unaware	
+conventions	no-blanket-eslint-disable	unaware	
+conventions	no-empty-file	unaware	

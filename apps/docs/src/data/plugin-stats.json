@@ -194,7 +194,7 @@
     },
     {
       "name": "eslint-plugin-conventions",
-      "rules": 20,
+      "rules": 22,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
       "version": "7.3.0",
@@ -210,7 +210,7 @@
     },
     {
       "name": "eslint-plugin-maintainability",
-      "rules": 12,
+      "rules": 15,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
       "version": "4.0.8",
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 540,
+  "totalRules": 545,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-07"
