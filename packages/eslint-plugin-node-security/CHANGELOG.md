@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.4.1
+
+### Patch Changes
+
+- **🐛 Fix** — Stop false positives reported from real repositories: `no-toctou-vulnerability` on exclusive creates (`wx`), and `detect-eval-with-expression` in test files (new `allowInTests` option, default on) and on `new Function` used as a syntax probe.
+
 ## 6.4.0
 
 ### Minor Changes
