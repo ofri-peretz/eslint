@@ -79,7 +79,7 @@ function findPackage(startDir: string): PackageRoot | null {
 export const noRelativePackages = createRule<RuleOptions, MessageIds>({
   name: 'no-relative-packages',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-relative-packages.md',

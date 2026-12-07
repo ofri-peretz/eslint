@@ -119,7 +119,7 @@ export const requireWsMessageAuthorization = createRule<
 >({
   name: 'require-ws-message-authorization',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/require-ws-message-authorization.md',
