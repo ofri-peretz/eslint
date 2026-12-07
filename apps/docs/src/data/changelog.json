@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1722,
+  "releaseCount": 1726,
   "packageCount": 68,
-  "entryCount": 3662,
+  "entryCount": 3668,
   "oldestYear": 2024,
   "releases": [
     {
@@ -35220,6 +35220,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.4.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop false positives reported from real repositories: `no-toctou-vulnerability` on exclusive creates (`wx`), and `detect-eval-with-expression` in test files (new `allowInTests` option, default on) and on `new Function` used as a syntax probe.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -35350,6 +35365,21 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.5.11",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop four false positives reported from real repositories: `no-xpath-injection` on jsonata expressions, `no-hardcoded-credentials` on Supabase anon keys and documented `example` values, and `no-redos-vulnerable-regex` on patterns wrapped in `new RE2(...)`.",
           "pr": null
         }
       ]
@@ -35520,6 +35550,26 @@
       ]
     },
     {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.4.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop false positives reported from real repositories: `no-toctou-vulnerability` on exclusive creates (`wx`), and `detect-eval-with-expression` in test files (new `allowInTests` option, default on) and on `new Function` used as a syntax probe.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.4.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-operability",
       "short": "oxlint-plugin-operability",
       "version": "5.0.3",
@@ -35530,6 +35580,26 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.5.11",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop four false positives reported from real repositories: `no-xpath-injection` on jsonata expressions, `no-hardcoded-credentials` on Supabase anon keys and documented `example` values, and `no-redos-vulnerable-regex` on patterns wrapped in `new RE2(...)`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.5.11`",
           "pr": null
         }
       ]
