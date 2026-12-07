@@ -5,6 +5,66 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-import-next",
+      "short": "oxlint-plugin-import-next",
+      "version": "4.2.4",
+      "date": "2026-12-07T20:51:16Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.4`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.4.2",
+      "date": "2026-12-07T20:50:26Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.4.2`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.4.2",
+      "date": "2026-12-07T20:48:58Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-named-export`, `no-relative-packages`, `no-unanchored-ws-origin-check` and `require-ws-message-authorization` now declare oxlint as a supported runtime: each passes all of its own tests on oxlint's JS-plugin API.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-import-next",
+      "short": "eslint-plugin-import-next",
+      "version": "4.2.4",
+      "date": "2026-12-07T20:48:23Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-named-export`, `no-relative-packages`, `no-unanchored-ws-origin-check` and `require-ws-message-authorization` now declare oxlint as a supported runtime: each passes all of its own tests on oxlint's JS-plugin API.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-maintainability",
       "short": "oxlint-plugin-maintainability",
       "version": "4.2.0",
@@ -35542,21 +35602,6 @@
     {
       "package": "eslint-plugin-import-next",
       "short": "eslint-plugin-import-next",
-      "version": "4.2.4",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-named-export`, `no-relative-packages`, `no-unanchored-ws-origin-check` and `require-ws-message-authorization` now declare oxlint as a supported runtime: each passes all of its own tests on oxlint's JS-plugin API.",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-import-next",
-      "short": "eslint-plugin-import-next",
       "version": "4.1.4",
       "date": null,
       "isApp": false,
@@ -35710,21 +35755,6 @@
         {
           "kind": "docs",
           "title": "ship an AGENTS.md that tells AI assistants how to enable the plugin and what each preset catches",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-node-security",
-      "short": "eslint-plugin-node-security",
-      "version": "6.4.2",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-named-export`, `no-relative-packages`, `no-unanchored-ws-origin-check` and `require-ws-message-authorization` now declare oxlint as a supported runtime: each passes all of its own tests on oxlint's JS-plugin API.",
           "pr": null
         }
       ]
@@ -35987,21 +36017,6 @@
     {
       "package": "oxlint-plugin-import-next",
       "short": "oxlint-plugin-import-next",
-      "version": "4.2.4",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.4`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-import-next",
-      "short": "oxlint-plugin-import-next",
       "version": "4.1.4",
       "date": null,
       "isApp": false,
@@ -36040,21 +36055,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-node-security",
-      "short": "oxlint-plugin-node-security",
-      "version": "6.4.2",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.4.2`",
           "pr": null
         }
       ]
