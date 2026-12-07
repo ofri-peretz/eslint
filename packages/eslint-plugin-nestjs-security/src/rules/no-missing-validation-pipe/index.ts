@@ -20,6 +20,7 @@ import {
   formatLLMMessage,
   MessageIcons,
   isTestFilePath,
+  propertyName,
   staticString,
 } from '@interlace/eslint-devkit';
 import {
@@ -48,7 +49,8 @@ type MessageIds =
   | 'missingValidation'
   | 'undecoratedDto'
   | 'schemaWithoutPipe'
-  | 'shapeWithoutClass';
+  | 'shapeWithoutClass'
+  | 'validationPipeWithoutMetadata';
 
 /**
  * Packages whose pipes validate a request against a Zod schema. A pipe is
@@ -115,6 +117,13 @@ export interface Options {
    * configured application.
    */
   detectGlobalPipes?: boolean;
+  /**
+   * Treat the build as emitting decorator metadata whatever the project scan
+   * reads. Default: false. For a build the scan cannot see, or a project that
+   * gives every validated parameter its own
+   * `new ValidationPipe({ expectedType: Dto })`.
+   */
+  assumeDecoratorMetadata?: boolean;
 }
 
 type RuleOptions = [Options?];
@@ -226,6 +235,18 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
         fix: 'Register the pipe that reads the schema: app.useGlobalPipes(new StandardSchemaValidationPipe()), or @UsePipes(StandardSchemaValidationPipe) on the controller or handler',
         documentationLink: 'https://docs.nestjs.com/techniques/validation',
       }),
+      validationPipeWithoutMetadata: formatLLMMessage({
+        icon: MessageIcons.SECURITY,
+        issueName: 'ValidationPipe Without Decorator Metadata',
+        cwe: 'CWE-20',
+        owasp: 'A03:2021',
+        cvss: 8.6,
+        description:
+          'This ValidationPipe is registered, but the build does not emit decorator metadata, so no parameter has a metatype and the pipe returns every value unvalidated',
+        severity: 'HIGH',
+        fix: 'Set "emitDecoratorMetadata": true in the tsconfig the build reads (or jsc.transform.decoratorMetadata in .swcrc), or give each validated parameter its own pipe: @Body(new ValidationPipe({ expectedType: CreateUserDto }))',
+        documentationLink: 'https://docs.nestjs.com/techniques/validation',
+      }),
     },
     schema: [
       {
@@ -250,6 +271,12 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
             description:
               'Require a per-handler pipe even when a global one is registered',
           },
+          assumeDecoratorMetadata: {
+            type: 'boolean',
+            default: false,
+            description:
+              'Assume the build emits decorator metadata even if the project scan reads that it does not',
+          },
         },
         additionalProperties: false,
       },
@@ -261,6 +288,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       assumeGlobalPipes: false,
       detectGlobalPipes: true,
       requireExplicitPipe: false,
+      assumeDecoratorMetadata: false,
     },
   ],
   create(context: TSESLint.RuleContext<MessageIds, RuleOptions>, [options]) {
@@ -274,6 +302,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       assumeGlobalPipes,
       detectGlobalPipes,
       requireExplicitPipe,
+      assumeDecoratorMetadata,
     } = options as Required<Options>;
 
     if (allowInTests && isTestFilePath(context.filename)) {
@@ -651,6 +680,33 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
     }
 
     return {
+      // `app.useGlobalPipes(new ValidationPipe())` on a build that emits no
+      // `design:paramtypes`: the pipe has no metatype for any parameter and
+      // returns every value unchanged (nest v12.5.0 warns at startup). One
+      // report per registration. Only a `no` reports; `unknown` abstains.
+      CallExpression(node: TSESTree.CallExpression) {
+        if (assumeDecoratorMetadata) return;
+        if (node.callee.type !== AST_NODE_TYPES.MemberExpression) return;
+        if (propertyName(node.callee) !== 'useGlobalPipes') return;
+        for (const arg of node.arguments) {
+          if (arg.type !== AST_NODE_TYPES.NewExpression) continue;
+          if (
+            !isModuleExport(
+              arg.callee,
+              context.sourceCode.getScope(arg),
+              '@nestjs/common',
+              'ValidationPipe',
+            )
+          )
+            continue;
+          if (getProjectContext(context).emitsDecoratorMetadata !== 'no')
+            return;
+          context.report({
+            node: arg,
+            messageId: 'validationPipeWithoutMetadata',
+          });
+        }
+      },
       MethodDefinition(node: TSESTree.MethodDefinition) {
         const cls = enclosingClass(node);
         if (!cls || !isControllerClass(cls)) return;
