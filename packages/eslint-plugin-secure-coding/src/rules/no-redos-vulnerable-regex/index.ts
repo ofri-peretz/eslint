@@ -123,6 +123,7 @@ import type {
 } from '../../regex-parser/ast';
 import { analyse } from './analysis/backtracking';
 import { toCharSet } from './analysis/char-classes';
+import { retriesStartQuadratically } from './analysis/start-retry';
 import { walkQuantifiers } from './analysis/walk';
 import {
   asDirectConstruction,
@@ -276,6 +277,14 @@ export interface Options {
    */
   reportSecondDegreePolynomial?: boolean;
 
+  /**
+   * Report a regex the engine retries from every start offset, which is
+   * quadratic with no nested quantifier (`/\s+$/`, `/\/+$/`,
+   * `/[\s\S]*<a/`). Default: false. `str.replace(/\s+$/, '')` is everywhere and
+   * runs over short input far more often than not, so this is opt-in.
+   */
+  reportStartRetry?: boolean;
+
   /** Maximum pattern length to analyze. Default: 500 */
   maxPatternLength?: number;
 }
@@ -335,6 +344,12 @@ export const noRedosVulnerableRegex = createRule<RuleOptions, MessageIds>({
             minimum: 1,
             description: 'Maximum pattern length to analyze',
           },
+          reportStartRetry: {
+            type: 'boolean',
+            default: false,
+            description:
+              'Report a regex retried from every start offset (a trailing `\\s+$`-style run, or a leading greedy match-anything run). Quadratic with no nested quantifier, but common on short input, so it is opt-in.',
+          },
           reportSecondDegreePolynomial: {
             type: 'boolean',
             default: true,
@@ -352,6 +367,7 @@ export const noRedosVulnerableRegex = createRule<RuleOptions, MessageIds>({
       allowCommonPatterns: false,
       maxPatternLength: 500,
       reportSecondDegreePolynomial: true,
+      reportStartRetry: false,
     },
   ],
   createOnce(
@@ -360,6 +376,7 @@ export const noRedosVulnerableRegex = createRule<RuleOptions, MessageIds>({
   ) {
     let maxPatternLength: number;
     let reportSecondDegreePolynomial: boolean;
+    let reportStartRetry: boolean;
     /**
      * NFA-based ReDoS detection via scslre — the same library eslint-plugin-regexp
      * uses. It builds the automaton and looks for genuine ambiguity, so it sees
@@ -662,6 +679,44 @@ export const noRedosVulnerableRegex = createRule<RuleOptions, MessageIds>({
                 'Alternatives inside a quantified group match the same input, so every character can be taken by either branch and the engine explores 2^n paths before failing.',
               severity: 'CRITICAL',
               fix: 'Remove the duplicate alternative, or make the branches mutually exclusive',
+            },
+          });
+          return;
+        }
+
+        // Quadratic from retrying the start offset, which the NFA analyser does
+        // not model (a single run, no ambiguity inside one attempt). Timed, not
+        // inferred: `/\/+$/` is 618 ms on 40k slashes. Degree 2 by construction,
+        // so it is opt-in through `reportStartRetry`, honours `reportSecondDegreePolynomial`, and the oracle may still
+        // veto it. See analysis/start-retry.ts for the two exact shapes.
+        if (
+          result.reports.length === 0 &&
+          !runtimeBuilt &&
+          reportStartRetry &&
+          reportSecondDegreePolynomial &&
+          retriesStartQuadratically(
+            ast,
+            {
+              ignoreCase: flags.includes('i'),
+              unicode: flags.includes('u'),
+              unicodeSets: flags.includes('v'),
+              dotAll: flags.includes('s'),
+              multiline: flags.includes('m'),
+            },
+            flags.includes('y'),
+          )
+        ) {
+          if (!confirmsRedos(pattern, flags)) return;
+          context.report({
+            node,
+            messageId: 'redosVulnerable',
+            data: {
+              vulnerabilityName:
+                'Start-position retry (polynomial backtracking)',
+              description:
+                'The pattern is not anchored, so it is attempted at every offset, and a long run of the same characters is re-scanned from each one before it fails. Cost grows with the square of the run on crafted input.',
+              severity: 'HIGH',
+              fix: 'Anchor the start, or strip the run with a loop or `trimEnd`-style scan instead of a regex',
             },
           });
           return;
@@ -998,8 +1053,11 @@ export const noRedosVulnerableRegex = createRule<RuleOptions, MessageIds>({
     return {
       before() {
         const [options = {}] = currentOptions();
-        ({ maxPatternLength = 500, reportSecondDegreePolynomial = true } =
-          options || {});
+        ({
+          maxPatternLength = 500,
+          reportSecondDegreePolynomial = true,
+          reportStartRetry = false,
+        } = options || {});
       },
       Literal: checkLiteralRegExp,
       // Reflect.construct(RegExp, [...]) is normalised to the direct shape

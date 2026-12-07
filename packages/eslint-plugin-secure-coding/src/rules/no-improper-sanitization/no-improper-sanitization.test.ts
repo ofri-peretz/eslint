@@ -87,7 +87,10 @@ describe('no-improper-sanitization', () => {
         // A regex literal is NOT a safe primitive — its source can hold markup.
         // Markup in a nested payload still reports — see the invalid block.
         // Safe sanitization with trusted libraries
-        'element.innerHTML = DOMPurify.sanitize(userInput);',
+        {
+          name: 'a sanitizer library call on the way into innerHTML is the fix, not the finding',
+          code: 'element.innerHTML = DOMPurify.sanitize(userInput);',
+        },
         'const safe = he.encode(userInput);',
         'const encoded = encodeURIComponent(userInput);',
         // textContent is safe (doesn't interpret HTML)

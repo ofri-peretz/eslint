@@ -524,22 +524,76 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
      * The text written before it decides: the last `<` after the last `>` means
      * an attribute value (or a tag name) is being written.
      */
-    const isInsideTag = (call: TSESTree.CallExpression): boolean => {
+    const textBefore = (call: TSESTree.CallExpression): string => {
       const parent = call.parent as TSESTree.Node;
-      let before = '';
       if (parent.type === AST_NODE_TYPES.TemplateLiteral) {
-        before = parent.quasis
+        return parent.quasis
           .slice(0, parent.expressions.indexOf(call) + 1)
           .map((quasi) => quasi.value.raw)
           .join('');
-      } else if (
+      }
+      if (
         parent.type === AST_NODE_TYPES.BinaryExpression &&
         parent.operator === '+' &&
         parent.right === call
       ) {
-        before = staticText(parent.left);
+        return staticText(parent.left);
       }
+      return '';
+    };
+
+    const isInsideTag = (call: TSESTree.CallExpression): boolean => {
+      const before = textBefore(call);
       return before.lastIndexOf('<') > before.lastIndexOf('>');
+    };
+
+    /**
+     * `esc(x)` written inside a quoted attribute, where `esc` is a function of
+     * this file that returns `s.replace(/[&<>]/g, <lookup>)`: the pattern names
+     * the angle brackets but not the quote that delimits the attribute, so a
+     * value can end it. Only the regex literal is read; a pattern spelled with
+     * an escape sequence is left alone, since it may name the quote.
+     */
+    const isQuoteBlindEscaperInAttribute = (
+      call: TSESTree.CallExpression,
+    ): boolean => {
+      if (call.callee.type !== AST_NODE_TYPES.Identifier) return false;
+      const quote = /=\s*(["'])[^"']*$/.exec(textBefore(call))?.[1];
+      if (quote === undefined) return false;
+      let scope: ReturnType<typeof sourceCode.getScope> | null =
+        sourceCode.getScope(call);
+      while (scope && !scope.set.has(call.callee.name)) scope = scope.upper;
+      const variable = scope?.set.get(call.callee.name);
+      const def = variable?.defs[0]?.node as TSESTree.Node | undefined;
+      const fn =
+        def?.type === AST_NODE_TYPES.VariableDeclarator ? def.init : def;
+      if (
+        fn?.type !== AST_NODE_TYPES.FunctionDeclaration &&
+        fn?.type !== AST_NODE_TYPES.ArrowFunctionExpression &&
+        fn?.type !== AST_NODE_TYPES.FunctionExpression
+      ) {
+        return false;
+      }
+      const body = fn.body;
+      const returned =
+        body.type === AST_NODE_TYPES.BlockStatement
+          ? body.body.length === 1 &&
+            body.body[0].type === AST_NODE_TYPES.ReturnStatement
+            ? body.body[0].argument
+            : null
+          : body;
+      if (!returned || !isReplaceCall(returned)) return false;
+      const pattern = staticPattern(returned.arguments[0]);
+      const replacement = returned.arguments[1];
+      return (
+        pattern !== undefined &&
+        replacement !== undefined &&
+        replacement.type !== AST_NODE_TYPES.Literal &&
+        pattern.includes('<') &&
+        pattern.includes('>') &&
+        !pattern.includes(quote) &&
+        !/\\[xu]/.test(pattern)
+      );
     };
 
     /**
@@ -826,6 +880,18 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
             }
             return;
           }
+        }
+
+        if (isQuoteBlindEscaperInAttribute(node)) {
+          context.report({
+            node,
+            messageId: 'incompleteHtmlEscaping',
+            data: {
+              filePath: filename,
+              line: String(node.loc.start.line),
+            },
+          });
+          return;
         }
 
         // Check for replace() sanitization
