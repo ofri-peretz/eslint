@@ -5,7 +5,7 @@
       "rules": 47,
       "description": "ESLint Node security rules for Node.js — detects command injection, path traversal, SSRF, zip slip, and weak crypto (MD5/SHA-1, ECB, static IV) in fs, child_process, vm, and crypto",
       "category": "security",
-      "version": "6.4.1",
+      "version": "6.4.2",
       "published": true
     },
     {
@@ -189,7 +189,7 @@
       "rules": 59,
       "description": "ESLint import rules — eslint-plugin-import replacement for ESLint 10 (and 8, 9): same import/* rule names and settings (node, typescript and custom-alias resolvers), passes 95% of its own test cases",
       "category": "architecture",
-      "version": "4.2.3",
+      "version": "4.2.4",
       "published": true
     },
     {
