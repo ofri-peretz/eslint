@@ -5,27 +5,29 @@
  */
 
 import { Linter } from 'eslint';
-import parser from '@typescript-eslint/parser';
 import { describe, expect, it } from 'vitest';
 import { exportsLast } from '../rules/exports-last';
 
 /**
  * The rule took the last non-export statement with `Math.max(...nonExportIndices)`, one index per statement; a module past the engine argument limit threw a RangeError that aborts the whole ESLint run.
  *
- * The input is synthesised and shaped only by size.
+ * The input is synthesised and shaped only by size. It is parsed by ESLint's default parser
+ * (espree): the rule reads only the ESTree statement list, and espree parses this input about 4x
+ * faster than @typescript-eslint/parser (386 ms vs 1,421 ms locally), which kept the test past
+ * its 30 s timeout under coverage on a loaded CI runner (65 s on 2026-12-06).
  */
 const lint = (code: string) =>
   new Linter({ configType: 'flat' }).verify(
     code,
     [
       {
-        files: ['**/*.ts'],
-        languageOptions: { parser, ecmaVersion: 2022, sourceType: 'module' },
+        files: ['**/*.js'],
+        languageOptions: { ecmaVersion: 2022, sourceType: 'module' },
         plugins: { t: { rules: { r: exportsLast } } },
         rules: { 't/r': 'error' },
       },
     ],
-    'module.ts',
+    'module.js',
   );
 
 describe('exports-last on an input far larger than any hand-written one', () => {
