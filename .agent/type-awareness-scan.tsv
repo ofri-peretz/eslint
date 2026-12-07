@@ -541,3 +541,8 @@ conventions	procedure-in-memory	unaware
 conventions	subagent-declares-model	unaware	
 node-security	no-unanchored-ws-origin-check	unaware	
 node-security	require-ws-message-authorization	unaware	
+maintainability	no-redundant-promise-wrap	unaware	
+maintainability	prefer-merged-if	unaware	
+reliability	no-await-in-promise-combinator	unaware	
+reliability	no-inline-listener-removal	unaware	
+reliability	no-single-promise-combinator	unaware	

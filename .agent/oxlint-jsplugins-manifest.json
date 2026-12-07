@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-07",
   "totalPlugins": 33,
-  "totalRules": 539,
-  "oxlintCompatible": 539,
+  "totalRules": 544,
+  "oxlintCompatible": 544,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1363,7 +1363,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 12,
+      "ruleCount": 14,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1432,7 +1432,19 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-redundant-promise-wrap",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-unreadable-iife",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/prefer-merged-if",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -2983,7 +2995,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 15,
+      "ruleCount": 18,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3016,6 +3028,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-await-in-promise-combinator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-combined-case-values",
           "portability": "compatible",
           "blockers": [],
@@ -3023,6 +3041,12 @@
         },
         {
           "name": "reliability/no-identical-operands",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-inline-listener-removal",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3041,6 +3065,12 @@
         },
         {
           "name": "reliability/no-overwritten-increment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-single-promise-combinator",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3786,17 +3816,21 @@
       "maintainability/no-lonely-if",
       "maintainability/no-missing-error-context",
       "maintainability/no-nested-ternary",
+      "maintainability/no-redundant-promise-wrap",
       "maintainability/no-silent-errors",
       "maintainability/no-unhandled-promise",
       "maintainability/no-unreadable-iife",
+      "maintainability/prefer-merged-if",
       "max-parameters",
       "nested-complexity-hotspots",
       "no-lonely-if",
       "no-missing-error-context",
       "no-nested-ternary",
+      "no-redundant-promise-wrap",
       "no-silent-errors",
       "no-unhandled-promise",
-      "no-unreadable-iife"
+      "no-unreadable-iife",
+      "prefer-merged-if"
     ],
     "mcp-sdk-security": [
       "no-code-injection-in-tool",
@@ -4142,24 +4176,30 @@
       "error-handling/no-unhandled-promise",
       "error-message",
       "no-await-in-loop",
+      "no-await-in-promise-combinator",
       "no-combined-case-values",
       "no-identical-operands",
+      "no-inline-listener-removal",
       "no-jsdoc-terminator-in-example",
       "no-missing-error-context",
       "no-missing-null-checks",
       "no-overwritten-increment",
       "no-silent-errors",
+      "no-single-promise-combinator",
       "no-transposed-assignment-operator",
       "no-unbounded-cause-recursion",
       "no-unhandled-promise",
       "no-unsafe-type-narrowing",
       "no-unthrown-error",
       "reliability/no-await-in-loop",
+      "reliability/no-await-in-promise-combinator",
       "reliability/no-combined-case-values",
       "reliability/no-identical-operands",
+      "reliability/no-inline-listener-removal",
       "reliability/no-jsdoc-terminator-in-example",
       "reliability/no-missing-null-checks",
       "reliability/no-overwritten-increment",
+      "reliability/no-single-promise-combinator",
       "reliability/no-transposed-assignment-operator",
       "reliability/no-unbounded-cause-recursion",
       "reliability/no-unsafe-type-narrowing",

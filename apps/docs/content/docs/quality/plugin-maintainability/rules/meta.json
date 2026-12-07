@@ -12,8 +12,10 @@
     "no-lonely-if",
     "no-missing-error-context",
     "no-nested-ternary",
+    "no-redundant-promise-wrap",
     "no-silent-errors",
     "no-unhandled-promise",
-    "no-unreadable-iife"
+    "no-unreadable-iife",
+    "prefer-merged-if"
   ]
 }

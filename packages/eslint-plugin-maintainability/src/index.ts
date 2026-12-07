@@ -16,6 +16,8 @@ import { noLonelyIf } from './rules/maintainability/no-lonely-if';
 import { noNestedTernary } from './rules/maintainability/no-nested-ternary';
 import { consistentFunctionScoping } from './rules/maintainability/consistent-function-scoping';
 import { noUnreadableIife } from './rules/maintainability/no-unreadable-iife';
+import { noRedundantPromiseWrap } from './rules/maintainability/no-redundant-promise-wrap';
+import { preferMergedIf } from './rules/maintainability/prefer-merged-if';
 
 // Error-handling rules (wired 2026-05-09 — implementations + docs both
 // existed but the plugin index didn't register them; users following the
@@ -36,6 +38,8 @@ export const rules = {
   'no-nested-ternary': noNestedTernary,
   'consistent-function-scoping': consistentFunctionScoping,
   'no-unreadable-iife': noUnreadableIife,
+  'no-redundant-promise-wrap': noRedundantPromiseWrap,
+  'prefer-merged-if': preferMergedIf,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
@@ -50,6 +54,8 @@ export const rules = {
   'maintainability/no-nested-ternary': noNestedTernary,
   'maintainability/consistent-function-scoping': consistentFunctionScoping,
   'maintainability/no-unreadable-iife': noUnreadableIife,
+  'maintainability/no-redundant-promise-wrap': noRedundantPromiseWrap,
+  'maintainability/prefer-merged-if': preferMergedIf,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -88,6 +94,8 @@ export const configs = {
       'maintainability/cognitive-complexity': 'warn',
       'maintainability/identical-functions': 'warn',
       'maintainability/max-parameters': 'warn',
+      'maintainability/no-redundant-promise-wrap': 'warn',
+      'maintainability/prefer-merged-if': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

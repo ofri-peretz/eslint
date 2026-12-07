@@ -1009,6 +1009,16 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "no-redundant-promise-wrap": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "prefer-merged-if": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     }
   },
   "eslint-plugin-mcp-sdk-security": {
@@ -2287,6 +2297,21 @@
       "confidence": "enforcement"
     },
     "no-unthrown-error": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-await-in-promise-combinator": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-single-promise-combinator": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-inline-listener-removal": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"

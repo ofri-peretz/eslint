@@ -58,6 +58,8 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('no-nested-ternary');
     expect(ruleKeys).toContain('consistent-function-scoping');
     expect(ruleKeys).toContain('no-unreadable-iife');
+    expect(ruleKeys).toContain('no-redundant-promise-wrap');
+    expect(ruleKeys).toContain('prefer-merged-if');
 
     // Categorized names
     expect(ruleKeys).toContain('maintainability/cognitive-complexity');
@@ -68,6 +70,8 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-nested-ternary');
     expect(ruleKeys).toContain('maintainability/consistent-function-scoping');
     expect(ruleKeys).toContain('maintainability/no-unreadable-iife');
+    expect(ruleKeys).toContain('maintainability/no-redundant-promise-wrap');
+    expect(ruleKeys).toContain('maintainability/prefer-merged-if');
 
     // Error-handling rules wired 2026-05-09 — implementations + docs both
     // existed but the plugin index didn't register them. Dual-exported
@@ -82,7 +86,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(24); // 12 flat + 12 categorized
+    expect(ruleKeys.length).toBe(28); // 14 flat + 14 categorized
   });
 
   it('should export rules matching plugin.rules', () => {
