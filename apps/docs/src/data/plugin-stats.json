@@ -5,7 +5,7 @@
       "rules": 47,
       "description": "ESLint Node security rules for Node.js — detects command injection, path traversal, SSRF, zip slip, and weak crypto (MD5/SHA-1, ECB, static IV) in fs, child_process, vm, and crypto",
       "category": "security",
-      "version": "6.4.0",
+      "version": "6.4.1",
       "published": true
     },
     {
@@ -21,7 +21,7 @@
       "rules": 36,
       "description": "ESLint security rules for secure coding — detects LDAP, XPath, XXE, GraphQL and template injection, unsafe deserialization, ReDoS, missing authentication, and PII in logs",
       "category": "security",
-      "version": "6.5.10",
+      "version": "6.5.11",
       "published": true
     },
     {
@@ -268,5 +268,5 @@
   "totalRules": 530,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-11-30"
+  "generatedAt": "2026-12-07"
 }

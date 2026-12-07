@@ -1,9 +1,79 @@
 {
-  "releaseCount": 1726,
+  "releaseCount": 1728,
   "packageCount": 68,
-  "entryCount": 3668,
+  "entryCount": 3670,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.5.11",
+      "date": "2026-12-07T00:19:41Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop four false positives reported from real repositories: `no-xpath-injection` on jsonata expressions, `no-hardcoded-credentials` on Supabase anon keys and documented `example` values, and `no-redos-vulnerable-regex` on patterns wrapped in `new RE2(...)`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.5.11`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.4.1",
+      "date": "2026-12-07T00:19:32Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop false positives reported from real repositories: `no-toctou-vulnerability` on exclusive creates (`wx`), and `detect-eval-with-expression` in test files (new `allowInTests` option, default on) and on `new Function` used as a syntax probe.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.4.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.5.11",
+      "date": "2026-12-07T00:18:14Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop four false positives reported from real repositories: `no-xpath-injection` on jsonata expressions, `no-hardcoded-credentials` on Supabase anon keys and documented `example` values, and `no-redos-vulnerable-regex` on patterns wrapped in `new RE2(...)`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.4.1",
+      "date": "2026-12-07T00:18:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Stop false positives reported from real repositories: `no-toctou-vulnerability` on exclusive creates (`wx`), and `detect-eval-with-expression` in test files (new `allowInTests` option, default on) and on `new Function` used as a syntax probe.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-node-security",
       "short": "oxlint-plugin-node-security",
@@ -35220,16 +35290,16 @@
       ]
     },
     {
-      "package": "eslint-plugin-node-security",
-      "short": "eslint-plugin-node-security",
-      "version": "6.4.1",
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.4.0",
       "date": null,
       "isApp": false,
       "isPrivate": false,
       "entries": [
         {
-          "kind": "fix",
-          "title": "Stop false positives reported from real repositories: `no-toctou-vulnerability` on exclusive creates (`wx`), and `detect-eval-with-expression` in test files (new `allowInTests` option, default on) and on `new Function` used as a syntax probe.",
+          "kind": "feature",
+          "title": "`require-guards` reports `unrunnableGuard` when every guard on a route is one NestJS cannot run: a guard factory passed uncalled (`@UseGuards(RoleGuard)`) or a class with no concrete `canActivate` (an abstract token), read in the same file. Before nest 12.5.0 and 11.2.10 such routes served every caller.",
           "pr": null
         }
       ]
@@ -35365,21 +35435,6 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-secure-coding",
-      "short": "eslint-plugin-secure-coding",
-      "version": "6.5.11",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Stop four false positives reported from real repositories: `no-xpath-injection` on jsonata expressions, `no-hardcoded-credentials` on Supabase anon keys and documented `example` values, and `no-redos-vulnerable-regex` on patterns wrapped in `new RE2(...)`.",
           "pr": null
         }
       ]
@@ -35550,21 +35605,16 @@
       ]
     },
     {
-      "package": "oxlint-plugin-node-security",
-      "short": "oxlint-plugin-node-security",
-      "version": "6.4.1",
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.4.0",
       "date": null,
       "isApp": false,
       "isPrivate": false,
       "entries": [
         {
-          "kind": "fix",
-          "title": "Stop false positives reported from real repositories: `no-toctou-vulnerability` on exclusive creates (`wx`), and `detect-eval-with-expression` in test files (new `allowInTests` option, default on) and on `new Function` used as a syntax probe.",
-          "pr": null
-        },
-        {
           "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.4.1`",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.4.0`",
           "pr": null
         }
       ]
@@ -35580,26 +35630,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-secure-coding",
-      "short": "oxlint-plugin-secure-coding",
-      "version": "6.5.11",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Stop four false positives reported from real repositories: `no-xpath-injection` on jsonata expressions, `no-hardcoded-credentials` on Supabase anon keys and documented `example` values, and `no-redos-vulnerable-regex` on patterns wrapped in `new RE2(...)`.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.5.11`",
           "pr": null
         }
       ]
