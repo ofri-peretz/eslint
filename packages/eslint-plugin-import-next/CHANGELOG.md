@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-import-next` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.2.4
+
+### Patch Changes
+
+- **🐛 Fix** — `no-named-export`, `no-relative-packages`, `no-unanchored-ws-origin-check` and `require-ws-message-authorization` now declare oxlint as a supported runtime: each passes all of its own tests on oxlint's JS-plugin API.
+
 ## 4.2.3
 
 ### Patch Changes
