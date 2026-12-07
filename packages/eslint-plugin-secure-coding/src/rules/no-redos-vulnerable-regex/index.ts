@@ -123,6 +123,7 @@ import type {
 } from '../../regex-parser/ast';
 import { analyse } from './analysis/backtracking';
 import { toCharSet } from './analysis/char-classes';
+import { retriesStartQuadratically } from './analysis/start-retry';
 import { walkQuantifiers } from './analysis/walk';
 import {
   asDirectConstruction,
@@ -662,6 +663,43 @@ export const noRedosVulnerableRegex = createRule<RuleOptions, MessageIds>({
                 'Alternatives inside a quantified group match the same input, so every character can be taken by either branch and the engine explores 2^n paths before failing.',
               severity: 'CRITICAL',
               fix: 'Remove the duplicate alternative, or make the branches mutually exclusive',
+            },
+          });
+          return;
+        }
+
+        // Quadratic from retrying the start offset, which the NFA analyser does
+        // not model (a single run, no ambiguity inside one attempt). Timed, not
+        // inferred: `/\/+$/` is 618 ms on 40k slashes. Degree 2 by construction,
+        // so it honours `reportSecondDegreePolynomial`, and the oracle may still
+        // veto it. See analysis/start-retry.ts for the two exact shapes.
+        if (
+          result.reports.length === 0 &&
+          !runtimeBuilt &&
+          reportSecondDegreePolynomial &&
+          retriesStartQuadratically(
+            ast,
+            {
+              ignoreCase: flags.includes('i'),
+              unicode: flags.includes('u'),
+              unicodeSets: flags.includes('v'),
+              dotAll: flags.includes('s'),
+              multiline: flags.includes('m'),
+            },
+            flags.includes('y'),
+          )
+        ) {
+          if (!confirmsRedos(pattern, flags)) return;
+          context.report({
+            node,
+            messageId: 'redosVulnerable',
+            data: {
+              vulnerabilityName:
+                'Start-position retry (polynomial backtracking)',
+              description:
+                'The pattern is not anchored, so it is attempted at every offset, and a long run of the same characters is re-scanned from each one before it fails. Cost grows with the square of the run on crafted input.',
+              severity: 'HIGH',
+              fix: 'Anchor the start, or strip the run with a loop or `trimEnd`-style scan instead of a regex',
             },
           });
           return;
