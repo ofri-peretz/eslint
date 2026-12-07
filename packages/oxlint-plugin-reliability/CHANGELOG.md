@@ -5,6 +5,16 @@ All notable changes to `oxlint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.2.0
+
+### Minor Changes
+
+- **✨ Feature** — five rules for one-character slips that still parse, all in `recommended`: `no-identical-operands` (`a.x === a.x`, `a && a`), `no-combined-case-values` (`case a, b:`), `no-transposed-assignment-operator` (`x =+ y`), `no-overwritten-increment` (`x = x++`) and `no-unthrown-error` (`new FooError()` never thrown). They match sonarjs/no-identical-expressions, comma-or-logical-or-case, non-existent-operator, no-useless-increment and no-unthrown-error, and unicorn/no-duplicate-logical-operands.
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-reliability@5.2.0`
+
 ## 5.1.1
 
 ### Patch Changes
