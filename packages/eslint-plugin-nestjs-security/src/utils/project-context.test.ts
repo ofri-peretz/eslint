@@ -587,6 +587,174 @@ describe('scanProject — traversal', () => {
   });
 });
 
+describe('scanProject — decorator metadata', () => {
+  const scripts = (map: Record<string, string>): string =>
+    JSON.stringify({ name: 'fixture', scripts: map });
+  const metadata = (files: Record<string, string>): string =>
+    scanProject(makeProject(files)).emitsDecoratorMetadata;
+
+  it('is no under tsc when tsconfig.json leaves the flag off', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'nest build' }),
+        'tsconfig.json':
+          '{ "compilerOptions": { "experimentalDecorators": true } }',
+      }),
+    ).toBe('no');
+  });
+
+  it('is no under tsc when tsconfig.json sets the flag false', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'tsc -p .' }),
+        'tsconfig.json':
+          '{ "compilerOptions": { "emitDecoratorMetadata": false } }',
+      }),
+    ).toBe('no');
+  });
+
+  it('is yes under tsc when tsconfig.json sets the flag', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'nest build' }),
+        'tsconfig.json':
+          '{ "compilerOptions": { "emitDecoratorMetadata": true } }',
+      }),
+    ).toBe('yes');
+  });
+
+  it('reads tsconfig.build.json over tsconfig.json when present', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'nest build' }),
+        'tsconfig.json':
+          '{ "compilerOptions": { "emitDecoratorMetadata": true } }',
+        'tsconfig.build.json':
+          '{ "compilerOptions": { "emitDecoratorMetadata": false } }',
+      }),
+    ).toBe('no');
+  });
+
+  it('does not take a commented-out flag for the setting', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'tsc' }),
+        'tsconfig.json':
+          '{ "compilerOptions": {\n // "emitDecoratorMetadata": true\n } }',
+      }),
+    ).toBe('no');
+  });
+
+  it('is unknown when the flag may come from an extended file', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'tsc' }),
+        'tsconfig.json':
+          '{ "extends": "@tsconfig/node20", "compilerOptions": {} }',
+      }),
+    ).toBe('unknown');
+  });
+
+  it('is yes when the file that extends sets the flag itself', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'tsc' }),
+        'tsconfig.json':
+          '{ "extends": "./base.json", "compilerOptions": { "emitDecoratorMetadata": true } }',
+      }),
+    ).toBe('yes');
+  });
+
+  it('is unknown under tsc with no readable tsconfig.json', () => {
+    expect(metadata({ 'package.json': scripts({ build: 'tsc' }) })).toBe(
+      'unknown',
+    );
+  });
+
+  it('is no when tsx or esbuild runs the code, whatever tsconfig says', () => {
+    const tsconfig = '{ "compilerOptions": { "emitDecoratorMetadata": true } }';
+    expect(
+      metadata({
+        'package.json': scripts({ start: 'tsx src/main.ts' }),
+        'tsconfig.json': tsconfig,
+      }),
+    ).toBe('no');
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'esbuild src/main.ts --bundle' }),
+        'tsconfig.json': tsconfig,
+      }),
+    ).toBe('no');
+  });
+
+  it('reads .swcrc when SWC builds the code', () => {
+    const swcrc = (value: boolean): string =>
+      `{ "jsc": { "transform": { "decoratorMetadata": ${value} } } }`;
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'swc src -d dist' }),
+        '.swcrc': swcrc(true),
+      }),
+    ).toBe('yes');
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'nest build -b swc' }),
+        '.swcrc': swcrc(false),
+      }),
+    ).toBe('no');
+  });
+
+  it('is unknown under SWC when .swcrc does not set the flag', () => {
+    expect(
+      metadata({ 'package.json': scripts({ build: 'nest build -b swc' }) }),
+    ).toBe('unknown');
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'nest build' }),
+        'nest-cli.json': '{ "compilerOptions": { "builder": "swc" } }',
+        'tsconfig.json': '{ "compilerOptions": {} }',
+      }),
+    ).toBe('unknown');
+  });
+
+  it('is unknown when several tools run the code', () => {
+    expect(
+      metadata({
+        'package.json': scripts({ build: 'tsc', dev: 'tsx watch src/main.ts' }),
+        'tsconfig.json': '{ "compilerOptions": {} }',
+      }),
+    ).toBe('unknown');
+  });
+
+  it('does not count a type-check-only tsc as the tool that runs the code', () => {
+    expect(
+      metadata({
+        'package.json': scripts({
+          start: 'tsx src/main.ts',
+          typecheck: 'tsc --noEmit',
+        }),
+      }),
+    ).toBe('no');
+  });
+
+  it('is unknown with no recognised tool or an unreadable manifest', () => {
+    expect(metadata({ 'package.json': scripts({ build: 'webpack' }) })).toBe(
+      'unknown',
+    );
+    expect(metadata({ 'package.json': '{ not json' })).toBe('unknown');
+    expect(
+      metadata({ 'package.json': '{"name":"fixture","scripts":null}' }),
+    ).toBe('unknown');
+  });
+
+  it('is unknown for a synthetic filename', () => {
+    expect(
+      getProjectContext({ filename: '/virtual.ts', cwd: '/' })
+        .emitsDecoratorMetadata,
+    ).toBe('unknown');
+  });
+});
+
 describe('findProjectRoot', () => {
   it('walks up to the nearest package.json', () => {
     const root = makeProject({ 'src/modules/user/user.module.ts': '' });
