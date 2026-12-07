@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-react-features` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.4.8
+
+### Patch Changes
+
+- **✨ Feature** — five rules for copy-paste slips and accidental thenables, all in `recommended`: `no-all-identical-branches` (every branch of an if/else, switch or ternary runs the same code), `no-duplicate-branch-body` (two branches share one multi-statement body), `no-overwritten-element` (`a[i] = x; a[i] = y;`), `no-label-in-switch` (`case 1: … two: …`, a dropped `case`) and `no-then-property` (an object, class or module defining `then`). They match sonarjs/no-all-duplicated-branches, no-duplicated-branches, no-element-overwrite and no-case-label-in-switch, and unicorn/no-duplicate-if-branches and no-thenable.
+
+  The new rules found three copy-paste branches in our own source, now merged with no behaviour change: the consent check in browser-security `no-tracking-without-consent`, a ternary whose three arms read the same body in react-features `no-unnecessary-rerenders`, and a duplicated push in the secure-coding regex parser.
+
 ## 2.4.7
 
 ### Patch Changes
