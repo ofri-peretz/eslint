@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1730,
+  "releaseCount": 1736,
   "packageCount": 68,
-  "entryCount": 3672,
+  "entryCount": 3679,
   "oldestYear": 2024,
   "releases": [
     {
@@ -35222,6 +35222,21 @@
     {
       "package": "eslint-plugin-jwt-security",
       "short": "eslint-plugin-jwt-security",
+      "version": "4.1.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-weak-secret` reports `allowShortSecret: true` of `@nestjs/authentication` 0.1.7 (on `JwtSigner`, `JwtVerifier`, `JwtBearerProvider`, a `super()` of a `JwtBearerProvider` subclass, and the `accessToken` of `AuthenticationModule.forRoot()`), naming the key's length when it is a literal. The new option `allowNestAuthShortSecret` turns it off for a secret other services already share.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-jwt-security",
+      "short": "eslint-plugin-jwt-security",
       "version": "2.2.9",
       "date": null,
       "isApp": false,
@@ -35485,6 +35500,36 @@
       ]
     },
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.2.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five rules for one-character slips that still parse, all in `recommended`: `no-identical-operands` (`a.x === a.x`, `a && a`), `no-combined-case-values` (`case a, b:`), `no-transposed-assignment-operator` (`x =+ y`), `no-overwritten-increment` (`x = x++`) and `no-unthrown-error` (`new FooError()` never thrown). They match sonarjs/no-identical-expressions, comma-or-logical-or-case, non-existent-operator, no-useless-increment and no-unthrown-error, and unicorn/no-duplicate-logical-operands.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.5.13",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "The vendored regex parser no longer checks `!this._unicodeMode` twice in one condition. The duplicate came in when regexpp's `strict` flag was folded into unicode mode. Behaviour is unchanged.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -35635,6 +35680,21 @@
       ]
     },
     {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.1.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.1.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-modernization",
       "short": "oxlint-plugin-modernization",
       "version": "4.0.3",
@@ -35660,6 +35720,41 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.2.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five rules for one-character slips that still parse, all in `recommended`: `no-identical-operands` (`a.x === a.x`, `a && a`), `no-combined-case-values` (`case a, b:`), `no-transposed-assignment-operator` (`x =+ y`), `no-overwritten-increment` (`x = x++`) and `no-unthrown-error` (`new FooError()` never thrown). They match sonarjs/no-identical-expressions, comma-or-logical-or-case, non-existent-operator, no-useless-increment and no-unthrown-error, and unicorn/no-duplicate-logical-operands.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.2.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.5.13",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.5.13`",
           "pr": null
         }
       ]
