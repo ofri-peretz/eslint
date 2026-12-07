@@ -5,6 +5,21 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.1.0",
+      "date": "2026-12-07T04:57:22Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.1.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
       "version": "5.2.0",
@@ -35710,21 +35725,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-import-next@4.1.2`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-jwt-security",
-      "short": "oxlint-plugin-jwt-security",
-      "version": "4.1.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.1.0`",
           "pr": null
         }
       ]
