@@ -18,7 +18,9 @@ rule PR moves a row of `gap-list.md` to `covered` and re-records
 baseline in step with the MAP, and the weekly `quality-parity.yml` run catches
 drops. Rules ship 3–5 per PR in the order below.
 
-**Rejected:** vendoring the competitors' test files into each rule's own tests.
+## Rejected alternatives
+
+Vendoring the competitors' test files into each rule's own tests.
 SonarJS is LGPL-3.0, and a copy drifts from the pinned release. The harness
 fetches them at the pin and keeps only counts.
 
