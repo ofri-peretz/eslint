@@ -13,13 +13,13 @@ const ruleTester = new RuleTester({
 });
 
 /**
- * Compute the expected relative path from the RuleTester's default filename
- * to the given absolute import path. RuleTester defaults to a file in the
- * current working directory, so we derive the relative path from cwd.
+ * The fix is relative to the linted file, so the invalid cases name that file
+ * explicitly: an engine's default filename depends on its own cwd.
  */
+const FILE = path.join(process.cwd(), 'file.ts');
+
 function rel(absoluteImport: string): string {
-  const currentDir = process.cwd();
-  let relativePath = path.relative(currentDir, absoluteImport);
+  let relativePath = path.relative(path.dirname(FILE), absoluteImport);
   if (!relativePath.startsWith('.')) {
     relativePath = './' + relativePath;
   }
@@ -85,11 +85,13 @@ ruleTester.run('no-absolute-path', noAbsolutePath, {
       code: `import foo from '/absolute/path/to/foo';`,
       errors: [{ messageId: 'absolutePath' }],
       output: `import foo from '${rel('/absolute/path/to/foo')}';`,
+      filename: FILE,
     },
     {
       code: `import { bar } from '/usr/local/lib/bar';`,
       errors: [{ messageId: 'absolutePath' }],
       output: `import { bar } from '${rel('/usr/local/lib/bar')}';`,
+      filename: FILE,
     },
 
     // Dynamic import with absolute path
@@ -97,6 +99,7 @@ ruleTester.run('no-absolute-path', noAbsolutePath, {
       code: `const module = await import('/absolute/module');`,
       errors: [{ messageId: 'absolutePath' }],
       output: `const module = await import('${rel('/absolute/module')}');`,
+      filename: FILE,
     },
 
     // CommonJS require with absolute path
@@ -104,6 +107,7 @@ ruleTester.run('no-absolute-path', noAbsolutePath, {
       code: `const foo = require('/absolute/path/to/foo');`,
       errors: [{ messageId: 'absolutePath' }],
       output: `const foo = require('${rel('/absolute/path/to/foo')}');`,
+      filename: FILE,
     },
 
     // AMD when enabled: the modules are the dependency array's elements
@@ -113,6 +117,7 @@ ruleTester.run('no-absolute-path', noAbsolutePath, {
       options: [{ amd: true }],
       errors: [{ messageId: 'absolutePath' }],
       output: `define(['${rel('/absolute/path')}'], function() {});`,
+      filename: FILE,
     },
     {
       name: 'amd: an absolute path in the require() dependency array',
@@ -120,30 +125,35 @@ ruleTester.run('no-absolute-path', noAbsolutePath, {
       options: [{ amd: true }],
       errors: [{ messageId: 'absolutePath' }],
       output: `require(['${rel('/absolute/path')}'], function() {});`,
+      filename: FILE,
     },
     {
       name: 'an absolute path re-exported with export ... from',
       code: `export { foo } from '/absolute/foo';`,
       errors: [{ messageId: 'absolutePath' }],
       output: `export { foo } from '${rel('/absolute/foo')}';`,
+      filename: FILE,
     },
     {
       name: 'an absolute path re-exported with export * from',
       code: `export * from '/absolute/foo';`,
       errors: [{ messageId: 'absolutePath' }],
       output: `export * from '${rel('/absolute/foo')}';`,
+      filename: FILE,
     },
     {
       name: 'an absolute path in a static template literal',
       code: 'const foo = require(`/absolute/foo`);',
       errors: [{ messageId: 'absolutePath' }],
       output: `const foo = require('${rel('/absolute/foo')}');`,
+      filename: FILE,
     },
     {
       name: 'an absolute path in a TS import-equals require',
       code: `import foo = require('/absolute/foo');`,
       errors: [{ messageId: 'absolutePath' }],
       output: `import foo = require('${rel('/absolute/foo')}');`,
+      filename: FILE,
     },
   ],
 });
