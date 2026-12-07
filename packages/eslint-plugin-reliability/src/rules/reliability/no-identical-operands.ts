@@ -1,0 +1,201 @@
+/**
+ * Copyright (c) 2026 Ofri Peretz
+ * Licensed under the MIT License. Use of this source code is governed by the
+ * MIT license that can be found in the LICENSE file.
+ */
+
+/**
+ * ESLint Rule: no-identical-operands
+ * The same operand on both sides of an operator: `a.x === a.x`, `y - y`,
+ * `isReady && isReady`, `a || b || a`. The result is a constant, so the
+ * comparison or condition decides nothing. Almost always one side was meant
+ * to name something else (`a.x === b.x`), a copy-paste slip that AI-written
+ * code repeats often.
+ *
+ * Reported:
+ * - a binary `==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `-`, `/`, `%`,
+ *   `^`, `&`, `|`, `instanceof` or `in` with token-identical operands;
+ * - an operand of a `&&`, `||` or `??` chain that repeats an earlier operand
+ *   of the same chain.
+ *
+ * Not reported:
+ * - `+`, `*`, `**`, `<<`, `>>`, `>>>`: `x + x`, `x * x` and `1 << 1` are
+ *   meaningful;
+ * - `x !== x` and `x != x` on a plain identifier, the NaN test;
+ * - operands containing a call, `new`, `++`/`--`, an assignment, `await` or
+ *   `yield`: two evaluations can differ (`Math.random() === Math.random()`).
+ */
+import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
+import {
+  AST_NODE_TYPES,
+  createRule,
+  formatLLMMessage,
+  MessageIcons,
+} from '@interlace/eslint-devkit';
+
+type MessageIds = 'identicalOperands' | 'duplicateOperand';
+type RuleOptions = [];
+
+const CHECKED = new Set([
+  '==',
+  '===',
+  '!=',
+  '!==',
+  '<',
+  '<=',
+  '>',
+  '>=',
+  '-',
+  '/',
+  '%',
+  '^',
+  '&',
+  '|',
+  'instanceof',
+  'in',
+]);
+
+const IMPURE = new Set<string>([
+  AST_NODE_TYPES.CallExpression,
+  AST_NODE_TYPES.NewExpression,
+  AST_NODE_TYPES.UpdateExpression,
+  AST_NODE_TYPES.AssignmentExpression,
+  AST_NODE_TYPES.AwaitExpression,
+  AST_NODE_TYPES.YieldExpression,
+  AST_NODE_TYPES.TaggedTemplateExpression,
+  AST_NODE_TYPES.ImportExpression,
+]);
+
+function isPure(node: TSESTree.Node): boolean {
+  if (IMPURE.has(node.type)) return false;
+  // Functions and classes produce a fresh value each time: `() => 1 === () => 1` is false.
+  if (
+    node.type === AST_NODE_TYPES.ArrowFunctionExpression ||
+    node.type === AST_NODE_TYPES.FunctionExpression ||
+    node.type === AST_NODE_TYPES.ClassExpression ||
+    node.type === AST_NODE_TYPES.ObjectExpression ||
+    node.type === AST_NODE_TYPES.ArrayExpression
+  ) {
+    return false;
+  }
+  for (const [key, value] of Object.entries(node)) {
+    if (key === 'parent' || key === 'loc' || key === 'range') continue;
+    const children = Array.isArray(value) ? value : [value];
+    for (const child of children) {
+      if (
+        child &&
+        typeof child === 'object' &&
+        typeof child.type === 'string'
+      ) {
+        if (!isPure(child as TSESTree.Node)) return false;
+      }
+    }
+  }
+  return true;
+}
+
+export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
+  name: 'no-identical-operands',
+  meta: {
+    interop: {
+      runtimes: ['eslint', 'oxlint'],
+    },
+    type: 'problem',
+    docs: {
+      url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-identical-operands.md',
+      description:
+        'Disallow the same operand on both sides of an operator, or twice in a logical chain',
+    },
+    messages: {
+      identicalOperands: formatLLMMessage({
+        icon: MessageIcons.WARNING,
+        issueName: 'Identical operands',
+        description:
+          'Both sides of `{{op}}` are `{{text}}`; the result is a constant',
+        severity: 'HIGH',
+        fix: 'Change one side to the value you meant to compare against',
+        documentationLink:
+          'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-identical-operands.md',
+      }),
+      duplicateOperand: formatLLMMessage({
+        icon: MessageIcons.WARNING,
+        issueName: 'Duplicate logical operand',
+        description:
+          '`{{text}}` appears twice in this `{{op}}` chain; the second one adds nothing',
+        severity: 'MEDIUM',
+        fix: 'Remove the repeat, or change it to the condition you meant',
+        documentationLink:
+          'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-identical-operands.md',
+      }),
+    },
+    schema: [],
+  },
+  defaultOptions: [],
+
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    const key = (node: TSESTree.Node) =>
+      context.sourceCode
+        .getTokens(node)
+        .map((t) => t.value)
+        .join(' ');
+
+    function flatten(
+      node: TSESTree.Expression,
+      operator: string,
+      out: TSESTree.Expression[],
+    ) {
+      if (
+        node.type === AST_NODE_TYPES.LogicalExpression &&
+        node.operator === operator
+      ) {
+        flatten(node.left, operator, out);
+        flatten(node.right, operator, out);
+      } else {
+        out.push(node);
+      }
+    }
+
+    return {
+      BinaryExpression(node: TSESTree.BinaryExpression) {
+        if (!CHECKED.has(node.operator)) return;
+        if (node.left.type === AST_NODE_TYPES.PrivateIdentifier) return;
+        if (
+          (node.operator === '!==' || node.operator === '!=') &&
+          node.left.type === AST_NODE_TYPES.Identifier
+        ) {
+          return;
+        }
+        const text = key(node.left);
+        if (text !== key(node.right) || !isPure(node.left)) return;
+        context.report({
+          node,
+          messageId: 'identicalOperands',
+          data: { op: node.operator, text },
+        });
+      },
+      LogicalExpression(node: TSESTree.LogicalExpression) {
+        const parent = node.parent;
+        if (
+          parent.type === AST_NODE_TYPES.LogicalExpression &&
+          parent.operator === node.operator
+        ) {
+          return; // handled from the top of the chain
+        }
+        const operands: TSESTree.Expression[] = [];
+        flatten(node, node.operator, operands);
+        const seen = new Set<string>();
+        for (const operand of operands) {
+          const text = key(operand);
+          if (seen.has(text) && isPure(operand)) {
+            context.report({
+              node: operand,
+              messageId: 'duplicateOperand',
+              data: { op: node.operator, text },
+            });
+          }
+          seen.add(text);
+        }
+      },
+    };
+  },
+});

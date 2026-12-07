@@ -104,7 +104,8 @@ Ranked by: does it catch a real bug (a typo, a copy-paste slip, a promise misuse
 that AI-written code makes often), is it in the competitor's recommended set, and
 does it fit one of our quality plugins. Equivalents across the two plugins ship as
 one rule. Our names say what the rule catches; they do not copy the
-competitor's name, and `interop.nativeEquivalent` records the match.
+competitor's name, and the MAP in `scripts/quality-rule-gap.mts` records the match
+(`interop.nativeEquivalent` is for oxlint built-ins only).
 
 |   # | Rule (ours)                         | Matches                                                                 | Plugin          | Why                                                                     |
 | --: | ----------------------------------- | ----------------------------------------------------------------------- | --------------- | ----------------------------------------------------------------------- |

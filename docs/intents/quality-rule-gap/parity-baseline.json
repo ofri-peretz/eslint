@@ -420,10 +420,12 @@
       "skipped": {}
     },
     "unicorn/no-duplicate-logical-operands": {
-      "ours": "",
-      "total": 62,
+      "ours": "reliability/no-identical-operands",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 62
+      }
     },
     "unicorn/no-duplicate-loops": {
       "ours": "",
@@ -2402,9 +2404,9 @@
       }
     },
     "sonarjs/no-identical-expressions": {
-      "ours": "",
+      "ours": "reliability/no-identical-operands",
       "total": 35,
-      "passed": 0,
+      "passed": 18,
       "skipped": {}
     },
     "sonarjs/no-nested-switch": {
@@ -2484,9 +2486,9 @@
       "skipped": {}
     },
     "sonarjs/no-useless-increment": {
-      "ours": "",
+      "ours": "reliability/no-overwritten-increment",
       "total": 9,
-      "passed": 0,
+      "passed": 6,
       "skipped": {}
     },
     "sonarjs/no-undefined-assignment": {
@@ -2566,9 +2568,9 @@
       "skipped": {}
     },
     "sonarjs/non-existent-operator": {
-      "ours": "",
+      "ours": "reliability/no-transposed-assignment-operator",
       "total": 6,
-      "passed": 0,
+      "passed": 1,
       "skipped": {}
     },
     "sonarjs/post-message": {
@@ -2618,9 +2620,9 @@
       }
     },
     "sonarjs/comma-or-logical-or-case": {
-      "ours": "",
+      "ours": "reliability/no-combined-case-values",
       "total": 6,
-      "passed": 0,
+      "passed": 3,
       "skipped": {}
     },
     "sonarjs/no-redundant-jump": {
@@ -2668,9 +2670,9 @@
       "skipped": {}
     },
     "sonarjs/no-unthrown-error": {
-      "ours": "",
+      "ours": "reliability/no-unthrown-error",
       "total": 10,
-      "passed": 0,
+      "passed": 4,
       "skipped": {}
     },
     "sonarjs/no-unused-collection": {
