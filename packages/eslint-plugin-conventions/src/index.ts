@@ -23,6 +23,8 @@ import { utmTaxonomy } from './rules/conventions/utm-taxonomy';
 import { noRawCrossPropertyHref } from './rules/conventions/no-raw-cross-property-href';
 import { analyticsEventNaming } from './rules/conventions/analytics-event-naming';
 import { noMagicNumbers } from './rules/conventions/no-magic-numbers';
+import { noBlanketEslintDisable } from './rules/conventions/no-blanket-eslint-disable';
+import { noEmptyFile } from './rules/conventions/no-empty-file';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -45,6 +47,8 @@ export const rules = {
   'no-raw-cross-property-href': noRawCrossPropertyHref,
   'analytics-event-naming': analyticsEventNaming,
   'no-magic-numbers': noMagicNumbers,
+  'no-blanket-eslint-disable': noBlanketEslintDisable,
+  'no-empty-file': noEmptyFile,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,
@@ -97,6 +101,8 @@ export const configs = {
       'conventions/utm-taxonomy': 'error',
       'conventions/no-raw-cross-property-href': 'error',
       'conventions/analytics-event-naming': 'error',
+      'conventions/no-blanket-eslint-disable': 'warn',
+      'conventions/no-empty-file': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 

@@ -16,6 +16,9 @@ import { noLonelyIf } from './rules/maintainability/no-lonely-if';
 import { noNestedTernary } from './rules/maintainability/no-nested-ternary';
 import { consistentFunctionScoping } from './rules/maintainability/consistent-function-scoping';
 import { noUnreadableIife } from './rules/maintainability/no-unreadable-iife';
+import { preferDirectBooleanReturn } from './rules/maintainability/prefer-direct-boolean-return';
+import { noRedundantJump } from './rules/maintainability/no-redundant-jump';
+import { noNegatedComparison } from './rules/maintainability/no-negated-comparison';
 
 // Error-handling rules (wired 2026-05-09 — implementations + docs both
 // existed but the plugin index didn't register them; users following the
@@ -36,6 +39,9 @@ export const rules = {
   'no-nested-ternary': noNestedTernary,
   'consistent-function-scoping': consistentFunctionScoping,
   'no-unreadable-iife': noUnreadableIife,
+  'prefer-direct-boolean-return': preferDirectBooleanReturn,
+  'no-redundant-jump': noRedundantJump,
+  'no-negated-comparison': noNegatedComparison,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
@@ -50,6 +56,9 @@ export const rules = {
   'maintainability/no-nested-ternary': noNestedTernary,
   'maintainability/consistent-function-scoping': consistentFunctionScoping,
   'maintainability/no-unreadable-iife': noUnreadableIife,
+  'maintainability/prefer-direct-boolean-return': preferDirectBooleanReturn,
+  'maintainability/no-redundant-jump': noRedundantJump,
+  'maintainability/no-negated-comparison': noNegatedComparison,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -66,7 +75,6 @@ export const rules = {
  */
 withCanonicalDocsUrls('plugin-maintainability', rules);
 
-
 export const plugin = {
   meta: {
     // Unscoped, matching package.json `name` and every other plugin in the
@@ -82,12 +90,15 @@ export const plugin = {
 export const configs = {
   recommended: {
     plugins: {
-      'maintainability': plugin,
+      maintainability: plugin,
     },
     rules: {
       'maintainability/cognitive-complexity': 'warn',
       'maintainability/identical-functions': 'warn',
       'maintainability/max-parameters': 'warn',
+      'maintainability/prefer-direct-boolean-return': 'warn',
+      'maintainability/no-redundant-jump': 'warn',
+      'maintainability/no-negated-comparison': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

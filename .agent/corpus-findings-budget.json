@@ -54,7 +54,10 @@
     "secure-coding/no-sensitive-data-exposure": 2,
     "secure-coding/no-unlimited-resource-allocation": 1,
     "reliability/no-then-property": 1,
-    "reliability/no-duplicate-branch-body": 1
+    "reliability/no-duplicate-branch-body": 1,
+    "maintainability/prefer-direct-boolean-return": 28,
+    "maintainability/no-redundant-jump": 5,
+    "conventions/no-blanket-eslint-disable": 2
   },
   "triage": {
     "browser-security/no-eval": "okta-signin-widget scripts/buildtools/commands/generate-phone-codes.js: axios.get(METADATA_URI).then(({data}) => { ... eval(data) }). Evaluating a payload fetched over the network — the strongest true positive in this batch. A build script, so it is their risk to accept, but the rule is exactly right.",
@@ -119,7 +122,10 @@
     "express-security/require-express-body-parser-limits": "0 -> 3, a deliberate INCREASE from the policy change in #1690: a body parser (json, urlencoded, raw, text) that sets no `limit` is now reported, and any explicit limit is trusted whatever its value. The 3 findings are parsers with no limit in Express sample apps and examples in the pinned corpus (measured on #1684, which carried the same change). Each runs on Express's documented 100kb default, a sound ceiling but invisible at the call site, which is exactly what the new contract reports. In contract; budgeted because sample code is the target's call, not ours.",
     "reliability/no-identical-operands": "2. New rule, both true positives. okta-signin-widget SchemaProperty.js:354 `resp.settings.masterOverride && resp.settings.masterOverride` (a duplicated guard). redis/ioredis docs/assets/main.js:2, lunr tokenizer `e==null||e==null` (the same duplicate the typedoc bundle ships). Budgeted: the code belongs to the targets, not to us.",
     "reliability/no-then-property": "okta-auth-js lib/core/AuthStateManager.ts: a class with `then(...args) { return this.#promise.then(...args) }` — a deliberate thenable, which is exactly what the rule reports; the docs' When Not To Use It covers it. The 15 Joi `when({ is | not, then, otherwise })` hits in express-openid-connect lib/config.js were false positives and are fixed in the rule: an object with a condition key beside `then` is a schema node, not a thenable.",
-    "reliability/no-duplicate-branch-body": "okta-signin-widget src/v2/view-builder/utils/ChallengeViewUtil.js: `case 'granted':` and `default:` run the same two calls (updateChromeLNATitle + addLoopbackView). Correct finding: the two cases can be merged, or one of them was meant to differ."
+    "reliability/no-duplicate-branch-body": "okta-signin-widget src/v2/view-builder/utils/ChallengeViewUtil.js: `case 'granted':` and `default:` run the same two calls (updateChromeLNATitle + addLoopbackView). Correct finding: the two cases can be merged, or one of them was meant to differ.",
+    "maintainability/prefer-direct-boolean-return": "28, new rule (warn level). Sampled n=8 of 28, stratified across all 5 repos that report it (2 each from Shopify/cli, okta-auth-js and okta-signin-widget, the single finding in express-openid-connect and in paypal-checkout-components), all 8 true positives; the other 20 match the same syntactic shape and were not read one by one: an if whose branch returns a boolean literal followed by a return of the opposite literal. Sampled: Shopify/cli config-file-naming.ts:38 `if (regex.test(configName)) { return true } return false`, log-request-line.ts:50; okta-auth-js Remediator.ts:101, Transaction.ts:75; okta-signin-widget find-internal-packages.js:107, formUtils.ts:553; express-openid-connect requiresAuth.js:74; paypal security.js:20. Budgeted: the code belongs to the targets.",
+    "maintainability/no-redundant-jump": "5, new rule, census: all 5 read, all true positives. Shopify/cli select-app.ts:65 and hot-reload/server.ts:274, a `continue` that is the last statement of the loop body; okta-signin-widget SubSchema.js:19 (`class: function() { return; }`), SecurityBeacon.js:43 and OktaSignIn.ts:158, a bare `return;` as the last statement of a function. Budgeted: the code belongs to the targets.",
+    "conventions/no-blanket-eslint-disable": "2, new rule, census: both read, both true positives. okta-signin-widget src/v3/src/global.d.ts:13 `/* eslint-disable */` and src/v3/src/util/formUtils.ts:61 `// eslint-disable-next-line`, each naming no rule. Budgeted: the code belongs to the target."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,

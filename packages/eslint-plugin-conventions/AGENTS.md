@@ -29,12 +29,12 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 6     | 3      | 3        |
+| `recommended` | 8     | 3      | 5        |
 | `guidance`    | 5     | 0      | 5        |
 
 ### `recommended`
 
-6 rules:
+8 rules:
 
 - `no-commented-code` (warn): Detects commented-out code blocks.
 - `expiring-todo-comments` (warn): Add expiration conditions to TODO comments to prevent forgotten tasks.
@@ -42,6 +42,8 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `utm-taxonomy` (error): Validate utm_source and utm_medium values against the fixed taxonomy in UTM_PHILOSOPHY.md.
 - `no-raw-cross-property-href` (error): Forbid hand-written cross-property hrefs; use buildUtmHref() from lib/utm.ts.
 - `analytics-event-naming` (error): Analytics event names (track/capture) must follow ANALYTICS_PHILOSOPHY.md principle 4: lowercase snake_case, category:object_action, fixed verb list.
+- `no-blanket-eslint-disable` (warn): Disallow eslint-disable comments that name no rule.
+- `no-empty-file` (warn): Disallow source files that contain no code.
 
 ### `guidance`
 
