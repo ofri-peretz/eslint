@@ -5,6 +5,66 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.4.0",
+      "date": "2026-12-07T08:10:30Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.4.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.1.0",
+      "date": "2026-12-07T08:10:04Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.1.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.1.0",
+      "date": "2026-12-07T08:08:06Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add five rules from the quality gap, each in `recommended` at `warn`:",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.4.0",
+      "date": "2026-12-07T08:08:00Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add five rules from the quality gap, each in `recommended` at `warn`:",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
       "version": "5.3.0",
@@ -35320,21 +35380,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-conventions",
-      "short": "eslint-plugin-conventions",
-      "version": "7.4.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add five rules from the quality gap, each in `recommended` at `warn`:",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -35570,21 +35615,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-maintainability",
-      "short": "eslint-plugin-maintainability",
-      "version": "4.1.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add five rules from the quality gap, each in `recommended` at `warn`:",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
       "version": "4.0.3",
@@ -35755,21 +35785,6 @@
       ]
     },
     {
-      "package": "oxlint-plugin-conventions",
-      "short": "oxlint-plugin-conventions",
-      "version": "7.4.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.4.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "oxlint-plugin-grpc-security",
       "short": "oxlint-plugin-grpc-security",
       "version": "0.5.0",
@@ -35895,21 +35910,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-import-next@4.1.2`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-maintainability",
-      "short": "oxlint-plugin-maintainability",
-      "version": "4.1.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.1.0`",
           "pr": null
         }
       ]
