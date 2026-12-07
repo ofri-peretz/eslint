@@ -85,7 +85,17 @@ export interface NestProjectContext {
    * 20 of 94 corpus1 findings were RealWorld routes that authenticate this way.
    */
   authMiddlewareTargets: ReadonlySet<string>;
+  /**
+   * Whether the build that runs the code emits `design:paramtypes`. Without it
+   * a `ValidationPipe` with no `expectedType` returns every value unchanged
+   * (nest v12.5.0, `warnOnMissingParamtypes`). `no` only when one recognised
+   * tool runs the code and its own setting is readable; anything else is
+   * `unknown`, which a rule must treat as "do not report".
+   */
+  emitsDecoratorMetadata: DecoratorMetadata;
 }
+
+export type DecoratorMetadata = 'yes' | 'no' | 'unknown';
 
 /** DI tokens worth recording. */
 const GLOBAL_PROVIDER_TOKENS = [
@@ -492,6 +502,81 @@ function manifestDeclaresAuth(root: string): boolean {
   return AUTH_DEPENDENCY.test(manifest);
 }
 
+/** A tool that runs TypeScript, by what it does to decorator metadata. */
+type Builder = 'tsc' | 'swc' | 'none';
+
+/** Script words naming each builder. `-b swc` is the Nest CLI's SWC flag. */
+const BUILDER_WORDS: ReadonlyArray<readonly [Builder, RegExp]> = [
+  ['swc', /(?:^|[\s/])swc\b|(?:-b|--builder)[\s=]+swc\b/],
+  ['tsc', /(?:^|[\s/])(?:nest|tsc|ts-node)\b/],
+  ['none', /(?:^|[\s/])(?:tsx|esbuild)\b/],
+];
+
+/** The builders the `package.json` scripts run; null when unreadable. */
+function scriptBuilders(root: string): Set<Builder> | null {
+  let scripts: unknown;
+  try {
+    scripts = JSON.parse(
+      readFileSync(joinPath(root, 'package.json')) ?? '',
+    ).scripts;
+  } catch {
+    return null;
+  }
+  if (typeof scripts !== 'object' || scripts === null) return null;
+  const found = new Set<Builder>();
+  for (const command of Object.values(scripts)) {
+    // `tsc --noEmit` type-checks; it does not produce what runs.
+    if (typeof command !== 'string' || command.includes('--noEmit')) continue;
+    // `nest build -b swc` names both; the flag decides.
+    const swc = BUILDER_WORDS[0][1].test(command);
+    for (const [builder, words] of BUILDER_WORDS) {
+      if (words.test(command) && !(swc && builder === 'tsc')) {
+        found.add(builder);
+      }
+    }
+  }
+  const nestCli = readFileSync(joinPath(root, 'nest-cli.json'));
+  if (nestCli && /"builder"\s*:\s*(?:\{[^}]*)?"swc"/.test(nestCli)) {
+    found.delete('tsc');
+    found.add('swc');
+  }
+  return found;
+}
+
+/** `"key": true|false` in a JSON(C) file's own text; null when not set. */
+function ownFlag(text: string, key: string): boolean | null {
+  const match = new RegExp(`"${key}"\\s*:\\s*(true|false)`).exec(text);
+  return match === null ? null : match[1] === 'true';
+}
+
+/**
+ * Whether the code that runs carries `design:paramtypes`. See
+ * `NestProjectContext.emitsDecoratorMetadata`.
+ */
+function decoratorMetadata(root: string): DecoratorMetadata {
+  const builders = scriptBuilders(root);
+  if (builders === null || builders.size !== 1) return 'unknown';
+  const [builder] = builders;
+  if (builder === 'none') return 'no';
+  // ponytail: `extends` is not followed; the flag set in a base file is unknown.
+  const configName = builder === 'swc' ? '.swcrc' : 'tsconfig.json';
+  const raw =
+    (builder === 'tsc'
+      ? readFileSync(joinPath(root, 'tsconfig.build.json'))
+      : null) ?? readFileSync(joinPath(root, configName));
+  if (raw === null) return 'unknown';
+  const text = withoutComments(raw);
+  const flag = ownFlag(
+    text,
+    builder === 'swc' ? 'decoratorMetadata' : 'emitDecoratorMetadata',
+  );
+  if (flag !== null) return flag ? 'yes' : 'no';
+  // SWC's default depends on who calls it (the Nest CLI turns it on); tsc's
+  // default is off, unless a base config turns it on.
+  if (builder === 'swc' || /"extends"\s*:/.test(text)) return 'unknown';
+  return 'no';
+}
+
 interface MutableContext {
   globalProviders: Set<string>;
   hasGlobalAuthGuard: boolean;
@@ -697,6 +782,7 @@ export function scanProject(
     // module scan catches a hand-rolled CanActivate with no dependency to
     // declare. Only the conjunction of both being silent means "no auth here".
     hasAuthMechanism: sawAuthInModule || manifestDeclaresAuth(root),
+    emitsDecoratorMetadata: decoratorMetadata(root),
   };
 }
 
@@ -729,6 +815,7 @@ export function getProjectContext(
       // A synthetic filename is not evidence that a project lacks auth.
       hasAuthMechanism: true,
       authMiddlewareTargets: new Set<string>(),
+      emitsDecoratorMetadata: 'unknown',
     };
   }
 

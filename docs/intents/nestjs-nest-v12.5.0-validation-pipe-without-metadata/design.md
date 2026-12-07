@@ -8,6 +8,13 @@ Intent: [`intent.md`](./intent.md). **Status:** approved.
 
 - **R1** The project scan records whether decorator metadata is emitted:
   `yes`, `no`, or `unknown`.
+  _Built (night loop, 2026-12-07):_ `NestProjectContext.emitsDecoratorMetadata`,
+  proven by the `scanProject — decorator metadata` block of
+  `src/utils/project-context.test.ts`. Choices the open questions left: a
+  `--noEmit` script is ignored; `nest-cli.json` with `"builder": "swc"` or
+  `-b swc` reads `.swcrc`, and a `.swcrc` that does not set the flag is
+  `unknown` (the Nest CLI turns it on by default); `tsconfig.build.json` wins
+  over `tsconfig.json`. No rule reads the field yet.
 - **R2** When it is `no` and a `ValidationPipe` without `expectedType` is the
   validation a rule would accept, the project gets a report.
 - **R3** `unknown` reports nothing.
