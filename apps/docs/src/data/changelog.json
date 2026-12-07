@@ -5,6 +5,36 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.5.12",
+      "date": "2026-12-07T03:35:03Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.5.12`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.5.12",
+      "date": "2026-12-07T03:30:37Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-redos-vulnerable-regex` gains an opt-in `reportStartRetry` option (default `false`). When on, it reports a regex the engine retries from every start offset: an unbounded run that can end where `$` fails (`/\\/+$/`, `/(.)\\/+$/`) and a leading greedy all-characters run followed by a required element (`/[\\s\\S]*<a/`). Both are quadratic with no nested quantifier. It is opt-in because trimming short strings with `/\\s+$/` is common; it also honours `reportSecondDegreePolynomial`, and the optional `recheck` oracle can veto a finding.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-nestjs-security",
       "short": "oxlint-plugin-nestjs-security",
       "version": "4.4.0",
@@ -35455,21 +35485,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-secure-coding",
-      "short": "eslint-plugin-secure-coding",
-      "version": "6.5.12",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-redos-vulnerable-regex` gains an opt-in `reportStartRetry` option (default `false`). When on, it reports a regex the engine retries from every start offset: an unbounded run that can end where `$` fails (`/\\/+$/`, `/(.)\\/+$/`) and a leading greedy all-characters run followed by a required element (`/[\\s\\S]*<a/`). Both are quadratic with no nested quantifier. It is opt-in because trimming short strings with `/\\s+$/` is common; it also honours `reportSecondDegreePolynomial`, and the optional `recheck` oracle can veto a finding.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -35645,21 +35660,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-secure-coding",
-      "short": "oxlint-plugin-secure-coding",
-      "version": "6.5.12",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.5.12`",
           "pr": null
         }
       ]
