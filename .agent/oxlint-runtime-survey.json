@@ -2675,6 +2675,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-all-identical-branches": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-await-in-loop": {
       "cases": 54,
       "failed": 0,
@@ -2692,6 +2697,11 @@
     },
     "eslint-plugin-reliability/no-jsdoc-terminator-in-example": {
       "cases": 9,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-label-in-switch": {
+      "cases": 5,
       "failed": 0,
       "examples": []
     },
@@ -2757,6 +2767,11 @@
     },
     "eslint-plugin-reliability/reliability/no-jsdoc-terminator-in-example": {
       "cases": 9,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-label-in-switch": {
+      "cases": 5,
       "failed": 0,
       "examples": []
     },
@@ -3141,6 +3156,41 @@
     },
     "eslint-plugin-vercel-ai-security/require-validated-prompt": {
       "cases": 36,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-duplicate-branch-body": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-overwritten-element": {
+      "cases": 17,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-then-property": {
+      "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-all-identical-branches": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-duplicate-branch-body": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-overwritten-element": {
+      "cases": 17,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-then-property": {
+      "cases": 18,
       "failed": 0,
       "examples": []
     }

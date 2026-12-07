@@ -25,6 +25,11 @@ import { noCombinedCaseValues } from './rules/reliability/no-combined-case-value
 import { noTransposedAssignmentOperator } from './rules/reliability/no-transposed-assignment-operator';
 import { noOverwrittenIncrement } from './rules/reliability/no-overwritten-increment';
 import { noUnthrownError } from './rules/reliability/no-unthrown-error';
+import { noAllIdenticalBranches } from './rules/reliability/no-all-identical-branches';
+import { noDuplicateBranchBody } from './rules/reliability/no-duplicate-branch-body';
+import { noOverwrittenElement } from './rules/reliability/no-overwritten-element';
+import { noLabelInSwitch } from './rules/reliability/no-label-in-switch';
+import { noThenProperty } from './rules/reliability/no-then-property';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -42,6 +47,11 @@ export const rules = {
   'no-transposed-assignment-operator': noTransposedAssignmentOperator,
   'no-overwritten-increment': noOverwrittenIncrement,
   'no-unthrown-error': noUnthrownError,
+  'no-all-identical-branches': noAllIdenticalBranches,
+  'no-duplicate-branch-body': noDuplicateBranchBody,
+  'no-overwritten-element': noOverwrittenElement,
+  'no-label-in-switch': noLabelInSwitch,
+  'no-then-property': noThenProperty,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -59,6 +69,11 @@ export const rules = {
   'reliability/no-transposed-assignment-operator': noTransposedAssignmentOperator,
   'reliability/no-overwritten-increment': noOverwrittenIncrement,
   'reliability/no-unthrown-error': noUnthrownError,
+  'reliability/no-all-identical-branches': noAllIdenticalBranches,
+  'reliability/no-duplicate-branch-body': noDuplicateBranchBody,
+  'reliability/no-overwritten-element': noOverwrittenElement,
+  'reliability/no-label-in-switch': noLabelInSwitch,
+  'reliability/no-then-property': noThenProperty,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -70,7 +85,6 @@ export const rules = {
  * mutates in place and returns the same object, so this is equivalent.
  */
 withCanonicalDocsUrls('plugin-reliability', rules);
-
 
 export const plugin = {
   meta: {
@@ -94,6 +108,11 @@ export const configs = {
       'reliability/no-transposed-assignment-operator': 'error',
       'reliability/no-overwritten-increment': 'error',
       'reliability/no-unthrown-error': 'error',
+      'reliability/no-all-identical-branches': 'error',
+      'reliability/no-duplicate-branch-body': 'error',
+      'reliability/no-overwritten-element': 'error',
+      'reliability/no-label-in-switch': 'error',
+      'reliability/no-then-property': 'error',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

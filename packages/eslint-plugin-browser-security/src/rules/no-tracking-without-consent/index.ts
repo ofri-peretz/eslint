@@ -280,20 +280,16 @@ export const noTrackingWithoutConsent = createRule<RuleOptions, MessageIds>({
       let current: TSESTree.Node | undefined = node.parent;
 
       while (current) {
-        if (current.type === 'IfStatement') {
+        if (
+          current.type === 'IfStatement' ||
+          current.type === 'ConditionalExpression'
+        ) {
           const { consent, negated } = analyzeTest(current.test);
           if (consent) {
             // `child` is a direct child: the test, the consequent or the alternate.
             const inConsequent = child === current.consequent;
             // Consequent runs when the test is true; with `!`, that means
             // consent was REFUSED.
-            if (inConsequent ? !negated : negated) return true;
-          }
-        } else if (current.type === 'ConditionalExpression') {
-          const { consent, negated } = analyzeTest(current.test);
-          if (consent) {
-            // `child` is a direct child: the test, the consequent or the alternate.
-            const inConsequent = child === current.consequent;
             if (inConsequent ? !negated : negated) return true;
           }
         } else if (

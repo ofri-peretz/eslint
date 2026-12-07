@@ -73,12 +73,7 @@ function isInReactRenderContext(node: TSESTree.Node): boolean {
       }
 
       // Check for JSX return statement
-      const body =
-        parent.type === 'FunctionDeclaration'
-          ? parent.body
-          : parent.type === 'FunctionExpression'
-            ? parent.body
-            : parent.body;
+      const body = parent.body;
 
       if (body && body.type === 'BlockStatement') {
         const hasJSX = body.body.some(

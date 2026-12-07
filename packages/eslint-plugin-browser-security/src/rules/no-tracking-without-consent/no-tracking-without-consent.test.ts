@@ -30,7 +30,10 @@ ruleTester.run('no-tracking-without-consent', noTrackingWithoutConsent, {
     { code: "if (await getConsentState()) { analytics.page('/home') }" },
     // The other three grant shapes.
     { code: "hasConsent && analytics.track('event')" },
-    { code: "hasConsent ? analytics.track('event') : null" },
+    {
+      code: "hasConsent ? analytics.track('event') : null",
+      name: 'a ternary that tracks only in its consent-granted arm is allowed',
+    },
     { code: "if (!hasConsent) { return; } analytics.track('event');" },
     {
       code: "function boot() { if (!gdprAccepted) throw new Error('no'); gtag('event', 'x'); }",

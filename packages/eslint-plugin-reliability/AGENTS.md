@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 8     | 7      | 1        |
+| `recommended` | 13    | 12     | 1        |
 
 ### `recommended`
 
-8 rules:
+13 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
@@ -43,6 +43,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-transposed-assignment-operator` (error): Disallow `=+`, `=-` and `=!`, transposed compound operators that assign instead of update.
 - `no-overwritten-increment` (error): Disallow `x = x++`, which assigns the old value back and discards the step.
 - `no-unthrown-error` (error): Disallow constructing an error without throwing it.
+- `no-all-identical-branches` (error): Disallow conditionals whose branches all do the same thing.
+- `no-duplicate-branch-body` (error): Disallow two branches of one if/else chain or switch with the same body.
+- `no-overwritten-element` (error): Disallow writing the same element or key twice in a row, which loses the first write.
+- `no-label-in-switch` (error): Disallow labels directly inside a switch case, usually a missing case keyword.
+- `no-then-property` (error): Disallow defining a then property, which makes a value look like a promise to await.
 
 ### Rules in no preset
 
