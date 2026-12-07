@@ -5,6 +5,18 @@ All notable changes to `eslint-plugin-conventions` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 7.4.0
+
+### Minor Changes
+
+- **✨ Feature** — Add five rules from the quality gap, each in `recommended` at `warn`:
+
+  - `maintainability/prefer-direct-boolean-return`: return the condition instead of `if (c) return true; return false;`.
+  - `maintainability/no-redundant-jump`: a `return;` or `continue;` that is already the last statement.
+  - `maintainability/no-negated-comparison`: `!(a === b)` where a direct operator exists.
+  - `conventions/no-blanket-eslint-disable`: an `eslint-disable` comment that names no rule (ESLint only).
+  - `conventions/no-empty-file`: a source file with no code.
+
 ## 7.3.0
 
 ### Minor Changes
