@@ -589,7 +589,35 @@ describe('scanProject — traversal', () => {
 
 describe('scanProject — decorator metadata', () => {
   const scripts = (map: Record<string, string>): string =>
-    JSON.stringify({ name: 'fixture', scripts: map });
+    JSON.stringify({
+      name: 'fixture',
+      scripts: map,
+      dependencies: { '@nestjs/core': '^11.0.0' },
+    });
+
+  it('is unknown in a package that runs no NestJS app', () => {
+    expect(
+      metadata({
+        'package.json': JSON.stringify({
+          name: 'lib',
+          scripts: { build: 'tsx scripts/build.ts' },
+          devDependencies: { '@nestjs/common': '^11.0.0' },
+        }),
+      }),
+    ).toBe('unknown');
+  });
+
+  it('reads @nestjs/core from devDependencies too', () => {
+    expect(
+      metadata({
+        'package.json': JSON.stringify({
+          name: 'app',
+          scripts: { dev: 'tsx watch src/main.ts' },
+          devDependencies: { '@nestjs/core': '^11.0.0' },
+        }),
+      }),
+    ).toBe('no');
+  });
   const metadata = (files: Record<string, string>): string =>
     scanProject(makeProject(files)).emitsDecoratorMetadata;
 
@@ -743,7 +771,10 @@ describe('scanProject — decorator metadata', () => {
     );
     expect(metadata({ 'package.json': '{ not json' })).toBe('unknown');
     expect(
-      metadata({ 'package.json': '{"name":"fixture","scripts":null}' }),
+      metadata({
+        'package.json':
+          '{"name":"fixture","scripts":null,"dependencies":{"@nestjs/core":"1"}}',
+      }),
     ).toBe('unknown');
   });
 

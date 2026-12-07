@@ -82,12 +82,13 @@ app.useGlobalPipes(
 
 ## Options
 
-| Option                | Type      | Default | Description                                                     |
-| --------------------- | --------- | ------- | --------------------------------------------------------------- |
-| `allowInTests`        | `boolean` | `true`  | Skip this rule in `*.test.*` / `*.spec.*` files                 |
-| `detectGlobalPipes`   | `boolean` | `true`  | Look for a globally registered ValidationPipe before reporting  |
-| `assumeGlobalPipes`   | `boolean` | `false` | Assume a global ValidationPipe exists even if none is found     |
-| `requireExplicitPipe` | `boolean` | `false` | Require a per-handler pipe even when a global one is registered |
+| Option                    | Type      | Default | Description                                                                               |
+| ------------------------- | --------- | ------- | ----------------------------------------------------------------------------------------- |
+| `allowInTests`            | `boolean` | `true`  | Skip this rule in `*.test.*` / `*.spec.*` files                                           |
+| `detectGlobalPipes`       | `boolean` | `true`  | Look for a globally registered ValidationPipe before reporting                            |
+| `assumeGlobalPipes`       | `boolean` | `false` | Assume a global ValidationPipe exists even if none is found                               |
+| `requireExplicitPipe`     | `boolean` | `false` | Require a per-handler pipe even when a global one is registered                           |
+| `assumeDecoratorMetadata` | `boolean` | `false` | Assume the build emits decorator metadata even if the project scan reads that it does not |
 
 ```typescript
 {
@@ -109,6 +110,13 @@ app.useGlobalPipes(
   // missing annotation, any, unknown, object, inline type literals
   // (default: false)
   requireExplicitPipe?: boolean;
+
+  // A global ValidationPipe is reported when the project scan reads that the
+  // build emits no decorator metadata (tsconfig without emitDecoratorMetadata
+  // under nest/tsc): with no metatype the pipe validates nothing. Set this for
+  // a build the scan cannot see, or when every validated parameter has its own
+  // new ValidationPipe({ expectedType: Dto }) (default: false)
+  assumeDecoratorMetadata?: boolean;
 }
 ```
 

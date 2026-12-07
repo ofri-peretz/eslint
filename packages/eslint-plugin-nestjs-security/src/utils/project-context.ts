@@ -512,14 +512,23 @@ const BUILDER_WORDS: ReadonlyArray<readonly [Builder, RegExp]> = [
   ['none', /(?:^|[\s/])(?:tsx|esbuild)\b/],
 ];
 
-/** The builders the `package.json` scripts run; null when unreadable. */
+/**
+ * The builders the `package.json` scripts run; null when unreadable, or when
+ * the package does not depend on `@nestjs/core` and so runs no NestJS app
+ * (a library's `tsx scripts/build.ts` says nothing about one).
+ */
 function scriptBuilders(root: string): Set<Builder> | null {
-  let scripts: unknown;
+  let manifest: Record<string, unknown>;
   try {
-    scripts = JSON.parse(
-      readFileSync(joinPath(root, 'package.json')) ?? '',
-    ).scripts;
+    manifest = JSON.parse(readFileSync(joinPath(root, 'package.json')) ?? '');
   } catch {
+    return null;
+  }
+  const { scripts, dependencies, devDependencies } = manifest;
+  if (
+    !Object.hasOwn(Object(dependencies), '@nestjs/core') &&
+    !Object.hasOwn(Object(devDependencies), '@nestjs/core')
+  ) {
     return null;
   }
   if (typeof scripts !== 'object' || scripts === null) return null;

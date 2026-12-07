@@ -17,7 +17,15 @@ Intent: [`intent.md`](./intent.md). **Status:** approved.
   over `tsconfig.json`. No rule reads the field yet.
 - **R2** When it is `no` and a `ValidationPipe` without `expectedType` is the
   validation a rule would accept, the project gets a report.
+  _Built for `app.useGlobalPipes(new ValidationPipe(…))` (night loop,
+  2026-12-07):_ `validationPipeWithoutMetadata` in `no-missing-validation-pipe`,
+  silenced by `assumeDecoratorMetadata`; proven by the `a global ValidationPipe
+on a build without decorator metadata` block of its test. The scan now reads
+  a package with no `@nestjs/core` dependency as `unknown`: the repo's own
+  fixtures sit in this plugin's package, whose `tsx` build helper read as `no`.
+  The `APP_PIPE` provider registration is not reported yet.
 - **R3** `unknown` reports nothing.
+  _Built with R2:_ the `metadata unknown: abstain` valid case.
 - **R4** `new ValidationPipe({ expectedType: Dto })` on the parameter is accepted.
 
 ## Design
