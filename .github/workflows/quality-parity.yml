@@ -1,0 +1,83 @@
+# yaml-language-server: $schema=https://json.schemastore.org/github-workflow.json
+name: Quality Parity
+
+# ═══════════════════════════════════════════════════════════════════════════════
+# NO QUALITY RULE FALLS BELOW ITS OWN-TEST BASELINE
+# ═══════════════════════════════════════════════════════════════════════════════
+#
+# `scripts/quality-rule-gap.mts --parity` runs eslint-plugin-unicorn's and
+# SonarJS's own tests against the rules of ours the gap list maps to them, and
+# `docs/intents/quality-rule-gap/parity-baseline.json` records how many cases
+# each rule passed. `--check` fails if any rule now passes fewer.
+#
+# Weekly, not in the PR gate: it fetches both competitors' sources from GitHub
+# at their pinned commits, which the ≤5-minute presubmit has no budget for.
+# The fetch is cached under node_modules/.cache/quality-parity, keyed on the
+# script that holds the pins, so a run without a pin bump fetches nothing.
+#
+# See docs/intents/quality-rule-gap/intent.md
+# ═══════════════════════════════════════════════════════════════════════════════
+
+on:
+  schedule:
+    # 06:23 UTC Wednesday — weekly, on a minute no other cron uses.
+    - cron: '23 6 * * 3'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: quality-parity
+  cancel-in-progress: false
+
+jobs:
+  parity:
+    name: Own-test parity vs baseline
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: ./.github/actions/setup
+
+      # The check imports `eslint-plugin-<x>`, which resolves to each package's dist.
+      - name: Build plugins
+        run: npx turbo run build --output-logs=errors-only
+
+      - name: Restore competitor sources
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
+        with:
+          path: node_modules/.cache/quality-parity
+          key: quality-parity-${{ hashFiles('scripts/quality-parity.mts') }}
+
+      - name: Check parity against the baseline
+        id: check
+        run: |
+          set -o pipefail
+          if npx tsx scripts/quality-rule-gap.mts --parity --check 2>&1 | tee parity.log; then
+            exit 0
+          fi
+          {
+            echo 'drops<<PARITY_EOF'
+            grep -E '^  [a-z-]+/' parity.log || tail -20 parity.log
+            echo 'PARITY_EOF'
+          } >> "$GITHUB_OUTPUT"
+          exit 1
+
+      - name: 🚨 Open or update the parity issue
+        if: failure()
+        uses: ./.github/actions/report-failure
+        with:
+          token: ${{ github.token }}
+          title: 'Quality parity dropped below baseline'
+          body: |
+            These rules now pass fewer of the competitor's own tests than `docs/intents/quality-rule-gap/parity-baseline.json` records (rule: now < baseline):
+
+            ```
+            ${{ steps.check.outputs.drops || 'The check did not finish; see the run log.' }}
+            ```
+
+            Fix the rule, or if the drop is intended, re-run `npx tsx scripts/quality-rule-gap.mts --parity` and commit the baseline.
