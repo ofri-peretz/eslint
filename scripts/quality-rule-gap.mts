@@ -1,0 +1,373 @@
+#!/usr/bin/env tsx
+/**
+ * quality-rule-gap.mts — maps every eslint-plugin-unicorn and eslint-plugin-sonarjs
+ * rule to ours and writes docs/intents/quality-rule-gap/gap-list.md.
+ *
+ * A competitor rule is:
+ *   covered  — one of our rules has the same name, or MAP says so
+ *   partial  — MAP names a rule of ours that catches part of it
+ *   core     — ESLint core (or a core option) already does it: not our gap
+ *   style    — formatting prettier owns, or a pure naming/style preference
+ *   types    — the competitor needs type information (docs/RULE_AUTHORING, type-unaware policy)
+ *   framework— test runners, AWS CDK, Vue, Angular, jQuery: outside our quality plugins
+ *   missing  — none of the above
+ *
+ * Re-run after shipping rules: same-name matches update by themselves.
+ *   npx tsx scripts/quality-rule-gap.mts            # rewrite gap-list.md
+ *   npx tsx scripts/quality-rule-gap.mts --summary  # print the counts only
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+
+type Status =
+  'covered' | 'partial' | 'core' | 'style' | 'types' | 'framework' | 'missing';
+const ROOT = process.cwd();
+const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
+
+// `<status>:<our rule ids | reason>`; unlisted rules fall to name match, the
+// competitor's requiresTypeChecking flag, then `missing`.
+const MAP: Record<string, string> = {
+  // ── unicorn ──
+  'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
+  'unicorn/no-barrel-files': 'covered:import-next/no-barrel-file',
+  'unicorn/prefer-module': 'partial:import-next/no-commonjs',
+  'unicorn/no-magic-array-flat-depth': 'partial:conventions/no-magic-numbers',
+  'unicorn/no-document-cookie':
+    'partial:browser-security/no-sensitive-cookie-js',
+  'unicorn/no-javascript-url': 'partial:react-features/jsx-no-script-url',
+  'unicorn/no-unsafe-dom-html': 'covered:browser-security/no-innerhtml',
+  'unicorn/require-post-message-target-origin':
+    'covered:browser-security/no-postmessage-wildcard-origin',
+  'unicorn/prefer-https': 'covered:browser-security/no-http-urls',
+  'unicorn/no-ineffective-csp-directives':
+    'partial:express-security/no-unsafe-csp-directives',
+  'unicorn/no-new-buffer': 'covered:node-security/no-deprecated-buffer',
+  'unicorn/no-unsafe-sqlite-interpolation':
+    'covered:sqlite-security/no-unsafe-query',
+  'unicorn/import-style': 'partial:import-next/no-namespace',
+  'unicorn/prefer-template': 'covered:modernization/prefer-template-literal',
+  'unicorn/comma-spacing': 'style:prettier',
+  'unicorn/indent': 'style:prettier',
+  'unicorn/empty-brace-spaces': 'style:prettier',
+  'unicorn/number-literal-case': 'style:prettier',
+  'unicorn/numeric-separators-style': 'style:formatting',
+  'unicorn/template-indent': 'style:formatting',
+  'unicorn/switch-case-braces': 'style:formatting',
+  'unicorn/switch-case-break-position': 'style:formatting',
+  'unicorn/escape-case': 'style:formatting',
+  'unicorn/no-leading-empty-lines': 'style:prettier',
+  'unicorn/single-line-block-comment-style': 'style:comment style',
+  'unicorn/no-manually-wrapped-comments': 'style:comment style',
+  'unicorn/no-asterisk-prefix-in-documentation-comments': 'style:comment style',
+  'unicorn/consistent-arrow-return-style': 'style:preference',
+  'unicorn/consistent-function-style': 'style:preference',
+  'unicorn/prefer-short-arrow-method': 'style:preference',
+  'unicorn/text-encoding-identifier-case': 'style:spelling',
+  'unicorn/no-zero-fractions': 'style:prettier',
+  'unicorn/prefer-short-escape-sequences': 'style:spelling',
+  'unicorn/prefer-unicode-code-point-escapes': 'style:spelling',
+  'unicorn/consistent-template-literal-escape': 'style:spelling',
+  'unicorn/require-spread-parentheses': 'style:prettier',
+  'unicorn/key-name-casing': 'style:naming',
+  'unicorn/consistent-tuple-labels': 'style:naming',
+  'unicorn/consistent-export-decorator-position': 'style:formatting',
+  'unicorn/relative-url-style': 'style:spelling',
+  'unicorn/comment-content': 'style:configurable word list',
+  'unicorn/string-content': 'style:configurable word list',
+  'unicorn/name-replacements': 'style:naming',
+  'unicorn/consistent-compound-words': 'style:naming',
+  'unicorn/consistent-boolean-name': 'style:naming',
+  'unicorn/catch-error-name': 'style:naming',
+  'unicorn/id-match': 'core:id-match',
+  'unicorn/no-loss-of-precision': 'core:no-loss-of-precision',
+  'unicorn/logical-assignment-operators': 'core:logical-assignment-operators',
+  'unicorn/operator-assignment': 'core:operator-assignment',
+  'unicorn/no-negated-condition': 'core:no-negated-condition',
+  'unicorn/no-useless-concat': 'core:no-useless-concat',
+  'unicorn/no-useless-else': 'core:no-else-return',
+  'unicorn/prefer-else-if': 'core:no-lonely-if',
+  'unicorn/no-this-outside-of-class': 'core:no-invalid-this',
+  'unicorn/no-useless-override': 'core:no-useless-constructor (partly)',
+  'unicorn/prefer-optional-catch-binding': 'core:no-unused-vars caughtErrors',
+  'unicorn/no-chained-comparison':
+    'core:no-constant-binary-expression (partly)',
+  'unicorn/no-useless-catch': 'core:no-useless-catch',
+  // ── sonarjs ──
+  'sonarjs/no-identical-functions':
+    'covered:maintainability/identical-functions',
+  'sonarjs/no-nested-conditional': 'covered:maintainability/no-nested-ternary',
+  'sonarjs/cyclomatic-complexity':
+    'partial:maintainability/nested-complexity-hotspots',
+  'sonarjs/nested-control-flow':
+    'partial:maintainability/nested-complexity-hotspots',
+  'sonarjs/todo-tag': 'partial:conventions/expiring-todo-comments',
+  'sonarjs/fixme-tag': 'partial:conventions/expiring-todo-comments',
+  'sonarjs/no-hardcoded-passwords':
+    'covered:secure-coding/no-hardcoded-credentials',
+  'sonarjs/no-hardcoded-secrets':
+    'covered:secure-coding/no-hardcoded-credentials',
+  'sonarjs/hardcoded-secret-signatures':
+    'covered:jwt-security/no-hardcoded-secret',
+  'sonarjs/review-blockchain-mnemonic':
+    'partial:secure-coding/no-hardcoded-credentials',
+  'sonarjs/code-eval':
+    'covered:browser-security/no-eval node-security/detect-eval-with-expression',
+  'sonarjs/sql-queries': 'covered:postgresql-security/no-unsafe-query',
+  'sonarjs/insecure-cookie':
+    'covered:express-security/no-insecure-cookie-options',
+  'sonarjs/cookie-no-httponly':
+    'covered:browser-security/require-cookie-secure-attrs',
+  'sonarjs/pseudo-random': 'partial:node-security/no-math-random-crypto',
+  'sonarjs/file-uploads': 'partial:nestjs-security/require-upload-size-limit',
+  'sonarjs/xml-parser-xxe': 'covered:secure-coding/no-xxe-injection',
+  'sonarjs/post-message':
+    'covered:browser-security/require-postmessage-origin-check',
+  'sonarjs/no-os-command-from-path':
+    'partial:node-security/detect-child-process',
+  'sonarjs/unverified-certificate':
+    'covered:browser-security/no-disabled-certificate-validation',
+  'sonarjs/unverified-hostname':
+    'partial:browser-security/no-disabled-certificate-validation',
+  'sonarjs/no-weak-keys': 'partial:node-security/no-weak-dh-parameters',
+  'sonarjs/csrf': 'covered:express-security/require-csrf-protection',
+  'sonarjs/production-debug': 'covered:operability/no-debug-code-in-production',
+  'sonarjs/hashing': 'covered:node-security/no-weak-hash-algorithm',
+  'sonarjs/cors': 'covered:express-security/no-permissive-cors',
+  'sonarjs/link-with-target-blank':
+    'covered:react-features/jsx-no-target-blank',
+  'sonarjs/disabled-auto-escaping':
+    'covered:secure-coding/no-disabled-template-escaping',
+  'sonarjs/no-clear-text-protocols': 'covered:browser-security/no-http-urls',
+  'sonarjs/publicly-writable-directories':
+    'partial:node-security/no-data-in-temp-storage',
+  'sonarjs/encryption-secure-mode': 'covered:node-security/no-ecb-mode',
+  'sonarjs/no-weak-cipher': 'covered:node-security/no-weak-cipher-algorithm',
+  'sonarjs/insecure-jwt-token': 'covered:jwt-security/no-algorithm-none',
+  'sonarjs/x-powered-by': 'partial:express-security/require-helmet',
+  'sonarjs/content-length':
+    'covered:express-security/require-express-body-parser-limits',
+  'sonarjs/content-security-policy':
+    'covered:browser-security/require-csp-headers',
+  'sonarjs/no-mime-sniff':
+    'covered:express-security/no-disabled-helmet-protections',
+  'sonarjs/no-referrer-policy':
+    'covered:express-security/no-disabled-helmet-protections',
+  'sonarjs/strict-transport-security':
+    'covered:express-security/require-strict-transport-security',
+  'sonarjs/slow-regex': 'covered:secure-coding/no-redos-vulnerable-regex',
+  'sonarjs/super-linear-regex':
+    'covered:secure-coding/no-redos-vulnerable-regex',
+  'sonarjs/dynamically-constructed-templates':
+    'covered:secure-coding/no-template-injection',
+  'sonarjs/deprecation': 'partial:import-next/no-deprecated',
+  'sonarjs/no-implicit-dependencies':
+    'covered:import-next/no-extraneous-dependencies',
+  'sonarjs/no-wildcard-import': 'covered:import-next/no-namespace',
+  'sonarjs/no-require-or-define':
+    'covered:import-next/no-commonjs import-next/no-amd',
+  'sonarjs/no-default-utility-imports':
+    'partial:import-next/no-full-package-import',
+  'sonarjs/prefer-native-lodash-alternative':
+    'partial:import-next/prefer-modern-api',
+  'sonarjs/no-ignored-exceptions': 'covered:maintainability/no-silent-errors',
+  'sonarjs/no-try-promise': 'partial:reliability/no-unhandled-promise',
+  'sonarjs/null-dereference': 'partial:reliability/no-missing-null-checks',
+  'sonarjs/aws-iam-all-privileges':
+    'partial:lambda-security/no-overly-permissive-iam-policy',
+  'sonarjs/aws-iam-all-resources-accessible':
+    'partial:lambda-security/no-overly-permissive-iam-policy',
+  'sonarjs/aws-iam-privilege-escalation':
+    'partial:lambda-security/no-overly-permissive-iam-policy',
+  'sonarjs/aws-iam-public-access':
+    'partial:lambda-security/no-overly-permissive-iam-policy',
+  'sonarjs/unused-import': 'core:no-unused-vars',
+  'sonarjs/no-useless-catch': 'core:no-useless-catch',
+  'sonarjs/void-use': 'core:no-void',
+  'sonarjs/max-lines': 'core:max-lines',
+  'sonarjs/max-lines-per-function': 'core:max-lines-per-function',
+  'sonarjs/function-name': 'core:id-match',
+  'sonarjs/class-name': 'core:id-match',
+  'sonarjs/variable-name': 'core:id-match',
+  'sonarjs/no-unused-vars': 'core:no-unused-vars',
+  'sonarjs/no-unused-function-argument': 'core:no-unused-vars args',
+  'sonarjs/no-fallthrough': 'core:no-fallthrough',
+  'sonarjs/no-labels': 'core:no-labels',
+  'sonarjs/label-position': 'core:no-labels',
+  'sonarjs/no-parameter-reassignment': 'core:no-param-reassign',
+  'sonarjs/function-inside-loop': 'core:no-loop-func',
+  'sonarjs/no-variable-usage-before-declaration': 'core:no-use-before-define',
+  'sonarjs/array-constructor': 'core:no-array-constructor',
+  'sonarjs/bitwise-operators': 'core:no-bitwise',
+  'sonarjs/no-function-declaration-in-block': 'core:no-inner-declarations',
+  'sonarjs/no-primitive-wrappers': 'core:no-new-wrappers',
+  'sonarjs/for-in': 'core:guard-for-in',
+  'sonarjs/no-identical-conditions': 'core:no-dupe-else-if',
+  'sonarjs/no-globals-shadowing': 'core:no-shadow-restricted-names',
+  'sonarjs/no-built-in-override': 'core:no-global-assign',
+  'sonarjs/for-loop-increment-sign': 'core:for-direction',
+  'sonarjs/block-scoped-var': 'core:block-scoped-var',
+  'sonarjs/no-implicit-global': 'core:no-implicit-globals',
+  'sonarjs/no-delete-var': 'core:no-delete-var',
+  'sonarjs/updated-const-var': 'core:no-const-assign',
+  'sonarjs/arguments-usage': 'core:prefer-rest-params',
+  'sonarjs/destructuring-assignment-syntax': 'core:prefer-destructuring',
+  'sonarjs/generator-without-yield': 'core:require-yield',
+  'sonarjs/no-reference-error': 'core:no-undef',
+  'sonarjs/prefer-default-last': 'core:default-case-last',
+  'sonarjs/no-empty-character-class': 'core:no-empty-character-class',
+  'sonarjs/no-control-regex': 'core:no-control-regex',
+  'sonarjs/no-regex-spaces': 'core:no-regex-spaces',
+  'sonarjs/no-invalid-regexp': 'core:no-invalid-regexp',
+  'sonarjs/no-misleading-character-class': 'core:no-misleading-character-class',
+  'sonarjs/no-sonar-comments': 'style:Sonar-specific',
+  'sonarjs/file-header': 'style:header text',
+  'sonarjs/comment-regex': 'style:configurable pattern',
+  'sonarjs/call-argument-line': 'style:prettier',
+  'sonarjs/shorthand-property-grouping': 'style:preference',
+  'sonarjs/arrow-function-convention': 'style:prettier',
+  'sonarjs/no-angular-bypass-sanitization': 'framework:Angular',
+  'sonarjs/no-vue-class-component': 'framework:Vue',
+  'sonarjs/no-vue-mixins': 'framework:Vue',
+  'sonarjs/no-mutate-reactive-state-in-updated-hook': 'framework:Vue',
+  'sonarjs/prefer-native-jquery-alternative': 'framework:jQuery',
+  'sonarjs/prefer-native-axios-alternative': 'framework:axios',
+};
+// Test-runner and AWS CDK rules are matched by pattern, not listed one by one.
+const FRAMEWORK_PATTERNS: [RegExp, string][] = [
+  [/^sonarjs\/aws-/, 'AWS CDK'],
+  [
+    /^sonarjs\/(no-skipped-tests|no-empty-test-file|assertions-in-tests|no-fixed-wait-in-tests|no-incomplete-assertions|inverted-assertion-arguments|no-same-argument-assert|prefer-specific-assertions|no-trivial-assertions|test-check-exception|stable-tests|parameterized-tests|no-code-after-done|disabled-timeout|chai-determinate-assertion|no-exclusive-tests|no-duplicate-test-title|async-test-assertions|no-empty-test-title|hooks-before-test-cases|no-forced-browser-interaction|assertions-in-test-cases|synchronous-suite-callback|no-debug-commands-in-ui-tests|no-interpolation-in-inline-snapshots|explicit-test-skip|no-empty-parameterized-test-dataset|testing-library-query-assertion|synchronous-exception-assertions|composite-assertions|no-duplicate-parameterized-test-case|testing-library-prefer-query-by-disappearance|prefer-cypress-should|vitest-mock-at-module-scope|no-networkidle-wait|no-incompatible-assertion-types)$/,
+    'test runner',
+  ],
+];
+
+type Rule = { id: string; desc: string; tc: boolean; rec: boolean };
+type Row = Rule & { status: Status; ours: string };
+
+async function load(pkg: string, prefix: string): Promise<Rule[]> {
+  const plugin = (await import(pkg)).default as { rules: Record<string, any> };
+  return Object.entries(plugin.rules)
+    .filter(([, r]) => !r.meta?.deprecated)
+    .map(([k, r]) => ({
+      id: `${prefix}/${k}`,
+      desc: String(r.meta?.docs?.description ?? '').replace(/\|/g, '\\|'),
+      tc: Boolean(r.meta?.docs?.requiresTypeChecking),
+      rec: Boolean(r.meta?.docs?.recommended),
+    }));
+}
+
+const manifest = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'apps/docs/src/data/rules-manifest.json'),
+    'utf8',
+  ),
+);
+const ours = new Map<string, string[]>();
+for (const r of manifest.rules) {
+  if (r.deprecated) continue;
+  ours.set(r.rule, [...(ours.get(r.rule) ?? []), r.id]);
+}
+
+const ourIds = new Set(manifest.rules.map((r: { id: string }) => r.id));
+for (const [k, v] of Object.entries(MAP)) {
+  const [status, rest] = v.split(/:(.*)/s);
+  if (status !== 'covered' && status !== 'partial') continue;
+  for (const id of rest.split(' '))
+    if (!ourIds.has(id))
+      throw new Error(`MAP[${k}] names ${id}, which is not one of our rules`);
+}
+
+function classify(r: Rule): Row {
+  const name = r.id.split('/')[1];
+  const mapped = MAP[r.id];
+  if (mapped) {
+    const [status, ...rest] = mapped.split(':');
+    return { ...r, status: status as Status, ours: rest.join(':') };
+  }
+  if (ours.has(name))
+    return { ...r, status: 'covered', ours: ours.get(name)!.join(' ') };
+  for (const [re, why] of FRAMEWORK_PATTERNS)
+    if (re.test(r.id)) return { ...r, status: 'framework', ours: why };
+  if (r.tc) return { ...r, status: 'types', ours: 'requiresTypeChecking' };
+  return { ...r, status: 'missing', ours: '' };
+}
+
+const unicornVersion = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'node_modules/eslint-plugin-unicorn/package.json'),
+    'utf8',
+  ),
+).version;
+const sonarVersion = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'node_modules/eslint-plugin-sonarjs/package.json'),
+    'utf8',
+  ),
+).version;
+const sets: [string, Row[]][] = [
+  [
+    `eslint-plugin-unicorn ${unicornVersion}`,
+    (await load('eslint-plugin-unicorn', 'unicorn')).map(classify),
+  ],
+  [
+    `eslint-plugin-sonarjs ${sonarVersion}`,
+    (await load('eslint-plugin-sonarjs', 'sonarjs')).map(classify),
+  ],
+];
+
+const STATUSES: Status[] = [
+  'covered',
+  'partial',
+  'missing',
+  'core',
+  'style',
+  'types',
+  'framework',
+];
+const pct = (n: number, d: number) => `${((100 * n) / d).toFixed(1)}%`;
+const summary: string[] = [
+  '| Plugin | Rules | covered | partial | missing | core | style | types | framework | covered / all | covered / in scope |',
+  '| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |',
+];
+for (const [label, rows] of sets) {
+  const c = Object.fromEntries(
+    STATUSES.map((s) => [s, rows.filter((r) => r.status === s).length]),
+  ) as Record<Status, number>;
+  const inScope = c.covered + c.partial + c.missing;
+  summary.push(
+    `| ${label} | ${rows.length} | ${STATUSES.map((s) => c[s]).join(' | ')} | ${pct(c.covered, rows.length)} | ${pct(c.covered, inScope)} |`,
+  );
+}
+
+if (process.argv.includes('--summary')) {
+  console.log(summary.join('\n'));
+} else {
+  const body = [
+    '# Quality rule gap — unicorn and sonarjs mapped to ours',
+    '',
+    `Generated by \`npx tsx scripts/quality-rule-gap.mts\` from the installed competitor plugins and \`apps/docs/src/data/rules-manifest.json\`. Do not edit by hand: change \`MAP\` in the script and re-run. Deprecated competitor rules are left out. "In scope" is covered + partial + missing. The ranked list of what to build is in [intent.md](./intent.md).`,
+    '',
+    ...summary,
+    '',
+    ...sets.flatMap(([label, rows]) => [
+      `## ${label}`,
+      '',
+      '| Rule | Status | Ours / reason | Recommended | Description |',
+      '| --- | --- | --- | --- | --- |',
+      ...rows
+        .sort(
+          (a, b) =>
+            STATUSES.indexOf(a.status) - STATUSES.indexOf(b.status) ||
+            a.id.localeCompare(b.id),
+        )
+        .map(
+          (r) =>
+            `| \`${r.id}\` | ${r.status} | ${r.ours} | ${r.rec ? 'yes' : ''} | ${r.desc.replace(/</g, '&lt;').replace(/\|/g, '\\|')} |`,
+        ),
+      '',
+    ]),
+  ].join('\n');
+  fs.mkdirSync(path.dirname(OUT), { recursive: true });
+  fs.writeFileSync(OUT, body);
+  console.log(summary.join('\n'));
+}
