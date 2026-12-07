@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-nestjs-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.5.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-missing-validation-pipe` reports `app.useGlobalPipes(new ValidationPipe())` when the project scan reads that the build emits no decorator metadata: without `design:paramtypes` the pipe validates nothing (NestJS 12.5.0 warns at startup). An `unknown` build reports nothing; `assumeDecoratorMetadata: true` silences it. The scan now reads a package that does not depend on `@nestjs/core` as `unknown`.
+
 ## 4.4.0
 
 ### Minor Changes
