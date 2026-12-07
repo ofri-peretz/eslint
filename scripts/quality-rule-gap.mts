@@ -335,6 +335,51 @@ const sets: [string, Row[]][] = [
   ],
 ];
 
+const BASELINE = path.join(
+  ROOT,
+  'docs/intents/quality-rule-gap/parity-baseline.json',
+);
+const IN_SCOPE = new Set<Status>(['covered', 'partial', 'missing']);
+type Baseline = {
+  pins: Record<string, [string, string]>;
+  rules: Record<string, import('./quality-parity.mts').Parity>;
+};
+const readBaseline = (): Baseline | undefined =>
+  fs.existsSync(BASELINE)
+    ? JSON.parse(fs.readFileSync(BASELINE, 'utf8'))
+    : undefined;
+
+// --parity: run the competitors' own tests against ours and rewrite the
+// baseline. --parity --check: fail if any rule passes fewer cases than the
+// baseline records (a regression), without rewriting it.
+if (process.argv.includes('--parity')) {
+  const { measureParity } = await import('./quality-parity.mts');
+  const rows = sets
+    .flatMap(([, r]) => r)
+    .filter((r) => IN_SCOPE.has(r.status))
+    .map((r) => ({ id: r.id, ours: r.status === 'missing' ? '' : r.ours }));
+  const rules = await measureParity(rows);
+  const { PINS: pins } = await import('./quality-parity.mts');
+  if (process.argv.includes('--check')) {
+    const old = readBaseline();
+    if (!old) throw new Error(`${BASELINE} missing: run with --parity first`);
+    const drops = Object.entries(old.rules)
+      .filter(([id, o]) => (rules[id]?.passed ?? 0) < o.passed)
+      .map(([id, o]) => `${id}: ${rules[id]?.passed ?? 0} < ${o.passed}`);
+    if (drops.length) {
+      console.error(
+        `Own-test parity dropped below the baseline:\n  ${drops.join('\n  ')}\n` +
+          'Fix the rule, or if the drop is intended, re-run `npx tsx scripts/quality-rule-gap.mts --parity` and commit the baseline.',
+      );
+      process.exit(1);
+    }
+    console.log('Own-test parity: no rule below baseline.');
+    process.exit(0);
+  }
+  fs.writeFileSync(BASELINE, JSON.stringify({ pins, rules }, null, 2) + '\n');
+}
+const parity = readBaseline()?.rules ?? {};
+
 const STATUSES: Status[] = [
   'covered',
   'partial',
@@ -346,16 +391,20 @@ const STATUSES: Status[] = [
 ];
 const pct = (n: number, d: number) => `${((100 * n) / d).toFixed(1)}%`;
 const summary: string[] = [
-  '| Plugin | Rules | covered | partial | missing | core | style | types | framework | covered / all | covered / in scope |',
-  '| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |',
+  '| Plugin | Rules | covered | partial | missing | core | style | types | framework | covered / all | covered / in scope | own tests passed, in scope |',
+  '| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |',
 ];
 for (const [label, rows] of sets) {
   const c = Object.fromEntries(
     STATUSES.map((s) => [s, rows.filter((r) => r.status === s).length]),
   ) as Record<Status, number>;
   const inScope = c.covered + c.partial + c.missing;
+  const own = rows
+    .map((r) => parity[r.id])
+    .filter(Boolean)
+    .reduce((a, p) => [a[0] + p.passed, a[1] + p.total], [0, 0]);
   summary.push(
-    `| ${label} | ${rows.length} | ${STATUSES.map((s) => c[s]).join(' | ')} | ${pct(c.covered, rows.length)} | ${pct(c.covered, inScope)} |`,
+    `| ${label} | ${rows.length} | ${STATUSES.map((s) => c[s]).join(' | ')} | ${pct(c.covered, rows.length)} | ${pct(c.covered, inScope)} | ${own[1] ? `${own[0]}/${own[1]} (${pct(own[0], own[1])})` : 'not measured'} |`,
   );
 }
 
@@ -372,8 +421,8 @@ if (process.argv.includes('--summary')) {
     ...sets.flatMap(([label, rows]) => [
       `## ${label}`,
       '',
-      '| Rule | Status | Ours / reason | Recommended | Description |',
-      '| --- | --- | --- | --- | --- |',
+      '| Rule | Status | Ours / reason | Own tests passed | Recommended | Description |',
+      '| --- | --- | --- | --: | --- | --- |',
       ...rows
         .sort(
           (a, b) =>
@@ -382,7 +431,7 @@ if (process.argv.includes('--summary')) {
         )
         .map(
           (r) =>
-            `| \`${r.id}\` | ${r.status} | ${r.ours} | ${r.rec ? 'yes' : ''} | ${r.desc.replace(/</g, '&lt;').replace(/\|/g, '\\|')} |`,
+            `| \`${r.id}\` | ${r.status} | ${r.ours} | ${parity[r.id] ? `${parity[r.id].passed}/${parity[r.id].total}` : ''} | ${r.rec ? 'yes' : ''} | ${r.desc.replace(/</g, '&lt;').replace(/\|/g, '\\|')} |`,
         ),
       '',
     ]),
