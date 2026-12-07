@@ -10,18 +10,18 @@ Last refresh: 2026-08-02.
 
 11 security plugins covering ~250 rules across distinct domains.
 
-| Plugin                             | Focus Area                                                                | Status    |
-| ---------------------------------- | ------------------------------------------------------------------------- | --------- |
-| `eslint-plugin-secure-coding`      | General application security (27 rules)                                   | ✅ Stable |
-| `eslint-plugin-node-security`      | Node.js core modules (fs, child_process, vm, crypto, Buffer) (33 rules)   | ✅ Stable |
-| `eslint-plugin-browser-security`   | Browser / DOM / postMessage / iframe (45 rules)                           | ✅ Stable |
-| `eslint-plugin-jwt-security`       | JWT best practices and algorithm hygiene (13 rules)                       | ✅ Stable |
-| `eslint-plugin-postgresql-security` | PostgreSQL / SQL injection (13 rules)                                    | ✅ Stable |
-| `eslint-plugin-mongodb-security`   | MongoDB / NoSQL query injection (16 rules)                                | ✅ Stable |
-| `eslint-plugin-express-security`   | Express.js middleware hygiene (10 rules)                                  | ✅ Stable |
-| `eslint-plugin-lambda-security`    | AWS Lambda runtime + IAM (14 rules)                                       | ✅ Stable |
-| `eslint-plugin-nestjs-security`    | NestJS DI / guards / interceptors (6 rules)                               | ✅ Stable |
-| `eslint-plugin-vercel-ai-security` | Vercel AI SDK / OWASP LLM Top 10 (19 rules)                               | ✅ Stable |
+| Plugin                              | Focus Area                                                              | Status    |
+| ----------------------------------- | ----------------------------------------------------------------------- | --------- |
+| `eslint-plugin-secure-coding`       | General application security (27 rules)                                 | ✅ Stable |
+| `eslint-plugin-node-security`       | Node.js core modules (fs, child_process, vm, crypto, Buffer) (33 rules) | ✅ Stable |
+| `eslint-plugin-browser-security`    | Browser / DOM / postMessage / iframe (45 rules)                         | ✅ Stable |
+| `eslint-plugin-jwt-security`        | JWT best practices and algorithm hygiene (13 rules)                     | ✅ Stable |
+| `eslint-plugin-postgresql-security` | PostgreSQL / SQL injection (13 rules)                                   | ✅ Stable |
+| `eslint-plugin-mongodb-security`    | MongoDB / NoSQL query injection (16 rules)                              | ✅ Stable |
+| `eslint-plugin-express-security`    | Express.js middleware hygiene (10 rules)                                | ✅ Stable |
+| `eslint-plugin-lambda-security`     | AWS Lambda runtime + IAM (14 rules)                                     | ✅ Stable |
+| `eslint-plugin-nestjs-security`     | NestJS DI / guards / interceptors (6 rules)                             | ✅ Stable |
+| `eslint-plugin-vercel-ai-security`  | Vercel AI SDK / OWASP LLM Top 10 (19 rules)                             | ✅ Stable |
 
 > **Cryptography rules** are now consolidated into `eslint-plugin-node-security` (the historical standalone crypto package is deprecated). Recommend `eslint-plugin-node-security` exclusively for new installs.
 
@@ -37,21 +37,21 @@ Last refresh: 2026-08-02.
 
 10 plugins covering ~180 rules.
 
-| Plugin                         | Focus Area                                                | Status    |
-| ------------------------------ | --------------------------------------------------------- | --------- |
-| `eslint-plugin-import-next`    | Modern import/export analysis, cycle detection (57 rules) | ✅ Stable |
-| `eslint-plugin-react-features` | React patterns, hooks, performance, migration (53 rules)  | ✅ Stable |
-| `eslint-plugin-react-a11y`     | React accessibility (37 rules)                            | ✅ Stable |
-| `eslint-plugin-conventions`    | Naming / shape conventions (12 rules)                     | ✅ Stable |
-| `eslint-plugin-maintainability`| Complexity, duplication, error-handling (13 rules)        | ✅ Stable |
-| `eslint-plugin-reliability`    | Runtime reliability, error-handling (10 rules)            | ✅ Stable |
-| `eslint-plugin-operability`    | Operational best practices (7 rules)                      | 🟨 Growing |
-| `eslint-plugin-modularity`     | Module architecture / boundaries (6 rules)                | 🟨 Growing |
-| `eslint-plugin-modernization`  | Modernization toward current JS/TS idioms (4 rules)       | 🟨 Growing |
+| Plugin                          | Focus Area                                                | Status     |
+| ------------------------------- | --------------------------------------------------------- | ---------- |
+| `eslint-plugin-import-next`     | Modern import/export analysis, cycle detection (57 rules) | ✅ Stable  |
+| `eslint-plugin-react-features`  | React patterns, hooks, performance, migration (53 rules)  | ✅ Stable  |
+| `eslint-plugin-react-a11y`      | React accessibility (37 rules)                            | ✅ Stable  |
+| `eslint-plugin-conventions`     | Naming / shape conventions (12 rules)                     | ✅ Stable  |
+| `eslint-plugin-maintainability` | Complexity, duplication, error-handling (13 rules)        | ✅ Stable  |
+| `eslint-plugin-reliability`     | Runtime reliability, error-handling (10 rules)            | ✅ Stable  |
+| `eslint-plugin-operability`     | Operational best practices (7 rules)                      | 🟨 Growing |
+| `eslint-plugin-modularity`      | Module architecture / boundaries (6 rules)                | 🟨 Growing |
+| `eslint-plugin-modernization`   | Modernization toward current JS/TS idioms (4 rules)       | 🟨 Growing |
 
 ### Coverage gap (tracked)
 
-Combined code-quality rule count (~52) trails `eslint-plugin-unicorn` (100+) and `eslint-plugin-sonarjs` (~60). Expansion is on the roadmap (see § Future Plans below), prioritized by precision/recall meeting the per-rule SLO in [`.agent/flagship-rules.md`](./.agent/flagship-rules.md).
+Measured 2026-12-06 by `npx tsx scripts/quality-rule-gap.mts --summary`: of `eslint-plugin-unicorn`'s 379 rules we cover 23 and partly cover 7; of `eslint-plugin-sonarjs`'s 283 we cover 36 and partly cover 21. The rest of each list is split into missing, already in ESLint core, style, type-aware and framework-specific in [`docs/intents/quality-rule-gap/gap-list.md`](./docs/intents/quality-rule-gap/gap-list.md); the build order is in its [intent](./docs/intents/quality-rule-gap/intent.md).
 
 ---
 
@@ -59,18 +59,18 @@ Combined code-quality rule count (~52) trails `eslint-plugin-unicorn` (100+) and
 
 10 rules selected as the strategic moat — each has a narrow defensible firing signature, is type-unaware (so it runs in oxlint's JS-plugin tier), and ships with per-rule benchmarks. Authoritative spec at [`.agent/flagship-rules.md`](./.agent/flagship-rules.md).
 
-| Rule                                                | Anchors                                                  |
-| --------------------------------------------------- | -------------------------------------------------------- |
-| `import-next/no-cycle`                              | Modern replacement for `eslint-plugin-import/no-cycle`   |
-| `pg/no-unsafe-query`                                | SQL injection (CWE-89)                                   |
-| `secure-coding/no-hardcoded-credentials`            | Credentials with entropy + context gating (CWE-798)      |
-| `secure-coding/no-redos-vulnerable-regex`           | Catastrophic backtracking via scslre NFA (CWE-1333)      |
-| `mongodb-security/no-unsafe-query`                  | NoSQL operator injection (CWE-943)                       |
-| `jwt/no-algorithm-none`                             | JWT algorithm confusion (CWE-327)                        |
-| `browser-security/no-postmessage-wildcard-origin`   | Iframe origin spoofing (CWE-346)                         |
-| `react-features/hooks-exhaustive-deps`              | Head-to-head vs `react-hooks/exhaustive-deps`            |
-| `react-a11y/alt-text`                               | Head-to-head vs `jsx-a11y/alt-text`                      |
-| `vercel-ai-security/no-unsafe-output-handling`      | OWASP LLM02                                              |
+| Rule                                              | Anchors                                                |
+| ------------------------------------------------- | ------------------------------------------------------ |
+| `import-next/no-cycle`                            | Modern replacement for `eslint-plugin-import/no-cycle` |
+| `pg/no-unsafe-query`                              | SQL injection (CWE-89)                                 |
+| `secure-coding/no-hardcoded-credentials`          | Credentials with entropy + context gating (CWE-798)    |
+| `secure-coding/no-redos-vulnerable-regex`         | Catastrophic backtracking via scslre NFA (CWE-1333)    |
+| `mongodb-security/no-unsafe-query`                | NoSQL operator injection (CWE-943)                     |
+| `jwt/no-algorithm-none`                           | JWT algorithm confusion (CWE-327)                      |
+| `browser-security/no-postmessage-wildcard-origin` | Iframe origin spoofing (CWE-346)                       |
+| `react-features/hooks-exhaustive-deps`            | Head-to-head vs `react-hooks/exhaustive-deps`          |
+| `react-a11y/alt-text`                             | Head-to-head vs `jsx-a11y/alt-text`                    |
+| `vercel-ai-security/no-unsafe-output-handling`    | OWASP LLM02                                            |
 
 Flagship preset is composable: `[importNext, pg, secureCoding, mongodb, jwt, browserSecurity, reactFeatures, reactA11y, vercelAi].map(p => p.configs.flagship)`.
 
@@ -78,10 +78,10 @@ Flagship preset is composable: `[importNext, pg, secureCoding, mongodb, jwt, bro
 
 ## 🧰 Tooling & integrations
 
-| Component                       | Purpose                                                        | Status         |
-| ------------------------------- | -------------------------------------------------------------- | -------------- |
-| `eslint-formatter` / `-sarif`   | Compact and SARIF output formats for CI / LLM consumers        | ✅ Stable      |
-| `eslint-devkit`                 | Shared rule helpers, AST utilities, taint-analysis primitives  | ✅ Stable      |
+| Component                     | Purpose                                                       | Status    |
+| ----------------------------- | ------------------------------------------------------------- | --------- |
+| `eslint-formatter` / `-sarif` | Compact and SARIF output formats for CI / LLM consumers       | ✅ Stable |
+| `eslint-devkit`               | Shared rule helpers, AST utilities, taint-analysis primitives | ✅ Stable |
 
 ### Engine portability
 
@@ -115,7 +115,7 @@ Last data refresh: 2026-08-02 (v9: 51.13%, v8: 28.29%, v10: 11.08%). v8 is **up*
 
 ### Backlog
 
-- **Code-quality coverage** — close the rule-count gap vs `eslint-plugin-unicorn` / `eslint-plugin-sonarjs`. Prioritized by per-rule SLO compliance.
+- **Code-quality coverage** — close the gap vs `eslint-plugin-unicorn` / `eslint-plugin-sonarjs`, in the order of the ranked list in [`docs/intents/quality-rule-gap/intent.md`](./docs/intents/quality-rule-gap/intent.md).
 - **`no-cycle` rebuild on SCC** — current cache-poisoning fix is shipped; SCC is the structural floor (matches `eslint-plugin-import`'s algorithm). Quarterly review item.
 - **V2 formatter** — first-fix accuracy improvement + compact-mode token cost. Pending claims tracked in [`CLAIMS.md`](./CLAIMS.md).
 - **VS Code Marketplace publish** — gated on internal dogfooding maturity; 0.1.0 does not ship publicly.
