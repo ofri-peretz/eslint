@@ -1,0 +1,94 @@
+/**
+ * Copyright (c) 2026 Ofri Peretz
+ * Licensed under the MIT License. Use of this source code is governed by the
+ * MIT license that can be found in the LICENSE file.
+ */
+import { RuleTester } from '@typescript-eslint/rule-tester';
+import { afterAll, describe, it } from 'vitest';
+import parser from '@typescript-eslint/parser';
+import { noIdenticalOperands } from './no-identical-operands';
+
+RuleTester.afterAll = afterAll;
+RuleTester.it = it;
+RuleTester.itOnly = it.only;
+RuleTester.describe = describe;
+
+const ruleTester = new RuleTester({
+  languageOptions: { parser, ecmaVersion: 2022, sourceType: 'module' },
+});
+
+ruleTester.run('no-identical-operands', noIdenticalOperands, {
+  valid: [
+    {
+      name: 'a call nested inside a member',
+      code: 'if (a[f()] === a[f()]) {}',
+    },
+    {
+      name: 'a private-name brand check',
+      code: 'class C { #x; m(o) { return #x in o; } }',
+    },
+    { name: 'different operands', code: `if (a.x === b.x) {}` },
+    { name: 'x + x is meaningful', code: `const d = x + x;` },
+    { name: 'x * x is meaningful', code: `const s = x * x;` },
+    { name: '1 << 1 is meaningful', code: `const f = 1 << 1;` },
+    { name: 'the NaN test on an identifier', code: `if (x !== x) {}` },
+    {
+      name: 'calls can return different values',
+      code: `if (Math.random() === Math.random()) {}`,
+    },
+    { name: 'increments differ', code: `if (i++ === i++) {}` },
+    { name: 'distinct operands in a chain', code: `if (a || b || c) {}` },
+    {
+      name: 'a repeat across different logical operators',
+      code: `if ((a && b) || a) {}`,
+    },
+    { name: 'a repeated call in a chain', code: `if (next() || next()) {}` },
+    { name: 'object literals are distinct', code: `if ({} === {}) {}` },
+  ],
+  invalid: [
+    {
+      name: 'identical template literals',
+      code: 'if (`${a}` === `${a}`) {}',
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a member compared to itself',
+      code: `if (a.x === a.x) {}`,
+      errors: [
+        { messageId: 'identicalOperands', data: { op: '===', text: 'a . x' } },
+      ],
+    },
+    {
+      name: 'subtraction of itself',
+      code: `const z = y - y;`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a member inequality is not the NaN idiom',
+      code: `if (a.b !== a.b) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'whitespace does not hide a repeat',
+      code: `if (a[ 0 ] < a[0]) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a && a',
+      code: `if (isReady && isReady) {}`,
+      errors: [
+        { messageId: 'duplicateOperand', data: { op: '&&', text: 'isReady' } },
+      ],
+    },
+    {
+      name: 'a repeat later in an || chain',
+      code: `if (a || b || a) {}`,
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'a repeated comparison in a chain',
+      code: `if (x > 0 && y > 0 && x > 0) {}`,
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+  ],
+});

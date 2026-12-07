@@ -5,13 +5,18 @@
   "pages": [
     "error-message",
     "no-await-in-loop",
+    "no-combined-case-values",
+    "no-identical-operands",
     "no-jsdoc-terminator-in-example",
     "no-missing-error-context",
     "no-missing-null-checks",
+    "no-overwritten-increment",
     "no-silent-errors",
+    "no-transposed-assignment-operator",
     "no-unbounded-cause-recursion",
     "no-unhandled-promise",
     "no-unsafe-type-narrowing",
+    "no-unthrown-error",
     "require-network-timeout"
   ]
 }

@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-11-30",
+  "generatedAt": "2026-12-07",
   "totalPlugins": 33,
-  "totalRules": 534,
-  "oxlintCompatible": 534,
+  "totalRules": 539,
+  "oxlintCompatible": 539,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -2983,7 +2983,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 10,
+      "ruleCount": 15,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3016,6 +3016,18 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-combined-case-values",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-identical-operands",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-jsdoc-terminator-in-example",
           "portability": "compatible",
           "blockers": [],
@@ -3028,6 +3040,18 @@
           "isTypeAware": true
         },
         {
+          "name": "reliability/no-overwritten-increment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-transposed-assignment-operator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-unbounded-cause-recursion",
           "portability": "compatible",
           "blockers": [],
@@ -3035,6 +3059,12 @@
         },
         {
           "name": "reliability/no-unsafe-type-narrowing",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-unthrown-error",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
