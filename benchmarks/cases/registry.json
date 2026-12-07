@@ -6171,6 +6171,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0218",
+      "added": "2026-12-06",
+      "title": "The same operand on both sides of a comparison",
+      "rationale": "An AI or copy-paste edit that meant `a.x === b.x` leaves `a.x === a.x`: always true, so the guard it was meant to be does nothing. sonarjs/no-identical-expressions and unicorn/no-duplicate-logical-operands catch it; nothing in this repo did. Constructed from docs/intents/typos-that-change-meaning; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (a.x === a.x) { save(a); }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-identical-operands",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-identical-operands.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0219",
+      "added": "2026-12-06",
+      "title": "A case label written as `case a, b:`",
+      "rationale": "`case 'a', 'b':` is a comma expression and matches only `'b'`; `case 'a' || 'b':` matches only `'a'`. The other value falls through to default with no error. Constructed from docs/intents/typos-that-change-meaning; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "switch (kind) { case 'a', 'b': handle(); break; default: reject(); }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-combined-case-values",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-combined-case-values.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0220",
+      "added": "2026-12-06",
+      "title": "`=+` written for `+=`",
+      "rationale": "`total =+ price` parses as `total = +price`: it replaces the running total instead of adding to it, and type-checks. Constructed from docs/intents/typos-that-change-meaning; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let total = 0; for (const price of prices) { total =+ price; }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-transposed-assignment-operator",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-transposed-assignment-operator.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0221",
+      "added": "2026-12-06",
+      "title": "`x = x++` keeps the old value",
+      "rationale": "`count = count++` reads `count`, increments it, then assigns the read value back, so the counter never moves. Constructed from docs/intents/typos-that-change-meaning; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let count = 0; for (const item of items) { if (item.ok) count = count++; }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-overwritten-increment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-overwritten-increment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0222",
+      "added": "2026-12-06",
+      "title": "An error constructed and never thrown",
+      "rationale": "`new ValidationError('bad input');` without `throw` builds the error and drops it: the invalid input continues down the happy path. Constructed from docs/intents/typos-that-change-meaning; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function check(input) { if (!input) { new ValidationError('bad input'); } return input; }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-unthrown-error",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-unthrown-error.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

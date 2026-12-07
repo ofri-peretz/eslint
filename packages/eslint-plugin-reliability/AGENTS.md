@@ -29,15 +29,20 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 3     | 2      | 1        |
+| `recommended` | 8     | 7      | 1        |
 
 ### `recommended`
 
-3 rules:
+8 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
 - `require-network-timeout` (error): Require timeout limits for network requests.
+- `no-identical-operands` (error): Disallow the same operand on both sides of an operator, or twice in a logical chain.
+- `no-combined-case-values` (error): Disallow a comma or logical OR in a case test, which matches only one value.
+- `no-transposed-assignment-operator` (error): Disallow `=+`, `=-` and `=!`, transposed compound operators that assign instead of update.
+- `no-overwritten-increment` (error): Disallow `x = x++`, which assigns the old value back and discards the step.
+- `no-unthrown-error` (error): Disallow constructing an error without throwing it.
 
 ### Rules in no preset
 
