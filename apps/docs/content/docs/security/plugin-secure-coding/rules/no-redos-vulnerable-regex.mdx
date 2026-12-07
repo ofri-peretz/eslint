@@ -234,4 +234,5 @@ obj[method](userInput);
 | ------ | ---- | ------- | ----------- |
 | `allowCommonPatterns` | `boolean` | `false` | Deprecated and ignored. Gated the removed heuristic layer; kept so existing configs still load. |
 | `maxPatternLength` | `number` | `500` | Maximum pattern length to analyze |
+| `reportStartRetry` | `boolean` | `false` | Opt-in. Report a regex the engine retries from every start offset: an unbounded run that can end where `$` fails (`/\/+$/`, `/\s+$/`) or a leading greedy match-anything run followed by a required element (`/[\s\S]*<a/`). Quadratic with no nested quantifier, but trimming short strings is common, so it is off by default. Also needs `reportSecondDegreePolynomial`; the optional recheck oracle can veto a finding. |
 | `reportSecondDegreePolynomial` | `boolean` | `true` | Report quadratic backtracking. On by default — the CWE-1333 corpus pins a degree-2 fixture as must-detect. Turn it off only for patterns that provably run over short, sized input; doing so costs recall. Requires the recheck oracle. |

@@ -38,7 +38,11 @@ ruleTester.run(
   noRedosVulnerableRegex,
   {
     valid: [
-      { name: 'a definite safe verdict retracts', code: 'const r = /\\/+$/;' },
+      {
+        name: 'a definite safe verdict retracts',
+        code: 'const r = /\\/+$/;',
+        options: [{ reportStartRetry: true }],
+      },
     ],
     invalid: [],
   },

@@ -41,74 +41,101 @@ const ruleTester = new RuleTester({
 ruleTester.run('start-position retry', noRedosVulnerableRegex, {
   valid: [
     {
+      name: 'opt-in: the default stays quiet on a trailing-whitespace trim',
+      code: "const f = (s) => s.replace(/\\s+$/, '');",
+    },
+    {
+      name: 'opt-in: reportSecondDegreePolynomial false silences it too',
+      code: "const f = (s) => s.replace(/\\s+$/, '');",
+      options: [
+        { reportStartRetry: true, reportSecondDegreePolynomial: false },
+      ],
+    },
+    {
       name: 'an optional element after the run is not required',
       code: 'const r = /[\\s\\S]*a?/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a group after the run is not judged',
       code: 'const r = /[\\s\\S]*(a)/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a start anchor bounds the offsets',
       code: 'const r = /^\\/+$/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a leading anchor with a match-anything prefix is one attempt',
       code: 'const r = /^[\\s\\S]*<a/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a run that can take every character cannot fail after itself',
       code: 'const r = /[\\s\\S]+$/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'm flag: a run that stops only at a line terminator always meets `$`',
       code: 'const r = /[^\\n]+$/m;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a prefix the run cannot start from never retries inside the run',
       code: 'const r = /a\\/+$/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'nothing required after the match-anything prefix, so it cannot fail',
       code: 'const r = /[\\s\\S]*/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a sticky pattern is tried at one offset only',
       code: 'const r = /[\\s\\S]*<a/y;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a bounded run is capped by its bound',
       code: 'const r = /\\/{1,8}$/;',
+      options: [{ reportStartRetry: true }],
     },
     {
       name: 'a run with no end anchor stops at the first match, nothing fails after it',
       code: 'const r = /\\/+/;',
+      options: [{ reportStartRetry: true }],
     },
   ],
   invalid: [
     {
       name: 'trailing slashes (618 ms on 40k)',
       code: "const f = (p) => p.replace(/\\/+$/, '');",
+      options: [{ reportStartRetry: true }],
       errors: [{ messageId: 'redosVulnerable' }],
     },
     {
       name: 'one captured character before the run (614 ms on 40k)',
       code: "const f = (p) => p.replace(/(.)\\/+$/, '$1');",
+      options: [{ reportStartRetry: true }],
       errors: [{ messageId: 'redosVulnerable' }],
     },
     {
       name: 'trailing whitespace trim',
       code: "const f = (s) => s.replace(/\\s+$/, '');",
+      options: [{ reportStartRetry: true }],
       errors: [{ messageId: 'redosVulnerable' }],
     },
     {
       name: 'greedy match-anything prefix before a required tag (626 ms on 40k)',
       code: 'const LAST_TAG = /[\\s\\S]*<(\\/?[a-zA-Z][\\w:-]*)/;',
+      options: [{ reportStartRetry: true }],
       errors: [{ messageId: 'redosVulnerable' }],
     },
     {
       name: '[^] spells match-anything too',
       code: 'const r = /[^]*<a/;',
+      options: [{ reportStartRetry: true }],
       errors: [{ messageId: 'redosVulnerable' }],
     },
   ],

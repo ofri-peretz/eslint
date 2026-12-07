@@ -121,7 +121,10 @@ describe('no-redos-vulnerable-regex', () => {
       noRedosVulnerableRegex,
       {
         valid: [
-          'const regex = /(a|b)+c/;',
+          {
+            code: 'const regex = /(a|b)+c/;',
+            name: 'a single-character alternation under a plus is not ambiguous',
+          },
           'const regex = /.*.*/;',
           'const regex = /(a+)?/;',
           // stripe/stripe-js src/shared.ts:23-24 — the reported false positive.
@@ -263,6 +266,10 @@ describe('no-redos-vulnerable-regex', () => {
         {
           code: 'RegExp();',
           name: 'RegExp called with no arguments has no pattern to analyse',
+        },
+        {
+          code: 'RegExp("");',
+          name: 'an empty pattern string has nothing to backtrack over',
         },
         {
           code: 'new RegExp();',
