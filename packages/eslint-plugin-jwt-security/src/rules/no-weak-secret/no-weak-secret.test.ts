@@ -265,6 +265,12 @@ jwt.sign(p, 'passwordless-k8Qz2vN7pL4xR9mT1wY6hJ3cZ5gD0sA');`,
 jwt.sign(p, Buffer.from('QUJDREVGR0hJSktMTU5PUFFSU1RVVldYWVpbXF1eXw==', 'base64'));`,
       errors: [{ messageId: 'shortSecret' }],
     },
+    {
+      name: 'a passport-jwt Strategy is configured with new, and its key is read',
+      code: `import { Strategy } from 'passport-jwt';
+new Strategy({ secretOrKey: 'k8Qz2vN7pL4x' }, verify);`,
+      errors: [{ messageId: 'shortSecret' }],
+    },
   ],
 });
 
@@ -319,6 +325,11 @@ AuthenticationModule.forRoot({ accessToken: tokenOptions });
 AuthenticationModule.forRootAsync({ accessToken: { allowShortSecret: true } });`,
     },
     {
+      name: 'forRoot with no accessToken at all',
+      code: `import { AuthenticationModule } from '@nestjs/authentication';
+AuthenticationModule.forRoot({ refreshToken: { allowShortSecret: true } });`,
+    },
+    {
       name: 'super() of a class that does not extend JwtBearerProvider',
       code: `import { JwtBearerProvider, JwtSigner } from '@nestjs/authentication';
 class A extends JwtSigner { constructor() { super({ allowShortSecret: true }); } }
@@ -364,6 +375,14 @@ new V({ key: process.env.K, allowShortSecret: true });`,
 class Bearer extends JwtBearerProvider {
   constructor() { super({ key: process.env.K, allowShortSecret: true }); }
 }`,
+      errors: [{ messageId: 'nestAuthShortSecret', line: 3 }],
+    },
+    {
+      name: 'super() of a class expression extending JwtBearerProvider',
+      code: `import { JwtBearerProvider } from '@nestjs/authentication';
+const Bearer = class extends JwtBearerProvider {
+  constructor() { super({ key: process.env.K, allowShortSecret: true }); }
+};`,
       errors: [{ messageId: 'nestAuthShortSecret', line: 3 }],
     },
     {
