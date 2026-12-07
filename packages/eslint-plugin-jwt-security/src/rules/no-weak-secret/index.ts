@@ -16,7 +16,11 @@
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
+  AST_NODE_TYPES,
   createRule,
+  objectKeyName,
+  propertyName,
+  staticString,
   formatLLMMessage,
   MessageIcons,
 } from '@interlace/eslint-devkit';
@@ -27,10 +31,12 @@ import {
   keyLiterals,
   keyNodesOf,
 } from '../../utils';
+import { originBinding } from '../../utils/value-flow';
 import type { KeyLiteral } from '../../utils';
 import type { NoWeakSecretOptions } from '../../types';
 
-type MessageIds = 'weakSecret' | 'shortSecret' | 'useStrongSecret';
+type MessageIds =
+  'weakSecret' | 'shortSecret' | 'useStrongSecret' | 'nestAuthShortSecret';
 
 type RuleOptions = [NoWeakSecretOptions?];
 
@@ -55,6 +61,24 @@ const WEAK_SECRET_PATTERNS = [
  * long enough for a 32-byte floor and reported nothing — for a key at half the
  * configured strength.
  */
+const NEST_AUTH = '@nestjs/authentication';
+/** The classes of `@nestjs/authentication` that take `{ key, allowShortSecret }`. */
+const NEST_AUTH_KEY_CLASSES = new Set([
+  'JwtSigner',
+  'JwtVerifier',
+  'JwtBearerProvider',
+]);
+
+function propertyNamed(
+  object: TSESTree.ObjectExpression,
+  name: string,
+): TSESTree.Property | undefined {
+  return object.properties.find(
+    (p): p is TSESTree.Property =>
+      p.type === AST_NODE_TYPES.Property && objectKeyName(p) === name,
+  );
+}
+
 function decodedByteLength(value: string, encoding?: string): number {
   if (encoding === 'hex') return Math.floor(value.length / 2);
   if (encoding === 'base64' || encoding === 'base64url') {
@@ -107,6 +131,16 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
         fix: 'Generate a secret with: crypto.randomBytes(32).toString("hex")',
         documentationLink: 'https://tools.ietf.org/html/rfc8725',
       }),
+      nestAuthShortSecret: formatLLMMessage({
+        icon: MessageIcons.SECURITY,
+        issueName: 'allowShortSecret',
+        cwe: 'CWE-326',
+        description:
+          'allowShortSecret lets an HMAC secret under the hash size through; anyone holding a token can guess it offline and sign their own.{{detail}}',
+        severity: 'HIGH',
+        fix: 'Generate a new secret with `openssl rand -base64 32`, rotate the services that share it, then remove allowShortSecret',
+        documentationLink: 'https://github.com/nestjs/authentication/pull/119',
+      }),
       useStrongSecret: formatLLMMessage({
         icon: MessageIcons.INFO,
         issueName: 'Use Strong Secret',
@@ -140,6 +174,12 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
             type: 'boolean',
             default: false,
           },
+          allowNestAuthShortSecret: {
+            type: 'boolean',
+            default: false,
+            description:
+              'Allow `allowShortSecret: true` of @nestjs/authentication, for a secret other services already share',
+          },
         },
         additionalProperties: false,
       },
@@ -151,10 +191,12 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
       trustedSanitizers: [],
       trustedAnnotations: [],
       strictMode: false,
+      allowNestAuthShortSecret: false,
     },
   ],
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     let minSecretLength: number;
+    let allowNestAuthShortSecret: boolean;
     let sourceCode: Readonly<TSESLint.SourceCode>;
 
     /**
@@ -227,13 +269,85 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
       return true;
     };
 
+    /** True when `node` is `export` of `@nestjs/authentication`. */
+    const isNestAuth = (node: TSESTree.Node, names: Set<string>): boolean => {
+      const origin = originBinding(node, sourceCode);
+      return origin?.source === NEST_AUTH && names.has(origin.exportName!);
+    };
+
+    /**
+     * The `{ key, allowShortSecret }` object of a `@nestjs/authentication`
+     * call: `new JwtSigner(o)`, `new JwtVerifier(o)`, `new JwtBearerProvider(o)`,
+     * `super(o)` in a class extending `JwtBearerProvider`, and the
+     * `accessToken` of `AuthenticationModule.forRoot(...)`.
+     */
+    const nestAuthOptions = (
+      node: TSESTree.CallExpression | TSESTree.NewExpression,
+    ): TSESTree.ObjectExpression | null => {
+      const [arg] = node.arguments;
+      if (arg?.type !== AST_NODE_TYPES.ObjectExpression) return null;
+      const { callee } = node;
+      if (callee.type === AST_NODE_TYPES.Super) {
+        const cls = sourceCode
+          .getAncestors(node)
+          .findLast(
+            (a): a is TSESTree.ClassDeclaration | TSESTree.ClassExpression =>
+              a.type === AST_NODE_TYPES.ClassDeclaration ||
+              a.type === AST_NODE_TYPES.ClassExpression,
+          );
+        return cls?.superClass &&
+          isNestAuth(cls.superClass, new Set(['JwtBearerProvider']))
+          ? arg
+          : null;
+      }
+      if (node.type === AST_NODE_TYPES.NewExpression) {
+        return isNestAuth(callee, NEST_AUTH_KEY_CLASSES) ? arg : null;
+      }
+      if (
+        callee.type !== AST_NODE_TYPES.MemberExpression ||
+        propertyName(callee) !== 'forRoot' ||
+        !isNestAuth(callee.object, new Set(['AuthenticationModule']))
+      ) {
+        return null;
+      }
+      const accessToken = propertyNamed(arg, 'accessToken')?.value;
+      return accessToken?.type === AST_NODE_TYPES.ObjectExpression
+        ? accessToken
+        : null;
+    };
+
+    /** R1/R2 of the intent: report `allowShortSecret: true`, with the key's length. */
+    const checkNestAuth = (
+      node: TSESTree.CallExpression | TSESTree.NewExpression,
+    ): void => {
+      if (allowNestAuthShortSecret) return;
+      const options = nestAuthOptions(node);
+      if (options === null) return;
+      const optIn = propertyNamed(options, 'allowShortSecret');
+      if (
+        optIn?.value.type !== AST_NODE_TYPES.Literal ||
+        optIn.value.value !== true
+      ) {
+        return;
+      }
+      const key = staticString(propertyNamed(options, 'key')?.value);
+      const detail =
+        key === null ? '' : ` The key here is ${decodedByteLength(key)} bytes.`;
+      context.report({
+        node: optIn,
+        messageId: 'nestAuthShortSecret',
+        data: { detail },
+      });
+    };
+
     return {
       before() {
         const options = context.options[0] ?? {};
-        ({ minSecretLength = 32 } = options);
+        ({ minSecretLength = 32, allowNestAuthShortSecret = false } = options);
         sourceCode = context.sourceCode;
       },
       CallExpression(node: TSESTree.CallExpression) {
+        checkNestAuth(node);
         if (checkConfig(node)) {
           return;
         }
@@ -247,7 +361,10 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
         // jose's `.sign(key)`, NestJS's `{ secret }`, or the second argument.
         checkKeys(keyNodesOf(node, sourceCode));
       },
-      NewExpression: checkConfig,
+      NewExpression(node: TSESTree.NewExpression) {
+        checkNestAuth(node);
+        checkConfig(node);
+      },
     };
   },
 });

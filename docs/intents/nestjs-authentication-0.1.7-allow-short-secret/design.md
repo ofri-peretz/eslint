@@ -74,3 +74,11 @@ Tests: the intent's fixture as `invalid`; R3's four shapes as `valid`; R4 as a
 - `PasswordResetHandler.hashPassword()` (nestjs/authentication#117): a weak
   hash inside it is already reported by `node-security`'s weak-hash rules, and
   an identity function is not a pattern seen in code.
+
+## Progress
+
+- 2026-12-06, night loop: R1–R5 built in `no-weak-secret`, with the vitest
+  criterion (fixture `invalid`; `false`, non-literal, spread, unrelated call
+  and the option `valid`; 100% lines and branches). Still open: the Quint
+  `nestAuthOptIn` dimension for `npm run fidelity -- jwt-security/no_weak_secret`,
+  and the mutation run.
