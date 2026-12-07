@@ -137,7 +137,7 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
         cwe: 'CWE-326',
         description:
           'allowShortSecret lets an HMAC secret under the hash size through; anyone holding a token can guess it offline and sign their own.{{detail}}',
-        severity: 'HIGH',
+        severity: 'MEDIUM',
         fix: 'Generate a new secret with `openssl rand -base64 32`, rotate the services that share it, then remove allowShortSecret',
         documentationLink: 'https://github.com/nestjs/authentication/pull/119',
       }),
