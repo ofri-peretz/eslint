@@ -31,12 +31,16 @@ const lint = (code: string) =>
 describe('exports-last on an input far larger than any hand-written one', () => {
   it('checks a module of 200,000 statements without throwing', () => {
     // Empty statements: the bug needs one array entry per statement, not
-    // statements that are costly to parse. 200,000 is past V8's spread limit
-    // (about 130,000 arguments), and the file lints in about 3 s rather
-    // than the ~17 s that 200,000 declarations took, which ran past the 30 s
-    // timeout under coverage in CI.
+    // statements that are costly to parse. 200,000 is past V8's spread
+    // limit (about 130,000 arguments), and the file lints in about 3 s
+    // without coverage. #1976 verified this with
+    // `--coverage.enabled=false`, so it never measured the case that
+    // actually matters: v8 coverage instrumentation on this many
+    // statements took 65 s in the scheduled Codecov run (#1969), still
+    // past the suite's 30 s default. The size must stay past the spread
+    // limit, so the fix is a per-test timeout, not a smaller input.
     const code = ';\n'.repeat(200_000) + 'export const last = 1;';
     const messages = lint(code);
     expect(messages.filter((message) => message.fatal)).toEqual([]);
-  });
+  }, 120_000);
 });
