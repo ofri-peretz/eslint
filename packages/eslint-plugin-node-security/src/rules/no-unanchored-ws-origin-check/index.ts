@@ -188,7 +188,7 @@ function isHandshakeOrigin(
 export const noUnanchoredWsOriginCheck = createRule<RuleOptions, MessageIds>({
   name: 'no-unanchored-ws-origin-check',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-unanchored-ws-origin-check.md',
