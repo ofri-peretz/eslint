@@ -6411,6 +6411,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0228",
+      "added": "2026-12-07",
+      "title": "An await inside the array passed to Promise.all",
+      "rationale": "`Promise.all([await a(), b()])` waits for `a` before `b` starts, so the calls run one after another and the combinator buys nothing. unicorn/no-await-in-promise-methods catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const [user, orders] = await Promise.all([await getUser(id), getOrders(id)]);",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-await-in-promise-combinator",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-await-in-promise-combinator.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0229",
+      "added": "2026-12-07",
+      "title": "Promise.all over a one-element array",
+      "rationale": "A combinator over a single promise is that promise wrapped in an array, and the destructuring around it hides a missing second call. unicorn/no-single-promise-in-promise-methods catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const [user] = await Promise.all([getUser(id)]);",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-single-promise-combinator",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-single-promise-combinator.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0230",
+      "added": "2026-12-07",
+      "title": "removeEventListener given a fresh inline function",
+      "rationale": "A function written inline in removeEventListener is a new object that was never added, so the listener stays attached and leaks. unicorn/no-invalid-remove-event-listener catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "window.removeEventListener('resize', () => layout());",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-inline-listener-removal",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-inline-listener-removal.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0231",
+      "added": "2026-12-07",
+      "title": "An async function returns Promise.resolve",
+      "rationale": "An async function already wraps its return value, so `return Promise.resolve(x)` adds a second promise and `return Promise.reject(e)` hides a throw. unicorn/no-useless-promise-resolve-reject catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "async function load() { return Promise.resolve(cache.get('k')); }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-promise-wrap",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-promise-wrap.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0232",
+      "added": "2026-12-07",
+      "title": "An if whose only statement is another if",
+      "rationale": "Two nested ifs with no else are one condition split across two blocks, and the extra nesting hides that. sonarjs/no-collapsible-if catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (user) { if (user.isAdmin) { grant(user); } }",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/prefer-merged-if",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/prefer-merged-if.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
