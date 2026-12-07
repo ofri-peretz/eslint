@@ -58,6 +58,8 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('no-nested-ternary');
     expect(ruleKeys).toContain('consistent-function-scoping');
     expect(ruleKeys).toContain('no-unreadable-iife');
+    expect(ruleKeys).toContain('no-redundant-promise-wrap');
+    expect(ruleKeys).toContain('prefer-merged-if');
     expect(ruleKeys).toContain('prefer-direct-boolean-return');
     expect(ruleKeys).toContain('no-redundant-jump');
     expect(ruleKeys).toContain('no-negated-comparison');
@@ -71,6 +73,8 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-nested-ternary');
     expect(ruleKeys).toContain('maintainability/consistent-function-scoping');
     expect(ruleKeys).toContain('maintainability/no-unreadable-iife');
+    expect(ruleKeys).toContain('maintainability/no-redundant-promise-wrap');
+    expect(ruleKeys).toContain('maintainability/prefer-merged-if');
     expect(ruleKeys).toContain('maintainability/prefer-direct-boolean-return');
     expect(ruleKeys).toContain('maintainability/no-redundant-jump');
     expect(ruleKeys).toContain('maintainability/no-negated-comparison');
@@ -88,7 +92,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(30); // 15 flat + 15 categorized
+    expect(ruleKeys.length).toBe(34); // 17 flat + 17 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

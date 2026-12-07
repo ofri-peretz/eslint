@@ -181,6 +181,15 @@ const MAP: Record<string, string> = {
   'sonarjs/no-useless-increment':
     'covered:reliability/no-overwritten-increment',
   'sonarjs/no-unthrown-error': 'covered:reliability/no-unthrown-error',
+  'unicorn/no-await-in-promise-methods':
+    'covered:reliability/no-await-in-promise-combinator',
+  'unicorn/no-single-promise-in-promise-methods':
+    'covered:reliability/no-single-promise-combinator',
+  'unicorn/no-invalid-remove-event-listener':
+    'covered:reliability/no-inline-listener-removal',
+  'unicorn/no-useless-promise-resolve-reject':
+    'covered:maintainability/no-redundant-promise-wrap',
+  'sonarjs/no-collapsible-if': 'covered:maintainability/prefer-merged-if',
   'sonarjs/no-all-duplicated-branches':
     'covered:reliability/no-all-identical-branches',
   'sonarjs/no-duplicated-branches':

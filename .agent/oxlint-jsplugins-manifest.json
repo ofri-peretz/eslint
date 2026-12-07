@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-07",
   "totalPlugins": 33,
-  "totalRules": 549,
-  "oxlintCompatible": 549,
+  "totalRules": 554,
+  "oxlintCompatible": 554,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1375,7 +1375,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 15,
+      "ruleCount": 17,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1456,6 +1456,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-redundant-promise-wrap",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-unreadable-iife",
           "portability": "compatible",
           "blockers": [],
@@ -1463,6 +1469,12 @@
         },
         {
           "name": "maintainability/prefer-direct-boolean-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/prefer-merged-if",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3013,7 +3025,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 20,
+      "ruleCount": 23,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3052,6 +3064,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-await-in-promise-combinator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-combined-case-values",
           "portability": "compatible",
           "blockers": [],
@@ -3065,6 +3083,12 @@
         },
         {
           "name": "reliability/no-identical-operands",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-inline-listener-removal",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3095,6 +3119,12 @@
         },
         {
           "name": "reliability/no-overwritten-increment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-single-promise-combinator",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3850,10 +3880,12 @@
       "maintainability/no-negated-comparison",
       "maintainability/no-nested-ternary",
       "maintainability/no-redundant-jump",
+      "maintainability/no-redundant-promise-wrap",
       "maintainability/no-silent-errors",
       "maintainability/no-unhandled-promise",
       "maintainability/no-unreadable-iife",
       "maintainability/prefer-direct-boolean-return",
+      "maintainability/prefer-merged-if",
       "max-parameters",
       "nested-complexity-hotspots",
       "no-lonely-if",
@@ -3861,10 +3893,12 @@
       "no-negated-comparison",
       "no-nested-ternary",
       "no-redundant-jump",
+      "no-redundant-promise-wrap",
       "no-silent-errors",
       "no-unhandled-promise",
       "no-unreadable-iife",
-      "prefer-direct-boolean-return"
+      "prefer-direct-boolean-return",
+      "prefer-merged-if"
     ],
     "mcp-sdk-security": [
       "no-code-injection-in-tool",
@@ -4211,9 +4245,11 @@
       "error-message",
       "no-all-identical-branches",
       "no-await-in-loop",
+      "no-await-in-promise-combinator",
       "no-combined-case-values",
       "no-duplicate-branch-body",
       "no-identical-operands",
+      "no-inline-listener-removal",
       "no-jsdoc-terminator-in-example",
       "no-label-in-switch",
       "no-missing-error-context",
@@ -4221,6 +4257,7 @@
       "no-overwritten-element",
       "no-overwritten-increment",
       "no-silent-errors",
+      "no-single-promise-combinator",
       "no-then-property",
       "no-transposed-assignment-operator",
       "no-unbounded-cause-recursion",
@@ -4229,14 +4266,17 @@
       "no-unthrown-error",
       "reliability/no-all-identical-branches",
       "reliability/no-await-in-loop",
+      "reliability/no-await-in-promise-combinator",
       "reliability/no-combined-case-values",
       "reliability/no-duplicate-branch-body",
       "reliability/no-identical-operands",
+      "reliability/no-inline-listener-removal",
       "reliability/no-jsdoc-terminator-in-example",
       "reliability/no-label-in-switch",
       "reliability/no-missing-null-checks",
       "reliability/no-overwritten-element",
       "reliability/no-overwritten-increment",
+      "reliability/no-single-promise-combinator",
       "reliability/no-then-property",
       "reliability/no-transposed-assignment-operator",
       "reliability/no-unbounded-cause-recursion",

@@ -12,7 +12,7 @@
  * that never comes, or resolves to something else. Name it anything else.
  *
  * Reported: an object-literal `then` key, a class `then` member, an exported
- * `then` binding, and `Object.defineProperty(x, 'then', ...)`.
+ * `then` binding (including `export * as then`), and `Object.defineProperty(x, 'then', ...)`.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -111,6 +111,17 @@ export const noThenProperty = createRule<RuleOptions, MessageIds>({
               : spec.exported.value;
           if (exported === 'then') report(spec.exported, 'module');
         }
+      },
+      ExportAllDeclaration(node: TSESTree.ExportAllDeclaration) {
+        // The typings say Identifier, but `export * as 'then'` parses as a Literal.
+        const exported = node.exported as
+          TSESTree.Identifier | TSESTree.StringLiteral | null;
+        if (!exported) return;
+        const name =
+          exported.type === AST_NODE_TYPES.Identifier
+            ? exported.name
+            : exported.value;
+        if (name === 'then') report(exported, 'module');
       },
       CallExpression(node: TSESTree.CallExpression) {
         const callee = node.callee;

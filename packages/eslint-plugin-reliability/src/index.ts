@@ -20,6 +20,9 @@ import { requireNetworkTimeout } from './rules/reliability/require-network-timeo
 import { noAwaitInLoop } from './rules/reliability/no-await-in-loop';
 import { noJsdocTerminatorInExample } from './rules/reliability/no-jsdoc-terminator-in-example';
 import { noUnboundedCauseRecursion } from './rules/reliability/no-unbounded-cause-recursion';
+import { noAwaitInPromiseCombinator } from './rules/reliability/no-await-in-promise-combinator';
+import { noSinglePromiseCombinator } from './rules/reliability/no-single-promise-combinator';
+import { noInlineListenerRemoval } from './rules/reliability/no-inline-listener-removal';
 import { noIdenticalOperands } from './rules/reliability/no-identical-operands';
 import { noCombinedCaseValues } from './rules/reliability/no-combined-case-values';
 import { noTransposedAssignmentOperator } from './rules/reliability/no-transposed-assignment-operator';
@@ -42,6 +45,9 @@ export const rules = {
   'no-await-in-loop': noAwaitInLoop,
   'no-jsdoc-terminator-in-example': noJsdocTerminatorInExample,
   'no-unbounded-cause-recursion': noUnboundedCauseRecursion,
+  'no-await-in-promise-combinator': noAwaitInPromiseCombinator,
+  'no-single-promise-combinator': noSinglePromiseCombinator,
+  'no-inline-listener-removal': noInlineListenerRemoval,
   'no-identical-operands': noIdenticalOperands,
   'no-combined-case-values': noCombinedCaseValues,
   'no-transposed-assignment-operator': noTransposedAssignmentOperator,
@@ -64,6 +70,9 @@ export const rules = {
   'reliability/no-await-in-loop': noAwaitInLoop,
   'reliability/no-jsdoc-terminator-in-example': noJsdocTerminatorInExample,
   'reliability/no-unbounded-cause-recursion': noUnboundedCauseRecursion,
+  'reliability/no-await-in-promise-combinator': noAwaitInPromiseCombinator,
+  'reliability/no-single-promise-combinator': noSinglePromiseCombinator,
+  'reliability/no-inline-listener-removal': noInlineListenerRemoval,
   'reliability/no-identical-operands': noIdenticalOperands,
   'reliability/no-combined-case-values': noCombinedCaseValues,
   'reliability/no-transposed-assignment-operator': noTransposedAssignmentOperator,
@@ -103,6 +112,9 @@ export const configs = {
       'reliability/no-silent-errors': 'error',
       'reliability/no-missing-null-checks': 'warn',
       'reliability/require-network-timeout': 'error',
+      'reliability/no-await-in-promise-combinator': 'error',
+      'reliability/no-single-promise-combinator': 'error',
+      'reliability/no-inline-listener-removal': 'error',
       'reliability/no-identical-operands': 'error',
       'reliability/no-combined-case-values': 'error',
       'reliability/no-transposed-assignment-operator': 'error',

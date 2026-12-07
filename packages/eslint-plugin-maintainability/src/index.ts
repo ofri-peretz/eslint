@@ -16,6 +16,8 @@ import { noLonelyIf } from './rules/maintainability/no-lonely-if';
 import { noNestedTernary } from './rules/maintainability/no-nested-ternary';
 import { consistentFunctionScoping } from './rules/maintainability/consistent-function-scoping';
 import { noUnreadableIife } from './rules/maintainability/no-unreadable-iife';
+import { noRedundantPromiseWrap } from './rules/maintainability/no-redundant-promise-wrap';
+import { preferMergedIf } from './rules/maintainability/prefer-merged-if';
 import { preferDirectBooleanReturn } from './rules/maintainability/prefer-direct-boolean-return';
 import { noRedundantJump } from './rules/maintainability/no-redundant-jump';
 import { noNegatedComparison } from './rules/maintainability/no-negated-comparison';
@@ -39,6 +41,8 @@ export const rules = {
   'no-nested-ternary': noNestedTernary,
   'consistent-function-scoping': consistentFunctionScoping,
   'no-unreadable-iife': noUnreadableIife,
+  'no-redundant-promise-wrap': noRedundantPromiseWrap,
+  'prefer-merged-if': preferMergedIf,
   'prefer-direct-boolean-return': preferDirectBooleanReturn,
   'no-redundant-jump': noRedundantJump,
   'no-negated-comparison': noNegatedComparison,
@@ -56,6 +60,8 @@ export const rules = {
   'maintainability/no-nested-ternary': noNestedTernary,
   'maintainability/consistent-function-scoping': consistentFunctionScoping,
   'maintainability/no-unreadable-iife': noUnreadableIife,
+  'maintainability/no-redundant-promise-wrap': noRedundantPromiseWrap,
+  'maintainability/prefer-merged-if': preferMergedIf,
   'maintainability/prefer-direct-boolean-return': preferDirectBooleanReturn,
   'maintainability/no-redundant-jump': noRedundantJump,
   'maintainability/no-negated-comparison': noNegatedComparison,
@@ -96,6 +102,8 @@ export const configs = {
       'maintainability/cognitive-complexity': 'warn',
       'maintainability/identical-functions': 'warn',
       'maintainability/max-parameters': 'warn',
+      'maintainability/no-redundant-promise-wrap': 'warn',
+      'maintainability/prefer-merged-if': 'warn',
       'maintainability/prefer-direct-boolean-return': 'warn',
       'maintainability/no-redundant-jump': 'warn',
       'maintainability/no-negated-comparison': 'warn',

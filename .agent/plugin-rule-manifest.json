@@ -255,25 +255,47 @@
     }
   },
   "eslint-plugin-conventions": {
-    "no-commented-code": {
+    "analytics-event-naming": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "enforcement"
+    },
+    "consistent-existence-index-check": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "enforced-rule-in-prose": {
+      "environment": "universal",
+      "detection": "source-text",
+      "confidence": "opt-in",
+      "notes": "Markdown, guidance preset. An imperative in command position (clause-initial never/always/do not/IMPORTANT, or an actor with must) that names a code span, flag or file path, with no link to a lint rule, hook, lock test or gate (unenforced) or with one (removable). Generated files are skipped."
     },
     "expiring-todo-comments": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "prefer-code-point": {
+    "filename-case": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "prefer-dom-node-text-content": {
+    "guidance-budget": {
+      "environment": "universal",
+      "detection": "source-text",
+      "confidence": "opt-in",
+      "notes": "Markdown (@eslint/markdown), guidance preset. Bytes and lines of CLAUDE.md/AGENTS.md/GEMINI.md, body lines of SKILL.md and subagents, skill description length, against defaults or a per-repo ratchet file that may only go down."
+    },
+    "no-blanket-eslint-disable": {
+      "environment": "universal",
+      "detection": "source-text",
+      "confidence": "review-prompt"
+    },
+    "no-commented-code": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "confidence": "review-prompt"
     },
     "no-console-spaces": {
       "environment": "universal",
@@ -285,62 +307,46 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "prefer-dependency-version-strategy": {
+    "no-duplicated-guidance": {
       "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "detection": "source-text",
+      "confidence": "opt-in",
+      "notes": "Markdown, guidance preset. A normalised prose line of at least minLength characters that also appears in an always-loaded file in the same directory or an ancestor up to the working directory; reported in the file whose path sorts later."
     },
-    "filename-case": {
+    "no-empty-file": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "consistent-existence-index-check": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "confidence": "review-prompt"
     },
     "no-json-schema-tags": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "require-data-testid": {
+    "no-magic-numbers": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "utm-taxonomy": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "review-prompt"
     },
     "no-raw-cross-property-href": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "analytics-event-naming": {
+    "prefer-code-point": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "opt-in"
     },
-    "no-magic-numbers": {
+    "prefer-dependency-version-strategy": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "opt-in"
     },
-    "guidance-budget": {
+    "prefer-dom-node-text-content": {
       "environment": "universal",
-      "detection": "source-text",
-      "confidence": "opt-in",
-      "notes": "Markdown (@eslint/markdown), guidance preset. Bytes and lines of CLAUDE.md/AGENTS.md/GEMINI.md, body lines of SKILL.md and subagents, skill description length, against defaults or a per-repo ratchet file that may only go down."
-    },
-    "enforced-rule-in-prose": {
-      "environment": "universal",
-      "detection": "source-text",
-      "confidence": "opt-in",
-      "notes": "Markdown, guidance preset. An imperative in command position (clause-initial never/always/do not/IMPORTANT, or an actor with must) that names a code span, flag or file path, with no link to a lint rule, hook, lock test or gate (unenforced) or with one (removable). Generated files are skipped."
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "procedure-in-memory": {
       "environment": "universal",
@@ -348,34 +354,40 @@
       "confidence": "opt-in",
       "notes": "Markdown, guidance preset. A run of more than maxSteps numbered items in an always-loaded file, outside code fences."
     },
+    "require-data-testid": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "subagent-declares-model": {
       "environment": "universal",
       "detection": "source-text",
       "confidence": "opt-in",
       "notes": "Markdown, guidance preset. `.claude/agents/*.md` frontmatter without a non-empty `model:` or `tools:`."
     },
-    "no-duplicated-guidance": {
-      "environment": "universal",
-      "detection": "source-text",
-      "confidence": "opt-in",
-      "notes": "Markdown, guidance preset. A normalised prose line of at least minLength characters that also appears in an always-loaded file in the same directory or an ancestor up to the working directory; reported in the file whose path sorts later."
-    },
-    "no-blanket-eslint-disable": {
-      "environment": "universal",
-      "detection": "source-text",
-      "confidence": "review-prompt"
-    },
-    "no-empty-file": {
+    "utm-taxonomy": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "enforcement"
     }
   },
   "eslint-plugin-express-security": {
+    "no-client-controlled-authorization": {
+      "environment": "express",
+      "detection": "naming-heuristic",
+      "confidence": "review-prompt",
+      "notes": "Structural half is req.body/query/params/headers/cookies member reads in a decision position; the authorization-attribute vocabulary (role/permission/userId) is the name-based half, so it ships as warn per I3."
+    },
     "no-cors-credentials-wildcard": {
       "environment": "express",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "no-disabled-helmet-protections": {
+      "environment": "express",
+      "detection": "structural-api",
+      "confidence": "enforcement",
+      "notes": "Fires on helmet({ <protection>: false }) option shapes (CSP/frameguard/noSniff/referrerPolicy/hidePoweredBy, helmet 6 and 7 spellings)."
     },
     "no-error-details-in-response": {
       "environment": "express",
@@ -403,6 +415,12 @@
       "detection": "data-flow-lightweight",
       "confidence": "enforcement",
       "notes": "Tracks req.headers.host / req.get('host') assignments into URL construction and mail sinks within a function — conservative same-scope flow, not a name match."
+    },
+    "no-idor-resource-access": {
+      "environment": "express",
+      "detection": "naming-heuristic",
+      "confidence": "review-prompt",
+      "notes": "\"Handler never reads the principal\" stands in for \"no ownership check\", and the lookup-method list is name-based — ships as warn per I3."
     },
     "no-insecure-cookie-options": {
       "environment": "express",
@@ -432,6 +450,12 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-permissive-trust-proxy": {
+      "environment": "express",
+      "detection": "structural-api",
+      "confidence": "enforcement",
+      "notes": "Fires on app.set('trust proxy', true) / app.enable('trust proxy') — req.ip becomes client-controlled (CWE-348)."
+    },
     "no-sensitive-data-in-query": {
       "environment": "express",
       "detection": "naming-heuristic",
@@ -443,6 +467,12 @@
       "detection": "structural-api",
       "confidence": "enforcement",
       "notes": "Fires on express.static/serveIndex argument shapes (__dirname, '.', process.cwd(), traversal segments, non-literal joins)."
+    },
+    "no-unsafe-csp-directives": {
+      "environment": "express",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "CSP directive literals: 'unsafe-inline'/'unsafe-eval'/wildcard sources, frame-ancestors '*', missing frame-ancestors under useDefaults:false, upgradeInsecureRequests:null."
     },
     "no-user-controlled-redirect": {
       "environment": "express",
@@ -488,47 +518,17 @@
       "detection": "naming-heuristic",
       "confidence": "review-prompt"
     },
-    "no-disabled-helmet-protections": {
-      "environment": "express",
-      "detection": "structural-api",
-      "confidence": "enforcement",
-      "notes": "Fires on helmet({ <protection>: false }) option shapes (CSP/frameguard/noSniff/referrerPolicy/hidePoweredBy, helmet 6 and 7 spellings)."
-    },
-    "require-strict-transport-security": {
-      "environment": "express",
-      "detection": "structural-api",
-      "confidence": "enforcement",
-      "notes": "Fires on the hsts/strictTransportSecurity option and the helmet.hsts() factory — disabled, max-age below floor, includeSubDomains false."
-    },
-    "no-unsafe-csp-directives": {
-      "environment": "express",
-      "detection": "structural-pattern",
-      "confidence": "enforcement",
-      "notes": "CSP directive literals: 'unsafe-inline'/'unsafe-eval'/wildcard sources, frame-ancestors '*', missing frame-ancestors under useDefaults:false, upgradeInsecureRequests:null."
-    },
-    "no-permissive-trust-proxy": {
-      "environment": "express",
-      "detection": "structural-api",
-      "confidence": "enforcement",
-      "notes": "Fires on app.set('trust proxy', true) / app.enable('trust proxy') — req.ip becomes client-controlled (CWE-348)."
-    },
     "require-route-authentication": {
       "environment": "express",
       "detection": "naming-heuristic",
       "confidence": "review-prompt",
       "notes": "Route-path vocabulary decides what counts as a critical function, so it ships as warn per I3. Structural around it: registration shape, middleware chain, principal read in the handler."
     },
-    "no-client-controlled-authorization": {
+    "require-strict-transport-security": {
       "environment": "express",
-      "detection": "naming-heuristic",
-      "confidence": "review-prompt",
-      "notes": "Structural half is req.body/query/params/headers/cookies member reads in a decision position; the authorization-attribute vocabulary (role/permission/userId) is the name-based half, so it ships as warn per I3."
-    },
-    "no-idor-resource-access": {
-      "environment": "express",
-      "detection": "naming-heuristic",
-      "confidence": "review-prompt",
-      "notes": "\"Handler never reads the principal\" stands in for \"no ownership check\", and the lookup-method list is name-based — ships as warn per I3."
+      "detection": "structural-api",
+      "confidence": "enforcement",
+      "notes": "Fires on the hsts/strictTransportSecurity option and the helmet.hsts() factory — disabled, max-age below floor, includeSubDomains false."
     }
   },
   "eslint-plugin-gemini-security": {
@@ -551,120 +551,35 @@
     }
   },
   "eslint-plugin-import-next": {
-    "no-duplicates": {
+    "consistent-type-specifier-style": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "no-self-import": {
+    "dynamic-import-chunkname": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-unresolved": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-absolute-path": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-dynamic-require": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-relative-packages": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-useless-path-segments": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-amd": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-commonjs": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-nodejs-modules": {
-      "environment": "universal",
-      "detection": "structural-api",
-      "confidence": "enforcement"
-    },
-    "no-import-module-exports": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-cycle": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-internal-modules": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-cross-domain-imports": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "opt-in"
     },
     "enforce-dependency-direction": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "no-restricted-paths": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-relative-parent-imports": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-default-export": {
+    "enforce-import-order": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "no-named-export": {
+    "enforce-node-protocol-usage": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "enforce-team-boundaries": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
-    },
-    "prefer-default-export": {
-      "environment": "universal",
-      "detection": "data-flow-lightweight",
-      "confidence": "opt-in"
-    },
-    "no-anonymous-default-export": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-mutable-exports": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-deprecated": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
     },
     "exports-last": {
       "environment": "universal",
@@ -676,25 +591,128 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "enforce-import-order": {
+    "import-style": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "confidence": "opt-in",
+      "notes": "Source not found — manual review required"
     },
-    "no-unassigned-import": {
+    "imports-first": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "enforcement",
+      "deprecated": "DEPRECATED alias of first, kept because eslint-plugin-import 2.32.0 exports it; use import-next/first"
+    },
+    "max-dependencies": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "module-resolution": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in",
+      "notes": "Source not found — manual review required"
     },
     "newline-after-import": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "no-absolute-path": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-amd": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-anonymous-default-export": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-barrel-file": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-barrel-import": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-commonjs": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-cross-domain-imports": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-cycle": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-default-export": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-deprecated": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-duplicates": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-dynamic-require": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-empty-named-blocks": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-extraneous-dependencies": {
+      "environment": "universal",
+      "detection": "structural-api",
+      "confidence": "enforcement"
+    },
+    "no-full-package-import": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-import-module-exports": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-internal-modules": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-legacy-imports": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-mutable-exports": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     },
     "no-named-as-default": {
       "environment": "universal",
@@ -711,24 +729,49 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-named-export": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-namespace": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "consistent-type-specifier-style": {
+    "no-nodejs-modules": {
+      "environment": "universal",
+      "detection": "structural-api",
+      "confidence": "enforcement"
+    },
+    "no-relative-packages": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "dynamic-import-chunkname": {
+    "no-relative-parent-imports": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "confidence": "enforcement"
     },
-    "no-extraneous-dependencies": {
+    "no-restricted-paths": {
       "environment": "universal",
-      "detection": "structural-api",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-self-import": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unassigned-import": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unresolved": {
+      "environment": "universal",
+      "detection": "structural-pattern",
       "confidence": "enforcement"
     },
     "no-unused-modules": {
@@ -736,97 +779,79 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "max-dependencies": {
+    "no-useless-path-segments": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
-    },
-    "prefer-node-protocol": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "enforce-node-protocol-usage": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
     },
     "no-webpack-loader-syntax": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "no-barrel-file": {
+    "prefer-default-export": {
       "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-barrel-import": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "prefer-tree-shakeable-imports": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "detection": "data-flow-lightweight",
+      "confidence": "opt-in"
     },
     "prefer-direct-import": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-full-package-import": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "enforce-team-boundaries": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-legacy-imports": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "require-import-approval": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "prefer-modern-api": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "module-resolution": {
+    "prefer-node-protocol": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in",
-      "notes": "Source not found — manual review required"
+      "confidence": "enforcement"
     },
-    "import-style": {
+    "prefer-tree-shakeable-imports": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in",
-      "notes": "Source not found — manual review required"
+      "confidence": "review-prompt"
     },
-    "imports-first": {
+    "require-import-approval": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "enforcement",
-      "deprecated": "DEPRECATED alias of first, kept because eslint-plugin-import 2.32.0 exports it; use import-next/first"
+      "confidence": "opt-in"
     }
   },
   "eslint-plugin-jwt-security": {
+    "no-algorithm-confusion": {
+      "environment": "jwt",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-algorithm-none": {
       "environment": "jwt",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "no-algorithm-confusion": {
+    "no-decode-without-verify": {
+      "environment": "jwt",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-hardcoded-secret": {
+      "environment": "jwt",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-sensitive-payload": {
+      "environment": "jwt",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-timestamp-manipulation": {
+      "environment": "jwt",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-weak-secret": {
       "environment": "jwt",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -836,12 +861,7 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-decode-without-verify": {
-      "environment": "jwt",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-weak-secret": {
+    "require-audience-validation": {
       "environment": "jwt",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -850,11 +870,6 @@
       "environment": "jwt",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
-    },
-    "no-hardcoded-secret": {
-      "environment": "jwt",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
     },
     "require-issued-at": {
       "environment": "jwt",
@@ -866,57 +881,37 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "require-audience-validation": {
-      "environment": "jwt",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-timestamp-manipulation": {
-      "environment": "jwt",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
     "require-max-age": {
       "environment": "jwt",
       "detection": "structural-pattern",
       "confidence": "enforcement"
-    },
-    "no-sensitive-payload": {
-      "environment": "jwt",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-lambda-security": {
-    "no-hardcoded-credentials-sdk": {
-      "environment": "lambda",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-permissive-cors-response": {
-      "environment": "lambda",
-      "detection": "structural-api",
-      "confidence": "enforcement"
-    },
-    "no-permissive-cors-middy": {
-      "environment": "lambda",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-secrets-in-env": {
-      "environment": "lambda",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
     "no-env-logging": {
       "environment": "lambda",
       "detection": "structural-api",
       "confidence": "review-prompt"
     },
-    "no-unvalidated-event-body": {
+    "no-error-swallowing": {
       "environment": "lambda",
-      "detection": "data-flow-lightweight",
+      "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-exposed-debug-endpoints": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-exposed-error-details": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-hardcoded-credentials-sdk": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     },
     "no-missing-authorization-check": {
       "environment": "lambda",
@@ -928,19 +923,29 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "no-error-swallowing": {
+    "no-permissive-cors-middy": {
       "environment": "lambda",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "enforcement"
     },
-    "require-timeout-handling": {
+    "no-permissive-cors-response": {
+      "environment": "lambda",
+      "detection": "structural-api",
+      "confidence": "enforcement"
+    },
+    "no-secrets-in-env": {
       "environment": "lambda",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "enforcement"
     },
     "no-unbounded-batch-processing": {
       "environment": "lambda",
       "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unvalidated-event-body": {
+      "environment": "lambda",
+      "detection": "data-flow-lightweight",
       "confidence": "review-prompt"
     },
     "no-user-controlled-requests": {
@@ -948,15 +953,10 @@
       "detection": "structural-api",
       "confidence": "enforcement"
     },
-    "no-exposed-error-details": {
+    "require-timeout-handling": {
       "environment": "lambda",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-exposed-debug-endpoints": {
-      "environment": "lambda",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-maintainability": {
@@ -965,7 +965,12 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "nested-complexity-hotspots": {
+    "consistent-function-scoping": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "opt-in"
+    },
+    "error-message": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -980,32 +985,37 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "nested-complexity-hotspots": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-lonely-if": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "no-missing-error-context": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-negated-comparison": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     },
     "no-nested-ternary": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "consistent-function-scoping": {
-      "environment": "universal",
-      "detection": "data-flow-lightweight",
-      "confidence": "opt-in"
-    },
-    "no-unreadable-iife": {
+    "no-redundant-jump": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "confidence": "review-prompt"
     },
-    "error-message": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-missing-error-context": {
+    "no-redundant-promise-wrap": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -1020,20 +1030,20 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-unreadable-iife": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "prefer-direct-boolean-return": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-redundant-jump": {
+    "prefer-merged-if": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-negated-comparison": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "opt-in"
     }
   },
   "eslint-plugin-mcp-sdk-security": {
@@ -1188,25 +1198,15 @@
     }
   },
   "eslint-plugin-mongodb-security": {
-    "no-unsafe-query": {
+    "no-bypass-middleware": {
       "environment": "mongodb",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "review-prompt"
     },
-    "no-operator-injection": {
+    "no-debug-mode-production": {
       "environment": "mongodb",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-unsafe-where": {
-      "environment": "mongodb",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-unsafe-regex-query": {
-      "environment": "mongodb",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "detection": "structural-api",
+      "confidence": "review-prompt"
     },
     "no-hardcoded-connection-string": {
       "environment": "mongodb",
@@ -1218,32 +1218,12 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "require-tls-connection": {
+    "no-operator-injection": {
       "environment": "mongodb",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "require-auth-mechanism": {
-      "environment": "mongodb",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "require-schema-validation": {
-      "environment": "mongodb",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "enforcement"
     },
     "no-select-sensitive-fields": {
-      "environment": "mongodb",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-bypass-middleware": {
-      "environment": "mongodb",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-unsafe-populate": {
       "environment": "mongodb",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
@@ -1253,39 +1233,64 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "require-projection": {
+    "no-unsafe-populate": {
       "environment": "mongodb",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "confidence": "review-prompt"
+    },
+    "no-unsafe-query": {
+      "environment": "mongodb",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unsafe-regex-query": {
+      "environment": "mongodb",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unsafe-where": {
+      "environment": "mongodb",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-auth-mechanism": {
+      "environment": "mongodb",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     },
     "require-lean-queries": {
       "environment": "mongodb",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "no-debug-mode-production": {
+    "require-projection": {
       "environment": "mongodb",
-      "detection": "structural-api",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "require-schema-validation": {
+      "environment": "mongodb",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "require-tls-connection": {
+      "environment": "mongodb",
+      "detection": "structural-pattern",
       "confidence": "review-prompt"
     }
   },
   "eslint-plugin-nestjs-security": {
-    "require-guards": {
+    "no-exposed-private-fields": {
       "environment": "nestjs",
-      "detection": "structural-pattern",
+      "detection": "naming-heuristic",
+      "confidence": "review-prompt"
+    },
+    "no-hybrid-app-config-loss": {
+      "environment": "nestjs",
+      "detection": "structural-api",
       "confidence": "enforcement"
     },
     "no-missing-validation-pipe": {
-      "environment": "nestjs",
-      "detection": "structural-api",
-      "confidence": "enforcement"
-    },
-    "require-throttler": {
-      "environment": "nestjs",
-      "detection": "structural-api",
-      "confidence": "review-prompt"
-    },
-    "require-validation-pipe-whitelist": {
       "environment": "nestjs",
       "detection": "structural-api",
       "confidence": "enforcement"
@@ -1294,11 +1299,6 @@
       "environment": "nestjs",
       "detection": "structural-api",
       "confidence": "enforcement"
-    },
-    "no-exposed-private-fields": {
-      "environment": "nestjs",
-      "detection": "naming-heuristic",
-      "confidence": "review-prompt"
     },
     "no-res-bypass-serialization": {
       "environment": "nestjs",
@@ -1310,17 +1310,27 @@
       "detection": "structural-api",
       "confidence": "enforcement"
     },
-    "no-hybrid-app-config-loss": {
-      "environment": "nestjs",
-      "detection": "structural-api",
-      "confidence": "enforcement"
-    },
     "no-unsafe-multer-filename": {
       "environment": "nestjs",
       "detection": "structural-api",
       "confidence": "enforcement"
     },
+    "require-guards": {
+      "environment": "nestjs",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-throttler": {
+      "environment": "nestjs",
+      "detection": "structural-api",
+      "confidence": "review-prompt"
+    },
     "require-upload-size-limit": {
+      "environment": "nestjs",
+      "detection": "structural-api",
+      "confidence": "enforcement"
+    },
+    "require-validation-pipe-whitelist": {
       "environment": "nestjs",
       "detection": "structural-api",
       "confidence": "enforcement"
@@ -1440,6 +1450,11 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-modulo-biased-random": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-self-signed-certs": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -1472,6 +1487,11 @@
     },
     "no-toctou-vulnerability": {
       "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unanchored-ws-origin-check": {
+      "environment": "node",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
@@ -1525,6 +1545,11 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "require-emitter-error-handler": {
+      "environment": "node",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "require-secure-credential-storage": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -1541,21 +1566,6 @@
       "confidence": "opt-in"
     },
     "require-stream-error-handler": {
-      "environment": "node",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "require-emitter-error-handler": {
-      "environment": "node",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-modulo-biased-random": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-unanchored-ws-origin-check": {
       "environment": "node",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -1591,15 +1601,15 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-process-exit": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "no-debug-code-in-production": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "no-process-exit": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "no-verbose-error-messages": {
       "environment": "universal",
@@ -1618,47 +1628,7 @@
     }
   },
   "eslint-plugin-postgresql-security": {
-    "no-unsafe-query": {
-      "environment": "pg",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-insecure-ssl": {
-      "environment": "pg",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-hardcoded-credentials": {
-      "environment": "pg",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
     "check-query-params": {
-      "environment": "pg",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-missing-client-release": {
-      "environment": "pg",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-transaction-on-pool": {
-      "environment": "pg",
-      "detection": "structural-api",
-      "confidence": "enforcement"
-    },
-    "no-floating-query": {
-      "environment": "pg",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-select-all": {
-      "environment": "pg",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "prefer-pool-query": {
       "environment": "pg",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
@@ -1668,15 +1638,55 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-unsafe-search-path": {
+    "no-floating-query": {
       "environment": "pg",
       "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-hardcoded-credentials": {
+      "environment": "pg",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-insecure-ssl": {
+      "environment": "pg",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-missing-client-release": {
+      "environment": "pg",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-select-all": {
+      "environment": "pg",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-transaction-on-pool": {
+      "environment": "pg",
+      "detection": "structural-api",
       "confidence": "enforcement"
     },
     "no-unsafe-copy-from": {
       "environment": "pg",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "no-unsafe-query": {
+      "environment": "pg",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unsafe-search-path": {
+      "environment": "pg",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "prefer-pool-query": {
+      "environment": "pg",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     },
     "prevent-double-release": {
       "environment": "pg",
@@ -1689,6 +1699,11 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "alt-text": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     },
     "anchor-ambiguous-text": {
       "environment": "universal",
@@ -1730,27 +1745,12 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "control-has-associated-label": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "label-has-associated-control": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
     "click-events-have-key-events": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "label-has-for": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "mouse-events-have-key-events": {
+    "control-has-associated-label": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
@@ -1770,6 +1770,26 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "img-redundant-alt": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "interactive-supports-focus": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "label-has-associated-control": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "label-has-for": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
     "lang": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -1780,22 +1800,42 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "img-redundant-alt": {
+    "mouse-events-have-key-events": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "alt-text": {
+    "no-access-key": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-aria-hidden-on-focusable": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "interactive-supports-focus": {
+    "no-autofocus": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-distracting-elements": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
     "no-interactive-element-to-noninteractive-role": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-keyboard-inaccessible-elements": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-missing-aria-labels": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
@@ -1820,47 +1860,17 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "no-redundant-roles": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
     "no-static-element-interactions": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-access-key": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-aria-hidden-on-focusable": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-autofocus": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-keyboard-inaccessible-elements": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "tabindex-no-positive": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-distracting-elements": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-missing-aria-labels": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-redundant-roles": {
+    "prefer-tag-over-role": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
@@ -1875,15 +1885,15 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "prefer-tag-over-role": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
     "scope": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "tabindex-no-positive": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     },
     "wcag-a": {
       "environment": "universal",
@@ -1899,61 +1909,6 @@
     }
   },
   "eslint-plugin-react-features": {
-    "required-attributes": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "jsx-key": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-direct-mutation-state": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "require-optimization": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-set-state": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-this-in-sfc": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-access-state-in-setstate": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-children-prop": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-danger": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-string-refs": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-unknown-property": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
     "checked-requires-onchange-or-readonly": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -1969,10 +1924,25 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "forbid-foreign-prop-types": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "hooks-exhaustive-deps": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "jsx-handler-names": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "jsx-key": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     },
     "jsx-max-depth": {
       "environment": "universal",
@@ -1984,7 +1954,52 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "jsx-no-comment-textnodes": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "jsx-no-duplicate-props": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "jsx-no-literals": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "jsx-no-script-url": {
+      "environment": "universal",
+      "detection": "structural-api",
+      "confidence": "enforcement"
+    },
+    "jsx-no-target-blank": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "jsx-no-undef": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "jsx-pascal-case": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "jsx-uses-react": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "jsx-uses-vars": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-access-state-in-setstate": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -1994,10 +2009,40 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-arbitrary-token-class": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-arrow-function-lifecycle": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "no-children-prop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-danger": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-danger-with-children": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-default-test-id": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-deprecated": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     },
     "no-did-mount-set-state": {
       "environment": "universal",
@@ -2009,12 +2054,37 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-direct-mutation-state": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-find-dom-node": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-inline-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-invalid-html-attribute": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
     "no-is-mounted": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-is-prefix-prop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-kind-prop-discriminator": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -2034,6 +2104,11 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-raw-color-literal": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-redundant-should-component-update": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -2044,12 +2119,47 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-set-state": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-string-refs": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-this-in-sfc": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-typos": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
     "no-unescaped-entities": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unknown-property": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unnecessary-rerenders": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unsafe": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-wrapper-sub-component": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -2069,7 +2179,27 @@
       "detection": "data-flow-lightweight",
       "confidence": "opt-in"
     },
+    "react-class-to-hooks": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "react-in-jsx-scope": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "react-no-inline-functions": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "react-render-optimization": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "require-data-slot": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -2079,7 +2209,17 @@
       "detection": "data-flow-lightweight",
       "confidence": "opt-in"
     },
+    "require-optimization": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "require-render-return": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "required-attributes": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -2099,42 +2239,7 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "hooks-exhaustive-deps": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "jsx-no-target-blank": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "jsx-no-script-url": {
-      "environment": "universal",
-      "detection": "structural-api",
-      "confidence": "enforcement"
-    },
-    "jsx-no-duplicate-props": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-danger-with-children": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-deprecated": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-find-dom-node": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-unsafe": {
+    "style-prop-object": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -2143,135 +2248,15 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
-    },
-    "react-class-to-hooks": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-unnecessary-rerenders": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "react-render-optimization": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "react-no-inline-functions": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-default-test-id": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "require-data-slot": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-is-prefix-prop": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-inline-style": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-raw-color-literal": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-arbitrary-token-class": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-kind-prop-discriminator": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-wrapper-sub-component": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "jsx-no-comment-textnodes": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "jsx-no-undef": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "jsx-uses-react": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "jsx-uses-vars": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "style-prop-object": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "jsx-pascal-case": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "forbid-foreign-prop-types": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
     }
   },
   "eslint-plugin-reliability": {
-    "no-unhandled-promise": {
-      "environment": "universal",
-      "detection": "data-flow-lightweight",
-      "confidence": "opt-in"
-    },
-    "no-silent-errors": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-missing-error-context": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "error-message": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "no-missing-null-checks": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-unsafe-type-narrowing": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "require-network-timeout": {
+    "no-all-identical-branches": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -2281,17 +2266,7 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "no-jsdoc-terminator-in-example": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-unbounded-cause-recursion": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-identical-operands": {
+    "no-await-in-promise-combinator": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -2301,27 +2276,37 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "no-transposed-assignment-operator": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-overwritten-increment": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-unthrown-error": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-all-identical-branches": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
     "no-duplicate-branch-body": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-identical-operands": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-inline-listener-removal": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-jsdoc-terminator-in-example": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-label-in-switch": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-missing-error-context": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-missing-null-checks": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -2331,12 +2316,52 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "no-label-in-switch": {
+    "no-overwritten-increment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-silent-errors": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-single-promise-combinator": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
     "no-then-property": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-transposed-assignment-operator": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-unbounded-cause-recursion": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unhandled-promise": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "opt-in"
+    },
+    "no-unsafe-type-narrowing": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unthrown-error": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-network-timeout": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -2363,19 +2388,14 @@
       "detection": "source-text",
       "confidence": "enforcement"
     },
-    "no-invisible-characters": {
+    "no-directive-injection": {
       "environment": "universal",
-      "detection": "source-text",
+      "detection": "structural-api",
       "confidence": "enforcement"
     },
     "no-disabled-template-escaping": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
-    },
-    "no-directive-injection": {
-      "environment": "universal",
-      "detection": "structural-api",
       "confidence": "enforcement"
     },
     "no-electron-security-issues": {
@@ -2427,6 +2447,11 @@
     "no-insecure-comparison": {
       "environment": "universal",
       "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invisible-characters": {
+      "environment": "universal",
+      "detection": "source-text",
       "confidence": "enforcement"
     },
     "no-ldap-injection": {
@@ -2481,6 +2506,11 @@
       "detection": "naming-heuristic",
       "confidence": "review-prompt"
     },
+    "no-unguarded-uri-decode": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-unlimited-resource-allocation": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -2524,11 +2554,6 @@
       "deprecated": "Use express-security plugin instead — this rule requires Express route handler context"
     },
     "require-secure-defaults": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-unguarded-uri-decode": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -2587,7 +2612,12 @@
     }
   },
   "eslint-plugin-vercel-ai-security": {
-    "require-validated-prompt": {
+    "no-dynamic-system-prompt": {
+      "environment": "vercel-ai",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-hardcoded-api-keys": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -2597,12 +2627,12 @@
       "detection": "naming-heuristic",
       "confidence": "review-prompt"
     },
-    "no-training-data-exposure": {
+    "no-system-prompt-leak": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "enforcement"
     },
-    "require-request-timeout": {
+    "no-training-data-exposure": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
@@ -2612,42 +2642,57 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "require-tool-confirmation": {
+    "require-abort-signal": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "opt-in"
     },
-    "no-system-prompt-leak": {
+    "require-audit-logging": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
-      "confidence": "enforcement"
+      "confidence": "opt-in"
     },
     "require-embedding-validation": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "require-output-validation": {
-      "environment": "vercel-ai",
-      "detection": "data-flow-lightweight",
-      "confidence": "opt-in"
-    },
-    "require-max-tokens": {
+    "require-error-handling": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "opt-in"
     },
     "require-max-steps": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "require-abort-signal": {
+    "require-max-tokens": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "require-output-filtering": {
+      "environment": "vercel-ai",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "require-output-validation": {
+      "environment": "vercel-ai",
+      "detection": "data-flow-lightweight",
       "confidence": "opt-in"
     },
-    "no-dynamic-system-prompt": {
+    "require-rag-content-validation": {
+      "environment": "vercel-ai",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "require-request-timeout": {
+      "environment": "vercel-ai",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "require-tool-confirmation": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -2657,30 +2702,10 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-hardcoded-api-keys": {
+    "require-validated-prompt": {
       "environment": "vercel-ai",
       "detection": "structural-pattern",
       "confidence": "enforcement"
-    },
-    "require-output-filtering": {
-      "environment": "vercel-ai",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "require-rag-content-validation": {
-      "environment": "vercel-ai",
-      "detection": "data-flow-lightweight",
-      "confidence": "review-prompt"
-    },
-    "require-error-handling": {
-      "environment": "vercel-ai",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "require-audit-logging": {
-      "environment": "vercel-ai",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
     }
   },
   "eslint-plugin-sequelize-security": {
@@ -2730,17 +2755,17 @@
     }
   },
   "eslint-plugin-prisma-security": {
-    "no-raw-identifier-interpolation": {
-      "environment": "prisma",
-      "detection": "structural-pattern",
-      "confidence": "enforcement",
-      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template ($queryRaw / $executeRaw), where no-unsafe-query is silent by design — its sinks are the raw string APIs."
-    },
     "no-mass-assignment": {
       "environment": "prisma",
       "detection": "structural-pattern",
       "confidence": "enforcement",
       "notes": "Instantiates createMassAssignmentRule (@interlace/eslint-devkit). Reports an inbound request object, or a spread of one, reaching a write. A payload that names its fields is the fix and stays silent."
+    },
+    "no-raw-identifier-interpolation": {
+      "environment": "prisma",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template ($queryRaw / $executeRaw), where no-unsafe-query is silent by design — its sinks are the raw string APIs."
     },
     "no-unsafe-query": {
       "environment": "prisma",
@@ -2756,17 +2781,17 @@
     }
   },
   "eslint-plugin-drizzle-security": {
-    "no-raw-identifier-interpolation": {
-      "environment": "drizzle",
-      "detection": "structural-pattern",
-      "confidence": "enforcement",
-      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template (sql``), where no-unsafe-query is silent by design — its sinks are the raw string APIs."
-    },
     "no-mass-assignment": {
       "environment": "drizzle",
       "detection": "structural-pattern",
       "confidence": "enforcement",
       "notes": "Instantiates createMassAssignmentRule (@interlace/eslint-devkit). Reports an inbound request object, or a spread of one, reaching a write. A payload that names its fields is the fix and stays silent."
+    },
+    "no-raw-identifier-interpolation": {
+      "environment": "drizzle",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template (sql``), where no-unsafe-query is silent by design — its sinks are the raw string APIs."
     },
     "no-unsafe-query": {
       "environment": "drizzle",

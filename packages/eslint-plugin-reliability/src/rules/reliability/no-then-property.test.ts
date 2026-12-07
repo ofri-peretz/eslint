@@ -37,6 +37,11 @@ ruleTester.run('no-then-property', noThenProperty, {
     },
     { name: 'another class member', code: 'class A { next() {} }' },
     { name: 'an export of another name', code: 'const x = 1; export { x };' },
+    { name: 'a bare re-export', code: "export * from './other';" },
+    {
+      name: 'a namespace re-export of another name',
+      code: "export * as ns from './other';",
+    },
     { name: 'calling then is fine', code: 'p.then(f);' },
     { name: 'another key', code: 'const o = { next() {} };' },
     { name: 'a then variable', code: 'const then = 1;' },
@@ -62,6 +67,16 @@ ruleTester.run('no-then-property', noThenProperty, {
       name: 'a spread does not make it a condition',
       code: 'const o = { ...x, then() {} };',
       errors: [{ messageId: 'thenProperty', data: { kind: 'object' } }],
+    },
+    {
+      name: 'a namespace re-export named then',
+      code: "export * as then from './other';",
+      errors: [{ messageId: 'thenProperty', data: { kind: 'module' } }],
+    },
+    {
+      name: 'a string-named namespace re-export',
+      code: "export * as 'then' from './other';",
+      errors: [{ messageId: 'thenProperty', data: { kind: 'module' } }],
     },
     {
       name: 'a string-named export',

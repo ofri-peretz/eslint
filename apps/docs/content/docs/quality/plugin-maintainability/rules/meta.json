@@ -14,9 +14,11 @@
     "no-negated-comparison",
     "no-nested-ternary",
     "no-redundant-jump",
+    "no-redundant-promise-wrap",
     "no-silent-errors",
     "no-unhandled-promise",
     "no-unreadable-iife",
-    "prefer-direct-boolean-return"
+    "prefer-direct-boolean-return",
+    "prefer-merged-if"
   ]
 }

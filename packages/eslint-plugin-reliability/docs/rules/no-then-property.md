@@ -42,6 +42,7 @@ class Builder {
 }
 
 export function then() {}
+export * as then from './handlers';
 Object.defineProperty(result, 'then', { value: next });
 ```
 

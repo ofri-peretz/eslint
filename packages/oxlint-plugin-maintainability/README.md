@@ -24,7 +24,7 @@
 
 ## Covered natively by oxlint
 
-oxlint already ships 5 of these 15 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
+oxlint already ships 5 of these 17 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
 
 | This plugin                                   | oxlint built-in                       |
 | :-------------------------------------------- | :------------------------------------ |
@@ -34,7 +34,7 @@ oxlint already ships 5 of these 15 rules as built-ins. Enable the built-in inste
 | `maintainability/no-nested-ternary`           | `eslint/no-nested-ternary`            |
 | `maintainability/no-unreadable-iife`          | `unicorn/no-unreadable-iife`          |
 
-What this package adds to oxlint is the other 10: every rule in the table below that is not listed here.
+What this package adds to oxlint is the other 12: every rule in the table below that is not listed here.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -123,10 +123,12 @@ Install [`eslint-plugin-maintainability`](https://www.npmjs.com/package/eslint-p
 | [no-negated-comparison](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/no-negated-comparison?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)               |          |       |      | Disallow negating an equality comparison.                                                             | 🟢  |     | ⚠️  |     |     |     |
 | [no-nested-ternary](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/no-nested-ternary?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)                       |          |       |      | Prevent nested ternary expressions for better readability                                             | 🟢  |     |     |     | 💡  |     |
 | [no-redundant-jump](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/no-redundant-jump?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)                       |          |       |      | Disallow a bare return or continue that is the last thing its function or loop does.                  | 🟢  |     | ⚠️  |     |     |     |
+| [no-redundant-promise-wrap](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/no-redundant-promise-wrap?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)       |          |       |      | Disallow returning Promise.resolve or Promise.reject from an async function.                          | 🟢  |     | ⚠️  |     |     |     |
 | [no-silent-errors](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/no-silent-errors?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)                         |          |       |      | Report catch blocks that do nothing, so an error is never silently swallowed.                         | 🟢  |     |     |     | 💡  |     |
 | [no-unhandled-promise](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/no-unhandled-promise?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)                 | CWE-1024 |       |      | Disallow unhandled Promise rejections with LLM-optimized suggestions for proper async error handling. | 🟢  |     |     |     | 💡  |     |
 | [no-unreadable-iife](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/no-unreadable-iife?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)                     |          |       |      | Disallow unreadable IIFE (Immediately Invoked Function Expression) patterns                           | 🟢  |     |     |     | 💡  |     |
 | [prefer-direct-boolean-return](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/prefer-direct-boolean-return?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability) |          |       |      | Prefer returning a condition over an if that returns true in one branch and false in the other.       | 🟢  |     | ⚠️  |     |     |     |
+| [prefer-merged-if](https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/prefer-merged-if?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-maintainability)                         |          |       |      | Prefer one if with && over an if whose only statement is another if, neither with an else.            | 🟢  |     | ⚠️  |     |     |     |
 
 <!-- AUTO-GENERATED:ECOSYSTEM_TABLE:START - Do not edit manually -->
 

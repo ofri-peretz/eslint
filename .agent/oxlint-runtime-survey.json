@@ -1088,6 +1088,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/no-redundant-promise-wrap": {
+      "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/no-silent-errors": {
       "cases": 65,
       "failed": 0,
@@ -1105,6 +1110,11 @@
     },
     "eslint-plugin-maintainability/maintainability/prefer-direct-boolean-return": {
       "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/prefer-merged-if": {
+      "cases": 9,
       "failed": 0,
       "examples": []
     },
@@ -1143,6 +1153,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/no-redundant-promise-wrap": {
+      "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/no-silent-errors": {
       "cases": 65,
       "failed": 0,
@@ -1160,6 +1175,11 @@
     },
     "eslint-plugin-maintainability/prefer-direct-boolean-return": {
       "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/prefer-merged-if": {
+      "cases": 9,
       "failed": 0,
       "examples": []
     },
@@ -2729,6 +2749,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-await-in-promise-combinator": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-combined-case-values": {
       "cases": 8,
       "failed": 0,
@@ -2741,6 +2766,11 @@
     },
     "eslint-plugin-reliability/no-identical-operands": {
       "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-inline-listener-removal": {
+      "cases": 11,
       "failed": 0,
       "examples": []
     },
@@ -2776,6 +2806,11 @@
     },
     "eslint-plugin-reliability/no-silent-errors": {
       "cases": 65,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-single-promise-combinator": {
+      "cases": 9,
       "failed": 0,
       "examples": []
     },
@@ -2819,6 +2854,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-await-in-promise-combinator": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-combined-case-values": {
       "cases": 8,
       "failed": 0,
@@ -2831,6 +2871,11 @@
     },
     "eslint-plugin-reliability/reliability/no-identical-operands": {
       "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-inline-listener-removal": {
+      "cases": 11,
       "failed": 0,
       "examples": []
     },
@@ -2855,6 +2900,11 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-overwritten-increment": {
+      "cases": 9,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-single-promise-combinator": {
       "cases": 9,
       "failed": 0,
       "examples": []

@@ -29,15 +29,18 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 13    | 12     | 1        |
+| `recommended` | 16    | 15     | 1        |
 
 ### `recommended`
 
-13 rules:
+16 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
 - `require-network-timeout` (error): Require timeout limits for network requests.
+- `no-await-in-promise-combinator` (error): Disallow awaiting an element of the array passed to Promise.all, allSettled, any or race.
+- `no-single-promise-combinator` (error): Disallow Promise.all, any or race over an array literal of one element.
+- `no-inline-listener-removal` (error): Disallow passing a freshly created function to removeEventListener.
 - `no-identical-operands` (error): Disallow the same operand on both sides of an operator, or twice in a logical chain.
 - `no-combined-case-values` (error): Disallow a comma or logical OR in a case test, which matches only one value.
 - `no-transposed-assignment-operator` (error): Disallow `=+`, `=-` and `=!`, transposed compound operators that assign instead of update.
