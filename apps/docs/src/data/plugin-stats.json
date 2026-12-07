@@ -13,7 +13,7 @@
       "rules": 46,
       "description": "ESLint browser security and XSS rules — detects DOM XSS, postMessage abuse, tokens in localStorage, insecure cookies, clickjacking, mixed content, and CSP gaps",
       "category": "security",
-      "version": "3.1.8",
+      "version": "3.1.9",
       "published": true
     },
     {
@@ -21,7 +21,7 @@
       "rules": 36,
       "description": "ESLint security rules for secure coding — detects LDAP, XPath, XXE, GraphQL and template injection, unsafe deserialization, ReDoS, missing authentication, and PII in logs",
       "category": "security",
-      "version": "6.5.13",
+      "version": "6.5.14",
       "published": true
     },
     {
@@ -205,7 +205,7 @@
       "rules": 20,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.2.0",
+      "version": "5.3.0",
       "published": true
     },
     {
@@ -253,7 +253,7 @@
       "rules": 68,
       "description": "ESLint React hooks and JSX rules — prop-types, JSX correctness, render performance, and class-to-hooks migration for modern React codebases",
       "category": "react",
-      "version": "2.4.7",
+      "version": "2.4.8",
       "published": true
     },
     {
