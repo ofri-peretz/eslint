@@ -1850,8 +1850,73 @@ export class UsersController {
 }`,
       options: [{ detectGlobalGuards: false }],
     },
+    {
+      name: 'a function whose results are unknown (no return) is not guessed unrunnable',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+function Helper() {}
+@Controller('users')
+export class UsersController {
+  @UseGuards(Helper) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'a function returning an object literal may run',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+function LiteralGuard() { return { canActivate: () => true }; }
+@Controller('users')
+export class UsersController {
+  @UseGuards(LiteralGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'a function with one object-literal return among others may run',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+function MixedGuard(open: boolean) {
+  if (open) return { canActivate: () => true };
+  return null;
+}
+@Controller('users')
+export class UsersController {
+  @UseGuards(MixedGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
+    {
+      name: 'an extends cycle ends and is not guessed unrunnable',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+class LoopA extends LoopB {}
+class LoopB extends LoopA {}
+@Controller('users')
+export class UsersController {
+  @UseGuards(LoopA) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+    },
   ],
   invalid: [
+    {
+      name: 'a class with members but no canActivate cannot run',
+      code: `
+import { Controller, Get, UseGuards } from '@nestjs/common';
+class HelperGuard { check() { return true; } ready = true; }
+@Controller('users')
+export class UsersController {
+  @UseGuards(HelperGuard) @Get('a') a() {}
+}`,
+      options: [{ detectGlobalGuards: false }],
+      errors: [
+        {
+          messageId: 'unrunnableGuard',
+          data: { name: 'a', guard: 'HelperGuard' },
+        },
+      ],
+    },
     {
       name: 'the intent fixture reports lines 16, 17 and 18',
       code: unrunnableFixture,
