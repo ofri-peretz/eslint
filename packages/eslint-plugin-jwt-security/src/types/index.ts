@@ -54,6 +54,8 @@ export interface NoDecodeWithoutVerifyOptions extends JwtRuleOptions {
 export interface NoWeakSecretOptions extends JwtRuleOptions {
   /** Minimum secret length in characters. Default: 32 (256 bits) */
   minSecretLength?: number;
+  /** Allow `allowShortSecret: true` of `@nestjs/authentication`. Default: false */
+  allowNestAuthShortSecret?: boolean;
 }
 
 export interface RequireExpirationOptions extends JwtRuleOptions {

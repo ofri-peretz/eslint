@@ -80,12 +80,19 @@ signer.sign(privateKey, 'base64'); // 'base64' is an encoding, not a secret
 
 ## Options
 
-| Option               | Type       | Default | Description                                                                             |
-| -------------------- | ---------- | ------- | --------------------------------------------------------------------------------------- |
-| `minSecretLength`    | `integer`  | `32`    | Minimum secret length in characters                                                     |
-| `trustedSanitizers`  | `string[]` | `[]`    | **No effect** — accepted so existing configs stay valid; the rule does not read it yet. |
-| `trustedAnnotations` | `string[]` | `[]`    | **No effect** — accepted so existing configs stay valid; the rule does not read it yet. |
-| `strictMode`         | `boolean`  | `false` | **No effect** — accepted so existing configs stay valid; the rule does not read it yet. |
+| Option                     | Type       | Default | Description                                                                                                     |
+| -------------------------- | ---------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `minSecretLength`          | `integer`  | `32`    | Minimum secret length in characters                                                                             |
+| `trustedSanitizers`        | `string[]` | `[]`    | **No effect** — accepted so existing configs stay valid; the rule does not read it yet.                         |
+| `trustedAnnotations`       | `string[]` | `[]`    | **No effect** — accepted so existing configs stay valid; the rule does not read it yet.                         |
+| `strictMode`               | `boolean`  | `false` | **No effect** — accepted so existing configs stay valid; the rule does not read it yet.                         |
+| `allowNestAuthShortSecret` | `boolean`  | `false` | Stop reporting `allowShortSecret: true` of `@nestjs/authentication`, for a secret other services already share. |
+
+`@nestjs/authentication` 0.1.7 accepts an HMAC secret under the hash's size when
+`allowShortSecret: true` is passed to `JwtSigner`, `JwtVerifier`,
+`JwtBearerProvider` (or `super()` of a subclass) or to the `accessToken` of
+`AuthenticationModule.forRoot()`. The rule reports that property, with the key's
+length when the key is a literal.
 
 ```javascript
 {
