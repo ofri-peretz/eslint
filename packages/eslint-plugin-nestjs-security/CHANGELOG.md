@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-nestjs-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.4.0
+
+### Minor Changes
+
+- **✨ Feature** — `require-guards` reports `unrunnableGuard` when every guard on a route is one NestJS cannot run: a guard factory passed uncalled (`@UseGuards(RoleGuard)`) or a class with no concrete `canActivate` (an abstract token), read in the same file. Before nest 12.5.0 and 11.2.10 such routes served every caller.
+
 ## 4.3.7
 
 ### Patch Changes
