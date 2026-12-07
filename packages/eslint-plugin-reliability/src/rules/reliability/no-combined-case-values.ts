@@ -35,7 +35,7 @@ export const noCombinedCaseValues = createRule<RuleOptions, MessageIds>({
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-combined-case-values.md',
       description:
-        'Disallow `case a, b:` and `case a || b:`, which match only one value',
+        'Disallow a comma or logical OR in a case test, which matches only one value.',
     },
     messages: {
       commaOrLogicalCase: formatLLMMessage({
