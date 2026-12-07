@@ -42,7 +42,6 @@ export const noOverwrittenIncrement = createRule<RuleOptions, MessageIds>({
   meta: {
     interop: {
       runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'sonarjs/no-useless-increment',
     },
     type: 'problem',
     docs: {

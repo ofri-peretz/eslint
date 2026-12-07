@@ -88,6 +88,21 @@ ruleTester.run('no-unthrown-error', noUnthrownError, {
       ],
     },
     {
+      name: 'a parenthesised error: throw goes before the paren',
+      code: `(new ValidationError('x'));`,
+      errors: [
+        {
+          messageId: 'unthrownError',
+          suggestions: [
+            {
+              messageId: 'addThrow',
+              output: `throw (new ValidationError('x'));`,
+            },
+          ],
+        },
+      ],
+    },
+    {
       name: 'a namespaced exception class',
       code: `new errors.NotFoundException();`,
       errors: [

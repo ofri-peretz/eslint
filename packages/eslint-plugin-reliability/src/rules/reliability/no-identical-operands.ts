@@ -99,7 +99,6 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
   meta: {
     interop: {
       runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'sonarjs/no-identical-expressions',
     },
     type: 'problem',
     docs: {

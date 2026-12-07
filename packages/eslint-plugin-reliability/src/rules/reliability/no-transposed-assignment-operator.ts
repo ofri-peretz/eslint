@@ -36,7 +36,6 @@ export const noTransposedAssignmentOperator = createRule<
   meta: {
     interop: {
       runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'sonarjs/non-existent-operator',
     },
     type: 'problem',
     docs: {

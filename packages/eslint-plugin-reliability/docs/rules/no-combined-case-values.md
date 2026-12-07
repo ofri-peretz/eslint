@@ -1,6 +1,6 @@
 ---
 title: no-combined-case-values
-description: Disallow `case a, b:` and `case a || b:`, which match only one value.
+description: Disallow a comma or logical OR in a case test, which matches only one value.
 tags: ['reliability', 'correctness', 'ai-generated-code']
 category: quality
 autofix: false

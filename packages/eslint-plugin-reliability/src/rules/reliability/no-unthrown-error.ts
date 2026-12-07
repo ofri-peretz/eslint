@@ -25,6 +25,8 @@ import {
 type MessageIds = 'unthrownError' | 'addThrow';
 type RuleOptions = [];
 
+// Decides by callee name, as sonarjs does: without types, the `Error`/`Exception`
+// suffix is the only signal that `new X()` builds an error. Deliberate trade-off.
 const ERROR_NAME = /(?:Error|Exception)$/;
 
 function calleeName(callee: TSESTree.Expression): string | undefined {
@@ -40,7 +42,6 @@ export const noUnthrownError = createRule<RuleOptions, MessageIds>({
   meta: {
     interop: {
       runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'sonarjs/no-unthrown-error',
     },
     type: 'problem',
     docs: {
@@ -79,7 +80,7 @@ export const noUnthrownError = createRule<RuleOptions, MessageIds>({
           suggest: [
             {
               messageId: 'addThrow',
-              fix: (fixer) => fixer.insertTextBefore(expr, 'throw '),
+              fix: (fixer) => fixer.insertTextBefore(node, 'throw '),
             },
           ],
         });

@@ -30,7 +30,6 @@ export const noCombinedCaseValues = createRule<RuleOptions, MessageIds>({
   meta: {
     interop: {
       runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'sonarjs/comma-or-logical-or-case',
     },
     type: 'problem',
     docs: {
