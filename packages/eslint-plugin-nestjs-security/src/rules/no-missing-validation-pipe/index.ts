@@ -20,6 +20,7 @@ import {
   formatLLMMessage,
   MessageIcons,
   isTestFilePath,
+  propertyName,
   staticString,
 } from '@interlace/eslint-devkit';
 import {
@@ -48,7 +49,8 @@ type MessageIds =
   | 'missingValidation'
   | 'undecoratedDto'
   | 'schemaWithoutPipe'
-  | 'shapeWithoutClass';
+  | 'shapeWithoutClass'
+  | 'validationPipeWithoutMetadata';
 
 /**
  * Packages whose pipes validate a request against a Zod schema. A pipe is
@@ -115,6 +117,13 @@ export interface Options {
    * configured application.
    */
   detectGlobalPipes?: boolean;
+  /**
+   * Treat the build as emitting decorator metadata whatever the project scan
+   * reads. Default: false. For a build the scan cannot see, or a project that
+   * gives every validated parameter its own
+   * `new ValidationPipe({ expectedType: Dto })`.
+   */
+  assumeDecoratorMetadata?: boolean;
 }
 
 type RuleOptions = [Options?];
@@ -226,6 +235,18 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
         fix: 'Register the pipe that reads the schema: app.useGlobalPipes(new StandardSchemaValidationPipe()), or @UsePipes(StandardSchemaValidationPipe) on the controller or handler',
         documentationLink: 'https://docs.nestjs.com/techniques/validation',
       }),
+      validationPipeWithoutMetadata: formatLLMMessage({
+        icon: MessageIcons.SECURITY,
+        issueName: 'ValidationPipe Without Decorator Metadata',
+        cwe: 'CWE-20',
+        owasp: 'A03:2021',
+        cvss: 8.6,
+        description:
+          'This ValidationPipe is registered, but the build does not emit decorator metadata, so no parameter has a metatype and the pipe returns every value unvalidated',
+        severity: 'HIGH',
+        fix: 'Set "emitDecoratorMetadata": true in the tsconfig the build reads (or jsc.transform.decoratorMetadata in .swcrc), or give each validated parameter its own pipe: @Body(new ValidationPipe({ expectedType: CreateUserDto }))',
+        documentationLink: 'https://docs.nestjs.com/techniques/validation',
+      }),
     },
     schema: [
       {
@@ -250,6 +271,12 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
             description:
               'Require a per-handler pipe even when a global one is registered',
           },
+          assumeDecoratorMetadata: {
+            type: 'boolean',
+            default: false,
+            description:
+              'Assume the build emits decorator metadata even if the project scan reads that it does not',
+          },
         },
         additionalProperties: false,
       },
@@ -261,6 +288,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       assumeGlobalPipes: false,
       detectGlobalPipes: true,
       requireExplicitPipe: false,
+      assumeDecoratorMetadata: false,
     },
   ],
   create(context: TSESLint.RuleContext<MessageIds, RuleOptions>, [options]) {
@@ -274,6 +302,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       assumeGlobalPipes,
       detectGlobalPipes,
       requireExplicitPipe,
+      assumeDecoratorMetadata,
     } = options as Required<Options>;
 
     if (allowInTests && isTestFilePath(context.filename)) {
@@ -650,7 +679,61 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       );
     }
 
+    const isNestExport = (
+      node: TSESTree.Node,
+      module: string,
+      name: string,
+    ): boolean =>
+      isModuleExport(node, context.sourceCode.getScope(node), module, name);
+    const isValidationPipe = (node: TSESTree.Node): boolean =>
+      isNestExport(node, '@nestjs/common', 'ValidationPipe');
+    const reportWithoutMetadata = (node: TSESTree.Node): void => {
+      if (getProjectContext(context).emitsDecoratorMetadata !== 'no') return;
+      context.report({ node, messageId: 'validationPipeWithoutMetadata' });
+    };
+    /** The value of the `key` property of `object`, in any static spelling. */
+    const staticProperty = (
+      object: TSESTree.ObjectExpression,
+      key: string,
+    ): TSESTree.Node | undefined =>
+      object.properties.find(
+        (p): p is TSESTree.Property =>
+          p.type === AST_NODE_TYPES.Property && objectKeyName(p) === key,
+      )?.value;
+
     return {
+      // `app.useGlobalPipes(new ValidationPipe())` on a build that emits no
+      // `design:paramtypes`: the pipe has no metatype for any parameter and
+      // returns every value unchanged (nest v12.5.0 warns at startup). One
+      // report per registration. Only a `no` reports; `unknown` abstains.
+      CallExpression(node: TSESTree.CallExpression) {
+        if (assumeDecoratorMetadata) return;
+        if (node.callee.type !== AST_NODE_TYPES.MemberExpression) return;
+        if (propertyName(node.callee) !== 'useGlobalPipes') return;
+        for (const arg of node.arguments) {
+          if (arg.type !== AST_NODE_TYPES.NewExpression) continue;
+          if (isValidationPipe(arg.callee)) reportWithoutMetadata(arg);
+        }
+      },
+      // The same pipe registered as a provider:
+      // `{ provide: APP_PIPE, useClass: ValidationPipe }` or
+      // `{ provide: APP_PIPE, useValue: new ValidationPipe() }`.
+      // ponytail: `useFactory` is not followed; its return is not visible here.
+      ObjectExpression(node: TSESTree.ObjectExpression) {
+        if (assumeDecoratorMetadata) return;
+        const provide = staticProperty(node, 'provide');
+        if (!provide || !isNestExport(provide, '@nestjs/core', 'APP_PIPE'))
+          return;
+        const useClass = staticProperty(node, 'useClass');
+        if (useClass && isValidationPipe(useClass))
+          return reportWithoutMetadata(useClass);
+        const useValue = staticProperty(node, 'useValue');
+        if (
+          useValue?.type === AST_NODE_TYPES.NewExpression &&
+          isValidationPipe(useValue.callee)
+        )
+          reportWithoutMetadata(useValue);
+      },
       MethodDefinition(node: TSESTree.MethodDefinition) {
         const cls = enclosingClass(node);
         if (!cls || !isControllerClass(cls)) return;

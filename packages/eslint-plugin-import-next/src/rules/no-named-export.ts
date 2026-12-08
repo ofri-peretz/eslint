@@ -33,7 +33,7 @@ export const noNamedExport = createRule<RuleOptions, MessageIds>({
   name: 'no-named-export',
   meta: {
     interop: {
-      runtimes: ['eslint'],
+      runtimes: ['eslint', 'oxlint'],
       nativeEquivalent: 'import/no-named-export',
     },
     type: 'problem',
