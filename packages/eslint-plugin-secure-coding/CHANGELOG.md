@@ -5,6 +5,13 @@ All notable changes to `eslint-plugin-secure-coding` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.5.15
+
+### Patch Changes
+
+- **🐛 Fix** — no-xpath-injection no longer crashes on template nodes without `quasis` (for example nodes from `@angular-eslint/template-parser`). Such a node is treated as having no literal text instead of throwing.
+- **🔗 Dependencies** — updated workspace dependencies: `@interlace/eslint-devkit@2.5.4`
+
 ## 6.5.14
 
 ### Patch Changes
