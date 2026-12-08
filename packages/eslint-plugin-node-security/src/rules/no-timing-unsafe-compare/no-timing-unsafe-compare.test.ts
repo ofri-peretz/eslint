@@ -310,6 +310,7 @@ if ((pick())(presented, storedToken) === 0) { ok(); }`,
         },
         // == operator
         {
+          name: 'two secrets checked with loose == leak timing the same as ===',
           code: 'if (secret == otherSecret) {}',
           errors: [{ messageId: 'timingUnsafeCompare' }],
         },
