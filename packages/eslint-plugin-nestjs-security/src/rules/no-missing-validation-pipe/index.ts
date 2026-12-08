@@ -688,6 +688,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
     const isValidationPipe = (node: TSESTree.Node): boolean =>
       isNestExport(node, '@nestjs/common', 'ValidationPipe');
     const reportWithoutMetadata = (node: TSESTree.Node): void => {
+      if (assumeDecoratorMetadata) return;
       if (getProjectContext(context).emitsDecoratorMetadata !== 'no') return;
       context.report({ node, messageId: 'validationPipeWithoutMetadata' });
     };
@@ -707,7 +708,6 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       // returns every value unchanged (nest v12.5.0 warns at startup). One
       // report per registration. Only a `no` reports; `unknown` abstains.
       CallExpression(node: TSESTree.CallExpression) {
-        if (assumeDecoratorMetadata) return;
         if (node.callee.type !== AST_NODE_TYPES.MemberExpression) return;
         if (propertyName(node.callee) !== 'useGlobalPipes') return;
         for (const arg of node.arguments) {
@@ -720,7 +720,6 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       // `{ provide: APP_PIPE, useValue: new ValidationPipe() }`.
       // ponytail: `useFactory` is not followed; its return is not visible here.
       ObjectExpression(node: TSESTree.ObjectExpression) {
-        if (assumeDecoratorMetadata) return;
         const provide = staticProperty(node, 'provide');
         if (!provide || !isNestExport(provide, '@nestjs/core', 'APP_PIPE'))
           return;
@@ -786,6 +785,27 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
           // schema pipe validates only what a `schema` option tells it to.
           const { pipes, hasSchema, keyed } =
             readInputDecorator(inputDecorator);
+          // A parameter's own ValidationPipe needs `expectedType` on a build
+          // without decorator metadata (design R4); options it cannot read
+          // (a reference, a spread, a computed key) get the benefit of the doubt.
+          for (const pipe of pipes) {
+            const created =
+              pipe.type === AST_NODE_TYPES.NewExpression ? pipe : null;
+            if (!isValidationPipe(created ? created.callee : pipe)) continue;
+            const options = created?.arguments[0];
+            if (
+              options === undefined ||
+              (options.type === AST_NODE_TYPES.ObjectExpression &&
+                options.properties.every((p) => {
+                  const key =
+                    p.type === AST_NODE_TYPES.Property
+                      ? objectKeyName(p)
+                      : null;
+                  return key !== null && key !== 'expectedType';
+                }))
+            )
+              reportWithoutMetadata(pipe);
+          }
           const pipeNames = pipes.map(expressionName);
           if (
             pipeNames.some(

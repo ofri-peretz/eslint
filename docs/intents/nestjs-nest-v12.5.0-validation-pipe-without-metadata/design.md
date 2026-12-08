@@ -30,6 +30,13 @@ ValidationPipe()`, proven by the `APP_PIPE without decorator metadata` block
 - **R3** `unknown` reports nothing.
   _Built with R2:_ the `metadata unknown: abstain` valid case.
 - **R4** `new ValidationPipe({ expectedType: Dto })` on the parameter is accepted.
+  _Built (night loop, 2026-12-08):_ a parameter's own `ValidationPipe` without
+  `expectedType` (`@Body(new ValidationPipe())`, `@Body(ValidationPipe)`) is
+  reported as `validationPipeWithoutMetadata` on a `no` build, and one with it
+  is not; options passed by reference, spread or under a computed key abstain.
+  Proven by the `parameter pipe without decorator metadata` block of the
+  rule's test. Not yet read: `@UsePipes(new ValidationPipe())` on the handler
+  or controller, which still silences the handler as before.
 
 ## Design
 

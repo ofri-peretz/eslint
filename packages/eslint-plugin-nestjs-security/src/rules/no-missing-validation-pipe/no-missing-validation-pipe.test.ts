@@ -1493,4 +1493,86 @@ const a = { ['provide']: APP_PIPE, 'useClass': ValidationPipe };`,
       ],
     },
   );
+
+  // R4: a parameter's own pipe with `expectedType` validates whatever the
+  // build emits; without it, the pipe is as blind as the global one.
+  const handler = (pipe: string): string => `
+import { Body, Controller, Post, ValidationPipe } from '@nestjs/common';
+@Controller('users')
+export class UsersController {
+  @Post()
+  create(@Body(${pipe}) dto: CreateUserDto) {}
+}`;
+
+  ruleTester.run(
+    'no-missing-validation-pipe (parameter pipe without decorator metadata)',
+    noMissingValidationPipe,
+    {
+      valid: [
+        {
+          name: 'expectedType on the parameter, metadata off',
+          filename: off,
+          code: handler('new ValidationPipe({ expectedType: CreateUserDto })'),
+        },
+        {
+          name: 'a quoted expectedType key',
+          filename: off,
+          code: handler(
+            "new ValidationPipe({ whitelist: true, 'expectedType': CreateUserDto })",
+          ),
+        },
+        {
+          name: 'options the rule cannot read: abstain',
+          filename: off,
+          code: handler(
+            'new ValidationPipe(options), new ValidationPipe({ ...options }), new ValidationPipe({ [key]: X })',
+          ),
+        },
+        {
+          name: 'parameter pipe, metadata on',
+          filename: on,
+          code: handler('new ValidationPipe()'),
+        },
+        {
+          name: 'parameter pipe, metadata unknown: abstain',
+          filename: unknown,
+          code: handler('new ValidationPipe()'),
+        },
+        {
+          name: 'parameter pipe, assumeDecoratorMetadata silences it',
+          filename: off,
+          code: handler('new ValidationPipe()'),
+          options: [{ assumeDecoratorMetadata: true }],
+        },
+        {
+          name: "the project's own pipe on the parameter",
+          filename: off,
+          code: handler('UserByIdPipe, new UserByIdPipe()'),
+        },
+      ],
+      invalid: [
+        {
+          name: 'parameter ValidationPipe without expectedType, metadata off',
+          filename: off,
+          code: handler('new ValidationPipe({ whitelist: true })'),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'parameter ValidationPipe class and a bare instance',
+          filename: off,
+          code: handler('ValidationPipe, new ValidationPipe()'),
+          errors: [
+            { messageId: 'validationPipeWithoutMetadata' },
+            { messageId: 'validationPipeWithoutMetadata' },
+          ],
+        },
+        {
+          name: 'a keyed body field with its own ValidationPipe',
+          filename: off,
+          code: handler("'user', new ValidationPipe()"),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+      ],
+    },
+  );
 });
