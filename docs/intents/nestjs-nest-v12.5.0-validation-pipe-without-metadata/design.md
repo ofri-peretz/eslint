@@ -23,7 +23,10 @@ Intent: [`intent.md`](./intent.md). **Status:** approved.
 on a build without decorator metadata` block of its test. The scan now reads
   a package with no `@nestjs/core` dependency as `unknown`: the repo's own
   fixtures sit in this plugin's package, whose `tsx` build helper read as `no`.
-  The `APP_PIPE` provider registration is not reported yet.
+  _Built for the `APP_PIPE` provider (night loop, 2026-12-07):_
+  `{ provide: APP_PIPE, useClass: ValidationPipe }` and `useValue: new
+ValidationPipe()`, proven by the `APP_PIPE without decorator metadata` block
+  of the same test. A `useFactory` provider is not followed.
 - **R3** `unknown` reports nothing.
   _Built with R2:_ the `metadata unknown: abstain` valid case.
 - **R4** `new ValidationPipe({ expectedType: Dto })` on the parameter is accepted.

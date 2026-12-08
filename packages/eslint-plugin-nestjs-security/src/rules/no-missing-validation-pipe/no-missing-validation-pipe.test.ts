@@ -1410,4 +1410,87 @@ app['useGlobalPipes'](new ValidationPipe());`,
       ],
     },
   );
+
+  const provider = (value: string): string => `
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+@Module({ providers: [{ provide: APP_PIPE, ${value} }] })
+export class AppModule {}`;
+
+  ruleTester.run(
+    'no-missing-validation-pipe (APP_PIPE without decorator metadata)',
+    noMissingValidationPipe,
+    {
+      valid: [
+        {
+          name: 'APP_PIPE, metadata on',
+          filename: on,
+          code: provider('useClass: ValidationPipe'),
+        },
+        {
+          name: 'APP_PIPE, metadata unknown: abstain',
+          filename: unknown,
+          code: provider('useClass: ValidationPipe'),
+        },
+        {
+          name: 'APP_PIPE, assumeDecoratorMetadata silences it',
+          filename: off,
+          code: provider('useClass: ValidationPipe'),
+          options: [{ assumeDecoratorMetadata: true }],
+        },
+        {
+          name: 'APP_PIPE with another pipe',
+          filename: off,
+          code: `import { ParseIntPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+const p = { provide: APP_PIPE, useClass: ParseIntPipe, useValue: new ParseIntPipe() };`,
+        },
+        {
+          name: 'APP_PIPE with a factory is not followed',
+          filename: off,
+          code: provider('useFactory: () => new ValidationPipe()'),
+        },
+        {
+          name: 'a same-named APP_PIPE from elsewhere, and APP_GUARD',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from './tokens';
+import { APP_GUARD } from '@nestjs/core';
+const a = { provide: APP_PIPE, useClass: ValidationPipe };
+const b = { provide: APP_GUARD, useClass: ValidationPipe };`,
+        },
+        {
+          name: 'a dynamic key, a spread, an empty object',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+const a = { [k]: APP_PIPE, useClass: ValidationPipe };
+const b = { ...x, provide: APP_PIPE };
+const c = {};`,
+        },
+      ],
+      invalid: [
+        {
+          name: 'APP_PIPE under quoted and computed keys',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+const a = { ['provide']: APP_PIPE, 'useClass': ValidationPipe };`,
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'APP_PIPE useClass, metadata off',
+          filename: off,
+          code: provider('useClass: ValidationPipe'),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'APP_PIPE useValue, metadata off',
+          filename: off,
+          code: provider('useValue: new ValidationPipe({ whitelist: true })'),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+      ],
+    },
+  );
 });
