@@ -5,6 +5,12 @@ All notable changes to `@interlace/eslint-devkit` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.5.4
+
+### Patch Changes
+
+- **🐛 Fix** — test-file detection no longer treats every file as a test when the repo is checked out under a folder named like a test directory (`~/work/client-tests/app`, a worktree called `…-spec`). Only the directories below the working directory decide, so rules using `skipTestFiles` report again in such checkouts.
+
 ## 2.5.3
 
 ### Patch Changes
