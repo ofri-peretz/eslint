@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1762,
+  "releaseCount": 1765,
   "packageCount": 68,
-  "entryCount": 3708,
+  "entryCount": 3712,
   "oldestYear": 2024,
   "releases": [
     {
@@ -35525,6 +35525,21 @@
       ]
     },
     {
+      "package": "@interlace/eslint-devkit",
+      "short": "eslint-devkit",
+      "version": "2.5.4",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "test-file detection no longer treats every file as a test when the repo is checked out under a folder named like a test directory (`~/work/client-tests/app`, a worktree called `…-spec`). Only the directories below the working directory decide, so rules using `skipTestFiles` report again in such checkouts.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "@interlace/eslint-formatter",
       "short": "eslint-formatter",
       "version": "1.0.1",
@@ -35985,6 +36000,26 @@
       ]
     },
     {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.5.15",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "no-xpath-injection no longer crashes on template nodes without `quasis` (for example nodes from `@angular-eslint/template-parser`). Such a node is treated as having no literal text instead of throwing.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.4`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -36160,6 +36195,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.5.15",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.5.15`",
           "pr": null
         }
       ]
