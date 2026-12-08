@@ -152,7 +152,7 @@ jobs:
           fetch-depth: 0
 
       # triggerlist needs Node 22.13+.
-      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         if: steps.token.outputs.present == 'true'
         with:
           node-version-file: .nvmrc
@@ -162,7 +162,7 @@ jobs:
       # The action drops CodeRabbit's comments from the prompt by default (eslint#1574).
       - name: Claude Code Review
         if: steps.token.outputs.present == 'true'
-        uses: ofri-peretz/burgee/.github/actions/triggerlist-review@5aa232997a1dc85c888c6783b3e531d8ac92b798 # burgee main after #1861
+        uses: ofri-peretz/burgee/.github/actions/triggerlist-review@f3fb61cf28247a651b12598d78ab280b096e5fb5 # burgee main after #1861
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           triggerlist: npx --yes triggerlist@1
@@ -229,7 +229,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
       - name: No Claude-token workflow runs on an outsider's event
         shell: ruby {0}
         run: |
