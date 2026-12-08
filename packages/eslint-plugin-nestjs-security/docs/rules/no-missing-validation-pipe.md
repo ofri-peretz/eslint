@@ -111,7 +111,8 @@ app.useGlobalPipes(
   // (default: false)
   requireExplicitPipe?: boolean;
 
-  // A global ValidationPipe is reported when the project scan reads that the
+  // A global ValidationPipe (useGlobalPipes, or an APP_PIPE provider with
+  // useClass or useValue) is reported when the project scan reads that the
   // build emits no decorator metadata (tsconfig without emitDecoratorMetadata
   // under nest/tsc): with no metatype the pipe validates nothing. Set this for
   // a build the scan cannot see, or when every validated parameter has its own

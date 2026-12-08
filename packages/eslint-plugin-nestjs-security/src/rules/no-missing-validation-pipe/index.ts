@@ -679,6 +679,28 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
       );
     }
 
+    const isNestExport = (
+      node: TSESTree.Node,
+      module: string,
+      name: string,
+    ): boolean =>
+      isModuleExport(node, context.sourceCode.getScope(node), module, name);
+    const isValidationPipe = (node: TSESTree.Node): boolean =>
+      isNestExport(node, '@nestjs/common', 'ValidationPipe');
+    const reportWithoutMetadata = (node: TSESTree.Node): void => {
+      if (getProjectContext(context).emitsDecoratorMetadata !== 'no') return;
+      context.report({ node, messageId: 'validationPipeWithoutMetadata' });
+    };
+    /** The value of the `key` property of `object`, in any static spelling. */
+    const staticProperty = (
+      object: TSESTree.ObjectExpression,
+      key: string,
+    ): TSESTree.Node | undefined =>
+      object.properties.find(
+        (p): p is TSESTree.Property =>
+          p.type === AST_NODE_TYPES.Property && objectKeyName(p) === key,
+      )?.value;
+
     return {
       // `app.useGlobalPipes(new ValidationPipe())` on a build that emits no
       // `design:paramtypes`: the pipe has no metatype for any parameter and
@@ -690,22 +712,27 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
         if (propertyName(node.callee) !== 'useGlobalPipes') return;
         for (const arg of node.arguments) {
           if (arg.type !== AST_NODE_TYPES.NewExpression) continue;
-          if (
-            !isModuleExport(
-              arg.callee,
-              context.sourceCode.getScope(arg),
-              '@nestjs/common',
-              'ValidationPipe',
-            )
-          )
-            continue;
-          if (getProjectContext(context).emitsDecoratorMetadata !== 'no')
-            return;
-          context.report({
-            node: arg,
-            messageId: 'validationPipeWithoutMetadata',
-          });
+          if (isValidationPipe(arg.callee)) reportWithoutMetadata(arg);
         }
+      },
+      // The same pipe registered as a provider:
+      // `{ provide: APP_PIPE, useClass: ValidationPipe }` or
+      // `{ provide: APP_PIPE, useValue: new ValidationPipe() }`.
+      // ponytail: `useFactory` is not followed; its return is not visible here.
+      ObjectExpression(node: TSESTree.ObjectExpression) {
+        if (assumeDecoratorMetadata) return;
+        const provide = staticProperty(node, 'provide');
+        if (!provide || !isNestExport(provide, '@nestjs/core', 'APP_PIPE'))
+          return;
+        const useClass = staticProperty(node, 'useClass');
+        if (useClass && isValidationPipe(useClass))
+          return reportWithoutMetadata(useClass);
+        const useValue = staticProperty(node, 'useValue');
+        if (
+          useValue?.type === AST_NODE_TYPES.NewExpression &&
+          isValidationPipe(useValue.callee)
+        )
+          reportWithoutMetadata(useValue);
       },
       MethodDefinition(node: TSESTree.MethodDefinition) {
         const cls = enclosingClass(node);
