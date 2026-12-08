@@ -328,8 +328,16 @@ export function isTestFilePath(filename: string): boolean {
   const slash = Math.max(filename.lastIndexOf('/'), filename.lastIndexOf('\\'));
   if (TEST_BASENAME.test(filename.slice(slash + 1))) return true;
   if (slash < 0) return false; // a bare filename has no directory to inspect
-  return filename
-    .slice(0, slash)
+  // Directories above the working directory say where the repo is checked
+  // out, not what the file is: `~/work/client-tests/app/src/a.ts` is
+  // production code. A worktree named `…-spec` silenced every rule.
+  const dir = filename.slice(0, slash);
+  const cwd = globalThis.process?.cwd() ?? '';
+  const own =
+    cwd && dir.startsWith(cwd) && /^[\\/]?$/.test(dir.charAt(cwd.length))
+      ? dir.slice(cwd.length)
+      : dir;
+  return own
     .split(/[\\/]/)
     .some(
       (segment) =>

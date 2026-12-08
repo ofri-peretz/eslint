@@ -30,11 +30,40 @@
  * complexity rule *should* apply to a test file. The `skipTestFiles=false` half
  * of the gate test below is the control that keeps this honest.
  */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi, afterEach } from 'vitest';
 import { Linter } from 'eslint';
 import { createRule, isTestFilePath } from './rule-creator';
 
 describe('isTestFilePath', () => {
+  describe('directories above the working directory', () => {
+    afterEach(() => vi.restoreAllMocks());
+
+    it('a checkout under a `-spec` folder is not a test folder', () => {
+      vi.spyOn(process, 'cwd').mockReturnValue('/x/foo-spec/app');
+      expect(isTestFilePath('/x/foo-spec/app/src/a.ts')).toBe(false);
+      expect(isTestFilePath('/x/foo-spec/app/a.ts')).toBe(false);
+    });
+
+    it('test folders inside the checkout still count', () => {
+      vi.spyOn(process, 'cwd').mockReturnValue('/x/foo-spec/app');
+      expect(isTestFilePath('/x/foo-spec/app/test/a.ts')).toBe(true);
+    });
+
+    it('a sibling whose name only starts like the working directory is judged whole', () => {
+      vi.spyOn(process, 'cwd').mockReturnValue('/x/app');
+      expect(isTestFilePath('/x/app-tests/a.ts')).toBe(true);
+    });
+
+    it('without a process every segment is judged', () => {
+      vi.stubGlobal('process', undefined);
+      try {
+        expect(isTestFilePath('/x/foo-spec/app/src/a.ts')).toBe(true);
+      } finally {
+        vi.unstubAllGlobals();
+      }
+    });
+  });
+
   it.each([
     'src/handler.test.ts',
     'src/handler.spec.js',
