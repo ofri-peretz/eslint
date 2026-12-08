@@ -1,8 +1,8 @@
 # ILB-Flagship Scorecard
 
-> Per-rule × per-repo: latency (cached + uncached), findings, head-to-head overlap, and synthetic-corpus P/R/F1. Generated from `2026-12-01.json`.
+> Per-rule × per-repo: latency (cached + uncached), findings, head-to-head overlap, and synthetic-corpus P/R/F1. Generated from `2026-12-08.json`.
 
-- **Generated**: 2026-12-01T00:06:11.631Z · **Schema**: ilb-flagship/v2
+- **Generated**: 2026-12-08T00:34:30.697Z · **Schema**: ilb-flagship/v2
 - **ESLint**: v9.39.4 · **oxlint**: 1.63.0 · **Node**: v24.22.3
 - **OOS root**: `/home/runner/work/eslint/eslint/oos`
 
@@ -10,16 +10,16 @@
 
 | Rule                                              | Repo      |   ⭐ | Tier | Ours cold | Ours warm | Ours findings | Comp cold | Comp warm | Comp findings | oxlint cold | oxlint warm | oxlint findings |
 | :------------------------------------------------ | :-------- | ---: | :--: | --------: | --------: | ------------: | --------: | --------: | ------------: | ----------: | ----------: | --------------: |
-| `import-next/no-cycle`                            | next.js   | 131K |  T1  | 50,143 ms |    773 ms |            12 | 66,581 ms |    809 ms |             0 |    1,308 ms |    1,298 ms |              92 |
-| `pg/no-unsafe-query`                              | supabase  |  78K |  T1  | 43,815 ms |  1,376 ms |             0 |         — |         — |             — |           — |           — |               — |
-| `secure-coding/no-hardcoded-credentials`          | vercel-ai |  15K |  T2  | 10,427 ms |    723 ms |           982 | 12,834 ms |    652 ms |           559 |           — |           — |               — |
-| `secure-coding/no-redos-vulnerable-regex`         | lodash    |  60K |  T1  |    381 ms |    305 ms |             1 |    420 ms |    328 ms |             0 |           — |           — |               — |
-| `mongodb-security/no-unsafe-query`                | payload   |  35K |  T2  | 10,538 ms |    805 ms |           329 |         — |         — |             — |           — |           — |               — |
-| `jwt/no-algorithm-none`                           | supabase  |  78K |  T1  | 41,825 ms |  1,379 ms |             0 |         — |         — |             — |           — |           — |               — |
-| `browser-security/no-postmessage-wildcard-origin` | next.js   | 131K |  T1  | 48,924 ms |    780 ms |             2 |         — |         — |             — |           — |           — |               — |
-| `react-features/hooks-exhaustive-deps`            | next.js   | 131K |  T1  | 48,761 ms |    782 ms |           148 | 48,807 ms |    852 ms |            53 |      508 ms |      498 ms |              22 |
-| `react-a11y/alt-text`                             | shadcn-ui | 100K |  T1  |         — |         — |             — | 12,266 ms |    804 ms |             0 |      170 ms |      173 ms |               0 |
-| `vercel-ai-security/no-unsafe-output-handling`    | vercel-ai |  15K |  T2  | 10,153 ms |    662 ms |             1 |         — |         — |             — |           — |           — |               — |
+| `import-next/no-cycle`                            | next.js   | 131K |  T1  | 60,014 ms |    943 ms |            12 | 79,511 ms |    992 ms |             0 |    1,562 ms |    1,563 ms |              92 |
+| `pg/no-unsafe-query`                              | supabase  |  78K |  T1  | 53,034 ms |  1,710 ms |             0 |         — |         — |             — |           — |           — |               — |
+| `secure-coding/no-hardcoded-credentials`          | vercel-ai |  15K |  T2  | 13,827 ms |    885 ms |           984 | 17,462 ms |    824 ms |           543 |           — |           — |               — |
+| `secure-coding/no-redos-vulnerable-regex`         | lodash    |  60K |  T1  |    479 ms |    368 ms |             1 |    534 ms |    402 ms |             0 |           — |           — |               — |
+| `mongodb-security/no-unsafe-query`                | payload   |  35K |  T2  | 14,345 ms |    991 ms |           333 |         — |         — |             — |           — |           — |               — |
+| `jwt/no-algorithm-none`                           | supabase  |  78K |  T1  | 50,906 ms |  1,712 ms |             0 |         — |         — |             — |           — |           — |               — |
+| `browser-security/no-postmessage-wildcard-origin` | next.js   | 131K |  T1  | 57,630 ms |    937 ms |             2 |         — |         — |             — |           — |           — |               — |
+| `react-features/hooks-exhaustive-deps`            | next.js   | 131K |  T1  | 59,783 ms |    944 ms |           140 | 58,049 ms |  1,034 ms |            53 |      623 ms |      617 ms |              22 |
+| `react-a11y/alt-text`                             | shadcn-ui | 100K |  T1  |         — |         — |             — | 16,820 ms |  1,009 ms |             0 |      226 ms |      224 ms |               0 |
+| `vercel-ai-security/no-unsafe-output-handling`    | vercel-ai |  15K |  T2  | 13,696 ms |    800 ms |             1 |         — |         — |             — |           — |           — |               — |
 
 **Failed runs** (linter exited with an error; shown as — above and left out of every median):
 
@@ -30,9 +30,9 @@
 
 | Stack                | Median cold | Median warm |         Δ | Cache benefit |
 | :------------------- | ----------: | ----------: | --------: | ------------: |
-| Ours (ESLint)        |   41,825 ms |      780 ms | 41,045 ms |           98% |
-| Peer (ESLint)        |   12,834 ms |      804 ms | 12,030 ms |           94% |
-| oxlint native (peer) |      508 ms |      498 ms |     10 ms |            2% |
+| Ours (ESLint)        |   50,906 ms |      943 ms | 49,963 ms |           98% |
+| Peer (ESLint)        |   17,462 ms |      992 ms | 16,470 ms |           94% |
+| oxlint native (peer) |      623 ms |      617 ms |      6 ms |            1% |
 
 ## 3. Synthetic corpus — true precision / recall / F1
 
@@ -55,16 +55,16 @@ Set ops on `(file, line)` keys between our cold-run findings and the competitor'
 | Rule                                      | Repo      | Both | Ours-only | Theirs-only |
 | :---------------------------------------- | :-------- | ---: | --------: | ----------: |
 | `import-next/no-cycle`                    | next.js   |    0 |        12 |           0 |
-| `secure-coding/no-hardcoded-credentials`  | vercel-ai |   57 |       925 |         490 |
+| `secure-coding/no-hardcoded-credentials`  | vercel-ai |   57 |       927 |         476 |
 | `secure-coding/no-redos-vulnerable-regex` | lodash    |    0 |         1 |           0 |
-| `react-features/hooks-exhaustive-deps`    | next.js   |    4 |       140 |          27 |
+| `react-features/hooks-exhaustive-deps`    | next.js   |    4 |       132 |          27 |
 | `react-a11y/alt-text`                     | shadcn-ui |    0 |         0 |           0 |
 
 ## 5. Where competitors beat us (theirs-only samples, top 5 each)
 
 Each row is a finding the competitor caught that ours missed. Triage to determine FN-on-our-side vs FP-on-theirs.
 
-### `secure-coding/no-hardcoded-credentials` on vercel-ai — 490 theirs-only finding(s)
+### `secure-coding/no-hardcoded-credentials` on vercel-ai — 476 theirs-only finding(s)
 
 | File                                                       | Line | Message                                                                                                                                                                                                  |
 | :--------------------------------------------------------- | ---: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -98,7 +98,7 @@ Each row is a finding ours caught that theirs missed. Triage same way — could 
 | `packages/next/src/client/with-router.tsx`                              |    8 | 🏗️ CWE-407 OWASP:A06-Insecure CVSS:5.3 \| Circular dependency detected \| MEDIUM · Fix: Extract shared types to - export type with-routerId, routerId · - export interface with-routerSummary, routerSummary file \| https://en.wikipedia.org/wiki/Dependency_inversion_principle          |
 | `packages/next/src/server/app-render/console-async-storage-instance.ts` |    2 | 🏗️ CWE-407 OWASP:A06-Insecure CVSS:5.3 \| Circular dependency detected \| MEDIUM · Fix: Extract shared types to - export type console-async-storage-instanceId, console-async-storage.externalId · - export interface console-async-storage-instanceSummary, console-async-storage.externa |
 
-### `secure-coding/no-hardcoded-credentials` on vercel-ai — 925 ours-only finding(s)
+### `secure-coding/no-hardcoded-credentials` on vercel-ai — 927 ours-only finding(s)
 
 | File                                      | Line | Message                                                                                                                                                                                                                                                  |
 | :---------------------------------------- | ---: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -114,7 +114,7 @@ Each row is a finding ours caught that theirs missed. Triage same way — could 
 | :---------------------- | ---: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `lib/main/build-doc.js` |   65 | 🔒 CWE-400 OWASP:A06-Insecure CVSS:7.5 \| Nested Repetition: Quantifiers nested within groups with quantifiers \| CRITICAL · Fix: Flatten nested quantifiers \| https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS |
 
-### `react-features/hooks-exhaustive-deps` on next.js — 140 ours-only finding(s)
+### `react-features/hooks-exhaustive-deps` on next.js — 132 ours-only finding(s)
 
 | File                                           | Line | Message                                                                                                                                                                                                                                                                                  |
 | :--------------------------------------------- | ---: | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -126,7 +126,7 @@ Each row is a finding ours caught that theirs missed. Triage same way — could 
 
 ## 7. Green-field rule samples (no competitor)
 
-### `mongodb-security/no-unsafe-query` on payload — 329 finding(s) (showing top 5)
+### `mongodb-security/no-unsafe-query` on payload — 333 finding(s) (showing top 5)
 
 | File                                                                    | Line | Message                                                                                                                                                                                                                                                                                    |
 | :---------------------------------------------------------------------- | ---: | :----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
