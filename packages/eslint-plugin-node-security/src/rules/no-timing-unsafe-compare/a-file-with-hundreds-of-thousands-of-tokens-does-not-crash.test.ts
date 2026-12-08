@@ -43,17 +43,22 @@ const lint = (code: string, filename: string) =>
     filename,
   );
 
+// These three ran in 40 s, 30 s and 25 s under v8 coverage instrumentation in
+// the scheduled Codecov run (#1969) — past the suite's 30 s default, the same
+// overhead the sibling fixture hit (eslint-plugin-import-next, #1976). The
+// size must stay past V8's spread limit, so the fix is a per-test timeout,
+// not a smaller input.
 describe('no-timing-unsafe-compare on a file far larger than any hand-written one', () => {
   it('lints a module of 100,000 statements (200,000 tokens) without throwing', () => {
     const messages = lint(filler(), 'big.service.ts');
     expect(messages.filter((message) => message.fatal)).toEqual([]);
-  });
+  }, 120_000);
 
   it('lints one array literal of 200,000 elements without throwing', () => {
     const code = `export const table = [${Array.from({ length: 200_000 }, (_, index) => index).join(',')}];`;
     const messages = lint(code, 'big.service.ts');
     expect(messages.filter((message) => message.fatal)).toEqual([]);
-  });
+  }, 120_000);
 
   it('still reports the comparison it exists for at the bottom of a huge file', () => {
     const code = `${filler()}export const check = (req: { headers: { authorization: string } }) => req.headers.authorization === process.env.API_SECRET;`;
@@ -62,5 +67,5 @@ describe('no-timing-unsafe-compare on a file far larger than any hand-written on
     expect(messages.map((message) => message.ruleId)).toContain(
       't/no-timing-unsafe-compare',
     );
-  });
+  }, 120_000);
 });

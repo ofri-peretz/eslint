@@ -243,7 +243,7 @@
     "node-security/no-shell-injection": 58,
     "node-security/no-ssrf": 53,
     "node-security/no-static-iv": 70,
-    "node-security/no-timing-unsafe-compare": 166,
+    "node-security/no-timing-unsafe-compare": 165,
     "node-security/no-toctou-vulnerability": 79,
     "node-security/no-unbounded-decompression": 43,
     "node-security/no-unsafe-buffer-alloc": 134,
