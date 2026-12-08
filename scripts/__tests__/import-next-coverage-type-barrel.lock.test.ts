@@ -21,6 +21,8 @@
  * Both checks must hold for the fix to be correct: the barrel must stay
  * type-only (otherwise excluding it would hide real, uncovered runtime
  * code), and the config must exclude it.
+ *
+ * @provenBy {"file":"packages/eslint-plugin-import-next/vitest.config.mts","find":"'**\/*.test.ts', 'src/types/**'],","replace":"'**\/*.test.ts'],"}
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
