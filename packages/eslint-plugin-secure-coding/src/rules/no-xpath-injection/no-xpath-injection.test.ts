@@ -49,7 +49,10 @@ describe('no-xpath-injection', () => {
           name: 'a router wildcard segment is not a location step',
           code: 'const p = `/${lang}/*`;',
         },
-        'const routes = LOCALES.map((l) => ({ path: `/${l}/*` }));',
+        {
+          name: 'a wildcard route built per locale is not a location step',
+          code: 'const routes = LOCALES.map((l) => ({ path: `/${l}/*` }));',
+        },
         // The wildcard gate is corroboration, not amnesty: a module that imports an
         // XPath package gets the finding, so this one is deliberately NOT valid and
         // lives in the invalid block below. What is valid is the same shape with a

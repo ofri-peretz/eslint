@@ -397,7 +397,7 @@
     "secure-coding/no-unsafe-deserialization": 96,
     "secure-coding/no-unsafe-regex-construction": 54,
     "secure-coding/no-weak-password-recovery": 56,
-    "secure-coding/no-xpath-injection": 123,
+    "secure-coding/no-xpath-injection": 122,
     "secure-coding/no-xxe-injection": 68,
     "secure-coding/require-backend-authorization": 37,
     "secure-coding/require-secure-defaults": 61,
