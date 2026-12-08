@@ -471,6 +471,9 @@ ruleTester.run(
           redeemCoupon(@Body() { couponCode }: { couponCode: string }) {}
         }
       `,
+        // The virtual file sits in this plugin's package, whose `tsx` build the
+        // scan reads as emitting no metadata; that dimension is tested below.
+        options: [{ assumeDecoratorMetadata: true }],
         errors: [{ messageId: 'shapeWithoutClass' }],
       },
       {
@@ -527,6 +530,9 @@ ruleTester.run(
       {
         name: 'a space before the call parenthesis is still a useGlobalPipes call',
         code: `app.useGlobalPipes (new ValidationPipe());\n${route(`create(@Body() dto: CreateUserDto) {}`)}`,
+        // The virtual file sits in this plugin's package, whose `tsx` build the
+        // scan reads as emitting no metadata; that dimension is tested below.
+        options: [{ assumeDecoratorMetadata: true }],
       },
       {
         name: 'a ValidationPipe listed after another pipe still validates the route',
@@ -1278,6 +1284,213 @@ class UsersController {
           errors: [{ messageId: 'missingValidation' }],
         },
       ]),
+    },
+  );
+});
+
+/**
+ * nest v12.5.0: a ValidationPipe with no `expectedType` validates nothing on a
+ * build that emits no `design:paramtypes`. The registration is reported when
+ * the scan reads `no`, and only then (intent
+ * nestjs-nest-v12.5.0-validation-pipe-without-metadata, R2 and R3).
+ */
+describe('a global ValidationPipe on a build without decorator metadata', () => {
+  const project = (tsconfig: string | null): string => {
+    const root = mkdtempSync(join(tmpdir(), 'nest-validation-metadata-'));
+    writeFileSync(
+      join(root, 'package.json'),
+      JSON.stringify({
+        name: 'fixture',
+        scripts: { build: 'nest build' },
+        dependencies: { '@nestjs/core': '^11.0.0' },
+      }),
+    );
+    if (tsconfig !== null) writeFileSync(join(root, 'tsconfig.json'), tsconfig);
+    mkdirSync(join(root, 'src'));
+    return join(root, 'src/main.ts');
+  };
+  const off = project(
+    '{ "compilerOptions": { "experimentalDecorators": true } }',
+  );
+  const on = project(
+    '{ "compilerOptions": { "emitDecoratorMetadata": true } }',
+  );
+  const unknown = project('{ "extends": "@tsconfig/node20/tsconfig.json" }');
+  afterAll(() =>
+    [off, on, unknown].forEach((f) =>
+      rmSync(dirname(dirname(f)), { recursive: true, force: true }),
+    ),
+  );
+
+  const bootstrap = (pipe: string): string => `
+import { NestFactory } from '@nestjs/core';
+import { ValidationPipe } from '@nestjs/common';
+import * as common from '@nestjs/common';
+async function bootstrap() {
+  const app = await NestFactory.create(AppModule);
+  app.useGlobalPipes(${pipe});
+}`;
+
+  ruleTester.run(
+    'no-missing-validation-pipe (decorator metadata)',
+    noMissingValidationPipe,
+    {
+      valid: [
+        {
+          name: 'metadata on',
+          filename: on,
+          code: bootstrap('new ValidationPipe()'),
+        },
+        {
+          name: 'metadata unknown: abstain',
+          filename: unknown,
+          code: bootstrap('new ValidationPipe()'),
+        },
+        {
+          name: 'a same-named pipe from elsewhere',
+          filename: off,
+          code: `import { ValidationPipe } from './my-pipe';
+app.useGlobalPipes(new ValidationPipe());`,
+        },
+        {
+          name: 'another @nestjs/common pipe',
+          filename: off,
+          code: `import { ParseIntPipe } from '@nestjs/common';
+app.useGlobalPipes(new ParseIntPipe());`,
+        },
+        {
+          name: 'not a useGlobalPipes argument',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+const pipe = new ValidationPipe();`,
+        },
+        {
+          name: 'a bare useGlobalPipes call and a pipe instance passed by reference',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+useGlobalPipes(new ValidationPipe());
+app.useGlobalPipes(pipe);`,
+        },
+        {
+          name: 'assumeDecoratorMetadata silences it',
+          filename: off,
+          code: bootstrap('new ValidationPipe()'),
+          options: [{ assumeDecoratorMetadata: true }],
+        },
+      ],
+      invalid: [
+        {
+          name: 'metadata off',
+          filename: off,
+          code: bootstrap('new ValidationPipe({ whitelist: true })'),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'a computed useGlobalPipes key',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+app['useGlobalPipes'](new ValidationPipe());`,
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'an expectedType on the global pipe is not a fix',
+          filename: off,
+          code: bootstrap('new ValidationPipe({ expectedType: Dto })'),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'namespace import, one report per pipe',
+          filename: off,
+          code: bootstrap('new common.ValidationPipe(), new ValidationPipe()'),
+          errors: [
+            { messageId: 'validationPipeWithoutMetadata' },
+            { messageId: 'validationPipeWithoutMetadata' },
+          ],
+        },
+      ],
+    },
+  );
+
+  const provider = (value: string): string => `
+import { Module, ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+@Module({ providers: [{ provide: APP_PIPE, ${value} }] })
+export class AppModule {}`;
+
+  ruleTester.run(
+    'no-missing-validation-pipe (APP_PIPE without decorator metadata)',
+    noMissingValidationPipe,
+    {
+      valid: [
+        {
+          name: 'APP_PIPE, metadata on',
+          filename: on,
+          code: provider('useClass: ValidationPipe'),
+        },
+        {
+          name: 'APP_PIPE, metadata unknown: abstain',
+          filename: unknown,
+          code: provider('useClass: ValidationPipe'),
+        },
+        {
+          name: 'APP_PIPE, assumeDecoratorMetadata silences it',
+          filename: off,
+          code: provider('useClass: ValidationPipe'),
+          options: [{ assumeDecoratorMetadata: true }],
+        },
+        {
+          name: 'APP_PIPE with another pipe',
+          filename: off,
+          code: `import { ParseIntPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+const p = { provide: APP_PIPE, useClass: ParseIntPipe, useValue: new ParseIntPipe() };`,
+        },
+        {
+          name: 'APP_PIPE with a factory is not followed',
+          filename: off,
+          code: provider('useFactory: () => new ValidationPipe()'),
+        },
+        {
+          name: 'a same-named APP_PIPE from elsewhere, and APP_GUARD',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from './tokens';
+import { APP_GUARD } from '@nestjs/core';
+const a = { provide: APP_PIPE, useClass: ValidationPipe };
+const b = { provide: APP_GUARD, useClass: ValidationPipe };`,
+        },
+        {
+          name: 'a dynamic key, a spread, an empty object',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+const a = { [k]: APP_PIPE, useClass: ValidationPipe };
+const b = { ...x, provide: APP_PIPE };
+const c = {};`,
+        },
+      ],
+      invalid: [
+        {
+          name: 'APP_PIPE under quoted and computed keys',
+          filename: off,
+          code: `import { ValidationPipe } from '@nestjs/common';
+import { APP_PIPE } from '@nestjs/core';
+const a = { ['provide']: APP_PIPE, 'useClass': ValidationPipe };`,
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'APP_PIPE useClass, metadata off',
+          filename: off,
+          code: provider('useClass: ValidationPipe'),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'APP_PIPE useValue, metadata off',
+          filename: off,
+          code: provider('useValue: new ValidationPipe({ whitelist: true })'),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+      ],
     },
   );
 });

@@ -1,6 +1,6 @@
 {
   "schema": "ilb-headline/v1",
-  "generatedAt": "2026-12-01T00:03:12.198Z",
+  "generatedAt": "2026-12-08T00:30:45.161Z",
   "repo": "nestjs",
   "glob": "packages/**/*.{js,jsx,ts,tsx,mjs,cjs}",
   "repeat": 5,
@@ -10,9 +10,9 @@
     "node": "v24.22.3"
   },
   "fileSet": {
-    "ours": 1105,
-    "competitor": 1105,
-    "oxlint": 1105,
+    "ours": 1106,
+    "competitor": 1106,
+    "oxlint": 1106,
     "eslintParity": true,
     "oxlintParity": true,
     "comparable": true
@@ -21,120 +21,120 @@
     "ours": {
       "cold": {
         "ok": true,
-        "warmupMs": 1386.2220240000001,
-        "median": 1338.734594,
-        "min": 1329.7233919999999,
-        "max": 1357.299282,
+        "warmupMs": 1784.0021279999999,
+        "median": 1745.4768720000002,
+        "min": 1702.0882439999987,
+        "max": 1761.1292269999994,
         "samples": [
-          1338.734594, 1348.5458079999999, 1357.299282, 1329.7233919999999,
-          1336.0407420000001
+          1739.242663, 1745.4768720000002, 1761.1292269999994,
+          1702.0882439999987, 1758.015884999999
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 19
       },
       "warm": {
         "ok": true,
-        "warmupMs": 447.2240619999975,
-        "median": 451.14672599999903,
-        "min": 449.35518899999806,
-        "max": 454.63273800000024,
+        "warmupMs": 546.0816219999979,
+        "median": 543.640800000001,
+        "min": 534.5146870000026,
+        "max": 553.8746719999981,
         "samples": [
-          450.56842999999935, 449.35518899999806, 451.14672599999903,
-          454.63273800000024, 454.5962470000013
+          534.5146870000026, 553.8746719999981, 543.640800000001,
+          541.5974219999989, 552.4323079999958
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 19
       }
     },
     "oursOxlint": {
       "cold": {
         "ok": true,
-        "warmupMs": 399.66660500000035,
-        "median": 389.42102499999964,
-        "min": 388.7471659999992,
-        "max": 407.4241340000008,
+        "warmupMs": 481.05792199999996,
+        "median": 484.9062150000009,
+        "min": 475.75272100000075,
+        "max": 485.1930479999992,
         "samples": [
-          389.42102499999964, 407.4241340000008, 389.11431600000105,
-          388.7471659999992, 405.21271999999954
+          485.1930479999992, 482.4273199999989, 485.02400900000066,
+          475.75272100000075, 484.9062150000009
         ],
         "exitCode": 0,
-        "filesProcessed": 1105,
-        "findings": 606
+        "filesProcessed": 1106,
+        "findings": 605
       },
       "warm": {
         "ok": true,
-        "warmupMs": 389.4982920000002,
-        "median": 390.1526610000001,
-        "min": 388.03925100000197,
-        "max": 392.9317800000026,
+        "warmupMs": 484.29057199999806,
+        "median": 475.6290579999986,
+        "min": 472.84099699999933,
+        "max": 495.6852960000033,
         "samples": [
-          390.1526610000001, 389.60756200000105, 392.39096600000266,
-          392.9317800000026, 388.03925100000197
+          479.41006200000265, 475.6290579999986, 473.9088120000015,
+          472.84099699999933, 495.6852960000033
         ],
         "exitCode": 0,
-        "filesProcessed": 1105,
-        "findings": 606
+        "filesProcessed": 1106,
+        "findings": 605
       }
     },
     "competitor": {
       "cold": {
         "ok": true,
-        "warmupMs": 2296.8653889999987,
-        "median": 2056.891477000001,
-        "min": 2030.923694000001,
-        "max": 2070.600727000001,
+        "warmupMs": 2890.1791070000017,
+        "median": 2567.096805000001,
+        "min": 2542.2091669999973,
+        "max": 2618.9008330000033,
         "samples": [
-          2039.9958619999998, 2070.600727000001, 2056.891477000001,
-          2030.923694000001, 2059.5132010000016
+          2542.2091669999973, 2567.5458529999996, 2618.9008330000033,
+          2561.018484, 2567.096805000001
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 2
       },
       "warm": {
         "ok": true,
-        "warmupMs": 567.7022950000028,
-        "median": 563.6360320000022,
-        "min": 556.0261969999992,
-        "max": 571.2141029999984,
+        "warmupMs": 671.5243029999983,
+        "median": 670.5106149999992,
+        "min": 664.9769989999986,
+        "max": 683.2669989999995,
         "samples": [
-          568.4837690000059, 563.6360320000022, 571.2141029999984,
-          562.2034619999977, 556.0261969999992
+          674.3320989999993, 683.2669989999995, 664.9769989999986,
+          667.4340859999938, 670.5106149999992
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 2
       }
     },
     "oxlintNative": {
       "cold": {
         "ok": true,
-        "warmupMs": 202.75332300000082,
-        "median": 211.85318600000028,
-        "min": 204.47033999999985,
-        "max": 221.26103700000021,
+        "warmupMs": 259.86319199999707,
+        "median": 252.08392599999934,
+        "min": 248.88590699999986,
+        "max": 259.9878570000001,
         "samples": [
-          212.87537800000064, 204.47033999999985, 205.29667300000074,
-          221.26103700000021, 211.85318600000028
+          248.88590699999986, 252.08392599999934, 249.71105799999714,
+          259.9878570000001, 253.01985600000262
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 1186
       },
       "warm": {
         "ok": true,
-        "warmupMs": 203.82999700000073,
-        "median": 207.13833200000226,
-        "min": 202.36241100000188,
-        "max": 215.60454999999638,
+        "warmupMs": 234.55651400000352,
+        "median": 246.40078100000392,
+        "min": 236.0446030000021,
+        "max": 271.1999369999976,
         "samples": [
-          203.44958300000144, 207.13833200000226, 202.36241100000188,
-          215.60454999999638, 210.25939199999993
+          246.40078100000392, 271.1999369999976, 241.05425199999445,
+          236.0446030000021, 261.12248399999953
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 1186
       }
     }
@@ -214,16 +214,16 @@
     "no-secrets": {
       "cold": {
         "ok": true,
-        "warmupMs": 668.7437779999964,
-        "median": 676.3386020000034,
-        "min": 654.048014,
-        "max": 688.7219699999987,
+        "warmupMs": 852.1394689999943,
+        "median": 841.9494120000018,
+        "min": 823.5623049999995,
+        "max": 852.9101360000059,
         "samples": [
-          688.7219699999987, 678.6614240000054, 658.0742020000034, 654.048014,
-          676.3386020000034
+          841.9494120000018, 823.5623049999995, 836.2283810000008,
+          852.9101360000059, 852.6320979999946
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 2
       },
       "npm": "eslint-plugin-no-secrets"
@@ -231,16 +231,16 @@
     "security": {
       "cold": {
         "ok": true,
-        "warmupMs": 653.1138439999995,
-        "median": 662.4778420000002,
-        "min": 645.0397459999949,
-        "max": 672.7972109999973,
+        "warmupMs": 833.1505459999971,
+        "median": 834.4283149999974,
+        "min": 827.0910860000004,
+        "max": 840.0273190000007,
         "samples": [
-          672.7972109999973, 662.4778420000002, 666.9538059999977,
-          662.3744369999986, 645.0397459999949
+          834.4283149999974, 827.0910860000004, 837.5312350000022,
+          833.5396919999985, 840.0273190000007
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 0
       },
       "npm": "eslint-plugin-security"
@@ -248,16 +248,16 @@
     "no-unsanitized": {
       "cold": {
         "ok": true,
-        "warmupMs": 629.7036889999945,
-        "median": 627.7712749999992,
-        "min": 618.3358870000011,
-        "max": 646.3731289999996,
+        "warmupMs": 839.7091740000033,
+        "median": 784.3295209999997,
+        "min": 780.6685559999969,
+        "max": 794.8294430000024,
         "samples": [
-          627.7712749999992, 625.3107300000047, 618.3358870000011,
-          628.3021630000003, 646.3731289999996
+          794.6710989999992, 784.239837999994, 784.3295209999997,
+          780.6685559999969, 794.8294430000024
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 0
       },
       "npm": "eslint-plugin-no-unsanitized"
@@ -265,16 +265,16 @@
     "regexp": {
       "cold": {
         "ok": true,
-        "warmupMs": 788.8318770000042,
-        "median": 786.9180879999985,
-        "min": 776.1173190000045,
-        "max": 806.1811059999964,
+        "warmupMs": 980.3814280000006,
+        "median": 984.1001070000057,
+        "min": 959.6470939999999,
+        "max": 999.6311320000023,
         "samples": [
-          806.1811059999964, 786.9180879999985, 787.9710199999972,
-          778.0376990000004, 776.1173190000045
+          999.6311320000023, 959.6470939999999, 977.5748299999977,
+          984.1001070000057, 990.521974999996
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 0
       },
       "npm": "eslint-plugin-regexp"
@@ -282,16 +282,16 @@
     "import": {
       "cold": {
         "ok": true,
-        "warmupMs": 1833.3990909999993,
-        "median": 1849.707752000002,
-        "min": 1827.3806690000056,
-        "max": 1862.8902519999974,
+        "warmupMs": 2287.4858999999997,
+        "median": 2297.341474999994,
+        "min": 2248.009646000006,
+        "max": 2305.8406720000057,
         "samples": [
-          1849.707752000002, 1833.9894910000003, 1827.3806690000056,
-          1862.6929890000029, 1862.8902519999974
+          2299.2982820000034, 2259.496887000001, 2248.009646000006,
+          2297.341474999994, 2305.8406720000057
         ],
         "exitCode": 1,
-        "filesProcessed": 1105,
+        "filesProcessed": 1106,
         "findings": 0
       },
       "npm": "eslint-plugin-import"
@@ -562,7 +562,7 @@
           "secure-coding/no-hardcoded-session-tokens"
         ],
         "ruleCount": 2,
-        "ms": 652.2714759999944,
+        "ms": 813.1800290000101,
         "findings": 0,
         "ok": true
       },
@@ -573,7 +573,7 @@
           "eslint-plugin-sonarjs:no-hardcoded-secrets"
         ],
         "ruleCount": 3,
-        "ms": 1170.1036989999993,
+        "ms": 1412.308189000003,
         "findings": 2,
         "ok": true
       }
@@ -587,7 +587,7 @@
           "node-security/no-shell-injection"
         ],
         "ruleCount": 2,
-        "ms": 650.2893420000037,
+        "ms": 806.432071999996,
         "findings": 0,
         "ok": true
       },
@@ -598,7 +598,7 @@
           "eslint-plugin-sonarjs:os-command"
         ],
         "ruleCount": 3,
-        "ms": 918.5339399999939,
+        "ms": 1133.904395000005,
         "findings": 0,
         "ok": true
       }
@@ -613,7 +613,7 @@
           "browser-security/no-eval"
         ],
         "ruleCount": 3,
-        "ms": 662.0163230000035,
+        "ms": 830.1158590000123,
         "findings": 0,
         "ok": true
       },
@@ -625,7 +625,7 @@
           "eslint-plugin-sonarjs:code-eval"
         ],
         "ruleCount": 4,
-        "ms": 875.8088809999899,
+        "ms": 1113.5481650000002,
         "findings": 0,
         "ok": true
       }
@@ -640,7 +640,7 @@
           "secure-coding/no-ldap-injection"
         ],
         "ruleCount": 2,
-        "ms": 692.4089830000012,
+        "ms": 830.2532460000075,
         "findings": 0,
         "ok": true
       },
@@ -651,7 +651,7 @@
           "eslint-plugin-sonarjs:sql-queries"
         ],
         "ruleCount": 3,
-        "ms": 888.9840610000101,
+        "ms": 1112.741737000004,
         "findings": 0,
         "ok": true
       }
@@ -667,14 +667,14 @@
           "node-security/no-zip-slip"
         ],
         "ruleCount": 3,
-        "ms": 658.9668939999974,
+        "ms": 824.085276999991,
         "findings": 0,
         "ok": true
       },
       "theirs": {
         "rules": ["eslint-plugin-security:detect-non-literal-fs-filename"],
         "ruleCount": 1,
-        "ms": 622.7372859999887,
+        "ms": 798.661420000004,
         "findings": 0,
         "ok": true
       }
@@ -686,7 +686,7 @@
       "ours": {
         "rules": ["secure-coding/detect-object-injection"],
         "ruleCount": 1,
-        "ms": 646.2343019999971,
+        "ms": 818.3505880000012,
         "findings": 0,
         "ok": true
       },
@@ -696,7 +696,7 @@
           "eslint-plugin-sonarjs:no-angular-bypass-sanitization"
         ],
         "ruleCount": 2,
-        "ms": 882.0777690000104,
+        "ms": 1089.3385049999924,
         "findings": 0,
         "ok": true
       }
@@ -712,7 +712,7 @@
           "browser-security/no-filereader-innerhtml"
         ],
         "ruleCount": 3,
-        "ms": 653.5730099999928,
+        "ms": 828.2771369999973,
         "findings": 0,
         "ok": true
       },
@@ -724,7 +724,7 @@
           "@microsoft/eslint-plugin-sdl:no-document-write"
         ],
         "ruleCount": 4,
-        "ms": 961.4068689999986,
+        "ms": 1178.3841250000114,
         "findings": 0,
         "ok": true
       }
@@ -739,14 +739,14 @@
           "browser-security/no-postmessage-innerhtml"
         ],
         "ruleCount": 3,
-        "ms": 652.0123529999983,
+        "ms": 828.7245980000007,
         "findings": 0,
         "ok": true
       },
       "theirs": {
         "rules": ["@microsoft/eslint-plugin-sdl:no-postmessage-star-origin"],
         "ruleCount": 1,
-        "ms": 822.0352680000069,
+        "ms": 1021.2072990000015,
         "findings": 0,
         "ok": true
       }
@@ -761,7 +761,7 @@
           "browser-security/no-jwt-in-storage"
         ],
         "ruleCount": 3,
-        "ms": 636.841975000003,
+        "ms": 799.3047699999879,
         "findings": 0,
         "ok": true
       },
@@ -773,7 +773,7 @@
           "eslint-plugin-security-node:detect-security-missconfiguration-cookie"
         ],
         "ruleCount": 4,
-        "ms": 1015.5914889999985,
+        "ms": 1293.4109520000056,
         "findings": 0,
         "ok": true
       }
@@ -790,7 +790,7 @@
           "browser-security/no-clickjacking"
         ],
         "ruleCount": 4,
-        "ms": 652.6290129999979,
+        "ms": 817.8311129999929,
         "findings": 0,
         "ok": true
       },
@@ -800,7 +800,7 @@
           "@microsoft/eslint-plugin-sdl:no-insecure-url"
         ],
         "ruleCount": 2,
-        "ms": 1005.5358609999967,
+        "ms": 1283.3696199999977,
         "findings": 14,
         "ok": true
       }
@@ -818,7 +818,7 @@
           "node-security/no-static-iv"
         ],
         "ruleCount": 6,
-        "ms": 669.2117149999976,
+        "ms": 838.4399529999937,
         "findings": 0,
         "ok": true
       },
@@ -829,7 +829,7 @@
           "eslint-plugin-sonarjs:encryption-secure-mode"
         ],
         "ruleCount": 3,
-        "ms": 871.8945200000016,
+        "ms": 1109.1711979999964,
         "findings": 0,
         "ok": true
       }
@@ -843,7 +843,7 @@
           "node-security/no-cryptojs-weak-random"
         ],
         "ruleCount": 2,
-        "ms": 647.8236920000054,
+        "ms": 812.5650840000017,
         "findings": 0,
         "ok": true
       },
@@ -855,7 +855,7 @@
           "@microsoft/eslint-plugin-sdl:no-insecure-random"
         ],
         "ruleCount": 4,
-        "ms": 1024.968869999997,
+        "ms": 1268.0363529999886,
         "findings": 0,
         "ok": true
       }
@@ -869,7 +869,7 @@
           "secure-coding/no-insecure-comparison"
         ],
         "ruleCount": 2,
-        "ms": 701.9474740000005,
+        "ms": 901.7012319999922,
         "findings": 0,
         "ok": true
       },
@@ -879,7 +879,7 @@
           "eslint-plugin-security-node:detect-possible-timing-attacks"
         ],
         "ruleCount": 2,
-        "ms": 615.3726150000002,
+        "ms": 788.3577530000039,
         "findings": 0,
         "ok": true
       }
@@ -893,7 +893,7 @@
           "node-security/no-insecure-rsa-padding"
         ],
         "ruleCount": 2,
-        "ms": 637.031547000006,
+        "ms": 813.076682999992,
         "findings": 0,
         "ok": true
       },
@@ -905,7 +905,7 @@
           "eslint-plugin-sonarjs:weak-ssl"
         ],
         "ruleCount": 4,
-        "ms": 889.9203119999875,
+        "ms": 1113.6782559999992,
         "findings": 0,
         "ok": true
       }
@@ -921,7 +921,7 @@
           "secure-coding/no-unsafe-regex-construction"
         ],
         "ruleCount": 3,
-        "ms": 654.3392969999986,
+        "ms": 817.0112309999968,
         "findings": 0,
         "ok": true
       },
@@ -933,7 +933,7 @@
           "eslint-plugin-regexp:no-super-linear-backtracking"
         ],
         "ruleCount": 4,
-        "ms": 910.4163200000039,
+        "ms": 1134.7943119999982,
         "findings": 0,
         "ok": true
       }
@@ -945,14 +945,14 @@
       "ours": {
         "rules": ["import-next/no-cycle"],
         "ruleCount": 1,
-        "ms": 880.5840989999997,
+        "ms": 1083.369319000005,
         "findings": 19,
         "ok": true
       },
       "theirs": {
         "rules": ["eslint-plugin-import:no-cycle"],
         "ruleCount": 1,
-        "ms": 1792.8814560000028,
+        "ms": 2266.6392329999944,
         "findings": 0,
         "ok": true
       }
@@ -963,7 +963,7 @@
       "ours": {
         "rules": ["import-next/no-unresolved", "import-next/named"],
         "ruleCount": 2,
-        "ms": 679.3919600000081,
+        "ms": 815.8814529999945,
         "findings": 0,
         "ok": true
       },
@@ -973,7 +973,7 @@
           "eslint-plugin-import:named"
         ],
         "ruleCount": 2,
-        "ms": 1046.9569519999932,
+        "ms": 1278.0953200000076,
         "findings": 374,
         "ok": true
       }
@@ -989,7 +989,7 @@
           "node-security/lock-file"
         ],
         "ruleCount": 3,
-        "ms": 647.9679409999953,
+        "ms": 837.7369840000028,
         "findings": 0,
         "ok": true
       },
