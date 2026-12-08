@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1758,
+  "releaseCount": 1760,
   "packageCount": 68,
-  "entryCount": 3704,
+  "entryCount": 3706,
   "oldestYear": 2024,
   "releases": [
     {
@@ -35790,6 +35790,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.6.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-missing-validation-pipe` also reports a ValidationPipe registered as an `APP_PIPE` provider (`useClass: ValidationPipe` or `useValue: new ValidationPipe()`) when the project scan reads that the build emits no decorator metadata. A `useFactory` provider is not followed.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -36085,6 +36100,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.6.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.6.0`",
           "pr": null
         }
       ]
