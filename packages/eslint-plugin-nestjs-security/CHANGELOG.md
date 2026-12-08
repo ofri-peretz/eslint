@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-nestjs-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.6.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-missing-validation-pipe` also reports a ValidationPipe registered as an `APP_PIPE` provider (`useClass: ValidationPipe` or `useValue: new ValidationPipe()`) when the project scan reads that the build emits no decorator metadata. A `useFactory` provider is not followed.
+
 ## 4.5.0
 
 ### Minor Changes
