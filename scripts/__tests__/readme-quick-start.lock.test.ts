@@ -94,11 +94,13 @@ describe('every plugin README quick start loads in ESLint', () => {
         path.join(ROOT, 'readme-quick-start.js'),
       );
       const prefix = pkg.replace(/^eslint-plugin-/, '');
+      // calculateConfigForFile always normalizes severity to a number
+      // (ESLint.CalculatedConfig['rules'] is `[Linter.Severity, ...unknown[]]`,
+      // and Linter.Severity is `0 | 1 | 2`, never a string) — comparing it
+      // against 'off' no longer type-checks and was always dead.
       const enabled = Object.entries(config.rules ?? {}).filter(
         ([id, entry]) =>
-          id.includes('/') &&
-          (Array.isArray(entry) ? entry[0] : entry) !== 'off' &&
-          (Array.isArray(entry) ? entry[0] : entry) !== 0,
+          id.includes('/') && (Array.isArray(entry) ? entry[0] : entry) !== 0,
       );
       expect(Object.keys(config.plugins ?? {}).length).toBeGreaterThan(0);
       expect(

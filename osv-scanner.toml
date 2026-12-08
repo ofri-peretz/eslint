@@ -47,7 +47,7 @@ fixed picomatch ships, or by the date above.
 id = "GHSA-25mm-r35j-6hgm"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -62,7 +62,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-mhqm-9wj8-w7r4"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -77,7 +77,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-jmj2-9c5q-vw73"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -92,7 +92,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-hqgx-p3r3-2cfg"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -107,7 +107,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-gvrf-jx37-rjv5"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -122,7 +122,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-6wwr-g865-f46r"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -137,7 +137,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-4pf9-5fpx-xmr6"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -152,7 +152,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-3wwj-8j6r-q339"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -167,7 +167,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-98v3-7xjr-fg83"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -182,7 +182,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-wpwg-r92p-fjjh"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -197,7 +197,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-rgjp-p5j7-w36x"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -212,7 +212,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-qv2w-fc3h-pm27"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -227,7 +227,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-p96f-8xj2-g85p"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -242,7 +242,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-mpg7-vg3p-wc3m"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -257,7 +257,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-ffhw-4r4q-5cwv"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -272,7 +272,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-7c32-79xj-j3jp"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -287,7 +287,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-72fp-85cc-g945"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -302,7 +302,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-xm6h-2993-3ch9"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -317,7 +317,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-9hmx-4f52-v64x"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -332,7 +332,7 @@ Revisit when node-gyp ships on tar 8, or by the date above.
 id = "GHSA-9239-v992-p74f"
 ignoreUntil = 2026-12-20
 reason = """
-tar 7.x (high). 20 advisories are fixed only in tar 8, a rewrite on web
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
 streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
 `pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
 2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
@@ -351,4 +351,34 @@ glob 7.2.3, fixed in 14.0.6. Only benchmarks/suites/ilb-arena/eslint8-compat/pac
 holds it: that suite pins ESLint 8 on purpose to measure compatibility, and ESLint 8's own tree
 requires glob ^7. The root and every published package's tree are on glob 14. The suite runs on
 our fixture files only. Revisit when the eslint8-compat suite is retired, or by the date above.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-343g-5v7x-x325"
+ignoreUntil = 2026-12-20
+reason = """
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
+streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
+`pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
+2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
+@openai/agents-core 7.5.22, and the cyclonedx lockfile via libxmljs2's node-gyp. tar is held at
+7.5.24 (fixes GHSA-ph3c-p786-j4rp). All three are dev or CI tools; they extract node's own
+header tarball from nodejs.org and sqlite3's vendored source tarball, never an archive a user
+supplies, and agents-core only reads Header/Pax. No published package of ours depends on tar.
+Revisit when node-gyp ships on tar 8, or by the date above.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-5qxq-cgm8-6j7r"
+ignoreUntil = 2026-12-20
+reason = """
+tar 7.x (high). 22 advisories are fixed only in tar 8, a rewrite on web
+streams: `tar.extract()` without `file` returns a Promise, not a stream, so node-gyp's
+`pipeline(download, tar.extract(...))` (lib/install.js) breaks when forced to 8 (tried
+2026-12-06). Every consumer pins ^7: node-gyp 13.1.0 ^7.5.7, sqlite3 6.0.1 ^7.5.10,
+@openai/agents-core 7.5.22, and the cyclonedx lockfile via libxmljs2's node-gyp. tar is held at
+7.5.24 (fixes GHSA-ph3c-p786-j4rp). All three are dev or CI tools; they extract node's own
+header tarball from nodejs.org and sqlite3's vendored source tarball, never an archive a user
+supplies, and agents-core only reads Header/Pax. No published package of ours depends on tar.
+Revisit when node-gyp ships on tar 8, or by the date above.
 """
