@@ -99,8 +99,12 @@ type RuleOptions = [Options?];
 function literalTextOf(node: TSESTree.Node): string {
   if (node.type === 'Literal')
     return typeof node.value === 'string' ? node.value : '';
-  if (node.type === 'TemplateLiteral')
-    return node.quasis.map((q) => q.value.raw).join(' ');
+  if (node.type === 'TemplateLiteral') {
+    // Other parsers reuse the type name without `quasis` (Angular's template
+    // AST keeps `elements`); unknown shape contributes no text.
+    const quasis = node.quasis as TSESTree.TemplateElement[] | undefined;
+    return quasis ? quasis.map((q) => q.value.raw).join(' ') : '';
+  }
   if (node.type === 'BinaryExpression' && node.operator === '+') {
     return `${literalTextOf(node.left)} ${literalTextOf(node.right)}`;
   }
