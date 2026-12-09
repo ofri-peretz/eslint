@@ -5,6 +5,16 @@ All notable changes to `eslint-plugin-mcp-sdk-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.3.0
+
+### Minor Changes
+
+- **✨ Feature** — the `*-in-tool` rules follow tool arguments into handlers that a sibling module registers
+
+  A handler exported from one file and passed to `server.registerTool` in another is now
+  checked as a tool handler. It also works in plain-JS projects (espree), and if `eslint` itself
+  cannot be resolved the plugin skips the cross-module lookup instead of crashing.
+
 ## 2.2.0
 
 ### Minor Changes
