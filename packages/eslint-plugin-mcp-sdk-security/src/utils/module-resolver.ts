@@ -24,6 +24,7 @@
  */
 import * as fs from 'node:fs';
 import * as path from 'node:path';
+import { createRequire } from 'node:module';
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
   createLRUCache,
@@ -158,8 +159,8 @@ export function parseModule(
   file: string,
   parser: unknown,
 ): ParsedModule | undefined {
-  const parse = (parser as ParserLike | undefined)?.parseForESLint;
-  if (typeof parse !== 'function') return undefined;
+  const parse = parseWithScope(parser);
+  if (parse === undefined) return undefined;
   let mtimeMs: number;
   try {
     mtimeMs = fs.statSync(file).mtimeMs;
@@ -193,6 +194,42 @@ export function parseModule(
   cache.set(file, { mtimeMs, parsed });
   return parsed;
 }
+
+/**
+ * `parseForESLint` when the parser has one; otherwise its plain `parse`
+ * (espree, ESLint's default parser for every `.js` file) with scopes from
+ * eslint-scope, which ESLint itself depends on. Without this fallback a plain
+ * JS project resolved no import at all.
+ */
+function parseWithScope(parser: unknown): ParserLike['parseForESLint'] {
+  const p = parser as
+    | (ParserLike & {
+        parse?: (code: string, options: Record<string, unknown>) => unknown;
+        VisitorKeys?: unknown;
+      })
+    | undefined;
+  if (typeof p?.parseForESLint === 'function') return p.parseForESLint;
+  const plain = p?.parse;
+  if (typeof plain !== 'function') return undefined;
+  return (code, options) => {
+    const ast = plain(code, options) as TSESTree.Program;
+    return {
+      ast,
+      scopeManager: eslintScope.analyze(ast, {
+        ecmaVersion: 2022,
+        sourceType: 'module',
+        childVisitorKeys: p?.VisitorKeys,
+      }) as TSESLint.Scope.ScopeManager,
+    };
+  };
+}
+
+/** eslint-scope as ESLint resolves it: always there, eslint is a peer. */
+const eslintScope = createRequire(require.resolve('eslint'))(
+  'eslint-scope',
+) as {
+  analyze: (ast: unknown, options: Record<string, unknown>) => unknown;
+};
 
 /** The name an import/export specifier spells, in either spelling. */
 export function specName(

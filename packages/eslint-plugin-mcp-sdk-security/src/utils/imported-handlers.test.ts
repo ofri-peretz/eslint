@@ -33,16 +33,24 @@ function project(files: Record<string, string>): string {
   return dir;
 }
 
-function lint(file: string, rule: string): Linter.LintMessage[] {
+/** `espree`: no parser configured, ESLint's default for plain `.js`. */
+function lint(
+  file: string,
+  rule: string,
+  using: 'ts' | 'espree' = 'ts',
+): Linter.LintMessage[] {
   const linter = new Linter({ configType: 'flat', cwd: root });
   return linter.verify(
     fs.readFileSync(file, 'utf8'),
     {
       files: ['**/*.js', '**/*.ts'],
-      languageOptions: {
-        parser: parser as unknown as Linter.Parser,
-        parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
-      },
+      languageOptions:
+        using === 'ts'
+          ? {
+              parser: parser as unknown as Linter.Parser,
+              parserOptions: { ecmaVersion: 2022, sourceType: 'module' },
+            }
+          : { ecmaVersion: 2022, sourceType: 'module' },
       plugins: { m: plugin as unknown as Linter.Plugin },
       rules: { [`m/${rule}`]: 'error' },
     },
@@ -239,5 +247,32 @@ server.tool("b", {}, d);
     expect(
       lint(path.join(dir, 'chunk-DEF.js'), 'no-path-traversal-in-tool'),
     ).toEqual([]);
+  });
+
+  // icon-composer-mcp@0.x as published: plain JS, no parser configured. The
+  // default parser has no parseForESLint, and every import used to go
+  // unresolved, so the bundled chunk reported nothing.
+  it("follows an import under ESLint's default parser", () => {
+    const dir = project({
+      'chunk-A.js': `import * as fs2 from "fs/promises";
+async function createIcon(params) {
+  try { return await fs2.readFile(params.foreground_path); } catch { return null; }
+}
+export { createIcon };
+`,
+      'server.js': `import { createIcon } from "./chunk-A.js";
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { z } from "zod";
+const server = new McpServer({ name: "x", version: "1" });
+server.tool("c", "desc", { foreground_path: z.string() }, async (params) => createIcon(params));
+`,
+    });
+    expect(
+      lint(
+        path.join(dir, 'chunk-A.js'),
+        'no-path-traversal-in-tool',
+        'espree',
+      ).map((m) => m.line),
+    ).toEqual([3]);
   });
 });
