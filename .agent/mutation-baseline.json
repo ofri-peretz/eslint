@@ -1633,6 +1633,7 @@
         "utils/fs-module",
         "utils/guards",
         "utils/http-clients",
+        "utils/imported-handlers",
         "utils/instances",
         "utils/mcp-evidence",
         "utils/module-resolver",

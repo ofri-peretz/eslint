@@ -130,9 +130,9 @@ function rootsFromImporter(
   if (imported.size === 0) return;
 
   for (const call of callsIn(parsed.ast)) {
-    const handler = readRegistration(call)?.handler;
-    if (handler === undefined) continue;
-    const schema = readRegistration(call)!.schema;
+    const reg = readRegistration(call);
+    if (reg?.handler === undefined) continue;
+    const { handler, schema } = reg;
     const closed = new Set<string>();
     if (schema.kind === 'schema')
       for (const [key, value] of schemaFields(schema.node)?.fields ?? [])
@@ -207,7 +207,22 @@ function exportedFunctions(ast: TSESTree.Program): Map<string, TSESTree.Node> {
  * has no path on disk, no sibling imports the SDK, or none registers an
  * export of this file.
  */
+// One lookup per linted file: every *-in-tool rule shares the file's AST.
+const rootsByAst = new WeakMap<
+  TSESTree.Program,
+  Map<TSESTree.Node, HandlerRoot>
+>();
+
 export function importedHandlerRoots(
+  context: Readonly<TSESLint.RuleContext<string, readonly unknown[]>>,
+): Map<TSESTree.Node, HandlerRoot> {
+  const ast = context.sourceCode.ast;
+  let roots = rootsByAst.get(ast);
+  if (!roots) rootsByAst.set(ast, (roots = computeRoots(context)));
+  return roots;
+}
+
+function computeRoots(
   context: Readonly<TSESLint.RuleContext<string, readonly unknown[]>>,
 ): Map<TSESTree.Node, HandlerRoot> {
   const result = new Map<TSESTree.Node, HandlerRoot>();
