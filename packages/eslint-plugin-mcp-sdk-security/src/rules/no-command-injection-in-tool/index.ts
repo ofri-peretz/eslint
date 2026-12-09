@@ -65,9 +65,8 @@ import {
   resolveModuleBinding,
   staticString,
 } from '@interlace/eslint-devkit';
-import { fileUsesMcpSdk } from '../../utils/mcp-evidence';
 import { valueResolverFor } from '../../utils/module-resolver';
-import { createHandlerCollector } from '../../utils/tool-handlers';
+import { createHandlerCollector, servesTools } from '../../utils/tool-handlers';
 import { constInitializer, propertyKey } from '../../utils/tool-registration';
 import { createFlow, flowOptionsFor } from '../../utils/value-flow';
 
@@ -339,7 +338,7 @@ export const noCommandInjectionInTool = createRule<[], MessageIds>({
         // Asked once, up front, over the whole AST. The two-visitor gate this
         // replaces saw ESM and `require()` only, so import-equals and dynamic
         // `import()` files ran no rule at all.
-        if (!fileUsesMcpSdk(context.sourceCode.ast)) return false;
+        if (!servesTools(context)) return false;
         // Names in a legacy params shape resolve through consts and relative
         // imports, so `{ path: PathSchema }` reads as the schema it is.
         const resolve = valueResolverFor(context);
