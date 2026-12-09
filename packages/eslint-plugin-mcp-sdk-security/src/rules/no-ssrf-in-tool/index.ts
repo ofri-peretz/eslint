@@ -57,9 +57,8 @@ import {
 import { createGuards, isConversion } from '../../utils/guards';
 import { httpRequestOf } from '../../utils/http-clients';
 import { createInstanceResolver } from '../../utils/instances';
-import { fileUsesMcpSdk } from '../../utils/mcp-evidence';
 import { unwrapTypeOnly, valueResolverFor } from '../../utils/module-resolver';
-import { createHandlerCollector } from '../../utils/tool-handlers';
+import { createHandlerCollector, servesTools } from '../../utils/tool-handlers';
 import {
   constInitializer,
   lookupVariable,
@@ -165,7 +164,7 @@ export const noSsrfInTool = createRule<[], MessageIds>({
 
     return {
       before() {
-        if (!fileUsesMcpSdk(context.sourceCode.ast)) return false;
+        if (!servesTools(context)) return false;
         sourceCode = context.sourceCode;
         resolve = valueResolverFor(context);
         builtBy = createInstanceResolver(context);

@@ -195,7 +195,9 @@ export function parseModule(
 }
 
 /** The name an import/export specifier spells, in either spelling. */
-function specName(node: TSESTree.Identifier | TSESTree.StringLiteral): string {
+export function specName(
+  node: TSESTree.Identifier | TSESTree.StringLiteral,
+): string {
   return node.type === 'Identifier' ? node.name : node.value;
 }
 

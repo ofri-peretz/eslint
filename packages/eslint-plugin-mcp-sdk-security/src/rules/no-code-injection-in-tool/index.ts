@@ -54,9 +54,8 @@ import {
   createInstanceResolver,
   type Construction,
 } from '../../utils/instances';
-import { fileUsesMcpSdk } from '../../utils/mcp-evidence';
 import { valueResolverFor } from '../../utils/module-resolver';
-import { createHandlerCollector } from '../../utils/tool-handlers';
+import { createHandlerCollector, servesTools } from '../../utils/tool-handlers';
 import { lookupVariable } from '../../utils/tool-registration';
 import { createFlow, flowOptionsFor } from '../../utils/value-flow';
 
@@ -163,7 +162,7 @@ export const noCodeInjectionInTool = createRule<[], MessageIds>({
 
     return {
       before() {
-        if (!fileUsesMcpSdk(context.sourceCode.ast)) return false;
+        if (!servesTools(context)) return false;
         const resolve = valueResolverFor(context);
         builtBy = createInstanceResolver(context);
         handlers = createHandlerCollector(context, resolve, 'arguments');

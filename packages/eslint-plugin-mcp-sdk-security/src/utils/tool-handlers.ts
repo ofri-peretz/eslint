@@ -34,7 +34,8 @@ import {
   resolveModuleBinding,
   staticString,
 } from '@interlace/eslint-devkit';
-import { isMcpModule } from './mcp-evidence';
+import { importedHandlerRoots } from './imported-handlers';
+import { fileUsesMcpSdk, isMcpModule } from './mcp-evidence';
 import {
   constInitializer,
   isClosedSetSchema,
@@ -107,7 +108,9 @@ export function createHandlerCollector(
   resolve: ValueResolver,
   role: HandlerRole,
 ): HandlerCollector {
-  const roots = new Map<TSESTree.Node, HandlerRoot>();
+  const roots = new Map<TSESTree.Node, HandlerRoot>(
+    role === 'arguments' ? importedHandlerRoots(context) : [],
+  );
   const toContext = ['authInfo'];
 
   function visit(node: TSESTree.CallExpression): void {
@@ -171,4 +174,18 @@ export function createHandlerCollector(
   }
 
   return { roots, visit };
+}
+
+/**
+ * Does a tool-argument rule run on this file? It does when the file imports
+ * an MCP package, or when a module beside it registers one of this file's
+ * exports as a tool handler (see `imported-handlers.ts`).
+ */
+export function servesTools(
+  context: Readonly<TSESLint.RuleContext<string, readonly unknown[]>>,
+): boolean {
+  return (
+    fileUsesMcpSdk(context.sourceCode.ast) ||
+    importedHandlerRoots(context).size > 0
+  );
 }

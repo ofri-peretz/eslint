@@ -60,9 +60,8 @@ import {
 } from '@interlace/eslint-devkit';
 import { fsExport } from '../../utils/fs-module';
 import { createGuards, isConversion } from '../../utils/guards';
-import { fileUsesMcpSdk } from '../../utils/mcp-evidence';
 import { valueResolverFor } from '../../utils/module-resolver';
-import { createHandlerCollector } from '../../utils/tool-handlers';
+import { createHandlerCollector, servesTools } from '../../utils/tool-handlers';
 import { lookupVariable, resolveFunction } from '../../utils/tool-registration';
 import {
   createFlow,
@@ -200,7 +199,7 @@ export const noPathTraversalInTool = createRule<[], MessageIds>({
 
     return {
       before() {
-        if (!fileUsesMcpSdk(context.sourceCode.ast)) return false;
+        if (!servesTools(context)) return false;
         const resolve = valueResolverFor(context);
         handlers = createHandlerCollector(context, resolve, 'arguments');
         candidates = [];
