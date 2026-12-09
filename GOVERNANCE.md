@@ -80,7 +80,7 @@ A new maintainer gains: merge rights on main, ability to publish under `@interla
 - Interlace is MIT-licensed and free for any use, commercial or not.
 - The maintainer may take consulting / training / hosted-leaderboard revenue without affecting the open-source project.
 - The bench corpus + scoring tooling will not be paywalled or gated. Ever. If that changes, this doc changes first with a 90-day notice.
-- Sponsorship is not currently set up; if it is in the future, it goes through GitHub Sponsors and is publicly disclosed.
+- Sponsorship goes through [GitHub Sponsors](https://github.com/sponsors/ofri-peretz) and is publicly disclosed in [SPONSORS.md](./SPONSORS.md). It buys placement and triage priority, never a feature or a change to a benchmark result.
 
 ## 6. Communication channels
 
