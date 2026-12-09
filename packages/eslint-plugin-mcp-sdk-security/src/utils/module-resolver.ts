@@ -211,11 +211,12 @@ function parseWithScope(parser: unknown): ParserLike['parseForESLint'] {
   if (typeof p?.parseForESLint === 'function') return p.parseForESLint;
   const plain = p?.parse;
   if (typeof plain !== 'function') return undefined;
+  const scope = (scopeLib ??= loadEslintScope(() => require.resolve('eslint')));
   return (code, options) => {
     const ast = plain(code, options) as TSESTree.Program;
     return {
       ast,
-      scopeManager: eslintScope.analyze(ast, {
+      scopeManager: scope.analyze(ast, {
         ecmaVersion: 2022,
         sourceType: 'module',
         childVisitorKeys: p?.VisitorKeys,
@@ -224,12 +225,24 @@ function parseWithScope(parser: unknown): ParserLike['parseForESLint'] {
   };
 }
 
-/** eslint-scope as ESLint resolves it: always there, eslint is a peer. */
-const eslintScope = createRequire(require.resolve('eslint'))(
-  'eslint-scope',
-) as {
+interface ScopeLib {
   analyze: (ast: unknown, options: Record<string, unknown>) => unknown;
-};
+}
+let scopeLib: ScopeLib | undefined;
+
+/**
+ * eslint-scope as ESLint resolves it. eslint is an optional peer, so a global
+ * eslint, oxlint's JS-plugin host or PnP may leave it unresolvable: then
+ * cross-module lookups switch off (no scopes) instead of the plugin failing
+ * to load.
+ */
+export function loadEslintScope(resolveEslint: () => string): ScopeLib {
+  try {
+    return createRequire(resolveEslint())('eslint-scope') as ScopeLib;
+  } catch {
+    return { analyze: () => undefined };
+  }
+}
 
 /** The name an import/export specifier spells, in either spelling. */
 export function specName(

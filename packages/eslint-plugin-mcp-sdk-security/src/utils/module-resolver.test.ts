@@ -6,8 +6,10 @@
 import { describe, it, expect } from 'vitest';
 import * as parser from '@typescript-eslint/parser';
 import { join } from 'node:path';
+import { createRequire } from 'node:module';
 import {
   MAX_RESOLVE_DEPTH,
+  loadEslintScope,
   resolveCalleeFunction,
   parseModule,
   resolveExport,
@@ -127,5 +129,20 @@ describe('resolveCalleeFunction', () => {
         parser,
       ),
     ).toBeDefined();
+  });
+});
+
+describe('loadEslintScope', () => {
+  it('loads eslint-scope through eslint', () => {
+    expect(
+      loadEslintScope(() => createRequire(import.meta.url).resolve('eslint'))
+        ?.analyze,
+    ).toBeTypeOf('function');
+  });
+  it('yields no scopes when eslint cannot be resolved', () => {
+    const lib = loadEslintScope(() => {
+      throw new Error('MODULE_NOT_FOUND');
+    });
+    expect(lib.analyze({}, {})).toBeUndefined();
   });
 });
