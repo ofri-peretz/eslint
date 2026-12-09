@@ -83,7 +83,7 @@ export function codeBlocks(src, testFile) {
   return out;
 }
 
-function harvestFile(testFile, pluginShort, ruleName) {
+export function harvestFile(testFile, pluginShort, ruleName) {
   const src = fs.readFileSync(testFile, 'utf-8');
   const blocks = [];
   for (const raw of codeBlocks(src, testFile)) {
@@ -97,6 +97,19 @@ function harvestFile(testFile, pluginShort, ruleName) {
     // nothing.
     if (/^\s*return\b/m.test(code)) continue;
     if (/^\s*@\w+/m.test(code)) continue; // decorator
+    /*
+     * Skip a fixture whose own text carries an ESLint directive comment
+     * (`eslint-disable[-line/-next-line]`, `eslint-enable`). RuleTester runs
+     * only the rule under test, so the directive is inert there — it is the
+     * literal input `no-blanket-eslint-disable` asserts on, not a live
+     * suppression. Standalone, under the full multi-rule benchmark config,
+     * ESLint's own comment processing honours it and silently drops every
+     * OTHER active rule's finding on the file, while oxlint's shim does not
+     * replicate ESLint's directive-comment handling. The result is not a
+     * rule disagreeing with its port; it is this harvester asking both
+     * engines to agree on a mechanism only one of them runs (#1886).
+     */
+    if (/\/[*/]\s*eslint-(disable|enable)\b/.test(code)) continue;
     /*
      * There used to be two more skips here, pattern-matching TypeScript syntax
      * so it never reached a `.js` fixture: a list of primitive type
