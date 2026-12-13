@@ -5,6 +5,16 @@ All notable changes to `eslint-plugin-maintainability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.3.0
+
+### Minor Changes
+
+- **✨ Feature** — Add three rules from the quality gap, each in `recommended` at `warn`:
+
+  - `maintainability/no-same-line-if`: an `if` that starts on the line where the previous multi-line `if` ended (sonarjs `no-same-line-conditional`).
+  - `maintainability/no-misleading-unbraced-body`: a statement indented as if it were inside the unbraced `if` or loop body above it (sonarjs `no-unenclosed-multiline-block`).
+  - `maintainability/no-same-value-returns`: a function whose every `return` gives the same constant or the same unchanged local (sonarjs `no-invariant-returns`).
+
 ## 4.2.0
 
 ### Minor Changes
