@@ -28,11 +28,11 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ### ❌ Incorrect
 
+<!-- prettier-ignore -->
 ```js
 if (a) {
   one();
-}
-if (b) {
+} if (b) {
   two();
 }
 ```
