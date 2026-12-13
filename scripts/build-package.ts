@@ -31,6 +31,7 @@ import {
   writeFileSync,
 } from 'node:fs';
 import { resolve, join } from 'node:path';
+import { lazifyExportBarrel } from './lib/lazify-export-barrel';
 import { lazifyRuleBarrel } from './lib/lazify-rule-barrel';
 import { overlayJs } from './lib/overlay-js';
 import process from 'node:process';
@@ -386,6 +387,50 @@ if (isPluginPackage) {
       );
     }
   }
+}
+
+// 3d'. Lazy root barrel for @interlace/eslint-devkit.
+//
+//     Every plugin imports devkit's root (1,559 imports), and tsc's `export *`
+//     is an eager require: all 55 modules, 31-42 ms, for the 2-5 a plugin uses.
+//     See scripts/lib/lazify-export-barrel.ts. The result is checked against
+//     the eager barrel in a fresh process — same keys, same values by identity —
+//     and the build fails rather than ship a barrel that differs.
+if (pkg.name === '@interlace/eslint-devkit') {
+  const entry = join(emittedSrcDir, 'index.js');
+  const eager = join(emittedSrcDir, 'index.eager.js');
+  const result = lazifyExportBarrel(entry);
+  if (!result) {
+    console.error(
+      `build-package(${pkg.name}): could not map every root export to a module; barrel stays eager.`,
+    );
+    process.exit(1);
+  }
+  copyFileSync(entry, eager);
+  writeFileSync(entry, result.code);
+  const check = spawnSync(
+    process.execPath,
+    [
+      '-e',
+      `const l=require(process.argv[1]),e=require(process.argv[2]);
+       const a=Object.keys(l).sort().join(),b=Object.keys(e).sort().join();
+       if(a!==b)throw new Error("export keys differ");
+       for(const k of Object.keys(e))if(l[k]!==e[k])throw new Error("export differs: "+k);`,
+      entry,
+      eager,
+    ],
+    { stdio: 'inherit' },
+  );
+  rmSync(eager, { force: true });
+  if (check.status !== 0) {
+    console.error(
+      `build-package(${pkg.name}): lazy barrel differs from eager.`,
+    );
+    process.exit(1);
+  }
+  console.log(
+    `build-package(${pkg.name}): ${result.deferred} exports behind getters over ${result.modules} modules.`,
+  );
 }
 
 // 3e. Strip whitespace from the shipped JavaScript.
