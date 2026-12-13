@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-07",
+  "generatedAt": "2026-12-13",
   "totalPlugins": 33,
-  "totalRules": 554,
-  "oxlintCompatible": 554,
+  "totalRules": 557,
+  "oxlintCompatible": 557,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1375,7 +1375,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 17,
+      "ruleCount": 20,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1438,6 +1438,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-misleading-unbraced-body",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-negated-comparison",
           "portability": "compatible",
           "blockers": [],
@@ -1457,6 +1463,18 @@
         },
         {
           "name": "maintainability/no-redundant-promise-wrap",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-same-line-if",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-same-value-returns",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3876,11 +3894,14 @@
       "maintainability/max-parameters",
       "maintainability/nested-complexity-hotspots",
       "maintainability/no-lonely-if",
+      "maintainability/no-misleading-unbraced-body",
       "maintainability/no-missing-error-context",
       "maintainability/no-negated-comparison",
       "maintainability/no-nested-ternary",
       "maintainability/no-redundant-jump",
       "maintainability/no-redundant-promise-wrap",
+      "maintainability/no-same-line-if",
+      "maintainability/no-same-value-returns",
       "maintainability/no-silent-errors",
       "maintainability/no-unhandled-promise",
       "maintainability/no-unreadable-iife",
@@ -3889,11 +3910,14 @@
       "max-parameters",
       "nested-complexity-hotspots",
       "no-lonely-if",
+      "no-misleading-unbraced-body",
       "no-missing-error-context",
       "no-negated-comparison",
       "no-nested-ternary",
       "no-redundant-jump",
       "no-redundant-promise-wrap",
+      "no-same-line-if",
+      "no-same-value-returns",
       "no-silent-errors",
       "no-unhandled-promise",
       "no-unreadable-iife",

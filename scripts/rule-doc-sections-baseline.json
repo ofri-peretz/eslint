@@ -1,0 +1,1781 @@
+{
+  "packages/eslint-plugin-anthropic-security/docs/rules/no-browser-api-key-exposure.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-anthropic-security/docs/rules/no-hardcoded-api-key.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-anthropic-security/docs/rules/no-untrusted-content-in-prompt.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/detect-mixed-content.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-allow-arbitrary-loads.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-clickjacking.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-client-side-auth-logic.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-cookie-auth-tokens.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-credentials-in-query-params.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-disabled-certificate-validation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-dynamic-service-worker-url.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-eval.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-http-urls.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-incomplete-url-sanitization.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-innerhtml.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-insecure-redirects.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-insecure-websocket.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-missing-cors-check.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-missing-csrf-protection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-missing-security-headers.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-password-in-url.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-permissive-cors.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-sensitive-data-in-analytics.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-sensitive-data-in-cache.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-sensitive-indexeddb.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-sensitive-localstorage.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-sensitive-sessionstorage.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-tracking-without-consent.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-unencrypted-transmission.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-unescaped-url-parameter.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-unsafe-eval-csp.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-unsafe-inline-csp.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-unvalidated-deeplinks.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/no-worker-message-innerhtml.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/require-blob-url-revocation.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/require-cookie-secure-attrs.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/require-csp-headers.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/require-https-only.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/require-mime-type-validation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/require-postmessage-origin-check.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-browser-security/docs/rules/require-url-validation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-cli-floor/docs/rules/no-console-in-command.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-cli-floor/docs/rules/no-prompt-without-flag.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-cli-floor/docs/rules/require-command-description.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-cli-floor/docs/rules/require-command-example.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/analytics-event-naming.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/consistent-existence-index-check.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/enforced-rule-in-prose.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/guidance-budget.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-blanket-eslint-disable.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-commented-code.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-console-spaces.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-deprecated-api.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-duplicated-guidance.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-empty-file.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-json-schema-tags.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-magic-numbers.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/no-raw-cross-property-href.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/prefer-code-point.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/prefer-dependency-version-strategy.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/prefer-dom-node-text-content.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/procedure-in-memory.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/require-data-testid.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/subagent-declares-model.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-conventions/docs/rules/utm-taxonomy.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-drizzle-security/docs/rules/no-mass-assignment.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-drizzle-security/docs/rules/no-raw-identifier-interpolation.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-drizzle-security/docs/rules/no-unsafe-query.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-drizzle-security/docs/rules/no-unscoped-mutation.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-error-details-in-response.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-exposed-debug-endpoints.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-host-header-in-links.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-missing-cors-check.md": [
+    "Rule Details",
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-missing-csrf-protection.md": [
+    "Rule Details",
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-missing-security-headers.md": [
+    "Rule Details",
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-permissive-cors.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-sensitive-data-in-query.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-static-root-exposure.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-user-controlled-redirect.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-express-security/docs/rules/no-user-controlled-render-locals.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-gemini-security/docs/rules/no-disabled-safety-settings.md": [
+    "Rule Details",
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-gemini-security/docs/rules/no-hardcoded-api-key.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-gemini-security/docs/rules/no-untrusted-content-in-prompt.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/no-credential-metadata-logging.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/no-error-detail-leak.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/no-identity-from-metadata.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/no-insecure-channel-credentials.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/no-insecure-server-credentials.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/no-unbounded-message-size.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/no-unguarded-reflection.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-grpc-security/docs/rules/require-call-deadline.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/consistent-type-specifier-style.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/default.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/dynamic-import-chunkname.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/enforce-dependency-direction.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/enforce-import-order.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/enforce-node-protocol-usage.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/enforce-team-boundaries.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/export.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/exports-last.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/extensions.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/first.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/group-exports.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/imports-first.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/max-dependencies.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/named.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/namespace.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/newline-after-import.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-absolute-path.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-amd.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-anonymous-default-export.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-barrel-file.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-barrel-import.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-commonjs.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-cross-domain-imports.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-cycle.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-default-export.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-deprecated.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-duplicates.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-dynamic-require.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-empty-named-blocks.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-extraneous-dependencies.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-full-package-import.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-import-module-exports.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-internal-modules.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-legacy-imports.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-mutable-exports.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-named-as-default-member.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-named-as-default.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-named-default.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-named-export.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-namespace.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-nodejs-modules.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-relative-packages.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-relative-parent-imports.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-restricted-paths.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-self-import.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-unassigned-import.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-unresolved.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-unused-modules.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-useless-path-segments.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/no-webpack-loader-syntax.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/order.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/prefer-default-export.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/prefer-direct-import.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/prefer-modern-api.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/prefer-node-protocol.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/prefer-tree-shakeable-imports.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/require-import-approval.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-import-next/docs/rules/unambiguous.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/no-algorithm-confusion.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/no-hardcoded-secret.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/no-sensitive-payload.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/no-timestamp-manipulation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/no-weak-secret.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/require-algorithm-whitelist.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/require-audience-validation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/require-expiration.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/require-issued-at.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/require-issuer-validation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-jwt-security/docs/rules/require-max-age.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-knex-security/docs/rules/no-hardcoded-credentials.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-knex-security/docs/rules/no-mass-assignment.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-knex-security/docs/rules/no-unsafe-query.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-knex-security/docs/rules/no-unscoped-mutation.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-knex-security/docs/rules/require-tls.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-env-logging.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-error-swallowing.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-exposed-debug-endpoints.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-exposed-error-details.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-hardcoded-credentials-sdk.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-missing-authorization-check.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-overly-permissive-iam-policy.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-permissive-cors-middy.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-permissive-cors-response.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-secrets-in-env.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-unbounded-batch-processing.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-unvalidated-event-body.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/no-user-controlled-requests.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-lambda-security/docs/rules/require-timeout-handling.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/cognitive-complexity.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/consistent-function-scoping.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/identical-functions.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/max-parameters.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/nested-complexity-hotspots.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-lonely-if.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-misleading-unbraced-body.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-missing-error-context.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-negated-comparison.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-redundant-jump.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-redundant-promise-wrap.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-same-line-if.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-same-value-returns.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-silent-errors.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/no-unreadable-iife.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/prefer-direct-boolean-return.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-maintainability/docs/rules/prefer-merged-if.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-code-injection-in-tool.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-command-injection-in-tool.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-credential-leak-in-tool.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-duplicate-tool-name.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-path-traversal-in-tool.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-predictable-session-id.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-shared-stateless-transport.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-sql-injection-in-tool.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-ssrf-in-tool.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-tool-description-injection.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-unchecked-authorization-url.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-untrusted-stdio-command.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-untrusted-tool-metadata-in-prompt.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/no-unvalidated-tool-args.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/require-http-transport-hardening.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mcp-sdk-security/docs/rules/require-tool-input-schema.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-modernization/docs/rules/no-instanceof-array.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-modernization/docs/rules/prefer-at.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-modernization/docs/rules/prefer-event-target.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-modernization/docs/rules/prefer-template-literal.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-modularity/docs/rules/ddd-anemic-domain-model.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-modularity/docs/rules/ddd-value-object-immutability.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-modularity/docs/rules/enforce-naming.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-modularity/docs/rules/enforce-rest-conventions.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-modularity/docs/rules/no-external-api-calls-in-utils.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-modularity/docs/rules/no-mutable-exports.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-bypass-middleware.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-debug-mode-production.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-hardcoded-connection-string.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-hardcoded-credentials.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-operator-injection.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-unbounded-find.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-unsafe-populate.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-unsafe-regex-query.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/no-unsafe-where.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/require-auth-mechanism.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/require-lean-queries.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/require-projection.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/require-schema-validation.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mongodb-security/docs/rules/require-tls-connection.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-mysql-security/docs/rules/no-hardcoded-credentials.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-mysql-security/docs/rules/no-unsafe-query.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-mysql-security/docs/rules/require-tls.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-nestjs-security/docs/rules/no-permissive-cors.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-nestjs-security/docs/rules/no-unsafe-multer-filename.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-nestjs-security/docs/rules/require-validation-pipe-whitelist.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/detect-child-process.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/detect-eval-with-expression.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/detect-non-literal-fs-filename.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/lock-file.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-arbitrary-file-access.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-buffer-overread.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-cryptojs-weak-random.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-cryptojs.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-data-in-temp-storage.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-deprecated-buffer.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-deprecated-cipher-method.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-dynamic-algorithm-selection.md": [
+    "Examples",
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-dynamic-dependency-loading.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-dynamic-require.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-ecb-mode.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-insecure-http-parser.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-insecure-key-derivation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-insecure-rsa-padding.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-math-random-crypto.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-modulo-biased-random.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-self-signed-certs.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-sha1-hash.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-shell-injection.md": [
+    "Examples",
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-ssrf.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-static-iv.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-timing-unsafe-compare.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-toctou-vulnerability.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-unanchored-ws-origin-check.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-unbounded-decompression.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-weak-cipher-algorithm.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-weak-dh-parameters.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-weak-hash-algorithm.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/no-zip-slip.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/prefer-native-crypto.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-aead-tag-verification.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-dependency-integrity.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-emitter-error-handler.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-secure-credential-storage.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-secure-deletion.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-storage-encryption.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-stream-error-handler.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-node-security/docs/rules/require-ws-message-authorization.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-openai-security/docs/rules/no-browser-api-key-exposure.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-openai-security/docs/rules/no-hardcoded-api-key.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-openai-security/docs/rules/no-untrusted-content-in-prompt.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-operability/docs/rules/no-process-exit.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-operability/docs/rules/no-verbose-error-messages.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-operability/docs/rules/require-code-minification.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-operability/docs/rules/require-data-minimization.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/check-query-params.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-batch-insert-loop.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-floating-query.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-hardcoded-credentials.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-insecure-ssl.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-missing-client-release.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-select-all.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-transaction-on-pool.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-unsafe-query.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/no-unsafe-search-path.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/prefer-pool-query.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-postgresql-security/docs/rules/prevent-double-release.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-prisma-security/docs/rules/no-mass-assignment.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-prisma-security/docs/rules/no-raw-identifier-interpolation.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-prisma-security/docs/rules/no-unsafe-query.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-prisma-security/docs/rules/no-unscoped-mutation.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/accessible-emoji.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/alt-text.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/anchor-ambiguous-text.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/anchor-has-content.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/anchor-is-valid.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/aria-activedescendant-has-tabindex.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/aria-props.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/aria-role.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/aria-unsupported-elements.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/autocomplete-valid.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/click-events-have-key-events.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/control-has-associated-label.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/heading-has-content.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/html-has-lang.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/iframe-has-title.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/img-redundant-alt.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/interactive-supports-focus.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/label-has-associated-control.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/label-has-for.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/lang.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/media-has-caption.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/mouse-events-have-key-events.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-access-key.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-aria-hidden-on-focusable.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-autofocus.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-distracting-elements.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-interactive-element-to-noninteractive-role.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-keyboard-inaccessible-elements.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-missing-aria-labels.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-noninteractive-element-interactions.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-noninteractive-element-to-interactive-role.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-noninteractive-tabindex.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-onchange.md": [
+    "Examples",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-redundant-roles.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/no-static-element-interactions.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/prefer-tag-over-role.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/role-has-required-aria-props.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/role-supports-aria-props.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/scope.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-a11y/docs/rules/tabindex-no-positive.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/checked-requires-onchange-or-readonly.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/default-props-match-prop-types.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/forbid-foreign-prop-types.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-handler-names.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-max-depth.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-no-bind.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-no-comment-textnodes.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-no-duplicate-props.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-no-literals.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-no-script-url.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-no-target-blank.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-no-undef.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-pascal-case.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-uses-react.md": [
+    "Examples",
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/jsx-uses-vars.md": [
+    "Examples",
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-access-state-in-setstate.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-adjacent-inline-elements.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-arrow-function-lifecycle.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-children-prop.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-danger-with-children.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-danger.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-deprecated.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-did-mount-set-state.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-did-update-set-state.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-direct-mutation-state.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-find-dom-node.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-invalid-html-attribute.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-is-mounted.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-multi-comp.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-namespace.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-object-type-as-default-prop.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-redundant-should-component-update.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-render-return-value.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-set-state.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-string-refs.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-this-in-sfc.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-typos.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-unescaped-entities.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-unknown-property.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-unnecessary-rerenders.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/no-unsafe.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/prefer-es6-class.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/prefer-stateless-function.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/prop-types.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/react-class-to-hooks.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/react-in-jsx-scope.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/react-no-inline-functions.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/react-render-optimization.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/require-default-props.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/require-optimization.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/require-render-return.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/required-attributes.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/sort-comp.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/state-in-constructor.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/static-property-placement.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/style-prop-object.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-react-features/docs/rules/void-dom-elements-no-children.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-all-identical-branches.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-await-in-promise-combinator.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-combined-case-values.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-duplicate-branch-body.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-identical-operands.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-inline-listener-removal.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-jsdoc-terminator-in-example.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-label-in-switch.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-missing-error-context.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-missing-null-checks.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-overwritten-element.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-overwritten-increment.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-silent-errors.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-single-promise-combinator.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-then-property.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-transposed-assignment-operator.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-unbounded-cause-recursion.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-unsafe-type-narrowing.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/no-unthrown-error.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-reliability/docs/rules/require-network-timeout.md": [
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/detect-non-literal-regexp.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/detect-object-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/detect-weak-password-validation.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-bidi-characters.md": [
+    "Examples",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-directive-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-disabled-template-escaping.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-electron-security-issues.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-fail-open-auth.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-format-string-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-graphql-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-hardcoded-credentials.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-hardcoded-session-tokens.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-homoglyph-identifiers.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-improper-sanitization.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-improper-type-validation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-insecure-comparison.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-ldap-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-log-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-missing-authentication.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-pii-in-logs.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-privilege-escalation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-redos-vulnerable-regex.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-sensitive-data-exposure.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-sql-injection.md": [
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-template-injection.md": [
+    "Examples",
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-unchecked-loop-condition.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-unguarded-uri-decode.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-unlimited-resource-allocation.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-unsafe-deserialization.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-unsafe-regex-construction.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-weak-password-recovery.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-xpath-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/no-xxe-injection.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/require-backend-authorization.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-secure-coding/docs/rules/require-secure-defaults.md": [
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-sequelize-security/docs/rules/no-hardcoded-credentials.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-sequelize-security/docs/rules/no-mass-assignment.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-sequelize-security/docs/rules/no-unsafe-query.md": [
+    "Options"
+  ],
+  "packages/eslint-plugin-sequelize-security/docs/rules/require-tls.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-sqlite-security/docs/rules/no-unsafe-query.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-supabase-security/docs/rules/no-dynamic-rpc-name.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-supabase-security/docs/rules/no-public-storage-bucket.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-supabase-security/docs/rules/no-service-role-key-in-client.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-supabase-security/docs/rules/require-auth-error-check.md": [
+    "Options",
+    "When Not To Use It",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-typeorm-security/docs/rules/no-hardcoded-credentials.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-typeorm-security/docs/rules/no-mass-assignment.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-typeorm-security/docs/rules/no-unsafe-query.md": [
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-typeorm-security/docs/rules/require-tls.md": [
+    "Options",
+    "Known False Negatives"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/no-dynamic-system-prompt.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/no-hardcoded-api-keys.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/no-sensitive-in-prompt.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/no-system-prompt-leak.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/no-training-data-exposure.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/no-unsafe-output-handling.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-abort-signal.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-audit-logging.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-embedding-validation.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-error-handling.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-max-steps.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-max-tokens.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-output-filtering.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-output-validation.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-rag-content-validation.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-request-timeout.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-tool-confirmation.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-tool-schema.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ],
+  "packages/eslint-plugin-vercel-ai-security/docs/rules/require-validated-prompt.md": [
+    "Rule Details",
+    "Options",
+    "When Not To Use It"
+  ]
+}

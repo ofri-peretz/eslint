@@ -2386,7 +2386,7 @@
     "sonarjs/code-eval": {
       "ours": "browser-security/no-eval node-security/detect-eval-with-expression",
       "total": 31,
-      "passed": 17,
+      "passed": 15,
       "skipped": {}
     },
     "sonarjs/future-reserved-words": {
@@ -2512,7 +2512,7 @@
     "sonarjs/null-dereference": {
       "ours": "reliability/no-missing-null-checks",
       "total": 1,
-      "passed": 1,
+      "passed": 0,
       "skipped": {
         "type-aware tester": 39
       }
@@ -2556,15 +2556,15 @@
       "skipped": {}
     },
     "sonarjs/no-unenclosed-multiline-block": {
-      "ours": "",
+      "ours": "maintainability/no-misleading-unbraced-body",
       "total": 20,
-      "passed": 0,
+      "passed": 20,
       "skipped": {}
     },
     "sonarjs/xml-parser-xxe": {
       "ours": "secure-coding/no-xxe-injection",
       "total": 22,
-      "passed": 14,
+      "passed": 12,
       "skipped": {}
     },
     "sonarjs/non-existent-operator": {
@@ -2606,9 +2606,9 @@
       "skipped": {}
     },
     "sonarjs/no-invariant-returns": {
-      "ours": "",
+      "ours": "maintainability/no-same-value-returns",
       "total": 23,
-      "passed": 0,
+      "passed": 23,
       "skipped": {}
     },
     "sonarjs/no-require-or-define": {
@@ -2664,9 +2664,9 @@
       "skipped": {}
     },
     "sonarjs/no-same-line-conditional": {
-      "ours": "",
+      "ours": "maintainability/no-same-line-if",
       "total": 14,
-      "passed": 0,
+      "passed": 14,
       "skipped": {}
     },
     "sonarjs/no-unthrown-error": {
