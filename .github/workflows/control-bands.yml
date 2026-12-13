@@ -74,6 +74,9 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: npx tsx scripts/measure-ci-wall-clock.mts
 
+      - name: 📦 Record package size and import time
+        run: npx tsx scripts/measure-package-footprint.mts
+
       # Records first: a band cannot be evaluated against history it has not ingested.
       # `--backfill-git` also recovers runs that `check:benchmark-results-size` has
       # since pruned from the tree — git holds four times the history the working
@@ -105,7 +108,7 @@ jobs:
           GH_TOKEN: ${{ github.token }}
         run: |
           set -euo pipefail
-          if [ -z "$(git status --porcelain docs/intents/ benchmark-results/control-band-series.json benchmarks/results/ci-wall-clock/)" ]; then
+          if [ -z "$(git status --porcelain docs/intents/ benchmark-results/control-band-series.json benchmarks/results/ci-wall-clock/ benchmarks/results/package-footprint/)" ]; then
             echo "Band breached but nothing new to commit — an intent is already open for it."
             exit 0
           fi
@@ -113,7 +116,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git checkout -b "$BRANCH"
-          git add docs/intents/ benchmark-results/control-band-series.json benchmarks/results/ci-wall-clock/
+          git add docs/intents/ benchmark-results/control-band-series.json benchmarks/results/ci-wall-clock/ benchmarks/results/package-footprint/
           git commit -m "docs(workspace): control-band breach — draft intent
 
           A metric left its control band. scripts/control-bands.ts wrote the
@@ -142,9 +145,9 @@ jobs:
           GH_TOKEN: ${{ secrets.RELEASE_BOT_PAT || secrets.AGENTS_REPO_PAT || github.token }}
         with:
           branch: automated/control-band-series
-          paths: benchmark-results/control-band-series.json benchmarks/results/ci-wall-clock
-          commit-message: "chore(benchmarks): record control-band observations"
-          pr-title: "chore(benchmarks): record control-band observations"
+          paths: benchmark-results/control-band-series.json benchmarks/results/ci-wall-clock benchmarks/results/package-footprint
+          commit-message: 'chore(benchmarks): record control-band observations'
+          pr-title: 'chore(benchmarks): record control-band observations'
           pr-body: |
             New observations appended to the control-band series by
             `scripts/control-bands.ts --record`. No band breached on this run.

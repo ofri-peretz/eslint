@@ -45,10 +45,13 @@ import { execFileSync } from 'node:child_process';
 
 const REPO_ROOT = path.resolve(__dirname, '..');
 const CONFIG = path.join(REPO_ROOT, '.agent/control-bands.json');
-const SERIES = path.join(REPO_ROOT, 'benchmark-results/control-band-series.json');
+const SERIES = path.join(
+  REPO_ROOT,
+  'benchmark-results/control-band-series.json',
+);
 const INTENT_DIR = path.join(REPO_ROOT, 'docs/intents');
 
-export type Tier = '1σ' | '2σ' | '3σ';
+export type Tier = '1σ' | '2σ' | '3σ' | 'limit';
 
 export interface Observation {
   date: string;
@@ -68,6 +71,12 @@ export interface BandConfig {
   worse: 'lower' | 'higher' | 'both';
   /** Minimum points before any band is computed. Below this we report, never gate. */
   minPoints?: number;
+  /**
+   * A fixed threshold instead of σ rules: the latest point past it is a breach.
+   * For metrics that only jump (week-over-week growth), where steady growth would
+   * trip the drift rule every few weeks.
+   */
+  limit?: number;
   /** collector-specific */
   suite?: string;
   jsonPath?: string;
@@ -124,7 +133,8 @@ export function detect(
   if (s === 0) return null;
 
   const z = values.map((v) => (v - m) / s);
-  const dirOf = (i: number) => (z[i] > 0 ? 'above' : 'below') as 'above' | 'below';
+  const dirOf = (i: number) =>
+    (z[i] > 0 ? 'above' : 'below') as 'above' | 'below';
   const bad = (d: 'above' | 'below') =>
     worse === 'both' || (worse === 'lower' ? d === 'below' : d === 'above');
 
@@ -167,7 +177,11 @@ export function detect(
     for (const sign of [1, -1]) {
       const d = sign > 0 ? 'above' : 'below';
       if (t8.every((v) => v * sign > 0) && bad(d)) {
-        return { tier: '1σ', rule: '8 consecutive on one side of the mean', direction: d };
+        return {
+          tier: '1σ',
+          rule: '8 consecutive on one side of the mean',
+          direction: d,
+        };
       }
     }
   }
@@ -175,7 +189,28 @@ export function detect(
   return null;
 }
 
-export function evaluate(cfg: BandConfig, series: Observation[]): Breach | null {
+export function evaluate(
+  cfg: BandConfig,
+  series: Observation[],
+): Breach | null {
+  if (cfg.limit !== undefined) {
+    const latest = series.at(-1)?.value;
+    const past =
+      cfg.worse === 'lower'
+        ? (v: number) => v < cfg.limit!
+        : (v: number) => v > cfg.limit!;
+    if (latest === undefined || !past(latest)) return null;
+    return {
+      id: cfg.id,
+      tier: 'limit',
+      rule: `latest past the fixed limit ${cfg.limit}`,
+      latest,
+      mean: cfg.limit,
+      sigma: 0,
+      window: 1,
+      direction: latest > cfg.limit ? 'above' : 'below',
+    };
+  }
   const minPoints = cfg.minPoints ?? 8;
   const window = series.slice(-cfg.window);
   if (window.length < minPoints) return null;
@@ -220,7 +255,10 @@ function collectBenchmark(cfg: BandConfig): Observation[] {
   const dir = path.join(REPO_ROOT, 'benchmarks/results', cfg.suite ?? '');
   let files: string[];
   try {
-    files = fs.readdirSync(dir).filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f)).sort();
+    files = fs
+      .readdirSync(dir)
+      .filter((f) => /^\d{4}-\d{2}-\d{2}\.json$/.test(f))
+      .sort();
   } catch {
     return [];
   }
@@ -229,7 +267,10 @@ function collectBenchmark(cfg: BandConfig): Observation[] {
   for (const file of files) {
     let value: number | null;
     try {
-      value = pick(JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8')), cfg.jsonPath);
+      value = pick(
+        JSON.parse(fs.readFileSync(path.join(dir, file), 'utf-8')),
+        cfg.jsonPath,
+      );
     } catch {
       continue; // a malformed historical run is not a reason to lose the rest
     }
@@ -256,7 +297,15 @@ function collectFromGit(cfg: BandConfig): Observation[] {
   try {
     paths = execFileSync(
       'git',
-      ['log', '--all', '--diff-filter=A', '--name-only', '--format=', '--', glob],
+      [
+        'log',
+        '--all',
+        '--diff-filter=A',
+        '--name-only',
+        '--format=',
+        '--',
+        glob,
+      ],
       { cwd: REPO_ROOT, encoding: 'utf8', maxBuffer: 32 * 1024 * 1024 },
     )
       .split('\n')
@@ -324,7 +373,10 @@ function record(fromGit = false): void {
   const series = loadSeries();
   for (const cfg of loadConfig()) {
     if (cfg.collector !== 'benchmark-json') continue;
-    const collected = [...collectBenchmark(cfg), ...(fromGit ? collectFromGit(cfg) : [])];
+    const collected = [
+      ...collectBenchmark(cfg),
+      ...(fromGit ? collectFromGit(cfg) : []),
+    ];
     if (collected.length === 0) {
       console.warn(`  ⚠️  ${cfg.id}: collector produced nothing`);
       continue;
@@ -429,7 +481,11 @@ it deliberately.
   return body;
 }
 
-function writeIntent(breach: Breach, cfg: BandConfig, series: Observation[]): string {
+function writeIntent(
+  breach: Breach,
+  cfg: BandConfig,
+  series: Observation[],
+): string {
   const slug = `control-band-${breach.id}`;
   const dir = path.join(INTENT_DIR, slug);
   const file = path.join(dir, 'intent.md');
@@ -452,7 +508,11 @@ function main(): void {
   const args = new Set(process.argv.slice(2));
   if (args.has('--record') || args.has('--backfill-git')) {
     const fromGit = args.has('--backfill-git');
-    console.log(fromGit ? '📈 Recording + backfilling from git history' : '📈 Recording observations');
+    console.log(
+      fromGit
+        ? '📈 Recording + backfilling from git history'
+        : '📈 Recording observations',
+    );
     record(fromGit);
   }
 
