@@ -702,7 +702,36 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
           p.type === AST_NODE_TYPES.Property && objectKeyName(p) === key,
       )?.value;
 
+    /**
+     * A `ValidationPipe` (class or instance) given no `expectedType`, on a
+     * build without decorator metadata (design R4). Options it cannot read
+     * (a reference, a spread, a computed key) get the benefit of the doubt.
+     */
+    const reportBlindPipe = (pipe: TSESTree.Node): void => {
+      const created = pipe.type === AST_NODE_TYPES.NewExpression ? pipe : null;
+      if (!isValidationPipe(created ? created.callee : pipe)) return;
+      const options = created?.arguments[0];
+      if (
+        options === undefined ||
+        (options.type === AST_NODE_TYPES.ObjectExpression &&
+          options.properties.every((p) => {
+            const key =
+              p.type === AST_NODE_TYPES.Property ? objectKeyName(p) : null;
+            return key !== null && key !== 'expectedType';
+          }))
+      )
+        reportWithoutMetadata(pipe);
+    };
+
     return {
+      // `@UsePipes(new ValidationPipe())` on a handler or controller: the
+      // route-scoped pipe is as blind as the global one without metadata.
+      Decorator(node: TSESTree.Decorator) {
+        const call = decoratorCall(node);
+        if (!call || !isNestExport(call.callee, '@nestjs/common', 'UsePipes'))
+          return;
+        for (const arg of call.arguments) reportBlindPipe(arg);
+      },
       // `app.useGlobalPipes(new ValidationPipe())` on a build that emits no
       // `design:paramtypes`: the pipe has no metatype for any parameter and
       // returns every value unchanged (nest v12.5.0 warns at startup). One
@@ -788,24 +817,7 @@ export const noMissingValidationPipe = createRule<RuleOptions, MessageIds>({
           // A parameter's own ValidationPipe needs `expectedType` on a build
           // without decorator metadata (design R4); options it cannot read
           // (a reference, a spread, a computed key) get the benefit of the doubt.
-          for (const pipe of pipes) {
-            const created =
-              pipe.type === AST_NODE_TYPES.NewExpression ? pipe : null;
-            if (!isValidationPipe(created ? created.callee : pipe)) continue;
-            const options = created?.arguments[0];
-            if (
-              options === undefined ||
-              (options.type === AST_NODE_TYPES.ObjectExpression &&
-                options.properties.every((p) => {
-                  const key =
-                    p.type === AST_NODE_TYPES.Property
-                      ? objectKeyName(p)
-                      : null;
-                  return key !== null && key !== 'expectedType';
-                }))
-            )
-              reportWithoutMetadata(pipe);
-          }
+          for (const pipe of pipes) reportBlindPipe(pipe);
           const pipeNames = pipes.map(expressionName);
           if (
             pipeNames.some(
