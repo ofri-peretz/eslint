@@ -35,8 +35,14 @@ ValidationPipe()`, proven by the `APP_PIPE without decorator metadata` block
   reported as `validationPipeWithoutMetadata` on a `no` build, and one with it
   is not; options passed by reference, spread or under a computed key abstain.
   Proven by the `parameter pipe without decorator metadata` block of the
-  rule's test. Not yet read: `@UsePipes(new ValidationPipe())` on the handler
-  or controller, which still silences the handler as before.
+  rule's test.
+  _Built for `@UsePipes` (night loop, 2026-12-13):_ `@UsePipes(ValidationPipe)`
+  or `@UsePipes(new ValidationPipe(…))` without `expectedType`, on a handler or
+  a controller, is reported as `validationPipeWithoutMetadata` on a `no` build;
+  it still silences the handler's `missingValidation` as before. An
+  `expectedType` there is accepted: unlike the global pipe, it is a metatype
+  the author chose for one route. Only the `@nestjs/common` export counts.
+  Proven by the `UsePipes without decorator metadata` block of the rule's test.
 
 ## Design
 

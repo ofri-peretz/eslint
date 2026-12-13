@@ -116,9 +116,10 @@ app.useGlobalPipes(
   // useClass or useValue) is reported when the project scan reads that the
   // build emits no decorator metadata (tsconfig without emitDecoratorMetadata
   // under nest/tsc): with no metatype the pipe validates nothing. So is a
-  // parameter's own ValidationPipe, @Body(new ValidationPipe()), unless it
-  // sets expectedType. Set this for a build the scan cannot see, or when every
-  // validated parameter has its own
+  // parameter's own ValidationPipe, @Body(new ValidationPipe()), or a route's
+  // @UsePipes(new ValidationPipe()), unless it sets expectedType. Set this
+  // for a build the scan cannot see, or when every validated parameter has
+  // its own
   // new ValidationPipe({ expectedType: Dto }) (default: false)
   assumeDecoratorMetadata?: boolean;
 }

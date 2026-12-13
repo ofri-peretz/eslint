@@ -1,9 +1,69 @@
 {
-  "releaseCount": 1767,
+  "releaseCount": 1771,
   "packageCount": 68,
-  "entryCount": 3714,
+  "entryCount": 3718,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-nestjs-security",
+      "short": "oxlint-plugin-nestjs-security",
+      "version": "4.8.0",
+      "date": "2026-12-13T19:50:52Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-nestjs-security@4.8.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-nestjs-security",
+      "short": "eslint-plugin-nestjs-security",
+      "version": "4.8.0",
+      "date": "2026-12-13T19:45:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-missing-validation-pipe` reports `@UsePipes(ValidationPipe)` and `@UsePipes(new ValidationPipe())` on a handler or controller when the project scan reads that the build emits no decorator metadata, unless the pipe sets `expectedType`. Options it cannot read are left alone.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-mcp-sdk-security",
+      "short": "oxlint-plugin-mcp-sdk-security",
+      "version": "2.4.0",
+      "date": "2026-12-13T18:34:21Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.4.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-mcp-sdk-security",
+      "short": "eslint-plugin-mcp-sdk-security",
+      "version": "2.4.0",
+      "date": "2026-12-13T18:30:52Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Fewer false alarms in the MCP security rules, measured on 200 published MCP servers:",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-mcp-sdk-security",
       "short": "oxlint-plugin-mcp-sdk-security",

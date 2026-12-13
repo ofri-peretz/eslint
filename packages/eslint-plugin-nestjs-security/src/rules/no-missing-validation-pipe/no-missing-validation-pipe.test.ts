@@ -1575,4 +1575,90 @@ export class UsersController {
       ],
     },
   );
+
+  // R4, route scope: `@UsePipes(...)` on the handler or the controller is the
+  // same pipe with the same blindness; `expectedType` there is the author's
+  // explicit metatype and is accepted.
+  const usePipes = (onClass: string, onMethod: string): string => `
+import { Body, Controller, Post, UsePipes, ValidationPipe } from '@nestjs/common';
+@Controller('users')
+${onClass}
+export class UsersController {
+  @Post()
+  ${onMethod}
+  create(@Body() dto: CreateUserDto) {}
+}`;
+
+  ruleTester.run(
+    'no-missing-validation-pipe (UsePipes without decorator metadata)',
+    noMissingValidationPipe,
+    {
+      valid: [
+        {
+          name: 'UsePipes with expectedType, metadata off',
+          filename: off,
+          code: usePipes(
+            '',
+            '@UsePipes(new ValidationPipe({ expectedType: CreateUserDto }))',
+          ),
+        },
+        {
+          name: 'UsePipes options the rule cannot read: abstain',
+          filename: off,
+          code: usePipes('', '@UsePipes(new ValidationPipe(options))'),
+        },
+        {
+          name: 'UsePipes, metadata on',
+          filename: on,
+          code: usePipes('@UsePipes(ValidationPipe)', ''),
+        },
+        {
+          name: 'UsePipes, metadata unknown: abstain',
+          filename: unknown,
+          code: usePipes('', '@UsePipes(new ValidationPipe())'),
+        },
+        {
+          name: 'UsePipes, assumeDecoratorMetadata silences it',
+          filename: off,
+          code: usePipes('', '@UsePipes(new ValidationPipe())'),
+          options: [{ assumeDecoratorMetadata: true }],
+        },
+        {
+          name: 'a UsePipes that is not the @nestjs/common export',
+          filename: off,
+          code: `
+import { UsePipes } from './pipes';
+import { ValidationPipe } from '@nestjs/common';
+class C { @UsePipes(new ValidationPipe()) m() {} }`,
+        },
+      ],
+      invalid: [
+        {
+          // Only the existing report: the project's own pipe is not blind.
+          name: "UsePipes with the project's own pipe",
+          filename: off,
+          code: usePipes('', '@UsePipes(UserPipe, new UserPipe())'),
+          errors: [{ messageId: 'missingValidation' }],
+        },
+        {
+          name: 'UsePipes on the handler without expectedType, metadata off',
+          filename: off,
+          code: usePipes(
+            '',
+            '@UsePipes(new ValidationPipe({ whitelist: true }))',
+          ),
+          errors: [{ messageId: 'validationPipeWithoutMetadata' }],
+        },
+        {
+          name: 'UsePipes on the controller, class and instance',
+          filename: off,
+          code: usePipes('@UsePipes(ValidationPipe, new ValidationPipe())', ''),
+          errors: [
+            { messageId: 'validationPipeWithoutMetadata' },
+            { messageId: 'validationPipeWithoutMetadata' },
+          ],
+        },
+      ],
+    },
+  );
 });
