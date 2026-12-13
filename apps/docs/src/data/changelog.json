@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1774,
+  "releaseCount": 1775,
   "packageCount": 68,
-  "entryCount": 3721,
+  "entryCount": 3722,
   "oldestYear": 2024,
   "releases": [
     {
@@ -35705,6 +35705,21 @@
         {
           "kind": "other",
           "title": "TypeScript type exports for all rule options",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "@interlace/eslint-devkit",
+      "short": "eslint-devkit",
+      "version": "2.5.6",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Fix 2.5.5's root import returning `undefined` for every export under vitest (and any loader that wraps CommonJS and reads the original `exports` object), e.g. `createBrowserEscapeHatchRule is not a function`. Node's `require` and ESM imports were unaffected.",
           "pr": null
         }
       ]

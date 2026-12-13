@@ -13,9 +13,9 @@ const base = {
   rule: 'no-missing-validation-pipe',
   // route, whole-object: 2 deco x (6 types without a schema + 2 with) x 9 pipes
   // x 2 global x 2 explicit; keyed: 3 deco x 8 x 2 pipes x 2 global; NoDeco x 9
-  // pipes; not a route: 1
-  domain: 576 + 96 + 9 + 1,
-  traces: 16000,
+  // pipes; not a route: 1; x 2 metadata
+  domain: (576 + 96 + 9 + 1) * 2,
+  traces: 48000,
   key: (s) =>
     [
       'route',
@@ -25,6 +25,7 @@ const base = {
       'schema',
       'globalPipe',
       'requireExplicit',
+      'metadata',
     ]
       .map((k) => `${k}=${tag(s[k])}`)
       .join(' '),
@@ -32,7 +33,23 @@ const base = {
     detectGlobalPipes: false,
     assumeGlobalPipes: s.globalPipe,
     requireExplicitPipe: s.requireExplicit,
+    assumeDecoratorMetadata: tag(s.metadata) === 'MetaOn',
   }),
+  // MetaOff lints inside a project whose build is plain tsc with no
+  // `emitDecoratorMetadata`, so the verdict never depends on the checkout the
+  // harness runs in. MetaOn needs no project: the option decides.
+  files: (s) =>
+    tag(s.metadata) === 'MetaOff'
+      ? {
+          'package.json': JSON.stringify({
+            dependencies: { '@nestjs/core': '*' },
+            scripts: { build: 'tsc' },
+          }),
+          'tsconfig.json': JSON.stringify({
+            compilerOptions: { experimentalDecorators: true },
+          }),
+        }
+      : undefined,
   code: (s) => {
     const pipe = tag(s.pipe);
     const deco = tag(s.deco);
