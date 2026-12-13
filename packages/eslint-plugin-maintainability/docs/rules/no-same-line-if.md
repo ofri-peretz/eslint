@@ -1,6 +1,6 @@
 ---
 title: no-same-line-if
-description: Disallow an if statement that starts on the line where the previous multi-line if ends.
+description: Disallow an if on the line where the previous multi-line if ends.
 tags: ['maintainability', 'readability']
 category: quality
 autofix: false

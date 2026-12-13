@@ -106,7 +106,7 @@ export const noSameValueReturns = createRule<RuleOptions, MessageIds>({
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-same-value-returns.md',
       description:
-        'Disallow a function whose every return gives the same constant or the same untouched local',
+        'Disallow a function whose every return gives the same value',
     },
     messages: {
       sameValueReturns: formatLLMMessage({

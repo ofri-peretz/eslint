@@ -43,8 +43,8 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `prefer-direct-boolean-return` (warn): Prefer returning a condition over an if that returns true in one branch and false in the other.
 - `no-redundant-jump` (warn): Disallow a bare return or continue that is the last thing its function or loop does.
 - `no-negated-comparison` (warn): Disallow negating an equality comparison.
-- `no-same-line-if` (warn): Disallow an if that starts on the line where the previous multi-line if ended.
-- `no-misleading-unbraced-body` (warn): Disallow a statement indented as if it were inside the unbraced body above it.
+- `no-same-line-if` (warn): Disallow an if on the line where the previous multi-line if ends.
+- `no-misleading-unbraced-body` (warn): Disallow a statement indented as if inside the unbraced body above it.
 - `no-same-value-returns` (warn): Disallow a function whose every return gives the same value.
 
 ### Rules in no preset

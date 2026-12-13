@@ -1,6 +1,6 @@
 ---
 title: no-same-value-returns
-description: Disallow a function whose every return gives the same constant or the same untouched local.
+description: Disallow a function whose every return gives the same value.
 tags: ['maintainability', 'readability']
 category: quality
 autofix: false

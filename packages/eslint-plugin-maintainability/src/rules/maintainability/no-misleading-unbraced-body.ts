@@ -51,7 +51,7 @@ export const noMisleadingUnbracedBody = createRule<RuleOptions, MessageIds>({
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-misleading-unbraced-body.md',
       description:
-        'Disallow a statement that looks like part of the unbraced body of the if or loop above it',
+        'Disallow a statement indented as if inside the unbraced body above it',
     },
     messages: {
       misleadingBody: formatLLMMessage({

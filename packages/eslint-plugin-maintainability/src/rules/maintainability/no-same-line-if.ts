@@ -28,7 +28,7 @@ export const noSameLineIf = createRule<RuleOptions, MessageIds>({
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-same-line-if.md',
       description:
-        'Disallow an if that starts on the line where the previous multi-line if ends',
+        'Disallow an if on the line where the previous multi-line if ends',
     },
     messages: {
       sameLineIf: formatLLMMessage({
