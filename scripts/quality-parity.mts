@@ -211,7 +211,7 @@ function runCase(
       c.code,
       [
         {
-          files: ['**/*'],
+          files: ['**/*', '**/*.tsx'],
           plugins,
           languageOptions: { ...BASE, ...lo, ...(parser ? { parser } : {}) },
           rules: Object.fromEntries(ruleIds.map((id) => [id, 'error'])),

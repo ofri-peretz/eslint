@@ -1062,6 +1062,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/no-misleading-unbraced-body": {
+      "cases": 20,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/no-missing-error-context": {
       "cases": 98,
       "failed": 0,
@@ -1084,6 +1089,16 @@
     },
     "eslint-plugin-maintainability/maintainability/no-redundant-promise-wrap": {
       "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-same-line-if": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-same-value-returns": {
+      "cases": 41,
       "failed": 0,
       "examples": []
     },
@@ -1127,6 +1142,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/no-misleading-unbraced-body": {
+      "cases": 20,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/no-missing-error-context": {
       "cases": 98,
       "failed": 0,
@@ -1149,6 +1169,16 @@
     },
     "eslint-plugin-maintainability/no-redundant-promise-wrap": {
       "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-same-line-if": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-same-value-returns": {
+      "cases": 41,
       "failed": 0,
       "examples": []
     },
