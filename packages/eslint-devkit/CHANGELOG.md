@@ -5,6 +5,12 @@ All notable changes to `@interlace/eslint-devkit` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.5.6
+
+### Patch Changes
+
+- **🐛 Fix** — Fix 2.5.5's root import returning `undefined` for every export under vitest (and any loader that wraps CommonJS and reads the original `exports` object), e.g. `createBrowserEscapeHatchRule is not a function`. Node's `require` and ESM imports were unaffected.
+
 ## 2.5.5
 
 ### Patch Changes
