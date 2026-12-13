@@ -1,6 +1,6 @@
 {
   "_comment": "Cached tweet data to avoid Twitter API rate limits during builds. Updated by scripts/sync-tweet-cache.mjs",
-  "_lastUpdated": "2026-12-13T19:14:43.580Z",
+  "_lastUpdated": "2026-12-13T18:59:45.081Z",
   "tweets": {
     "2006790779537121585": {
       "__typename": "Tweet",
@@ -363,7 +363,7 @@
       },
       "isEdited": false,
       "isStaleEdit": false,
-      "_cachedAt": "2026-12-13T19:14:43.076Z"
+      "_cachedAt": "2026-12-13T18:59:44.579Z"
     }
   }
 }

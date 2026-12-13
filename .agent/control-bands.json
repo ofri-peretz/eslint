@@ -91,6 +91,28 @@
       "window": 12,
       "minPoints": 8,
       "worse": "higher"
+    },
+    {
+      "id": "package-size-jump",
+      "description": "Largest week-over-week unpacked-size growth (%) of any published package that released a new version (scripts/measure-package-footprint.mts names it)",
+      "collector": "benchmark-json",
+      "suite": "package-footprint",
+      "jsonPath": "worst.sizeGrowthPct",
+      "window": 1,
+      "minPoints": 1,
+      "worse": "higher",
+      "limit": 15
+    },
+    {
+      "id": "package-load-jump",
+      "description": "Largest week-over-week growth (%) in median cold import() time of any published package that released a new version (scripts/measure-package-footprint.mts names it)",
+      "collector": "benchmark-json",
+      "suite": "package-footprint",
+      "jsonPath": "worst.loadGrowthPct",
+      "window": 1,
+      "minPoints": 1,
+      "worse": "higher",
+      "limit": 50
     }
   ]
 }

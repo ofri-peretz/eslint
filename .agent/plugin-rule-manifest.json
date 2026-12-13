@@ -1005,6 +1005,21 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "no-same-line-if": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-misleading-unbraced-body": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-same-value-returns": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
     "no-nested-ternary": {
       "environment": "universal",
       "detection": "structural-pattern",

@@ -63,6 +63,9 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('prefer-direct-boolean-return');
     expect(ruleKeys).toContain('no-redundant-jump');
     expect(ruleKeys).toContain('no-negated-comparison');
+    expect(ruleKeys).toContain('no-same-line-if');
+    expect(ruleKeys).toContain('no-misleading-unbraced-body');
+    expect(ruleKeys).toContain('no-same-value-returns');
 
     // Categorized names
     expect(ruleKeys).toContain('maintainability/cognitive-complexity');
@@ -78,6 +81,9 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/prefer-direct-boolean-return');
     expect(ruleKeys).toContain('maintainability/no-redundant-jump');
     expect(ruleKeys).toContain('maintainability/no-negated-comparison');
+    expect(ruleKeys).toContain('maintainability/no-same-line-if');
+    expect(ruleKeys).toContain('maintainability/no-misleading-unbraced-body');
+    expect(ruleKeys).toContain('maintainability/no-same-value-returns');
 
     // Error-handling rules wired 2026-05-09 — implementations + docs both
     // existed but the plugin index didn't register them. Dual-exported
@@ -92,7 +98,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(34); // 17 flat + 17 categorized
+    expect(ruleKeys.length).toBe(40); // 20 flat + 20 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

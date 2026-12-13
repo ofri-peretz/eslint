@@ -443,10 +443,9 @@
     },
     "unicorn/no-empty-file": {
       "ours": "conventions/no-empty-file",
-      "total": 12,
-      "passed": 1,
+      "total": 58,
+      "passed": 38,
       "skipped": {
-        "crash: TypeError": 46,
         "vue parser": 3,
         "html parser": 5,
         "competitor options": 12,
@@ -731,11 +730,11 @@
     },
     "unicorn/no-negated-comparison": {
       "ours": "maintainability/no-negated-comparison",
-      "total": 0,
-      "passed": 0,
+      "total": 74,
+      "passed": 73,
       "skipped": {
         "competitor options": 43,
-        "crash: TypeError": 76,
+        "parse error": 2,
         "svelte parser": 1
       }
     },
@@ -1136,11 +1135,9 @@
     },
     "unicorn/no-useless-continue": {
       "ours": "maintainability/no-redundant-jump",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 43
-      }
+      "total": 43,
+      "passed": 40,
+      "skipped": {}
     },
     "unicorn/no-useless-delete-check": {
       "ours": "",
@@ -1184,11 +1181,9 @@
     },
     "unicorn/no-useless-promise-resolve-reject": {
       "ours": "maintainability/no-redundant-promise-wrap",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 121
-      }
+      "total": 121,
+      "passed": 62,
+      "skipped": {}
     },
     "unicorn/no-useless-re-export": {
       "ours": "",
@@ -2295,11 +2290,9 @@
     },
     "sonarjs/no-collapsible-if": {
       "ours": "maintainability/prefer-merged-if",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 8
-      }
+      "total": 8,
+      "passed": 8,
+      "skipped": {}
     },
     "sonarjs/expression-complexity": {
       "ours": "",
@@ -2329,11 +2322,9 @@
     },
     "sonarjs/prefer-single-boolean-return": {
       "ours": "maintainability/prefer-direct-boolean-return",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 22
-      }
+      "total": 22,
+      "passed": 21,
+      "skipped": {}
     },
     "sonarjs/fixme-tag": {
       "ours": "conventions/expiring-todo-comments",
@@ -2457,11 +2448,9 @@
     },
     "sonarjs/no-inverted-boolean-check": {
       "ours": "maintainability/no-negated-comparison",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 17
-      }
+      "total": 17,
+      "passed": 11,
+      "skipped": {}
     },
     "sonarjs/misplaced-loop-counter": {
       "ours": "reliability/no-mismatched-loop-counter",
@@ -2570,10 +2559,12 @@
       "skipped": {}
     },
     "sonarjs/no-unenclosed-multiline-block": {
-      "ours": "",
-      "total": 20,
+      "ours": "maintainability/no-misleading-unbraced-body",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 20
+      }
     },
     "sonarjs/xml-parser-xxe": {
       "ours": "secure-coding/no-xxe-injection",
@@ -2620,10 +2611,12 @@
       "skipped": {}
     },
     "sonarjs/no-invariant-returns": {
-      "ours": "",
-      "total": 23,
+      "ours": "maintainability/no-same-value-returns",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 23
+      }
     },
     "sonarjs/no-require-or-define": {
       "ours": "import-next/no-commonjs import-next/no-amd",
@@ -2641,11 +2634,9 @@
     },
     "sonarjs/no-redundant-jump": {
       "ours": "maintainability/no-redundant-jump",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 10
-      }
+      "total": 10,
+      "passed": 9,
+      "skipped": {}
     },
     "sonarjs/inconsistent-function-call": {
       "ours": "",
@@ -2680,10 +2671,12 @@
       "skipped": {}
     },
     "sonarjs/no-same-line-conditional": {
-      "ours": "",
-      "total": 14,
+      "ours": "maintainability/no-same-line-if",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 14
+      }
     },
     "sonarjs/no-unthrown-error": {
       "ours": "reliability/no-unthrown-error",

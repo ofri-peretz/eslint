@@ -6655,6 +6655,78 @@
     {
       "id": "ILB-0238",
       "added": "2026-12-13",
+      "title": "Two if statements where the second starts on the line the first ended",
+      "rationale": "`if (a) {\\n  one();\\n} if (b) {\\n  two();\\n}` reads as one chain or as one statement, and a reader skims past the second condition. sonarjs/no-same-line-conditional catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a, b) {\n  if (a) {\n    one();\n  } if (b) {\n    two();\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-same-line-if",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-same-line-if.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0239",
+      "added": "2026-12-13",
+      "title": "A statement indented as if it were the body of an unbraced if",
+      "rationale": "`if (ready) load();` followed by a deeper-indented `render();` reads as a two-statement body, but `render()` always runs. sonarjs/no-unenclosed-multiline-block catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(ready) {\n  if (ready) load();\n    render();\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-misleading-unbraced-body",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-misleading-unbraced-body.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0240",
+      "added": "2026-12-13",
+      "title": "A function whose every return gives the same value",
+      "rationale": "`if (a < 0) { return false; } return false;` returns one value whatever the input, so the caller's branch on it is dead and the condition above it is decoration. sonarjs/no-invariant-returns catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function check(a) {\n  if (a < 0) {\n    return false;\n  }\n  return false;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-same-value-returns",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-same-value-returns.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0241",
+      "added": "2026-12-13",
       "title": "A collection that is filled and never read",
       "rationale": "`const seen = []; seen.push(x);` builds a list nothing ever looks at: the pushes are wasted work, and usually the code that should have consumed the list was deleted or never written. sonarjs/no-unused-collection catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
       "cwe": null,
@@ -6677,7 +6749,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0239",
+      "id": "ILB-0242",
       "added": "2026-12-13",
       "title": "A read of a collection that is always empty",
       "rationale": "`const queue = []; return queue.length;` reads a collection nothing ever filled, so the result is a constant and the branch or loop around it is dead. sonarjs/no-empty-collection catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -6701,7 +6773,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0240",
+      "id": "ILB-0243",
       "added": "2026-12-13",
       "title": "A for loop that tests one counter and updates another",
       "rationale": "`for (let i = 0; i < n; j++)` never moves the variable the condition tests, so the loop either never ends or never runs. sonarjs/misplaced-loop-counter catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
