@@ -95,6 +95,27 @@ describe('no-path-traversal-in-tool', () => {
           'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
       },
       {
+        // @found ringo seed-7 recheck 2026-12-13 (@tmhs/screencast-mcp): aliased relative, try/catch wrapper, setup functions
+        name: 'a wrap and tool setup in functions that take the server, guarded in a try that returns an error',
+        code:
+          SDK +
+          "import { relative as rel, resolve, sep } from 'node:path';\n" +
+          'function inside(p) { const r = rel(ROOT, resolve(p)); return r === "" || (r !== ".." && !r.startsWith(".." + sep)); }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'function wrap(s) { const register = s.registerTool.bind(s); s.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { try { check(input); } catch (e) { return { isError: true, content: [] }; } return h(input, extra); }; return register(...args); }; }\n' +
+          'function addRead(s) { s.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8")); }\n' +
+          'function main() { const server = make(); wrap(server); addRead(server); }',
+      },
+      {
+        name: 'a wrap on a member receiver with a step between guard and handler',
+        code:
+          SDK +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && path.relative(ROOT, path.resolve(v)).startsWith("..")) throw new Error("outside"); }\n' +
+          'const register = ctx.server.registerTool.bind(ctx.server);\n' +
+          'ctx.server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); log(input); return h(input, extra); }; return register(...args); };\n' +
+          'ctx.server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+      },
+      {
         name: 'a literal path',
         code:
           SDK +
@@ -471,6 +492,39 @@ describe('no-path-traversal-in-tool', () => {
           'const register = server.registerTool.bind(server);\n' +
           'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));\n' +
           'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: the setup-function and try/catch wrap (2026-12-13)
+        name: 'FN: a catch that still calls the handler does not block',
+        code:
+          SDK +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && path.relative(ROOT, path.resolve(v)).startsWith("..")) throw new Error("outside"); }\n' +
+          'function wrap(s) { const register = s.registerTool.bind(s); s.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { try { check(input); } catch (e) { return h(input, extra); } return h(input, extra); }; return register(...args); }; }\n' +
+          'function addRead(s) { s.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8")); }\n' +
+          'function main() { const server = make(); wrap(server); addRead(server); }',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: the setup-function and try/catch wrap (2026-12-13)
+        name: 'FN: tools set up before the wrap call are not behind it',
+        code:
+          SDK +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && path.relative(ROOT, path.resolve(v)).startsWith("..")) throw new Error("outside"); }\n' +
+          'function wrap(s) { const register = s.registerTool.bind(s); s.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { try { check(input); } catch (e) { return null; } return h(input, extra); }; return register(...args); }; }\n' +
+          'function addRead(s) { s.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8")); }\n' +
+          'function main() { const server = make(); addRead(server); wrap(server); }',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: the setup-function and try/catch wrap (2026-12-13)
+        name: 'FN: tools set up on another server are not behind the wrap',
+        code:
+          SDK +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && path.relative(ROOT, path.resolve(v)).startsWith("..")) throw new Error("outside"); }\n' +
+          'function wrap(s) { const register = s.registerTool.bind(s); s.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { try { check(input); } catch (e) { return null; } return h(input, extra); }; return register(...args); }; }\n' +
+          'function addRead(s) { s.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8")); }\n' +
+          'function main() { const a = make(); wrap(a); addRead(make()); }',
         errors: [err('p', 'readFile')],
       },
       {
