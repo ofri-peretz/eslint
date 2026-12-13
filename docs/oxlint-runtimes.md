@@ -5,7 +5,7 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **638 of 668**
+type-aware. Measured on oxlint `1.96.0`: **644 of 674**
 rules (95.5%) run on both engines. The 30 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
@@ -53,14 +53,14 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | prisma-security     |           4 / 4 |    100% |       71 / 71 |    100% |
 | react-a11y          |         37 / 40 |   92.5% |   1238 / 1238 |    100% |
 | react-features      |       132 / 136 |     97% |   4908 / 4908 |    100% |
-| reliability         |         46 / 46 |    100% |   2186 / 2186 |    100% |
+| reliability         |         52 / 52 |    100% |   2446 / 2446 |    100% |
 | secure-coding       |         35 / 36 |   97.2% |   5995 / 5995 |    100% |
 | sequelize-security  |           4 / 4 |    100% |       70 / 70 |    100% |
 | sqlite-security     |           1 / 1 |    100% |       30 / 30 |    100% |
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       638 / 668 |   95.5% | 38220 / 38314 |   99.7% |
+| **all**             |       644 / 674 |   95.5% | 38480 / 38574 |   99.7% |
 
 ## Why the rest are ESLint-only
 

@@ -9,10 +9,12 @@
     "no-await-in-promise-combinator",
     "no-combined-case-values",
     "no-duplicate-branch-body",
+    "no-empty-collection-read",
     "no-identical-operands",
     "no-inline-listener-removal",
     "no-jsdoc-terminator-in-example",
     "no-label-in-switch",
+    "no-mismatched-loop-counter",
     "no-missing-error-context",
     "no-missing-null-checks",
     "no-overwritten-element",
@@ -25,6 +27,7 @@
     "no-unhandled-promise",
     "no-unsafe-type-narrowing",
     "no-unthrown-error",
+    "no-write-only-collection",
     "require-network-timeout"
   ]
 }

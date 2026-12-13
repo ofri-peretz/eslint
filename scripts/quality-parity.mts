@@ -211,7 +211,9 @@ function runCase(
       c.code,
       [
         {
-          files: ['**/*'],
+          // ESLint 9+ skips .ts/.tsx unless a pattern names them: with '**/*' every
+          // sonarjs case came back "No matching configuration" and graded as no-report.
+          files: ['**/*.{js,jsx,mjs,cjs,ts,tsx}'],
           plugins,
           languageOptions: { ...BASE, ...lo, ...(parser ? { parser } : {}) },
           rules: Object.fromEntries(ruleIds.map((id) => [id, 'error'])),

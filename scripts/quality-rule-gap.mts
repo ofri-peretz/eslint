@@ -199,6 +199,11 @@ const MAP: Record<string, string> = {
   'sonarjs/no-element-overwrite': 'covered:reliability/no-overwritten-element',
   'sonarjs/no-case-label-in-switch': 'covered:reliability/no-label-in-switch',
   'unicorn/no-thenable': 'covered:reliability/no-then-property',
+  'sonarjs/no-unused-collection':
+    'covered:reliability/no-write-only-collection',
+  'sonarjs/no-empty-collection': 'covered:reliability/no-empty-collection-read',
+  'sonarjs/misplaced-loop-counter':
+    'covered:reliability/no-mismatched-loop-counter',
   'sonarjs/prefer-single-boolean-return':
     'covered:maintainability/prefer-direct-boolean-return',
   'sonarjs/no-redundant-jump': 'covered:maintainability/no-redundant-jump',

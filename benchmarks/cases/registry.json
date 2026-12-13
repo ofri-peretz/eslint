@@ -6651,6 +6651,78 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0238",
+      "added": "2026-12-13",
+      "title": "A collection that is filled and never read",
+      "rationale": "`const seen = []; seen.push(x);` builds a list nothing ever looks at: the pushes are wasted work, and usually the code that should have consumed the list was deleted or never written. sonarjs/no-unused-collection catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function collect(items) {\n  const seen = [];\n  for (const item of items) {\n    seen.push(item.id);\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-write-only-collection",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-write-only-collection.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0239",
+      "added": "2026-12-13",
+      "title": "A read of a collection that is always empty",
+      "rationale": "`const queue = []; return queue.length;` reads a collection nothing ever filled, so the result is a constant and the branch or loop around it is dead. sonarjs/no-empty-collection catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function first() {\n  const queue = [];\n  return queue[0];\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-empty-collection-read",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-empty-collection-read.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0240",
+      "added": "2026-12-13",
+      "title": "A for loop that tests one counter and updates another",
+      "rationale": "`for (let i = 0; i < n; j++)` never moves the variable the condition tests, so the loop either never ends or never runs. sonarjs/misplaced-loop-counter catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (let i = 0, j = 0; i < 10; j++) {\n  total += j;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-mismatched-loop-counter",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-mismatched-loop-counter.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

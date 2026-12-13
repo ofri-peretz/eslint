@@ -2281,6 +2281,11 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-empty-collection-read": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-identical-operands": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -2297,6 +2302,11 @@
       "confidence": "opt-in"
     },
     "no-label-in-switch": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-mismatched-loop-counter": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
@@ -2357,6 +2367,11 @@
       "confidence": "opt-in"
     },
     "no-unthrown-error": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-write-only-collection": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
