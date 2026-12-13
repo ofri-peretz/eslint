@@ -8,6 +8,10 @@
 // or the controller (or a global pipe is assumed), and by nothing otherwise —
 // and that pipe validates nothing for a parameter that declares no schema.
 // The cross-file scan (detectGlobalPipes) is disabled in the harness.
+// Decorator metadata (design R4 of nestjs-nest-v12.5.0-validation-pipe-without-
+// metadata): on a build without `design:paramtypes` a ValidationPipe given no
+// `expectedType` validates nothing, so each one the route names is reported —
+// on @UsePipes of a method or a controller, and as a parameter's own pipe.
 module no_missing_validation_pipe {
   // Test-file dimension (lib.cjs withTestFile): `allowInTests` defaults to true,
   // so a test file is exempt unless the option is turned off.
@@ -31,6 +35,13 @@ module no_missing_validation_pipe {
     | SchemaHandler   // @UsePipes(new StandardSchemaValidationPipe())
     | SchemaClass     // @UsePipes(StandardSchemaValidationPipe) on the controller
     | SchemaParam     // @Body(…, new StandardSchemaValidationPipe())
+
+  // MetaOn: `assumeDecoratorMetadata`. MetaOff: a project whose tsc build sets
+  // no `emitDecoratorMetadata`.
+  type Metadata = MetaOn | MetaOff
+  pure def blindPipe(d: Deco, p: Pipe, m: Metadata): bool =
+    m == MetaOff and (p == HandlerNew or p == HandlerRef or p == ClassLevel
+                      or (p == ParamPipe and d != NoDeco))
 
   pure def unvalidatable(t: ParamType): bool = t != DtoClass
 
@@ -59,6 +70,7 @@ module no_missing_validation_pipe {
   var globalPipe: bool
   var requireExplicit: bool
   var testCtx: TestCtx
+  var metadata: Metadata
   var verdict: bool
 
   action step = {
@@ -86,10 +98,12 @@ module no_missing_validation_pipe {
     nondet g = (if (r and d != NoDeco) Set(true, false) else Set(false)).oneOf()
     nondet x = (if (r and d != NoDeco and not(keyed(d))) Set(true, false) else Set(false)).oneOf()
     nondet tc = Set(Prod, TestDefault, TestFlip).oneOf()
+    nondet m = Set(MetaOn, MetaOff).oneOf()
     all {
       route' = r, deco' = d, paramType' = t, pipe' = p, schema' = sc,
       globalPipe' = g, requireExplicit' = x,
-      testCtx' = tc, verdict' = (reports(r, d, t, p, sc, g, x) and not(exempt(tc))),
+      testCtx' = tc, metadata' = m,
+      verdict' = ((reports(r, d, t, p, sc, g, x) or blindPipe(d, p, m)) and not(exempt(tc))),
     }
   }
 
