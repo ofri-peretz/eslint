@@ -58,6 +58,7 @@ import {
   resolveModuleBinding,
   staticString,
 } from '@interlace/eslint-devkit';
+import { hasCentralPathGuard } from '../../utils/central-guard';
 import { fsExport } from '../../utils/fs-module';
 import { createGuards, isConversion } from '../../utils/guards';
 import { valueResolverFor } from '../../utils/module-resolver';
@@ -220,6 +221,8 @@ export const noPathTraversalInTool = createRule<[], MessageIds>({
 
       'Program:exit'() {
         const sourceCode = context.sourceCode;
+        // Every tool passes its arguments through one containment guard.
+        if (hasCentralPathGuard(sourceCode)) return;
 
         /** Calls whose result is still the path their argument named. */
         const intercept = (

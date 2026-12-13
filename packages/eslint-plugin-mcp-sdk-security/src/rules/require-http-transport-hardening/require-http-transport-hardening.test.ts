@@ -665,6 +665,20 @@ describe('1.0 independent review (2026-10-12)', () => {
   ruleTester.run('review', requireHttpTransportHardening, {
     valid: [
       {
+        // @found ringo seed-7 precision run 2026-12-13 (@apireno/domshell dist/index.js:1267)
+        name: 'FP: a header-checking middleware mounted on the MCP path is authentication',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) {\n' +
+          '  const h = req.headers["authorization"];\n  if (h && h === `Bearer ${TOKEN}`) { next(); return; }\n' +
+          '  res.status(401).end();\n}\n' +
+          "app.use('/mcp', auth);\n" +
+          "app.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+      },
+      {
         // @found benborla/mcp-server-mysql:index.ts:552
         name: 'FP: an inline bearer check before handleRequest is authentication',
         code:
@@ -730,6 +744,153 @@ describe('1.0 independent review (2026-10-12)', () => {
       },
     ],
     invalid: [
+      {
+        // ringo seed-7 2026-12-13: a mounted middleware that never reads a header
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a mounted middleware that checks no credential is not authentication',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) {\n' +
+          '  if (req.method === "POST") { next(); return; }\n' +
+          '  res.status(401).end();\n}\n' +
+          "app.use('/mcp', auth);\n" +
+          "app.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: an empty use() mounts nothing',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use();\n' +
+          "app.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a middleware that is a parameter is not read',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          "function mount(mw) { app.use(mw); }\napp.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: an undeclared middleware is not read',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          "app.use(auth);\napp.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a middleware held in a non-function variable is not read',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          "let auth;\napp.use(auth);\napp.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a handler passed to a plain function is not behind a mount',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) { if (req.headers.authorization !== TOKEN) { res.status(401).end(); return; } next(); }\napp.use(auth);\nserve(async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n' +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a credential check whose request is destructured is not read',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          "app.use(({ headers }, res, next) => { if (headers.authorization !== TOKEN) throw new Error(); next(); });\napp.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a mount on /mcp does not cover /mcpx',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) {\n  const h = req.headers["authorization"];\n  if (h && h === `Bearer ${TOKEN}`) { next(); return; }\n  res.status(401).end();\n}\n' +
+          "app.use('/mcp', auth);\napp.post('/mcpx', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a header read that never rejects is not authentication',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) {\n  if (req.headers["x-debug"]) console.log(req.url);\n  next();\n}\n' +
+          "app.use('/mcp', auth);\napp.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a middleware mounted after the route does not guard it',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) {\n  const h = req.headers["authorization"];\n  if (h && h === `Bearer ${TOKEN}`) { next(); return; }\n  res.status(401).end();\n}\n' +
+          "app.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\napp.use('/mcp', auth);\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a mount path held in a variable is not a global mount',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) {\n  const h = req.headers["authorization"];\n  if (h && h === `Bearer ${TOKEN}`) { next(); return; }\n  res.status(401).end();\n}\n' +
+          "app.use(prefix, auth);\napp.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a middleware on another app does not guard this one',
+        code:
+          EXPRESS +
+          STREAMABLE +
+          'const app = express();\napp.use(express.json());\n' +
+          'function auth(req, res, next) {\n  const h = req.headers["authorization"];\n  if (h && h === `Bearer ${TOKEN}`) { next(); return; }\n  res.status(401).end();\n}\n' +
+          "admin.use('/mcp', auth);\napp.post('/mcp', async (req, res) => { const transport = new StreamableHTTPServerTransport({ sessionIdGenerator: () => randomUUID() }); await transport.handleRequest(req, res, req.body); });\n" +
+          "app.listen(3000, '127.0.0.1');",
+        errors: [rebinding('StreamableHTTPServerTransport')],
+      },
       {
         // @found modelcontextprotocol/typescript-sdk:examples/repl/server.ts:309
         name: 'real code: createMcpExpressApp() validates Host for localhost, but listen(port) still binds every interface',
