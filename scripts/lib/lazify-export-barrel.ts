@@ -118,7 +118,15 @@ export function lazifyExportBarrel(entry: string): LazifyBarrelResult | null {
     const read = prop === null ? `r${i}()` : `r${i}().${prop}`;
     lines.push(`d(${JSON.stringify(key)}, () => ${read});`);
   }
-  lines.push('module.exports = o;', '');
+  lines.push(
+    // Loaders that wrap CJS themselves (vitest inlining a workspace package)
+    // read the original `exports` object, not the reassigned module.exports, and
+    // saw only the `void 0` names above. Forward them to `o`; Node's require and
+    // ESM interop take module.exports, so the hot path stays on `o`.
+    'for (const k of Object.keys(o)) Object.defineProperty(exports, k, { enumerable: true, get: () => o[k] });',
+    'module.exports = o;',
+    '',
+  );
 
   return { code: lines.join('\n'), deferred: keys.length, modules: ids.size };
 }

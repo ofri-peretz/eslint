@@ -40,6 +40,9 @@ jobs:
       - name: Validate documentation structure
         run: npx tsx scripts/validate-docs.ts
 
+      - name: Check rule docs keep the core sections (ratchet)
+        run: npx tsx scripts/check-rule-doc-sections.ts
+
       - name: Check rule tables sync (dry run)
         run: npx tsx scripts/sync-readme-rules.ts --dry-run
 

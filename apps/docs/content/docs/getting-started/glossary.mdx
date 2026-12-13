@@ -1,0 +1,93 @@
+---
+title: Glossary
+description: Plain-language meanings of the words these docs use, such as rule, preset, flat config, CWE, OWASP, false positive and type-aware rule.
+icon: Book
+---
+
+Terms are in alphabetical order. Each heading is a link you can share, for
+example `/docs/getting-started/glossary#cwe`.
+
+## AST
+
+Abstract syntax tree. ESLint turns your code into a tree of parts (a call, a
+string, an `if`) and rules walk that tree to look for problems. You only need
+this word if you write rules. More in [AST fundamentals](/docs/getting-started/concepts/ast-fundamentals).
+
+## Autofix
+
+A change a rule can make to your code by itself when you run
+`npx eslint . --fix`. A rule page says whether the rule has one. Some rules
+offer a **suggestion** instead: a fix your editor shows, which you apply by
+hand because it might change behaviour.
+
+## CVSS
+
+Common Vulnerability Scoring System. A score from 0 to 10 for how bad a
+security hole is. Security findings carry one so you can sort by risk.
+
+## CWE
+
+Common Weakness Enumeration. A public catalog that gives each kind of
+security mistake a number, such as CWE-89 for SQL injection. Every security
+rule names its CWE, so you can look it up or map it to a compliance report.
+See [CWE coverage](/docs/getting-started/concepts/cwe-compatibility).
+
+## ESLint
+
+A tool that reads JavaScript and TypeScript without running it and reports
+problems. The Interlace plugins add checks to it.
+
+## False positive, false negative
+
+A **false positive** is a finding on code that is actually fine. A **false
+negative** is a real problem the rule missed. Each rule page lists its known
+false negatives, and its benchmark shows how often it is wrong.
+
+## Finding
+
+One problem ESLint reports: the file, the line, the rule name and a message.
+
+## Flat config
+
+The `eslint.config.js` file that ESLint 9 and 10 use: a list of settings
+objects. It replaced the older `.eslintrc` files. See
+[Migrate to flat config](/docs/getting-started/flat-config).
+
+## OWASP
+
+Open Worldwide Application Security Project. Best known for the **OWASP Top
+10**, a list of the most common web security risks. Security rules name the
+OWASP category they belong to.
+
+## oxlint
+
+A fast linter written in Rust that can run ESLint-style plugins. Each
+Interlace plugin has an `oxlint-plugin-*` twin, called an **oxlint alias**,
+that runs the same rules there. See [oxlint](/docs/oxlint).
+
+## Plugin
+
+An npm package that adds rules to ESLint. Interlace plugins are named
+`eslint-plugin-<name>`, and their rules are written `<name>/<rule>`, for
+example `node-security/detect-child-process`.
+
+## Preset
+
+A ready-made set of rules a plugin exports, such as `configs.recommended`.
+Adding a preset to your config turns on its rules with sensible settings.
+
+## Rule
+
+One check, such as "no SQL built by joining strings". You can set each rule
+to `"error"`, `"warn"` or `"off"`. Every rule has its own docs page.
+
+## Severity
+
+How ESLint reports a finding: `error` fails the run (and your CI), `warn`
+prints it without failing, `off` disables the rule.
+
+## Type-aware rule
+
+A rule that needs TypeScript type information, so it only runs when your
+config gives ESLint a `tsconfig.json`. Rule pages say when a rule is
+type-aware. See [Configuration](/docs/getting-started/configuration).
