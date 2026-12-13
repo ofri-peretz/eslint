@@ -20,6 +20,21 @@ import {
 type MessageIds = 'sameLineIf';
 type RuleOptions = [];
 
+/** True when the last statement of `statement` leaves the enclosing block. */
+const exits = (statement: TSESTree.Statement): boolean => {
+  const last =
+    statement.type === AST_NODE_TYPES.BlockStatement
+      ? statement.body.at(-1)
+      : statement;
+  return (
+    !!last &&
+    (last.type === AST_NODE_TYPES.ReturnStatement ||
+      last.type === AST_NODE_TYPES.ThrowStatement ||
+      last.type === AST_NODE_TYPES.BreakStatement ||
+      last.type === AST_NODE_TYPES.ContinueStatement)
+  );
+};
+
 export const noSameLineIf = createRule<RuleOptions, MessageIds>({
   name: 'no-same-line-if',
   meta: {
@@ -55,6 +70,9 @@ export const noSameLineIf = createRule<RuleOptions, MessageIds>({
           prev.type === AST_NODE_TYPES.IfStatement &&
           next.type === AST_NODE_TYPES.IfStatement &&
           prev.loc.start.line !== prev.loc.end.line &&
+          // `if (a) { return } if (b) {}` is the no-else-return autofix: the
+          // second if only runs when the first did not, so nothing is hidden.
+          !(prev.alternate === null && exits(prev.consequent)) &&
           next.loc.start.line === prev.loc.end.line
         )
           context.report({ node: next, messageId: 'sameLineIf' });
