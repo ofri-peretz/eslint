@@ -213,6 +213,44 @@ export const noSsrfInTool = createRule<[], MessageIds>({
         };
 
         /**
+         * Fixed text this file can read for `node`, with `OPAQUE` standing in for
+         * an operator-set value (an env var): a template's literal segments, or a
+         * ternary whose branches all close the authority. Null when unknown.
+         */
+        const fixedText = (
+          node: TSESTree.Node,
+          depth: number,
+        ): string | null => {
+          if (depth > MAX_ORIGIN_DEPTH) return null;
+          const text = staticString(node);
+          if (text !== null) return text;
+          if (node.type === 'ConditionalExpression') {
+            const a = fixedText(node.consequent, depth + 1);
+            const b = fixedText(node.alternate, depth + 1);
+            // Both branches must close the host, or the open one decides.
+            return a !== null &&
+              b !== null &&
+              !authorityOpen(a) &&
+              !authorityOpen(b)
+              ? a
+              : null;
+          }
+          const parts = textParts(node);
+          if (parts === undefined) return null;
+          let out = '';
+          for (const part of parts) {
+            // ponytail: no argument check here; a local holding one is itself
+            // an argument (`value`), so the caller stops before resolving it.
+            if (typeof part === 'string') out += part;
+            else {
+              const fixed = resolve(part);
+              out += (fixed && fixedText(fixed, depth + 1)) ?? OPAQUE;
+            }
+          }
+          return out;
+        };
+
+        /**
          * The argument that decides the origin of `node`, or null when the
          * origin is fixed in code (or nothing here is an argument).
          */
@@ -238,7 +276,7 @@ export const noSsrfInTool = createRule<[], MessageIds>({
               const t = value(part);
               if (t) return authorityOpen(prefix) ? t : null;
               const fixed = resolve(part);
-              prefix += (fixed && staticString(fixed)) ?? OPAQUE;
+              prefix += (fixed && fixedText(fixed, depth + 1)) ?? OPAQUE;
             }
             return null;
           }

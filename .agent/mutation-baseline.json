@@ -1630,6 +1630,7 @@
         "no-unvalidated-tool-args",
         "require-http-transport-hardening",
         "require-tool-input-schema",
+        "utils/central-guard",
         "utils/fs-module",
         "utils/guards",
         "utils/http-clients",

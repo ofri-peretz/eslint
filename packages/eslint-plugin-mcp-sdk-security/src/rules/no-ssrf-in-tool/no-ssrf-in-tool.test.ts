@@ -211,8 +211,78 @@ describe('no-ssrf-in-tool', () => {
           'server.registerTool("f", cfg, async ({ url }) => { fetch(new URL()); });\n' +
           'function local() { class URL {} return (u) => fetch(new URL(u)); }',
       },
+      {
+        // @found ringo seed-7 precision run 2026-12-13 (@codespar/mcp-wompi): a ternary between two fixed hosts
+        name: 'a base chosen by a ternary between two literal URLs with a path fixes the origin',
+        code:
+          SDK +
+          'const BASE = process.env.SANDBOX === "true" ? "https://sandbox.x.co/v1" : "https://prod.x.co/v1";\n' +
+          'server.registerTool("get", cfg, async ({ path }) => fetch(`${BASE}${path}`));',
+      },
+      {
+        // @found ringo seed-7 precision run 2026-12-13 (darkradar-mcp): an env base, then a literal path segment
+        name: 'an operator-set base followed by a literal path segment fixes the origin',
+        code:
+          SDK +
+          'const API = (process.env.API_BASE || "https://api.x.com/api").replace(/\\/+$/, "");\n' +
+          'const PUBLIC = `${API}/public/v1`;\n' +
+          'server.registerTool("get", cfg, async ({ path }) => fetch(`${PUBLIC}${path}`));',
+      },
+      {
+        name: 'a base built from an unknown call is operator-set',
+        code:
+          SDK +
+          'const HOST = getHost();\nconst BASE = `${HOST}/v1`;\n' +
+          'server.registerTool("get", cfg, async ({ path }) => fetch(`${BASE}/x${path}`));',
+      },
+      {
+        name: 'a base past the resolve depth is operator-set',
+        code:
+          SDK +
+          'const A0 = "https://x.co";\nconst A1 = `${A0}`;\nconst A2 = `${A1}`;\nconst A3 = `${A2}`;\nconst A4 = `${A3}`;\nconst A5 = `${A4}`;\nconst A6 = `${A5}`;\nconst A7 = `${A6}`;\nconst A8 = `${A7}`;\nconst A9 = `${A8}`;\nconst A10 = `${A9}`;\nconst A11 = `${A10}`;\nconst A12 = `${A11}`;\nconst A13 = `${A12}`;\nconst A14 = `${A13}`;\n' +
+          'server.registerTool("get", cfg, async ({ path }) => fetch(`${A14}/x${path}`));',
+      },
     ],
     invalid: [
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a ternary base whose branch is the argument leaves the host to it',
+        code:
+          SDK +
+          'server.registerTool("get", cfg, async ({ url, local }) => { const base = local ? url : "https://x.co"; return fetch(`${base}/v1`); });',
+        errors: [err('url', 'fetch')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: an inner template that holds the argument host leaves the host to it',
+        code:
+          SDK +
+          'server.registerTool("get", cfg, async ({ host }) => { const base = `https://${host}`; return fetch(`${base}/v1`); });',
+        errors: [err('host', 'fetch')],
+      },
+      {
+        // ringo seed-7 2026-12-13: the counterpart to the ternary base, one branch leaves the host open
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a ternary base where one branch is only a scheme leaves the host to the argument',
+        code:
+          SDK +
+          'const BASE = process.env.LOCAL ? "http://" : "https://prod.x.co/v1";\n' +
+          'server.registerTool("get", cfg, async ({ host }) => fetch(`${BASE}${host}`));',
+        errors: [err('host', 'fetch')],
+      },
+      {
+        // ringo seed-7 2026-12-13: an env base with no literal segment after it is still open
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: an operator-set base with nothing fixed after it leaves the host open',
+        code:
+          SDK +
+          'const API = process.env.API_BASE || "https://api.x.com";\n' +
+          'const WRAP = `${API}`;\n' +
+          'server.registerTool("get", cfg, async ({ path }) => fetch(`${WRAP}${path}`));',
+        errors: [err('path', 'fetch')],
+      },
       {
         // @found mcp-sdk-security FP/FN audit 2026-10-10, backlog item 2 (SSRF from tool arguments)
         name: 'FN: fetch(url) with the URL taken from the tool arguments',

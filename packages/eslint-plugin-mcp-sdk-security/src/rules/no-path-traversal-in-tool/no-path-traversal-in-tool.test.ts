@@ -84,6 +84,17 @@ describe('no-path-traversal-in-tool', () => {
   ruleTester.run('no-path-traversal-in-tool', noPathTraversalInTool, {
     valid: [
       {
+        // @found ringo seed-7 precision run 2026-12-13 (@tmhs/screencast-mcp): registerTool wrapped by an allowed-dirs guard
+        name: 'every tool passes through a registration wrapper whose guard checks containment',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+      },
+      {
         name: 'a literal path',
         code:
           SDK +
@@ -299,8 +310,182 @@ describe('no-path-traversal-in-tool', () => {
           "import { pathToFileURL } from 'node:url';\n" +
           'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(pathToFileURL(ROOT)));',
       },
+      {
+        name: 'a registration wrapper assigned with a computed key covers every tool',
+        code:
+          SDK +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && path.relative(ROOT, path.resolve(v)).startsWith("..")) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server["registerTool"] = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'const hooks = [() => {}]; hooks[0]();\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+      },
+      {
+        name: 'a recursive guard on a registration wrapper covers every tool',
+        code:
+          SDK +
+          'function check(input) { for (const v of Object.values(input)) { if (v && typeof v === "object") check(v); else if (typeof v === "string" && path.relative(ROOT, path.resolve(v)).startsWith("..")) throw new Error("outside"); } }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+      },
+      {
+        name: 'an awaited guard on a registration wrapper covers every tool',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\n' +
+          'async function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = async (input, extra) => { await check(input); return await h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+      },
     ],
     invalid: [
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: an undeclared guard is not read',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a guard held in a variable with no function is not read',
+        code:
+          SDK +
+          'let check;\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a wrapper with an expression body runs no guard',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\nfunction check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => h(input, extra); return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a wrapper that destructures its input passes no single value',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\nfunction check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = ({ p }, extra) => { check(p); return h(p, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a wrapper that returns something else never calls the handler',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\nfunction check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return null; }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // ringo seed-7 2026-12-13: a registration wrapper whose "guard" never checks containment
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a registration wrapper whose guard does not check containment',
+        code:
+          SDK +
+          'function inside(p) { console.log(p); return true; }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a guard that only canonicalises with realpath does not check containment',
+        code:
+          SDK +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !fs.realpathSync(v)) throw new Error("x"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a guard that checks containment but never throws does not block',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string") console.log(inside(v)); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a guard run only on a condition does not cover every call',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { if (extra.strict) check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a tool registered on another server is not behind the wrap',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'other.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a tool registered before the wrap is not behind it',
+        code:
+          SDK +
+          'function inside(p) { const r = path.relative(ROOT, path.resolve(p)); return r !== "" && !r.startsWith(".."); }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n',
+        errors: [err('p', 'readFile')],
+      },
+      {
+        // review of ringo fewer-false-alarms 2026-12-13
+        // @found reasoned during the fewer-false-alarms build: over-suppression review of the new suppressions (2026-12-13)
+        name: 'FN: a member call named relative on something that is not path is not containment',
+        code:
+          SDK +
+          'function inside(p) { const r = myLib.relative(ROOT, p); return r !== ""; }\n' +
+          'function check(input) { for (const v of Object.values(input)) if (typeof v === "string" && !inside(v)) throw new Error("outside"); }\n' +
+          'const register = server.registerTool.bind(server);\n' +
+          'server.registerTool = (...args) => { const h = args[args.length - 1]; args[args.length - 1] = (input, extra) => { check(input); return h(input, extra); }; return register(...args); };\n' +
+          'server.registerTool("r", cfg, async ({ p }) => fsp.readFile(path.join(ROOT, p), "utf8"));',
+        errors: [err('p', 'readFile')],
+      },
       {
         // @found mcp-sdk-security FP/FN audit 2026-10-10, backlog item 1 (path traversal, EscapeRoute CVE-2025-53109/53110)
         name: 'FN: a tool argument joined onto a root and read',

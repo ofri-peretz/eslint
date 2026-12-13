@@ -297,6 +297,8 @@ export const requireHttpTransportHardening = createRule<[], MessageIds>({
       host: string;
     }[];
     let handleRequestCalls: TSESTree.CallExpression[];
+    /** Paths a header-checking `.use()` middleware guards ('' = every path). */
+    let credentialMounts: { path: string; at: number; app: string }[];
     let serveCalls: TSESTree.Node[];
 
     /**
@@ -460,6 +462,7 @@ export const requireHttpTransportHardening = createRule<[], MessageIds>({
         if (!isFunctionNode(node)) continue;
         // `app.post('/mcp', requireBearerAuth({ verifier }), handler)`.
         if (registrationsOf(node).some(behindSdkAuth)) return true;
+        if (registrationsOf(node).some(behindCredentialMount)) return true;
         const param = node.params[0];
         if (param?.type !== 'Identifier') continue;
         // A parameter always declares its own variable on the function.
@@ -499,6 +502,78 @@ export const requireHttpTransportHardening = createRule<[], MessageIds>({
             mcpExport(arg.callee, sourceCode.getScope(arg)) ?? '',
           ),
       );
+    }
+
+    /**
+     * Is this route under a path a header-checking `.use()` middleware on
+     * the same app guards, mounted before it: `app.use('/mcp', checkToken)`
+     * then `app.post('/mcp', …)`? '' is a global mount.
+     */
+    function behindCredentialMount(route: TSESTree.CallExpression): boolean {
+      // The handler is an argument, so there is a first one.
+      const path = staticString(route.arguments[0] as TSESTree.Node);
+      const app =
+        route.callee.type === 'MemberExpression'
+          ? sourceCode.getText(route.callee.object)
+          : '';
+      return credentialMounts.some(
+        (m) =>
+          m.app === app &&
+          m.at < route.range[0] &&
+          (m.path === '' ||
+            (path !== null &&
+              (path === m.path ||
+                path.startsWith(m.path.replace(/\/$/, '') + '/')))),
+      );
+    }
+
+    /** The function `node` is, inline or named in this file. */
+    function functionValue(node: TSESTree.Node): TSESTree.Node | undefined {
+      if (node.type !== 'Identifier') return node;
+      const def = lookupVariable(node.name, sourceCode.getScope(node))?.defs[0];
+      if (def?.type === 'FunctionName') return def.node;
+      return def?.type === 'Variable'
+        ? (def.node.init ?? undefined)
+        : undefined;
+    }
+
+    /**
+     * A middleware that reads a request header in an `if`: a bearer token or
+     * API key check, inline or a function declared in this file.
+     */
+    function checksCredential(arg: TSESTree.Node): boolean {
+      const fn = functionValue(arg);
+      if (fn === undefined || !isFunctionNode(fn)) return false;
+      const param = fn.params[0];
+      if (param?.type !== 'Identifier') return false;
+      const request = sourceCode
+        .getDeclaredVariables(fn)
+        .find((v) => v.defs[0]?.name === param) as TSESLint.Scope.Variable;
+      let found = false;
+      let rejects = false;
+      const visit = (node: TSESTree.Node): void => {
+        // A rejection: `throw`, or a 401/403 status on the response.
+        if (
+          node.type === 'ThrowStatement' ||
+          (node.type === 'Literal' &&
+            (node.value === 401 || node.value === 403))
+        )
+          rejects = true;
+        if (node.type === 'IfStatement' && readsHeader(node.test, request))
+          found = true;
+        for (const [key, value] of Object.entries(node)) {
+          if (key === 'parent') continue;
+          for (const child of Array.isArray(value) ? value : [value])
+            if (
+              child !== null &&
+              typeof child === 'object' &&
+              typeof (child as TSESTree.Node).type === 'string'
+            )
+              visit(child as TSESTree.Node);
+        }
+      };
+      visit(fn.body);
+      return found && rejects;
     }
 
     /** Does every call that serves the transport check a credential first? */
@@ -662,6 +737,7 @@ export const requireHttpTransportHardening = createRule<[], MessageIds>({
         /** `createMcpExpressApp({ host: '0.0.0.0' })` with no `allowedHosts`. */
         openFactories = [];
         handleRequestCalls = [];
+        credentialMounts = [];
         /**
          * Calls that hand a request to the MCP transport: `transport.handleRequest`
          * and a node handler built by an SDK adapter (`toNodeHandler(…)`).
@@ -770,6 +846,23 @@ export const requireHttpTransportHardening = createRule<[], MessageIds>({
         if (node.callee.type !== 'MemberExpression') return;
         const method = propertyName(node.callee);
         if (method === 'use') {
+          // `use(path, …mw)` mounts at path; `use(mw, …)` everywhere; any
+          // other first argument (an array, a variable) is not read.
+          const [first, ...rest] = node.arguments;
+          if (first === undefined) return;
+          const mount = staticString(first);
+          const global = mount === null && isFunctionNode(functionValue(first));
+          const middleware = global
+            ? node.arguments
+            : mount === null
+              ? []
+              : rest;
+          if (middleware.some(checksCredential))
+            credentialMounts.push({
+              path: mount ?? '',
+              at: node.range[0],
+              app: sourceCode.getText(node.callee.object),
+            });
           if (
             node.arguments.some(
               (arg) => arg.type === 'Identifier' || isFunctionNode(arg),
