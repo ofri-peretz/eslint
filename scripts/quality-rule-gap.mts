@@ -202,6 +202,11 @@ const MAP: Record<string, string> = {
   'sonarjs/prefer-single-boolean-return':
     'covered:maintainability/prefer-direct-boolean-return',
   'sonarjs/no-redundant-jump': 'covered:maintainability/no-redundant-jump',
+  'sonarjs/no-same-line-conditional': 'covered:maintainability/no-same-line-if',
+  'sonarjs/no-unenclosed-multiline-block':
+    'covered:maintainability/no-misleading-unbraced-body',
+  'sonarjs/no-invariant-returns':
+    'covered:maintainability/no-same-value-returns',
   'unicorn/no-useless-continue': 'covered:maintainability/no-redundant-jump',
   'sonarjs/no-inverted-boolean-check':
     'covered:maintainability/no-negated-comparison',

@@ -556,3 +556,6 @@ maintainability	no-redundant-jump	unaware
 maintainability	no-negated-comparison	unaware	
 conventions	no-blanket-eslint-disable	unaware	
 conventions	no-empty-file	unaware	
+maintainability	no-same-line-if	unaware	
+maintainability	no-misleading-unbraced-body	unaware	
+maintainability	no-same-value-returns	unaware	

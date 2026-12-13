@@ -21,6 +21,9 @@ import { preferMergedIf } from './rules/maintainability/prefer-merged-if';
 import { preferDirectBooleanReturn } from './rules/maintainability/prefer-direct-boolean-return';
 import { noRedundantJump } from './rules/maintainability/no-redundant-jump';
 import { noNegatedComparison } from './rules/maintainability/no-negated-comparison';
+import { noSameLineIf } from './rules/maintainability/no-same-line-if';
+import { noMisleadingUnbracedBody } from './rules/maintainability/no-misleading-unbraced-body';
+import { noSameValueReturns } from './rules/maintainability/no-same-value-returns';
 
 // Error-handling rules (wired 2026-05-09 — implementations + docs both
 // existed but the plugin index didn't register them; users following the
@@ -46,6 +49,9 @@ export const rules = {
   'prefer-direct-boolean-return': preferDirectBooleanReturn,
   'no-redundant-jump': noRedundantJump,
   'no-negated-comparison': noNegatedComparison,
+  'no-same-line-if': noSameLineIf,
+  'no-misleading-unbraced-body': noMisleadingUnbracedBody,
+  'no-same-value-returns': noSameValueReturns,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
@@ -65,6 +71,9 @@ export const rules = {
   'maintainability/prefer-direct-boolean-return': preferDirectBooleanReturn,
   'maintainability/no-redundant-jump': noRedundantJump,
   'maintainability/no-negated-comparison': noNegatedComparison,
+  'maintainability/no-same-line-if': noSameLineIf,
+  'maintainability/no-misleading-unbraced-body': noMisleadingUnbracedBody,
+  'maintainability/no-same-value-returns': noSameValueReturns,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -107,6 +116,9 @@ export const configs = {
       'maintainability/prefer-direct-boolean-return': 'warn',
       'maintainability/no-redundant-jump': 'warn',
       'maintainability/no-negated-comparison': 'warn',
+      'maintainability/no-same-line-if': 'warn',
+      'maintainability/no-misleading-unbraced-body': 'warn',
+      'maintainability/no-same-value-returns': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;
