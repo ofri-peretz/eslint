@@ -59,6 +59,20 @@ function collect(items) {
 - Typed arrays (`new Uint8Array(n)`): they are not tracked.
 - A collection with no write at all; that is an unused variable, which `no-unused-vars` reports.
 
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- A collection that escapes the file, or is passed to any function, even one that never reads it.
+- Typed arrays and collections built by a call (`Array.from(x)`, `makeList()`).
+- Fields on `this` and object properties: only local variables are tracked.
+
 ## When Not To Use It
 
 Turn it off if `sonarjs/no-unused-collection` already runs on the same files.

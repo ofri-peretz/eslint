@@ -53,7 +53,7 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-then-property` (error): Disallow defining a then property, which makes a value look like a promise to await.
 - `no-write-only-collection` (warn): Disallow a local array, Map or Set that is filled but never read.
 - `no-empty-collection-read` (warn): Disallow reading or iterating a local array, Map or Set that is never filled.
-- `no-mismatched-loop-counter` (warn): Disallow a `for` loop whose test checks one counter and whose update changes another.
+- `no-mismatched-loop-counter` (warn): Disallow a `for` loop whose update clause changes a variable its test never checks.
 
 ### Rules in no preset
 

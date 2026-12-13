@@ -47,6 +47,20 @@ for (let i = 0; i < 10; j++, i++) {}
 - A test and an update that share a name, including the root of a member chain (`x.a` and `x.b`) and call arguments (`check(i)`).
 - A bare call update such as `step()`, which names nothing to compare.
 
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- A `for` whose test and update both name a variable, but the wrong pair (`for (i = 0; i < n; j++)` with `i` also used elsewhere in the test).
+- Loops whose counter is a property (`this.i`) are compared by their key text only.
+- Test or update built by a function call: the call's arguments are not followed.
+
 ## When Not To Use It
 
 Turn it off if `sonarjs/misplaced-loop-counter` already runs on the same files.

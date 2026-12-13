@@ -137,7 +137,7 @@ Using one of these plugins in a public repository and want it listed? Open an is
 
 <!-- AUTO-GENERATED:NUMBERS:START - Do not edit manually -->
 
-**32 published plugins · 553 rules** — 23 security plugins (305 rules), 7 code-quality plugins (140 rules), 2 React plugins (108 rules). <sub>Counts generated 2026-12-13 from the source tree — never hand-typed.</sub>
+**32 published plugins · 556 rules** — 23 security plugins (305 rules), 7 code-quality plugins (143 rules), 2 React plugins (108 rules). <sub>Counts generated 2026-12-13 from the source tree — never hand-typed.</sub>
 
 <!-- AUTO-GENERATED:NUMBERS:END -->
 
@@ -193,7 +193,7 @@ that match your stack; ignore the other twenty-eight.
 
 ### ✨ Code quality
 
-<sub>6 plugins · 81 rules</sub>
+<sub>6 plugins · 84 rules</sub>
 
 | Package                                                                                        | Rules | What it catches                                                                                                   | Docs                                                                                                                                   | Downloads                                                                                          |
 | :--------------------------------------------------------------------------------------------- | ----: | :---------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |

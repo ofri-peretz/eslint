@@ -63,6 +63,20 @@ export const hit = (k) => {
 - An element read used as a store target (`x[0] = 1`, `[x[0]] = pair`).
 - Compound `x[0] += 1` is a read, and is reported.
 
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- A collection filled through an alias, a spread, a destructuring assignment or a callback; those count as a fill and silence the rule.
+- Reads in a different function than the declaration when the binding is shared.
+- Typed arrays and collections built by a call.
+
 ## When Not To Use It
 
 Turn it off if `sonarjs/no-empty-collection` already runs on the same files.
