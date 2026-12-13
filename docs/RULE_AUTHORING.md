@@ -123,11 +123,23 @@ Before approving any new ESLint rule:
 1. **Conceptual Fit**: Is it in the right plugin?
 2. **Coverage**: ≥90% line coverage — a floor, never evidence of correctness (see below)
 3. **Performance**: O(n) complexity, single AST pass
-4. **Documentation**: Rule docs with OWASP mapping
+4. **Documentation**: Rule docs with OWASP mapping and the core sections below
 5. **Messages**: Clear, actionable error messages
 6. **ESLint Peer Dep**: Package declares `"eslint": "^8.40.0 || ^9.0.0 || ^10.0.0"` — see [docs/ESLINT_VERSION_SUPPORT.md](./ESLINT_VERSION_SUPPORT.md)
 
 See **[docs/QUALITY_STANDARDS.md](./QUALITY_STANDARDS.md)** for the full checklist.
+
+### Rule doc sections
+
+Every `packages/*/docs/rules/<rule>.md` has these `##` sections, in this order, so a reader or an agent can jump to the same heading in any plugin:
+
+1. `## Rule Details` — what it reports and why (CWE, OWASP). `## Quick Summary` also counts.
+2. `## Examples` — ❌ incorrect, then ✅ correct code.
+3. `## Options` — the options, or "This rule has no options." `## Configuration` also counts.
+4. `## When Not To Use It`
+5. `## Known False Negatives` — what it deliberately misses. `## Known Limitations` also counts.
+
+`npm run check:rule-doc-sections` enforces this as a ratchet: new docs need all five; the gaps in older docs are listed in `scripts/rule-doc-sections-baseline.json` and may only shrink.
 
 ### Coverage is a floor, not a correctness signal
 

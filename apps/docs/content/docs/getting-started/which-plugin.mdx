@@ -1,0 +1,115 @@
+---
+title: Which plugin do I need?
+description: Pick Interlace plugins by what your project uses. Find your stack, copy the install line and the config.
+icon: Map
+---
+
+Every plugin is a separate npm package with a `recommended` preset. Start
+with **secure-coding** (any project), then add one plugin for each library
+your code uses. Not sure? Look in your `package.json` dependencies and find
+them in the tables below.
+
+## By kind of project
+
+| Your project                     | Install                                                            |
+| -------------------------------- | ------------------------------------------------------------------ |
+| Any JavaScript or TypeScript     | `secure-coding`                                                    |
+| Node.js server or CLI            | `secure-coding` `node-security`                                    |
+| Express API                      | `secure-coding` `node-security` `express-security`                 |
+| NestJS API                       | `secure-coding` `node-security` `nestjs-security`                  |
+| AWS Lambda                       | `secure-coding` `node-security` `lambda-security`                  |
+| Web app in the browser           | `secure-coding` `browser-security`                                 |
+| React app                        | `secure-coding` `browser-security` `react-features` `react-a11y`   |
+| Code that calls an LLM           | `secure-coding` plus the SDK's plugin from [AI SDKs](#ai-sdks)     |
+| An MCP server                    | `secure-coding` `node-security` `mcp-sdk-security`                 |
+| Code quality, any project        | `reliability` `maintainability` `conventions`                      |
+| Replacing `eslint-plugin-import` | [`import-next`](/docs/quality/plugin-import-next), same rule names |
+
+Every name above is short for `eslint-plugin-<name>`. For example, the
+Express row installs like this:
+
+<InstallSnippet
+  packages="eslint-plugin-secure-coding eslint-plugin-node-security eslint-plugin-express-security"
+  dev
+/>
+
+```js title="eslint.config.js"
+import secureCoding from 'eslint-plugin-secure-coding';
+import nodeSecurity from 'eslint-plugin-node-security';
+import expressSecurity from 'eslint-plugin-express-security';
+
+export default [
+  secureCoding.configs.recommended,
+  nodeSecurity.configs.recommended,
+  expressSecurity.configs.recommended,
+];
+```
+
+## By library
+
+Add the plugin for each library you import.
+
+### Databases
+
+| You use                     | Plugin                                                           |
+| --------------------------- | ---------------------------------------------------------------- |
+| `pg` (PostgreSQL)           | [postgresql-security](/docs/security/plugin-postgresql-security) |
+| `mysql2` or `mysql`         | [mysql-security](/docs/security/plugin-mysql-security)           |
+| `better-sqlite3`, `sqlite3` | [sqlite-security](/docs/security/plugin-sqlite-security)         |
+| MongoDB or Mongoose         | [mongodb-security](/docs/security/plugin-mongodb-security)       |
+| Prisma                      | [prisma-security](/docs/security/plugin-prisma-security)         |
+| Drizzle                     | [drizzle-security](/docs/security/plugin-drizzle-security)       |
+| Knex                        | [knex-security](/docs/security/plugin-knex-security)             |
+| Sequelize                   | [sequelize-security](/docs/security/plugin-sequelize-security)   |
+| TypeORM                     | [typeorm-security](/docs/security/plugin-typeorm-security)       |
+| Supabase                    | [supabase-security](/docs/security/plugin-supabase-security)     |
+
+### AI SDKs
+
+| You use                     | Plugin                                                         |
+| --------------------------- | -------------------------------------------------------------- |
+| `@anthropic-ai/sdk`         | [anthropic-security](/docs/security/plugin-anthropic-security) |
+| `openai`                    | [openai-security](/docs/security/plugin-openai-security)       |
+| `@google/genai` (Gemini)    | [gemini-security](/docs/security/plugin-gemini-security)       |
+| `ai` (Vercel AI SDK)        | [vercel-ai-security](/docs/security/plugin-vercel-ai-security) |
+| `@modelcontextprotocol/sdk` | [mcp-sdk-security](/docs/security/plugin-mcp-sdk-security)     |
+
+### Frameworks, auth and transport
+
+| You use                | Plugin                                                                                               |
+| ---------------------- | ---------------------------------------------------------------------------------------------------- |
+| Express                | [express-security](/docs/security/plugin-express-security)                                           |
+| NestJS                 | [nestjs-security](/docs/security/plugin-nestjs-security)                                             |
+| AWS Lambda handlers    | [lambda-security](/docs/security/plugin-lambda-security)                                             |
+| `jsonwebtoken`, `jose` | [jwt-security](/docs/security/plugin-jwt-security)                                                   |
+| gRPC (`@grpc/grpc-js`) | [grpc-security](/docs/security/plugin-grpc-security)                                                 |
+| React                  | [react-features](/docs/quality/plugin-react-features), [react-a11y](/docs/quality/plugin-react-a11y) |
+
+## Quality plugins
+
+These find bugs and hard-to-read code rather than security holes.
+
+| Plugin                                                  | Finds                                                             |
+| ------------------------------------------------------- | ----------------------------------------------------------------- |
+| [reliability](/docs/quality/plugin-reliability)         | Missing error handling, network calls with no timeout             |
+| [maintainability](/docs/quality/plugin-maintainability) | Functions too complex, nested too deep, or duplicated             |
+| [conventions](/docs/quality/plugin-conventions)         | Team style: file names, magic numbers, commented-out code         |
+| [modernization](/docs/quality/plugin-modernization)     | Old patterns with a modern replacement, mostly autofixed          |
+| [modularity](/docs/quality/plugin-modularity)           | Module boundaries and architecture                                |
+| [operability](/docs/quality/plugin-operability)         | Debug code and console logging left in production                 |
+| [import-next](/docs/quality/plugin-import-next)         | Import cycles and broken imports; replaces `eslint-plugin-import` |
+
+## Common questions
+
+**Do the plugins conflict?** No. Each owns its own rule names, so you can
+enable any mix.
+
+**Will it be slow?** Speed per plugin is measured on the
+[benchmarks](/docs/benchmarks) pages.
+
+**Too many findings at first?** Start with one plugin, fix or disable its
+findings, then add the next. See [Configuration](/docs/getting-started/configuration)
+to turn a rule off.
+
+Can't find your library? Browse every plugin in the [catalog](/plugins), or
+[open an issue](https://github.com/ofri-peretz/eslint/issues) to ask for it.
