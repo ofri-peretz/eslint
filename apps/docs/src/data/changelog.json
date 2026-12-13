@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1772,
+  "releaseCount": 1774,
   "packageCount": 68,
-  "entryCount": 3719,
+  "entryCount": 3721,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.3.0",
+      "date": "2026-12-13T22:48:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.3.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.3.0",
+      "date": "2026-12-13T22:45:43Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add three rules from the quality gap, each in `recommended` at `warn`:",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "@interlace/eslint-devkit",
       "short": "eslint-devkit",
