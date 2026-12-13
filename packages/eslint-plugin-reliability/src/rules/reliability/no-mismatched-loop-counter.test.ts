@@ -6,6 +6,7 @@
 import { RuleTester } from '@typescript-eslint/rule-tester';
 import { afterAll, describe, it } from 'vitest';
 import parser from '@typescript-eslint/parser';
+import * as espree from 'espree';
 
 import { noMismatchedLoopCounter } from './no-mismatched-loop-counter';
 
@@ -20,6 +21,19 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('no-mismatched-loop-counter', noMismatchedLoopCounter, {
   valid: [
+    {
+      name: 'a parser that publishes no visitor keys is read as having no children',
+      code: `for (i = 0; 1 < 2; j++) {}`,
+      languageOptions: {
+        parser: {
+          parseForESLint: (code: string, options: object) => ({
+            ast: espree.parse(code, options),
+            visitorKeys: {},
+          }),
+        },
+        ecmaVersion: 2022,
+      },
+    },
     { name: 'the usual loop', code: `for (i = 0; i < 3; i++) {}` },
     { name: 'compound step', code: `for (i = 0; i < 3; i += 1) {}` },
     {

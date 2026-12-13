@@ -64,7 +64,7 @@ function collectTested(
     if (key !== undefined) out.add(key);
     return;
   }
-  for (const k of keys[node.type] as readonly string[]) {
+  for (const k of keys[node.type] ?? []) {
     const child = (node as unknown as Record<string, unknown>)[k];
     for (const c of Array.isArray(child) ? child : [child])
       if (c && typeof (c as TSESTree.Node).type === 'string')
