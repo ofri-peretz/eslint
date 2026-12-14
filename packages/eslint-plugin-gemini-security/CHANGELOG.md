@@ -5,6 +5,22 @@ All notable changes to `eslint-plugin-gemini-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.6
+
+### Patch Changes
+
+- **⚡ Performance** — rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns
+
+  The nine plugins that re-export rules by name (`import { noAlgorithmNone } from 'eslint-plugin-jwt-security'`)
+  used to load every rule module on `require`. Those named exports now load the rule the first time they are
+  read, the same as `plugin.rules`. The names and values are unchanged, for `require` and for ESM named imports.
+
+  In devkit, `withCanonicalDocsUrls` now replaces each lazy rule getter with the rule itself after the first
+  read. Before this, every `plugin.rules[id]` read went through the getter and a `require` cache lookup, in all
+  plugins.
+
+- **🔗 Dependencies** — updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`
+
 ## 2.0.5
 
 ### Patch Changes

@@ -5,6 +5,12 @@ All notable changes to `oxlint-plugin-grpc-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 1.0.1
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-grpc-security@1.0.1`
+
 ## 1.0.0
 
 ### Major Changes
