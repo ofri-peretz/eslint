@@ -95,8 +95,10 @@ twin). The rule doc, its generated page, the rule's fidelity model
   2026-12-06 (`unrunnableGuard`); imported bindings wait on open question 1._
 - `npx vitest run --config vitest.config.mts` in the plugin: green at 100%.
 - `npm run fidelity -- nestjs-security/require_guards`: 0 failing, full domain.
+  _Met, night loop 2026-12-14 on `3a1a209db`: inputs 585/585, TP 245, FP 0, FN 0,
+  TN 27755 over 28000 samples._
 - `npm run mutation -- --plugin nestjs-security --rules require-guards`: no
-  survivor.
+  survivor. _Met by #1995: score 100.0, killed 749, timeout 7, survived 0._
 - The corpus scan (79 repositories) adds no finding that, read in its file, is a
   guard that does run.
 
