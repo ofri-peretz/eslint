@@ -1,6 +1,6 @@
 ---
 title: Troubleshooting
-description: Common issues and solutions for ESLint Interlace
+description: Fixes for common errors, such as a plugin or rule not found, rules not applying, and slow linting
 icon: Wrench
 ---
 
@@ -8,9 +8,7 @@ import { AlertTriangle, CheckCircle, XCircle } from 'lucide-react';
 
 ## Common Issues
 
-<Accordions>
-
-<Accordion title="Error: Cannot find module 'eslint-plugin-secure-coding'">
+### Cannot find module 'eslint-plugin-secure-coding'
 
 **Cause:** Package not installed or incorrect node_modules path.
 
@@ -36,9 +34,27 @@ npm install eslint-plugin-secure-coding -w
 npm install eslint-plugin-secure-coding -w packages/my-app
 ```
 
-</Accordion>
 
-<Accordion title="ESLint is not using flat config">
+### Could not find plugin, or could not find a rule in a plugin
+
+ESLint says `Could not find plugin "secure-coding"` or
+`Could not find "no-foo" in plugin "secure-coding"`.
+
+**Cause:** the config turns on a rule but never registers its plugin, or the rule
+name is misspelled or newer than the installed plugin version.
+
+**Solution:** start from the plugin's preset, which registers the plugin for you:
+
+```js
+import secureCoding from 'eslint-plugin-secure-coding';
+
+export default [secureCoding.configs.recommended];
+```
+
+If the plugin is registered, check the rule name against the plugin's rule list and
+update the package with `npm install eslint-plugin-secure-coding@latest --save-dev`.
+
+### ESLint is not using flat config
 
 **Cause:** ESLint 8.x doesn't use flat config by default, or config file is named incorrectly.
 
@@ -67,9 +83,8 @@ npm install eslint-plugin-secure-coding -w packages/my-app
 }
 ```
 
-</Accordion>
 
-<Accordion title="Rules are not being applied">
+### Rules are not being applied
 
 **Cause:** Plugins not properly configured or files not matching patterns.
 
@@ -97,9 +112,8 @@ npm install eslint-plugin-secure-coding -w packages/my-app
 npx eslint --debug src/file.ts 2>&1 | grep "Matching"
 ```
 
-</Accordion>
 
-<Accordion title="TypeError: Cannot read properties of undefined">
+### TypeError: Cannot read properties of undefined
 
 **Cause:** Incorrect import syntax or plugin version mismatch.
 
@@ -121,9 +135,8 @@ Also verify all plugins are on compatible versions:
 npm outdated | grep eslint
 ```
 
-</Accordion>
 
-<Accordion title="CVSS/CWE metadata not appearing in editor">
+### CVSS/CWE metadata not appearing in editor
 
 **Cause:** Editor not displaying ESLint metadata, or using an older plugin version.
 
@@ -142,9 +155,8 @@ For CLI, use the `--format` flag:
 npx eslint --format json src/ | jq '.[] | .messages[] | .ruleId, .message'
 ```
 
-</Accordion>
 
-<Accordion title="Conflicting rules with Prettier">
+### Conflicting rules with Prettier
 
 **Cause:** ESLint formatting rules conflicting with Prettier.
 
@@ -168,9 +180,8 @@ export default [
 ];
 ```
 
-</Accordion>
 
-<Accordion title="Performance: Linting is very slow">
+### Performance: Linting is very slow
 
 **Cause:** Type-aware rules, large file count, or no caching.
 
@@ -212,9 +223,8 @@ npm install eslint_d --save-dev
 npx eslint_d .
 ```
 
-</Accordion>
 
-<Accordion title="Monorepo: Different rules per package">
+### Monorepo: Different rules per package
 
 **Cause:** Need package-specific configurations.
 
@@ -255,9 +265,7 @@ export default [
 ];
 ```
 
-</Accordion>
 
-</Accordions>
 
 ## Diagnostic Commands
 
