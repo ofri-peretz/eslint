@@ -46,12 +46,14 @@ if (!existsSync(pkgJsonPath)) {
 const pkg = JSON.parse(readFileSync(pkgJsonPath, 'utf8'));
 const distDir = resolve(pkgDir, 'dist');
 
-// 1. Clean prior output so stale files (e.g. removed source files) don't linger.
-//    Also drop the tsc incremental buildinfo — otherwise `tsc --build` sees
-//    "up to date" against the (now-deleted) dist and skips emit silently.
-if (existsSync(distDir)) {
-  rmSync(distDir, { recursive: true, force: true });
-}
+// 1. Build OVER the prior output, never `rmSync(dist)` first. devkit#test
+//    depends on devkit#build, so the pre-commit hook rebuilds devkit while
+//    other processes (plugin tests, measurements, sibling worktrees' tools)
+//    are reading its dist; deleting it up front made dist vanish for the whole
+//    build. Files this build does not rewrite (removed sources) are pruned at
+//    the end by mtime. Also drop the tsc incremental buildinfo, otherwise
+//    `tsc --build` sees "up to date" and skips emit, and nothing gets rewritten.
+const buildStartMs = Date.now();
 const tsBuildInfo = resolve(pkgDir, '.tsbuildinfo');
 if (existsSync(tsBuildInfo)) {
   rmSync(tsBuildInfo, { force: true });
@@ -251,6 +253,21 @@ for (const asset of assets) {
     copyFileSync(src, join(distDir, asset));
   }
 }
+
+// 3a'. Prune what the steps above did not write: output of a removed source.
+//     Here, not at the end: the minify/lazify steps below rewrite every .js
+//     in place, stale ones included.
+// ponytail: assumes every step rewrites its files (tsc emits all once
+// .tsbuildinfo is gone; cpSync/copyFileSync stamp a new mtime). If a step ever
+// skips an unchanged write, its file is pruned here and the publish checks fail.
+const pruneStale = (dir: string): void => {
+  for (const entry of readdirSync(dir, { withFileTypes: true })) {
+    const p = join(dir, entry.name);
+    if (entry.isDirectory()) pruneStale(p);
+    else if (statSync(p).mtimeMs < buildStartMs) rmSync(p, { force: true });
+  }
+};
+pruneStale(distDir);
 
 // 3b. Guarantee the tarball never carries source maps.
 //

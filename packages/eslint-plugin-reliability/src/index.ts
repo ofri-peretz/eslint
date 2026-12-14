@@ -33,6 +33,9 @@ import { noDuplicateBranchBody } from './rules/reliability/no-duplicate-branch-b
 import { noOverwrittenElement } from './rules/reliability/no-overwritten-element';
 import { noLabelInSwitch } from './rules/reliability/no-label-in-switch';
 import { noThenProperty } from './rules/reliability/no-then-property';
+import { noWriteOnlyCollection } from './rules/reliability/no-write-only-collection';
+import { noEmptyCollectionRead } from './rules/reliability/no-empty-collection-read';
+import { noMismatchedLoopCounter } from './rules/reliability/no-mismatched-loop-counter';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -58,6 +61,9 @@ export const rules = {
   'no-overwritten-element': noOverwrittenElement,
   'no-label-in-switch': noLabelInSwitch,
   'no-then-property': noThenProperty,
+  'no-write-only-collection': noWriteOnlyCollection,
+  'no-empty-collection-read': noEmptyCollectionRead,
+  'no-mismatched-loop-counter': noMismatchedLoopCounter,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -83,6 +89,9 @@ export const rules = {
   'reliability/no-overwritten-element': noOverwrittenElement,
   'reliability/no-label-in-switch': noLabelInSwitch,
   'reliability/no-then-property': noThenProperty,
+  'reliability/no-write-only-collection': noWriteOnlyCollection,
+  'reliability/no-empty-collection-read': noEmptyCollectionRead,
+  'reliability/no-mismatched-loop-counter': noMismatchedLoopCounter,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -98,7 +107,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.4.0',
+    version: '5.5.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -125,6 +134,9 @@ export const configs = {
       'reliability/no-overwritten-element': 'error',
       'reliability/no-label-in-switch': 'error',
       'reliability/no-then-property': 'error',
+      'reliability/no-write-only-collection': 'warn',
+      'reliability/no-empty-collection-read': 'warn',
+      'reliability/no-mismatched-loop-counter': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;
