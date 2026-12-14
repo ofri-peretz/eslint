@@ -3,7 +3,10 @@
   "name": "Incorrect Permission Assignment for Critical Resource",
   "owasp": "A01:2021",
   "severity": "HIGH",
-  "expectedPlugins": ["eslint-plugin-supabase-security"],
+  "expectedPlugins": [
+    "eslint-plugin-supabase-security",
+    "eslint-plugin-node-security"
+  ],
   "fixtures": {
     "vulnerable": [
       {
@@ -13,6 +16,10 @@
       {
         "file": "supabase-bucket-made-public.ts",
         "description": "`updateBucket` flipping an existing bucket public"
+      },
+      {
+        "file": "chmod-world-writable.js",
+        "description": "fs.chmodSync(path, 0o777) on a private key file"
       }
     ],
     "safe": [
@@ -23,6 +30,10 @@
       {
         "file": "supabase-bucket-public-false.ts",
         "description": "`public: false` alongside another option — the decoy for a rule matching the key rather than its value"
+      },
+      {
+        "file": "chmod-owner-only.js",
+        "description": "fs.chmodSync(path, 0o600) restricts the file to its owner"
       }
     ]
   }

@@ -32,7 +32,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
 | `recommended` | 31    | 25     | 6        |
-| `strict`      | 47    | 47     | 0        |
+| `strict`      | 52    | 52     | 0        |
 
 ### `recommended`
 
@@ -72,7 +72,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 ### `strict`
 
-Everything in `recommended` plus 16 more (some shared rules run at a different severity here):
+Everything in `recommended` plus 21 more (some shared rules run at a different severity here):
 
 - `lock-file` (error): Require a package lock file.
 - `no-dynamic-dependency-loading` (error): Prevent runtime dependency injection with dynamic paths.
@@ -90,6 +90,11 @@ Everything in `recommended` plus 16 more (some shared rules run at a different s
 - `require-emitter-error-handler` (error): Require an 'error' listener on http(s) requests and spawned processes.
 - `require-ws-message-authorization` (error): Require ws message handlers to authorize message-chosen keys.
 - `no-unanchored-ws-origin-check` (error): Disallow unanchored WebSocket Origin regexes.
+- `no-permissive-file-mode` (error): Disallow a literal fs mode that makes a file or directory writable by its group or by everyone.
+- `no-path-resolved-command` (error): Disallow child_process commands that name a bare program, which PATH lookup resolves.
+- `no-short-key-size` (error): Disallow generating RSA or DSA key pairs with a modulusLength under 2048 bits.
+- `no-hardcoded-tmp-path` (error): Disallow fs calls that create a file or directory at a literal path under /tmp, /var/tmp or /dev/shm.
+- `no-legacy-tls-version` (error): Disallow tls, https and http2 options that allow or force SSLv3, TLS 1.0 or TLS 1.1.
 
 ## Other Interlace plugins by dependency
 

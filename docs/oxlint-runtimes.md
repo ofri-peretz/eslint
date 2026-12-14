@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **680 of 710**
-rules (95.7%) run on both engines. The 30 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **685 of 715**
+rules (95.8%) run on both engines. The 30 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -46,7 +46,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | mongodb-security    |         16 / 16 |    100% |     796 / 796 |    100% |
 | mysql-security      |           3 / 3 |    100% |       68 / 68 |    100% |
 | nestjs-security     |          9 / 11 |   81.8% |     826 / 888 |     93% |
-| node-security       |         47 / 47 |    100% |   5437 / 5437 |    100% |
+| node-security       |         52 / 52 |    100% |   5602 / 5602 |    100% |
 | openai-security     |           3 / 3 |    100% |       96 / 96 |    100% |
 | operability         |         12 / 12 |    100% |     526 / 526 |    100% |
 | postgresql-security |         12 / 13 |   92.3% |   1977 / 1978 |   99.9% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       680 / 710 |   95.7% | 39588 / 39682 |   99.7% |
+| **all**             |       685 / 715 |   95.8% | 39753 / 39847 |   99.7% |
 
 ## Why the rest are ESLint-only
 

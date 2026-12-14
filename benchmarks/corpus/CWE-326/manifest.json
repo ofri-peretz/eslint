@@ -3,28 +3,30 @@
   "name": "Inadequate Encryption Strength",
   "owasp": "A02:2021",
   "severity": "HIGH",
-  "expectedPlugins": [
-    "eslint-plugin-node-security"
-  ],
+  "expectedPlugins": ["eslint-plugin-node-security"],
   "fixtures": {
     "vulnerable": [
       {
         "file": "dh-modp1-group.js",
-        "description": "crypto.getDiffieHellman('modp1') \u2014 the 768-bit group Logjam broke"
+        "description": "crypto.getDiffieHellman('modp1') — the 768-bit group Logjam broke"
       },
       {
         "file": "dh-generated-512-bit-prime.js",
-        "description": "crypto.createDiffieHellman(512) \u2014 generated prime far below any current floor"
+        "description": "crypto.createDiffieHellman(512) — generated prime far below any current floor"
       },
       {
         "file": "ecdh-192-bit-curve.js",
-        "description": "crypto.createECDH('secp192k1') \u2014 curve field size under 224 bits"
+        "description": "crypto.createECDH('secp192k1') — curve field size under 224 bits"
+      },
+      {
+        "file": "rsa-1024-key-pair.js",
+        "description": "crypto.generateKeyPairSync('rsa', { modulusLength: 1024 }) — 1024-bit RSA modulus"
       }
     ],
     "safe": [
       {
         "file": "dh-modp14-group.js",
-        "description": "crypto.getDiffieHellman('modp14') \u2014 the 2048-bit group"
+        "description": "crypto.getDiffieHellman('modp14') — the 2048-bit group"
       },
       {
         "file": "ecdh-p256-curve.js",
@@ -32,7 +34,11 @@
       },
       {
         "file": "dh-prime-supplied-not-generated.js",
-        "description": "createDiffieHellman(prime, encoding) \u2014 strength is not stated at the call site, so silence is correct"
+        "description": "createDiffieHellman(prime, encoding) — strength is not stated at the call site, so silence is correct"
+      },
+      {
+        "file": "rsa-2048-key-pair.js",
+        "description": "crypto.generateKeyPairSync('rsa', { modulusLength: 2048 }) — 2048-bit RSA modulus"
       }
     ]
   }
