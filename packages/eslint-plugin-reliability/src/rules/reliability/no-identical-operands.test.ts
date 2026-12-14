@@ -20,6 +20,24 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-identical-operands', noIdenticalOperands, {
   valid: [
     {
+      name: 'an abort check repeated across an await',
+      code: `async function f(signal) { if (!signal.aborted && (await step()) && !signal.aborted) {} }`,
+    },
+    {
+      name: 'a check repeated across a yield',
+      code: `function* g(s) { if (s.stop || (yield 1) || s.stop) {} }`,
+    },
+    { name: 'x & x coerces to int32', code: `const i = x & x;` },
+    { name: 'x | x coerces to int32', code: `const i = x | x;` },
+    {
+      name: 'a variable re-read after a call that can change it',
+      code: `if (n && post() && n) {}`,
+    },
+    {
+      name: 'a variable re-read after an assignment in the chain',
+      code: `if (n || (n = load()) || n) {}`,
+    },
+    {
       name: 'a call nested inside a member',
       code: 'if (a[f()] === a[f()]) {}',
     },

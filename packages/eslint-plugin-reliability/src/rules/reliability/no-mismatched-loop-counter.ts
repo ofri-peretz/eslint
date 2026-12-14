@@ -11,7 +11,7 @@
  * loops share a shape.
  *
  * Reported: a `for` with a test and an update where the update changes names,
- * none of which the test mentions. A name is the variable (`i`), the object a
+ * none of which the test mentions, and the body does not change a tested name either. A name is the variable (`i`), the object a
  * member chain starts at (`x` in `x.y.z`), or `this.p`. Calls count on both
  * sides by what they touch: `x.update()` changes `x`; a bare `update()` changes
  * nothing known. Not reported: no test, no update, an update that touches at
@@ -99,6 +99,20 @@ function collectTarget(node: TSESTree.Node | null, out: Set<string>): void {
   }
 }
 
+function collectBodyUpdates(
+  node: TSESTree.Node,
+  keys: TSESLint.SourceCode['visitorKeys'],
+  out: Set<string>,
+): void {
+  collectUpdated(node, out);
+  for (const k of keys[node.type] ?? []) {
+    const child = (node as unknown as Record<string, unknown>)[k];
+    for (const c of Array.isArray(child) ? child : [child])
+      if (c && typeof (c as TSESTree.Node).type === 'string')
+        collectBodyUpdates(c as TSESTree.Node, keys, out);
+  }
+}
+
 function collectUpdated(node: TSESTree.Node, out: Set<string>): void {
   switch (node.type) {
     case AST_NODE_TYPES.SequenceExpression:
@@ -155,6 +169,14 @@ export const noMismatchedLoopCounter = createRule<RuleOptions, MessageIds>({
         collectUpdated(node.update, updated);
         if (tested.size === 0 || updated.size === 0) return;
         for (const name of updated) if (tested.has(name)) return;
+        // The loop steps its counter in the body instead (`i += 2`).
+        const bodyUpdated = new Set<string>();
+        collectBodyUpdates(
+          node.body,
+          context.sourceCode.visitorKeys,
+          bodyUpdated,
+        );
+        for (const name of bodyUpdated) if (tested.has(name)) return;
         context.report({
           node: node.update,
           messageId: 'mismatchedLoopCounter',

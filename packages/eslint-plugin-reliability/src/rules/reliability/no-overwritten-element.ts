@@ -14,7 +14,8 @@
  * Reported: two adjacent statements that write the same target, where the
  * target is a plain path (`a.b[0]`, `this.x[key]`) and the second value does
  * not read the object it writes to.
- * Not reported: writes with other statements between them, targets whose path
+ * Not reported: a write straight onto `this` (`this.x = a; this.x = b`, a
+ * setter may react), writes with other statements between them, targets whose path
  * holds a call or an update (`a[i++]`, `next().x`), and `a[i] = a[i] + 1`.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
@@ -138,6 +139,9 @@ export const noOverwrittenElement = createRule<RuleOptions, MessageIds>({
         expr.operator === '=' &&
         expr.left.type === AST_NODE_TYPES.MemberExpression
       ) {
+        // `this.x = a; this.x = b`: a setter or proxy may react to each write.
+        if (expr.left.object.type === AST_NODE_TYPES.ThisExpression)
+          return null;
         const root = plainRoot(expr.left);
         return root
           ? { target: text([expr.left]), root, value: [expr.right] }

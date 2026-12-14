@@ -14,13 +14,17 @@
  *
  * Reported:
  * - a binary `==`, `===`, `!=`, `!==`, `<`, `<=`, `>`, `>=`, `-`, `/`, `%`,
- *   `^`, `&`, `|`, `instanceof` or `in` with token-identical operands;
+ *   `^`, `instanceof` or `in` with token-identical operands;
  * - an operand of a `&&`, `||` or `??` chain that repeats an earlier operand
  *   of the same chain.
  *
  * Not reported:
  * - `+`, `*`, `**`, `<<`, `>>`, `>>>`: `x + x`, `x * x` and `1 << 1` are
  *   meaningful;
+ * - `&` and `|`: `x & x` and `x | x` coerce to int32;
+ * - a chain operand that repeats an earlier one when a call, assignment,
+ *   `await` or `yield` sits between them (`n && post() && n`): the value
+ *   can have changed;
  * - `x !== x` and `x != x` on a plain identifier, the NaN test;
  * - operands containing a call, `new`, `++`/`--`, an assignment, `await` or
  *   `yield`: two evaluations can differ (`Math.random() === Math.random()`).
@@ -49,8 +53,6 @@ const CHECKED = new Set([
   '/',
   '%',
   '^',
-  '&',
-  '|',
   'instanceof',
   'in',
 ]);
@@ -185,8 +187,13 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
         flatten(node, node.operator, operands);
         const seen = new Set<string>();
         for (const operand of operands) {
+          if (!isPure(operand)) {
+            // Evaluating it can change what the earlier operands read.
+            seen.clear();
+            continue;
+          }
           const text = key(operand);
-          if (seen.has(text) && isPure(operand)) {
+          if (seen.has(text)) {
             context.report({
               node: operand,
               messageId: 'duplicateOperand',

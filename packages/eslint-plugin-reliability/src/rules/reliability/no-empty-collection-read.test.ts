@@ -21,6 +21,26 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-empty-collection-read', noEmptyCollectionRead, {
   valid: [
     {
+      name: 'an exported collection is filled by other modules',
+      code: `export const registry = new Map(); export function find(k) { return registry.get(k); }`,
+    },
+    {
+      name: 'an exported array that is only read here',
+      code: `export const items = []; items.forEach(f);`,
+    },
+    {
+      name: 'a collection exported through a specifier',
+      code: `const items = []; items.forEach(f); export { items };`,
+    },
+    {
+      name: 'a collection exported as the default',
+      code: `const items = []; items.forEach(f); export default items;`,
+    },
+    {
+      name: 'a collection reachable from an exported object',
+      code: `const items = []; items.forEach(f); export const api = { items };`,
+    },
+    {
       name: 'a non-empty literal',
       code: `function f() { const a = [1, 2]; foo(a[2]); a.forEach(i => i); for (const _ of a) use(_); }`,
     },
