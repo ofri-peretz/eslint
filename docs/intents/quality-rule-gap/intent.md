@@ -166,3 +166,177 @@ style, framework or core in `scripts/quality-rule-gap.mts`. Next after 40: unico
   recommends them.
 - The 50 type-aware sonarjs rules: keep them excluded (default), or lift the
   type-awareness policy for a separate opt-in config?
+
+## Lane B sort (2026-12-14)
+
+Lane B is every remaining rule whose target plugin is `modernization`, `conventions`, `node-security`, `express-security` or `browser-security`. One line per rule: built, or skipped with the reason. A security plugin only takes rules that fit its own subject: `node-security` is Node core APIs, so AWS CDK, wallet and hardcoded-IP rules do not move in.
+
+Build order: security and conventions first, then modernization in PRs of 8-10.
+
+| Rule                                                | Decision | Target plugin / reason                                                                                                    |
+| --------------------------------------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------- |
+| `unicorn/no-document-cookie`                        | build    | browser-security                                                                                                          |
+| `unicorn/no-ineffective-csp-directives`             | build    | browser-security                                                                                                          |
+| `unicorn/no-invalid-integrity`                      | build    | browser-security                                                                                                          |
+| `unicorn/no-javascript-url`                         | build    | browser-security                                                                                                          |
+| `unicorn/require-css-escape`                        | build    | browser-security                                                                                                          |
+| `sonarjs/fixme-tag`                                 | build    | conventions                                                                                                               |
+| `sonarjs/future-reserved-words`                     | skip     | reserved words are a parser error on modern targets, nothing to catch                                                     |
+| `sonarjs/todo-tag`                                  | build    | conventions                                                                                                               |
+| `unicorn/custom-error-definition`                   | build    | conventions                                                                                                               |
+| `unicorn/import-style`                              | skip     | depends on per-project import config, no default that is not an opinion                                                   |
+| `unicorn/no-exports-in-scripts`                     | skip     | needs a script-vs-module decision per file, not decidable from the AST                                                    |
+| `unicorn/no-useless-re-export`                      | build    | conventions                                                                                                               |
+| `unicorn/prefer-export-from`                        | build    | conventions                                                                                                               |
+| `unicorn/require-module-attributes`                 | build    | conventions                                                                                                               |
+| `unicorn/require-module-specifiers`                 | build    | conventions                                                                                                               |
+| `sonarjs/file-uploads`                              | build    | express-security                                                                                                          |
+| `sonarjs/x-powered-by`                              | build    | express-security                                                                                                          |
+| `sonarjs/deprecation`                               | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `sonarjs/no-default-utility-imports`                | skip     | lodash migration needs the lodash method table and an import graph, low demand                                            |
+| `sonarjs/no-global-this`                            | build    | modernization                                                                                                             |
+| `sonarjs/no-internal-api-use`                       | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `sonarjs/prefer-native-lodash-alternative`          | skip     | lodash migration needs the lodash method table and an import graph, low demand                                            |
+| `sonarjs/prefer-promise-shorthand`                  | build    | modernization                                                                                                             |
+| `sonarjs/prefer-while`                              | build    | modernization                                                                                                             |
+| `unicorn/better-dom-traversing`                     | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/consistent-date-clone`                     | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/consistent-empty-array-spread`             | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/consistent-json-file-read`                 | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/consistent-optional-chaining`              | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/new-for-builtins`                          | build    | modernization                                                                                                             |
+| `unicorn/no-array-from-fill`                        | build    | modernization                                                                                                             |
+| `unicorn/no-array-front-mutation`                   | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/no-array-reverse`                          | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/no-array-sort`                             | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/no-array-sort-for-min-max`                 | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/no-array-splice`                           | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/no-collection-bracket-access`              | build    | modernization                                                                                                             |
+| `unicorn/no-for-loop`                               | build    | modernization                                                                                                             |
+| `unicorn/no-instanceof-builtins`                    | build    | modernization                                                                                                             |
+| `unicorn/no-magic-array-flat-depth`                 | build    | modernization                                                                                                             |
+| `unicorn/no-new-array`                              | build    | modernization                                                                                                             |
+| `unicorn/prefer-abort-signal-any`                   | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-abort-signal-timeout`               | build    | modernization                                                                                                             |
+| `unicorn/prefer-add-event-listener`                 | build    | modernization                                                                                                             |
+| `unicorn/prefer-add-event-listener-options`         | build    | modernization                                                                                                             |
+| `unicorn/prefer-aggregate-error`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-find`                         | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-flat`                         | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-flat-map`                     | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-from-async`                   | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-array-from-map`                     | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-from-range`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-index-of`                     | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-iterable-methods`             | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/prefer-array-last-methods`                 | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/prefer-array-slice`                        | build    | modernization                                                                                                             |
+| `unicorn/prefer-array-some`                         | build    | modernization                                                                                                             |
+| `unicorn/prefer-await`                              | build    | modernization                                                                                                             |
+| `unicorn/prefer-bigint-literals`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-blob-reading-methods`               | build    | modernization                                                                                                             |
+| `unicorn/prefer-classlist-toggle`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-date-now`                           | build    | modernization                                                                                                             |
+| `unicorn/prefer-default-parameters`                 | build    | modernization                                                                                                             |
+| `unicorn/prefer-direct-iteration`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-dispose`                            | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-dom-node-append`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-dom-node-html-methods`              | build    | modernization                                                                                                             |
+| `unicorn/prefer-dom-node-remove`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-dom-node-replace-children`          | build    | modernization                                                                                                             |
+| `unicorn/prefer-error-is-error`                     | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-escaped-irregular-whitespace`       | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/prefer-flat-math-min-max`                  | build    | modernization                                                                                                             |
+| `unicorn/prefer-get-or-insert-computed`             | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-global-number-constants`            | build    | modernization                                                                                                             |
+| `unicorn/prefer-global-this`                        | build    | modernization                                                                                                             |
+| `unicorn/prefer-group-by`                           | build    | modernization                                                                                                             |
+| `unicorn/prefer-has-check`                          | build    | modernization                                                                                                             |
+| `unicorn/prefer-import-meta-properties`             | build    | modernization                                                                                                             |
+| `unicorn/prefer-includes`                           | build    | modernization                                                                                                             |
+| `unicorn/prefer-includes-over-repeated-comparisons` | build    | modernization                                                                                                             |
+| `unicorn/prefer-iterable-in-constructor`            | build    | modernization                                                                                                             |
+| `unicorn/prefer-iterator-concat`                    | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-iterator-helpers`                   | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-iterator-to-array`                  | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-iterator-to-array-at-end`           | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-iterator-zip`                       | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-json-import`                        | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/prefer-keyboard-event-key`                 | build    | modernization                                                                                                             |
+| `unicorn/prefer-location-assign`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-map-from-entries`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-math-abs`                           | build    | modernization                                                                                                             |
+| `unicorn/prefer-math-constants`                     | build    | modernization                                                                                                             |
+| `unicorn/prefer-math-min-max`                       | build    | modernization                                                                                                             |
+| `unicorn/prefer-math-trunc`                         | build    | modernization                                                                                                             |
+| `unicorn/prefer-modern-dom-apis`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-modern-math-apis`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-module`                             | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/prefer-native-coercion-functions`          | build    | modernization                                                                                                             |
+| `unicorn/prefer-negative-index`                     | build    | modernization                                                                                                             |
+| `unicorn/prefer-number-coercion`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-number-is-safe-integer`             | build    | modernization                                                                                                             |
+| `unicorn/prefer-number-properties`                  | build    | modernization                                                                                                             |
+| `unicorn/prefer-object-define-properties`           | build    | modernization                                                                                                             |
+| `unicorn/prefer-object-destructuring-defaults`      | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/prefer-object-from-entries`                | build    | modernization                                                                                                             |
+| `unicorn/prefer-object-iterable-methods`            | build    | modernization                                                                                                             |
+| `unicorn/prefer-observer-apis`                      | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-options-parameter`                  | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/prefer-path2d`                             | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-private-class-fields`               | build    | modernization                                                                                                             |
+| `unicorn/prefer-promise-static-methods`             | build    | modernization                                                                                                             |
+| `unicorn/prefer-promise-try`                        | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-promise-with-resolvers`             | build    | modernization                                                                                                             |
+| `unicorn/prefer-prototype-methods`                  | build    | modernization                                                                                                             |
+| `unicorn/prefer-query-selector`                     | build    | modernization                                                                                                             |
+| `unicorn/prefer-queue-microtask`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-reflect-apply`                      | build    | modernization                                                                                                             |
+| `unicorn/prefer-regexp-escape`                      | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-regexp-exec`                        | build    | modernization                                                                                                             |
+| `unicorn/prefer-regexp-test`                        | build    | modernization                                                                                                             |
+| `unicorn/prefer-response-static-json`               | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-scoped-selector`                    | skip     | pure style or a project-wide immutability policy, not a modernization (ESLint core or prettier owns the opinion)          |
+| `unicorn/prefer-set-has`                            | build    | modernization                                                                                                             |
+| `unicorn/prefer-set-methods`                        | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-set-size`                           | build    | modernization                                                                                                             |
+| `unicorn/prefer-simple-sort-comparator`             | build    | modernization                                                                                                             |
+| `unicorn/prefer-single-array-predicate`             | build    | modernization                                                                                                             |
+| `unicorn/prefer-single-call`                        | skip     | needs type information (deprecation tags, private API surface)                                                            |
+| `unicorn/prefer-single-replace`                     | build    | modernization                                                                                                             |
+| `unicorn/prefer-split-limit`                        | build    | modernization                                                                                                             |
+| `unicorn/prefer-spread`                             | build    | modernization                                                                                                             |
+| `unicorn/prefer-string-match-all`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-string-pad-start-end`               | build    | modernization                                                                                                             |
+| `unicorn/prefer-string-repeat`                      | build    | modernization                                                                                                             |
+| `unicorn/prefer-string-replace-all`                 | build    | modernization                                                                                                             |
+| `unicorn/prefer-string-slice`                       | build    | modernization                                                                                                             |
+| `unicorn/prefer-string-starts-ends-with`            | build    | modernization                                                                                                             |
+| `unicorn/prefer-string-trim-start-end`              | build    | modernization                                                                                                             |
+| `unicorn/prefer-structured-clone`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-temporal`                           | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-temporal-conversion`                | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-toggle-attribute`                   | build    | modernization                                                                                                             |
+| `unicorn/prefer-top-level-await`                    | build    | modernization                                                                                                             |
+| `unicorn/prefer-type-error`                         | build    | modernization                                                                                                             |
+| `unicorn/prefer-uint8array-base64`                  | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-uint8array-hex`                     | skip     | targets runtimes too new to matter (ES2025+, Temporal, Iterator helpers, Uint8Array base64, explicit resource management) |
+| `unicorn/prefer-url-can-parse`                      | build    | modernization                                                                                                             |
+| `unicorn/prefer-url-href`                           | build    | modernization                                                                                                             |
+| `unicorn/prefer-url-search-parameters`              | build    | modernization                                                                                                             |
+| `unicorn/prefer-while-loop-condition`               | build    | modernization                                                                                                             |
+| `unicorn/throw-new-error`                           | build    | modernization                                                                                                             |
+| `sonarjs/aws-iam-all-privileges`                    | skip     | AWS CDK IAM policy shape, not a Node core API: does not belong in node-security                                           |
+| `sonarjs/aws-iam-all-resources-accessible`          | skip     | AWS CDK IAM policy shape, not a Node core API: does not belong in node-security                                           |
+| `sonarjs/aws-iam-privilege-escalation`              | skip     | AWS CDK IAM policy shape, not a Node core API: does not belong in node-security                                           |
+| `sonarjs/aws-iam-public-access`                     | skip     | AWS CDK IAM policy shape, not a Node core API: does not belong in node-security                                           |
+| `sonarjs/file-permissions`                          | build    | node-security                                                                                                             |
+| `sonarjs/no-hardcoded-ip`                           | skip     | hardcoded IPs are a secrets or config concern, not Node core: belongs to secure-coding                                    |
+| `sonarjs/no-os-command-from-path`                   | build    | node-security                                                                                                             |
+| `sonarjs/no-weak-keys`                              | build    | node-security                                                                                                             |
+| `sonarjs/pseudo-random`                             | skip     | already covered by no-math-random-crypto and no-cryptojs-weak-random                                                      |
+| `sonarjs/publicly-writable-directories`             | build    | node-security                                                                                                             |
+| `sonarjs/review-blockchain-mnemonic`                | skip     | crypto-wallet secrets, not Node core: belongs to secure-coding                                                            |
+| `sonarjs/unverified-hostname`                       | build    | node-security                                                                                                             |
+| `sonarjs/weak-ssl`                                  | build    | node-security                                                                                                             |
+| `unicorn/no-unsafe-buffer-conversion`               | build    | node-security                                                                                                             |
