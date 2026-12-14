@@ -38,7 +38,11 @@ new Promise((resolve) => resolve(value));
 Promise.resolve(value);
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - Executors that do other work, take extra arguments, spread, or are async.
 - Arguments that read the executor's own parameters.

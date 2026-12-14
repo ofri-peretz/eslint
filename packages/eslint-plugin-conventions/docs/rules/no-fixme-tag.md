@@ -38,7 +38,11 @@ This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package
 // Rounds half up; see docs/rounding.md
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - `eslint-disable` and `eslint-enable` directives.
 - Words that merely contain `fixme`.

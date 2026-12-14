@@ -39,7 +39,11 @@ export { a };
 export { a } from 'x';
 ```
 
-## What is not reported
+## Options
+
+- `checkUsedVariables` (boolean, default `true`): also report an import that the module uses elsewhere, not only one that is only re-exported.
+
+## Known False Negatives
 
 - Bindings declared locally.
 - Type-only imports.

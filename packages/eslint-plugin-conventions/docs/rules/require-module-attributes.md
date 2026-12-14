@@ -38,7 +38,11 @@ import data from './data.json' with {};
 import data from './data.json' with { type: 'json' };
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - Statements with no `with` clause.
 - `import(x)` and `import(x, {})`.

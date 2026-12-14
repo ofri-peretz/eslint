@@ -38,7 +38,11 @@ this.config = load();
 globalThis.config = load();
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - `this` inside functions, class members, static blocks and class field initialisers.
 - Arrow functions inside those.

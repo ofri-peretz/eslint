@@ -39,7 +39,11 @@ export { fetchUser } from './api';
 export * from './api';
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - `default`, which `export *` never forwards.
 - Renamed specifiers (`export { a as b } from 'x'`).

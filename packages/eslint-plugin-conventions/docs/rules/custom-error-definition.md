@@ -40,7 +40,11 @@ class FailureError extends Error {
 }
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - Classes that do not extend a `*Error` identifier.
 - Computed `name` values.

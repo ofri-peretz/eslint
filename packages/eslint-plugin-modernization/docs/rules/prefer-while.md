@@ -42,7 +42,11 @@ while (running) {
 }
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - Loops with an initialiser or an update.
 - `for (;;)`, which has no test.

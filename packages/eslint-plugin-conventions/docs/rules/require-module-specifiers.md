@@ -40,7 +40,11 @@ import 'x';
 import { a } from 'x';
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - `import 'x'`, the side-effect import.
 - A bare `export {}`, which marks a file as a module.

@@ -38,7 +38,11 @@ This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package
 // SHOP-412 TODO: handle the empty cart
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 - A comment naming a ticket key (`PROJ-123`) on the same line.
 - `eslint-disable` and `eslint-enable` directives.

@@ -338,6 +338,12 @@ const REGISTERED: RegistryEntry[] = [
 
   // --- The spelling IS the specification. Not a heuristic. ---
   {
+    file: 'eslint-plugin-conventions/src/rules/conventions/custom-error-definition.ts',
+    direction: 'report',
+    reason:
+      'The rule enforces a SPELLING convention (an `Error`-suffixed class name), so the identifier text is the specification. The base-class test only decides whether a class is an error subclass; it never withholds a finding on a spelling alone.',
+  },
+  {
     file: 'eslint-plugin-import-next/src/utils/order-upstream.ts',
     direction: 'report',
     reason:
