@@ -14,17 +14,23 @@ const END = { EndLow: '0', EndHigh: '10', EndVar: 'end' };
 
 module.exports = {
   rule: 'no-equality-loop-exit',
-  domain: 5 * 5 * 3 * 3 * 2 * 2,
+  domain: 5 * 5 * 3 * 3 * 2 * 2 * 2,
   traces: 20000,
-  key: keyOf('op', 'stepKind', 'start', 'end', 'use', 'tested'),
+  key: keyOf('op', 'stepKind', 'start', 'end', 'use', 'tested', 'side'),
   code: (s) => {
-    const left = tag(s.tested) === 'Counter' ? 'i' : 'j';
+    const counter = tag(s.tested) === 'Counter' ? 'i' : 'j';
+    const op = OP[tag(s.op)];
+    const end = END[tag(s.end)];
+    const cmp =
+      tag(s.side) === 'CounterLeft'
+        ? `${counter} ${op} ${end}`
+        : `${end} ${op} ${counter}`;
     return [
       'declare const start: number, end: number;',
       'declare function use(x: number): void;',
       'export function f() {',
       '  const j = 0;',
-      `  for (let i = ${START[tag(s.start)]}; ${left} ${OP[tag(s.op)]} ${END[tag(s.end)]}; ${STEP[tag(s.stepKind)]}) {`,
+      `  for (let i = ${START[tag(s.start)]}; ${cmp}; ${STEP[tag(s.stepKind)]}) {`,
       `    use(${tag(s.use) === 'Touched' ? 'i' : 'j'});`,
       '  }',
       '}',
