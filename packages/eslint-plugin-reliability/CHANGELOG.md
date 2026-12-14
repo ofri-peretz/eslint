@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.9.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-unclosed-spawn-log-fd` reports a log fd from `fs.openSync` handed to a child in `stdio` and never closed in the parent (CWE-775). Seen in Chorus-AIDLC/Chorus#658 and alchaincyf/huashu-chrome#24. Not in `recommended` until a corpus run measures its precision.
+
 ## 5.8.0
 
 ### Minor Changes
