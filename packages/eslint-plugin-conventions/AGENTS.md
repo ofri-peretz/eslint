@@ -29,12 +29,12 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 8     | 3      | 5        |
+| `recommended` | 12    | 3      | 9        |
 | `guidance`    | 5     | 0      | 5        |
 
 ### `recommended`
 
-8 rules:
+12 rules:
 
 - `no-commented-code` (warn): Detects commented-out code blocks.
 - `expiring-todo-comments` (warn): Add expiration conditions to TODO comments to prevent forgotten tasks.
@@ -44,6 +44,10 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `analytics-event-naming` (error): Analytics event names (track/capture) must follow ANALYTICS_PHILOSOPHY.md principle 4: lowercase snake_case, category:object_action, fixed verb list.
 - `no-blanket-eslint-disable` (warn): Disallow eslint-disable comments that name no rule.
 - `no-empty-file` (warn): Disallow source files that contain no code.
+- `no-useless-re-export` (warn): Disallow `export { a } from "x"` in a file that already has `export * from "x"`.
+- `require-module-specifiers` (warn): Disallow `import {} from "x"` and `export {} from "x"`.
+- `require-module-attributes` (warn): Disallow an empty import attributes clause (`with {}`).
+- `custom-error-definition` (warn): Enforce the shape of a custom Error subclass: name, `name` property, `super()`.
 
 ### `guidance`
 
@@ -70,7 +74,7 @@ export default [{ plugins: { markdown } }, conventions.configs.guidance];
 
 ### Rules in no preset
 
-Enable these by name (`'conventions/<rule>': 'error'`); README.md describes each: `prefer-code-point`, `prefer-dom-node-text-content`, `no-console-spaces`, `prefer-dependency-version-strategy`, `filename-case`, `consistent-existence-index-check`, `no-json-schema-tags`, `require-data-testid`, `no-magic-numbers`.
+Enable these by name (`'conventions/<rule>': 'error'`); README.md describes each: `prefer-code-point`, `prefer-dom-node-text-content`, `no-console-spaces`, `prefer-dependency-version-strategy`, `filename-case`, `consistent-existence-index-check`, `no-json-schema-tags`, `require-data-testid`, `no-magic-numbers`, `prefer-export-from`, `no-todo-tag`, `no-fixme-tag`.
 
 ## More
 

@@ -66,7 +66,7 @@ const target = new EventTarget();
 
 ## Covered natively by oxlint
 
-oxlint already ships 3 of these 4 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
+oxlint already ships 3 of these 7 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
 
 | This plugin                         | oxlint built-in               |
 | :---------------------------------- | :---------------------------- |
@@ -74,7 +74,7 @@ oxlint already ships 3 of these 4 rules as built-ins. Enable the built-in instea
 | `modernization/prefer-at`           | `unicorn/prefer-at`           |
 | `modernization/prefer-event-target` | `unicorn/prefer-event-target` |
 
-What this package adds to oxlint is the other 1: every rule in the table below that is not listed here.
+What this package adds to oxlint is the other 4: every rule in the table below that is not listed here.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -104,7 +104,7 @@ export default defineConfig({
   lint: {
     jsPlugins: ['oxlint-plugin-modernization'],
     rules: {
-      'modernization/prefer-template-literal': 'error',
+      'modernization/no-global-this': 'error',
     },
   },
 });
@@ -116,7 +116,7 @@ export default defineConfig({
 {
   "jsPlugins": ["oxlint-plugin-modernization"],
   "rules": {
-    "modernization/prefer-template-literal": "error"
+    "modernization/no-global-this": "error"
   }
 }
 ```
@@ -150,12 +150,15 @@ Install [`eslint-plugin-modernization`](https://www.npmjs.com/package/eslint-plu
 |  🟡  | **Type-aware (refining)**: pure-AST primary path; types refine precision. |
 |  🟠  | **Type-aware (graceful)**: requires TS program; silent without it.        |
 
-| Rule                                                                                                                                                                                                     | CWE | OWASP | CVSS | Description                                                                                                 | 🧠  | 💼  | ⚠️  | 🔧  | 💡  | 🚫  |
-| :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-: | :---: | :--: | :---------------------------------------------------------------------------------------------------------- | :-: | :-: | :-: | :-: | :-: | :-: |
-| [no-instanceof-array](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/no-instanceof-array?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)         |     |       |      | Prefer Array.isArray() over instanceof Array for reliable type checking across different JavaScript realms… | 🟢  | 💼  |     |     | 💡  |     |
-| [prefer-at](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-at?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                             |     |       |      | Prefer using Array.at() for accessing elements, especially with negative indices                            | 🟢  |     | ⚠️  |     | 💡  |     |
-| [prefer-event-target](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-event-target?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)         |     |       |      | Prefer EventTarget over EventEmitter for isomorphic code                                                    | 🟢  |     | ⚠️  |     | 💡  |     |
-| [prefer-template-literal](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-template-literal?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization) |     |       |      | Prefer template literals over string concatenation with runtime values                                      | 🟢  |     | ⚠️  |     |     |     |
+| Rule                                                                                                                                                                                                       | CWE | OWASP | CVSS | Description                                                                                                 | 🧠  | 💼  | ⚠️  | 🔧  | 💡  | 🚫  |
+| :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :-: | :---: | :--: | :---------------------------------------------------------------------------------------------------------- | :-: | :-: | :-: | :-: | :-: | :-: |
+| [no-global-this](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/no-global-this?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                     |     |       |      | Disallow `this` at the top level of a module or script.                                                     | 🟢  |     | ⚠️  |     |     |     |
+| [no-instanceof-array](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/no-instanceof-array?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)           |     |       |      | Prefer Array.isArray() over instanceof Array for reliable type checking across different JavaScript realms… | 🟢  | 💼  |     |     | 💡  |     |
+| [prefer-at](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-at?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                               |     |       |      | Prefer using Array.at() for accessing elements, especially with negative indices                            | 🟢  |     | ⚠️  |     | 💡  |     |
+| [prefer-event-target](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-event-target?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)           |     |       |      | Prefer EventTarget over EventEmitter for isomorphic code                                                    | 🟢  |     | ⚠️  |     | 💡  |     |
+| [prefer-promise-shorthand](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-promise-shorthand?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization) |     |       |      | Prefer `Promise.resolve()` / `Promise.reject()` over a `new Promise` that only settles once.                | 🟢  |     | ⚠️  | 🔧  |     |     |
+| [prefer-template-literal](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-template-literal?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)   |     |       |      | Prefer template literals over string concatenation with runtime values                                      | 🟢  |     | ⚠️  |     |     |     |
+| [prefer-while](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-while?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                         |     |       |      | Prefer `while` over a `for` loop that has only a test.                                                      | 🟢  |     | ⚠️  | 🔧  |     |     |
 
 <!-- AUTO-GENERATED:ECOSYSTEM_TABLE:START - Do not edit manually -->
 

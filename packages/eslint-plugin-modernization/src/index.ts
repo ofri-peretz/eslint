@@ -8,17 +8,26 @@ import { noInstanceofArray } from './rules/no-instanceof-array';
 import { preferAt } from './rules/prefer-at';
 import { preferEventTarget } from './rules/prefer-event-target';
 import { preferTemplateLiteral } from './rules/prefer-template-literal';
+import { noGlobalThis } from './rules/no-global-this';
+import { preferPromiseShorthand } from './rules/prefer-promise-shorthand';
+import { preferWhile } from './rules/prefer-while';
 
 import { TSESLint, withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 
 /**
  * Collection of all code modernization and ESNext migration ESLint rules
  */
-export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[]>> = {
+export const rules: Record<
+  string,
+  TSESLint.RuleModule<string, readonly unknown[]>
+> = {
   'no-instanceof-array': noInstanceofArray,
   'prefer-at': preferAt,
   'prefer-event-target': preferEventTarget,
   'prefer-template-literal': preferTemplateLiteral,
+  'no-global-this': noGlobalThis,
+  'prefer-promise-shorthand': preferPromiseShorthand,
+  'prefer-while': preferWhile,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -30,7 +39,6 @@ export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[
  * mutates in place and returns the same object, so this is equivalent.
  */
 withCanonicalDocsUrls('plugin-modernization', rules);
-
 
 /**
  * ESLint Plugin object
@@ -51,22 +59,28 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   'modernization/prefer-at': 'warn',
   'modernization/prefer-event-target': 'warn',
   'modernization/prefer-template-literal': 'warn',
+  'modernization/no-global-this': 'warn',
+  'modernization/prefer-promise-shorthand': 'warn',
+  'modernization/prefer-while': 'warn',
 };
 
 export const configs: Record<string, TSESLint.FlatConfig.Config> = {
   recommended: {
     plugins: {
-      'modernization': plugin,
+      modernization: plugin,
     },
     rules: recommendedRules,
   } satisfies TSESLint.FlatConfig.Config,
-  
+
   strict: {
     plugins: {
-      'modernization': plugin,
+      modernization: plugin,
     },
     rules: Object.fromEntries(
-      Object.keys(rules).map(ruleName => [`modernization/${ruleName}`, 'error'])
+      Object.keys(rules).map((ruleName) => [
+        `modernization/${ruleName}`,
+        'error',
+      ]),
     ),
   } satisfies TSESLint.FlatConfig.Config,
 };

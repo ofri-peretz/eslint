@@ -7347,6 +7347,246 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0272",
+      "added": "2026-12-14",
+      "title": "A named re-export that `export *` already covers",
+      "rationale": "`export * from './api'` forwards every named export, so `export { fetchUser } from './api'` beside it adds a line and nothing else. unicorn/no-useless-re-export catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export * from './api';\nexport { fetchUser } from './api';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-useless-re-export",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-useless-re-export.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0273",
+      "added": "2026-12-14",
+      "title": "An import or export statement with an empty specifier list",
+      "rationale": "`import {} from 'x'` imports nothing yet still loads the module; it reads like a typo for a side-effect import. unicorn/require-module-specifiers catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import {} from './setup';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/require-module-specifiers",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/require-module-specifiers.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0274",
+      "added": "2026-12-14",
+      "title": "An import attributes clause with no attributes",
+      "rationale": "`import data from './data.json' with {}` asks for attributes and supplies none, so the runtime still rejects the JSON import. unicorn/require-module-attributes catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import data from './data.json' with {};\nexport default data;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/require-module-attributes",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/require-module-attributes.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0275",
+      "added": "2026-12-14",
+      "title": "A binding imported only to be exported",
+      "rationale": "`import { a } from 'x'; export { a };` creates a local binding nobody reads. unicorn/prefer-export-from catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { fetchUser } from './api';\nexport { fetchUser };\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/prefer-export-from",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/prefer-export-from.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0276",
+      "added": "2026-12-14",
+      "title": "A TODO comment with no ticket",
+      "rationale": "A `TODO` that names no ticket is never scheduled and outlives its author. sonarjs/todo-tag catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "// TODO: handle the empty cart\nexport const total = (items) => items.length;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-todo-tag",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-todo-tag.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0277",
+      "added": "2026-12-14",
+      "title": "A FIXME comment left in the source",
+      "rationale": "A `FIXME` marks code its author knew was wrong and shipped anyway. sonarjs/fixme-tag catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "// FIXME: rounds the wrong way\nexport const half = (n) => n / 2;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-fixme-tag",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-fixme-tag.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0278",
+      "added": "2026-12-14",
+      "title": "An Error subclass with no name",
+      "rationale": "A class extending `Error` that never sets `name` logs as plain `Error`, so a handler cannot tell it apart. unicorn/custom-error-definition catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export class PaymentError extends Error {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/custom-error-definition",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/custom-error-definition.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0279",
+      "added": "2026-12-14",
+      "title": "A for loop that has only a test",
+      "rationale": "`for (; running;) {}` is a `while` written with extra semicolons. sonarjs/prefer-while catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (; queue.length > 0;) {\n  queue.pop();\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-while",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-while.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0280",
+      "added": "2026-12-14",
+      "title": "A Promise constructor that only resolves",
+      "rationale": "`new Promise((resolve) => resolve(value))` is `Promise.resolve(value)`. sonarjs/prefer-promise-shorthand catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const ready = (value) => new Promise((resolve) => resolve(value));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-promise-shorthand",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-promise-shorthand.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0281",
+      "added": "2026-12-14",
+      "title": "`this` at the top level of a module",
+      "rationale": "A top-level `this` is `undefined` in a module and the global object in a script, so the same line means two things. sonarjs/no-global-this catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "this.config = { debug: true };\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/no-global-this",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/no-global-this.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

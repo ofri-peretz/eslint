@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-14",
   "totalPlugins": 33,
-  "totalRules": 583,
-  "oxlintCompatible": 583,
+  "totalRules": 593,
+  "oxlintCompatible": 593,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -358,7 +358,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 22,
+      "ruleCount": 29,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -368,6 +368,12 @@
         },
         {
           "name": "conventions/consistent-existence-index-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/custom-error-definition",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -409,6 +415,12 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-fixme-tag",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-json-schema-tags",
           "portability": "compatible",
           "blockers": [],
@@ -422,6 +434,18 @@
         },
         {
           "name": "conventions/no-raw-cross-property-href",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-todo-tag",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-useless-re-export",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -445,7 +469,25 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/prefer-export-from",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/require-data-testid",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/require-module-attributes",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/require-module-specifiers",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1621,8 +1663,14 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 4,
+      "ruleCount": 7,
       "rules": [
+        {
+          "name": "no-global-this",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
         {
           "name": "no-instanceof-array",
           "portability": "compatible",
@@ -1642,7 +1690,19 @@
           "isTypeAware": false
         },
         {
+          "name": "prefer-promise-shorthand",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-template-literal",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-while",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

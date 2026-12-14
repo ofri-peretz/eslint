@@ -3,9 +3,12 @@
   "icon": "BookOpen",
   "defaultOpen": false,
   "pages": [
+    "no-global-this",
     "no-instanceof-array",
     "prefer-at",
     "prefer-event-target",
-    "prefer-template-literal"
+    "prefer-promise-shorthand",
+    "prefer-template-literal",
+    "prefer-while"
   ]
 }
