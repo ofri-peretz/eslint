@@ -6915,6 +6915,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0249",
+      "added": "2026-12-14",
+      "title": "A loop body resets its own counter",
+      "rationale": "`i = 0` inside `for (let i = 0; i < n; i++)` restarts the loop; when the reset is reachable every pass the loop never ends. sonarjs/updated-loop-counter catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function retry(n: number, ok: (i: number) => boolean) {\n  for (let i = 0; i < n; i++) {\n    if (!ok(i)) i = 0;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-loop-counter-reassignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-loop-counter-reassignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0250",
+      "added": "2026-12-14",
+      "title": "A loop exits only on an exact counter value",
+      "rationale": "`for (let i = 0; i != 10; i += 3)` steps over 10 and never stops. sonarjs/no-equals-in-for-termination catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function walk(visit: (i: number) => void) {\n  for (let i = 0; i != 10; i += 3) visit(i);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-equality-loop-exit",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-equality-loop-exit.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0251",
+      "added": "2026-12-14",
+      "title": "A sort comparator returns a boolean",
+      "rationale": "`items.sort((a, b) => a > b)` returns true/false, which `sort` reads as 1/0, never -1: the order is engine-dependent and usually wrong. unicorn/no-boolean-sort-comparator catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const sorted = (items: number[]) => items.sort((a, b) => a > b);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-boolean-sort-comparator",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-boolean-sort-comparator.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0252",
+      "added": "2026-12-14",
+      "title": "`fill` puts one object in every slot",
+      "rationale": "`Array(3).fill({})` stores the same object three times; writing to one slot changes all of them. unicorn/no-array-fill-with-reference-type catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const rows = Array(3).fill({ count: 0 });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-shared-fill-reference",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-shared-fill-reference.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0253",
+      "added": "2026-12-14",
+      "title": "A Set literal lists the same value twice",
+      "rationale": "`new Set([1, 2, 1])` drops the second 1; the duplicate is usually a typo for another value. unicorn/no-duplicate-set-values catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const ports = new Set([80, 443, 80]);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-duplicate-set-entry",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-duplicate-set-entry.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

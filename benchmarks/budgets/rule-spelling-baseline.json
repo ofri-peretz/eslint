@@ -120,6 +120,7 @@
     "packages/eslint-plugin-reliability/src/rules/error-handling/no-unhandled-promise.ts::dotted-property-only::const methodName = parent.property.name;",
     "packages/eslint-plugin-reliability/src/rules/error-handling/no-unhandled-promise.ts::dotted-property-only::const methodName = parent.property.name;",
     "packages/eslint-plugin-reliability/src/rules/reliability/no-await-in-loop.ts::dotted-property-only::loopCtx.operations.push(currentNode.callee.property.name);",
+    "packages/eslint-plugin-reliability/src/rules/reliability/no-equality-loop-exit.ts::string-literal-only::n?.type === AST_NODE_TYPES.Literal && typeof n.value === 'number'",
     "packages/eslint-plugin-secure-coding/src/rules/detect-object-injection/index.ts::dotted-property-only::!ELEMENT_FIRST_ITERATORS.has(call.callee.property.name)",
     "packages/eslint-plugin-secure-coding/src/rules/detect-object-injection/index.ts::dotted-property-only::const propertyName = left.property.name;",
     "packages/eslint-plugin-secure-coding/src/rules/detect-object-injection/index.ts::dotted-property-only::n.left.property.name === keyName",

@@ -41,6 +41,11 @@ import { noNegatedEqualityOperand } from './rules/reliability/no-negated-equalit
 import { noRepeatedCompoundTarget } from './rules/reliability/no-repeated-compound-target';
 import { noAlwaysZeroArithmetic } from './rules/reliability/no-always-zero-arithmetic';
 import { noImpossibleLengthComparison } from './rules/reliability/no-impossible-length-comparison';
+import { noLoopCounterReassignment } from './rules/reliability/no-loop-counter-reassignment';
+import { noEqualityLoopExit } from './rules/reliability/no-equality-loop-exit';
+import { noBooleanSortComparator } from './rules/reliability/no-boolean-sort-comparator';
+import { noSharedFillReference } from './rules/reliability/no-shared-fill-reference';
+import { noDuplicateSetEntry } from './rules/reliability/no-duplicate-set-entry';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -74,6 +79,11 @@ export const rules = {
   'no-repeated-compound-target': noRepeatedCompoundTarget,
   'no-always-zero-arithmetic': noAlwaysZeroArithmetic,
   'no-impossible-length-comparison': noImpossibleLengthComparison,
+  'no-loop-counter-reassignment': noLoopCounterReassignment,
+  'no-equality-loop-exit': noEqualityLoopExit,
+  'no-boolean-sort-comparator': noBooleanSortComparator,
+  'no-shared-fill-reference': noSharedFillReference,
+  'no-duplicate-set-entry': noDuplicateSetEntry,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -108,6 +118,11 @@ export const rules = {
   'reliability/no-repeated-compound-target': noRepeatedCompoundTarget,
   'reliability/no-always-zero-arithmetic': noAlwaysZeroArithmetic,
   'reliability/no-impossible-length-comparison': noImpossibleLengthComparison,
+  'reliability/no-loop-counter-reassignment': noLoopCounterReassignment,
+  'reliability/no-equality-loop-exit': noEqualityLoopExit,
+  'reliability/no-boolean-sort-comparator': noBooleanSortComparator,
+  'reliability/no-shared-fill-reference': noSharedFillReference,
+  'reliability/no-duplicate-set-entry': noDuplicateSetEntry,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -158,6 +173,11 @@ export const configs = {
       'reliability/no-repeated-compound-target': 'warn',
       'reliability/no-always-zero-arithmetic': 'warn',
       'reliability/no-impossible-length-comparison': 'warn',
+      'reliability/no-loop-counter-reassignment': 'warn',
+      'reliability/no-equality-loop-exit': 'warn',
+      'reliability/no-boolean-sort-comparator': 'warn',
+      'reliability/no-shared-fill-reference': 'warn',
+      'reliability/no-duplicate-set-entry': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

@@ -2420,6 +2420,31 @@
       "environment": "universal",
       "detection": "data-flow-lightweight",
       "confidence": "review-prompt"
+    },
+    "no-loop-counter-reassignment": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-equality-loop-exit": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-boolean-sort-comparator": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-shared-fill-reference": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-duplicate-set-entry": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-secure-coding": {

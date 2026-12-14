@@ -288,6 +288,16 @@ const MAP: Record<string, string> = {
     'covered:reliability/no-always-zero-arithmetic',
   'unicorn/no-impossible-length-comparison':
     'covered:reliability/no-impossible-length-comparison',
+  'sonarjs/updated-loop-counter':
+    'covered:reliability/no-loop-counter-reassignment',
+  'sonarjs/no-equals-in-for-termination':
+    'covered:reliability/no-equality-loop-exit',
+  'unicorn/no-boolean-sort-comparator':
+    'covered:reliability/no-boolean-sort-comparator',
+  'unicorn/no-array-fill-with-reference-type':
+    'covered:reliability/no-shared-fill-reference',
+  'unicorn/no-duplicate-set-values':
+    'covered:reliability/no-duplicate-set-entry',
   // Triage for ranks 21–40 (2026-12-13): out of scope for a quality plugin.
   'unicorn/class-reference-in-static-methods':
     'style:preference between this and the class name',

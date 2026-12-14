@@ -567,3 +567,8 @@ reliability	no-negated-equality-operand	unaware
 reliability	no-repeated-compound-target	unaware	
 reliability	no-always-zero-arithmetic	unaware	
 reliability	no-impossible-length-comparison	unaware	
+reliability	no-loop-counter-reassignment	unaware	
+reliability	no-equality-loop-exit	unaware	
+reliability	no-boolean-sort-comparator	unaware	
+reliability	no-shared-fill-reference	unaware	
+reliability	no-duplicate-set-entry	unaware	
