@@ -10,7 +10,7 @@ cases: []
 > Stage 1 artifact. The work lands in `ofri-peretz/subagent-gateway` (the routing plugin); it is
 > recorded here because eslint is where its cost was observed.
 
-**Status:** draft · **Opened:** 2026-11-25 · **Owner:** @ofri-peretz
+**Status:** approved · **Opened:** 2026-11-25 · **Owner:** @ofri-peretz
 
 ---
 
