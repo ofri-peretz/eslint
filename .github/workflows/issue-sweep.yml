@@ -241,6 +241,13 @@ jobs:
         with:
           turbo-cache: 'false'
 
+      - name: Which model (build in .sdlc/model.json)
+        id: model
+        if: steps.token.outputs.present == 'true'
+        run: |
+          model=$(jq -er .build .sdlc/model.json)
+          echo "id=$model" >> "$GITHUB_OUTPUT"
+
       - name: Sweep the backlog
         if: steps.token.outputs.present == 'true'
         uses: anthropics/claude-code-action@8691f69327002595490e21392d8cf8d0308763df # v1
@@ -290,7 +297,7 @@ jobs:
 
             If nothing is safely fixable, open no PR and say so.
           claude_args: |
-            --model claude-sonnet-4-6
+            --model ${{ steps.model.outputs.id }}
             --max-turns 120
             --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git:*),Bash(npm run:*),Bash(npx vitest:*),Bash(gh issue view:*),Bash(gh pr create:*),Bash(gh pr view:*)"
 

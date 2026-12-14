@@ -157,6 +157,13 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      - name: Which model (review in .sdlc/model.json)
+        id: model
+        if: steps.token.outputs.present == 'true'
+        run: |
+          model=$(jq -er .review .sdlc/model.json)
+          echo "id=$model" >> "$GITHUB_OUTPUT"
+
       # triggerlist (burgee): the reviewer reads REVIEW.md and .sdlc/checklist.yaml from the base
       # branch, the checklist items this diff fires, and its own findings from the previous round.
       # The action drops CodeRabbit's comments from the prompt by default (eslint#1574).
@@ -168,7 +175,7 @@ jobs:
           triggerlist: npx --yes triggerlist@1
           extra-tools: Read,Grep,Glob
           claude-args: |
-            --model claude-sonnet-4-6
+            --model ${{ steps.model.outputs.id }}
             --max-turns 50
           preamble: |
             You are reviewing a pull request in a published security &
