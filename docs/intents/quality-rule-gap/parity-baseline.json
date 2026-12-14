@@ -157,10 +157,12 @@
       "skipped": {}
     },
     "unicorn/no-array-fill-with-reference-type": {
-      "ours": "",
-      "total": 127,
-      "passed": 0,
-      "skipped": {}
+      "ours": "reliability/no-shared-fill-reference",
+      "total": 126,
+      "passed": 106,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/no-array-from-fill": {
       "ours": "",
@@ -243,10 +245,12 @@
       "skipped": {}
     },
     "unicorn/no-boolean-sort-comparator": {
-      "ours": "",
-      "total": 184,
-      "passed": 0,
-      "skipped": {}
+      "ours": "reliability/no-boolean-sort-comparator",
+      "total": 183,
+      "passed": 164,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/no-break-in-nested-loop": {
       "ours": "",
@@ -345,9 +349,9 @@
       "skipped": {}
     },
     "unicorn/no-duplicate-set-values": {
-      "ours": "",
+      "ours": "reliability/no-duplicate-set-entry",
       "total": 40,
-      "passed": 0,
+      "passed": 40,
       "skipped": {}
     },
     "unicorn/no-empty-file": {
@@ -1993,7 +1997,7 @@
       }
     },
     "sonarjs/no-equals-in-for-termination": {
-      "ours": "",
+      "ours": "reliability/no-equality-loop-exit",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -2207,9 +2211,9 @@
       }
     },
     "sonarjs/updated-loop-counter": {
-      "ours": "",
+      "ours": "reliability/no-loop-counter-reassignment",
       "total": 41,
-      "passed": 0,
+      "passed": 41,
       "skipped": {}
     },
     "sonarjs/no-ignored-exceptions": {

@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 24    | 15     | 9        |
+| `recommended` | 29    | 15     | 14       |
 
 ### `recommended`
 
-24 rules:
+29 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
@@ -59,6 +59,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-repeated-compound-target` (warn): Disallow `a += a + b`, where the compound assignment applies the target twice.
 - `no-always-zero-arithmetic` (warn): Disallow `x * 0`, `x & 0` and `0 / x`, which are always zero whatever `x` is.
 - `no-impossible-length-comparison` (warn): Disallow comparing `.length` or `.size` with a number in a way that is always true or always false.
+- `no-loop-counter-reassignment` (warn): Disallow assigning a `for` loop's counter inside the loop body.
+- `no-equality-loop-exit` (warn): Disallow `==` / `!=` as the exit test of a `for` loop that steps its counter.
+- `no-boolean-sort-comparator` (warn): Disallow a `sort` / `toSorted` comparator that returns a boolean instead of a number.
+- `no-shared-fill-reference` (warn): Disallow `Array#fill` with an object, array or instance, which shares one reference across every slot.
+- `no-duplicate-set-entry` (warn): Disallow the same entry twice in a `new Set([...])` literal.
 
 ### Rules in no preset
 

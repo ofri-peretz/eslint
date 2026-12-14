@@ -44,7 +44,7 @@ export const noAlwaysZeroArithmetic = createRule<RuleOptions, MessageIds>({
         icon: MessageIcons.WARNING,
         issueName: 'Always-zero arithmetic',
         description:
-          'This `{{op}}` with a literal 0 is always 0, so the other operand never matters',
+          'This `{{op}}` with a literal 0 is 0 (or -0/NaN) whatever the other operand is',
         severity: 'MEDIUM',
         fix: 'Write `0` if that is meant, or fix the operand',
         documentationLink: DOC,

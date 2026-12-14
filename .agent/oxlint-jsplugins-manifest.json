@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-14",
   "totalPlugins": 33,
-  "totalRules": 565,
-  "oxlintCompatible": 565,
+  "totalRules": 570,
+  "oxlintCompatible": 570,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3043,7 +3043,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 31,
+      "ruleCount": 36,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3094,6 +3094,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-boolean-sort-comparator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-combined-case-values",
           "portability": "compatible",
           "blockers": [],
@@ -3106,7 +3112,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-duplicate-set-entry",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-empty-collection-read",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-equality-loop-exit",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3137,6 +3155,12 @@
         },
         {
           "name": "reliability/no-label-in-switch",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-loop-counter-reassignment",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3173,6 +3197,12 @@
         },
         {
           "name": "reliability/no-repeated-compound-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-shared-fill-reference",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4319,14 +4349,18 @@
       "no-always-zero-arithmetic",
       "no-await-in-loop",
       "no-await-in-promise-combinator",
+      "no-boolean-sort-comparator",
       "no-combined-case-values",
       "no-duplicate-branch-body",
+      "no-duplicate-set-entry",
       "no-empty-collection-read",
+      "no-equality-loop-exit",
       "no-identical-operands",
       "no-impossible-length-comparison",
       "no-inline-listener-removal",
       "no-jsdoc-terminator-in-example",
       "no-label-in-switch",
+      "no-loop-counter-reassignment",
       "no-mismatched-loop-counter",
       "no-missing-error-context",
       "no-missing-null-checks",
@@ -4334,6 +4368,7 @@
       "no-overwritten-element",
       "no-overwritten-increment",
       "no-repeated-compound-target",
+      "no-shared-fill-reference",
       "no-silent-errors",
       "no-single-promise-combinator",
       "no-then-property",
@@ -4348,20 +4383,25 @@
       "reliability/no-always-zero-arithmetic",
       "reliability/no-await-in-loop",
       "reliability/no-await-in-promise-combinator",
+      "reliability/no-boolean-sort-comparator",
       "reliability/no-combined-case-values",
       "reliability/no-duplicate-branch-body",
+      "reliability/no-duplicate-set-entry",
       "reliability/no-empty-collection-read",
+      "reliability/no-equality-loop-exit",
       "reliability/no-identical-operands",
       "reliability/no-impossible-length-comparison",
       "reliability/no-inline-listener-removal",
       "reliability/no-jsdoc-terminator-in-example",
       "reliability/no-label-in-switch",
+      "reliability/no-loop-counter-reassignment",
       "reliability/no-mismatched-loop-counter",
       "reliability/no-missing-null-checks",
       "reliability/no-negated-equality-operand",
       "reliability/no-overwritten-element",
       "reliability/no-overwritten-increment",
       "reliability/no-repeated-compound-target",
+      "reliability/no-shared-fill-reference",
       "reliability/no-single-promise-combinator",
       "reliability/no-then-property",
       "reliability/no-transposed-assignment-operator",

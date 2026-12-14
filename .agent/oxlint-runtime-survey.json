@@ -2793,6 +2793,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-boolean-sort-comparator": {
+      "cases": 52,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-combined-case-values": {
       "cases": 8,
       "failed": 0,
@@ -2803,8 +2808,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-duplicate-set-entry": {
+      "cases": 40,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-empty-collection-read": {
       "cases": 54,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-equality-loop-exit": {
+      "cases": 13,
       "failed": 0,
       "examples": []
     },
@@ -2814,7 +2829,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-impossible-length-comparison": {
-      "cases": 27,
+      "cases": 66,
       "failed": 0,
       "examples": []
     },
@@ -2830,6 +2845,11 @@
     },
     "eslint-plugin-reliability/no-label-in-switch": {
       "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-loop-counter-reassignment": {
+      "cases": 21,
       "failed": 0,
       "examples": []
     },
@@ -2864,7 +2884,12 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-repeated-compound-target": {
-      "cases": 16,
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-shared-fill-reference": {
+      "cases": 29,
       "failed": 0,
       "examples": []
     },
@@ -2938,6 +2963,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-boolean-sort-comparator": {
+      "cases": 52,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-combined-case-values": {
       "cases": 8,
       "failed": 0,
@@ -2948,8 +2978,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-duplicate-set-entry": {
+      "cases": 40,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-empty-collection-read": {
       "cases": 54,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-equality-loop-exit": {
+      "cases": 13,
       "failed": 0,
       "examples": []
     },
@@ -2959,7 +2999,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-impossible-length-comparison": {
-      "cases": 27,
+      "cases": 66,
       "failed": 0,
       "examples": []
     },
@@ -2975,6 +3015,11 @@
     },
     "eslint-plugin-reliability/reliability/no-label-in-switch": {
       "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-loop-counter-reassignment": {
+      "cases": 21,
       "failed": 0,
       "examples": []
     },
@@ -3004,7 +3049,12 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-repeated-compound-target": {
-      "cases": 16,
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-shared-fill-reference": {
+      "cases": 29,
       "failed": 0,
       "examples": []
     },
