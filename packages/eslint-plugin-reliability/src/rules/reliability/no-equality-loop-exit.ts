@@ -55,7 +55,7 @@ const numberLiteral = (
 export const noEqualityLoopExit = createRule<RuleOptions, MessageIds>({
   name: 'no-equality-loop-exit',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-equality-loop-exit.md',
