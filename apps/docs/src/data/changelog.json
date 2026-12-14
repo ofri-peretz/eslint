@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1806,
+  "releaseCount": 1808,
   "packageCount": 68,
-  "entryCount": 3767,
+  "entryCount": 3769,
   "oldestYear": 2024,
   "releases": [
     {
@@ -36457,6 +36457,21 @@
     {
       "package": "eslint-plugin-jwt-security",
       "short": "eslint-plugin-jwt-security",
+      "version": "4.1.2",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "chore",
+          "title": "`no-weak-secret` drops three dead branches; reports are unchanged.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-jwt-security",
+      "short": "eslint-plugin-jwt-security",
       "version": "2.2.9",
       "date": null,
       "isApp": false,
@@ -36865,6 +36880,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-import-next@4.1.2`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.1.2",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.1.2`",
           "pr": null
         }
       ]
