@@ -29,6 +29,11 @@ ruleTester.run('no-negated-equality-operand', noNegatedEqualityOperand, {
     { name: 'negation on the right', code: 'if (a === !b) {}' },
     { name: 'relational operator', code: 'if (!a < b) {}' },
     { name: 'no negation', code: 'if (a !== b) {}' },
+    {
+      name: 'XOR idiom: both sides negated (plunk)',
+      code: 'if (!transitionId === !fromStepId) {}',
+    },
+    { name: 'XOR idiom with !==', code: 'const x = !a !== !b;' },
   ],
   invalid: [
     {

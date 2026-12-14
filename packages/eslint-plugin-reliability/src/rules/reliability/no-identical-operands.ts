@@ -25,7 +25,8 @@
  * - a chain operand that repeats an earlier one when a call, assignment,
  *   `await` or `yield` sits between them (`n && post() && n`): the value
  *   can have changed;
- * - `x !== x` and `x != x` on a plain identifier, the NaN test;
+ * - `x !== x`, `x != x`, `x === x` and `x == x` on a plain identifier, the
+ *   NaN test (and its negation);
  * - operands containing a call, `new`, `++`/`--`, an assignment, `await` or
  *   `yield`: two evaluations can differ (`Math.random() === Math.random()`).
  */
@@ -56,6 +57,8 @@ const CHECKED = new Set([
   'instanceof',
   'in',
 ]);
+
+const EQUALITY = new Set(['==', '===', '!=', '!==']);
 
 const IMPURE = new Set<string>([
   AST_NODE_TYPES.CallExpression,
@@ -162,10 +165,10 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
         if (!CHECKED.has(node.operator)) return;
         if (node.left.type === AST_NODE_TYPES.PrivateIdentifier) return;
         if (
-          (node.operator === '!==' || node.operator === '!=') &&
+          EQUALITY.has(node.operator) &&
           node.left.type === AST_NODE_TYPES.Identifier
         ) {
-          return;
+          return; // `x !== x` / `x === x`: the NaN idiom
         }
         const text = key(node.left);
         if (text !== key(node.right) || !isPure(node.left)) return;

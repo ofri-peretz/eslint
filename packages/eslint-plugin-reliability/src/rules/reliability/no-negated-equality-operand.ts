@@ -10,7 +10,8 @@
  * compares the boolean `!a` with `b`. Reported: an equality comparison
  * (`===`, `!==`, `==`, `!=`) whose left operand is an unparenthesised `!x`.
  * Not reported: `!!x` (a deliberate boolean cast), `(!a) === b` (the
- * parentheses say the boolean is meant), or `!` on the right side.
+ * parentheses say the boolean is meant), or `!` on the right side. `!a === !b` (both sides
+ * negated) is the boolean XOR/XNOR idiom and is not reported either.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -69,6 +70,8 @@ export const noNegatedEqualityOperand = createRule<RuleOptions, MessageIds>({
         const flipped = FLIP[node.operator];
         const left = node.left;
         if (!flipped || !isNot(left) || isNot(left.argument)) return;
+        // `!a === !b` is the boolean XOR idiom: both sides are negated.
+        if (isNot(node.right)) return;
         const { sourceCode } = context;
         const bang = sourceCode.getFirstToken(node)!;
         // `(!a) === b`: the first token is `(`, not the `!` of the operand.
