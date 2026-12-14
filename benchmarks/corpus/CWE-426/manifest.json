@@ -1,0 +1,21 @@
+{
+  "cwe": "CWE-426",
+  "name": "Untrusted Search Path",
+  "owasp": "A08:2021",
+  "severity": "HIGH",
+  "expectedPlugins": ["eslint-plugin-node-security"],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "path-lookup-spawn.js",
+        "description": "child_process.spawn('git') resolves the program through PATH"
+      }
+    ],
+    "safe": [
+      {
+        "file": "absolute-path-spawn.js",
+        "description": "child_process.spawn with an absolute program path"
+      }
+    ]
+  }
+}

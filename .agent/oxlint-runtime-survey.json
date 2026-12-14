@@ -1596,6 +1596,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-node-security/no-hardcoded-tmp-path": {
+      "cases": 28,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-node-security/no-insecure-http-parser": {
       "cases": 22,
       "failed": 0,
@@ -1611,6 +1616,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-node-security/no-legacy-tls-version": {
+      "cases": 33,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-node-security/no-math-random-crypto": {
       "cases": 273,
       "failed": 0,
@@ -1618,6 +1628,16 @@
     },
     "eslint-plugin-node-security/no-modulo-biased-random": {
       "cases": 78,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-node-security/no-path-resolved-command": {
+      "cases": 35,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-node-security/no-permissive-file-mode": {
+      "cases": 40,
       "failed": 0,
       "examples": []
     },
@@ -1633,6 +1653,11 @@
     },
     "eslint-plugin-node-security/no-shell-injection": {
       "cases": 135,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-node-security/no-short-key-size": {
+      "cases": 29,
       "failed": 0,
       "examples": []
     },

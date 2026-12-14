@@ -62,6 +62,11 @@ describe('eslint-plugin-node-security plugin interface', () => {
       'require-emitter-error-handler',
       'require-ws-message-authorization',
       'no-unanchored-ws-origin-check',
+      'no-permissive-file-mode',
+      'no-path-resolved-command',
+      'no-short-key-size',
+      'no-hardcoded-tmp-path',
+      'no-legacy-tls-version',
     ]);
   });
 

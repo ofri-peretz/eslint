@@ -57,6 +57,11 @@ import { requireStreamErrorHandler } from './rules/require-stream-error-handler'
 import { requireEmitterErrorHandler } from './rules/require-emitter-error-handler';
 import { requireWsMessageAuthorization } from './rules/require-ws-message-authorization';
 import { noUnanchoredWsOriginCheck } from './rules/no-unanchored-ws-origin-check';
+import { noPermissiveFileMode } from './rules/no-permissive-file-mode';
+import { noPathResolvedCommand } from './rules/no-path-resolved-command';
+import { noShortKeySize } from './rules/no-short-key-size';
+import { noHardcodedTmpPath } from './rules/no-hardcoded-tmp-path';
+import { noLegacyTlsVersion } from './rules/no-legacy-tls-version';
 
 import { TSESLint, withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 
@@ -117,6 +122,11 @@ export const rules: Record<
   'require-emitter-error-handler': requireEmitterErrorHandler,
   'require-ws-message-authorization': requireWsMessageAuthorization,
   'no-unanchored-ws-origin-check': noUnanchoredWsOriginCheck,
+  'no-permissive-file-mode': noPermissiveFileMode,
+  'no-path-resolved-command': noPathResolvedCommand,
+  'no-short-key-size': noShortKeySize,
+  'no-hardcoded-tmp-path': noHardcodedTmpPath,
+  'no-legacy-tls-version': noLegacyTlsVersion,
 };
 
 /**
@@ -132,7 +142,7 @@ withCanonicalDocsUrls('plugin-node-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-node-security',
-    version: '6.4.2',
+    version: '6.5.0',
   },
   rules,
 };

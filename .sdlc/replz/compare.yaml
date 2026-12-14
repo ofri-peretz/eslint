@@ -14,4 +14,13 @@ inputs: .sdlc/replz/compare-inputs
 normalize:
   # Node prints its process id in warnings.
   - '\(node:\d+\)'
-approved: []
+approved:
+  - input: corpus.txt
+    base: 382302e3d72a
+    head: c9cee050ee31
+    reason: >-
+      no-path-resolved-command and the other new node-security rules fire on the
+      corpus. Every finding is a true positive: spawn('kubectl', args) and its
+      siblings resolve a bare program name through PATH (CWE-426). Fixtures
+      labelled safe are safe only for CWE-88, CWE-78 or CWE-248, which are
+      different weaknesses.
