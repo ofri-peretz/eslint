@@ -51,6 +51,14 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
     { name: '1 << 1 is meaningful', code: `const f = 1 << 1;` },
     { name: 'the NaN test on an identifier', code: `if (x !== x) {}` },
     {
+      name: 'the is-a-number test x === x on an identifier (mStream)',
+      code: `if (x === x) {}`,
+    },
+    {
+      name: 'the loose NaN tests on an identifier',
+      code: `if (x != x || y == y) {}`,
+    },
+    {
       name: 'calls can return different values',
       code: `if (Math.random() === Math.random()) {}`,
     },
@@ -84,6 +92,16 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
     {
       name: 'a member inequality is not the NaN idiom',
       code: `if (a.b !== a.b) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a member is not the NaN idiom, === included',
+      code: `if (a.b === a.b) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'an identifier is still reported for <',
+      code: `if (x < x) {}`,
       errors: [{ messageId: 'identicalOperands' }],
     },
     {
