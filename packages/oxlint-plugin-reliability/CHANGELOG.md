@@ -5,6 +5,16 @@ All notable changes to `oxlint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.5.0
+
+### Minor Changes
+
+- **✨ Feature** — three rules from sonarjs, in `recommended` as warnings. `no-write-only-collection` (a local array, Map or Set that is only filled), `no-empty-collection-read` (a read of a collection that is never filled) and `no-mismatched-loop-counter` (a `for` test and update that share no variable). They match sonarjs/no-unused-collection, no-empty-collection and misplaced-loop-counter, and pass all 17, 33 and 3 of those rules' own valid and invalid cases.
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-reliability@5.5.0`
+
 ## 5.4.0
 
 ### Minor Changes
