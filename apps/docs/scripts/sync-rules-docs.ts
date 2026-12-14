@@ -1,7 +1,7 @@
 /**
  * Sync Rules MD to MDX
- * 
- * This script treats the individual rule documentation in packages as the 
+ *
+ * This script treats the individual rule documentation in packages as the
  * "Single Source of Truth" (SSOT) and converts them to MDX for the docs site.
  */
 
@@ -37,9 +37,13 @@ export interface PluginMapping {
   pillar: 'security' | 'quality';
 }
 
-export const PLUGIN_MAPPINGS: Record<string, PluginMapping> = Object.fromEntries(
-  PLUGINS.map((p: PluginEntry) => [p.slug, { package: p.package, pillar: p.pillar }]),
-) as Record<string, PluginMapping>;
+export const PLUGIN_MAPPINGS: Record<string, PluginMapping> =
+  Object.fromEntries(
+    PLUGINS.map((p: PluginEntry) => [
+      p.slug,
+      { package: p.package, pillar: p.pillar },
+    ]),
+  ) as Record<string, PluginMapping>;
 
 const MDX_TEMPLATE_IMPORTS = `
 import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
@@ -63,7 +67,9 @@ export interface ConvertOptions {
  * (see `.agent/type-awareness-audit.md`). Returns `null` when the file is
  * missing — the generator stays runnable, but every rule renders as 🟢.
  */
-export function loadTypeAwarenessMap(tsvPath: string): Map<string, TypeStatus> | null {
+export function loadTypeAwarenessMap(
+  tsvPath: string,
+): Map<string, TypeStatus> | null {
   if (!fs.existsSync(tsvPath)) return null;
   const map = new Map<string, TypeStatus>();
   const lines = fs.readFileSync(tsvPath, 'utf-8').split('\n');
@@ -73,7 +79,12 @@ export function loadTypeAwarenessMap(tsvPath: string): Map<string, TypeStatus> |
     const [plugin, rule, status] = line.split('\t');
     if (!plugin || !rule || !status) continue;
     const normalized = status.trim();
-    if (normalized !== 'unaware' && normalized !== 'optional' && normalized !== 'aware') continue;
+    if (
+      normalized !== 'unaware' &&
+      normalized !== 'optional' &&
+      normalized !== 'aware'
+    )
+      continue;
     map.set(`${plugin}/${rule}`, normalized);
   }
   return map;
@@ -114,13 +125,19 @@ function stripHtmlComments(input: string): string {
  * regression (`body-orphan-frontmatter`), which MDX parsed as a giant setext
  * heading and which crashed the compiler on some pages.
  */
-function splitFrontmatter(md: string): { frontmatter: string | null; body: string } {
+function splitFrontmatter(md: string): {
+  frontmatter: string | null;
+  body: string;
+} {
   const m = md.match(/^---\r?\n([\s\S]*?)\r?\n---\r?\n?/);
   if (!m) return { frontmatter: null, body: md };
   return { frontmatter: m[1], body: md.slice(m[0].length) };
 }
 
-function readFrontmatterScalar(frontmatter: string, key: string): string | null {
+function readFrontmatterScalar(
+  frontmatter: string,
+  key: string,
+): string | null {
   const m = frontmatter.match(new RegExp(`^${key}\\s*:\\s*(.*)$`, 'm'));
   if (!m) return null;
   const v = m[1].trim();
@@ -178,7 +195,8 @@ export function convertMdToMdx(
   opts: ConvertOptions = {},
 ): string {
   const slug = fileName.replace(/\.md$/, '');
-  const { frontmatter: sourceFm, body: sourceBody } = splitFrontmatter(mdContent);
+  const { frontmatter: sourceFm, body: sourceBody } =
+    splitFrontmatter(mdContent);
 
   // `title` keys the page H1, breadcrumbs and the sidebar, and the format lock
   // requires it to equal the file slug — so derive it from the filename rather
@@ -192,7 +210,9 @@ export function convertMdToMdx(
   // `frontmatter-description-markdown` regression the repair scripts existed to
   // undo. Fall back to the heuristic only when the source has no frontmatter.
   let description = '';
-  const fmDescription = sourceFm ? readFrontmatterScalar(sourceFm, 'description') : null;
+  const fmDescription = sourceFm
+    ? readFrontmatterScalar(sourceFm, 'description')
+    : null;
   if (fmDescription) {
     description = cleanDescription(fmDescription);
   } else {
@@ -200,15 +220,20 @@ export function convertMdToMdx(
       .replace(ICON_HEADER_LINE_RE, '')
       .replace(/^>\s+\*\*Keywords:\*\*.*$\n?/gm, '')
       .trim();
-    const descRows = contentFiltered.split('\n').map(l => l.trim()).filter(l => l.length > 0);
-    const firstParagraph = descRows.find(row =>
-      !row.startsWith('#') &&
-      !row.startsWith('|') &&
-      !row.startsWith('-') &&
-      !row.startsWith('>') &&
-      row.length > 20
+    const descRows = contentFiltered
+      .split('\n')
+      .map((l) => l.trim())
+      .filter((l) => l.length > 0);
+    const firstParagraph = descRows.find(
+      (row) =>
+        !row.startsWith('#') &&
+        !row.startsWith('|') &&
+        !row.startsWith('-') &&
+        !row.startsWith('>') &&
+        row.length > 20,
     );
-    if (firstParagraph) description = clip(cleanDescription(firstParagraph), 160);
+    if (firstParagraph)
+      description = clip(cleanDescription(firstParagraph), 160);
   }
 
   // Build ONE frontmatter: the source's own fields (minus title/description,
@@ -216,7 +241,8 @@ export function convertMdToMdx(
   // structured form of the badge (true when the rule needs the TS program in
   // any mode); `type_aware_status` keeps the finer-grained classification for
   // tests/validators that want to distinguish refining vs graceful.
-  const isTypeAware = opts.typeStatus === 'optional' || opts.typeStatus === 'aware';
+  const isTypeAware =
+    opts.typeStatus === 'optional' || opts.typeStatus === 'aware';
   const typeStatusForFm = opts.typeStatus ?? 'unaware';
 
   const passthrough = (sourceFm ?? '')
@@ -225,7 +251,12 @@ export function convertMdToMdx(
       const key = line.match(/^([A-Za-z_][\w-]*)\s*:/)?.[1];
       // Drop the keys we own; keep everything else (tags, category, severity,
       // cwe, autofix, …) verbatim so the .md stays the source of truth.
-      return !key || !['title', 'description', 'type_aware', 'type_aware_status'].includes(key);
+      return (
+        !key ||
+        !['title', 'description', 'type_aware', 'type_aware_status'].includes(
+          key,
+        )
+      );
     })
     .filter((line) => line.trim().length > 0);
 
@@ -288,14 +319,16 @@ export function convertMdToMdx(
     '](./$1)',
   );
 
-
   // `body-boilerplate-lead`: metadata-as-prose opening the page. Loop, because
   // removing one boilerplate lead can expose another behind it (several rule
   // docs open with an `ESLint Rule: …` blurb *and* a `CWE: […]` line).
   for (let guard = 0; guard < 10; guard++) {
     const lead = findFirstProseParagraphBeforeHeading(finalContent);
     if (!lead || !BOILERPLATE_PATTERNS.some((bp) => bp.re.test(lead))) break;
-    finalContent = finalContent.replace(lead, '').replace(/^\n+/, '').replace(/\n{3,}/g, '\n\n');
+    finalContent = finalContent
+      .replace(lead, '')
+      .replace(/^\n+/, '')
+      .replace(/\n{3,}/g, '\n\n');
   }
 
   // `body-duplicated-description`: fumadocs already renders the description
@@ -308,17 +341,26 @@ export function convertMdToMdx(
     if (!dup) break;
     const lines = finalContent.split('\n');
     lines.splice(dup.start, dup.end - dup.start);
-    finalContent = lines.join('\n').replace(/^\n+/, '').replace(/\n{3,}/g, '\n\n');
+    finalContent = lines
+      .join('\n')
+      .replace(/^\n+/, '')
+      .replace(/\n{3,}/g, '\n\n');
   }
 
   // Inject WhenNotToUse before Known False Negatives
   if (finalContent.includes('## Known False Negatives')) {
-    finalContent = finalContent.replace('## Known False Negatives', '<WhenNotToUse />\n\n## Known False Negatives');
+    finalContent = finalContent.replace(
+      '## Known False Negatives',
+      '<WhenNotToUse />\n\n## Known False Negatives',
+    );
   }
 
   // Wrap Known False Negatives with CTA
   if (finalContent.includes('## Known False Negatives')) {
-    finalContent = finalContent.replace('## Known False Negatives', '<FalseNegativeCTA />\n\n## Known False Negatives');
+    finalContent = finalContent.replace(
+      '## Known False Negatives',
+      '<FalseNegativeCTA />\n\n## Known False Negatives',
+    );
   }
 
   // Cleanup: Ensure double newlines for MDX compatibility
@@ -327,36 +369,52 @@ export function convertMdToMdx(
   // Fix Mermaid charts: quote labels with special characters (like emojis)
   // Example: A[📝 Detect eval() Call] -> A["📝 Detect eval() Call"]
   // This prevents Mermaid parsing errors in MDX/Turbopack
-  finalContent = finalContent.replace(/```mermaid\n([\s\S]*?)```/g, (_match: string, chart: string) => {
-    const lines = chart.split('\n');
-    // Each character class lists the closer it must reject *and* a quote so we
-    // don't double-quote already-quoted labels. The quote appeared twice in the
-    // earlier form (CodeQL: "Duplicate character in character class").
-    const fixedLines = lines.map((line: string) => {
-      // Handle nodes: A[label], A{label}, A(label), A((label)), A[[label]], A>label]
-      // Replace with A["label"], A{"label"}, etc.
-      return line.replace(/([A-Z0-9_-]+)\[([^\]"]+)\]/g, '$1["$2"]')
-                 .replace(/([A-Z0-9_-]+)\{([^}"]+)\}/g, '$1{"$2"}')
-                 .replace(/([A-Z0-9_-]+)\((?!\()([^)"]+)\)/g, '$1("$2")')
-                 .replace(/([A-Z0-9_-]+)\(\(([^)"]+)\)\)/g, '$1(("$2"))')
-                 .replace(/([A-Z0-9_-]+)\[\[([^\]"]+)\]\]/g, '$1[["$2"]]')
-                 // The `A>shape]` asymmetric-node regex must NOT match arrows
-                 // (`-->`, `==>`, `-.->`). A bare `>` immediately after an
-                 // identifier with no preceding arrow glyph is a node; with
-                 // one, it's an edge head. Negative lookbehind on the arrow
-                 // glyphs `-`, `=`, `.` prevents the converter from mangling
-                 // `App -->|label| Node[...]` into `App-->"|label| Node[...]"`.
-                 .replace(/(?<![-=.])([A-Z0-9_]+)>([^\]"]+)\]/g, '$1>"$2"]');
-    });
-    return '```mermaid\n' + fixedLines.join('\n') + '\n```\n';
-  });
+  finalContent = finalContent.replace(
+    /```mermaid\n([\s\S]*?)```/g,
+    (_match: string, chart: string) => {
+      const lines = chart.split('\n');
+      // Each character class lists the closer it must reject *and* a quote so we
+      // don't double-quote already-quoted labels. The quote appeared twice in the
+      // earlier form (CodeQL: "Duplicate character in character class").
+      const fixedLines = lines.map((line: string) => {
+        // Handle nodes: A[label], A{label}, A(label), A((label)), A[[label]], A>label]
+        // Replace with A["label"], A{"label"}, etc.
+        return (
+          line
+            .replace(/([A-Z0-9_-]+)\[([^\]"]+)\]/g, '$1["$2"]')
+            .replace(/([A-Z0-9_-]+)\{([^}"]+)\}/g, '$1{"$2"}')
+            .replace(/([A-Z0-9_-]+)\((?!\()([^)"]+)\)/g, '$1("$2")')
+            .replace(/([A-Z0-9_-]+)\(\(([^)"]+)\)\)/g, '$1(("$2"))')
+            .replace(/([A-Z0-9_-]+)\[\[([^\]"]+)\]\]/g, '$1[["$2"]]')
+            // The `A>shape]` asymmetric-node regex must NOT match arrows
+            // (`-->`, `==>`, `-.->`). A bare `>` immediately after an
+            // identifier with no preceding arrow glyph is a node; with
+            // one, it's an edge head. Negative lookbehind on the arrow
+            // glyphs `-`, `=`, `.` prevents the converter from mangling
+            // `App -->|label| Node[...]` into `App-->"|label| Node[...]"`.
+            .replace(/(?<![-=.])([A-Z0-9_]+)>([^\]"]+)\]/g, '$1>"$2"]')
+        );
+      });
+      return '```mermaid\n' + fixedLines.join('\n') + '\n```\n';
+    },
+  );
 
   return mdx + finalContent;
 }
 
-export function updateMetaJson(pluginRulesDir: string, ruleSlugs: string[], write = true): string {
+export function updateMetaJson(
+  pluginRulesDir: string,
+  ruleSlugs: string[],
+  write = true,
+): string {
   const metaPath = path.join(pluginRulesDir, 'meta.json');
-  let meta: { title?: string; icon?: string; defaultOpen?: boolean; pages?: string[]; [k: string]: unknown } = {
+  let meta: {
+    title?: string;
+    icon?: string;
+    defaultOpen?: boolean;
+    pages?: string[];
+    [k: string]: unknown;
+  } = {
     title: 'Rules',
     pages: [],
   };
@@ -396,17 +454,30 @@ const readOr = (file: string) => {
 async function main() {
   const check = process.argv.includes('--check');
   const drift: string[] = [];
-  console.log(check ? 'Checking rule MDX against package docs...' : 'Syncing Rule MD to MDX...');
+  console.log(
+    check
+      ? 'Checking rule MDX against package docs...'
+      : 'Syncing Rule MD to MDX...',
+  );
 
   const tsvPath = path.resolve(rootDir, '.agent', 'type-awareness-scan.tsv');
   const typeMap = loadTypeAwarenessMap(tsvPath);
   if (!typeMap) {
-    console.warn(`(type-awareness TSV missing at ${tsvPath} — every rule renders as 🟢)`);
+    console.warn(
+      `(type-awareness TSV missing at ${tsvPath} — every rule renders as 🟢)`,
+    );
   }
 
-  for (const [pluginSlug, { package: packageName, pillar }] of Object.entries(PLUGIN_MAPPINGS)) {
+  for (const [pluginSlug, { package: packageName, pillar }] of Object.entries(
+    PLUGIN_MAPPINGS,
+  )) {
     const pkgRulesDir = path.join(packagesDir, packageName, 'docs/rules');
-    const docsRulesDir = path.join(contentDir, pillar, `plugin-${pluginSlug}`, 'rules');
+    const docsRulesDir = path.join(
+      contentDir,
+      pillar,
+      `plugin-${pluginSlug}`,
+      'rules',
+    );
 
     if (!fs.existsSync(pkgRulesDir)) {
       console.warn(`Rules dir not found for ${packageName}`);
@@ -419,10 +490,19 @@ async function main() {
 
     // Recursive: some plugins group rule docs by preset (react-features keeps its
     // componentApi rules under docs/rules/component-api/). Pages stay flat.
-    const sources = (fs.readdirSync(pkgRulesDir, { recursive: true }) as string[])
+    const sources = (
+      fs.readdirSync(pkgRulesDir, { recursive: true }) as string[]
+    )
       .filter((f) => f.endsWith('.md'))
       .sort();
     const files = sources.map((f) => path.basename(f));
+    // Flat pages: two subfolders with the same file name would overwrite each other.
+    const dupes = files.filter((f, i) => files.indexOf(f) !== i);
+    if (dupes.length) {
+      throw new Error(
+        `${packageName}: rule doc names collide across subfolders: ${dupes.join(', ')}`,
+      );
+    }
     const ruleSlugs = [];
 
     for (const [i, file] of files.entries()) {
@@ -436,17 +516,25 @@ async function main() {
       const mdxContent = convertMdToMdx(content, file, { typeStatus });
 
       if (check) {
-        if (readOr(mdxPath) !== mdxContent) drift.push(path.relative(rootDir, mdxPath));
+        if (readOr(mdxPath) !== mdxContent)
+          drift.push(path.relative(rootDir, mdxPath));
       } else fs.writeFileSync(mdxPath, mdxContent);
     }
 
     const metaPath = path.join(docsRulesDir, 'meta.json');
     const meta = updateMetaJson(docsRulesDir, ruleSlugs, !check);
-    if (check && readOr(metaPath) !== meta) drift.push(path.relative(rootDir, metaPath));
+    if (check && readOr(metaPath) !== meta)
+      drift.push(path.relative(rootDir, metaPath));
     if (check) {
       for (const f of fs.readdirSync(docsRulesDir)) {
-        if (f.endsWith('.mdx') && f !== 'index.mdx' && !files.includes(f.slice(0, -1))) {
-          drift.push(`${path.relative(rootDir, path.join(docsRulesDir, f))} (no package source)`);
+        if (
+          f.endsWith('.mdx') &&
+          f !== 'index.mdx' &&
+          !files.includes(f.slice(0, -1))
+        ) {
+          drift.push(
+            `${path.relative(rootDir, path.join(docsRulesDir, f))} (no package source)`,
+          );
         }
       }
     } else console.log(`✓ ${pluginSlug}: ${files.length} rules synced`);
@@ -460,9 +548,10 @@ async function main() {
     );
     process.exit(1);
   }
-  console.log(check ? 'Rule pages match their package sources.' : '\nRule sync complete.');
+  console.log(
+    check ? 'Rule pages match their package sources.' : '\nRule sync complete.',
+  );
 }
-
 
 if (process.argv[1] === fileURLToPath(import.meta.url)) {
   main().catch((err) => {
