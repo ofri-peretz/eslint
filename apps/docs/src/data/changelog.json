@@ -77,6 +77,41 @@
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
+      "version": "5.8.0",
+      "date": "2026-12-14T17:03:11Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five call and promise rules from sonarjs and unicorn, in `recommended` as warnings. `no-literal-call` (`5()`), `no-void-result-use` (`const x = save()` where `save` never returns), `no-extra-arguments` (`add(1, 2, 3)` against `add(a, b)`), `no-impossible-char-comparison` (`s[0] === 'ab'`) and `no-double-promise-settle` (`resolve()` after `reject()` on a fall-through path). They match sonarjs/no-literal-call, no-use-of-empty-return-value and no-extra-arguments, and unicorn/no-invalid-character-comparison and no-multiple-promise-resolver-calls.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.8.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.8.0",
+      "date": "2026-12-14T16:39:27Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five call and promise rules from sonarjs and unicorn, in `recommended` as warnings. `no-literal-call` (`5()`), `no-void-result-use` (`const x = save()` where `save` never returns), `no-extra-arguments` (`add(1, 2, 3)` against `add(a, b)`), `no-impossible-char-comparison` (`s[0] === 'ab'`) and `no-double-promise-settle` (`resolve()` after `reject()` on a fall-through path). They match sonarjs/no-literal-call, no-use-of-empty-return-value and no-extra-arguments, and unicorn/no-invalid-character-comparison and no-multiple-promise-resolver-calls.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
       "version": "5.7.3",
       "date": "2026-12-14T14:45:27Z",
       "isApp": false,
@@ -13609,6 +13644,46 @@
       "short": "eslint-plugin-reliability",
       "version": "5.0.0",
       "date": "2026-11-06T19:48:33Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "breaking",
+          "title": "requires Node 22.13 or later; Node 18 and 20 are end-of-life",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.0.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-react-features",
+      "short": "eslint-plugin-react-features",
+      "version": "2.0.0",
+      "date": "2026-11-06T19:48:32Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "breaking",
+          "title": "requires Node 22.13 or later; Node 18 and 20 are end-of-life",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.0.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-react-a11y",
+      "short": "eslint-plugin-react-a11y",
+      "version": "3.0.0",
+      "date": "2026-11-06T19:48:31Z",
       "isApp": false,
       "isPrivate": false,
       "entries": [
@@ -33373,7 +33448,7 @@
       "package": "@interlace/eslint-formatter",
       "short": "eslint-formatter",
       "version": "0.1.0",
-      "date": "2026-05-11T00:35:17-05:00",
+      "date": "2026-05-03T00:00:00Z",
       "isApp": false,
       "isPrivate": false,
       "entries": [
@@ -35115,46 +35190,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-react-features",
-      "short": "eslint-plugin-react-features",
-      "version": "2.0.0",
-      "date": "2025-12-30T22:53:31Z",
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "breaking",
-          "title": "requires Node 22.13 or later; Node 18 and 20 are end-of-life",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.0.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-react-a11y",
-      "short": "eslint-plugin-react-a11y",
-      "version": "3.0.0",
-      "date": "2025-12-30T22:53:07Z",
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "breaking",
-          "title": "requires Node 22.13 or later; Node 18 and 20 are end-of-life",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.0.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-import-next",
       "short": "eslint-plugin-import-next",
       "version": "2.0.0",
@@ -36855,21 +36890,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.8.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "five call and promise rules from sonarjs and unicorn, in `recommended` as warnings. `no-literal-call` (`5()`), `no-void-result-use` (`const x = save()` where `save` never returns), `no-extra-arguments` (`add(1, 2, 3)` against `add(a, b)`), `no-impossible-char-comparison` (`s[0] === 'ab'`) and `no-double-promise-settle` (`resolve()` after `reject()` on a fall-through path). They match sonarjs/no-literal-call, no-use-of-empty-return-value and no-extra-arguments, and unicorn/no-invalid-character-comparison and no-multiple-promise-resolver-calls.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -37045,26 +37065,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.8.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "five call and promise rules from sonarjs and unicorn, in `recommended` as warnings. `no-literal-call` (`5()`), `no-void-result-use` (`const x = save()` where `save` never returns), `no-extra-arguments` (`add(1, 2, 3)` against `add(a, b)`), `no-impossible-char-comparison` (`s[0] === 'ab'`) and `no-double-promise-settle` (`resolve()` after `reject()` on a fall-through path). They match sonarjs/no-literal-call, no-use-of-empty-return-value and no-extra-arguments, and unicorn/no-invalid-character-comparison and no-multiple-promise-resolver-calls.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.8.0`",
           "pr": null
         }
       ]
