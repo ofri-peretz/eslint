@@ -1,197 +1,75 @@
 ---
-title: Getting Started
-description: Enterprise-grade security & quality linting for JavaScript
+title: Quickstart
+description: Install one plugin, lint your project, and know where to go next. Five minutes, no prior ESLint knowledge needed.
 icon: Rocket
 ---
 
-import {
-  Package,
-  Settings,
-  FileCode,
-  Monitor,
-  Shield,
-  Sparkles,
-  CheckCircle,
-} from 'lucide-react';
+Interlace is a family of <Stat of="plugins.total" /> ESLint plugins. Each one
+finds a kind of bug or security hole in JavaScript and TypeScript code, and
+each installs on its own. You only add the ones that match your project.
 
-## Install in 30 seconds
+<Callout type="info" title="New to ESLint?">
+  ESLint is a tool that reads your code without running it and reports problems.
+  A **plugin** adds more checks, called **rules**. Words like _CWE_, _flat
+  config_ or _AST_ are explained in the
+  [Glossary](/docs/getting-started/glossary).
+</Callout>
 
-The most-adopted starting point — general secure-coding rules that work in any
-JavaScript or TypeScript project:
+## In three steps
 
-<InstallSnippet packages="eslint-plugin-secure-coding" dev />
+<Steps>
 
-Then enable the recommended preset and lint:
+### Install
 
-```js
-// eslint.config.js
+You need Node.js 22.13 or newer and ESLint 8.40, 9 or 10. Start with the general
+security plugin; it works in any project:
+
+<InstallSnippet packages="eslint eslint-plugin-secure-coding" dev />
+
+### Turn it on
+
+Create `eslint.config.js` in the root of your project (the folder with
+`package.json`):
+
+```js title="eslint.config.js"
 import secureCoding from 'eslint-plugin-secure-coding';
 
 export default [secureCoding.configs.recommended];
 ```
 
-Framework-specific plugins (Express, React, MongoDB, AI SDKs, …) are one
-[catalog](/plugins) away — every plugin installs the same way.
+Already have an `eslint.config.js`? Add `secureCoding.configs.recommended`
+to the array you export. Still on `.eslintrc`? See
+[Migrate to flat config](/docs/getting-started/flat-config).
 
-## What is ESLint Interlace?
-
-ESLint Interlace is a comprehensive ecosystem of **security and quality ESLint plugins** designed to protect your JavaScript and TypeScript applications from vulnerabilities while enforcing best practices.
-
-<Callout type="info" title="Multiple Plugins, One Ecosystem">
-  ESLint Interlace provides **<Stat of="plugins.total" /> specialized plugins**
-  that work independently or together. Install only what you need—each plugin is
-  published separately on npm.
-</Callout>
-
-## Why Interlace?
-
-<Cards>
-  <Card title="🛡️ Security First" href="/docs/security">
-    <Stat of="plugins.security" /> security plugins protecting against XSS, SQL
-    injection, insecure tokens, weak cryptography, and more.
-  </Card>
-  <Card title="📐 Quality Enforced" href="/docs/quality">
-    <Stat of="plugins.quality" /> quality plugins ensuring code conventions,
-    modularity, reliability, and modern patterns.
-  </Card>
-  <Card
-    title="🤖 AI-Native"
-    href="/docs/getting-started/concepts/ai-integration"
-  >
-    Structured metadata (CWE, OWASP, CVSS) enables AI agents to fix
-    vulnerabilities accurately—no hallucinations.
-  </Card>
-</Cards>
-
-## The Plugin Ecosystem
-
-Interlace lets you **choose your own coverage**—install only the plugins you need:
-
-| Approach          | Example                          | Best For            |
-| ----------------- | -------------------------------- | ------------------- |
-| **Start Small**   | `eslint-plugin-browser-security` | Single focus area   |
-| **Mix & Match**   | Security + Quality plugins       | Customized coverage |
-| **Full Coverage** | All security + quality plugins   | Maximum protection  |
-
-## Quick Setup Guide
-
-<Steps>
-
-### Install the plugins you need
-
-Pick the plugins for your use case:
-
-```bash
-# Core security plugins
-npm install --save-dev \
-  eslint-plugin-browser-security \
-  eslint-plugin-secure-coding \
-  eslint-plugin-jwt-security
-
-# Quality plugins
-npm install --save-dev \
-  eslint-plugin-conventions \
-  eslint-plugin-reliability
-```
-
-### Configure ESLint
-
-Create `eslint.config.js` in your project root:
-
-```js title="eslint.config.js"
-import browserSecurity from 'eslint-plugin-browser-security';
-import secureCoding from 'eslint-plugin-secure-coding';
-import jwt from 'eslint-plugin-jwt-security';
-import conventions from 'eslint-plugin-conventions';
-
-export default [
-  // Security
-  browserSecurity.configs.recommended,
-  secureCoding.configs.recommended,
-  jwt.configs.recommended,
-  // Quality
-  conventions.configs.recommended,
-];
-```
-
-### Run the linter
+### Run it
 
 ```bash
 npx eslint .
 ```
 
+Each finding names the rule, for example `secure-coding/no-sql-injection`.
+Search that name in the docs (<kbd>⌘</kbd> <kbd>K</kbd>) to see why it
+matters and how to fix it.
+
 </Steps>
 
-## Explore the Documentation
+## What next
 
-<Cards>
-  <Card
-    title="Installation"
-    href="/docs/getting-started/installation"
-    icon={<Package />}
-  >
-    Detailed setup for npm, yarn, pnpm, and monorepos
-  </Card>
-  <Card
-    title="Configuration"
-    href="/docs/getting-started/configuration"
-    icon={<Settings />}
-  >
-    Presets, custom rules, and TypeScript integration
-  </Card>
-  <Card
-    title="Flat Config"
-    href="/docs/getting-started/flat-config"
-    icon={<FileCode />}
-  >
-    Migrate from legacy .eslintrc to ESLint 9.x
-  </Card>
-  <Card
-    title="Editor Integration"
-    href="/docs/getting-started/editor-integration"
-    icon={<Monitor />}
-  >
-    VS Code, Cursor AI, WebStorm, and Neovim setup
-  </Card>
-</Cards>
+| I want to…                                   | Read                                                                                     |
+| -------------------------------------------- | ---------------------------------------------------------------------------------------- |
+| Add the plugins that fit my stack            | [Which plugin do I need?](/docs/getting-started/which-plugin)                            |
+| See findings in my editor as I type          | [Editor integration](/docs/getting-started/editor-integration)                           |
+| Turn off a rule, or change it for some files | [Configuration](/docs/getting-started/configuration)                                     |
+| Use yarn, pnpm, bun or a monorepo            | [Installation](/docs/getting-started/installation)                                       |
+| Replace `eslint-plugin-security`             | [Migrate from eslint-plugin-security](/docs/getting-started/with-eslint-plugin-security) |
+| Run it in CI                                 | [CI/CD](/docs/getting-started/advanced/ci-cd)                                            |
+| Use oxlint instead of ESLint                 | [oxlint](/docs/oxlint)                                                                   |
+| Fix an error from ESLint itself              | [Troubleshooting](/docs/getting-started/troubleshooting)                                 |
+| Get a quick answer                           | [FAQ](/docs/getting-started/faq)                                                         |
 
-## Available Plugins
-
-### Security Plugins
-
-Protect your application from common vulnerabilities:
-
-| Plugin                 | Focus Area                                      | Rules                                    |
-| ---------------------- | ----------------------------------------------- | ---------------------------------------- |
-| **browser-security**   | XSS prevention, DOM security                    | <Stat plugin="browser-security" />       |
-| **jwt**                | Token security, algorithm confusion             | <Stat plugin="jwt-security" />                    |
-| **express-security**   | Express.js hardening                            | <Stat plugin="express-security" />       |
-| **node-security**      | Server-side security patterns (includes crypto) | <Stat plugin="node-security" />          |
-| **mongodb-security**   | NoSQL injection prevention                      | <Stat plugin="mongodb-security" />       |
-| **pg**                 | PostgreSQL security                             | <Stat plugin="postgresql-security" />                     |
-| **secure-coding**      | General injection prevention                    | <Stat plugin="secure-coding" />          |
-| **vercel-ai-security** | AI SDK safety                                   | <Stat plugin="vercel-ai-security" />     |
-| **lambda-security**    | AWS Lambda security                             | <Stat plugin="lambda-security" />        |
-| **nestjs-security**    | NestJS security patterns                        | <Stat plugin="nestjs-security" />        |
-| **crypto**             | _(Deprecated)_ Merged into node-security        | —                                        |
-
-### Quality & Architecture Plugins
-
-Enforce best practices and maintainability:
-
-| Plugin              | Focus Area                                 | Rules                              |
-| ------------------- | ------------------------------------------ | ---------------------------------- |
-| **import-next**     | Import organization (8x faster no-cycle)   | <Stat plugin="import-next" />      |
-| **conventions**     | Team coding standards                      | <Stat plugin="conventions" />      |
-| **maintainability** | Code readability                           | <Stat plugin="maintainability" />  |
-| **reliability**     | Error handling patterns                    | <Stat plugin="reliability" />      |
-| **modularity**      | Clean architecture                         | <Stat plugin="modularity" />       |
-| **operability**     | Logging and metrics                        | <Stat plugin="operability" />      |
-| **modernization**   | ES2022+ patterns                           | <Stat plugin="modernization" />    |
-| **react-features**  | Modern React patterns                      | <Stat plugin="react-features" />   |
-| **react-a11y**      | React accessibility                        | <Stat plugin="react-a11y" />       |
-
-<Callout type="success" title="Start Secure">
-  Ready to protect your codebase? Head to the [Installation
-  Guide](/docs/getting-started/installation) to get started.
+<Callout type="info" title="Using an AI coding agent?">
+  Point it at [`/llms.txt`](/llms.txt): an index of every page, written for
+  agents. Every finding also carries its CWE and a fix hint, so the agent can
+  fix it without guessing. See [AI
+  integration](/docs/getting-started/concepts/ai-integration).
 </Callout>

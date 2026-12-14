@@ -89,6 +89,15 @@ requests are rejected; it does not silence the report.
 Fidelity model: `no_missing_validation_pipe.qnt` gains a `Metadata` dimension
 (`On | Off | Extends | Unreadable`) crossed with the global-pipe registration.
 
+_Built in part (night loop, 2026-12-13):_ `MetaOn | MetaOff`, crossed with every
+route pipe. `MetaOn` sets `assumeDecoratorMetadata`; `MetaOff` lints inside a
+temp project whose build is plain `tsc` with no `emitDecoratorMetadata`. Before
+this, the harness linted from the repo root, so the rule's metadata verdict came
+from the checkout it ran in. #2051 and #2079 each failed Fidelity (nestjs-security)
+with 7638 false positives, and both merged because the check is not required.
+`Extends | Unreadable` (both `unknown`, so never reported) and the
+`APP_PIPE` registration remain unmodelled: the harness disables the cross-file scan.
+
 ## Verification
 
 `npx vitest run --config vitest.config.mts src/utils/project-context.test.ts src/rules/no-missing-validation-pipe`
