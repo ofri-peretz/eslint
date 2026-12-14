@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-vercel-ai-security",
-  "version": "3.0.7",
+  "version": "3.0.8",
   "description": "ESLint AI SDK security rules for the Vercel AI SDK — detects prompt injection, system-prompt leaks, hardcoded API keys, and unvalidated model output in generateText and streamText.",
   "type": "commonjs",
   "sideEffects": false,
@@ -86,7 +86,7 @@
     }
   },
   "dependencies": {
-    "@interlace/eslint-devkit": "^2.5.0"
+    "@interlace/eslint-devkit": "^2.5.7"
   },
   "devDependencies": {
     "@ai-sdk/openai": "^4.0.129",
