@@ -98,14 +98,14 @@ const results = await Promise.all(userIds.map((id) => fetchUser(id)));
 
 ## Covered natively by oxlint
 
-oxlint already ships 2 of these 41 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
+oxlint already ships 2 of these 42 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
 
 | This plugin                    | oxlint built-in           |
 | :----------------------------- | :------------------------ |
 | `reliability/error-message`    | `unicorn/error-message`   |
 | `reliability/no-await-in-loop` | `eslint/no-await-in-loop` |
 
-What this package adds to oxlint is the other 39: every rule in the table below that is not listed here.
+What this package adds to oxlint is the other 40: every rule in the table below that is not listed here.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -245,6 +245,7 @@ Install [`eslint-plugin-reliability`](https://www.npmjs.com/package/eslint-plugi
 | [no-then-property](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-then-property?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                                   |          |       |      | Disallow defining a then property, which makes a value look like a promise to await.                         | 🟢  | 💼  |     |     |     |     |
 | [no-transposed-assignment-operator](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-transposed-assignment-operator?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability) |          |       |      | Disallow `=+`, `=-` and `=!`, transposed compound operators that assign instead of update.                   | 🟢  | 💼  |     |     | 💡  |     |
 | [no-unbounded-cause-recursion](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-unbounded-cause-recursion?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)           | CWE-674  |       |      | Require a visited set or depth bound in a function that recurses down error.cause                            | 🟢  |     |     |     |     |     |
+| [no-unclosed-spawn-log-fd](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-unclosed-spawn-log-fd?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                   | CWE-775  |       |      | Disallow leaving open in the parent an fd opened for a child process stdio.                                  | 🟢  |     |     |     |     |     |
 | [no-unhandled-promise](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-unhandled-promise?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                           | CWE-1024 |       |      | Disallow unhandled Promise rejections with LLM-optimized suggestions for proper async error handling.        | 🟢  |     |     |     | 💡  |     |
 | [no-unsafe-type-narrowing](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-unsafe-type-narrowing?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                   |          |       |      | Report double type assertions through unknown or any that bypass the type checker.                           | 🟢  |     |     |     | 💡  |     |
 | [no-unthrown-error](https://eslint.interlace.tools/docs/quality/plugin-reliability/rules/no-unthrown-error?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-reliability)                                 |          |       |      | Disallow constructing an error without throwing it.                                                          | 🟢  | 💼  |     |     | 💡  |     |

@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-14",
   "totalPlugins": 33,
-  "totalRules": 587,
-  "oxlintCompatible": 587,
+  "totalRules": 588,
+  "oxlintCompatible": 588,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3115,7 +3115,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 41,
+      "ruleCount": 42,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3323,6 +3323,12 @@
         },
         {
           "name": "reliability/no-unbounded-cause-recursion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-unclosed-spawn-log-fd",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4492,6 +4498,7 @@
       "no-then-property",
       "no-transposed-assignment-operator",
       "no-unbounded-cause-recursion",
+      "no-unclosed-spawn-log-fd",
       "no-unhandled-promise",
       "no-unsafe-type-narrowing",
       "no-unthrown-error",
@@ -4529,6 +4536,7 @@
       "reliability/no-then-property",
       "reliability/no-transposed-assignment-operator",
       "reliability/no-unbounded-cause-recursion",
+      "reliability/no-unclosed-spawn-log-fd",
       "reliability/no-unsafe-type-narrowing",
       "reliability/no-unthrown-error",
       "reliability/no-void-result-use",

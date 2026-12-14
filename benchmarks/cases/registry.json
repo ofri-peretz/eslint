@@ -7327,6 +7327,30 @@
     {
       "id": "ILB-0266",
       "added": "2026-12-14",
+      "title": "A log fd handed to a child's stdio is never closed in the parent",
+      "rationale": "`const out = openSync(log, 'a'); spawn(cmd, args, { detached: true, stdio: ['ignore', out, out] })` leaves the parent's copy of the descriptor open for the life of the process (CWE-775). The shape fixed in Chorus-AIDLC/Chorus#658 and alchaincyf/huashu-chrome#24; reconstructed, not copied, from those fixes.",
+      "cwe": "CWE-775",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { openSync } from 'node:fs';\nimport { spawn } from 'node:child_process';\n\nexport function startDaemon(logPath: string, args: string[]) {\n  const out = openSync(logPath, 'a');\n  const child = spawn(process.execPath, args, { detached: true, stdio: ['ignore', out, out] });\n  child.unref();\n  return child.pid;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-unclosed-spawn-log-fd",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-unclosed-spawn-log-fd.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0267",
+      "added": "2026-12-14",
       "title": "A script sets document.cookie directly",
       "rationale": "A cookie written from script cannot be HttpOnly, so any script on the page can read it. unicorn/no-document-cookie flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
       "cwe": "CWE-1004",
@@ -7349,7 +7373,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0267",
+      "id": "ILB-0268",
       "added": "2026-12-14",
       "title": "A link navigates to a javascript: URL",
       "rationale": "A javascript: URL runs as script when followed and is blocked by a strict CSP. unicorn/no-javascript-url flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7373,7 +7397,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0268",
+      "id": "ILB-0269",
       "added": "2026-12-14",
       "title": "A script tag carries a malformed integrity value",
       "rationale": "Browsers ignore a malformed integrity value, so the file loads unchecked. unicorn/no-invalid-integrity flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7397,7 +7421,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0269",
+      "id": "ILB-0270",
       "added": "2026-12-14",
       "title": "A selector is built from an unescaped id",
       "rationale": "An id containing selector syntax changes the query or throws. unicorn/require-css-escape flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7421,7 +7445,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0270",
+      "id": "ILB-0271",
       "added": "2026-12-14",
       "title": "A meta CSP lists frame-ancestors",
       "rationale": "Browsers ignore frame-ancestors in a meta CSP, so the page can still be framed. unicorn/no-ineffective-csp-directives flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

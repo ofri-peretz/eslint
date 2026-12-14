@@ -589,3 +589,4 @@ node-security	no-legacy-tls-version	unaware
 node-security	no-path-resolved-command	unaware	
 node-security	no-permissive-file-mode	unaware	
 node-security	no-short-key-size	unaware	
+reliability	no-unclosed-spawn-log-fd	unaware	

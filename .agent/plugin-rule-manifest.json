@@ -2537,6 +2537,11 @@
       "environment": "universal",
       "detection": "data-flow-lightweight",
       "confidence": "review-prompt"
+    },
+    "no-unclosed-spawn-log-fd": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-secure-coding": {
