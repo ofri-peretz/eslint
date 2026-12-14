@@ -51,6 +51,14 @@ import { noVoidResultUse } from './rules/reliability/no-void-result-use';
 import { noExtraArguments } from './rules/reliability/no-extra-arguments';
 import { noImpossibleCharComparison } from './rules/reliability/no-impossible-char-comparison';
 import { noDoublePromiseSettle } from './rules/reliability/no-double-promise-settle';
+import { noAccidentalBitwiseOperator } from './rules/reliability/no-accidental-bitwise-operator';
+import { noArrayPushResult } from './rules/reliability/no-array-push-result';
+import { noAsyncFinallyCallback } from './rules/reliability/no-async-finally-callback';
+import { requireJoinSeparator } from './rules/reliability/require-join-separator';
+import { noConfusingArraySplice } from './rules/reliability/no-confusing-array-splice';
+import { noConfusingArrayWith } from './rules/reliability/no-confusing-array-with';
+import { noCombinableComparison } from './rules/reliability/no-combinable-comparison';
+import { requireToFixedDigits } from './rules/reliability/require-to-fixed-digits';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -94,6 +102,14 @@ export const rules = {
   'no-extra-arguments': noExtraArguments,
   'no-impossible-char-comparison': noImpossibleCharComparison,
   'no-double-promise-settle': noDoublePromiseSettle,
+  'no-accidental-bitwise-operator': noAccidentalBitwiseOperator,
+  'no-array-push-result': noArrayPushResult,
+  'no-async-finally-callback': noAsyncFinallyCallback,
+  'require-join-separator': requireJoinSeparator,
+  'no-confusing-array-splice': noConfusingArraySplice,
+  'no-confusing-array-with': noConfusingArrayWith,
+  'no-combinable-comparison': noCombinableComparison,
+  'require-to-fixed-digits': requireToFixedDigits,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -138,6 +154,14 @@ export const rules = {
   'reliability/no-extra-arguments': noExtraArguments,
   'reliability/no-impossible-char-comparison': noImpossibleCharComparison,
   'reliability/no-double-promise-settle': noDoublePromiseSettle,
+  'reliability/no-accidental-bitwise-operator': noAccidentalBitwiseOperator,
+  'reliability/no-array-push-result': noArrayPushResult,
+  'reliability/no-async-finally-callback': noAsyncFinallyCallback,
+  'reliability/require-join-separator': requireJoinSeparator,
+  'reliability/no-confusing-array-splice': noConfusingArraySplice,
+  'reliability/no-confusing-array-with': noConfusingArrayWith,
+  'reliability/no-combinable-comparison': noCombinableComparison,
+  'reliability/require-to-fixed-digits': requireToFixedDigits,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -198,6 +222,14 @@ export const configs = {
       'reliability/no-extra-arguments': 'warn',
       'reliability/no-impossible-char-comparison': 'warn',
       'reliability/no-double-promise-settle': 'warn',
+      'reliability/no-accidental-bitwise-operator': 'warn',
+      'reliability/no-array-push-result': 'warn',
+      'reliability/no-async-finally-callback': 'warn',
+      'reliability/require-join-separator': 'warn',
+      'reliability/no-confusing-array-splice': 'warn',
+      'reliability/no-confusing-array-with': 'warn',
+      'reliability/no-combinable-comparison': 'warn',
+      'reliability/require-to-fixed-digits': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

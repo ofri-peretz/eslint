@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 34    | 15     | 19       |
+| `recommended` | 42    | 15     | 27       |
 
 ### `recommended`
 
-34 rules:
+42 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
@@ -69,6 +69,14 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-extra-arguments` (warn): Disallow passing more arguments to a local function than it declares.
 - `no-impossible-char-comparison` (warn): Disallow comparing a single character of a string to a longer string.
 - `no-double-promise-settle` (warn): Disallow calling a promise resolver again after it was already called.
+- `no-accidental-bitwise-operator` (warn): Disallow a bitwise `&` / `|` where the operands show a logical operator was meant.
+- `no-array-push-result` (warn): Disallow using the result of `push()` / `unshift()`, which is the new length.
+- `no-async-finally-callback` (warn): Disallow an async function as a `Promise#finally()` callback.
+- `require-join-separator` (warn): Require the separator argument of `Array#join()`.
+- `no-confusing-array-splice` (warn): Disallow `splice()` calls that replace one element or insert at -1.
+- `no-confusing-array-with` (warn): Disallow `Array#with()` at a negative or out-of-range index.
+- `no-combinable-comparison` (warn): Disallow two comparisons of the same operands that one operator expresses.
+- `require-to-fixed-digits` (warn): Require the digits argument of `Number#toFixed()`.
 
 ### Rules in no preset
 

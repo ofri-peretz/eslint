@@ -4,12 +4,18 @@
   "defaultOpen": false,
   "pages": [
     "error-message",
+    "no-accidental-bitwise-operator",
     "no-all-identical-branches",
     "no-always-zero-arithmetic",
+    "no-array-push-result",
+    "no-async-finally-callback",
     "no-await-in-loop",
     "no-await-in-promise-combinator",
     "no-boolean-sort-comparator",
+    "no-combinable-comparison",
     "no-combined-case-values",
+    "no-confusing-array-splice",
+    "no-confusing-array-with",
     "no-double-promise-settle",
     "no-duplicate-branch-body",
     "no-duplicate-set-entry",
@@ -43,6 +49,8 @@
     "no-void-result-use",
     "no-write-only-collection",
     "no-xor-as-power",
-    "require-network-timeout"
+    "require-join-separator",
+    "require-network-timeout",
+    "require-to-fixed-digits"
   ]
 }
