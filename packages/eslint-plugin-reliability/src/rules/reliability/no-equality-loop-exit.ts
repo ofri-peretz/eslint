@@ -83,6 +83,7 @@ export const noEqualityLoopExit = createRule<RuleOptions, MessageIds>({
     function cannotSkip(
       loop: TSESTree.ForStatement,
       test: TSESTree.BinaryExpression,
+      bound: TSESTree.Node,
       step: Step,
     ): boolean {
       if (test.operator !== '!=' && test.operator !== '!==') return false;
@@ -105,7 +106,7 @@ export const noEqualityLoopExit = createRule<RuleOptions, MessageIds>({
           : init?.type === AST_NODE_TYPES.AssignmentExpression
             ? numberLiteral(init.right)
             : undefined;
-      const end = numberLiteral(test.right);
+      const end = numberLiteral(bound);
       if (begin === undefined || end === undefined) return false;
       const up = step.operator === '++' || step.operator === '+=';
       return Math.sign(end - begin) === (up ? 1 : -1);
@@ -117,20 +118,25 @@ export const noEqualityLoopExit = createRule<RuleOptions, MessageIds>({
         if (
           test?.type !== AST_NODE_TYPES.BinaryExpression ||
           !EQUALITY.has(test.operator) ||
-          !update ||
-          test.left.type !== AST_NODE_TYPES.Identifier
+          !update
         )
           return;
         const list = steps(update);
-        const name = test.left.name;
-        if (
-          !list?.some((s) => {
+        if (!list) return;
+        const stepped = (n: TSESTree.Node) =>
+          n.type === AST_NODE_TYPES.Identifier &&
+          list.some((s) => {
             const t = stepTarget(s);
-            return t.type === AST_NODE_TYPES.Identifier && t.name === name;
-          })
-        )
-          return;
-        if (list.length === 1 && cannotSkip(node, test, list[0])) return;
+            return t.type === AST_NODE_TYPES.Identifier && t.name === n.name;
+          });
+        // The counter may sit on either side: `i !== n` or `n !== i`.
+        const bound = stepped(test.left)
+          ? test.right
+          : stepped(test.right)
+            ? test.left
+            : undefined;
+        if (!bound) return;
+        if (list.length === 1 && cannotSkip(node, test, bound, list[0])) return;
         context.report({
           node: test,
           messageId: 'equalityExit',
