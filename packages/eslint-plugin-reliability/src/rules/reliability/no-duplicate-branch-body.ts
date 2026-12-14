@@ -13,6 +13,9 @@
  * Not reported:
  * - bodies of a single statement (`return null;`, `x = 0;`): repeating one
  *   line per condition is often clearer than merging conditions;
+ * - an `else if` body equal to a branch that is not directly above it: the
+ *   conditions between them may guard it (`!d` before `s.key > d.key`), so
+ *   merging would reorder them;
  * - chains and switches where every branch is the same, which
  *   `no-all-identical-branches` reports once.
  */
@@ -30,6 +33,8 @@ type RuleOptions = [];
 interface Branch {
   node: TSESTree.Node;
   statements: TSESTree.Statement[];
+  /** An `else if` / `if` branch whose condition only runs after earlier ones failed. */
+  guarded?: boolean;
 }
 
 export const noDuplicateBranchBody = createRule<RuleOptions, MessageIds>({
@@ -78,6 +83,9 @@ export const noDuplicateBranchBody = createRule<RuleOptions, MessageIds>({
       branches.forEach((branch, i) => {
         if (branch.statements.length < 2) return;
         const earlier = first.get(keys[i]);
+        if (earlier && branch.guarded && keys[i - 1] !== keys[i]) {
+          return; // merging would move the condition past the ones between
+        }
         if (earlier) {
           context.report({
             node: branch.node,
@@ -104,6 +112,7 @@ export const noDuplicateBranchBody = createRule<RuleOptions, MessageIds>({
           branches.push({
             node: current.consequent,
             statements: inner(current.consequent),
+            guarded: branches.length > 0,
           });
           current = current.alternate;
         }
