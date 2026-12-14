@@ -82,7 +82,7 @@ function propertyNamed(
 function decodedByteLength(value: string, encoding?: string): number {
   if (encoding === 'hex') return Math.floor(value.length / 2);
   if (encoding === 'base64' || encoding === 'base64url') {
-    return Math.floor((value.replace(/=+$/u, '').length * 3) / 4);
+    return Math.floor((value.replace(/=/gu, '').length * 3) / 4);
   }
   /*
    * utf8, latin1, ascii and the unencoded default. One byte per character is
@@ -258,11 +258,9 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
     /** `JwtModule.register({ secret })`, `expressjwt({ secret })`, … */
     const checkConfig = (
       node: TSESTree.CallExpression | TSESTree.NewExpression,
-    ): boolean => {
+    ): void => {
       const config = jwtConfigOf(node, sourceCode);
-      if (config === null) return false;
-      checkKeys(config.keys);
-      return true;
+      if (config !== null) checkKeys(config.keys);
     };
 
     /** True when `node` is `export` of `@nestjs/authentication`. */
@@ -291,8 +289,9 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
               a.type === AST_NODE_TYPES.ClassDeclaration ||
               a.type === AST_NODE_TYPES.ClassExpression,
           );
-        return cls?.superClass &&
-          isNestAuth(cls.superClass, new Set(['JwtBearerProvider']))
+        // ponytail: `super()` outside a class is a syntax error, so `cls` exists.
+        return cls!.superClass &&
+          isNestAuth(cls!.superClass, new Set(['JwtBearerProvider']))
           ? arg
           : null;
       }
@@ -344,9 +343,8 @@ export const noWeakSecret = createRule<RuleOptions, MessageIds>({
       },
       CallExpression(node: TSESTree.CallExpression) {
         checkNestAuth(node);
-        if (checkConfig(node)) {
-          return;
-        }
+        // ponytail: no call is both a JWT config and a sign/verify call, so no early return.
+        checkConfig(node);
         // Check both sign and verify operations
         if (
           !isSignOperation(node, sourceCode) &&

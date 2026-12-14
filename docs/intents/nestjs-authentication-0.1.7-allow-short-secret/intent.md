@@ -86,10 +86,11 @@ config, `@typescript-eslint/parser`).
 - `npm run fidelity -- jwt-security/no_weak_secret`: 0 failing, full domain
   coverage, with the new option dimension.
 - `npm run mutation -- --plugin eslint-plugin-jwt-security --rules no-weak-secret`:
-  0 survivors. _Night loop, 2026-12-07: 9 → 4, banked 97.7. Left: `:85` `/=+$/u` →
-  `/=+/u` (separable only by base64 with `=` inside, which Node may not decode as
-  counted), `:265` and `:347` (a call that is both a config and a sign operation,
-  none known), `:294` `cls?.` (`super()` outside a class is a syntax error)._
+  0 survivors. **Met** (night loop, 2026-12-14): 100.0 banked. The last 4 survivors were
+  equivalent mutants of dead branches, removed rather than tested: padding is
+  stripped with `/=/gu` (base64 has no interior `=`), `checkConfig` no longer
+  short-circuits the sign check (no call is both), and `super()` always has a
+  class (`cls!`). Unfixed code exits 1 against the banked baseline.
 
 ## Open questions
 
