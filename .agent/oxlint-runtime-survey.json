@@ -2794,7 +2794,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-boolean-sort-comparator": {
-      "cases": 52,
+      "cases": 53,
       "failed": 0,
       "examples": []
     },
@@ -2803,8 +2803,13 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-double-promise-settle": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-duplicate-branch-body": {
-      "cases": 11,
+      "cases": 13,
       "failed": 0,
       "examples": []
     },
@@ -2819,12 +2824,22 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-equality-loop-exit": {
-      "cases": 13,
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-extra-arguments": {
+      "cases": 22,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/no-identical-operands": {
-      "cases": 27,
+      "cases": 31,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-impossible-char-comparison": {
+      "cases": 28,
       "failed": 0,
       "examples": []
     },
@@ -2845,6 +2860,11 @@
     },
     "eslint-plugin-reliability/no-label-in-switch": {
       "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-literal-call": {
+      "cases": 12,
       "failed": 0,
       "examples": []
     },
@@ -2869,7 +2889,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-negated-equality-operand": {
-      "cases": 12,
+      "cases": 14,
       "failed": 0,
       "examples": []
     },
@@ -2889,7 +2909,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-shared-fill-reference": {
-      "cases": 29,
+      "cases": 34,
       "failed": 0,
       "examples": []
     },
@@ -2933,6 +2953,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-void-result-use": {
+      "cases": 29,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-write-only-collection": {
       "cases": 40,
       "failed": 0,
@@ -2964,7 +2989,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-boolean-sort-comparator": {
-      "cases": 52,
+      "cases": 53,
       "failed": 0,
       "examples": []
     },
@@ -2973,8 +2998,13 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-double-promise-settle": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-duplicate-branch-body": {
-      "cases": 11,
+      "cases": 13,
       "failed": 0,
       "examples": []
     },
@@ -2989,12 +3019,22 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-equality-loop-exit": {
-      "cases": 13,
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-extra-arguments": {
+      "cases": 22,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-identical-operands": {
-      "cases": 27,
+      "cases": 31,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-impossible-char-comparison": {
+      "cases": 28,
       "failed": 0,
       "examples": []
     },
@@ -3018,6 +3058,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-literal-call": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-loop-counter-reassignment": {
       "cases": 21,
       "failed": 0,
@@ -3034,7 +3079,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-negated-equality-operand": {
-      "cases": 12,
+      "cases": 14,
       "failed": 0,
       "examples": []
     },
@@ -3054,7 +3099,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-shared-fill-reference": {
-      "cases": 29,
+      "cases": 34,
       "failed": 0,
       "examples": []
     },
@@ -3085,6 +3130,11 @@
     },
     "eslint-plugin-reliability/reliability/no-unthrown-error": {
       "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-void-result-use": {
+      "cases": 29,
       "failed": 0,
       "examples": []
     },

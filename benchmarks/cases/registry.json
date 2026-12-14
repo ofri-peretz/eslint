@@ -7035,6 +7035,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0254",
+      "added": "2026-12-14",
+      "title": "A literal is called as a function",
+      "rationale": "`'total'(items)` throws a TypeError every time it runs; it is almost always a dropped operator or tag. sonarjs/no-literal-call catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function total(items: number[]) {\n  const sum = 'total'(items);\n  return sum;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-literal-call",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-literal-call.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0255",
+      "added": "2026-12-14",
+      "title": "The result of a function that returns nothing is used",
+      "rationale": "`save()` never returns a value, so `const saved = save(user)` is always undefined. sonarjs/no-use-of-empty-return-value catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function save(user: { id: number }) {\n  console.log(user.id);\n}\n\nexport function run(user: { id: number }) {\n  const saved = save(user);\n  return saved;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-void-result-use",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-void-result-use.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0256",
+      "added": "2026-12-14",
+      "title": "A call passes more arguments than the function takes",
+      "rationale": "`add(1, 2, 3)` against `add(a, b)` drops the `3` without a sound. sonarjs/no-extra-arguments catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function add(a: number, b: number) {\n  return a + b;\n}\n\nexport const total = add(1, 2, 3);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-extra-arguments",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-extra-arguments.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0257",
+      "added": "2026-12-14",
+      "title": "One character is compared with a longer string",
+      "rationale": "`name[0] === 'ad'` is always false: one character never equals two. unicorn/no-invalid-character-comparison catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function isAdmin(): boolean {\n  const name = 'admin';\n  return name[0] === 'ad';\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-impossible-char-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-impossible-char-comparison.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0258",
+      "added": "2026-12-14",
+      "title": "A promise is settled twice",
+      "rationale": "The second `resolve` after `reject` is a silent no-op, usually from a missing `return`. unicorn/no-multiple-promise-resolver-calls catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(failed: boolean, err: Error) {\n  return new Promise<number>((resolve, reject) => {\n    if (failed) reject(err);\n    resolve(1);\n  });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-double-promise-settle",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-double-promise-settle.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

@@ -89,7 +89,17 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-shared-fill-reference');
     expect(ruleKeys).toContain('reliability/no-duplicate-set-entry');
 
-    expect(ruleKeys.length).toBe(72); // 36 flat + 36 categorized
+    expect(ruleKeys).toContain('no-literal-call');
+    expect(ruleKeys).toContain('reliability/no-literal-call');
+    expect(ruleKeys).toContain('no-void-result-use');
+    expect(ruleKeys).toContain('reliability/no-void-result-use');
+    expect(ruleKeys).toContain('no-extra-arguments');
+    expect(ruleKeys).toContain('reliability/no-extra-arguments');
+    expect(ruleKeys).toContain('no-impossible-char-comparison');
+    expect(ruleKeys).toContain('reliability/no-impossible-char-comparison');
+    expect(ruleKeys).toContain('no-double-promise-settle');
+    expect(ruleKeys).toContain('reliability/no-double-promise-settle');
+    expect(ruleKeys.length).toBe(82); // 41 flat + 41 categorized
   });
 
   it('should export rules matching plugin.rules', () => {
