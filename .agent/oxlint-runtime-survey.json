@@ -2993,6 +2993,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-unclosed-spawn-log-fd": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-unhandled-promise": {
       "cases": 166,
       "failed": 0,
@@ -3205,6 +3210,11 @@
     },
     "eslint-plugin-reliability/reliability/no-unbounded-cause-recursion": {
       "cases": 87,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-unclosed-spawn-log-fd": {
+      "cases": 25,
       "failed": 0,
       "examples": []
     },

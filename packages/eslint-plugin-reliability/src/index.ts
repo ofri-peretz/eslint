@@ -59,6 +59,7 @@ import { noConfusingArraySplice } from './rules/reliability/no-confusing-array-s
 import { noConfusingArrayWith } from './rules/reliability/no-confusing-array-with';
 import { noCombinableComparison } from './rules/reliability/no-combinable-comparison';
 import { requireToFixedDigits } from './rules/reliability/require-to-fixed-digits';
+import { noUnclosedSpawnLogFd } from './rules/reliability/no-unclosed-spawn-log-fd';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -110,6 +111,7 @@ export const rules = {
   'no-confusing-array-with': noConfusingArrayWith,
   'no-combinable-comparison': noCombinableComparison,
   'require-to-fixed-digits': requireToFixedDigits,
+  'no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -162,6 +164,7 @@ export const rules = {
   'reliability/no-confusing-array-with': noConfusingArrayWith,
   'reliability/no-combinable-comparison': noCombinableComparison,
   'reliability/require-to-fixed-digits': requireToFixedDigits,
+  'reliability/no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**

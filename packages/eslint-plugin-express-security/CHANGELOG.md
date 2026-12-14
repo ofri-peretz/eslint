@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-express-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.5.0
+
+### Minor Changes
+
+- **✨ Feature** — Two rules from the sonarjs gap: `require-upload-size-limit` (multer, express-fileupload, busboy or formidable created with no per-file size cap, CWE-770) and `no-x-powered-by-header` (an Express app that never turns off `X-Powered-By`, CWE-200). Both are `warn` in `recommended` and on in `strict`.
+
 ## 4.4.6
 
 ### Patch Changes

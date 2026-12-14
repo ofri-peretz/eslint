@@ -2508,6 +2508,11 @@
       "detection": "data-flow-lightweight",
       "confidence": "review-prompt"
     },
+    "no-unclosed-spawn-log-fd": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
     "no-accidental-bitwise-operator": {
       "environment": "universal",
       "detection": "structural-pattern",

@@ -7327,6 +7327,30 @@
     {
       "id": "ILB-0266",
       "added": "2026-12-14",
+      "title": "A log fd handed to a child's stdio is never closed in the parent",
+      "rationale": "`const out = openSync(log, 'a'); spawn(cmd, args, { detached: true, stdio: ['ignore', out, out] })` leaves the parent's copy of the descriptor open for the life of the process (CWE-775). The shape fixed in Chorus-AIDLC/Chorus#658 and alchaincyf/huashu-chrome#24; reconstructed, not copied, from those fixes.",
+      "cwe": "CWE-775",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { openSync } from 'node:fs';\nimport { spawn } from 'node:child_process';\n\nexport function startDaemon(logPath: string, args: string[]) {\n  const out = openSync(logPath, 'a');\n  const child = spawn(process.execPath, args, { detached: true, stdio: ['ignore', out, out] });\n  child.unref();\n  return child.pid;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-unclosed-spawn-log-fd",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-unclosed-spawn-log-fd.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0267",
+      "added": "2026-12-14",
       "title": "A bitwise & where a logical && was meant",
       "rationale": "`user & user.isAdmin` coerces both sides to 32-bit integers, so the check is 0 or 1 by accident instead of a guard. unicorn/no-accidental-bitwise-operator flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
       "cwe": null,
@@ -7349,7 +7373,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0267",
+      "id": "ILB-0268",
       "added": "2026-12-14",
       "title": "The return value of push used as if it were the array",
       "rationale": "`push` returns the new length, so `return list.push(item)` hands the caller a number. unicorn/no-return-array-push flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7373,7 +7397,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0268",
+      "id": "ILB-0269",
       "added": "2026-12-14",
       "title": "An async callback passed to Promise.finally",
       "rationale": "`finally` ignores the callback's returned promise value, so a rejection inside the async cleanup replaces the original outcome and its awaited work is easy to misread. unicorn/no-async-promise-finally flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7397,7 +7421,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0269",
+      "id": "ILB-0270",
       "added": "2026-12-14",
       "title": "Array join with no separator",
       "rationale": "`join()` defaults to a comma, which readers often mistake for an empty string. unicorn/require-array-join-separator flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7421,7 +7445,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0270",
+      "id": "ILB-0271",
       "added": "2026-12-14",
       "title": "splice used to replace a single element",
       "rationale": "`list.splice(i, 1, value)` replaces one element through an API built for removal; `list[i] = value` or `with` says it directly. unicorn/no-confusing-array-splice flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7445,7 +7469,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0271",
+      "id": "ILB-0272",
       "added": "2026-12-14",
       "title": "Array.with called with list.length as the index",
       "rationale": "`list.with(list.length, v)` throws a RangeError: `with` cannot append. unicorn/no-confusing-array-with flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7469,7 +7493,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0272",
+      "id": "ILB-0273",
       "added": "2026-12-14",
       "title": "Two comparisons of the same operands joined by ||",
       "rationale": "`a === b || a < b` is `a <= b` written twice, and the long form hides a typo when the operands drift. unicorn/no-double-comparison flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7493,7 +7517,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0273",
+      "id": "ILB-0274",
       "added": "2026-12-14",
       "title": "toFixed called with no digits argument",
       "rationale": "`n.toFixed()` rounds to zero digits, which reads like a formatting call that forgot its argument. unicorn/require-number-to-fixed-digits-argument flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

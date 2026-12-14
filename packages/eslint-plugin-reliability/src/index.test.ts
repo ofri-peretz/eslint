@@ -115,7 +115,9 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-combinable-comparison');
     expect(ruleKeys).toContain('require-to-fixed-digits');
     expect(ruleKeys).toContain('reliability/require-to-fixed-digits');
-    expect(ruleKeys.length).toBe(98); // 49 flat + 49 categorized
+    expect(ruleKeys.length).toBe(100); // 50 flat + 50 categorized
+    expect(ruleKeys).toContain('no-unclosed-spawn-log-fd');
+    expect(ruleKeys).toContain('reliability/no-unclosed-spawn-log-fd');
   });
 
   it('should export rules matching plugin.rules', () => {
