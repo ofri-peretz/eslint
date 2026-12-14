@@ -1,9 +1,44 @@
 {
-  "releaseCount": 1804,
+  "releaseCount": 1806,
   "packageCount": 68,
-  "entryCount": 3764,
+  "entryCount": 3767,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.7.1",
+      "date": "2026-12-14T08:20:59Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "two false positives from an outside-repo scan. `no-identical-operands` no longer reports `x === x` / `x == x` on a plain identifier (the NaN idiom, like `x !== x` already). `no-negated-equality-operand` no longer reports `!a === !b` / `!a !== !b`, the boolean XOR idiom.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.7.1",
+      "date": "2026-12-14T08:19:33Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "two false positives from an outside-repo scan. `no-identical-operands` no longer reports `x === x` / `x == x` on a plain identifier (the NaN idiom, like `x !== x` already). `no-negated-equality-operand` no longer reports `!a === !b` / `!a !== !b`, the boolean XOR idiom.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
@@ -36652,14 +36687,14 @@
     {
       "package": "eslint-plugin-reliability",
       "short": "eslint-plugin-reliability",
-      "version": "5.7.1",
+      "version": "5.7.2",
       "date": null,
       "isApp": false,
       "isPrivate": false,
       "entries": [
         {
           "kind": "fix",
-          "title": "two false positives from an outside-repo scan. `no-identical-operands` no longer reports `x === x` / `x == x` on a plain identifier (the NaN idiom, like `x !== x` already). `no-negated-equality-operand` no longer reports `!a === !b` / `!a !== !b`, the boolean XOR idiom.",
+          "title": "`no-duplicate-branch-body` no longer reports an `else if` whose body matches a branch that is not directly above it. The conditions in between can guard it (`else if (!d)` before `else if (s.key > d.key)`), so merging them reorders the checks.",
           "pr": null
         }
       ]
@@ -36847,19 +36882,19 @@
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
-      "version": "5.7.1",
+      "version": "5.7.2",
       "date": null,
       "isApp": false,
       "isPrivate": false,
       "entries": [
         {
           "kind": "fix",
-          "title": "two false positives from an outside-repo scan. `no-identical-operands` no longer reports `x === x` / `x == x` on a plain identifier (the NaN idiom, like `x !== x` already). `no-negated-equality-operand` no longer reports `!a === !b` / `!a !== !b`, the boolean XOR idiom.",
+          "title": "`no-duplicate-branch-body` no longer reports an `else if` whose body matches a branch that is not directly above it. The conditions in between can guard it (`else if (!d)` before `else if (s.key > d.key)`), so merging them reorders the checks.",
           "pr": null
         },
         {
           "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.1`",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.2`",
           "pr": null
         }
       ]
