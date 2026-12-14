@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **685 of 715**
-rules (95.8%) run on both engines. The 30 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **685 of 717**
+rules (95.5%) run on both engines. The 32 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -32,7 +32,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | cli-floor           |           4 / 4 |    100% |     182 / 182 |    100% |
 | conventions         |         15 / 22 |   68.1% |     581 / 585 |   99.3% |
 | drizzle-security    |           4 / 4 |    100% |       86 / 86 |    100% |
-| express-security    |         28 / 28 |    100% |   1582 / 1582 |    100% |
+| express-security    |         28 / 30 |   93.3% |   1582 / 1582 |    100% |
 | gemini-security     |           3 / 3 |    100% |       72 / 72 |    100% |
 | grpc-security       |           8 / 8 |    100% |     257 / 257 |    100% |
 | import-next         |         55 / 59 |   93.2% |   2154 / 2154 |    100% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       685 / 715 |   95.8% | 39753 / 39847 |   99.7% |
+| **all**             |       685 / 717 |   95.5% | 39753 / 39847 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,7 +70,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |    13 |
+| No RuleTester cases to measure        | `unmeasured`      |    15 |
 
 | Rule                                             | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :----------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -81,6 +81,8 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `conventions/no-duplicated-guidance`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/procedure-in-memory`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/subagent-declares-model`            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `express-security/no-x-powered-by-header`        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `express-security/require-upload-size-limit`     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `import-next/default`                            | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (hasParserServices).                                                                                                                                   |
 | `import-next/named`                              | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (hasParserServices).                                                                                                                                   |
 | `import-next/namespace`                          | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (hasParserServices).                                                                                                                                   |
