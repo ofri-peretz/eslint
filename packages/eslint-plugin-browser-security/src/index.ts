@@ -28,6 +28,11 @@ import { TSESLint, withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 // XSS Prevention Rules
 import { noInnerhtml } from './rules/no-innerhtml';
 import { noEval } from './rules/no-eval';
+import { noJavascriptUrl } from './rules/no-javascript-url';
+import { requireCssEscape } from './rules/require-css-escape';
+import { noInvalidSriIntegrity } from './rules/no-invalid-sri-integrity';
+import { noIneffectiveCspDirective } from './rules/no-ineffective-csp-directive';
+import { noDocumentCookie } from './rules/no-document-cookie';
 
 // postMessage Security
 import { requirePostmessageOriginCheck } from './rules/require-postmessage-origin-check';
@@ -101,6 +106,11 @@ export const rules: Record<
   // XSS Prevention
   'no-innerhtml': noInnerhtml,
   'no-eval': noEval,
+  'no-javascript-url': noJavascriptUrl,
+  'require-css-escape': requireCssEscape,
+  'no-invalid-sri-integrity': noInvalidSriIntegrity,
+  'no-ineffective-csp-directive': noIneffectiveCspDirective,
+  'no-document-cookie': noDocumentCookie,
 
   // postMessage Security
   'require-postmessage-origin-check': requirePostmessageOriginCheck,
@@ -193,6 +203,10 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   // Critical - XSS Prevention
   'browser-security/no-innerhtml': 'error',
   'browser-security/no-eval': 'error',
+  'browser-security/no-javascript-url': 'warn',
+  'browser-security/no-invalid-sri-integrity': 'warn',
+  'browser-security/no-ineffective-csp-directive': 'warn',
+  'browser-security/require-css-escape': 'warn',
 
   // High - postMessage Security
   'browser-security/require-postmessage-origin-check': 'error',

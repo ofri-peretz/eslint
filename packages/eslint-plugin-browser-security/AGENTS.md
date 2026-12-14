@@ -32,8 +32,8 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
 | `flagship`    | 1     | 1      | 0        |
-| `recommended` | 33    | 32     | 1        |
-| `strict`      | 46    | 46     | 0        |
+| `recommended` | 37    | 32     | 5        |
+| `strict`      | 51    | 51     | 0        |
 | `xss`         | 2     | 2      | 0        |
 | `storage`     | 1     | 1      | 0        |
 | `postmessage` | 2     | 2      | 0        |
@@ -48,10 +48,14 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 ### `recommended`
 
-33 rules:
+37 rules:
 
 - `no-innerhtml` (error): Disallow dangerous innerHTML/outerHTML assignments that can lead to XSS.
 - `no-eval` (error): Disallow eval(), Function(), and other code execution patterns.
+- `no-javascript-url` (warn): Disallow javascript: URLs.
+- `no-invalid-sri-integrity` (warn): Disallow a malformed Subresource Integrity (integrity) value.
+- `no-ineffective-csp-directive` (warn): Disallow CSP directives that a meta-tag policy ignores (frame-ancestors, report-uri, report-to, sandbox).
+- `require-css-escape` (warn): Require CSS.escape() for a dynamic value spliced into a DOM selector.
 - `require-postmessage-origin-check` (error): Require origin validation in postMessage event listeners.
 - `no-postmessage-wildcard-origin` (error): Disallow using wildcard (*) as targetOrigin in postMessage calls.
 - `no-postmessage-innerhtml` (error): Disallow using innerHTML or similar methods with postMessage data.
@@ -86,8 +90,9 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 ### `strict`
 
-Everything in `recommended` plus 13 more (some shared rules run at a different severity here):
+Everything in `recommended` plus 14 more (some shared rules run at a different severity here):
 
+- `no-document-cookie` (error): Disallow writing document.cookie; use the Cookie Store API instead.
 - `no-clickjacking` (error): Detects clickjacking vulnerabilities and missing frame protections.
 - `no-missing-cors-check` (error): Detects missing CORS validation (wildcard CORS, missing origin check).
 - `no-missing-csrf-protection` (error): Detects missing CSRF token validation in POST/PUT/DELETE requests.

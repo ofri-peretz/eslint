@@ -1185,7 +1185,13 @@
           "timeout": 3
         }
       },
-      "pending": []
+      "pending": [
+        "no-document-cookie",
+        "no-ineffective-csp-directive",
+        "no-invalid-sri-integrity",
+        "no-javascript-url",
+        "require-css-escape"
+      ]
     },
     "secure-coding": {
       "rules": {
