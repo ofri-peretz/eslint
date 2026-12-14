@@ -20,6 +20,12 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('no-void-result-use', noVoidResultUse, {
   valid: [
+    { name: 'guarded statement', code: 'function f() {} ok && f();' },
+    { name: 'ternary statement', code: 'function f() {} ok ? f() : 0;' },
+    {
+      name: 'guarded return',
+      code: 'function f() {} function g() { return ok && f(); }',
+    },
     {
       name: 'declare function has no body',
       code: 'declare function f(): void; const x = f();',
@@ -75,6 +81,36 @@ ruleTester.run('no-void-result-use', noVoidResultUse, {
     {
       name: 'logical operand',
       code: 'function f() {} const y = f() || 1;',
+      errors: [{ messageId: 'voidResultUsed' }],
+    },
+    {
+      name: 'switch discriminant',
+      code: 'function f() {} switch (f()) {}',
+      errors: [{ messageId: 'voidResultUsed' }],
+    },
+    {
+      name: 'for test',
+      code: 'function f() {} for (; f(); ) {}',
+      errors: [{ messageId: 'voidResultUsed' }],
+    },
+    {
+      name: 'do-while test',
+      code: 'function f() {} do {} while (f());',
+      errors: [{ messageId: 'voidResultUsed' }],
+    },
+    {
+      name: 'logical branch whose value is then used',
+      code: 'function f() {} const y = ok && f();',
+      errors: [{ messageId: 'voidResultUsed' }],
+    },
+    {
+      name: 'ternary branch whose value is then used',
+      code: 'function f() {} const y = ok ? f() : 1;',
+      errors: [{ messageId: 'voidResultUsed' }],
+    },
+    {
+      name: 'logical left operand as guard',
+      code: 'function f() {} f() && ok;',
       errors: [{ messageId: 'voidResultUsed' }],
     },
     {

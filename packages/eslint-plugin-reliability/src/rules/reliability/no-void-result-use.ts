@@ -128,11 +128,17 @@ export const noVoidResultUse = createRule<RuleOptions, MessageIds>({
     function isConsumed(call: TSESTree.CallExpression): boolean {
       let child: TSESTree.Node = call;
       let parent = call.parent;
+      // `ok && log()` / `ok ? log() : 0` pass their branch value through, so
+      // the call is only consumed if the whole expression is.
       while (
         parent &&
         (parent.type === AST_NODE_TYPES.TSNonNullExpression ||
           parent.type === AST_NODE_TYPES.TSAsExpression ||
-          parent.type === AST_NODE_TYPES.TSSatisfiesExpression)
+          parent.type === AST_NODE_TYPES.TSSatisfiesExpression ||
+          (parent.type === AST_NODE_TYPES.LogicalExpression &&
+            parent.right === child) ||
+          (parent.type === AST_NODE_TYPES.ConditionalExpression &&
+            parent.test !== child))
       ) {
         child = parent;
         parent = parent.parent;
@@ -152,8 +158,12 @@ export const noVoidResultUse = createRule<RuleOptions, MessageIds>({
         case AST_NODE_TYPES.BinaryExpression:
         case AST_NODE_TYPES.LogicalExpression:
           return true;
+        case AST_NODE_TYPES.SwitchStatement:
+          return parent.discriminant === child;
         case AST_NODE_TYPES.IfStatement:
         case AST_NODE_TYPES.WhileStatement:
+        case AST_NODE_TYPES.DoWhileStatement:
+        case AST_NODE_TYPES.ForStatement:
         case AST_NODE_TYPES.ConditionalExpression:
           return parent.test === child;
         default: // incl. `return log()`, a common forwarding wrapper

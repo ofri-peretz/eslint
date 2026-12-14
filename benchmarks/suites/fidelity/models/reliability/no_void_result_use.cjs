@@ -19,11 +19,16 @@ const USE = {
   Binary: (c) => `const y = ${c} + 1;`,
   Forward: (c) => `return ${c};`,
   Statement: (c) => `${c};`,
+  Guard: (c) => `ok && ${c};`,
+  Ternary: (c) => `ok ? ${c} : 0;`,
+  Switch: (c) => `switch (${c}) {}`,
+  For: (c) => `for (; ${c}; ) {}`,
+  DoWhile: (c) => `do {} while (${c});`,
 };
 
 module.exports = {
   rule: 'no-void-result-use',
-  domain: 7 * 8 * 2,
+  domain: 7 * 13 * 2,
   traces: 4000,
   key: keyOf('kind', 'use', 'call'),
   code: (s) => {
@@ -31,6 +36,7 @@ module.exports = {
     return [
       'declare function g(): void;',
       'declare function h(v: unknown): void;',
+      'declare const ok: boolean;',
       KIND[tag(s.kind)],
       'export function main() {',
       `  ${USE[tag(s.use)](call)}`,
