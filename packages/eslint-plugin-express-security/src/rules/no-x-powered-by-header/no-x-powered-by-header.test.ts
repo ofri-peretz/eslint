@@ -57,6 +57,24 @@ const app = express();
 app.use(helmet(options));`,
       },
       {
+        name: 'helmet held in a variable abstains for the file',
+        code: `import express from 'express';
+import helmet from 'helmet';
+const a = express();
+const b = express();
+const security = helmet();
+a.use(security);`,
+      },
+      {
+        name: 'helmet mounted on every app',
+        code: `import express from 'express';
+import helmet from 'helmet';
+const a = express();
+const b = express();
+a.use(helmet());
+b.use(helmet());`,
+      },
+      {
         name: 'helmet with other options still removes it',
         code: `import express from 'express';
 import helmet from 'helmet';
@@ -123,6 +141,15 @@ app.set('x-powered-by', true);`,
 import helmet from 'helmet';
 const app = express();
 app.use(helmet({ xPoweredBy: false }));`,
+        errors: ERR,
+      },
+      {
+        name: 'helmet on one app does not cover another',
+        code: `import express from 'express';
+import helmet from 'helmet';
+const a = express();
+const b = express();
+a.use(helmet());`,
         errors: ERR,
       },
       {

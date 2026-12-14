@@ -129,7 +129,20 @@ export const noXPoweredByHeader = createRule<RuleOptions, MessageIds>({
       },
       CallExpression(node: TSESTree.CallExpression) {
         if (helmetRemovesHeader(node, helmet)) {
-          helmetMounted = true;
+          // app.use(helmet()) covers that app only; helmet() held elsewhere
+          // (a variable, a router) is unknown, so it abstains for the file.
+          const parent = node.parent;
+          if (
+            parent?.type === AST_NODE_TYPES.CallExpression &&
+            parent.arguments.includes(node) &&
+            parent.callee.type === AST_NODE_TYPES.MemberExpression &&
+            parent.callee.object.type === AST_NODE_TYPES.Identifier &&
+            propertyName(parent.callee) === 'use'
+          ) {
+            handled.add(parent.callee.object.name);
+          } else {
+            helmetMounted = true;
+          }
           return;
         }
         const callee = node.callee;

@@ -13,11 +13,13 @@ const HANDLING = {
   HelmetXOff: () => 'app.use(helmet({ xPoweredBy: false }));',
   HelmetHideOff: () => 'app.use(helmet({ hidePoweredBy: false }));',
   OtherAppDisable: () => "other.disable('x-powered-by');",
+  HelmetOtherApp: () => 'other.use(helmet());',
+  HelmetInVariable: () => 'const security = helmet();\napp.use(security);',
 };
 
 module.exports = {
   rule: 'no-x-powered-by-header',
-  domain: 36, // 12 handlings x 3 contexts
+  domain: 42, // 14 handlings x 3 contexts
   traces: 1500,
   key: (s) => `handling=${tag(s.h)} ctx=${tag(s.ctx)}`,
   code: (s) => {
@@ -36,7 +38,8 @@ module.exports = {
       head,
       "import helmet from 'helmet';",
       decl,
-      ctx !== 'NoExpress' && tag(s.h) === 'OtherAppDisable'
+      ctx !== 'NoExpress' &&
+      (tag(s.h) === 'OtherAppDisable' || tag(s.h) === 'HelmetOtherApp')
         ? 'const other = express();'
         : '',
       HANDLING[tag(s.h)](),
