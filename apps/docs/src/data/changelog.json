@@ -5,6 +5,41 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-express-security",
+      "short": "oxlint-plugin-express-security",
+      "version": "4.5.0",
+      "date": "2026-12-14T19:42:09Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Two rules from the sonarjs gap: `require-upload-size-limit` (multer, express-fileupload, busboy or formidable created with no per-file size cap, CWE-770) and `no-x-powered-by-header` (an Express app that never turns off `X-Powered-By`, CWE-200). Both are `warn` in `recommended` and on in `strict`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.5.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-express-security",
+      "short": "eslint-plugin-express-security",
+      "version": "4.5.0",
+      "date": "2026-12-14T19:39:12Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Two rules from the sonarjs gap: `require-upload-size-limit` (multer, express-fileupload, busboy or formidable created with no per-file size cap, CWE-770) and `no-x-powered-by-header` (an Express app that never turns off `X-Powered-By`, CWE-200). Both are `warn` in `recommended` and on in `strict`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-node-security",
       "short": "oxlint-plugin-node-security",
       "version": "6.5.0",
@@ -36470,21 +36505,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-express-security",
-      "short": "eslint-plugin-express-security",
-      "version": "4.5.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Two rules from the sonarjs gap: `require-upload-size-limit` (multer, express-fileupload, busboy or formidable created with no per-file size cap, CWE-770) and `no-x-powered-by-header` (an Express app that never turns off `X-Powered-By`, CWE-200). Both are `warn` in `recommended` and on in `strict`.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -36885,26 +36905,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-express-security",
-      "short": "oxlint-plugin-express-security",
-      "version": "4.5.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Two rules from the sonarjs gap: `require-upload-size-limit` (multer, express-fileupload, busboy or formidable created with no per-file size cap, CWE-770) and `no-x-powered-by-header` (an Express app that never turns off `X-Powered-By`, CWE-200). Both are `warn` in `recommended` and on in `strict`.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.5.0`",
           "pr": null
         }
       ]
