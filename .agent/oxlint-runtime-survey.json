@@ -2798,6 +2798,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-empty-collection-read": {
+      "cases": 49,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-identical-operands": {
       "cases": 21,
       "failed": 0,
@@ -2815,6 +2820,11 @@
     },
     "eslint-plugin-reliability/no-label-in-switch": {
       "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-mismatched-loop-counter": {
+      "cases": 42,
       "failed": 0,
       "examples": []
     },
@@ -2878,6 +2888,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-write-only-collection": {
+      "cases": 39,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-all-identical-branches": {
       "cases": 15,
       "failed": 0,
@@ -2903,6 +2918,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-empty-collection-read": {
+      "cases": 49,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-identical-operands": {
       "cases": 21,
       "failed": 0,
@@ -2920,6 +2940,11 @@
     },
     "eslint-plugin-reliability/reliability/no-label-in-switch": {
       "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-mismatched-loop-counter": {
+      "cases": 42,
       "failed": 0,
       "examples": []
     },
@@ -2965,6 +2990,11 @@
     },
     "eslint-plugin-reliability/reliability/no-unthrown-error": {
       "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-write-only-collection": {
+      "cases": 39,
       "failed": 0,
       "examples": []
     },

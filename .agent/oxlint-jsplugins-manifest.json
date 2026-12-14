@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-13",
   "totalPlugins": 33,
-  "totalRules": 557,
-  "oxlintCompatible": 557,
+  "totalRules": 560,
+  "oxlintCompatible": 560,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3043,7 +3043,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 23,
+      "ruleCount": 26,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3100,6 +3100,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-empty-collection-read",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-identical-operands",
           "portability": "compatible",
           "blockers": [],
@@ -3119,6 +3125,12 @@
         },
         {
           "name": "reliability/no-label-in-switch",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-mismatched-loop-counter",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3173,6 +3185,12 @@
         },
         {
           "name": "reliability/no-unthrown-error",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-write-only-collection",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4272,10 +4290,12 @@
       "no-await-in-promise-combinator",
       "no-combined-case-values",
       "no-duplicate-branch-body",
+      "no-empty-collection-read",
       "no-identical-operands",
       "no-inline-listener-removal",
       "no-jsdoc-terminator-in-example",
       "no-label-in-switch",
+      "no-mismatched-loop-counter",
       "no-missing-error-context",
       "no-missing-null-checks",
       "no-overwritten-element",
@@ -4288,15 +4308,18 @@
       "no-unhandled-promise",
       "no-unsafe-type-narrowing",
       "no-unthrown-error",
+      "no-write-only-collection",
       "reliability/no-all-identical-branches",
       "reliability/no-await-in-loop",
       "reliability/no-await-in-promise-combinator",
       "reliability/no-combined-case-values",
       "reliability/no-duplicate-branch-body",
+      "reliability/no-empty-collection-read",
       "reliability/no-identical-operands",
       "reliability/no-inline-listener-removal",
       "reliability/no-jsdoc-terminator-in-example",
       "reliability/no-label-in-switch",
+      "reliability/no-mismatched-loop-counter",
       "reliability/no-missing-null-checks",
       "reliability/no-overwritten-element",
       "reliability/no-overwritten-increment",
@@ -4306,6 +4329,7 @@
       "reliability/no-unbounded-cause-recursion",
       "reliability/no-unsafe-type-narrowing",
       "reliability/no-unthrown-error",
+      "reliability/no-write-only-collection",
       "reliability/require-network-timeout",
       "require-network-timeout"
     ],
