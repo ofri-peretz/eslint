@@ -7,7 +7,9 @@ eslint.interlace.tools: Next.js + Fumadocs. The tree, `package.json` scripts and
   use-as-is, extend or build-our-own for each docs concept.
 - `src/data/*.json` is written by `.github/workflows/docs-data.yml` and served cached in prod;
   [docs/DATA_SYNC_ARCHITECTURE.md](./docs/DATA_SYNC_ARCHITECTURE.md) has the schemas and fallbacks.
-- Rule pages come from package sources via `npm run sync:rules`; edit the source, not the copy.
+- Rule pages come from package sources via `npm run sync:rules`; edit the source, not the copy
+  (CI runs it with `--check`).
+- Agents read `/llms.txt`, `/docs/<path>.md` and `/rules.json` (schema in `public/`).
 
 <!-- BEGIN:nextjs-agent-rules -->
 
