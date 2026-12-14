@@ -25,6 +25,10 @@ ruleTester.run('no-equality-loop-exit', noEqualityLoopExit, {
       name: 'steps by one toward a literal bound',
       code: 'for (let i = 1; i !== 10; i++) {}',
     },
+    {
+      name: 'counter on the right, steps by one toward the bound',
+      code: 'for (let i = 1; 10 !== i; i++) {}',
+    },
     { name: 'steps down by one', code: 'for (let i = 10; i != 0; i--) {}' },
     {
       name: '+= 1 toward the bound',
@@ -33,6 +37,10 @@ ruleTester.run('no-equality-loop-exit', noEqualityLoopExit, {
     {
       name: 'test not on the stepped counter',
       code: 'for (let node = head; node !== null; node = node.next) {}',
+    },
+    {
+      name: 'neither side is the stepped counter',
+      code: 'let j = 0; for (let i = 0; j !== 10; i++) {}',
     },
     {
       name: 'no update clause',
@@ -45,6 +53,16 @@ ruleTester.run('no-equality-loop-exit', noEqualityLoopExit, {
     },
   ],
   invalid: [
+    {
+      name: 'counter on the right steps past a literal bound',
+      code: 'for (let i = 0; 10 !== i; i += 3) {}',
+      errors: [{ messageId: 'equalityExit' }],
+    },
+    {
+      name: 'counter on the right of a variable bound',
+      code: 'for (let i = 0; n !== i; i += 3) {}',
+      errors: [{ messageId: 'equalityExit' }],
+    },
     {
       name: 'steps past the bound',
       code: 'for (let i = 0; i !== 10; i += 3) {}',
