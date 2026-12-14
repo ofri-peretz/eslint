@@ -48,7 +48,7 @@ const LEGACY_VALUE: Readonly<Record<string, RegExp>> = {
 export const noLegacyTlsVersion = createRule<RuleOptions, MessageIds>({
   name: 'no-legacy-tls-version',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-legacy-tls-version.md',

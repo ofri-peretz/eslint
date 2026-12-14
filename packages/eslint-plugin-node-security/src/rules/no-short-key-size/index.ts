@@ -49,7 +49,7 @@ const MINIMUM_MODULUS_BITS = 2048;
 export const noShortKeySize = createRule<RuleOptions, MessageIds>({
   name: 'no-short-key-size',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-short-key-size.md',

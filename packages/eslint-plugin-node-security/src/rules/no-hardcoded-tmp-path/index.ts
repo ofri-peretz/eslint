@@ -49,7 +49,7 @@ const SHARED_DIRECTORY = /^(?:\/tmp|\/var\/tmp|\/dev\/shm)(?:\/|$)/;
 export const noHardcodedTmpPath = createRule<RuleOptions, MessageIds>({
   name: 'no-hardcoded-tmp-path',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-hardcoded-tmp-path.md',

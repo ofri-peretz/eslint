@@ -67,7 +67,7 @@ function modeValue(value: string | number): number | null {
 export const noPermissiveFileMode = createRule<RuleOptions, MessageIds>({
   name: 'no-permissive-file-mode',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-permissive-file-mode.md',

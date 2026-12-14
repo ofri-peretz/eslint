@@ -67,7 +67,7 @@ function bareProgram(
 export const noPathResolvedCommand = createRule<RuleOptions, MessageIds>({
   name: 'no-path-resolved-command',
   meta: {
-    interop: { runtimes: ['eslint'] },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-node-security/docs/rules/no-path-resolved-command.md',
