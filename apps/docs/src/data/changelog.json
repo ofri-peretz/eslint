@@ -1,9 +1,44 @@
 {
-  "releaseCount": 1775,
+  "releaseCount": 1777,
   "packageCount": 68,
-  "entryCount": 3722,
+  "entryCount": 3725,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.5.0",
+      "date": "2026-12-14T01:41:39Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "three rules from sonarjs, in `recommended` as warnings. `no-write-only-collection` (a local array, Map or Set that is only filled), `no-empty-collection-read` (a read of a collection that is never filled) and `no-mismatched-loop-counter` (a `for` test and update that share no variable). They match sonarjs/no-unused-collection, no-empty-collection and misplaced-loop-counter, and pass all 17, 33 and 3 of those rules' own valid and invalid cases.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.5.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.5.0",
+      "date": "2026-12-14T01:17:06Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "three rules from sonarjs, in `recommended` as warnings. `no-write-only-collection` (a local array, Map or Set that is only filled), `no-empty-collection-read` (a read of a collection that is never filled) and `no-mismatched-loop-counter` (a `for` test and update that share no variable). They match sonarjs/no-unused-collection, no-empty-collection and misplaced-loop-counter, and pass all 17, 33 and 3 of those rules' own valid and invalid cases.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "@interlace/eslint-devkit",
       "short": "eslint-devkit",
