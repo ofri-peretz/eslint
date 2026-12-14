@@ -7,6 +7,41 @@
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
+      "version": "5.6.0",
+      "date": "2026-12-14T06:22:18Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five operator rules from unicorn, in `recommended` as warnings. `no-xor-as-power` (`2 ^ 8` meant as `2 ** 8`), `no-negated-equality-operand` (`!a === b`), `no-repeated-compound-target` (`a += a + b`), `no-always-zero-arithmetic` (`x * 0`, `x & 0`, `0 / x`) and `no-impossible-length-comparison` (`items.length < 0`). They match unicorn/no-xor-as-exponentiation, no-negation-in-equality-check, no-misrefactored-assignment, no-constant-zero-expression and no-impossible-length-comparison.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.6.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.6.0",
+      "date": "2026-12-14T06:19:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five operator rules from unicorn, in `recommended` as warnings. `no-xor-as-power` (`2 ^ 8` meant as `2 ** 8`), `no-negated-equality-operand` (`!a === b`), `no-repeated-compound-target` (`a += a + b`), `no-always-zero-arithmetic` (`x * 0`, `x & 0`, `0 / x`) and `no-impossible-length-comparison` (`items.length < 0`). They match unicorn/no-xor-as-exponentiation, no-negation-in-equality-check, no-misrefactored-assignment, no-constant-zero-expression and no-impossible-length-comparison.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
       "version": "5.5.1",
       "date": "2026-12-14T03:55:56Z",
       "isApp": false,
@@ -36580,21 +36615,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.6.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "five operator rules from unicorn, in `recommended` as warnings. `no-xor-as-power` (`2 ^ 8` meant as `2 ** 8`), `no-negated-equality-operand` (`!a === b`), `no-repeated-compound-target` (`a += a + b`), `no-always-zero-arithmetic` (`x * 0`, `x & 0`, `0 / x`) and `no-impossible-length-comparison` (`items.length < 0`). They match unicorn/no-xor-as-exponentiation, no-negation-in-equality-check, no-misrefactored-assignment, no-constant-zero-expression and no-impossible-length-comparison.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -36770,26 +36790,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.6.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "five operator rules from unicorn, in `recommended` as warnings. `no-xor-as-power` (`2 ^ 8` meant as `2 ** 8`), `no-negated-equality-operand` (`!a === b`), `no-repeated-compound-target` (`a += a + b`), `no-always-zero-arithmetic` (`x * 0`, `x & 0`, `0 / x`) and `no-impossible-length-comparison` (`items.length < 0`). They match unicorn/no-xor-as-exponentiation, no-negation-in-equality-check, no-misrefactored-assignment, no-constant-zero-expression and no-impossible-length-comparison.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.6.0`",
           "pr": null
         }
       ]
