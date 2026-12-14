@@ -1,3 +1,3 @@
 {
-  "misses": ["flat-config", "install", "sql", "test-files"]
+  "misses": ["sql"]
 }
