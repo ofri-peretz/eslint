@@ -65,7 +65,13 @@ by the Nest CLI, `tsc` or SWC with decorator metadata on. The project scan
 - A fixture project with `"emitDecoratorMetadata": false` and a global
   `ValidationPipe` gets one report; the same project with the flag on gets none.
 - The corpus scan adds no report on a repository that, read, does emit metadata.
+  _Not yet measured:_ `scripts/corpus-scan.ts` pins no NestJS repository, so
+  it cannot move this number; the 83-repository NestJS corpus lives outside
+  the repo and was not found on the night loop's machine.
 - Plugin tests at 100%, fidelity 0 failing, no surviving mutant.
+  _Mutation met (night loop, 2026-12-14), on `3ad4e3d03`:_
+  `npm run mutation -- --plugin nestjs-security --rules no-missing-validation-pipe --force`
+  ran 559 mutants: 468 killed, 1 timeout, 0 survived, 90 ignored, score 100.0.
 
 ## Open questions
 
