@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.7.2
+
+### Patch Changes
+
+- **🐛 Fix** — `no-duplicate-branch-body` no longer reports an `else if` whose body matches a branch that is not directly above it. The conditions in between can guard it (`else if (!d)` before `else if (s.key > d.key)`), so merging them reorders the checks.
+
 ## 5.7.1
 
 ### Patch Changes
