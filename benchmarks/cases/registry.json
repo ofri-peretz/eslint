@@ -7155,6 +7155,30 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0259",
+      "added": "2026-12-14",
+      "title": "A log fd handed to a child's stdio is never closed in the parent",
+      "rationale": "`const out = openSync(log, 'a'); spawn(cmd, args, { detached: true, stdio: ['ignore', out, out] })` leaves the parent's copy of the descriptor open for the life of the process (CWE-775). The shape fixed in Chorus-AIDLC/Chorus#658 and alchaincyf/huashu-chrome#24; reconstructed, not copied, from those fixes.",
+      "cwe": "CWE-775",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { openSync } from 'node:fs';\nimport { spawn } from 'node:child_process';\n\nexport function startDaemon(logPath: string, args: string[]) {\n  const out = openSync(logPath, 'a');\n  const child = spawn(process.execPath, args, { detached: true, stdio: ['ignore', out, out] });\n  child.unref();\n  return child.pid;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-unclosed-spawn-log-fd",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-unclosed-spawn-log-fd.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

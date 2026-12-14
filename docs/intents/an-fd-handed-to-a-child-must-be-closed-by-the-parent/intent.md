@@ -13,7 +13,7 @@ cases: []
 > (`adoption-campaign/RULE-CANDIDATES.md`, lane 557): the one pattern in 110
 > manual fixes that is not yet a rule and reaches two fixes.
 
-**Status:** draft · **Opened:** 2026-12-13 · **Owner:** @ofri-peretz
+**Status:** approved · **Opened:** 2026-12-13 · **Owner:** @ofri-peretz
 
 ---
 
@@ -66,6 +66,7 @@ not belong beside it.
 
 - RuleTester: the Chorus#658 and huashu#24 shapes before their fixes report; the
   same shapes after the fix do not; an escaping fd and a `finally` close do not.
+  _Met, night loop 2026-12-14: 50 tests, 14 fail with the report removed._
 - The 7 leaking and 3 closing sampled files above are reconstructed as cases;
   all 7 report, none of the 3 do.
 - Fidelity model `reliability/no_unclosed_spawn_log_fd` passes with 0

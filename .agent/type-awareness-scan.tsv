@@ -577,3 +577,4 @@ reliability	no-void-result-use	unaware
 reliability	no-extra-arguments	unaware	
 reliability	no-impossible-char-comparison	unaware	
 reliability	no-double-promise-settle	unaware	
+reliability	no-unclosed-spawn-log-fd	unaware	
