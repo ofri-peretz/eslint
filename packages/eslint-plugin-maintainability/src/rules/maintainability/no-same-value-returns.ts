@@ -152,13 +152,31 @@ export const noSameValueReturns = createRule<RuleOptions, MessageIds>({
         const v = s.set.get(id.name);
         if (!v) continue;
         const def = v.defs[0];
+        // A parameter handed back by an anonymous function (a pipeline step, a
+        // hook that must return its input) is the caller's contract, not a
+        // constant it can ignore. A declared function chose its own shape.
         return def &&
+          (def.type !== 'Parameter' ||
+            fn.type === AST_NODE_TYPES.FunctionDeclaration) &&
           def.name.range[0] >= fn.range[0] &&
           def.name.range[1] <= fn.range[1]
           ? v
           : null;
       }
       return null;
+    };
+
+    const insideLoop = (node: TSESTree.Node, fn: FunctionNode) => {
+      for (let p = node.parent; p && p !== fn; p = p.parent)
+        if (
+          p.type === AST_NODE_TYPES.WhileStatement ||
+          p.type === AST_NODE_TYPES.DoWhileStatement ||
+          p.type === AST_NODE_TYPES.ForStatement ||
+          p.type === AST_NODE_TYPES.ForInStatement ||
+          p.type === AST_NODE_TYPES.ForOfStatement
+        )
+          return true;
+      return false;
     };
 
     const analyse = ({ fn, returns, uncaughtThrow, ifs }: Frame) => {
@@ -202,7 +220,9 @@ export const noSameValueReturns = createRule<RuleOptions, MessageIds>({
               (r.identifier.range[0] > first &&
                 !ids.includes(r.identifier as never)) ||
               (r.isWrite() &&
-                r.from.variableScope !== variable.scope.variableScope),
+                r.from.variableScope !== variable.scope.variableScope) ||
+              // Source order lies inside a loop: the next pass rewrites it.
+              (r.isWrite() && !r.init && insideLoop(r.identifier, fn)),
           )
         )
           return;

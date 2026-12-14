@@ -20,6 +20,14 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-same-value-returns', noSameValueReturns, {
   valid: [
     {
+      name: 'a parameter handed back by a pipeline step is the caller contract',
+      code: 'const step = (opts) => (formbag) => {\n  if (!opts.on) {\n    return formbag;\n  }\n  run(opts);\n  return formbag;\n};',
+    },
+    {
+      name: 'a local rewritten inside a loop carries a different value per pass',
+      code: 'async function poll(poller) {\n  let latest;\n  do {\n    const { value, done } = await poller.next();\n    latest = value;\n    if (done) return latest;\n  } while (more());\n  return latest;\n}',
+    },
+    {
       name: 'a single return',
       code: 'function f() { return 1; }',
     },

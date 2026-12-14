@@ -20,6 +20,14 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-same-line-if', noSameLineIf, {
   valid: [
     {
+      name: 'a braceless first branch that returns',
+      code: 'function f(a, b) {\n  if (a)\n    return 1; if (b) {\n    return 2;\n  }\n  return 3;\n}',
+    },
+    {
+      name: 'the first if always returns, so the second is an else if in all but spelling',
+      code: 'function f(a, b) {\n  if (a) {\n    return 1;\n  } if (b) {\n    return 2;\n  }\n  return 3;\n}',
+    },
+    {
       name: 'an if on its own line',
       code: 'if (a) {\n  go();\n}\nif (b) {\n  stop();\n}',
     },
@@ -41,6 +49,11 @@ ruleTester.run('no-same-line-if', noSameLineIf, {
     },
   ],
   invalid: [
+    {
+      name: 'an empty first branch exits nothing',
+      code: 'if (a) {\n} if (b) {\n  stop();\n}',
+      errors: [{ messageId: 'sameLineIf', line: 2 }],
+    },
     {
       name: 'an if opened on the closing brace of the previous if',
       code: 'if (a) {\n  go();\n} if (b) {\n  stop();\n}',
