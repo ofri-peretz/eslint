@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1796,
+  "releaseCount": 1798,
   "packageCount": 68,
-  "entryCount": 3753,
+  "entryCount": 3755,
   "oldestYear": 2024,
   "releases": [
     {
@@ -36550,6 +36550,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.5.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "four rules no longer flag correct idioms. `no-identical-operands` skips `x & x` / `x | x` (int32 coercion) and a chain operand re-read after a call, assignment, await or yield; `no-mismatched-loop-counter` skips loops whose body changes a tested name; `no-empty-collection-read` skips `export const` collections; `no-overwritten-element` skips consecutive `this.x` writes (setters).",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -36725,6 +36740,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.5.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.5.1`",
           "pr": null
         }
       ]
