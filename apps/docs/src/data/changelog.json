@@ -5,6 +5,336 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-grpc-security",
+      "short": "oxlint-plugin-grpc-security",
+      "version": "1.0.1",
+      "date": "2026-12-14T02:37:27Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-grpc-security@1.0.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-mcp-sdk-security",
+      "short": "oxlint-plugin-mcp-sdk-security",
+      "version": "2.4.1",
+      "date": "2026-12-14T02:37:18Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.4.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.3.1",
+      "date": "2026-12-14T02:36:56Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.3.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-supabase-security",
+      "short": "oxlint-plugin-supabase-security",
+      "version": "2.0.7",
+      "date": "2026-12-14T02:36:55Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-supabase-security@2.0.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-vercel-ai-security",
+      "short": "oxlint-plugin-vercel-ai-security",
+      "version": "3.0.8",
+      "date": "2026-12-14T02:36:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-vercel-ai-security@3.0.8`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-anthropic-security",
+      "short": "oxlint-plugin-anthropic-security",
+      "version": "2.0.7",
+      "date": "2026-12-14T02:36:11Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-anthropic-security@2.0.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-openai-security",
+      "short": "oxlint-plugin-openai-security",
+      "version": "2.0.6",
+      "date": "2026-12-14T02:35:58Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-openai-security@2.0.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.1.1",
+      "date": "2026-12-14T02:35:33Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.1.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-gemini-security",
+      "short": "oxlint-plugin-gemini-security",
+      "version": "2.0.6",
+      "date": "2026-12-14T02:35:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-gemini-security@2.0.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-vercel-ai-security",
+      "short": "eslint-plugin-vercel-ai-security",
+      "version": "3.0.8",
+      "date": "2026-12-14T02:35:01Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-grpc-security",
+      "short": "eslint-plugin-grpc-security",
+      "version": "1.0.1",
+      "date": "2026-12-14T02:34:28Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-supabase-security",
+      "short": "eslint-plugin-supabase-security",
+      "version": "2.0.7",
+      "date": "2026-12-14T02:34:27Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.3.1",
+      "date": "2026-12-14T02:33:55Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "stop corpus false positives in no-same-value-returns and no-same-line-if",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-mcp-sdk-security",
+      "short": "eslint-plugin-mcp-sdk-security",
+      "version": "2.4.1",
+      "date": "2026-12-14T02:33:47Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-gemini-security",
+      "short": "eslint-plugin-gemini-security",
+      "version": "2.0.6",
+      "date": "2026-12-14T02:33:32Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "@interlace/eslint-devkit",
+      "short": "eslint-devkit",
+      "version": "2.5.7",
+      "date": "2026-12-14T02:33:21Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-openai-security",
+      "short": "eslint-plugin-openai-security",
+      "version": "2.0.6",
+      "date": "2026-12-14T02:33:21Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-jwt-security",
+      "short": "eslint-plugin-jwt-security",
+      "version": "4.1.1",
+      "date": "2026-12-14T02:33:20Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-anthropic-security",
+      "short": "eslint-plugin-anthropic-security",
+      "version": "2.0.7",
+      "date": "2026-12-14T02:33:17Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
       "version": "5.5.0",
@@ -35760,21 +36090,6 @@
       ]
     },
     {
-      "package": "@interlace/eslint-devkit",
-      "short": "eslint-devkit",
-      "version": "2.5.7",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "@interlace/eslint-formatter",
       "short": "eslint-formatter",
       "version": "1.0.1",
@@ -35845,66 +36160,6 @@
         {
           "kind": "breaking",
           "title": "requires Node 22.13 or later; Node 18 and 20 are end-of-life",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-anthropic-security",
-      "short": "eslint-plugin-anthropic-security",
-      "version": "2.0.7",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-gemini-security",
-      "short": "eslint-plugin-gemini-security",
-      "version": "2.0.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-grpc-security",
-      "short": "eslint-plugin-grpc-security",
-      "version": "1.0.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
           "pr": null
         }
       ]
@@ -36032,26 +36287,6 @@
     {
       "package": "eslint-plugin-jwt-security",
       "short": "eslint-plugin-jwt-security",
-      "version": "4.1.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-jwt-security",
-      "short": "eslint-plugin-jwt-security",
       "version": "2.2.9",
       "date": null,
       "isApp": false,
@@ -36165,46 +36400,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-maintainability",
-      "short": "eslint-plugin-maintainability",
-      "version": "4.3.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "stop corpus false positives in no-same-value-returns and no-same-line-if",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-mcp-sdk-security",
-      "short": "eslint-plugin-mcp-sdk-security",
-      "version": "2.4.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
       "version": "4.0.3",
@@ -36215,26 +36410,6 @@
         {
           "kind": "docs",
           "title": "ship an AGENTS.md that tells AI assistants how to enable the plugin and what each preset catches",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-openai-security",
-      "short": "eslint-plugin-openai-security",
-      "version": "2.0.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
           "pr": null
         }
       ]
@@ -36377,26 +36552,6 @@
     {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
-      "version": "2.0.7",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-supabase-security",
-      "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
       "date": null,
       "isApp": false,
@@ -36410,71 +36565,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-vercel-ai-security",
-      "short": "eslint-plugin-vercel-ai-security",
-      "version": "3.0.8",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "perf",
-          "title": "rules load on first use in every plugin, and `plugin.rules[id]` reads cost ~6 ns instead of ~310 ns",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-anthropic-security",
-      "short": "oxlint-plugin-anthropic-security",
-      "version": "2.0.7",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-anthropic-security@2.0.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-gemini-security",
-      "short": "oxlint-plugin-gemini-security",
-      "version": "2.0.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-gemini-security@2.0.6`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-grpc-security",
-      "short": "oxlint-plugin-grpc-security",
-      "version": "1.0.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-grpc-security@1.0.1`",
           "pr": null
         }
       ]
@@ -36610,51 +36700,6 @@
       ]
     },
     {
-      "package": "oxlint-plugin-jwt-security",
-      "short": "oxlint-plugin-jwt-security",
-      "version": "4.1.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.1.1`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-maintainability",
-      "short": "oxlint-plugin-maintainability",
-      "version": "4.3.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.3.1`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-mcp-sdk-security",
-      "short": "oxlint-plugin-mcp-sdk-security",
-      "version": "2.4.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.4.1`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "oxlint-plugin-modernization",
       "short": "oxlint-plugin-modernization",
       "version": "4.0.3",
@@ -36670,21 +36715,6 @@
       ]
     },
     {
-      "package": "oxlint-plugin-openai-security",
-      "short": "oxlint-plugin-openai-security",
-      "version": "2.0.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-openai-security@2.0.6`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "oxlint-plugin-operability",
       "short": "oxlint-plugin-operability",
       "version": "5.0.3",
@@ -36695,36 +36725,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-supabase-security",
-      "short": "oxlint-plugin-supabase-security",
-      "version": "2.0.7",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-supabase-security@2.0.7`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-vercel-ai-security",
-      "short": "oxlint-plugin-vercel-ai-security",
-      "version": "3.0.8",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-vercel-ai-security@3.0.8`",
           "pr": null
         }
       ]
