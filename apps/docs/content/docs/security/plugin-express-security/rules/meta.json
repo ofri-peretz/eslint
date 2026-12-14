@@ -22,6 +22,7 @@
     "no-unsafe-csp-directives",
     "no-user-controlled-redirect",
     "no-user-controlled-render-locals",
+    "no-x-powered-by-header",
     "require-case-insensitive-path-guard",
     "require-csrf-protection",
     "require-express-body-parser-limits",
@@ -29,6 +30,7 @@
     "require-query-type-guard",
     "require-rate-limiting",
     "require-route-authentication",
-    "require-strict-transport-security"
+    "require-strict-transport-security",
+    "require-upload-size-limit"
   ]
 }

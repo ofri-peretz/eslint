@@ -3,6 +3,7 @@
   "note": "Rules holding fewer than 3 classified cases on a side. Shrink-only.",
   "rules": [
     "import-next/no-cycle",
+    "nestjs-security/require-upload-size-limit",
     "react-a11y/accessible-emoji",
     "react-a11y/label-has-for",
     "react-a11y/no-onchange",

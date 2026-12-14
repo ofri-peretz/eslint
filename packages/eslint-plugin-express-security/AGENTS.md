@@ -31,14 +31,14 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 25    | 16     | 9        |
-| `strict`      | 28    | 28     | 0        |
+| `recommended` | 27    | 16     | 11       |
+| `strict`      | 30    | 30     | 0        |
 | `api`         | 9     | 9      | 0        |
 | `graphql`     | 1     | 1      | 0        |
 
 ### `recommended`
 
-25 rules:
+27 rules:
 
 - `require-helmet` (error): Require helmet middleware for security headers in Express.js applications.
 - `no-permissive-cors` (error): Disallow overly permissive CORS configurations (wildcard origin, origin: true).
@@ -65,6 +65,8 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 - `require-route-authentication` (warn): Require authentication on routes that expose a critical function (account, credential, payment, configuration).
 - `no-client-controlled-authorization` (warn): Disallow authorization decisions taken on request-supplied role, permission or identity values.
 - `no-idor-resource-access` (warn): Disallow fetching a resource by a request-supplied key in a handler with no principal in scope.
+- `require-upload-size-limit` (warn): Require a per-file size cap on multer, express-fileupload, formidable and busboy upload parsers.
+- `no-x-powered-by-header` (warn): Disallow an Express app that still sends the X-Powered-By header.
 
 ### `strict`
 

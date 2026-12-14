@@ -7275,6 +7275,54 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0264",
+      "added": "2026-12-14",
+      "title": "An upload endpoint accepts files of any size",
+      "rationale": "multer without limits.fileSize lets one request stream a file as large as the disk. sonarjs/file-uploads flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-770",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/770.html"],
+      "occurrences": [],
+      "code": "import express from 'express';\nimport multer from 'multer';\nconst app = express();\nconst upload = multer({ dest: 'uploads/' });\napp.post('/avatar', upload.single('file'), onUpload);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "express-security/require-upload-size-limit",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-express-security/src/rules/require-upload-size-limit/require-upload-size-limit.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0265",
+      "added": "2026-12-14",
+      "title": "An Express app announces itself in X-Powered-By",
+      "rationale": "Express sends X-Powered-By: Express unless it is disabled, which hands scanners the stack. sonarjs/x-powered-by flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-200",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/200.html"],
+      "occurrences": [],
+      "code": "import express from 'express';\nconst app = express();\napp.get('/', (req, res) => res.send('ok'));\napp.listen(3000);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "express-security/no-x-powered-by-header",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-express-security/src/rules/no-x-powered-by-header/no-x-powered-by-header.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

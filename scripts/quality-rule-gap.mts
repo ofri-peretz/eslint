@@ -118,7 +118,7 @@ const MAP: Record<string, string> = {
   'sonarjs/cookie-no-httponly':
     'covered:browser-security/require-cookie-secure-attrs',
   'sonarjs/pseudo-random': 'partial:node-security/no-math-random-crypto',
-  'sonarjs/file-uploads': 'partial:nestjs-security/require-upload-size-limit',
+  'sonarjs/file-uploads': 'covered:express-security/require-upload-size-limit',
   'sonarjs/xml-parser-xxe': 'covered:secure-coding/no-xxe-injection',
   'sonarjs/post-message':
     'covered:browser-security/require-postmessage-origin-check',
@@ -147,7 +147,7 @@ const MAP: Record<string, string> = {
   'sonarjs/encryption-secure-mode': 'covered:node-security/no-ecb-mode',
   'sonarjs/no-weak-cipher': 'covered:node-security/no-weak-cipher-algorithm',
   'sonarjs/insecure-jwt-token': 'covered:jwt-security/no-algorithm-none',
-  'sonarjs/x-powered-by': 'partial:express-security/require-helmet',
+  'sonarjs/x-powered-by': 'covered:express-security/no-x-powered-by-header',
   'sonarjs/content-length':
     'covered:express-security/require-express-body-parser-limits',
   'sonarjs/content-security-policy':

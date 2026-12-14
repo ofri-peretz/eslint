@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-14",
   "totalPlugins": 33,
-  "totalRules": 580,
-  "oxlintCompatible": 580,
+  "totalRules": 582,
+  "oxlintCompatible": 582,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -532,7 +532,7 @@
       "short": "express-security",
       "shim": "tools/oxlint-plugins/interlace-express-security.cjs",
       "subpath": "eslint-plugin-express-security/oxlint",
-      "ruleCount": 28,
+      "ruleCount": 30,
       "rules": [
         {
           "name": "no-client-controlled-authorization",
@@ -655,6 +655,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-x-powered-by-header",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "require-case-insensitive-path-guard",
           "portability": "compatible",
           "blockers": [],
@@ -698,6 +704,12 @@
         },
         {
           "name": "require-strict-transport-security",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-upload-size-limit",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

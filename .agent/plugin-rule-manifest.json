@@ -486,6 +486,12 @@
       "confidence": "enforcement",
       "notes": "Fires on the res.render(view, req.body|query|params) AST shape incl. spreads. The shape carries the signal, but the request/response roots are matched against fixed name sets (req/request/ctx, res/response/reply), so an unconventional alias is not tracked."
     },
+    "no-x-powered-by-header": {
+      "environment": "express",
+      "detection": "structural-api",
+      "confidence": "enforcement",
+      "notes": "Fires on const app = express() when the file never calls app.disable('x-powered-by'), app.set('x-powered-by', false) or mounts helmet with hidePoweredBy on (CWE-200)."
+    },
     "require-case-insensitive-path-guard": {
       "environment": "express",
       "detection": "naming-heuristic",
@@ -529,6 +535,12 @@
       "detection": "structural-api",
       "confidence": "enforcement",
       "notes": "Fires on the hsts/strictTransportSecurity option and the helmet.hsts() factory — disabled, max-age below floor, includeSubDomains false."
+    },
+    "require-upload-size-limit": {
+      "environment": "express",
+      "detection": "structural-api",
+      "confidence": "enforcement",
+      "notes": "Fires on multer, express-fileupload, busboy or formidable created with no per-file size cap (limits.fileSize or maxFileSize); abstains on unreadable options (CWE-770)."
     }
   },
   "eslint-plugin-gemini-security": {

@@ -507,6 +507,8 @@ express-security	no-missing-cors-check	unaware
 express-security	no-missing-csrf-protection	unaware	
 express-security	no-missing-security-headers	unaware	
 express-security	no-user-controlled-redirect	unaware	
+express-security	no-x-powered-by-header	unaware	
+express-security	require-upload-size-limit	unaware	
 anthropic-security	no-browser-api-key-exposure	unaware	
 anthropic-security	no-hardcoded-api-key	unaware	
 anthropic-security	no-untrusted-content-in-prompt	unaware	
