@@ -35,6 +35,11 @@ ruleTester.run('no-accidental-bitwise-operator', noAccidentalBitwiseOperator, {
       errors: [{ messageId: 'accidentalBitwise' }],
     },
     {
+      name: 'guard with & on a computed member',
+      code: 'const v = obj & obj[key];',
+      errors: [{ messageId: 'accidentalBitwise' }],
+    },
+    {
       name: 'object fallback',
       code: 'const o = options | {};',
       errors: [{ messageId: 'accidentalBitwise' }],

@@ -70,13 +70,13 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-impossible-char-comparison` (warn): Disallow comparing a single character of a string to a longer string.
 - `no-double-promise-settle` (warn): Disallow calling a promise resolver again after it was already called.
 - `no-accidental-bitwise-operator` (warn): Disallow a bitwise AND or OR where the operands show a logical operator was meant.
-- `no-array-push-result` (warn): Disallow using the result of `push()` / `unshift()`, which is the new length.
-- `no-async-finally-callback` (warn): Disallow an async function as a `Promise#finally()` callback.
-- `require-join-separator` (warn): Require the separator argument of `Array#join()`.
-- `no-confusing-array-splice` (warn): Disallow `splice()` calls that replace one element or insert at -1.
-- `no-confusing-array-with` (warn): Disallow `Array#with()` at a negative or out-of-range index.
-- `no-combinable-comparison` (warn): Disallow two comparisons of the same operands that one operator expresses.
-- `require-to-fixed-digits` (warn): Require the digits argument of `Number#toFixed()`.
+- `no-array-push-result` (warn): Disallow using the result of `Array#push()` / `Array#unshift()`, which is the new length, not the array.
+- `no-async-finally-callback` (warn): Disallow an async function as a `Promise#finally()` callback, whose rejection replaces the original result.
+- `require-join-separator` (warn): Require the separator argument of `Array#join()`, so the default comma is a visible choice.
+- `no-confusing-array-splice` (warn): Disallow `splice(-1, 0, v)`, which inserts before the last element, and one-element `splice` replacements.
+- `no-confusing-array-with` (warn): Disallow `Array#with()` at `.length` (a RangeError) or at a negative index.
+- `no-combinable-comparison` (warn): Disallow two comparisons of the same operands that one comparison operator expresses.
+- `require-to-fixed-digits` (warn): Require the digits argument of `Number#toFixed()`, so rounding to an integer is a visible choice.
 
 ### Rules in no preset
 

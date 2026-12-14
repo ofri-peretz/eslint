@@ -9,7 +9,7 @@
  * `obj & obj.prop` and `options | {}` are a logical operator missing one
  * character: the bitwise form coerces both sides to 32-bit integers, so the
  * guard returns `0` and the fallback returns a number instead of an object.
- * Reported: `a & a.b` (a short-circuit guard spelled with `&`), and `|` / `|=`
+ * Reported: `a & a.b` or `a & a[key]` (a short-circuit guard spelled with `&`), and `|` / `|=`
  * whose right side can never be a number (an object, array, class, function,
  * string, template or boolean literal).
  */
