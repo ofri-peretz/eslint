@@ -16,11 +16,11 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 382302e3d72a
-    head: c9cee050ee31
+    base: c9cee050ee31
+    head: 290f07f63dcf
     reason: >-
-      no-path-resolved-command and the other new node-security rules fire on the
-      corpus. Every finding is a true positive: spawn('kubectl', args) and its
-      siblings resolve a bare program name through PATH (CWE-426). Fixtures
-      labelled safe are safe only for CWE-88, CWE-78 or CWE-248, which are
-      different weaknesses.
+      no-x-powered-by-header reports one new finding: the vulnerable sample
+      CVE-2025-27152 proxy-fetch.js builds an Express app that still sends
+      X-Powered-By (CWE-200), a true positive. The two safe samples that share
+      the pattern now disable the header on the declaration line, so no other
+      finding moves.
