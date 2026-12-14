@@ -167,6 +167,33 @@ describe('withCanonicalDocsUrls does not invoke getters', () => {
     );
   });
 
+  it('turns a lazy property into a plain value after its first read', () => {
+    let reads = 0;
+    const rule = { meta: { docs: {} } };
+    const rules = {} as Record<
+      string,
+      TSESLint.RuleModule<string, readonly unknown[]>
+    >;
+    Object.defineProperty(rules, 'my-rule', {
+      configurable: true,
+      enumerable: true,
+      get() {
+        reads++;
+        return rule;
+      },
+    });
+
+    withCanonicalDocsUrls('plugin-node-security', rules);
+    expect(rules['my-rule']).toBe(rule);
+    expect(rules['my-rule']).toBe(rule);
+    // A getter left in place costs every later read a `require()` lookup,
+    // ~300 ns, on a path ESLint walks for each configured rule.
+    expect(reads).toBe(1);
+    const descriptor = Object.getOwnPropertyDescriptor(rules, 'my-rule');
+    expect(descriptor).toMatchObject({ value: rule, enumerable: true });
+    expect(descriptor?.get).toBeUndefined();
+  });
+
   it('still stamps a plain-value property, which cannot be deferred', () => {
     const rules = {
       'my-rule': { meta: { docs: {} } },

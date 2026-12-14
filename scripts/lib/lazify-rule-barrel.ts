@@ -30,8 +30,12 @@ export interface LazifyResult {
   deferred: number;
 }
 
-/** `const x_1 = require("./rules/y");` at module scope. */
-const EAGER_IMPORT = /^const (\w+) = require\("(\.\/rules\/[^"]+)"\);\n/gm;
+/**
+ * `const x_1 = require("./rules/y");` at module scope, or the inline
+ * `var x_2 = require(…)` tsc emits for `export { x } from` beside an import.
+ */
+const EAGER_IMPORT =
+  /^(?:const|var) (\w+) = require\("(\.\/rules\/[^"]+)"\);\n/gm;
 
 export function lazifyRuleBarrel(source: string): LazifyResult | null {
   const imports = [...source.matchAll(EAGER_IMPORT)];
@@ -63,6 +67,22 @@ export function lazifyRuleBarrel(source: string): LazifyResult | null {
 
   let code = source.replace(block[0], `exports.rules = {${body}\n};`);
 
+  // `export { noX } from './rules/x'` is public API, and tsc already emits it
+  // as a getter over the eager binding. Point that getter at the module
+  // instead, so the binding's require can go too. On first read it swaps
+  // itself for a plain data property: later reads cost what a constant does,
+  // not tsc's closure call. The names stay in tsc's `exports.a = … = void 0`
+  // line, which is what cjs-module-lexer reads for ESM named imports.
+  code = code.replace(
+    /^Object\.defineProperty\(exports, "([\w$]+)", \{ enumerable: true, get: function \(\) \{ return (\w+)\.([\w$]+); \} \}\);$/gm,
+    (whole, name: string, variable: string, exported: string) => {
+      const from = byVar.get(variable);
+      if (from === undefined) return whole;
+      deferred.add(variable);
+      return `Object.defineProperty(exports, "${name}", { enumerable: true, configurable: true, get() { const v = require("${from}").${exported}; Object.defineProperty(exports, "${name}", { value: v, enumerable: true }); return v; } });`;
+    },
+  );
+
   // Drop an eager require only once nothing else in the file mentions its
   // binding — `namespace_1.namespace` in a re-export, a config reaching a rule
   // directly, anything.
@@ -81,7 +101,7 @@ export function lazifyRuleBarrel(source: string): LazifyResult | null {
     if (new RegExp(`\\b${variable}\\b`).test(rest)) continue;
     code = code.replace(
       new RegExp(
-        `^const ${variable} = require\\("\\./rules/[^"]+"\\);\\n`,
+        `^(?:const|var) ${variable} = require\\("\\./rules/[^"]+"\\);\\n`,
         'm',
       ),
       '',
