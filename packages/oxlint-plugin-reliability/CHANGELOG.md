@@ -5,6 +5,13 @@ All notable changes to `oxlint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.7.1
+
+### Patch Changes
+
+- **🐛 Fix** — two false positives from an outside-repo scan. `no-identical-operands` no longer reports `x === x` / `x == x` on a plain identifier (the NaN idiom, like `x !== x` already). `no-negated-equality-operand` no longer reports `!a === !b` / `!a !== !b`, the boolean XOR idiom.
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-reliability@5.7.1`
+
 ## 5.7.0
 
 ### Minor Changes
