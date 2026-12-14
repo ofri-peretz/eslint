@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.5.1
+
+### Patch Changes
+
+- **🐛 Fix** — four rules no longer flag correct idioms. `no-identical-operands` skips `x & x` / `x | x` (int32 coercion) and a chain operand re-read after a call, assignment, await or yield; `no-mismatched-loop-counter` skips loops whose body changes a tested name; `no-empty-collection-read` skips `export const` collections; `no-overwritten-element` skips consecutive `this.x` writes (setters).
+
 ## 5.5.0
 
 ### Minor Changes
