@@ -20,6 +20,18 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-overwritten-element', noOverwrittenElement, {
   valid: [
     {
+      name: 'the second write reads this through a nested path',
+      code: 'class C { m() { this.cache[a] = 1; this.cache[a] = this.cache[b]; } }',
+    },
+    {
+      name: 'a direct member of this: setters may react to each write',
+      code: 'class C { m(v) { this.x = null; this.x = v; } }',
+    },
+    {
+      name: 'a direct member of this written with literals',
+      code: 'class C { m() { this.state = 1; this.state = 2; } }',
+    },
+    {
       name: 'the second write reads this',
       code: 'this.a = 1; this.a = this.b;',
     },

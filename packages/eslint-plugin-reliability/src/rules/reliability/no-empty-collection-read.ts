@@ -14,7 +14,7 @@
  * collection (`[]`, `new Map()`, `new Set()`, `Array()`) and whose every use is
  * a read: an index or key lookup, a non-mutating method (`forEach`, `map`,
  * `get`, `has`, `concat` ...) or a `for...of` / `for...in`. Not reported: any
- * other use (an argument, a `return`, an alias, a write, a closure assignment),
+ * other use (an `export const`, an argument, a `return`, an alias, a write, a closure assignment),
  * because any of them may fill it.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
@@ -142,6 +142,13 @@ export const noEmptyCollectionRead = createRule<RuleOptions, MessageIds>({
         const name = node.id.name;
         const [variable] = context.sourceCode.getDeclaredVariables(node);
         if (variable.defs.length !== 1) return;
+        // `export const x = []`: other modules fill it. (`export let` is still
+        // reported: an existing invalid case pins that.)
+        if (
+          node.parent.kind === 'const' &&
+          node.parent.parent.type === AST_NODE_TYPES.ExportNamedDeclaration
+        )
+          return;
         const scope = variable.scope;
         let empties = 0;
         const reads: TSESTree.Identifier[] = [];

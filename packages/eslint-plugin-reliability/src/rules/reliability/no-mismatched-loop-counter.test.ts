@@ -22,6 +22,18 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-mismatched-loop-counter', noMismatchedLoopCounter, {
   valid: [
     {
+      name: 'the tested variable is stepped inside the body',
+      code: `for (let i = 0; i < n; j++) { i += 2; }`,
+    },
+    {
+      name: 'the tested variable is incremented inside a nested block',
+      code: `for (let i = 0; i < n; j++) { if (a) { i++; } }`,
+    },
+    {
+      name: 'the tested object is advanced by a call in the body',
+      code: `for (let k = 0; it.hasNext; k++) { it.next(); }`,
+    },
+    {
       name: 'a parser that publishes no visitor keys is read as having no children',
       code: `for (i = 0; 1 < 2; j++) {}`,
       languageOptions: {
@@ -105,6 +117,34 @@ ruleTester.run('no-mismatched-loop-counter', noMismatchedLoopCounter, {
     },
   ],
   invalid: [
+    {
+      name: 'the body changes only names the test never checks',
+      code: `for (let i = 0; i < n; j++) { k++; }`,
+      errors: [
+        {
+          messageId: 'mismatchedLoopCounter',
+          data: { tested: 'i, n', updated: 'j' },
+        },
+      ],
+    },
+    {
+      name: 'a parser with no visitor keys still reaches the body walk',
+      code: `for (i = 0; i; j++) {}`,
+      languageOptions: {
+        parser: {
+          parseForESLint: (code: string, options: object) => ({
+            ast: espree.parse(code, options),
+            visitorKeys: {},
+          }),
+        },
+      },
+      errors: [
+        {
+          messageId: 'mismatchedLoopCounter',
+          data: { tested: 'i', updated: 'j' },
+        },
+      ],
+    },
     {
       name: 'a quoted member on this',
       code: `for (i = 0; this['i'] < 3; this.j++) {}`,
