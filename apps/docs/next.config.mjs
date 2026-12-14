@@ -328,6 +328,10 @@ const config = {
   // strict CSP above (no third-party connect-src needed).
   skipTrailingSlashRedirect: true,
   rewrites: async () => [
+    // Every docs page as markdown: append `.md` (or `.mdx`) to its URL. Agents
+    // read the page without the HTML shell; /llms.txt links these.
+    { source: '/docs/:path*.md', destination: '/llms.mdx/docs/:path*' },
+    { source: '/docs/:path*.mdx', destination: '/llms.mdx/docs/:path*' },
     {
       source: '/ingest/static/:path*',
       destination: 'https://us-assets.i.posthog.com/static/:path*',

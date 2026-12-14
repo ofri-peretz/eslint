@@ -1,7 +1,7 @@
 # Perfection plan — closing every measured gap vs `eslint-plugin-security`
 
 **Created:** 2026-08-13
-**Baseline:** [BENCHMARK-VS-ESLINT-PLUGIN-SECURITY.md](./docs/planning/BENCHMARK-VS-ESLINT-PLUGIN-SECURITY.md) (re-measured 2026-08-13)
+**Baseline:** [BENCHMARK-VS-ESLINT-PLUGIN-SECURITY.md](../planning/BENCHMARK-VS-ESLINT-PLUGIN-SECURITY.md) (re-measured 2026-08-13)
 **Living tracker** — update the status column in place; do not fork a second copy.
 
 Every gap below was **measured**, not assumed, and every one carries the command that
@@ -35,7 +35,7 @@ quarter. Row 31 stays lost and stays stated.
 Per [[precision-sweep-buys-recall-loss]] a previous sweep moved FP 10→3 while FN went
 18→34. And per [[no-accepted-fp-fn]], documenting a defect is not mitigating it. Every item
 below therefore has both an **exit test** and a **recall guard**, and per
-[eslint/CLAUDE.md](./CLAUDE.md) every fix lands with a lock test that fails on the unfixed
+[eslint/CLAUDE.md](../../CLAUDE.md) every fix lands with a lock test that fails on the unfixed
 code.
 
 ---

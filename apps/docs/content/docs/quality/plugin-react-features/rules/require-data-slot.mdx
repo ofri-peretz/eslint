@@ -1,64 +1,75 @@
 ---
-title: "require-data-slot"
-description: "Named composition parts must carry data-slot (R6)"
-category: quality
+title: require-data-slot
+description: "Named composition parts must carry data-slot for styling and queryability"
+tags: ['component-api', 'composition', 'react']
+category: component-api
 autofix: false
 type_aware: false
 type_aware_status: unaware
 ---
 
-import { RuleBadges } from "@/components/RuleComponents";
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
 
 <RuleBadges typeAware={false} typeAwareStatus="unaware" />
 
-> **Part of:** `componentApi` preset (opt-in — not in `recommended`)
+Enforces R6 from the `interlace-component` skill: every named composition part
+carries `data-slot="<part-name>"` so consumers can style by slot and tests can
+target it without inheriting the token chain.
 
-Every named composition part must carry `data-slot="<part-name>"` so consumers can target sub-elements with CSS selectors like `[data-slot="trigger"]`. The heuristic: a JSX element that carries `data-testid` is a named part and must also carry `data-slot`.
+Part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+Implements rule **R6** of the [portable component-modeling floor](https://github.com/ofri-peretz/agents/blob/main/skills/interlace-component/SKILL.md).
 
-## Why This Matters
+## Quick Summary
 
-| Issue | Impact | Solution |
-| ----- | ------ | -------- |
-| **Styling hooks missing** | Consumers cannot target sub-elements without fragile class selectors | Add `data-slot="<part-name>"` to every named part |
-| **API surface incomplete** | Component does not expose the slot contract documented in the design system | Every `data-testid` element is also a slot |
+| Aspect       | Details                                                |
+| ------------ | ------------------------------------------------------ |
+| **Severity** | Warning                                                |
+| **Auto-Fix** | ❌ No (slot-name is meaningful, must be chosen)         |
+| **Category** | component-api                                          |
+| **Skill ID** | R6                                                     |
+
+## Rule Details
+
+The heuristic: any JSX element that carries `data-testid` is a *named part* of
+the component and must also carry `data-slot`. `data-slot` lets consumers
+target the part with CSS or with composition adapters without learning the
+internal class structure — it's the public CSS selector contract.
+
+Values follow React: `data-testid={undefined}` renders no test id, so the
+element is not a named part; `data-slot={undefined}` renders no slot, so it is
+still missing. Any other value, static or dynamic, counts as present.
 
 ## Examples
 
-### Incorrect
+### ❌ Incorrect
 
 ```tsx
-function Dialog({ "data-testid": testId }) {
-  return (
-    <div data-testid={testId}>
-      <header data-testid="dialog-header">...</header>  {/* missing data-slot */}
-    </div>
-  );
-}
+<div data-testid="card-header" className="…" />
 ```
 
-### Correct
+### ✅ Correct
 
 ```tsx
-function Dialog({ "data-testid": testId }) {
-  return (
-    <div data-testid={testId} data-slot="root">
-      <header data-testid="dialog-header" data-slot="header">...</header>
-    </div>
-  );
-}
+<div data-slot="card-header" data-testid="card-header" className="…" />
 ```
 
-## Configuration
+## Known False Positives
 
-```javascript
-// eslint.config.mjs
-export default [
-  {
-    rules: {
-      "react-features/require-data-slot": "error",
-    },
-  },
-];
-```
+- An element with a spread (`<div data-testid="x" {...rest} />`) is reported
+  although the spread may carry `data-slot`.
+- A component (`<Card data-testid="x" />`) is reported although it may set its
+  own `data-slot` inside.
 
-This rule is part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+The heuristic only catches elements that also have `data-testid`. A primitive
+that ships no testids will not be flagged for missing `data-slot`. In practice,
+R5 + R6 are paired — `data-testid` already exists everywhere this rule should fire.
+
+## Related
+
+- **R5** (`component-api/no-default-test-id`) — the partner rule that makes `data-testid` required at the consumer level.

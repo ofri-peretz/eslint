@@ -1,71 +1,84 @@
 ---
-title: "no-raw-color-literal"
-description: "No raw hex / rgb / hsl / oklch color literals in source — use design tokens (R19)"
-category: quality
+title: no-raw-color-literal
+description: "No raw hex / rgb / hsl / oklch color literals in source — use design tokens"
+tags: ['component-api', 'tokens', 'color', 'react']
+category: component-api
 autofix: false
 type_aware: false
 type_aware_status: unaware
 ---
 
-import { RuleBadges } from "@/components/RuleComponents";
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
 
 <RuleBadges typeAware={false} typeAwareStatus="unaware" />
 
-> **Part of:** `componentApi` preset (opt-in — not in `recommended`)
+Enforces R19 from the `interlace-component` skill: colors live in design tokens
+via CSS custom properties or Tailwind theme classes wired to them. Raw color
+literals fork the design system.
 
-No raw color literals (hex, rgb/rgba, hsl/hsla, oklch/oklab) in source. Colors must come from design tokens via CSS custom properties or Tailwind classes wired to them. This rule is scoped to JSX `style` / `className` attribute values and `cn()`/`clsx()` arguments to minimize false positives.
+Part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+Implements rule **R19** of the [portable component-modeling floor](https://github.com/ofri-peretz/agents/blob/main/skills/interlace-component/SKILL.md).
 
-## Why This Matters
+## Quick Summary
 
-| Issue | Impact | Solution |
-| ----- | ------ | -------- |
-| **Bypasses token layer** | Hard-coded colors break dark-mode and theme switching | Use `var(--your-token)` or a semantic Tailwind class |
-| **Not auditable** | Raw colors are invisible to design-token audits | Every color should trace to a token |
-| **Drift over time** | Magic color values diverge from the design system | Centralize in the token definition |
+| Aspect       | Details                                                |
+| ------------ | ------------------------------------------------------ |
+| **Severity** | Warning                                                |
+| **Auto-Fix** | ❌ No (token mapping is a design decision)              |
+| **Category** | component-api                                          |
+| **Skill ID** | R19                                                    |
 
-## Detected Patterns
+## Rule Details
 
-The rule flags: `#rrggbb`, `#rgb`, `rgb(...)`, `rgba(...)`, `hsl(...)`, `hsla(...)`, `oklch(...)`, `oklab(...)`.
+Detects color literals in formats: hex (`#…`), `rgb(...)`, `rgba(...)`,
+`hsl(...)`, `hsla(...)`, `oklch(...)`, `oklab(...)`.
+
+Scoped to the places component source styles things. Values are read however
+they are written: `"…"`, `{"…"}`, a template, both branches of a conditional,
+`flag && "…"`.
+
+- **`className` / `class`** and **`style={{ … }}` values** are CSS: a colour
+  anywhere in the string is reported (`bg-[#ff0000]`, `1px solid #fff`).
+- **Other JSX attributes and other objects in JSX** are reported when the
+  value *is* a colour (`fill="#ff0000"`, `{ color: "#f00" }`). Text that only
+  contains `#` and hex digits (`title="Issue #123"`) is not a colour, and URL
+  attributes (`href`, `src`, `xlink:href`, …) are never read: `href="#add"` is
+  an in-page link.
+- **Class-name builder arguments**: plain, conditional, template, array
+  elements and object keys. A builder is `cn` (the helper shadcn/ui generates),
+  or clsx / classnames / tailwind-merge by import binding, renamed or not
+  (`import { clsx as cx } from 'clsx'`).
 
 ## Examples
 
-### Incorrect
+### ❌ Incorrect
 
 ```tsx
-// In className
-<div className="text-[#1e293b]">...</div>
-
-// In style
-<div style={{ color: "#fff", background: "rgba(0,0,0,0.5)" }}>...</div>
-
-// In cn()
-const cls = cn("bg-[#f8fafc]", isActive && "border-[rgb(0,112,240)]");
+<div style={{ color: "#ff0000" }} />
+<div style={{ background: "rgb(255, 0, 0)" }} />
+<div className="bg-[#ff0000]" />
+cn("text-[#fff]")
 ```
 
-### Correct
+### ✅ Correct
 
 ```tsx
-// Semantic Tailwind classes backed by tokens
-<div className="text-foreground bg-card">...</div>
-
-// CSS variables for dynamic use
-<div style={{ color: "var(--color-brand)" }}>...</div>
-
-// Arbitrary values using CSS variables
-<div className="bg-[var(--color-surface)]">...</div>
+<div style={{ color: "var(--snp-navy-900)" }} />
+<div className="bg-primary" />
+cn("text-foreground")
 ```
 
-## Configuration
+<WhenNotToUse />
 
-```javascript
-// eslint.config.mjs
-export default [
-  {
-    rules: {
-      "react-features/no-raw-color-literal": "error",
-    },
-  },
-];
-```
+<FalseNegativeCTA />
 
-This rule is part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+## Known False Negatives
+
+- Colors stored in identifiers (`const RED = "#ff0000";`) are not traced.
+- String concatenation (`"#" + hex`) isn't statically detectable.
+- Computed Tailwind class names assembled at runtime aren't scanned.
+
+## Related
+
+- **R19** (`component-api/no-arbitrary-token-class`) — paired enforcement on spacing/radius.
+- **R18** (`component-api/no-inline-style`) — Tailwind-only static styling.

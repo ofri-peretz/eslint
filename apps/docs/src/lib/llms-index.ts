@@ -1,16 +1,19 @@
 /**
- * The one-screen /llms.txt.
+ * /llms.txt: a map with one line per link, never page bodies.
  *
- * The file this replaces listed every docs page (about 100 KB), which is not an
- * index: a tool that loads llms.txt into context truncates it and charges the
- * reader for the tail. The llms.txt convention is a short map with one line per
- * link. The exhaustive page list now leads /llms-full.txt instead.
+ * The head is one screen (start here, which plugin for which dependency,
+ * limits). Below it sits one line per plugin and one line per rule, each linking
+ * the markdown copy of its page (`<page>.md`), so an agent can go from a rule id
+ * to its doc in one fetch without parsing HTML. Page bodies stay in
+ * /llms-full.txt; the structured catalog is /rules.json.
  *
  * Pure on purpose (no fumadocs import) so a lock test can read it without the
- * generated collections. src/__tests__/llms-index-lock.test.ts holds it to a
- * size budget, resolves every link to a real docs page, and checks every plugin
- * in the security-linting skill's stack map is listed.
+ * generated collections. src/__tests__/llms-index-lock.test.ts keeps the head to
+ * one screen, resolves every link to a real docs page, checks every rule in the
+ * manifest is listed, and ties the plugin list to the security-linting skill's
+ * stack map.
  */
+import manifest from '@/data/rules-manifest.json';
 
 export const SITE = 'https://eslint.interlace.tools';
 
@@ -99,7 +102,7 @@ export function buildLlmsIndex(): string {
     '',
     ...PLUGINS.map(
       ([name, when]) =>
-        `- [eslint-plugin-${name}](${SITE}/docs/security/plugin-${name}): ${when}`,
+        `- [eslint-plugin-${name}](${SITE}/docs/security/plugin-${name}.md): ${when}`,
     ),
     '',
     '## Limits',
@@ -107,6 +110,67 @@ export function buildLlmsIndex(): string {
     '- Rules are patterns inside one file: no taint tracking across files, no dependency or secret-history scanning.',
     `- Full docs text: ${SITE}/llms-full.txt (large). Every package ships an AGENTS.md with its presets and rules.`,
     '',
+    ...buildRuleIndex(),
   ];
   return lines.join('\n');
+}
+
+/** Lines above this mark are the one-screen head; the lock test budgets them. */
+export const RULES_HEADING = '## Every rule';
+
+const DESCRIPTION_MAX = 100;
+
+type ManifestRule = {
+  plugin: string;
+  id: string;
+  description: string | null;
+  cwe: string | null;
+  deprecated: boolean;
+  docsUrl: string | null;
+};
+
+const short = (text: string) =>
+  text.length <= DESCRIPTION_MAX
+    ? text
+    : `${text.slice(0, DESCRIPTION_MAX - 1).trimEnd()}…`;
+
+/** One line per plugin, then one line per rule, from the rules manifest. */
+export function buildRuleIndex(): string[] {
+  const byPlugin = new Map<string, ManifestRule[]>();
+  for (const rule of manifest.rules as ManifestRule[]) {
+    if (!rule.docsUrl) continue;
+    const list = byPlugin.get(rule.plugin) ?? [];
+    list.push(rule);
+    byPlugin.set(rule.plugin, list);
+  }
+  const security = PLUGINS.map(([n]) => `eslint-plugin-${n}`);
+  const order = [
+    ...security.filter((p) => byPlugin.has(p)),
+    ...[...byPlugin.keys()].filter((p) => !security.includes(p)).sort(),
+  ];
+
+  const lines: string[] = [
+    RULES_HEADING,
+    '',
+    `One line per plugin, then one per rule: id, what it reports, CWE. Every link is the page as markdown; drop \`.md\` for HTML. The same data as JSON: ${SITE}/rules.json`,
+    '',
+  ];
+  for (const plugin of order) {
+    const rules = byPlugin.get(plugin)!;
+    const pluginPage = rules[0].docsUrl!.split('/rules/')[0];
+    lines.push(
+      `### ${plugin}`,
+      '',
+      `- [${plugin}](${pluginPage}.md): ${rules.length} rules`,
+    );
+    for (const r of [...rules].sort((a, b) => a.id.localeCompare(b.id))) {
+      const notes = [r.cwe, r.deprecated ? 'deprecated' : null].filter(Boolean);
+      const desc = r.description ? `: ${short(r.description)}` : '';
+      lines.push(
+        `- [${r.id}](${r.docsUrl}.md)${desc}${notes.length ? ` (${notes.join(', ')})` : ''}`,
+      );
+    }
+    lines.push('');
+  }
+  return lines;
 }

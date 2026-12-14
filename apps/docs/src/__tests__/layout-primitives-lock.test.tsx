@@ -11,7 +11,7 @@
  *   - `<Stack>` / `<Cluster>` — gap rhythm
  *   - `<SectionHeader>` — title / tagline / eyebrow structure
  *
- * If any of these tests fail, the homepage refactor (HOMEPAGE_LAYOUT_AUDIT.md)
+ * If any of these tests fail, the homepage refactor (docs/internal/docs-site/HOMEPAGE_LAYOUT_AUDIT.md)
  * has regressed. Update the philosophy doc first if the change is intentional.
  */
 

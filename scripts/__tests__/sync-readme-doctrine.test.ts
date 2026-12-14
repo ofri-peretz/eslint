@@ -18,7 +18,7 @@
  *     not, every `sync-readmes` run would produce a diff and the gate would be useless.
  *   - a README with neither marker nor Philosophy is left ALONE. Guessing where the block
  *     belongs in a structure the script does not recognise is worse than doing nothing.
- *   - no ecosystem totals leak in. BENCHMARK-PUBLISHING-PLAN.md §1: rule counts in a
+ *   - no ecosystem totals leak in. docs/internal/BENCHMARK-PUBLISHING-PLAN.md §1: rule counts in a
  *     plugin README read as inflated the moment someone counts the table below them.
  */
 import { describe, it, expect } from 'vitest';

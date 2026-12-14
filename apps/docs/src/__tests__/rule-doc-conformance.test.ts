@@ -2,7 +2,7 @@
  * Rule-doc conformance — eslint variant.
  *
  * Asserts every rule documentation file under `packages/eslint-plugin-*\/docs/rules/`
- * ships the canonical four-section template prescribed by `apps/docs/DOCS_QUALITY_AUDIT.md`:
+ * ships the canonical four-section template prescribed by `docs/internal/docs-site/DOCS_QUALITY_AUDIT.md`:
  *
  *   1. Quick Summary table          (## Quick Summary)
  *   2. Examples (incorrect + correct)

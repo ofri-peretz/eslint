@@ -11,7 +11,7 @@
  * - `oxlint-plugin-security` is private until its parity gate holds; no docs
  *   page may name it.
  */
-import { existsSync, globSync, readFileSync } from 'node:fs';
+import { existsSync, globSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -143,7 +143,8 @@ describe('oxlint-plugin-security stays private', () => {
         cwd: APP,
         exclude: ['src/__tests__/**'],
       }),
-    ];
+      // Route folders such as src/app/rules.json/ match the glob too.
+    ].filter((f) => statSync(join(APP, f)).isFile());
     expect(files.length).toBeGreaterThan(400);
     const offenders = files.filter((f) =>
       /oxlint-plugin-security\b/.test(read(f)),

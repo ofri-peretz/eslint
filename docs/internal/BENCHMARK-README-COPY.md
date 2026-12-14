@@ -1,7 +1,7 @@
 # README copy — root repo and per-plugin
 
 Paste-ready. Every number here is measured and reproducible; sources in
-[BENCHMARK-RESULTS.md](./BENCHMARK-RESULTS.md).
+[BENCHMARK-RESULTS.md](../../BENCHMARK-RESULTS.md).
 
 **Division of labour.** The root README carries the ecosystem story and the cross-plugin
 scorecard. A plugin README carries *that plugin's* numbers only — never ecosystem totals. A
@@ -100,7 +100,7 @@ These define the product; they are not caveats attached to it.
 - **"Quieter" is measured against `eslint-plugin-security`.** Against a narrow single-purpose
   plugin we report more, and we say so.
 
-[Full benchmark →](./BENCHMARK-RESULTS.md) · [Methodology and exact rule lists →](./BENCHMARK-METHODOLOGY.md) · [Raw data →](./benchmarks/results/published/benchmark-2026-08-14.json)
+[Full benchmark →](../../BENCHMARK-RESULTS.md) · [Methodology and exact rule lists →](../../BENCHMARK-METHODOLOGY.md) · [Raw data →](../../benchmarks/results/published/benchmark-2026-08-14.json)
 
 ---
 

@@ -3,8 +3,8 @@
 Twelve pieces, each with a **measured** number behind it and a runner that reproduces it.
 Ranked by strength of evidence × likely reach.
 
-Source data: [BENCHMARK-RESULTS.md](./BENCHMARK-RESULTS.md) ·
-[BENCHMARK-METHODOLOGY.md](./BENCHMARK-METHODOLOGY.md) ·
+Source data: [BENCHMARK-RESULTS.md](../../BENCHMARK-RESULTS.md) ·
+[BENCHMARK-METHODOLOGY.md](../../BENCHMARK-METHODOLOGY.md) ·
 `benchmarks/results/published/benchmark-2026-08-14.json`
 
 > **House rule for every piece below.** Name the version, ship the command, and publish the

@@ -1,67 +1,89 @@
 ---
-title: "no-wrapper-sub-component"
-description: "Ban pure-passthrough wrapper sub-components — slot the primitive directly (R12)"
-category: quality
+title: no-wrapper-sub-component
+description: "Ban pure-passthrough wrapper sub-components — slot the primitive directly"
+tags: ['component-api', 'composition', 'react']
+category: component-api
 autofix: false
 type_aware: false
 type_aware_status: unaware
 ---
 
-import { RuleBadges } from "@/components/RuleComponents";
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
 
 <RuleBadges typeAware={false} typeAwareStatus="unaware" />
 
-> **Part of:** `componentApi` preset (opt-in — not in `recommended`)
+Enforces R12 from the `interlace-component` skill: a function component whose
+entire body is `return <Primitive {...props} />` is a wrapper without
+structural behavior. Delete it and let consumers slot the primitive.
 
-Ban pure-passthrough wrapper sub-components — function components whose entire body is `return <Primitive {...props} />;`. These wrappers add no structural behavior and force consumers to import through an indirection layer. Consumers should slot the primitive directly.
+Part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+Implements rule **R12** of the [portable component-modeling floor](https://github.com/ofri-peretz/agents/blob/main/skills/interlace-component/SKILL.md).
 
-A wrapper is exempt if it adds at least one literal attribute (`className`, `data-slot`, `aria-*`, `role`) or includes hook calls / computed values before returning — those are structural behaviors.
+## Quick Summary
 
-## Why This Matters
+| Aspect       | Details                                                            |
+| ------------ | ------------------------------------------------------------------ |
+| **Severity** | Warning                                                            |
+| **Auto-Fix** | ❌ No (deleting the wrapper has consumer-side blast radius)         |
+| **Category** | component-api                                                      |
+| **Skill ID** | R12                                                                |
 
-| Issue | Impact | Solution |
-| ----- | ------ | -------- |
-| **Extra indirection** | Consumers pay an import tax for a no-op wrapper | Delete the wrapper; export the primitive directly |
-| **Tree complexity** | An extra component node in devtools and the React tree | Slot the primitive; the call site is the composition point |
-| **API surface noise** | The sub-component name implies behavior that doesn't exist | If the sub-component must exist, give it structural behavior |
+## Rule Details
+
+Detects function components whose body is a pure passthrough — a single JSX
+component element whose only attribute spreads the props the wrapper was given
+(`(props) => <X {...props} />` or `({ ...rest }) => <X {...rest} />`) and zero
+children. Declarations, `export default function`, arrows, function
+expressions and `memo(...)`-wrapped components are all read. Spreading
+something other than the props (`{...defaults}`) is not a passthrough. These wrappers add no structural behavior and force consumers
+through an indirection layer for no benefit.
+
+[MUI List controls](https://mui.com/material-ui/react-list/#list-controls) is
+the canonical demonstration of the right pattern — slot `<Checkbox>` directly
+into `<ListItem secondaryAction={…}>` instead of building a `<ListItemCheckbox>`
+wrapper.
 
 ## Examples
 
-### Incorrect
+### ❌ Incorrect
 
 ```tsx
-// Pure passthrough — adds nothing
-function DialogTrigger(props) {
-  return <Trigger {...props} />;  // ❌ R12
+function MyButton(props) {
+  return <Button {...props} />;
 }
 
-// Arrow form
-const DialogTrigger = (props) => <Trigger {...props} />;  // ❌ R12
+const MyTrigger = (props) => <Dialog.Trigger {...props} />;
 ```
 
-### Correct
+### ✅ Correct
 
 ```tsx
-// Structural behavior added — data-slot makes this a real composition part
-function DialogTrigger(props) {
-  return <Trigger data-slot="trigger" {...props} />;  // ✅ adds behavior
+// Adds className or data-slot — structural
+function Dialog(props) {
+  return <BaseDialog.Root data-slot="dialog" {...props} />;
 }
 
-// Or simply re-export the primitive directly
-export { Trigger as DialogTrigger };
+// Adds default children
+function SubmitButton(props) {
+  return <Button type="submit" {...props}>Submit</Button>;
+}
+
+// Or just delete the wrapper and let consumers import the primitive directly.
 ```
 
-## Configuration
+<WhenNotToUse />
 
-```javascript
-// eslint.config.mjs
-export default [
-  {
-    rules: {
-      "react-features/no-wrapper-sub-component": "error",
-    },
-  },
-];
-```
+<FalseNegativeCTA />
 
-This rule is part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+## Known False Negatives
+
+- `forwardRef` wrappers (`<Button {...props} ref={ref} />`) carry a second attribute and are not detected.
+
+Not a finding: a wrapper that destructures a named prop
+(`function MyBtn({ label, ...rest }) { return <Button {...rest} />; }`) filters
+the props it passes on, which is behaviour.
+
+## Related
+
+- **R12** (reuse primitives) — the parent principle.
+- **R11** (`component-api/no-kind-prop-discriminator`) — paired enforcement on the API-shape side.

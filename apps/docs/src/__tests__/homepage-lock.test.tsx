@@ -937,7 +937,7 @@ describe('Homepage: Visual Identity Lock', () => {
 // The philosophy at /LAYOUT_PHILOSOPHY.md mandates four primitives —
 // <Container>, <Section>, <SectionHeader>, <Stack>. Open-coding section
 // wrappers is forbidden; the homepage was the canonical drift, tracked in
-// apps/docs/HOMEPAGE_LAYOUT_AUDIT.md. After the 2026-05-10 refactor, the
+// docs/internal/docs-site/HOMEPAGE_LAYOUT_AUDIT.md. After the 2026-05-10 refactor, the
 // home composes only those primitives. This block guards against
 // regression.
 // ============================================================

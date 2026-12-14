@@ -1,7 +1,7 @@
 # Where the benchmark gets published, and what becomes an article
 
 Decisions, not options. Source data:
-[BENCHMARK-RESULTS.md](./BENCHMARK-RESULTS.md) ·
+[BENCHMARK-RESULTS.md](../../BENCHMARK-RESULTS.md) ·
 [BENCHMARK-ARTICLE-QUEUE.md](./BENCHMARK-ARTICLE-QUEUE.md) ·
 `benchmarks/results/published/benchmark-2026-08-14.json`
 
@@ -110,7 +110,7 @@ more than one as T0 devalues the tier.
 
 ## 4 · Rules that apply to all five
 
-Carried from [BENCHMARK-CRITERIA.md](./BENCHMARK-CRITERIA.md) §D:
+Carried from [BENCHMARK-CRITERIA.md](../../BENCHMARK-CRITERIA.md) §D:
 
 - **Name the version.** `eslint-plugin-security@4.0.1`, `secure-coding@4.1.0`. A comparison
   against an unnamed version is unfalsifiable and therefore worthless.

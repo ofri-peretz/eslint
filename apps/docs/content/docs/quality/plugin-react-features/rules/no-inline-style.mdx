@@ -1,70 +1,81 @@
 ---
-title: "no-inline-style"
-description: "No inline `style={{}}` except for CSS-variable assignment (R18)"
-category: quality
+title: no-inline-style
+description: "No inline `style={{}}` for static styling — Tailwind classes only; CSS-variable assignment is the lone exception"
+tags: ['component-api', 'styling', 'tailwind', 'react']
+category: component-api
 autofix: false
 type_aware: false
 type_aware_status: unaware
 ---
 
-import { RuleBadges } from "@/components/RuleComponents";
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
 
 <RuleBadges typeAware={false} typeAwareStatus="unaware" />
 
-> **Part of:** `componentApi` preset (opt-in — not in `recommended`)
+Enforces R18 from the `interlace-component` skill: static styling lives in Tailwind
+classes wired to design tokens. Inline `style={{}}` is reserved for genuinely
+dynamic values — most often a CSS-variable assignment.
 
-No inline `style={{...}}` for static styling. The only permitted case is CSS-variable assignment (`style={{ "--snp-x": x }}`) for genuinely dynamic values that cannot be expressed as a Tailwind class. Everything else belongs in Tailwind utility classes.
+Part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+Implements rule **R18** of the [portable component-modeling floor](https://github.com/ofri-peretz/agents/blob/main/skills/interlace-component/SKILL.md).
 
-## Why This Matters
+## Quick Summary
 
-| Issue | Impact | Solution |
-| ----- | ------ | -------- |
-| **Bypasses design tokens** | Inline styles skip the token layer entirely | Use Tailwind classes wired to tokens |
-| **Not responsive** | Inline styles cannot use `md:`/`lg:` variants | Move to class-based styling |
-| **Dark-mode gaps** | Inline styles don't respond to `dark:` variants | Use semantic Tailwind tokens |
+| Aspect       | Details                                                                |
+| ------------ | ---------------------------------------------------------------------- |
+| **Severity** | Warning                                                                |
+| **Auto-Fix** | ❌ No (the Tailwind class needs to be picked — possibly a new token)    |
+| **Category** | component-api                                                          |
+| **Skill ID** | R18                                                                    |
 
-## Permitted Pattern
+## Rule Details
 
-CSS-variable assignment is allowed because it bridges the token layer to computed dynamic values:
+Inline `style` props bypass the token system and create one-off styling that's
+invisible to design-token tooling, refactors, and theme audits. Static values
+belong in Tailwind classes; dynamic positions belong in CSS variables that the
+component sets via inline style and consumes via class.
 
-```tsx
-// Allowed: assigning a CSS variable for a dynamic value
-<div style={{ "--progress": `${pct}%` }} className="w-[var(--progress)]" />
-```
+This rule flags `style={{...}}` where **any** property has a static value — a
+string, a number, a negative number or a template with no placeholder — and the
+key names a CSS property (`padding`, `'padding'`, `['padding']`) rather than a
+CSS variable. CSS-variable assignment (`style={{ "--snp-x": x }}`) is explicitly
+allowed. A key chosen at runtime (`[key]`) may be a CSS variable and is not
+reported; a choice between two static values (`flag ? '1px' : '2px'`) varies at
+runtime and is not reported.
 
 ## Examples
 
-### Incorrect
+### ❌ Incorrect
 
 ```tsx
-// Static values in inline style — move to Tailwind
-<div style={{ padding: "16px", borderRadius: "8px" }}>...</div>
-
-// Mixed static and dynamic — still flagged (static prop present)
-<div style={{ color: "#fff", opacity: isVisible ? 1 : 0 }}>...</div>
+<div style={{ padding: "10px" }} />          // static value
+<div style={{ width: 100 }} />               // static number
+<div style={{ padding: "10px", left: x }} /> // mixed — still flagged
 ```
 
-### Correct
+### ✅ Correct
 
 ```tsx
-// Use Tailwind classes for static values
-<div className="p-4 rounded-lg">...</div>
-
-// CSS variables for dynamic computed values
-<div style={{ "--opacity": isVisible ? 1 : 0 }} className="opacity-[var(--opacity)]">...</div>
+<div className="p-2.5" />                          // Tailwind token class
+<div style={{ "--snp-x": x }} className="left-[var(--snp-x)]" /> // CSS variable
+<div style={{ left: x, top: y }} />                 // genuinely dynamic
+<div style={styles} />                              // identifier reference
 ```
 
-## Configuration
+<WhenNotToUse />
 
-```javascript
-// eslint.config.mjs
-export default [
-  {
-    rules: {
-      "react-features/no-inline-style": "error",
-    },
-  },
-];
-```
+<FalseNegativeCTA />
 
-This rule is part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+## Known False Negatives
+
+- Static values spread via a variable (`const styles = { padding: "10px" }; <div style={styles} />`) aren't detected — flatten the inline literal into Tailwind classes if it's truly static.
+- Tagged template literals are not analysed.
+
+## Known False Positives
+
+- `style` on a component (`<Box style={{ padding: 10 }} />`) is reported
+  although the component's `style` prop may not be CSS.
+
+## Related
+
+- **R19** (`component-api/no-raw-color-literal`, `component-api/no-arbitrary-token-class`) — tokens-only enforcement.
