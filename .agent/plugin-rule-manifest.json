@@ -2470,6 +2470,31 @@
       "environment": "universal",
       "detection": "data-flow-lightweight",
       "confidence": "review-prompt"
+    },
+    "no-literal-call": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-void-result-use": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-extra-arguments": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-impossible-char-comparison": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-double-promise-settle": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-secure-coding": {

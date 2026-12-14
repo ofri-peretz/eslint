@@ -572,6 +572,11 @@ reliability	no-equality-loop-exit	unaware
 reliability	no-boolean-sort-comparator	unaware	
 reliability	no-shared-fill-reference	unaware	
 reliability	no-duplicate-set-entry	unaware	
+reliability	no-literal-call	unaware	
+reliability	no-void-result-use	unaware	
+reliability	no-extra-arguments	unaware	
+reliability	no-impossible-char-comparison	unaware	
+reliability	no-double-promise-settle	unaware	
 node-security	no-hardcoded-tmp-path	unaware	
 node-security	no-legacy-tls-version	unaware	
 node-security	no-path-resolved-command	unaware	

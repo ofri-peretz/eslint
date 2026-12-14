@@ -7039,9 +7039,9 @@
     {
       "id": "ILB-0254",
       "added": "2026-12-14",
-      "title": "A file created world-writable",
-      "rationale": "`chmodSync(path, 0o777)` and `writeFileSync(path, data, { mode: 0o666 })` leave the file writable by users outside the owner and group, so any local account can replace its content (CWE-732). sonarjs/file-permissions catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": "CWE-732",
+      "title": "A literal is called as a function",
+      "rationale": "`'total'(items)` throws a TypeError every time it runs; it is almost always a dropped operator or tag. sonarjs/no-literal-call catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
       "severity": {
         "cvss": null,
         "vector": null,
@@ -7049,13 +7049,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "export function save(path, data) {\n  require('node:fs').writeFileSync(path, data, { mode: 0o666 });\n}\n",
+      "code": "export function total(items: number[]) {\n  const sum = 'total'(items);\n  return sum;\n}\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "node-security/no-permissive-file-mode",
+          "rule": "reliability/no-literal-call",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-node-security/src/rules/no-permissive-file-mode/no-permissive-file-mode.test.ts"
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-literal-call.test.ts"
         }
       ],
       "peers": []
@@ -7063,9 +7063,9 @@
     {
       "id": "ILB-0255",
       "added": "2026-12-14",
-      "title": "A child process started from a bare command name",
-      "rationale": "`spawn('git', args)` resolves `git` through PATH, so a directory an attacker controls ahead of the real one runs their binary (CWE-426). sonarjs/no-os-command-from-path catches it; detect-child-process looks at injection, not lookup. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": "CWE-426",
+      "title": "The result of a function that returns nothing is used",
+      "rationale": "`save()` never returns a value, so `const saved = save(user)` is always undefined. sonarjs/no-use-of-empty-return-value catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
       "severity": {
         "cvss": null,
         "vector": null,
@@ -7073,13 +7073,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "export function sync() {\n  return require('node:child_process').spawn('git', ['pull']);\n}\n",
+      "code": "function save(user: { id: number }) {\n  console.log(user.id);\n}\n\nexport function run(user: { id: number }) {\n  const saved = save(user);\n  return saved;\n}\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "node-security/no-path-resolved-command",
+          "rule": "reliability/no-void-result-use",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-node-security/src/rules/no-path-resolved-command/no-path-resolved-command.test.ts"
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-void-result-use.test.ts"
         }
       ],
       "peers": []
@@ -7087,9 +7087,9 @@
     {
       "id": "ILB-0256",
       "added": "2026-12-14",
-      "title": "An RSA key pair below 2048 bits",
-      "rationale": "`generateKeyPairSync('rsa', { modulusLength: 1024 })` creates a key that can be factored with modest resources (CWE-326). sonarjs/no-weak-keys catches it; no-weak-dh-parameters only covers Diffie-Hellman groups. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": "CWE-326",
+      "title": "A call passes more arguments than the function takes",
+      "rationale": "`add(1, 2, 3)` against `add(a, b)` drops the `3` without a sound. sonarjs/no-extra-arguments catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
       "severity": {
         "cvss": null,
         "vector": null,
@@ -7097,13 +7097,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "export function key() {\n  return require('node:crypto').generateKeyPairSync('rsa', { modulusLength: 1024 });\n}\n",
+      "code": "function add(a: number, b: number) {\n  return a + b;\n}\n\nexport const total = add(1, 2, 3);\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "node-security/no-short-key-size",
+          "rule": "reliability/no-extra-arguments",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-node-security/src/rules/no-short-key-size/no-short-key-size.test.ts"
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-extra-arguments.test.ts"
         }
       ],
       "peers": []
@@ -7111,9 +7111,9 @@
     {
       "id": "ILB-0257",
       "added": "2026-12-14",
-      "title": "A file written at a fixed path in a shared temp directory",
-      "rationale": "`writeFileSync('/tmp/report.json', data)` uses a name any local user can predict and pre-create as a symlink (CWE-377). sonarjs/publicly-writable-directories catches it; no-data-in-temp-storage is about what is stored, not where the name comes from. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": "CWE-377",
+      "title": "One character is compared with a longer string",
+      "rationale": "`name[0] === 'ad'` is always false: one character never equals two. unicorn/no-invalid-character-comparison catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
       "severity": {
         "cvss": null,
         "vector": null,
@@ -7121,13 +7121,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "export function dump(data) {\n  require('node:fs').writeFileSync('/tmp/report.json', data);\n}\n",
+      "code": "export function isAdmin(): boolean {\n  const name = 'admin';\n  return name[0] === 'ad';\n}\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "node-security/no-hardcoded-tmp-path",
+          "rule": "reliability/no-impossible-char-comparison",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-node-security/src/rules/no-hardcoded-tmp-path/no-hardcoded-tmp-path.test.ts"
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-impossible-char-comparison.test.ts"
         }
       ],
       "peers": []
@@ -7135,9 +7135,9 @@
     {
       "id": "ILB-0258",
       "added": "2026-12-14",
-      "title": "A TLS connection that accepts TLS 1.0",
-      "rationale": "`tls.connect({ minVersion: 'TLSv1' })` allows protocol versions with known downgrade and decryption attacks (CWE-327). sonarjs/weak-ssl catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": "CWE-327",
+      "title": "A promise is settled twice",
+      "rationale": "The second `resolve` after `reject` is a silent no-op, usually from a missing `return`. unicorn/no-multiple-promise-resolver-calls catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
       "severity": {
         "cvss": null,
         "vector": null,
@@ -7145,13 +7145,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "export function open() {\n  return require('node:tls').connect({ minVersion: 'TLSv1' });\n}\n",
+      "code": "export function load(failed: boolean, err: Error) {\n  return new Promise<number>((resolve, reject) => {\n    if (failed) reject(err);\n    resolve(1);\n  });\n}\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "node-security/no-legacy-tls-version",
+          "rule": "reliability/no-double-promise-settle",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-node-security/src/rules/no-legacy-tls-version/no-legacy-tls-version.test.ts"
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-double-promise-settle.test.ts"
         }
       ],
       "peers": []
