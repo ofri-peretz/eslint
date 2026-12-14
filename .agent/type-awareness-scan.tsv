@@ -572,3 +572,8 @@ reliability	no-equality-loop-exit	unaware
 reliability	no-boolean-sort-comparator	unaware	
 reliability	no-shared-fill-reference	unaware	
 reliability	no-duplicate-set-entry	unaware	
+node-security	no-hardcoded-tmp-path	unaware	
+node-security	no-legacy-tls-version	unaware	
+node-security	no-path-resolved-command	unaware	
+node-security	no-permissive-file-mode	unaware	
+node-security	no-short-key-size	unaware	

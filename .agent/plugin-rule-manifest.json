@@ -1445,6 +1445,11 @@
       "detection": "data-flow-lightweight",
       "confidence": "enforcement"
     },
+    "no-hardcoded-tmp-path": {
+      "environment": "node",
+      "detection": "structural-api",
+      "confidence": "opt-in"
+    },
     "no-insecure-http-parser": {
       "environment": "node",
       "detection": "structural-pattern",
@@ -1460,6 +1465,11 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-legacy-tls-version": {
+      "environment": "node",
+      "detection": "structural-api",
+      "confidence": "opt-in"
+    },
     "no-math-random-crypto": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -1468,6 +1478,16 @@
     "no-modulo-biased-random": {
       "environment": "universal",
       "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-path-resolved-command": {
+      "environment": "node",
+      "detection": "structural-api",
+      "confidence": "opt-in"
+    },
+    "no-permissive-file-mode": {
+      "environment": "node",
+      "detection": "structural-api",
       "confidence": "opt-in"
     },
     "no-self-signed-certs": {
@@ -1484,6 +1504,11 @@
       "environment": "node",
       "detection": "structural-api",
       "confidence": "enforcement"
+    },
+    "no-short-key-size": {
+      "environment": "node",
+      "detection": "structural-api",
+      "confidence": "opt-in"
     },
     "no-ssrf": {
       "environment": "node",

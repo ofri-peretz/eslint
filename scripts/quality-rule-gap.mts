@@ -123,12 +123,16 @@ const MAP: Record<string, string> = {
   'sonarjs/post-message':
     'covered:browser-security/require-postmessage-origin-check',
   'sonarjs/no-os-command-from-path':
-    'partial:node-security/detect-child-process',
+    'covered:node-security/no-path-resolved-command',
+  'sonarjs/file-permissions': 'covered:node-security/no-permissive-file-mode',
+  'sonarjs/weak-ssl': 'covered:node-security/no-legacy-tls-version',
+  'unicorn/no-unsafe-buffer-conversion':
+    'types:needs the receiver type; the untyped fallback matches any .buffer member (not built)',
   'sonarjs/unverified-certificate':
     'covered:browser-security/no-disabled-certificate-validation',
   'sonarjs/unverified-hostname':
     'partial:browser-security/no-disabled-certificate-validation',
-  'sonarjs/no-weak-keys': 'partial:node-security/no-weak-dh-parameters',
+  'sonarjs/no-weak-keys': 'covered:node-security/no-short-key-size',
   'sonarjs/csrf': 'covered:express-security/require-csrf-protection',
   'sonarjs/production-debug': 'covered:operability/no-debug-code-in-production',
   'sonarjs/hashing': 'covered:node-security/no-weak-hash-algorithm',
@@ -139,7 +143,7 @@ const MAP: Record<string, string> = {
     'covered:secure-coding/no-disabled-template-escaping',
   'sonarjs/no-clear-text-protocols': 'covered:browser-security/no-http-urls',
   'sonarjs/publicly-writable-directories':
-    'partial:node-security/no-data-in-temp-storage',
+    'covered:node-security/no-hardcoded-tmp-path',
   'sonarjs/encryption-secure-mode': 'covered:node-security/no-ecb-mode',
   'sonarjs/no-weak-cipher': 'covered:node-security/no-weak-cipher-algorithm',
   'sonarjs/insecure-jwt-token': 'covered:jwt-security/no-algorithm-none',
