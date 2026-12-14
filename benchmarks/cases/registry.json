@@ -6795,6 +6795,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0244",
+      "added": "2026-12-13",
+      "title": "`^` between two numbers read as a power",
+      "rationale": "`2 ^ 8` is 10 in JavaScript, not 256: `^` is bitwise XOR and the power operator is `**`. The result is a wrong number with no error. unicorn/no-xor-as-exponentiation catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const KIB = 2 ^ 10;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-xor-as-power",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-xor-as-power.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0245",
+      "added": "2026-12-13",
+      "title": "A negation that binds to the left operand of an equality",
+      "rationale": "`!a === b` parses as `(!a) === b`, so it compares a boolean with `b` instead of negating the comparison. It is almost always meant as `a !== b`. unicorn/no-negation-in-equality-check catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function differs(a, b) {\n  return !a === b;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-negated-equality-operand",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-negated-equality-operand.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0246",
+      "added": "2026-12-13",
+      "title": "A compound assignment that repeats its target",
+      "rationale": "`total += total + price` adds `total` twice: someone turned `total = total + price` into `+=` and kept the old right side. unicorn/no-misrefactored-assignment catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function sum(prices) {\n  let total = 0;\n  for (const price of prices) {\n    total += total + price;\n  }\n  return total;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-repeated-compound-target",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-repeated-compound-target.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0247",
+      "added": "2026-12-13",
+      "title": "Arithmetic that is always zero",
+      "rationale": "`width * 0` and `flags & 0` are always 0, whatever the other side holds. It is a leftover from debugging or a typo for another constant. unicorn/no-constant-zero-expression catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function area(width, height) {\n  return width * 0 + height;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-always-zero-arithmetic",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-always-zero-arithmetic.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0248",
+      "added": "2026-12-13",
+      "title": "A length comparison whose result is fixed",
+      "rationale": "`.length` and `.size` are never negative, so `items.length < 0` is always false and `items.length >= 0` is always true. The check was meant to be something else, usually `=== 0` or `> 0`. unicorn/no-impossible-length-comparison catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function isEmpty(items) {\n  return items.length < 0;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-impossible-length-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-impossible-length-comparison.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-13",
+  "generatedAt": "2026-12-14",
   "totalPlugins": 33,
-  "totalRules": 560,
-  "oxlintCompatible": 560,
+  "totalRules": 565,
+  "oxlintCompatible": 565,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3043,7 +3043,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 26,
+      "ruleCount": 31,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3071,6 +3071,12 @@
         },
         {
           "name": "reliability/no-all-identical-branches",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-always-zero-arithmetic",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3112,6 +3118,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-impossible-length-comparison",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-inline-listener-removal",
           "portability": "compatible",
           "blockers": [],
@@ -3142,6 +3154,12 @@
           "isTypeAware": true
         },
         {
+          "name": "reliability/no-negated-equality-operand",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-overwritten-element",
           "portability": "compatible",
           "blockers": [],
@@ -3149,6 +3167,12 @@
         },
         {
           "name": "reliability/no-overwritten-increment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-repeated-compound-target",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3191,6 +3215,12 @@
         },
         {
           "name": "reliability/no-write-only-collection",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-xor-as-power",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

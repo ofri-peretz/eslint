@@ -129,13 +129,32 @@ competitor's name, and the MAP in `scripts/quality-rule-gap.mts` records the mat
 |  18 | `no-negated-comparison`             | sonarjs/no-inverted-boolean-check                                       | maintainability | `!(a === b)`                                                            |
 |  19 | `no-blanket-eslint-disable`         | unicorn/no-abusive-eslint-disable                                       | conventions     | a blanket `eslint-disable` hides every rule, a common AI-agent shortcut |
 |  20 | `no-empty-file`                     | unicorn/no-empty-file                                                   | conventions     | generated or emptied files left behind                                  |
+|  21 | `no-xor-as-power`                   | unicorn/no-xor-as-exponentiation                                        | reliability     | `2 ^ 8` is 10, not 256                                                  |
+|  22 | `no-negated-equality-operand`       | unicorn/no-negation-in-equality-check                                   | reliability     | `!a === b` negates `a`, not the comparison                              |
+|  23 | `no-repeated-compound-target`       | unicorn/no-misrefactored-assignment                                     | reliability     | `a += a + b` adds `a` twice                                             |
+|  24 | `no-always-zero-arithmetic`         | unicorn/no-constant-zero-expression                                     | reliability     | `x * 0` is always 0, a leftover or a typo                               |
+|  25 | `no-impossible-length-comparison`   | unicorn/no-impossible-length-comparison                                 | reliability     | `arr.length < 0` is never true                                          |
+|  26 | `no-loop-counter-reassignment`      | sonarjs/updated-loop-counter                                            | reliability     | changing a `for` counter in the body skips or repeats items             |
+|  27 | `no-equality-loop-exit`             | sonarjs/no-equals-in-for-termination                                    | reliability     | `i !== n` loops forever when the step jumps over `n`                    |
+|  28 | `no-boolean-sort-comparator`        | unicorn/no-boolean-sort-comparator                                      | reliability     | a comparator returning `a > b` never sorts                              |
+|  29 | `no-shared-fill-reference`          | unicorn/no-array-fill-with-reference-type                               | reliability     | `fill([])` puts one shared array in every slot                          |
+|  30 | `no-duplicate-set-entry`            | unicorn/no-duplicate-set-values                                         | reliability     | a repeated `new Set([...])` literal entry is a typo                     |
+|  31 | `no-literal-call`                   | sonarjs/no-literal-call                                                 | reliability     | calling a literal always throws                                         |
+|  32 | `no-void-result-use`                | sonarjs/no-use-of-empty-return-value                                    | reliability     | using the result of a function that returns nothing                     |
+|  33 | `no-extra-arguments`                | sonarjs/no-extra-arguments                                              | reliability     | arguments a local function never reads                                  |
+|  34 | `no-impossible-char-comparison`     | unicorn/no-invalid-character-comparison                                 | reliability     | comparing one character to a longer string is never true                |
+|  35 | `no-double-promise-settle`          | unicorn/no-multiple-promise-resolver-calls                              | reliability     | a second `resolve()` or `reject()` is silently ignored                  |
+|  36 | `no-identity-compound-assignment`   | unicorn/no-useless-compound-assignment                                  | maintainability | `x += 0` and `x *= 1` do nothing                                        |
+|  37 | `no-redundant-boolean-comparison`   | sonarjs/no-redundant-boolean                                            | maintainability | `x === true` and `cond ? true : false` add noise                        |
+|  38 | `no-redundant-comparison`           | unicorn/no-redundant-comparison                                         | maintainability | `a > 1 && a > 2` repeats a weaker test                                  |
+|  39 | `no-nested-switch`                  | sonarjs/no-nested-switch                                                | maintainability | a switch inside a case hides control flow                               |
+|  40 | `prefer-while-loop`                 | sonarjs/prefer-while                                                    | maintainability | `for (;cond;)` is a `while` loop                                        |
 
-Next after 20: sonarjs `no-unused-collection`, `no-empty-collection`,
-`no-use-of-empty-return-value`, `misplaced-loop-counter`,
-`updated-loop-counter`, `no-same-line-conditional`,
-`no-unenclosed-multiline-block`, `no-invariant-returns`, `no-dead-store`; unicorn
-`new-for-builtins`, `throw-new-error`, `prefer-number-properties`,
-`no-array-callback-reference`, `prefer-structured-clone`, `no-useless-spread`.
+Ranks 21–40 were chosen on 2026-12-13 after a triage pass that marked 63 rules as
+style, framework or core in `scripts/quality-rule-gap.mts`. Next after 40: unicorn
+`new-for-builtins`, `throw-new-error`,
+`prefer-number-properties`, `no-array-callback-reference`, `prefer-structured-clone`,
+`no-useless-spread`.
 
 ## Open questions
 

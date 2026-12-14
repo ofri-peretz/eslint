@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 19    | 15     | 4        |
+| `recommended` | 24    | 15     | 9        |
 
 ### `recommended`
 
-19 rules:
+24 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
@@ -54,6 +54,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-write-only-collection` (warn): Disallow a local array, Map or Set that is filled but never read.
 - `no-empty-collection-read` (warn): Disallow reading or iterating a local array, Map or Set that is never filled.
 - `no-mismatched-loop-counter` (warn): Disallow a `for` loop whose update clause changes a variable its test never checks.
+- `no-xor-as-power` (warn): Disallow `^` between two decimal integer literals, where `**` was meant.
+- `no-negated-equality-operand` (warn): Disallow `!a === b`, which compares the negated `a` instead of negating the comparison.
+- `no-repeated-compound-target` (warn): Disallow `a += a + b`, where the compound assignment applies the target twice.
+- `no-always-zero-arithmetic` (warn): Disallow `x * 0`, `x & 0` and `0 / x`, which are always zero whatever `x` is.
+- `no-impossible-length-comparison` (warn): Disallow comparing `.length` or `.size` with a number in a way that is always true or always false.
 
 ### Rules in no preset
 

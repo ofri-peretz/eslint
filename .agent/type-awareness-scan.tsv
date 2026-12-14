@@ -562,3 +562,8 @@ reliability	no-mismatched-loop-counter	unaware
 maintainability	no-same-line-if	unaware	
 maintainability	no-misleading-unbraced-body	unaware	
 maintainability	no-same-value-returns	unaware	
+reliability	no-xor-as-power	unaware	
+reliability	no-negated-equality-operand	unaware	
+reliability	no-repeated-compound-target	unaware	
+reliability	no-always-zero-arithmetic	unaware	
+reliability	no-impossible-length-comparison	unaware	

@@ -36,6 +36,11 @@ import { noThenProperty } from './rules/reliability/no-then-property';
 import { noWriteOnlyCollection } from './rules/reliability/no-write-only-collection';
 import { noEmptyCollectionRead } from './rules/reliability/no-empty-collection-read';
 import { noMismatchedLoopCounter } from './rules/reliability/no-mismatched-loop-counter';
+import { noXorAsPower } from './rules/reliability/no-xor-as-power';
+import { noNegatedEqualityOperand } from './rules/reliability/no-negated-equality-operand';
+import { noRepeatedCompoundTarget } from './rules/reliability/no-repeated-compound-target';
+import { noAlwaysZeroArithmetic } from './rules/reliability/no-always-zero-arithmetic';
+import { noImpossibleLengthComparison } from './rules/reliability/no-impossible-length-comparison';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -64,6 +69,11 @@ export const rules = {
   'no-write-only-collection': noWriteOnlyCollection,
   'no-empty-collection-read': noEmptyCollectionRead,
   'no-mismatched-loop-counter': noMismatchedLoopCounter,
+  'no-xor-as-power': noXorAsPower,
+  'no-negated-equality-operand': noNegatedEqualityOperand,
+  'no-repeated-compound-target': noRepeatedCompoundTarget,
+  'no-always-zero-arithmetic': noAlwaysZeroArithmetic,
+  'no-impossible-length-comparison': noImpossibleLengthComparison,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -81,7 +91,8 @@ export const rules = {
   'reliability/no-inline-listener-removal': noInlineListenerRemoval,
   'reliability/no-identical-operands': noIdenticalOperands,
   'reliability/no-combined-case-values': noCombinedCaseValues,
-  'reliability/no-transposed-assignment-operator': noTransposedAssignmentOperator,
+  'reliability/no-transposed-assignment-operator':
+    noTransposedAssignmentOperator,
   'reliability/no-overwritten-increment': noOverwrittenIncrement,
   'reliability/no-unthrown-error': noUnthrownError,
   'reliability/no-all-identical-branches': noAllIdenticalBranches,
@@ -92,6 +103,11 @@ export const rules = {
   'reliability/no-write-only-collection': noWriteOnlyCollection,
   'reliability/no-empty-collection-read': noEmptyCollectionRead,
   'reliability/no-mismatched-loop-counter': noMismatchedLoopCounter,
+  'reliability/no-xor-as-power': noXorAsPower,
+  'reliability/no-negated-equality-operand': noNegatedEqualityOperand,
+  'reliability/no-repeated-compound-target': noRepeatedCompoundTarget,
+  'reliability/no-always-zero-arithmetic': noAlwaysZeroArithmetic,
+  'reliability/no-impossible-length-comparison': noImpossibleLengthComparison,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -137,6 +153,11 @@ export const configs = {
       'reliability/no-write-only-collection': 'warn',
       'reliability/no-empty-collection-read': 'warn',
       'reliability/no-mismatched-loop-counter': 'warn',
+      'reliability/no-xor-as-power': 'warn',
+      'reliability/no-negated-equality-operand': 'warn',
+      'reliability/no-repeated-compound-target': 'warn',
+      'reliability/no-always-zero-arithmetic': 'warn',
+      'reliability/no-impossible-length-comparison': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

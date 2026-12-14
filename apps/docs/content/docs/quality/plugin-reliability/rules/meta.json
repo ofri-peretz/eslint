@@ -5,20 +5,24 @@
   "pages": [
     "error-message",
     "no-all-identical-branches",
+    "no-always-zero-arithmetic",
     "no-await-in-loop",
     "no-await-in-promise-combinator",
     "no-combined-case-values",
     "no-duplicate-branch-body",
     "no-empty-collection-read",
     "no-identical-operands",
+    "no-impossible-length-comparison",
     "no-inline-listener-removal",
     "no-jsdoc-terminator-in-example",
     "no-label-in-switch",
     "no-mismatched-loop-counter",
     "no-missing-error-context",
     "no-missing-null-checks",
+    "no-negated-equality-operand",
     "no-overwritten-element",
     "no-overwritten-increment",
+    "no-repeated-compound-target",
     "no-silent-errors",
     "no-single-promise-combinator",
     "no-then-property",
@@ -28,6 +32,7 @@
     "no-unsafe-type-narrowing",
     "no-unthrown-error",
     "no-write-only-collection",
+    "no-xor-as-power",
     "require-network-timeout"
   ]
 }

@@ -643,7 +643,7 @@
       "examples": []
     },
     "eslint-plugin-import-next/no-absolute-path": {
-      "cases": 20,
+      "cases": 30,
       "failed": 0,
       "examples": []
     },
@@ -1093,12 +1093,12 @@
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/no-same-line-if": {
-      "cases": 11,
+      "cases": 14,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/no-same-value-returns": {
-      "cases": 41,
+      "cases": 43,
       "failed": 0,
       "examples": []
     },
@@ -1173,12 +1173,12 @@
       "examples": []
     },
     "eslint-plugin-maintainability/no-same-line-if": {
-      "cases": 11,
+      "cases": 14,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-maintainability/no-same-value-returns": {
-      "cases": 41,
+      "cases": 43,
       "failed": 0,
       "examples": []
     },
@@ -1230,7 +1230,7 @@
       ]
     },
     "eslint-plugin-mcp-sdk-security/no-path-traversal-in-tool": {
-      "cases": 114,
+      "cases": 135,
       "failed": 0,
       "examples": []
     },
@@ -1252,7 +1252,7 @@
       ]
     },
     "eslint-plugin-mcp-sdk-security/no-ssrf-in-tool": {
-      "cases": 54,
+      "cases": 60,
       "failed": 1,
       "examples": [
         "an axios instance imported from a relative module: Should have 1 error but had 0: []"
@@ -1289,7 +1289,7 @@
       ]
     },
     "eslint-plugin-mcp-sdk-security/require-http-transport-hardening": {
-      "cases": 109,
+      "cases": 122,
       "failed": 0,
       "examples": []
     },
@@ -1458,7 +1458,7 @@
       "examples": []
     },
     "eslint-plugin-nestjs-security/no-missing-validation-pipe": {
-      "cases": 134,
+      "cases": 174,
       "failed": 0,
       "examples": []
     },
@@ -1486,9 +1486,9 @@
       "cases": 181,
       "failed": 62,
       "examples": [
-        "import '@nestjs/common';\n\n        @Controller('items')\n        class ItemsController {\n          @Post('list')\n          async list(@Query('key') key: string) {\n            return this.db.findAll().filter((item) => item.secret !== process.e",
-        "import '@nestjs/common';\n\n        @Controller()\n        class AppController {\n          @Post()\n          create(@Body() dto) {}\n        }\n      : Should have 1 error but had 0: []",
-        "import '@nestjs/common';\n\n        @Controller()\n        class AppController {\n          @Get()\n          findAll(@Query() query) {}\n        }\n      : Should have 1 error but had 0: []"
+        "import '@nestjs/common';\n\n        @Controller('u')\n        @ns.guard\n        class MemberDecorated {\n          @Get()\n          findAll() {}\n        }\n      : Should have 1 error but had 0: []",
+        "import '@nestjs/common';\n\n        @Controller('u')\n        class MemberCallDecorated {\n          @foo.bar()\n          @Get()\n          findAll() {}\n        }\n      : Should have 1 error but had 0: []",
+        "import '@nestjs/common';\n\n        @Controller('u')\n        class BareGet {\n          @Get\n          findAll() {}\n        }\n      : Should have 1 error but had 0: []"
       ]
     },
     "eslint-plugin-nestjs-security/require-throttler": {
@@ -2778,6 +2778,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-always-zero-arithmetic": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-await-in-loop": {
       "cases": 54,
       "failed": 0,
@@ -2799,12 +2804,17 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-empty-collection-read": {
-      "cases": 49,
+      "cases": 54,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/no-identical-operands": {
-      "cases": 21,
+      "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-impossible-length-comparison": {
+      "cases": 27,
       "failed": 0,
       "examples": []
     },
@@ -2824,7 +2834,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-mismatched-loop-counter": {
-      "cases": 42,
+      "cases": 49,
       "failed": 0,
       "examples": []
     },
@@ -2838,13 +2848,23 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-negated-equality-operand": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-overwritten-element": {
-      "cases": 22,
+      "cases": 25,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/no-overwritten-increment": {
       "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-repeated-compound-target": {
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
@@ -2889,12 +2909,22 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-write-only-collection": {
-      "cases": 39,
+      "cases": 40,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-xor-as-power": {
+      "cases": 9,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-all-identical-branches": {
       "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-always-zero-arithmetic": {
+      "cases": 11,
       "failed": 0,
       "examples": []
     },
@@ -2919,12 +2949,17 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-empty-collection-read": {
-      "cases": 49,
+      "cases": 54,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-identical-operands": {
-      "cases": 21,
+      "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-impossible-length-comparison": {
+      "cases": 27,
       "failed": 0,
       "examples": []
     },
@@ -2944,7 +2979,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-mismatched-loop-counter": {
-      "cases": 42,
+      "cases": 49,
       "failed": 0,
       "examples": []
     },
@@ -2953,13 +2988,23 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-negated-equality-operand": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-overwritten-element": {
-      "cases": 22,
+      "cases": 25,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-overwritten-increment": {
       "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-repeated-compound-target": {
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
@@ -2994,7 +3039,12 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-write-only-collection": {
-      "cases": 39,
+      "cases": 40,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-xor-as-power": {
+      "cases": 9,
       "failed": 0,
       "examples": []
     },

@@ -40,6 +40,11 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('no-write-only-collection');
     expect(ruleKeys).toContain('no-empty-collection-read');
     expect(ruleKeys).toContain('no-mismatched-loop-counter');
+    expect(ruleKeys).toContain('no-xor-as-power');
+    expect(ruleKeys).toContain('no-negated-equality-operand');
+    expect(ruleKeys).toContain('no-repeated-compound-target');
+    expect(ruleKeys).toContain('no-always-zero-arithmetic');
+    expect(ruleKeys).toContain('no-impossible-length-comparison');
 
     // Categorized names
     expect(ruleKeys).toContain('error-handling/no-unhandled-promise');
@@ -68,8 +73,13 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-write-only-collection');
     expect(ruleKeys).toContain('reliability/no-empty-collection-read');
     expect(ruleKeys).toContain('reliability/no-mismatched-loop-counter');
+    expect(ruleKeys).toContain('reliability/no-xor-as-power');
+    expect(ruleKeys).toContain('reliability/no-negated-equality-operand');
+    expect(ruleKeys).toContain('reliability/no-repeated-compound-target');
+    expect(ruleKeys).toContain('reliability/no-always-zero-arithmetic');
+    expect(ruleKeys).toContain('reliability/no-impossible-length-comparison');
 
-    expect(ruleKeys.length).toBe(52); // 26 flat + 26 categorized
+    expect(ruleKeys.length).toBe(62); // 31 flat + 31 categorized
   });
 
   it('should export rules matching plugin.rules', () => {
