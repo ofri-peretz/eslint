@@ -298,6 +298,14 @@ const MAP: Record<string, string> = {
     'covered:reliability/no-shared-fill-reference',
   'unicorn/no-duplicate-set-values':
     'covered:reliability/no-duplicate-set-entry',
+  'sonarjs/no-literal-call': 'covered:reliability/no-literal-call',
+  'sonarjs/no-use-of-empty-return-value':
+    'covered:reliability/no-void-result-use',
+  'sonarjs/no-extra-arguments': 'covered:reliability/no-extra-arguments',
+  'unicorn/no-invalid-character-comparison':
+    'covered:reliability/no-impossible-char-comparison',
+  'unicorn/no-multiple-promise-resolver-calls':
+    'covered:reliability/no-double-promise-settle',
   // Triage for ranks 21–40 (2026-12-13): out of scope for a quality plugin.
   'unicorn/class-reference-in-static-methods':
     'style:preference between this and the class name',

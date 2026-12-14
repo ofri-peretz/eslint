@@ -46,6 +46,11 @@ import { noEqualityLoopExit } from './rules/reliability/no-equality-loop-exit';
 import { noBooleanSortComparator } from './rules/reliability/no-boolean-sort-comparator';
 import { noSharedFillReference } from './rules/reliability/no-shared-fill-reference';
 import { noDuplicateSetEntry } from './rules/reliability/no-duplicate-set-entry';
+import { noLiteralCall } from './rules/reliability/no-literal-call';
+import { noVoidResultUse } from './rules/reliability/no-void-result-use';
+import { noExtraArguments } from './rules/reliability/no-extra-arguments';
+import { noImpossibleCharComparison } from './rules/reliability/no-impossible-char-comparison';
+import { noDoublePromiseSettle } from './rules/reliability/no-double-promise-settle';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -84,6 +89,11 @@ export const rules = {
   'no-boolean-sort-comparator': noBooleanSortComparator,
   'no-shared-fill-reference': noSharedFillReference,
   'no-duplicate-set-entry': noDuplicateSetEntry,
+  'no-literal-call': noLiteralCall,
+  'no-void-result-use': noVoidResultUse,
+  'no-extra-arguments': noExtraArguments,
+  'no-impossible-char-comparison': noImpossibleCharComparison,
+  'no-double-promise-settle': noDoublePromiseSettle,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -123,6 +133,11 @@ export const rules = {
   'reliability/no-boolean-sort-comparator': noBooleanSortComparator,
   'reliability/no-shared-fill-reference': noSharedFillReference,
   'reliability/no-duplicate-set-entry': noDuplicateSetEntry,
+  'reliability/no-literal-call': noLiteralCall,
+  'reliability/no-void-result-use': noVoidResultUse,
+  'reliability/no-extra-arguments': noExtraArguments,
+  'reliability/no-impossible-char-comparison': noImpossibleCharComparison,
+  'reliability/no-double-promise-settle': noDoublePromiseSettle,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -178,6 +193,11 @@ export const configs = {
       'reliability/no-boolean-sort-comparator': 'warn',
       'reliability/no-shared-fill-reference': 'warn',
       'reliability/no-duplicate-set-entry': 'warn',
+      'reliability/no-literal-call': 'warn',
+      'reliability/no-void-result-use': 'warn',
+      'reliability/no-extra-arguments': 'warn',
+      'reliability/no-impossible-char-comparison': 'warn',
+      'reliability/no-double-promise-settle': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

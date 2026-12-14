@@ -156,6 +156,33 @@ style, framework or core in `scripts/quality-rule-gap.mts`. Next after 40: unico
 `prefer-number-properties`, `no-array-callback-reference`, `prefer-structured-clone`,
 `no-useless-spread`.
 
+### Sonarjs triage (2026-12-14): build or skip
+
+Every sonarjs rule still `missing` (27) or `partial` (21) in `gap-list.md`, with the call. Build order follows
+the ranked list (31-40 first), then the rest of the build list in the order shown.
+
+**Missing, build (24):** `no-literal-call` (31), `no-use-of-empty-return-value` (32), `no-extra-arguments` (33),
+`no-redundant-boolean` (37), `no-nested-switch` (39), `prefer-while` (40), `no-nested-assignment`,
+`no-redundant-assignments`, `no-gratuitous-expressions`, `no-global-this`, `no-duplicate-in-composite`,
+`stateful-regex`, `inconsistent-function-call`, `no-floating-point-equality`, `max-switch-cases`,
+`no-nested-template-literals`, `no-nested-functions`, `future-reserved-words`, `prefer-promise-shorthand`,
+`redundant-type-aliases`, `prefer-type-guard`, `weak-ssl`, `file-permissions`, `no-hardcoded-ip`:
+each catches a bug or removable noise with syntax or scope information alone.
+
+**Missing, skip (3):** `expression-complexity` (a metric, `cognitive-complexity` already bounds it),
+`no-duplicate-string` (noisy, low bug yield, a threshold preference), `no-internal-api-use` (needs type information).
+
+**Partial, extend the mapped rule (build):** `no-try-promise` (reliability, a promise returned inside `try` without
+`await`), `no-weak-keys`, `no-os-command-from-path`, `unverified-hostname`, `file-uploads`, `publicly-writable-directories`,
+`x-powered-by`, `pseudo-random`, `no-default-utility-imports`, `prefer-native-lodash-alternative`: the mapped rule
+passes part of sonarjs's own cases; the failing cases are listed by `PARITY_DEBUG`.
+
+**Partial, skip (11):** `aws-iam-*` (4, one IAM rule covers the policy shapes, the rest is vendor wording),
+`cyclomatic-complexity` and `nested-control-flow` (metrics already enforced by `nested-complexity-hotspots`),
+`deprecation` (needs type information), `fixme-tag` and `todo-tag` (matched by `expiring-todo-comments`, tag
+tracking is not a bug), `null-dereference` (needs flow analysis, `no-missing-null-checks` is the reachable part),
+`review-blockchain-mnemonic` (a wallet phrase is a secret, `no-hardcoded-credentials` covers the shape).
+
 ## Open questions
 
 - unicorn's 304 "missing" are mostly preferences (`prefer-*`, `no-array-*`

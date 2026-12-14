@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 29    | 15     | 14       |
+| `recommended` | 34    | 15     | 19       |
 
 ### `recommended`
 
-29 rules:
+34 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
@@ -64,6 +64,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-boolean-sort-comparator` (warn): Disallow a `sort` / `toSorted` comparator that returns a boolean instead of a number.
 - `no-shared-fill-reference` (warn): Disallow `Array#fill` with an object, array or instance, which shares one reference across every slot.
 - `no-duplicate-set-entry` (warn): Disallow the same entry twice in a `new Set([...])` literal.
+- `no-literal-call` (warn): Disallow calling a literal as if it were a function.
+- `no-void-result-use` (warn): Disallow using the result of a local function that returns nothing.
+- `no-extra-arguments` (warn): Disallow passing more arguments to a local function than it declares.
+- `no-impossible-char-comparison` (warn): Disallow comparing a single character of a string to a longer string.
+- `no-double-promise-settle` (warn): Disallow calling a promise resolver again after it was already called.
 
 ### Rules in no preset
 
