@@ -744,6 +744,7 @@
         "no-path-resolved-command",
         "no-permissive-file-mode",
         "no-short-key-size",
+        "utils/final-option-property",
         "utils/node-call"
       ]
     },
