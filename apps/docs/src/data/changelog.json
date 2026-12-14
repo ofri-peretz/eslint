@@ -5,6 +5,21 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.8.0",
+      "date": "2026-12-14T16:39:27Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five call and promise rules from sonarjs and unicorn, in `recommended` as warnings. `no-literal-call` (`5()`), `no-void-result-use` (`const x = save()` where `save` never returns), `no-extra-arguments` (`add(1, 2, 3)` against `add(a, b)`), `no-impossible-char-comparison` (`s[0] === 'ab'`) and `no-double-promise-settle` (`resolve()` after `reject()` on a fall-through path). They match sonarjs/no-literal-call, no-use-of-empty-return-value and no-extra-arguments, and unicorn/no-invalid-character-comparison and no-multiple-promise-resolver-calls.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
       "version": "5.7.3",
@@ -36780,21 +36795,6 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.8.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "five call and promise rules from sonarjs and unicorn, in `recommended` as warnings. `no-literal-call` (`5()`), `no-void-result-use` (`const x = save()` where `save` never returns), `no-extra-arguments` (`add(1, 2, 3)` against `add(a, b)`), `no-impossible-char-comparison` (`s[0] === 'ab'`) and `no-double-promise-settle` (`resolve()` after `reject()` on a fall-through path). They match sonarjs/no-literal-call, no-use-of-empty-return-value and no-extra-arguments, and unicorn/no-invalid-character-comparison and no-multiple-promise-resolver-calls.",
           "pr": null
         }
       ]
