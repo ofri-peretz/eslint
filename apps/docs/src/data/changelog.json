@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1812,
+  "releaseCount": 1814,
   "packageCount": 68,
-  "entryCount": 3775,
+  "entryCount": 3778,
   "oldestYear": 2024,
   "releases": [
     {
@@ -36685,6 +36685,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.5.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Five rules for Node core APIs, from the sonarjs gap: `no-permissive-file-mode` (group or other write bits on `fs` modes, CWE-732), `no-path-resolved-command` (`child_process` commands resolved through PATH, CWE-426), `no-short-key-size` (`generateKeyPair` below 2048 bits, CWE-326), `no-hardcoded-tmp-path` (fixed paths under `/tmp`, `/var/tmp` or `/dev/shm`, CWE-377) and `no-legacy-tls-version` (SSLv3, TLS 1.0 or 1.1 in `tls`, `https` and `http2` options, CWE-327). None is in `recommended`; all are in `strict`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -36980,6 +36995,26 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.5.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Five rules for Node core APIs, from the sonarjs gap: `no-permissive-file-mode` (group or other write bits on `fs` modes, CWE-732), `no-path-resolved-command` (`child_process` commands resolved through PATH, CWE-426), `no-short-key-size` (`generateKeyPair` below 2048 bits, CWE-326), `no-hardcoded-tmp-path` (fixed paths under `/tmp`, `/var/tmp` or `/dev/shm`, CWE-377) and `no-legacy-tls-version` (SSLv3, TLS 1.0 or 1.1 in `tls`, `https` and `http2` options, CWE-327). None is in `recommended`; all are in `strict`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.5.0`",
           "pr": null
         }
       ]
