@@ -2,6 +2,7 @@
   "command": "npm run rule-cases -- --update",
   "note": "Rules with no described TP case, or no described TN/FP case. Shrink-only.",
   "rules": [
+    "nestjs-security/require-upload-size-limit",
     "react-a11y/accessible-emoji",
     "react-a11y/label-has-for",
     "react-a11y/no-onchange",

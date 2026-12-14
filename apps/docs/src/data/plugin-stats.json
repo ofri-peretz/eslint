@@ -162,7 +162,7 @@
     },
     {
       "name": "eslint-plugin-express-security",
-      "rules": 28,
+      "rules": 30,
       "description": "ESLint Express security rules — detects permissive CORS, missing CSRF protection, missing helmet headers, insecure cookies, and GraphQL introspection in production",
       "category": "framework",
       "version": "4.4.6",
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 577,
+  "totalRules": 579,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-14"

@@ -4,7 +4,7 @@
 // @lastReviewed  2026-11-25
 const express = require('express');
 
-const app = express();
+const app = express(); app.disable('x-powered-by');
 
 app.get('/files/:name', (req, res) => {
   let name;
