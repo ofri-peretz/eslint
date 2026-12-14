@@ -5,6 +5,16 @@ All notable changes to `eslint-plugin-maintainability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.3.1
+
+### Patch Changes
+
+- **🐛 Fix** — stop corpus false positives in no-same-value-returns and no-same-line-if
+
+  `no-same-value-returns` no longer flags a parameter returned by an anonymous pipeline step or hook, or a variable rewritten inside a loop. `no-same-line-if` no longer flags `} if` after an `if` that always returns, throws, breaks or continues.
+
+- **🔗 Dependencies** — updated workspace dependencies: `@interlace/eslint-devkit@2.5.7`
+
 ## 4.3.0
 
 ### Minor Changes
