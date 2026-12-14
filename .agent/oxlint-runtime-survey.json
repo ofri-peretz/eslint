@@ -2849,7 +2849,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-equality-loop-exit": {
-      "cases": 16,
+      "cases": 20,
       "failed": 0,
       "examples": []
     },
@@ -2963,6 +2963,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-unclosed-spawn-log-fd": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-unhandled-promise": {
       "cases": 166,
       "failed": 0,
@@ -2979,7 +2984,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-void-result-use": {
-      "cases": 29,
+      "cases": 38,
       "failed": 0,
       "examples": []
     },
@@ -3044,7 +3049,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-equality-loop-exit": {
-      "cases": 16,
+      "cases": 20,
       "failed": 0,
       "examples": []
     },
@@ -3148,6 +3153,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-unclosed-spawn-log-fd": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-unsafe-type-narrowing": {
       "cases": 49,
       "failed": 0,
@@ -3159,7 +3169,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-void-result-use": {
-      "cases": 29,
+      "cases": 38,
       "failed": 0,
       "examples": []
     },
