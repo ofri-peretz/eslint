@@ -12,7 +12,7 @@ cases: []
 > (consolidation against source, a small always-loaded index, memory measured on and off),
 > mapped in `AI_SDLC_PHILOSOPHY.md` gap 4.
 
-**Status:** draft · **Opened:** 2026-11-25 · **Owner:** @ofri-peretz
+**Status:** approved · **Opened:** 2026-11-25 · **Owner:** @ofri-peretz
 
 ---
 
