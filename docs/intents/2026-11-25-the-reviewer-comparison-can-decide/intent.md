@@ -12,7 +12,7 @@ cases: []
 > (graders validated against humans, adequate samples, stated uncertainty), mapped in
 > `AI_SDLC_PHILOSOPHY.md` gaps 1 and 2.
 
-**Status:** draft · **Opened:** 2026-11-25 · **Owner:** @ofri-peretz
+**Status:** approved · **Opened:** 2026-11-25 · **Owner:** @ofri-peretz
 
 ---
 
@@ -63,3 +63,10 @@ subagent-gateway CodeRabbit) is decided by this measurement.
   disagreed.
 - Every new dump row has `model` and `promptSha`, and the comparison refuses to mix rows whose
   model or prompt differs, naming the mismatch.
+
+## Progress, 2026-12-14
+
+Designed in [`design.md`](./design.md), accepted by the night loop under the owner's delegation.
+Criteria 1, 2 and 4 are met by code from #1803 and #1810, each with a named test. Criterion 3 (the
+kappa from 20 hand labels) is the one left, and it is an owner step. "Refuses to mix" means within
+one dump. Before and after dumps differ in prompt by design; the design records why.

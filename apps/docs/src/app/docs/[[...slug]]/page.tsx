@@ -12,6 +12,7 @@ import { notFound } from 'next/navigation';
 import { getMDXComponents } from '@/mdx-components';
 import { RuleCTAExperiment } from '@/components/docs/rule-cta-experiment';
 import { DocsFooterCTA } from '@/components/docs/docs-footer-cta';
+import { PageFeedback } from '@/components/docs/page-feedback';
 import { EngineSetup } from '@/components/docs/engine-setup';
 import { GitHubCard } from '@/components/docs/github-card';
 import { RuleNextStep } from '@/components/docs/rule-next-step';
@@ -100,6 +101,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
         ) : (
           <DocsFooterCTA slug={slug.join('/')} />
         )}
+        <PageFeedback />
       </DocsBody>
     </DocsPage>
   );

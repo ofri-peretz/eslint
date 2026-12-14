@@ -5,6 +5,18 @@ All notable changes to `oxlint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.6.0
+
+### Minor Changes
+
+- **✨ Feature** — five operator rules from unicorn, in `recommended` as warnings. `no-xor-as-power` (`2 ^ 8` meant as `2 ** 8`), `no-negated-equality-operand` (`!a === b`), `no-repeated-compound-target` (`a += a + b`), `no-always-zero-arithmetic` (`x * 0`, `x & 0`, `0 / x`) and `no-impossible-length-comparison` (`items.length < 0`). They match unicorn/no-xor-as-exponentiation, no-negation-in-equality-check, no-misrefactored-assignment, no-constant-zero-expression and no-impossible-length-comparison.
+
+  Graded on unicorn's own tests: 34/34, 32/34, 79/79, 52/52, 76/77. The two `no-negated-equality-operand` misses are `(!x) === y`, left unreported on purpose (the parentheses mean a boolean compare). The `no-impossible-length-comparison` one is `array["length"] < 0`, which unicorn skips and we report: it is the same impossible compare.
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-reliability@5.6.0`
+
 ## 5.5.1
 
 ### Patch Changes
