@@ -51,6 +51,7 @@ import { noVoidResultUse } from './rules/reliability/no-void-result-use';
 import { noExtraArguments } from './rules/reliability/no-extra-arguments';
 import { noImpossibleCharComparison } from './rules/reliability/no-impossible-char-comparison';
 import { noDoublePromiseSettle } from './rules/reliability/no-double-promise-settle';
+import { noUnclosedSpawnLogFd } from './rules/reliability/no-unclosed-spawn-log-fd';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -94,6 +95,7 @@ export const rules = {
   'no-extra-arguments': noExtraArguments,
   'no-impossible-char-comparison': noImpossibleCharComparison,
   'no-double-promise-settle': noDoublePromiseSettle,
+  'no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -138,6 +140,7 @@ export const rules = {
   'reliability/no-extra-arguments': noExtraArguments,
   'reliability/no-impossible-char-comparison': noImpossibleCharComparison,
   'reliability/no-double-promise-settle': noDoublePromiseSettle,
+  'reliability/no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -153,7 +156,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.8.0',
+    version: '5.9.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
