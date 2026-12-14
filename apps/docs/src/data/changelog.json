@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1800,
+  "releaseCount": 1802,
   "packageCount": 68,
-  "entryCount": 3758,
+  "entryCount": 3761,
   "oldestYear": 2024,
   "releases": [
     {
@@ -36615,6 +36615,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.7.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five loop and collection rules from unicorn and sonarjs, in `recommended` as warnings. `no-loop-counter-reassignment` (`i = 0` inside the loop that steps `i`), `no-equality-loop-exit` (`for (…; i != n; i += 2)`), `no-boolean-sort-comparator` (`items.sort((a, b) => a > b)`), `no-shared-fill-reference` (`Array(3).fill({})`) and `no-duplicate-set-entry` (`new Set([1, 1])`). They match sonarjs/updated-loop-counter and no-equals-in-for-termination, and unicorn/no-boolean-sort-comparator, no-array-fill-with-reference-type and no-duplicate-set-values.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -36790,6 +36805,26 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.7.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five loop and collection rules from unicorn and sonarjs, in `recommended` as warnings. `no-loop-counter-reassignment` (`i = 0` inside the loop that steps `i`), `no-equality-loop-exit` (`for (…; i != n; i += 2)`), `no-boolean-sort-comparator` (`items.sort((a, b) => a > b)`), `no-shared-fill-reference` (`Array(3).fill({})`) and `no-duplicate-set-entry` (`new Set([1, 1])`). They match sonarjs/updated-loop-counter and no-equals-in-for-termination, and unicorn/no-boolean-sort-comparator, no-array-fill-with-reference-type and no-duplicate-set-values.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.0`",
           "pr": null
         }
       ]
