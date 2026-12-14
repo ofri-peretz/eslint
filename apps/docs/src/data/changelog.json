@@ -1,9 +1,44 @@
 {
-  "releaseCount": 1802,
+  "releaseCount": 1804,
   "packageCount": 68,
-  "entryCount": 3761,
+  "entryCount": 3764,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.7.0",
+      "date": "2026-12-14T07:49:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five loop and collection rules from unicorn and sonarjs, in `recommended` as warnings. `no-loop-counter-reassignment` (`i = 0` inside the loop that steps `i`), `no-equality-loop-exit` (`for (…; i != n; i += 2)`), `no-boolean-sort-comparator` (`items.sort((a, b) => a > b)`), `no-shared-fill-reference` (`Array(3).fill({})`) and `no-duplicate-set-entry` (`new Set([1, 1])`). They match sonarjs/updated-loop-counter and no-equals-in-for-termination, and unicorn/no-boolean-sort-comparator, no-array-fill-with-reference-type and no-duplicate-set-values.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.7.0",
+      "date": "2026-12-14T07:44:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "five loop and collection rules from unicorn and sonarjs, in `recommended` as warnings. `no-loop-counter-reassignment` (`i = 0` inside the loop that steps `i`), `no-equality-loop-exit` (`for (…; i != n; i += 2)`), `no-boolean-sort-comparator` (`items.sort((a, b) => a > b)`), `no-shared-fill-reference` (`Array(3).fill({})`) and `no-duplicate-set-entry` (`new Set([1, 1])`). They match sonarjs/updated-loop-counter and no-equals-in-for-termination, and unicorn/no-boolean-sort-comparator, no-array-fill-with-reference-type and no-duplicate-set-values.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
@@ -36617,14 +36652,14 @@
     {
       "package": "eslint-plugin-reliability",
       "short": "eslint-plugin-reliability",
-      "version": "5.7.0",
+      "version": "5.7.1",
       "date": null,
       "isApp": false,
       "isPrivate": false,
       "entries": [
         {
-          "kind": "feature",
-          "title": "five loop and collection rules from unicorn and sonarjs, in `recommended` as warnings. `no-loop-counter-reassignment` (`i = 0` inside the loop that steps `i`), `no-equality-loop-exit` (`for (…; i != n; i += 2)`), `no-boolean-sort-comparator` (`items.sort((a, b) => a > b)`), `no-shared-fill-reference` (`Array(3).fill({})`) and `no-duplicate-set-entry` (`new Set([1, 1])`). They match sonarjs/updated-loop-counter and no-equals-in-for-termination, and unicorn/no-boolean-sort-comparator, no-array-fill-with-reference-type and no-duplicate-set-values.",
+          "kind": "fix",
+          "title": "two false positives from an outside-repo scan. `no-identical-operands` no longer reports `x === x` / `x == x` on a plain identifier (the NaN idiom, like `x !== x` already). `no-negated-equality-operand` no longer reports `!a === !b` / `!a !== !b`, the boolean XOR idiom.",
           "pr": null
         }
       ]
@@ -36812,19 +36847,19 @@
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
-      "version": "5.7.0",
+      "version": "5.7.1",
       "date": null,
       "isApp": false,
       "isPrivate": false,
       "entries": [
         {
-          "kind": "feature",
-          "title": "five loop and collection rules from unicorn and sonarjs, in `recommended` as warnings. `no-loop-counter-reassignment` (`i = 0` inside the loop that steps `i`), `no-equality-loop-exit` (`for (…; i != n; i += 2)`), `no-boolean-sort-comparator` (`items.sort((a, b) => a > b)`), `no-shared-fill-reference` (`Array(3).fill({})`) and `no-duplicate-set-entry` (`new Set([1, 1])`). They match sonarjs/updated-loop-counter and no-equals-in-for-termination, and unicorn/no-boolean-sort-comparator, no-array-fill-with-reference-type and no-duplicate-set-values.",
+          "kind": "fix",
+          "title": "two false positives from an outside-repo scan. `no-identical-operands` no longer reports `x === x` / `x == x` on a plain identifier (the NaN idiom, like `x !== x` already). `no-negated-equality-operand` no longer reports `!a === !b` / `!a !== !b`, the boolean XOR idiom.",
           "pr": null
         },
         {
           "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.0`",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.1`",
           "pr": null
         }
       ]
