@@ -263,8 +263,8 @@
   "dependencies": {
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
-    "lucide-react": "^1.87.0",
-    "motion": "^14.9.0",
+    "lucide-react": "^1.90.0",
+    "motion": "^15.0.2",
     "tailwind-merge": "^3.7.3"
   },
   "devDependencies": {
