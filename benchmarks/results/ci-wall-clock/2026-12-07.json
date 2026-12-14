@@ -1,0 +1,31 @@
+{
+  "bench": "CI-Wall-Clock",
+  "benchVersion": "1.0.0",
+  "timestamp": "2026-12-14T22:32:43.753Z",
+  "toolchain": {
+    "node": "24.22.3",
+    "eslint": "10.16.0",
+    "typescript": "6.0.3",
+    "tsCompiler": "tsc-go",
+    "typescriptEslint": "8.68.0",
+    "platform": "linux-x64"
+  },
+  "methodologyHash": "sha256:290f0a8f010b866af7ddbbcccc1d2bd620f2c87610d880d6e3ffcab8f670cedf",
+  "methodologyPaths": [
+    "scripts/measure-ci-wall-clock.mts",
+    "benchmarks/lib/methodology.ts",
+    "benchmarks/lib/toolchain.ts"
+  ],
+  "week": "2026-12-07",
+  "quality": {
+    "prRuns": 125,
+    "prMedianSeconds": 354
+  },
+  "qualityFull": {
+    "pushRuns": 68,
+    "pushMedianSeconds": 429,
+    "pushMedianJobs": 19,
+    "prRuns": 127,
+    "prMedianSeconds": 432
+  }
+}
