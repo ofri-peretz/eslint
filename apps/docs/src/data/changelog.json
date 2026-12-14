@@ -5,6 +5,41 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.7.3",
+      "date": "2026-12-14T14:45:27Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-equality-loop-exit` now reports a loop whose counter sits on the right of the exit test, as in `for (let i = 0; n !== i; i += 3)`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.7.3",
+      "date": "2026-12-14T14:42:58Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-equality-loop-exit` now reports a loop whose counter sits on the right of the exit test, as in `for (let i = 0; n !== i; i += 3)`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-jwt-security",
       "short": "oxlint-plugin-jwt-security",
       "version": "4.1.2",
@@ -36750,21 +36785,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.7.3",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-equality-loop-exit` now reports a loop whose counter sits on the right of the exit test, as in `for (let i = 0; n !== i; i += 3)`.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -36940,26 +36960,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.7.3",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-equality-loop-exit` now reports a loop whose counter sits on the right of the exit test, as in `for (let i = 0; n !== i; i += 3)`.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.7.3`",
           "pr": null
         }
       ]
