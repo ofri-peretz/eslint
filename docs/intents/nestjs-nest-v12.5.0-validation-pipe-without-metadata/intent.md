@@ -72,6 +72,11 @@ by the Nest CLI, `tsc` or SWC with decorator metadata on. The project scan
   _Mutation met (night loop, 2026-12-14), on `3ad4e3d03`:_
   `npm run mutation -- --plugin nestjs-security --rules no-missing-validation-pipe --force`
   ran 559 mutants: 468 killed, 1 timeout, 0 survived, 90 ignored, score 100.0.
+  _Tests and fidelity met (night loop, 2026-12-14), on `843a1b877`:_
+  `npx vitest run --coverage` in the plugin: 1922 tests passed, lines 1431/1431,
+  branches 1510/1510, functions 250/250 (the rule and `project-context.ts` each
+  100%). `npm run fidelity -- nestjs-security/no_missing_validation_pipe`:
+  0 failing, inputs 4092/4092, TP 47025 · FP 0 · FN 0 · TN 288975.
 
 ## Open questions
 
