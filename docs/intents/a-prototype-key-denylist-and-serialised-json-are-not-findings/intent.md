@@ -10,7 +10,7 @@ cases:
 
 # Intent — a prototype-key denylist and serialised JSON are not findings
 
-**Status:** approved · **Opened:** 2026-11-26 · **Owner:** @ofri-peretz
+**Status:** shipped · **Opened:** 2026-11-26 · **Shipped:** 2026-11-29 · **Owner:** @ofri-peretz
 
 ## What is wanted
 
@@ -49,3 +49,13 @@ the remediation teaches its users to turn the rule off.
   their valid cases fail on the unfixed rules.
 - ILB-0207 and ILB-0208 are `silent` in `npm run case-registry`.
 - Every existing test of both rules passes unchanged.
+
+## Shipped, 2026-11-29
+
+Built in [#1864](https://github.com/ofri-peretz/eslint/pull/1864). Checked again on 2026-12-14
+against `main`:
+
+- Both test files pass with the rest of the two rules' suites: 32 files, 1,273 tests. #1864
+  showed their valid cases failing on the unfixed rules.
+- `npm run case-registry` lists ILB-0207 and ILB-0208 as `silent` and verified; the registry is
+  clean.
