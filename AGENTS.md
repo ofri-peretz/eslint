@@ -34,6 +34,10 @@ npm run dev --workspace docs                  # docs on :3000 (build @interlace/
 | trust a gate, baseline or metric              | the `verify-the-instrument` skill                                                                               |
 | release or reconcile versions                 | `npm run release:status`; [docs/CI_AND_RELEASE.md](./docs/CI_AND_RELEASE.md)                                    |
 | preview the docs in a container or sandbox    | [docs/LOCAL_PREVIEW.md](./docs/LOCAL_PREVIEW.md)                                                                |
+| edit a rule's docs                            | `packages/*/docs/rules/*.md` only; `npm run sync:rules --workspace docs` regenerates the site page (CI `--check`) |
+| read the docs as an agent                     | `/llms.txt` (every rule), `/docs/<path>.md` (any page), `/rules.json` + `/rules.schema.json` (the catalog)        |
+
+Working notes, audits and plans that are not product docs live in `docs/internal/`.
 
 Bug hunting in code we don't own: [docs/SECURITY_RESEARCH.md](./docs/SECURITY_RESEARCH.md).
 

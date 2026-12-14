@@ -5,6 +5,7 @@ name: Docs Governance
 # Validates that documentation stays in sync with code:
 #   - validate-docs.ts: structural checks (README sections, LICENSE, etc.)
 #   - sync-readme-rules.ts --dry-run: rule tables in READMEs match src/index.ts
+#   - sync-rules-docs.ts --check: site rule pages match packages/*/docs/rules
 #
 # Replaces the old lint-pr.yml + lint-docs.yml duo, which both ran
 # validate-docs.ts on overlapping triggers (any PR that touched both code and
@@ -45,6 +46,14 @@ jobs:
 
       - name: Check rule tables sync (dry run)
         run: npx tsx scripts/sync-readme-rules.ts --dry-run
+
+      # packages/*/docs/rules/*.md is the one source for rule docs; the site's
+      # content/docs/**/rules/*.mdx are generated from it. Fails when a page was
+      # edited in the site, a package doc changed without a resync, or a page has
+      # no package source. Fix: edit the package .md, run
+      # `npm run sync:rules --workspace docs`, commit both.
+      - name: Check site rule pages match package docs (drift)
+        run: npx tsx apps/docs/scripts/sync-rules-docs.ts --check
 
       # Catches markdown tables that parse as paragraphs and ship as literal
       # pipe text (require-tool-confirmation#options, 2026-08). Uses the same

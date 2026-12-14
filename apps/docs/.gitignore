@@ -28,4 +28,9 @@ _archive/
 .env
 .env*.local
 .vercel
-next-env.d.tslink-report.json
+next-env.d.ts
+
+# generated reports (scripts/check-links.ts, a11y-summary.ts, a11y-gradient-sweep.ts)
+link-report.json
+a11y-report.md
+a11y-gradient-report.md

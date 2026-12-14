@@ -22,12 +22,12 @@ Every rule documentation file MUST contain:
 ### 1. Quick Summary Table
 
 ```markdown
-| Aspect            | Details                        |
-| ----------------- | ------------------------------ |
-| **CWE Reference** | [CWE-XX](link)                 |
-| **Severity**      | Critical/High/Medium/Low       |
-| **Auto-Fix**      | ✅ Yes / ⚠️ Suggests / ❌ No   |
-| **Category**      | Security / Performance / Style |
+| Aspect            | Details                           |
+| ----------------- | --------------------------------- |
+| **CWE Reference** | [CWE-XX](../../../apps/docs/link) |
+| **Severity**      | Critical/High/Medium/Low          |
+| **Auto-Fix**      | ✅ Yes / ⚠️ Suggests / ❌ No      |
+| **Category**      | Security / Performance / Style    |
 ```
 
 ### 2. Examples Section

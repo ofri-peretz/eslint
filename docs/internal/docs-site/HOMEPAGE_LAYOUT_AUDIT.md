@@ -1,7 +1,7 @@
 # Homepage Layout Audit
 
 **Date:** 2026-05-10
-**Page:** `/` — [apps/docs/src/app/(home)/page.tsx](src/app/%28home%29/page.tsx)
+**Page:** `/` — [apps/docs/src/app/(home)/page.tsx](../../../apps/docs/src/app/%28home%29/page.tsx)
 **Status:** Open
 **Audits against:** [LAYOUT_PHILOSOPHY.md](https://github.com/ofri-peretz/interlace/blob/main/docs/philosophies/LAYOUT_PHILOSOPHY.md)
 **Companion to:** [LAYOUT_AUDIT_REPORT.md](./LAYOUT_AUDIT_REPORT.md) (historical, docs-page-focused, resolved)
@@ -24,7 +24,7 @@ by the philosophy land in `@interlace/ui`:
 Until then, the homepage is the canonical example of *what the
 philosophy exists to prevent*.
 
-The hero (`<HeroSection>` at [src/components/home/hero-section.tsx](src/components/home/hero-section.tsx))
+The hero (`<HeroSection>` at [src/components/home/hero-section.tsx](../../../apps/docs/src/components/home/hero-section.tsx))
 is **out of scope** — it composes `@interlace/ui/patterns/hero-cosmic`
 which is full-bleed by design and not subject to container rules
 (Layout principle #2 `full`).
@@ -150,7 +150,7 @@ This file is closed when:
 
 1. The four primitives ship (`<Container>`, `<Section>`,
    `<SectionHeader>`, `<Stack>`) under `packages/ui/src/`.
-2. [src/app/(home)/page.tsx](src/app/%28home%29/page.tsx) is refactored
+2. [src/app/(home)/page.tsx](../../../apps/docs/src/app/%28home%29/page.tsx) is refactored
    to compose them — no `container mx-auto px-*` strings remain in
    the file.
 3. Lighthouse CLS on `/` is 0 at viewport widths 375 / 768 / 1024 /

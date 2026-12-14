@@ -1,75 +1,89 @@
 ---
-title: "no-kind-prop-discriminator"
-description: "Ban `type`/`kind` string-union props that select between rendered trees (R11)"
-category: quality
+title: no-kind-prop-discriminator
+description: "Ban `type`/`kind` string-union props that switch between rendered trees — split into sub-components"
+tags: ['component-api', 'composition', 'react']
+category: component-api
 autofix: false
 type_aware: false
 type_aware_status: unaware
 ---
 
-import { RuleBadges } from "@/components/RuleComponents";
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
 
 <RuleBadges typeAware={false} typeAwareStatus="unaware" />
 
-> **Part of:** `componentApi` preset (opt-in — not in `recommended`)
+Enforces R11 from the `interlace-component` skill: a discriminated string-union
+prop on a component (`type: "A" | "B"`) hides render branches and forces a
+mega-component with prop bloat. Split into sub-components and let consumers
+compose.
 
-Ban the `type: "A" | "B"` kind-prop pattern when the value is intended to switch the rendered tree. This heuristic detects TypeScript interfaces / type aliases where a property named `type` or `kind` carries a string-literal union of 2 or more members, signalling a component that renders different element trees per variant. The correct fix is to split into sub-components (`Foo.A`, `Foo.B`).
+Part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+Implements rule **R11** of the [portable component-modeling floor](https://github.com/ofri-peretz/agents/blob/main/skills/interlace-component/SKILL.md).
 
-Note: `variant` is not flagged by default because the dominant CVA usage only switches `className` / `role`, not the element tree.
+## Quick Summary
 
-## Why This Matters
+| Aspect       | Details                                                            |
+| ------------ | ------------------------------------------------------------------ |
+| **Severity** | Warning                                                            |
+| **Auto-Fix** | ❌ No (the fix is structural — split into sub-components)           |
+| **Category** | component-api                                                      |
+| **Skill ID** | R11                                                                |
 
-| Issue | Impact | Solution |
-| ----- | ------ | -------- |
-| **Conditional tree complexity** | One component renders N different trees, inflating its test surface | Split into sub-components |
-| **Type unsafety** | Narrowing on `type` at the call site is brittle | Let TypeScript discriminate on the import name instead |
-| **API bloat** | A single component accumulates props from multiple logical variants | Separate components with focused prop surfaces |
+## Rule Details
+
+The rule flags TypeScript properties named `type` or `kind` (key written as an
+identifier or quoted) whose type is a union of 2+ string literals, optionally
+widened with `undefined` / `null`, written inline or through a type alias
+declared in the file (`type RowKind = 'checkbox' | 'radio'`). `variant` is **deliberately allow-listed**
+because it's the dominant CVA shape and usually only switches `role` / class
+contracts (not the element tree).
+
+The "kind prop" anti-pattern: `<MyListItem selectable={{ type: "checkbox" }} />`
+where the component internally branches the return tree on `type === "checkbox"
+| "radio" | "switch"`. The fix is `<MyListItem><Checkbox /></MyListItem>` and
+sub-components.
 
 ## Examples
 
-### Incorrect
+### ❌ Incorrect
+
+```ts
+interface SelectableProps {
+  type: "checkbox" | "radio" | "switch";
+  // ...
+}
+
+function MyListItem({ selectable }: { selectable: SelectableProps }) {
+  if (selectable.type === "checkbox") return <CheckboxRow />;
+  if (selectable.type === "radio") return <RadioRow />;
+  return <SwitchRow />;
+}
+```
+
+### ✅ Correct
 
 ```tsx
-interface AlertProps {
-  type: "error" | "warning" | "info";  // ❌ R11 — kind-prop discriminator
-  message: string;
-}
-
-function Alert({ type, message }: AlertProps) {
-  if (type === "error") return <div className="text-red-600">{message}</div>;
-  if (type === "warning") return <div className="text-yellow-600">{message}</div>;
-  return <div className="text-blue-600">{message}</div>;
-}
+<MyListItem>
+  <MyListItem.Button onClick={handleToggle}>
+    <MyListItem.Icon>
+      <Checkbox checked={checked} tabIndex={-1} />
+    </MyListItem.Icon>
+    <MyListItem.Text>Email notifications</MyListItem.Text>
+  </MyListItem.Button>
+</MyListItem>
 ```
 
-### Correct
+## Known False Positives
 
-```tsx
-// Split into sub-components
-function AlertError({ message }: { message: string }) {
-  return <div className="text-red-600">{message}</div>;
-}
+- **CVA discriminators that only switch `role`** (e.g. `variant: "list" | "listbox"`
+  that flips `role={...}` on `<ul>` but renders the same tree) — flagged but
+  acceptable. The reviewer-side check: *is the conditional just `role={...}`
+  and nothing else?* If yes, the warning can be ignored or rename the prop to
+  `variant` (which this rule allow-lists).
+- This rule does not parse component bodies to verify the prop actually switches
+  the tree — it flags the *shape* and lets review confirm intent.
 
-function AlertWarning({ message }: { message: string }) {
-  return <div className="text-yellow-600">{message}</div>;
-}
+## Related
 
-// Or as a namespace
-Alert.Error = AlertError;
-Alert.Warning = AlertWarning;
-```
-
-## Configuration
-
-```javascript
-// eslint.config.mjs
-export default [
-  {
-    rules: {
-      "react-features/no-kind-prop-discriminator": "error",
-    },
-  },
-];
-```
-
-This rule is part of [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features).
+- **R11** (composition over prop-drilling) — the parent principle.
+- **R12** (`component-api/no-wrapper-sub-component`) — paired enforcement on the composition side.

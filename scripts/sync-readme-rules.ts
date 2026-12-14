@@ -555,7 +555,7 @@ const DOCTRINE_END = '<!-- AUTO-GENERATED:DOCTRINE:END -->';
  * Each bullet is one sentence; the argument behind each lives in DOCS_PHILOSOPHY.md
  * and the benchmark docs. If a bullet needs a second sentence, it belongs there.
  *
- * Deliberately carries NO ecosystem totals — per BENCHMARK-PUBLISHING-PLAN.md §1, rule
+ * Deliberately carries NO ecosystem totals — per docs/internal/BENCHMARK-PUBLISHING-PLAN.md §1, rule
  * counts and benchmark figures in a plugin README read as inflated the moment someone
  * counts the rule table below it. Numbers live in one place and everything else links.
  */

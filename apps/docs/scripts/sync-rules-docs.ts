@@ -354,7 +354,7 @@ export function convertMdToMdx(
   return mdx + finalContent;
 }
 
-export function updateMetaJson(pluginRulesDir: string, ruleSlugs: string[]) {
+export function updateMetaJson(pluginRulesDir: string, ruleSlugs: string[], write = true): string {
   const metaPath = path.join(pluginRulesDir, 'meta.json');
   let meta: { title?: string; icon?: string; defaultOpen?: boolean; pages?: string[]; [k: string]: unknown } = {
     title: 'Rules',
@@ -375,11 +375,28 @@ export function updateMetaJson(pluginRulesDir: string, ruleSlugs: string[]) {
   const existingPages = Array.isArray(meta.pages) ? meta.pages : [];
   meta.pages = Array.from(new Set([...existingPages, ...ruleSlugs])).toSorted();
 
-  fs.writeFileSync(metaPath, JSON.stringify(meta, null, 2));
+  const text = `${JSON.stringify(meta, null, 2)}\n`;
+  if (write) fs.writeFileSync(metaPath, text);
+  return text;
 }
 
+const readOr = (file: string) => {
+  try {
+    return fs.readFileSync(file, 'utf8');
+  } catch {
+    return null;
+  }
+};
+
+/**
+ * `--check`: write nothing, exit 1 when a site page differs from what its
+ * package `.md` generates, or when a site rule page has no package source.
+ * Run in .github/workflows/docs.yml so an edit to the copy fails CI.
+ */
 async function main() {
-  console.log('Syncing Rule MD to MDX...');
+  const check = process.argv.includes('--check');
+  const drift: string[] = [];
+  console.log(check ? 'Checking rule MDX against package docs...' : 'Syncing Rule MD to MDX...');
 
   const tsvPath = path.resolve(rootDir, '.agent', 'type-awareness-scan.tsv');
   const typeMap = loadTypeAwarenessMap(tsvPath);
@@ -400,11 +417,16 @@ async function main() {
       fs.mkdirSync(docsRulesDir, { recursive: true });
     }
 
-    const files = fs.readdirSync(pkgRulesDir).filter(f => f.endsWith('.md'));
+    // Recursive: some plugins group rule docs by preset (react-features keeps its
+    // componentApi rules under docs/rules/component-api/). Pages stay flat.
+    const sources = (fs.readdirSync(pkgRulesDir, { recursive: true }) as string[])
+      .filter((f) => f.endsWith('.md'))
+      .sort();
+    const files = sources.map((f) => path.basename(f));
     const ruleSlugs = [];
 
-    for (const file of files) {
-      const mdPath = path.join(pkgRulesDir, file);
+    for (const [i, file] of files.entries()) {
+      const mdPath = path.join(pkgRulesDir, sources[i]);
       const mdxPath = path.join(docsRulesDir, file + 'x');
       const slug = file.replace('.md', '');
       ruleSlugs.push(slug);
@@ -413,14 +435,32 @@ async function main() {
       const typeStatus = typeMap?.get(`${pluginSlug}/${slug}`);
       const mdxContent = convertMdToMdx(content, file, { typeStatus });
 
-      fs.writeFileSync(mdxPath, mdxContent);
+      if (check) {
+        if (readOr(mdxPath) !== mdxContent) drift.push(path.relative(rootDir, mdxPath));
+      } else fs.writeFileSync(mdxPath, mdxContent);
     }
 
-    updateMetaJson(docsRulesDir, ruleSlugs);
-    console.log(`✓ ${pluginSlug}: ${files.length} rules synced`);
+    const metaPath = path.join(docsRulesDir, 'meta.json');
+    const meta = updateMetaJson(docsRulesDir, ruleSlugs, !check);
+    if (check && readOr(metaPath) !== meta) drift.push(path.relative(rootDir, metaPath));
+    if (check) {
+      for (const f of fs.readdirSync(docsRulesDir)) {
+        if (f.endsWith('.mdx') && f !== 'index.mdx' && !files.includes(f.slice(0, -1))) {
+          drift.push(`${path.relative(rootDir, path.join(docsRulesDir, f))} (no package source)`);
+        }
+      }
+    } else console.log(`✓ ${pluginSlug}: ${files.length} rules synced`);
   }
 
-  console.log('\nRule sync complete.');
+  if (check && drift.length) {
+    console.error(
+      `\n${drift.length} rule page(s) differ from packages/*/docs/rules/*.md, the one source:\n` +
+        drift.map((d) => `  ${d}`).join('\n') +
+        '\n\nEdit the package .md, then run `npm run sync:rules --workspace docs` and commit the result.',
+    );
+    process.exit(1);
+  }
+  console.log(check ? 'Rule pages match their package sources.' : '\nRule sync complete.');
 }
 
 

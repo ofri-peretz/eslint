@@ -27,6 +27,10 @@
  *                    repositories. `null` means it has no budget entry, which
  *                    means zero — a rule absent from the budget is allowed
  *                    none.
+ *   typeAware        `aware` (needs parserOptions.project), `optional` (uses
+ *                    types when present) or `unaware`, from
+ *                    .agent/type-awareness-scan.tsv. `null` when the scan has
+ *                    no row for the rule yet.
  *   budgetReason     the recorded answer to "why is this allowed", from the
  *                    triage key. A number with no reason beside it is how a
  *                    budget quietly becomes an excuse.
@@ -80,6 +84,7 @@ type Entry = {
   recommended: 'error' | 'warn' | null;
   docsUrl: string | null;
   corpusFindings: number | null;
+  typeAware: 'aware' | 'optional' | 'unaware' | null;
   budgetReason: string | null;
   seal: { axesMet: number; axesTotal: number; status: string; knownGaps: number } | null;
   detection: Detection | null;
@@ -137,6 +142,32 @@ function readJson<T>(file: string): T | null {
 const budget = readJson<{ budgets: Record<string, number>; triage?: Record<string, string> }>(
   path.join(ROOT, '.agent/corpus-findings-budget.json'),
 ) ?? { budgets: {}, triage: {} };
+
+/**
+ * The rule's docs URL, ending in its bare name.
+ *
+ * eslint-devkit's withCanonicalDocsUrls stamps the URL with the export-map key
+ * that READ the rule last, and plugins with categorised aliases export the same
+ * rule under `cognitive-complexity` and `maintainability/cognitive-complexity`.
+ * Reading every key (as this script does) leaves the alias's URL, which 404s.
+ * Pin the last segment to the bare name so the manifest links the real page.
+ */
+function canonicalDocsUrl(url: string | undefined, name: string): string | null {
+  if (!url) return null;
+  const at = url.indexOf('/rules/');
+  return at === -1 ? url : `${url.slice(0, at)}/rules/${name}`;
+}
+
+/** Type-awareness status, keyed by rule id, from the scan TSV. */
+const typeAwareness = new Map<string, Entry['typeAware']>();
+const scanFile = path.join(ROOT, '.agent/type-awareness-scan.tsv');
+if (existsSync(scanFile)) {
+  for (const line of readFileSync(scanFile, 'utf-8').split('\n').slice(1)) {
+    const [plugin, rule, status] = line.split('\t');
+    if (status === 'aware' || status === 'optional' || status === 'unaware')
+      typeAwareness.set(`${plugin}/${rule}`, status);
+  }
+}
 
 /** Seal records, keyed by the rule id they name. */
 const seals = new Map<string, Entry['seal']>();
@@ -276,7 +307,8 @@ for (const dirName of readdirSync(path.join(ROOT, 'packages'))) {
       hasSuggestions: Boolean(meta.hasSuggestions),
       deprecated: Boolean(meta.deprecated),
       recommended: severity === 'error' || severity === 'warn' ? severity : null,
-      docsUrl: meta.docs?.url ?? null,
+      docsUrl: canonicalDocsUrl(meta.docs?.url, name),
+      typeAware: typeAwareness.get(id) ?? null,
       corpusFindings: budget.budgets[id] ?? null,
       budgetReason: budget.triage?.[id] ?? null,
       seal: seals.get(id) ?? null,
