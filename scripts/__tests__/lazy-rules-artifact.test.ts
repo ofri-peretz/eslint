@@ -17,8 +17,8 @@
  *   - "identity is stable" guards the pass-through contract the oxlint
  *     sub-export tests assert: `require()` memoises, so two reads of the same
  *     rule must be the same object, not two copies.
- *   - the public re-export carve-out is deliberate, not an oversight — see the
- *     step 3d comment in build-package.ts.
+ *   - public rule re-exports (`export { noX } from './rules/x'`) defer too, and
+ *     still resolve to the same rule, for `require` and for ESM named imports.
  */
 import { execFileSync } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
@@ -106,13 +106,26 @@ describe('lazy rule barrel (built artifact)', () => {
     });
   });
 
-  it('still loads eagerly where a public re-export forces it', () => {
+  it('defers public rule re-exports too, and they still resolve', () => {
     if (built(RE_EXPORTING) === null) return;
-    // `export { noAlgorithmNone } from './rules/...'` cannot be deferred, so
-    // this plugin is expected to load its rules at require time. Pinning it
-    // documents the carve-out rather than leaving it to look like a bug — and
-    // fails if someone "fixes" it by dropping the public exports.
-    expect(rulesLoadedOnRequire(RE_EXPORTING)).toBeGreaterThan(0);
+    // `export { noAlgorithmNone } from './rules/...'` used to force every rule
+    // to load at require time. The re-export getter now loads on first read.
+    expect(rulesLoadedOnRequire(RE_EXPORTING)).toBe(0);
+    const probe = `
+      const path = ${JSON.stringify(entryFor(RE_EXPORTING))};
+      const p = require(path);
+      const same = p.noAlgorithmNone === p.rules['no-algorithm-none'];
+      const plain = 'value' in Object.getOwnPropertyDescriptor(p, 'noAlgorithmNone');
+      // ESM named imports go through cjs-module-lexer, which must still see the name.
+      import(path).then((m) => process.stdout.write(JSON.stringify({
+        same, plain, esm: m.noAlgorithmNone === p.noAlgorithmNone,
+      })));
+    `;
+    expect(JSON.parse(runProbe(probe))).toEqual({
+      same: true,
+      plain: true,
+      esm: true,
+    });
   });
 
   it('loads only the rules that are actually read', () => {

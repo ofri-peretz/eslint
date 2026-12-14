@@ -12,8 +12,8 @@
  *     entry defers and a NON-converting entry still uses. Only that overlap is
  *     at risk: the pruning loop considers deferred bindings only, so a binding
  *     no entry converted is never a deletion candidate to begin with.
- *   - scoping it to exclude re-exports drops the requires eslint-plugin-jwt and
- *     eslint-plugin-vercel-ai-security publish as named exports
+ *   - deferring a tsc re-export getter without rewriting it leaves `a_1.ruleA`
+ *     pointing at a deleted binding: the re-export must name the module itself.
  */
 import { describe, it, expect } from 'vitest';
 import { lazifyRuleBarrel } from '../lib/lazify-rule-barrel';
@@ -81,7 +81,7 @@ describe('lazifyRuleBarrel', () => {
     expect(result?.code).not.toContain(`const a_1 =`);
   });
 
-  it('keeps the eager require a public named re-export depends on', () => {
+  it('defers a public named re-export, which then swaps itself for a value', () => {
     const result = lazifyRuleBarrel(
       barrel(
         `const a_1 = require("./rules/a");\n`,
@@ -91,7 +91,67 @@ describe('lazifyRuleBarrel', () => {
     );
 
     expect(result?.deferred).toBe(1);
+    expect(result?.code).not.toContain(`const a_1 =`);
+    expect(result?.code).toContain(
+      `Object.defineProperty(exports, "ruleA", { enumerable: true, configurable: true, get() { const v = require("./rules/a").ruleA; Object.defineProperty(exports, "ruleA", { value: v, enumerable: true }); return v; } });`,
+    );
+  });
+
+  it('runs the deferred re-export: one load, then a plain value', () => {
+    const result = lazifyRuleBarrel(
+      barrel(
+        `const a_1 = require("./rules/a");\n`,
+        `    'rule-a': a_1.ruleA,`,
+        `Object.defineProperty(exports, "ruleA", { enumerable: true, get: function () { return a_1.ruleA; } });`,
+      ),
+    );
+    const ruleA = { meta: {} };
+    let loads = 0;
+    const exports: Record<string, unknown> = {};
+    new Function('exports', 'require', result?.code ?? '')(exports, () => {
+      loads++;
+      return { ruleA };
+    });
+
+    expect(loads).toBe(0);
+    expect(exports.ruleA).toBe(ruleA);
+    expect(exports.ruleA).toBe(ruleA);
+    expect(loads).toBe(1);
+    expect(
+      Object.getOwnPropertyDescriptor(exports, 'ruleA')?.get,
+    ).toBeUndefined();
+  });
+
+  it("defers tsc's `var x_2 = require` that sits beside a re-export", () => {
+    // tsc emits `export { x } from` after an `import { x }` of the same module
+    // as a second, inline `var` binding — the shape eight of the nine
+    // re-exporting plugins have. Matching only `const` left them all eager.
+    const result = lazifyRuleBarrel(
+      barrel(
+        `const a_1 = require("./rules/a");\n`,
+        `    'rule-a': a_1.ruleA,`,
+        `var a_2 = require("./rules/a");\nObject.defineProperty(exports, "ruleA", { enumerable: true, get: function () { return a_2.ruleA; } });`,
+      ),
+    );
+    let loads = 0;
+    new Function('exports', 'require', result?.code ?? '')({}, () => {
+      loads++;
+      return { ruleA: {} };
+    });
+    expect(loads).toBe(0);
+  });
+
+  it('keeps a still-used rule require and leaves non-rule re-exports alone', () => {
+    const result = lazifyRuleBarrel(
+      barrel(
+        `const a_1 = require("./rules/a");\n`,
+        `    'rule-a': a_1.ruleA,`,
+        `const helper_1 = require("./helper");\nObject.defineProperty(exports, "h", { enumerable: true, get: function () { return helper_1.h; } });\nexports.extra = a_1;`,
+      ),
+    );
+
     expect(result?.code).toContain(`const a_1 = require("./rules/a");`);
+    expect(result?.code).toContain(`return helper_1.h;`);
   });
 
   it('returns null when there is nothing to defer', () => {

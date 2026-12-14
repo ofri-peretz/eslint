@@ -370,10 +370,11 @@ export default _default;
 //     Transforming the emitted CJS keeps source, types, and tests untouched.
 //     `__tests__/lazy-rules-artifact.test.ts` locks the emitted shape.
 //
-//     Bindings referenced anywhere outside the `rules` object keep their eager
-//     require: `export { noAlgorithmNone } from './rules/...'` is public API
-//     (eslint-plugin-jwt, eslint-plugin-vercel-ai-security re-export every
-//     rule), and a re-export cannot be deferred. Those plugins are unchanged.
+//     `export { noAlgorithmNone } from './rules/...'` is public API in nine
+//     plugins (jwt, vercel-ai, mcp-sdk, ...). tsc emits it as a getter over the
+//     eager binding; that getter is pointed at the module instead and swaps
+//     itself for a plain value on first read. Bindings referenced anywhere else
+//     keep their eager require.
 if (isPluginPackage) {
   const entry = join(emittedSrcDir, 'index.js');
 
@@ -392,9 +393,63 @@ if (isPluginPackage) {
   if (source !== undefined) {
     const result = lazifyRuleBarrel(source);
     if (result) {
+      const eager = join(emittedSrcDir, 'index.eager.js');
+      copyFileSync(entry, eager);
       writeFileSync(entry, result.code);
+      // Same shape as the eager barrel, rule objects identical by `===`.
+      // `rules`, `plugin` and `configs` are rebuilt per barrel, so those are
+      // compared key by key (configs point back at the plugin: hence `seen`).
+      const check = spawnSync(
+        process.execPath,
+        [
+          '-e',
+          `const seen=new Set();
+           const eq=(a,b,p)=>{if(a===b||seen.has(a))return;
+             if(!a||!b||typeof a!=="object"||typeof b!=="object")throw new Error("export differs: "+p);
+             seen.add(a);
+             const x=Object.keys(a).sort().join(),y=Object.keys(b).sort().join();
+             if(x!==y)throw new Error("keys differ: "+p);
+             for(const k of Object.keys(b))eq(a[k],b[k],p+"."+k);};
+           eq(require(process.argv[1]),require(process.argv[2]),"exports");`,
+          entry,
+          eager,
+        ],
+        { stdio: 'inherit' },
+      );
+      // Same exports is not enough: an unchanged barrel passes that too. The
+      // rewrite must also load fewer rule modules on `require` — a matcher
+      // that misses tsc's emit shape (it once skipped `var x_2 = require`)
+      // otherwise ships a barrel that is lazy in name only.
+      const rulesOnRequire = (file: string): number =>
+        Number(
+          spawnSync(
+            process.execPath,
+            [
+              '-e',
+              `require(process.argv[1]);process.stdout.write(String(Object.keys(require.cache).filter(f=>f.startsWith(process.argv[2])).length))`,
+              file,
+              join(emittedSrcDir, 'rules'),
+            ],
+            { encoding: 'utf8' },
+          ).stdout,
+        );
+      const before = check.status === 0 ? rulesOnRequire(eager) : 0;
+      const after = check.status === 0 ? rulesOnRequire(entry) : 0;
+      rmSync(eager, { force: true });
+      if (check.status !== 0) {
+        console.error(
+          `build-package(${pkg.name}): lazy rule barrel differs from eager.`,
+        );
+        process.exit(1);
+      }
+      if (!(after < before)) {
+        console.error(
+          `build-package(${pkg.name}): lazy rule barrel still loads ${after} rule modules on require (eager: ${before}); lazify-rule-barrel missed tsc's emit shape.`,
+        );
+        process.exit(1);
+      }
       console.log(
-        `build-package(${pkg.name}): deferred ${result.deferred} rules behind getters.`,
+        `build-package(${pkg.name}): deferred ${result.deferred} rules behind getters (rule modules on require: ${before} -> ${after}).`,
       );
     } else {
       // Not fatal — a plugin can legitimately have no matching barrel — but it

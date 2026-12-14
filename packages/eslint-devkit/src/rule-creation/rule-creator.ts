@@ -602,9 +602,8 @@ export function withCanonicalDocsUrls<
   // `scripts/__tests__/lazy-rules-artifact.test.ts` measures and why it failed.
   //
   // Accessors are therefore WRAPPED, not invoked: the URL is stamped the first time the
-  // rule is actually read. `require` memoises, so repeated reads return the same object
-  // and re-stamping is idempotent. Plain-value properties (plugins that re-export their
-  // rules and cannot be deferred) are handled exactly as before.
+  // rule is actually read, and the getter then replaces itself with the rule as a plain
+  // value. Plain-value properties are stamped right away.
   for (const name of Object.keys(rules)) {
     // `Object.keys` yields own enumerable properties only, so a descriptor always
     // exists. The cast records that rather than adding a branch no input can reach.
@@ -623,6 +622,9 @@ export function withCanonicalDocsUrls<
             readonly unknown[]
           >;
           stampDocsUrl(pluginSlug, name, rule);
+          // Then step aside: a getter left in place costs every later read a
+          // `require()` cache lookup (~300 ns); a data property costs ~1 ns.
+          Object.defineProperty(this, name, { value: rule, enumerable: true });
           return rule;
         },
       });
