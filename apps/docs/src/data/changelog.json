@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1816,
+  "releaseCount": 1818,
   "packageCount": 68,
-  "entryCount": 3781,
+  "entryCount": 3784,
   "oldestYear": 2024,
   "releases": [
     {
@@ -36890,6 +36890,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.9.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-unclosed-spawn-log-fd` reports a log fd from `fs.openSync` handed to a child in `stdio` and never closed in the parent (CWE-775). Seen in Chorus-AIDLC/Chorus#658 and alchaincyf/huashu-chrome#24. Not in `recommended` until a corpus run measures its precision.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -37065,6 +37080,26 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.9.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-unclosed-spawn-log-fd` reports a log fd from `fs.openSync` handed to a child in `stdio` and never closed in the parent (CWE-775). Seen in Chorus-AIDLC/Chorus#658 and alchaincyf/huashu-chrome#24. Not in `recommended` until a corpus run measures its precision.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.9.0`",
           "pr": null
         }
       ]
