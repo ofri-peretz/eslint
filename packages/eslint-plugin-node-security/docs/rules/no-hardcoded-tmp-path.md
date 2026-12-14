@@ -28,7 +28,7 @@ Detects an `fs` call that creates, opens or writes a path that is fixed text und
 | ----------------- | ------------------------------------------------------------------------------------ |
 | **CWE Reference** | [CWE-377](https://cwe.mitre.org/data/definitions/377.html) (Insecure Temporary File) |
 | **CVSS**          | 7.1 High                                                                             |
-| **Severity**      | Medium (a predictable shared path can be pre-created or swapped)                     |
+| **Severity**      | High (a predictable shared path can be pre-created or swapped)                       |
 | **Auto-Fix**      | None                                                                                 |
 | **Category**      | Security                                                                             |
 | **Best For**      | Node.js code that uses the core APIs described below                                 |
