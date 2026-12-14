@@ -306,6 +306,12 @@ export async function measureParity(
           else {
             r.total++;
             if (res) r.passed++;
+            // PARITY_DEBUG=<competitor id>: print the failing cases (unicorn is MIT; sonarjs stays local).
+            else if (process.env.PARITY_DEBUG === id)
+              console.error(
+                `${shouldReport ? 'missed' : 'false report'}:`,
+                typeof c === 'string' ? c : c.code,
+              );
           }
         }
   }

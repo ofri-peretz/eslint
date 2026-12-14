@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **650 of 680**
-rules (95.5%) run on both engines. The 30 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **660 of 690**
+rules (95.6%) run on both engines. The 30 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -35,17 +35,17 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | express-security    |         28 / 28 |    100% |   1582 / 1582 |    100% |
 | gemini-security     |           3 / 3 |    100% |       72 / 72 |    100% |
 | grpc-security       |           8 / 8 |    100% |     257 / 257 |    100% |
-| import-next         |         55 / 59 |   93.2% |   2144 / 2144 |    100% |
+| import-next         |         55 / 59 |   93.2% |   2154 / 2154 |    100% |
 | jwt-security        |         13 / 13 |    100% |     949 / 949 |    100% |
 | knex-security       |           5 / 5 |    100% |     119 / 119 |    100% |
 | lambda-security     |         14 / 14 |    100% |     525 / 525 |    100% |
-| maintainability     |         40 / 40 |    100% |   1752 / 1752 |    100% |
-| mcp-sdk-security    |         11 / 16 |   68.7% |   1006 / 1012 |   99.4% |
+| maintainability     |         40 / 40 |    100% |   1762 / 1762 |    100% |
+| mcp-sdk-security    |         11 / 16 |   68.7% |   1046 / 1052 |   99.4% |
 | modernization       |           4 / 4 |    100% |     187 / 187 |    100% |
 | modularity          |           4 / 6 |   66.6% |     193 / 209 |   92.3% |
 | mongodb-security    |         16 / 16 |    100% |     796 / 796 |    100% |
 | mysql-security      |           3 / 3 |    100% |       68 / 68 |    100% |
-| nestjs-security     |          9 / 11 |   81.8% |     786 / 848 |   92.6% |
+| nestjs-security     |          9 / 11 |   81.8% |     826 / 888 |     93% |
 | node-security       |         47 / 47 |    100% |   5437 / 5437 |    100% |
 | openai-security     |           3 / 3 |    100% |       96 / 96 |    100% |
 | operability         |         12 / 12 |    100% |     526 / 526 |    100% |
@@ -53,14 +53,14 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | prisma-security     |           4 / 4 |    100% |       71 / 71 |    100% |
 | react-a11y          |         37 / 40 |   92.5% |   1238 / 1238 |    100% |
 | react-features      |       132 / 136 |     97% |   4908 / 4908 |    100% |
-| reliability         |         52 / 52 |    100% |   2446 / 2446 |    100% |
+| reliability         |         62 / 62 |    100% |   2640 / 2640 |    100% |
 | secure-coding       |         35 / 36 |   97.2% |   5995 / 5995 |    100% |
 | sequelize-security  |           4 / 4 |    100% |       70 / 70 |    100% |
 | sqlite-security     |           1 / 1 |    100% |       30 / 30 |    100% |
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       650 / 680 |   95.5% | 38624 / 38718 |   99.7% |
+| **all**             |       660 / 690 |   95.6% | 38918 / 39012 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -87,7 +87,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `import-next/no-cycle`                           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `mcp-sdk-security/no-duplicate-tool-name`        | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 31 cases fail.                |
 | `mcp-sdk-security/no-sql-injection-in-tool`      | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 29 cases fail.                |
-| `mcp-sdk-security/no-ssrf-in-tool`               | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 54 cases fail.                |
+| `mcp-sdk-security/no-ssrf-in-tool`               | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 60 cases fail.                |
 | `mcp-sdk-security/no-tool-description-injection` | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 2 of 96 cases fail.                |
 | `mcp-sdk-security/no-unvalidated-tool-args`      | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 55 cases fail.                |
 | `modularity/ddd-anemic-domain-model`             | `harness`         | The suite sets `defaultFilenames` to a domain path the rule requires; the dual tester ignores it and lints `file.ts`. 15 of 56 cases fail.                                                                                         |
