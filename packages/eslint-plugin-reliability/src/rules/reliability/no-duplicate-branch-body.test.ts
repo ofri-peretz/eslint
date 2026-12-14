@@ -47,8 +47,30 @@ ruleTester.run('no-duplicate-branch-body', noDuplicateBranchBody, {
       name: 'a break with a label counts as a statement',
       code: 'out: for (;;) { switch (k) { case 1: x(); break out; case 2: x(); break; } }',
     },
+    {
+      name: 'a guarded else-if matching a non-adjacent branch (merging would reorder the guards)',
+      code: `while (i < n || j < m) {
+  const s = a[i];
+  const d = b[j];
+  if (!s) {
+    destOnly.push(d);
+    j++;
+  } else if (!d) {
+    srcOnly.push(s);
+    i++;
+  } else if (s.key > d.key) {
+    destOnly.push(d);
+    j++;
+  }
+}`,
+    },
   ],
   invalid: [
+    {
+      name: 'an else-if matching the branch directly above it',
+      code: 'if (!s) { dest(d); j++; } else if (!d) { src(s); i++; } else if (s.key < d.key) { src(s); i++; }',
+      errors: [{ messageId: 'duplicateBranch', column: 81 }],
+    },
     {
       name: 'two if branches with the same body',
       code: 'if (a) { log(); save(); } else if (b) { log(); save(); }',

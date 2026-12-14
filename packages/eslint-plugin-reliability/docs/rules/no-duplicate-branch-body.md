@@ -71,6 +71,7 @@ switch (event) {
 ## What is not reported
 
 - Bodies of a single statement (`return null;`): one line per condition is often clearer than merging conditions.
+- An `else if` body equal to a branch that is not directly above it. The conditions in between may guard it (`else if (!d)` before `else if (s.key > d.key)`), so merging would reorder them. A final `else` and `switch` cases are still compared with every earlier branch.
 - A chain or switch where every branch is the same; [`no-all-identical-branches`](./no-all-identical-branches.md) reports that once.
 
 ## When Not To Use It
