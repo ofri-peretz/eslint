@@ -44,8 +44,44 @@ export interface ScrollDepthPayload extends ConversionContext {
   depth: 50 | 90;
 }
 
+/** One per search-dialog session: sent on a result click or on close, never per keystroke. */
+export interface DocsSearchPayload {
+  q: string;
+  resultCount: number;
+  /** The result the reader opened; null when they closed without one (the miss we want). */
+  clickedUrl: string | null;
+}
+export const FEEDBACK_COMMENT_MAX = 200;
+export interface DocsPageFeedbackPayload {
+  path: string;
+  helpful: boolean;
+  comment?: string;
+}
+
+/** Trimmed query; null when there is nothing worth sending. */
+export function docsSearchPayload(
+  q: string,
+  resultCount: number,
+  clickedUrl: string | null,
+): DocsSearchPayload | null {
+  const query = q.trim();
+  return query ? { q: query, resultCount, clickedUrl } : null;
+}
+
+export function docsPageFeedbackPayload(
+  path: string,
+  helpful: boolean,
+  comment?: string,
+): DocsPageFeedbackPayload {
+  const text = comment?.trim().slice(0, FEEDBACK_COMMENT_MAX);
+  return text ? { path, helpful, comment: text } : { path, helpful };
+}
+
 export interface TrackedEventMap {
   'articles:search_submit': { q: string; resultCount: number };
+  // Real queries, so findability.test.ts grows from what readers ask (docs/FINDABILITY.md).
+  'docs:search_submit': DocsSearchPayload;
+  'docs:page_feedback_submit': DocsPageFeedbackPayload;
   'articles:filter_add': {
     tagsAdded: string[];
     tagsRemoved: string[];
@@ -112,10 +148,18 @@ export interface TrackedEventMap {
   // concepts, guides — the evaluator audience. `slug` identifies which doc.
   'docs_page:cta_click': { action: 'star' | 'follow'; slug: string };
   // Stats / scorecard page CTAs (star, install, docs links).
-  'stats:cta_click': { action: 'star' | 'plugin_install' | 'plugin_docs'; plugin?: string };
+  'stats:cta_click': {
+    action: 'star' | 'plugin_install' | 'plugin_docs';
+    plugin?: string;
+  };
   // Flagship / scorecard page CTAs.
   'flagship:cta_click': {
-    action: 'star' | 'plugin_install' | 'rule_install' | 'rule_docs' | 'install_config';
+    action:
+      | 'star'
+      | 'plugin_install'
+      | 'rule_install'
+      | 'rule_docs'
+      | 'install_config';
     plugin?: string;
     rule?: string;
   };
