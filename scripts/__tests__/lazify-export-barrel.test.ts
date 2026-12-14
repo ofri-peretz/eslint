@@ -93,6 +93,25 @@ describe('lazifyExportBarrel', () => {
     });
   });
 
+  it('serves real values to a loader that keeps the original exports object', () => {
+    // vitest inlines a workspace package by wrapping its CJS and reading the
+    // `exports` it passed in, not the reassigned module.exports: 2.5.5 handed it
+    // `undefined` for every name (createBrowserEscapeHatchRule is not a function).
+    const entry = fixture();
+    writeFileSync(join(dir, 'lazy.js'), lazifyExportBarrel(entry)!.code);
+    const probe = `
+      const fs = require('fs');
+      const exports = {}; const module = { exports };
+      new Function('exports', 'module', 'require', fs.readFileSync('./lazy.js', 'utf8'))(exports, module, require);
+      process.stdout.write(String(exports.alpha() === 'a' && exports.ns.inner === 3));`;
+    const run = spawnSync(process.execPath, ['-e', probe], {
+      cwd: dir,
+      encoding: 'utf8',
+    });
+    expect(run.stderr).toBe('');
+    expect(run.stdout).toBe('true');
+  });
+
   it('returns null when an export has no module that owns it', () => {
     const entry = fixture();
     writeFileSync(entry, `${ESM}exports.made=[1,2];`);

@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 16    | 15     | 1        |
+| `recommended` | 19    | 15     | 4        |
 
 ### `recommended`
 
-16 rules:
+19 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
@@ -51,6 +51,9 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-overwritten-element` (error): Disallow writing the same element or key twice in a row, which loses the first write.
 - `no-label-in-switch` (error): Disallow labels directly inside a switch case, usually a missing case keyword.
 - `no-then-property` (error): Disallow defining a then property, which makes a value look like a promise to await.
+- `no-write-only-collection` (warn): Disallow a local array, Map or Set that is filled but never read.
+- `no-empty-collection-read` (warn): Disallow reading or iterating a local array, Map or Set that is never filled.
+- `no-mismatched-loop-counter` (warn): Disallow a `for` loop whose update clause changes a variable its test never checks.
 
 ### Rules in no preset
 

@@ -1,0 +1,98 @@
+---
+title: FAQ
+description: Short answers to the questions people ask first, such as how to turn off a rule, how to use it with TypeScript, tests or CI, and how to report a wrong finding.
+icon: Info
+---
+
+Error messages from ESLint itself are covered in
+[Troubleshooting](/docs/getting-started/troubleshooting). Unknown words are
+in the [Glossary](/docs/getting-started/glossary).
+
+## Which plugin should I install first?
+
+`eslint-plugin-secure-coding`: it works in any project. Then add the plugins
+for the libraries you use. See [Which plugin do I need?](/docs/getting-started/which-plugin).
+
+## How do I turn off one rule?
+
+Add a `rules` entry after the preset in `eslint.config.js`:
+
+```js title="eslint.config.js"
+export default [
+  secureCoding.configs.recommended,
+  { rules: { 'secure-coding/no-sql-injection': 'off' } },
+];
+```
+
+Use `'warn'` instead of `'off'` to keep seeing it without failing the run.
+
+## How do I silence one finding?
+
+Put a comment on the line above, with the reason after `--`:
+
+```js
+// eslint-disable-next-line secure-coding/no-sql-injection -- id is a validated integer
+db.query(`SELECT * FROM users WHERE id = ${id}`);
+```
+
+If you think the finding is wrong, please also
+[report it](#a-finding-looks-wrong-what-do-i-do).
+
+## How do I turn off a rule in test files?
+
+Add an object with a `files` pattern. It applies only to matching files:
+
+```js title="eslint.config.js"
+export default [
+  secureCoding.configs.recommended,
+  {
+    files: ['**/*.test.ts', '**/__tests__/**'],
+    rules: { 'secure-coding/no-hardcoded-credentials': 'off' },
+  },
+];
+```
+
+## Does it work with TypeScript?
+
+Yes. To lint `.ts` files, ESLint needs the
+[typescript-eslint](https://typescript-eslint.io) parser. Rules that use type
+information also need your `tsconfig.json`. Both are set up in
+[Configuration → TypeScript](/docs/getting-started/configuration#typescript-configuration).
+
+## Does it work with oxlint?
+
+Yes. Each plugin has an `oxlint-plugin-*` twin with the same rules. See
+[oxlint](/docs/oxlint).
+
+## Can I use it alongside eslint-plugin-security?
+
+Yes, but most people replace it. See
+[Migrate from eslint-plugin-security](/docs/getting-started/with-eslint-plugin-security).
+
+## How do I run it in CI?
+
+Run `npx eslint .` as a step. It exits with an error when there is any
+`error`-level finding, which fails the build. Examples for GitHub Actions and
+others are in [CI/CD](/docs/getting-started/advanced/ci-cd).
+
+## Can it fix my code for me?
+
+Some rules can. Run `npx eslint . --fix`. Each rule page says whether it has
+an autofix. Security fixes often need a decision, so those rules explain the
+fix instead of applying it.
+
+## Can my AI coding agent use it?
+
+Yes. Findings name the CWE and the fix, so an agent can act on them. Point
+the agent at [`/llms.txt`](/llms.txt) for an index of these docs. See
+[AI integration](/docs/getting-started/concepts/ai-integration).
+
+## Is it free?
+
+Yes. Every plugin is open source under the MIT license.
+
+## A finding looks wrong. What do I do?
+
+[Open an issue](https://github.com/ofri-peretz/eslint/issues/new) with the
+rule name and the smallest code that triggers it. Wrong findings are treated
+as bugs.

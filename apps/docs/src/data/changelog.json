@@ -1,9 +1,69 @@
 {
-  "releaseCount": 1771,
+  "releaseCount": 1775,
   "packageCount": 68,
-  "entryCount": 3718,
+  "entryCount": 3722,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "@interlace/eslint-devkit",
+      "short": "eslint-devkit",
+      "version": "2.5.6",
+      "date": "2026-12-13T23:44:50Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Fix 2.5.5's root import returning `undefined` for every export under vitest (and any loader that wraps CommonJS and reads the original `exports` object), e.g. `createBrowserEscapeHatchRule is not a function`. Node's `require` and ESM imports were unaffected.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.3.0",
+      "date": "2026-12-13T22:48:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.3.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.3.0",
+      "date": "2026-12-13T22:45:43Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add three rules from the quality gap, each in `recommended` at `warn`:",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "@interlace/eslint-devkit",
+      "short": "eslint-devkit",
+      "version": "2.5.5",
+      "date": "2026-12-13T22:28:06Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "perf",
+          "title": "the package root loads only the modules you use, and reading an export got faster. `require('@interlace/eslint-devkit')` used to load all 55 modules (~28 ms). Now each export loads its own module on first read and then becomes a plain value. A plugin using `createRule`, `AST_NODE_TYPES` and a few helpers loads 8 modules in ~5 ms. In rule hot paths, reading an export takes ~0.75 ns instead of ~11 ns, because the old barrel went through tsc's chain of getters. Exports, values and ESM named imports are unchanged.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-nestjs-security",
       "short": "oxlint-plugin-nestjs-security",

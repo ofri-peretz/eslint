@@ -88,6 +88,7 @@
     "sync-tags": "tsx scripts/sync-git-tags.ts",
     "sync-tags:dry-run": "tsx scripts/sync-git-tags.ts --dry-run",
     "check-links": "tsx scripts/check-markdown-links.ts",
+    "check:rule-doc-sections": "tsx scripts/check-rule-doc-sections.ts",
     "check:utm-links": "tsx scripts/check-utm-links.ts",
     "check:benchmark-results-size": "tsx scripts/check-benchmark-results-size.ts",
     "sync-readmes": "tsx scripts/sync-readme-rules.ts && tsx scripts/stamp-utm-links.ts",

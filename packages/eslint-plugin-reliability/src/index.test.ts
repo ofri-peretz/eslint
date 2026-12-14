@@ -37,6 +37,9 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('no-overwritten-element');
     expect(ruleKeys).toContain('no-label-in-switch');
     expect(ruleKeys).toContain('no-then-property');
+    expect(ruleKeys).toContain('no-write-only-collection');
+    expect(ruleKeys).toContain('no-empty-collection-read');
+    expect(ruleKeys).toContain('no-mismatched-loop-counter');
 
     // Categorized names
     expect(ruleKeys).toContain('error-handling/no-unhandled-promise');
@@ -62,8 +65,11 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-overwritten-element');
     expect(ruleKeys).toContain('reliability/no-label-in-switch');
     expect(ruleKeys).toContain('reliability/no-then-property');
+    expect(ruleKeys).toContain('reliability/no-write-only-collection');
+    expect(ruleKeys).toContain('reliability/no-empty-collection-read');
+    expect(ruleKeys).toContain('reliability/no-mismatched-loop-counter');
 
-    expect(ruleKeys.length).toBe(46); // 23 flat + 23 categorized
+    expect(ruleKeys.length).toBe(52); // 26 flat + 26 categorized
   });
 
   it('should export rules matching plugin.rules', () => {
