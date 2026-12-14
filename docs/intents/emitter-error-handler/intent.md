@@ -12,7 +12,7 @@ cases: [ILB-0185, ILB-0186, ILB-0187]
 > Stage 1 artifact. Opened after two production crashes found by linting
 > open-source Node apps on 2026-11-24.
 
-**Status:** draft · **Opened:** 2026-11-24 · **Owner:** @ofri-peretz
+**Status:** shipped · **Opened:** 2026-11-24 · **Shipped:** 2026-11-24 (#1712) · **Owner:** @ofri-peretz
 
 ---
 
