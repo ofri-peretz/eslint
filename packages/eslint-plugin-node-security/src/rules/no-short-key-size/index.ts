@@ -22,11 +22,8 @@ import {
   resolveConstant,
   resolveConstantString,
 } from '../../utils/const-value';
-import {
-  exportName,
-  objectArgument,
-  optionProperty,
-} from '../../utils/node-call';
+import { exportName, objectArgument } from '../../utils/node-call';
+import { finalOptionProperty } from '../../utils/final-option-property';
 
 type MessageIds = 'shortKey';
 
@@ -95,7 +92,7 @@ export const noShortKeySize = createRule<RuleOptions, MessageIds>({
         const length =
           options === null
             ? undefined
-            : optionProperty(options, 'modulusLength')?.value;
+            : finalOptionProperty(options, 'modulusLength')?.value;
         if (length === undefined) return;
         const bits = resolveConstant(context.sourceCode, length);
         if (

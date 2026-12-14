@@ -69,6 +69,11 @@ describe('no-permissive-file-mode', () => {
     ],
     invalid: [
       {
+        name: 'a spread before the key does not hide it',
+        code: "import fs from 'fs'; fs.writeFileSync('/srv/a', data, { ...opts, mode: 0o666 });",
+        errors: [{ messageId: 'permissiveMode' }],
+      },
+      {
         name: 'chmodSync 0o777',
         code: "import fs from 'fs'; fs.chmodSync('/srv/a', 0o777);",
         errors: [{ messageId: 'permissiveMode' }],

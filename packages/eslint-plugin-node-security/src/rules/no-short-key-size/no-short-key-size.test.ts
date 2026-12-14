@@ -65,6 +65,11 @@ describe('no-short-key-size', () => {
     ],
     invalid: [
       {
+        name: 'a spread before the key does not hide it',
+        code: "import crypto from 'crypto'; crypto.generateKeyPairSync('rsa', { ...opts, modulusLength: 1024 });",
+        errors: [{ messageId: 'shortKey' }],
+      },
+      {
         name: 'RSA 1024',
         code: "import crypto from 'crypto'; crypto.generateKeyPairSync('rsa', { modulusLength: 1024 });",
         errors: [{ messageId: 'shortKey' }],

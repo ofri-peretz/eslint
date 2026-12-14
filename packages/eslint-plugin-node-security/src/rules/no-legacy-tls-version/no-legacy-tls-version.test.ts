@@ -57,6 +57,11 @@ describe('no-legacy-tls-version', () => {
     ],
     invalid: [
       {
+        name: 'a spread before the key does not hide it',
+        code: "import tls from 'tls'; tls.connect({ ...opts, minVersion: 'TLSv1' });",
+        errors: [{ messageId: 'legacyTlsVersion' }],
+      },
+      {
         name: 'minVersion TLSv1',
         code: "import tls from 'tls'; tls.connect({ minVersion: 'TLSv1' });",
         errors: [{ messageId: 'legacyTlsVersion' }],

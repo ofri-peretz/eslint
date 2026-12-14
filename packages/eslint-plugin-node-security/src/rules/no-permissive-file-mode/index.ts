@@ -19,11 +19,8 @@ import {
 } from '@interlace/eslint-devkit';
 
 import { resolveConstant } from '../../utils/const-value';
-import {
-  fsFunctionName,
-  objectArgument,
-  optionProperty,
-} from '../../utils/node-call';
+import { fsFunctionName, objectArgument } from '../../utils/node-call';
+import { finalOptionProperty } from '../../utils/final-option-property';
 
 type MessageIds = 'permissiveMode';
 
@@ -124,7 +121,7 @@ export const noPermissiveFileMode = createRule<RuleOptions, MessageIds>({
             ? null
             : objectArgument(context.sourceCode, argument);
         if (options !== null) {
-          check(optionProperty(options, 'mode')?.value);
+          check(finalOptionProperty(options, 'mode')?.value);
         } else if (where.form !== 'options') {
           check(argument);
         }

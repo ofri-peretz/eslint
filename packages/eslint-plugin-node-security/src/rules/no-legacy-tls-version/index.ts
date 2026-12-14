@@ -20,7 +20,8 @@ import {
 } from '@interlace/eslint-devkit';
 
 import { resolveConstantString } from '../../utils/const-value';
-import { objectArgument, optionProperty } from '../../utils/node-call';
+import { finalOptionProperty } from '../../utils/final-option-property';
+import { objectArgument } from '../../utils/node-call';
 
 type MessageIds = 'legacyTlsVersion';
 
@@ -85,7 +86,7 @@ export const noLegacyTlsVersion = createRule<RuleOptions, MessageIds>({
         const options = objectArgument(context.sourceCode, argument);
         if (options === null) continue;
         for (const [option, legacy] of Object.entries(LEGACY_VALUE)) {
-          const value = optionProperty(options, option)?.value;
+          const value = finalOptionProperty(options, option)?.value;
           if (value === undefined) continue;
           const resolved = resolveConstantString(context.sourceCode, value);
           if (resolved === null || !legacy.test(resolved.value)) continue;

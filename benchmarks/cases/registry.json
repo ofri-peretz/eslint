@@ -7155,6 +7155,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0259",
+      "added": "2026-12-14",
+      "title": "A file is made world-writable",
+      "rationale": "chmod 0o777 lets any local user replace the file. sonarjs/file-permissions flags it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-732",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/732.html"],
+      "occurrences": [],
+      "code": "import fs from 'node:fs';\nfs.chmodSync('/srv/app/config.json', 0o777);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/no-permissive-file-mode",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/no-permissive-file-mode/no-permissive-file-mode.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0260",
+      "added": "2026-12-14",
+      "title": "A child process is found through PATH",
+      "rationale": "spawn('kubectl') resolves the program through PATH, so whoever controls PATH picks the binary. sonarjs/no-os-command-from-path flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-426",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/426.html"],
+      "occurrences": [],
+      "code": "import { spawn } from 'node:child_process';\nspawn('kubectl', ['get', 'pods']);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/no-path-resolved-command",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/no-path-resolved-command/no-path-resolved-command.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0261",
+      "added": "2026-12-14",
+      "title": "An RSA key is generated at 1024 bits",
+      "rationale": "1024-bit RSA is factorable with modest resources. sonarjs/sonar-no-weak-keys flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-326",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/326.html"],
+      "occurrences": [],
+      "code": "import crypto from 'node:crypto';\ncrypto.generateKeyPairSync('rsa', { modulusLength: 1024 });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/no-short-key-size",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/no-short-key-size/no-short-key-size.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0262",
+      "added": "2026-12-14",
+      "title": "A scratch file is written to a fixed /tmp path",
+      "rationale": "A predictable name in a shared directory can be pre-created or symlinked by another user. sonarjs/publicly-writable-directories flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-377",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/377.html"],
+      "occurrences": [],
+      "code": "import fs from 'node:fs';\nfs.writeFileSync('/tmp/session.json', data);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/no-hardcoded-tmp-path",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/no-hardcoded-tmp-path/no-hardcoded-tmp-path.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0263",
+      "added": "2026-12-14",
+      "title": "A TLS server still accepts TLS 1.0",
+      "rationale": "minVersion TLSv1 re-enables a protocol with known downgrade attacks. sonarjs/encryption-secure-mode and weak-ssl flag it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-327",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/327.html"],
+      "occurrences": [],
+      "code": "import tls from 'node:tls';\ntls.createServer({ minVersion: 'TLSv1' }, onSocket);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "node-security/no-legacy-tls-version",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-node-security/src/rules/no-legacy-tls-version/no-legacy-tls-version.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
