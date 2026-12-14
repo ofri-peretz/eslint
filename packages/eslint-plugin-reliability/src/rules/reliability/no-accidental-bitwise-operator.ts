@@ -53,7 +53,7 @@ export const noAccidentalBitwiseOperator = createRule<RuleOptions, MessageIds>({
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-accidental-bitwise-operator.md',
       description:
-        'Disallow a bitwise `&` / `|` / `|=` where the operands show a logical operator was meant',
+        'Disallow a bitwise AND or OR where the operands show a logical operator was meant',
     },
     messages: {
       accidentalBitwise: formatLLMMessage({

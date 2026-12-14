@@ -69,7 +69,7 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-extra-arguments` (warn): Disallow passing more arguments to a local function than it declares.
 - `no-impossible-char-comparison` (warn): Disallow comparing a single character of a string to a longer string.
 - `no-double-promise-settle` (warn): Disallow calling a promise resolver again after it was already called.
-- `no-accidental-bitwise-operator` (warn): Disallow a bitwise `&` / `|` where the operands show a logical operator was meant.
+- `no-accidental-bitwise-operator` (warn): Disallow a bitwise AND or OR where the operands show a logical operator was meant.
 - `no-array-push-result` (warn): Disallow using the result of `push()` / `unshift()`, which is the new length.
 - `no-async-finally-callback` (warn): Disallow an async function as a `Promise#finally()` callback.
 - `require-join-separator` (warn): Require the separator argument of `Array#join()`.
