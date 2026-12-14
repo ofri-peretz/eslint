@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-14",
   "totalPlugins": 33,
-  "totalRules": 583,
-  "oxlintCompatible": 583,
+  "totalRules": 591,
+  "oxlintCompatible": 591,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3085,7 +3085,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 42,
+      "ruleCount": 50,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3112,6 +3112,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-accidental-bitwise-operator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-all-identical-branches",
           "portability": "compatible",
           "blockers": [],
@@ -3119,6 +3125,18 @@
         },
         {
           "name": "reliability/no-always-zero-arithmetic",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-array-push-result",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-async-finally-callback",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3142,7 +3160,25 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-combinable-comparison",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-combined-case-values",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-confusing-array-splice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-confusing-array-with",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3334,7 +3370,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/require-join-separator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/require-network-timeout",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/require-to-fixed-digits",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4424,92 +4472,7 @@
       "style-prop-object",
       "void-dom-elements-no-children"
     ],
-    "reliability": [
-      "error-handling/error-message",
-      "error-handling/no-missing-error-context",
-      "error-handling/no-silent-errors",
-      "error-handling/no-unhandled-promise",
-      "error-message",
-      "no-all-identical-branches",
-      "no-always-zero-arithmetic",
-      "no-await-in-loop",
-      "no-await-in-promise-combinator",
-      "no-boolean-sort-comparator",
-      "no-combined-case-values",
-      "no-double-promise-settle",
-      "no-duplicate-branch-body",
-      "no-duplicate-set-entry",
-      "no-empty-collection-read",
-      "no-equality-loop-exit",
-      "no-extra-arguments",
-      "no-identical-operands",
-      "no-impossible-char-comparison",
-      "no-impossible-length-comparison",
-      "no-inline-listener-removal",
-      "no-jsdoc-terminator-in-example",
-      "no-label-in-switch",
-      "no-literal-call",
-      "no-loop-counter-reassignment",
-      "no-mismatched-loop-counter",
-      "no-missing-error-context",
-      "no-missing-null-checks",
-      "no-negated-equality-operand",
-      "no-overwritten-element",
-      "no-overwritten-increment",
-      "no-repeated-compound-target",
-      "no-shared-fill-reference",
-      "no-silent-errors",
-      "no-single-promise-combinator",
-      "no-then-property",
-      "no-transposed-assignment-operator",
-      "no-unbounded-cause-recursion",
-      "no-unclosed-spawn-log-fd",
-      "no-unhandled-promise",
-      "no-unsafe-type-narrowing",
-      "no-unthrown-error",
-      "no-void-result-use",
-      "no-write-only-collection",
-      "no-xor-as-power",
-      "reliability/no-all-identical-branches",
-      "reliability/no-always-zero-arithmetic",
-      "reliability/no-await-in-loop",
-      "reliability/no-await-in-promise-combinator",
-      "reliability/no-boolean-sort-comparator",
-      "reliability/no-combined-case-values",
-      "reliability/no-double-promise-settle",
-      "reliability/no-duplicate-branch-body",
-      "reliability/no-duplicate-set-entry",
-      "reliability/no-empty-collection-read",
-      "reliability/no-equality-loop-exit",
-      "reliability/no-extra-arguments",
-      "reliability/no-identical-operands",
-      "reliability/no-impossible-char-comparison",
-      "reliability/no-impossible-length-comparison",
-      "reliability/no-inline-listener-removal",
-      "reliability/no-jsdoc-terminator-in-example",
-      "reliability/no-label-in-switch",
-      "reliability/no-literal-call",
-      "reliability/no-loop-counter-reassignment",
-      "reliability/no-mismatched-loop-counter",
-      "reliability/no-missing-null-checks",
-      "reliability/no-negated-equality-operand",
-      "reliability/no-overwritten-element",
-      "reliability/no-overwritten-increment",
-      "reliability/no-repeated-compound-target",
-      "reliability/no-shared-fill-reference",
-      "reliability/no-single-promise-combinator",
-      "reliability/no-then-property",
-      "reliability/no-transposed-assignment-operator",
-      "reliability/no-unbounded-cause-recursion",
-      "reliability/no-unclosed-spawn-log-fd",
-      "reliability/no-unsafe-type-narrowing",
-      "reliability/no-unthrown-error",
-      "reliability/no-void-result-use",
-      "reliability/no-write-only-collection",
-      "reliability/no-xor-as-power",
-      "reliability/require-network-timeout",
-      "require-network-timeout"
-    ],
+    "reliability": null,
     "secure-coding": [
       "detect-non-literal-regexp",
       "detect-object-injection",
