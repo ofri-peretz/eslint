@@ -93,13 +93,24 @@ export const customErrorDefinition = createRule<RuleOptions, MessageIds>({
           !!m.value.body, // an overload signature has no body
       );
       if (constructor) {
-        const calls = (
-          constructor.value.body as TSESTree.BlockStatement
-        ).body.some(
-          (s) =>
-            s.type === AST_NODE_TYPES.ExpressionStatement &&
-            s.expression.type === AST_NODE_TYPES.CallExpression &&
-            s.expression.callee.type === AST_NODE_TYPES.Super,
+        const keys = context.sourceCode.visitorKeys;
+        // a `super()` call anywhere in the body, not inside a nested function or class
+        const hasSuper = (n: TSESTree.Node): boolean => {
+          if (
+            n.type === AST_NODE_TYPES.CallExpression &&
+            n.callee.type === AST_NODE_TYPES.Super
+          )
+            return true;
+          if (/^(?:Function|ArrowFunction|Class)/.test(n.type)) return false;
+          return keys[n.type]!.some((k) => {
+            const c = (n as unknown as Record<string, unknown>)[k];
+            return (Array.isArray(c) ? c : [c]).some(
+              (x) => x && typeof x === 'object' && hasSuper(x as TSESTree.Node),
+            );
+          });
+        };
+        const calls = hasSuper(
+          constructor.value.body as TSESTree.BlockStatement,
         );
         if (!calls)
           context.report({ node: constructor, messageId: 'missingSuper' });

@@ -69,10 +69,8 @@ export const preferExportFrom = createRule<RuleOptions, MessageIds>({
       const found = importOf(node, name);
       if (!found || found.declaration.importKind === 'type') return;
       const { checkUsedVariables = true } = context.options[0] ?? {};
-      // references: the export itself is one; any other is a real use
-      const uses = found.variable.references.filter(
-        (r) => r.identifier !== (reportNode as TSESTree.Node),
-      ).length;
+      // the export specifier's own `local` is one reference; any other is a real use
+      const uses = found.variable.references.length;
       if (!checkUsedVariables && uses > 1) return;
       context.report({
         node: reportNode,

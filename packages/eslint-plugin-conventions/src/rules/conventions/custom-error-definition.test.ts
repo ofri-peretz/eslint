@@ -15,6 +15,10 @@ const ruleTester = new RuleTester({
 ruleTester.run('custom-error-definition', customErrorDefinition, {
   valid: [
     {
+      name: 'super() inside a branch',
+      code: "class BarError extends Error { name = 'BarError'; constructor(t) { if (t) super('a'); else super('b'); } }",
+    },
+    {
       name: 'string-keyed name field',
       code: "class FooError extends Error { 'name' = 'FooError'; }",
     },
@@ -52,6 +56,11 @@ ruleTester.run('custom-error-definition', customErrorDefinition, {
     },
   ],
   invalid: [
+    {
+      name: 'super() only inside a nested function',
+      code: "class BarError extends Error { name = 'BarError'; constructor() { function f() { super(); } } }",
+      errors: [{ messageId: 'missingSuper' }],
+    },
     {
       name: 'name that is only Errors',
       code: 'class Errors extends Error { name = "Errors"; }',
