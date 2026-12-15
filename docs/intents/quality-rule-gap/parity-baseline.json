@@ -133,10 +133,12 @@
       "skipped": {}
     },
     "unicorn/no-accidental-bitwise-operator": {
-      "ours": "",
-      "total": 66,
+      "ours": "reliability/no-accidental-bitwise-operator",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 66
+      }
     },
     "unicorn/no-anonymous-default-export": {
       "ours": "import-next/no-anonymous-default-export",
@@ -219,10 +221,12 @@
       "skipped": {}
     },
     "unicorn/no-async-promise-finally": {
-      "ours": "",
-      "total": 51,
+      "ours": "reliability/no-async-finally-callback",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 51
+      }
     },
     "unicorn/no-await-in-promise-methods": {
       "ours": "reliability/no-await-in-promise-combinator",
@@ -289,16 +293,20 @@
       }
     },
     "unicorn/no-confusing-array-splice": {
-      "ours": "",
-      "total": 126,
+      "ours": "reliability/no-confusing-array-splice",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 126
+      }
     },
     "unicorn/no-confusing-array-with": {
-      "ours": "",
-      "total": 52,
+      "ours": "reliability/no-confusing-array-with",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 52
+      }
     },
     "unicorn/no-console-spaces": {
       "ours": "conventions/no-console-spaces",
@@ -327,10 +335,12 @@
       "skipped": {}
     },
     "unicorn/no-double-comparison": {
-      "ours": "",
-      "total": 83,
+      "ours": "reliability/no-combinable-comparison",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 83
+      }
     },
     "unicorn/no-duplicate-if-branches": {
       "ours": "reliability/no-duplicate-branch-body",
@@ -724,10 +734,12 @@
       "skipped": {}
     },
     "unicorn/no-return-array-push": {
-      "ours": "",
-      "total": 191,
+      "ours": "reliability/no-array-push-result",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 191
+      }
     },
     "unicorn/no-selector-as-dom-name": {
       "ours": "",
@@ -1929,10 +1941,12 @@
       "skipped": {}
     },
     "unicorn/require-array-join-separator": {
-      "ours": "",
-      "total": 80,
+      "ours": "reliability/require-join-separator",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 80
+      }
     },
     "unicorn/require-array-sort-compare": {
       "ours": "",
@@ -1965,10 +1979,12 @@
       }
     },
     "unicorn/require-number-to-fixed-digits-argument": {
-      "ours": "",
-      "total": 15,
+      "ours": "reliability/require-to-fixed-digits",
+      "total": 0,
       "passed": 0,
-      "skipped": {}
+      "skipped": {
+        "crash: TypeError": 15
+      }
     },
     "unicorn/require-passive-events": {
       "ours": "",

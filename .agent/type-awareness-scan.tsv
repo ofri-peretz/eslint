@@ -589,6 +589,14 @@ reliability	no-void-result-use	unaware
 reliability	no-extra-arguments	unaware	
 reliability	no-impossible-char-comparison	unaware	
 reliability	no-double-promise-settle	unaware	
+reliability	no-accidental-bitwise-operator	unaware	
+reliability	no-array-push-result	unaware	
+reliability	no-async-finally-callback	unaware	
+reliability	require-join-separator	unaware	
+reliability	no-confusing-array-splice	unaware	
+reliability	no-confusing-array-with	unaware	
+reliability	no-combinable-comparison	unaware	
+reliability	require-to-fixed-digits	unaware	
 node-security	no-hardcoded-tmp-path	unaware	
 node-security	no-legacy-tls-version	unaware	
 node-security	no-path-resolved-command	unaware	
