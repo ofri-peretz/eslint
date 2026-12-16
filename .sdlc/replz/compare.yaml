@@ -16,8 +16,8 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 290f07f63dcf
-    head: 60d7de658473
+    base: e09147ec4a09
+    head: a541710d5def
     reason: >-
       The per-rule fixtures for modernization/no-global-this, prefer-promise-shorthand and
       prefer-while are new files. import-next/unambiguous reports the script-style fixture
