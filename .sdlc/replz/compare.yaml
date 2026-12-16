@@ -16,10 +16,10 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 290f07f63dcf
-    head: e09147ec4a09
+    base: e09147ec4a09
+    head: a541710d5def
     reason: >-
-      The new browser-security corpus fixtures (CWE-074 query-selector cases)
-      add lint findings from third-party plugins on those files, shifting the
-      sorted list. The browser-security rules themselves report nothing on the
-      safe fixtures; the shift is the added files, not a rule change.
+      The per-rule fixtures for modernization/no-global-this, prefer-promise-shorthand and
+      prefer-while are new files. import-next/unambiguous reports the script-style fixture
+      the same way it does every other by-rule fixture (no-instanceof-array, prefer-at); no
+      existing finding moved.

@@ -445,6 +445,9 @@ reliability	no-label-in-switch	unaware
 reliability	no-then-property	unaware	
 secure-coding	no-pii-in-logs	unaware	backfilled docs 2026-05-10
 modernization	prefer-template-literal	unaware	
+modernization	no-global-this	unaware	
+modernization	prefer-promise-shorthand	unaware	
+modernization	prefer-while	unaware	
 modularity	no-mutable-exports	unaware	
 sequelize-security	no-mass-assignment	unaware	
 sequelize-security	no-hardcoded-credentials	unaware	
@@ -563,6 +566,13 @@ maintainability	no-redundant-jump	unaware
 maintainability	no-negated-comparison	unaware	
 conventions	no-blanket-eslint-disable	unaware	
 conventions	no-empty-file	unaware	
+conventions	custom-error-definition	unaware	
+conventions	no-fixme-tag	unaware	
+conventions	no-todo-tag	unaware	
+conventions	no-useless-re-export	unaware	
+conventions	prefer-export-from	unaware	
+conventions	require-module-attributes	unaware	
+conventions	require-module-specifiers	unaware	
 reliability	no-write-only-collection	unaware	
 reliability	no-empty-collection-read	unaware	
 reliability	no-mismatched-loop-counter	unaware	

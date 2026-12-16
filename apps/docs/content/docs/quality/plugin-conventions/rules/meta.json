@@ -5,6 +5,7 @@
   "pages": [
     "analytics-event-naming",
     "consistent-existence-index-check",
+    "custom-error-definition",
     "enforced-rule-in-prose",
     "expiring-todo-comments",
     "filename-case",
@@ -15,14 +16,20 @@
     "no-deprecated-api",
     "no-duplicated-guidance",
     "no-empty-file",
+    "no-fixme-tag",
     "no-json-schema-tags",
     "no-magic-numbers",
     "no-raw-cross-property-href",
+    "no-todo-tag",
+    "no-useless-re-export",
     "prefer-code-point",
     "prefer-dependency-version-strategy",
     "prefer-dom-node-text-content",
+    "prefer-export-from",
     "procedure-in-memory",
     "require-data-testid",
+    "require-module-attributes",
+    "require-module-specifiers",
     "subagent-declares-model",
     "utm-taxonomy"
   ]

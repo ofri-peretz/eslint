@@ -102,8 +102,12 @@ const MAP: Record<string, string> = {
     'partial:maintainability/nested-complexity-hotspots',
   'sonarjs/nested-control-flow':
     'partial:maintainability/nested-complexity-hotspots',
-  'sonarjs/todo-tag': 'partial:conventions/expiring-todo-comments',
-  'sonarjs/fixme-tag': 'partial:conventions/expiring-todo-comments',
+  'sonarjs/todo-tag': 'covered:conventions/no-todo-tag',
+  'sonarjs/fixme-tag': 'covered:conventions/no-fixme-tag',
+  'sonarjs/prefer-while': 'covered:modernization/prefer-while',
+  'sonarjs/prefer-promise-shorthand':
+    'covered:modernization/prefer-promise-shorthand',
+  'sonarjs/no-global-this': 'partial:modernization/no-global-this',
   'sonarjs/no-hardcoded-passwords':
     'covered:secure-coding/no-hardcoded-credentials',
   'sonarjs/no-hardcoded-secrets':
@@ -224,6 +228,14 @@ const MAP: Record<string, string> = {
   'unicorn/no-abusive-eslint-disable':
     'covered:conventions/no-blanket-eslint-disable',
   'unicorn/no-empty-file': 'covered:conventions/no-empty-file',
+  'unicorn/no-useless-re-export': 'covered:conventions/no-useless-re-export',
+  'unicorn/require-module-specifiers':
+    'covered:conventions/require-module-specifiers',
+  'unicorn/require-module-attributes':
+    'partial:conventions/require-module-attributes',
+  'unicorn/prefer-export-from': 'partial:conventions/prefer-export-from',
+  'unicorn/custom-error-definition':
+    'partial:conventions/custom-error-definition',
   'sonarjs/no-try-promise': 'partial:reliability/no-unhandled-promise',
   'sonarjs/null-dereference': 'partial:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':
