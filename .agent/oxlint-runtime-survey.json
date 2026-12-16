@@ -53,6 +53,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-browser-security/no-document-cookie": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-browser-security/no-dynamic-service-worker-url": {
       "cases": 54,
       "failed": 0,
@@ -78,6 +83,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-browser-security/no-ineffective-csp-directive": {
+      "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-browser-security/no-innerhtml": {
       "cases": 215,
       "failed": 0,
@@ -90,6 +100,16 @@
     },
     "eslint-plugin-browser-security/no-insecure-websocket": {
       "cases": 36,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-browser-security/no-invalid-sri-integrity": {
+      "cases": 28,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-browser-security/no-javascript-url": {
+      "cases": 31,
       "failed": 0,
       "examples": []
     },
@@ -220,6 +240,11 @@
     },
     "eslint-plugin-browser-security/require-csp-headers": {
       "cases": 141,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-browser-security/require-css-escape": {
+      "cases": 23,
       "failed": 0,
       "examples": []
     },

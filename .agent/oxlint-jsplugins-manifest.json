@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-15",
+  "generatedAt": "2026-12-16",
   "totalPlugins": 33,
-  "totalRules": 601,
-  "oxlintCompatible": 601,
+  "totalRules": 606,
+  "oxlintCompatible": 606,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -40,7 +40,7 @@
       "short": "browser-security",
       "shim": "tools/oxlint-plugins/interlace-browser-security.cjs",
       "subpath": "eslint-plugin-browser-security/oxlint",
-      "ruleCount": 46,
+      "ruleCount": 51,
       "rules": [
         {
           "name": "detect-mixed-content",
@@ -85,6 +85,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-document-cookie",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-dynamic-service-worker-url",
           "portability": "compatible",
           "blockers": [],
@@ -115,6 +121,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-ineffective-csp-directive",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-innerhtml",
           "portability": "compatible",
           "blockers": [],
@@ -128,6 +140,18 @@
         },
         {
           "name": "no-insecure-websocket",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-invalid-sri-integrity",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-javascript-url",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -284,6 +308,12 @@
         },
         {
           "name": "require-csp-headers",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-css-escape",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3926,14 +3956,18 @@
       "no-cookie-auth-tokens",
       "no-credentials-in-query-params",
       "no-disabled-certificate-validation",
+      "no-document-cookie",
       "no-dynamic-service-worker-url",
       "no-eval",
       "no-filereader-innerhtml",
       "no-http-urls",
       "no-incomplete-url-sanitization",
+      "no-ineffective-csp-directive",
       "no-innerhtml",
       "no-insecure-redirects",
       "no-insecure-websocket",
+      "no-invalid-sri-integrity",
+      "no-javascript-url",
       "no-jwt-in-storage",
       "no-missing-cors-check",
       "no-missing-csrf-protection",
@@ -3960,6 +3994,7 @@
       "require-blob-url-revocation",
       "require-cookie-secure-attrs",
       "require-csp-headers",
+      "require-css-escape",
       "require-https-only",
       "require-mime-type-validation",
       "require-postmessage-origin-check",
@@ -3975,7 +4010,6 @@
     "conventions": [
       "analytics-event-naming",
       "consistent-existence-index-check",
-      "custom-error-definition",
       "enforced-rule-in-prose",
       "expiring-todo-comments",
       "filename-case",
@@ -3986,20 +4020,14 @@
       "no-deprecated-api",
       "no-duplicated-guidance",
       "no-empty-file",
-      "no-fixme-tag",
       "no-json-schema-tags",
       "no-magic-numbers",
       "no-raw-cross-property-href",
-      "no-todo-tag",
-      "no-useless-re-export",
       "prefer-code-point",
       "prefer-dependency-version-strategy",
       "prefer-dom-node-text-content",
-      "prefer-export-from",
       "procedure-in-memory",
       "require-data-testid",
-      "require-module-attributes",
-      "require-module-specifiers",
       "subagent-declares-model",
       "utm-taxonomy"
     ],
@@ -4216,13 +4244,10 @@
       "require-tool-input-schema"
     ],
     "modernization": [
-      "no-global-this",
       "no-instanceof-array",
       "prefer-at",
       "prefer-event-target",
-      "prefer-promise-shorthand",
-      "prefer-template-literal",
-      "prefer-while"
+      "prefer-template-literal"
     ],
     "modularity": [
       "ddd-anemic-domain-model",

@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **703 of 745**
-rules (94.3%) run on both engines. The 42 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **708 of 750**
+rules (94.4%) run on both engines. The 42 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -28,7 +28,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | Plugin              | Rules on oxlint | Rules % | Cases passing | Cases % |
 | :------------------ | --------------: | ------: | ------------: | ------: |
 | anthropic-security  |           3 / 3 |    100% |     105 / 105 |    100% |
-| browser-security    |         46 / 46 |    100% |   3560 / 3560 |    100% |
+| browser-security    |         51 / 51 |    100% |   3678 / 3678 |    100% |
 | cli-floor           |           4 / 4 |    100% |     182 / 182 |    100% |
 | conventions         |         15 / 29 |   51.7% |     581 / 585 |   99.3% |
 | drizzle-security    |           4 / 4 |    100% |       86 / 86 |    100% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       703 / 745 |   94.3% | 40081 / 40175 |   99.7% |
+| **all**             |       708 / 750 |   94.4% | 40199 / 40293 |   99.7% |
 
 ## Why the rest are ESLint-only
 
