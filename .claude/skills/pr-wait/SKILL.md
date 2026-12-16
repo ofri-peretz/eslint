@@ -1,6 +1,6 @@
 ---
 name: pr-wait
-description: Use BEFORE you wait on a PR, its CI checks or its auto-merge (or say "waiting on CI", "queued", "will merge once green"). Tells a blocked PR (merge conflict, behind base, failing or stuck check) from one legitimately waiting, and long-polls in the background so you wake the moment it needs you.
+description: Use BEFORE waiting on a PR, its CI or auto-merge. Tells a blocked PR (conflict, behind, failing or stuck check) from one legitimately waiting; long-polls in the background.
 ---
 
 # Don't wait on a PR that is blocked
@@ -12,8 +12,7 @@ a check that failed early, or a run stuck in queue looks like "still waiting" fo
 node .claude/skills/pr-wait/pr-wait.mjs [PR]        # one look: exit 0 green/merged, 1 act, 2 waiting, 3 error
 ```
 
-- **1 (act):** it names each problem. Conflict or behind: merge `origin/main` into the branch (never
-  rebase and force-push). Failing: it prints the run URL; read the log, fix the cause (`pr-blockers`
+- **1 (act):** it names each problem. Conflict or behind: merge `origin/main` into the branch (a merge, not a rebase). Failing: it prints the run URL; read the log, fix the cause (`pr-blockers`
   distils it). Stuck or cancelled: `gh run rerun <id>` once, or cancel it.
 - **2 (waiting):** it lists the pending checks and how long each has run. Now wait, as below.
 - **0:** done.
@@ -34,5 +33,5 @@ Stuck threshold: 30 min by default. `--stuck-min 45`, or per workflow (the `Qual
 runs long): `--stuck "Quality (Full) Gate=90,other=60"`.
 
 After `gh pr create`: `gh pr merge --auto --squash`, one `pr-blockers watch` pass for review
-threads, then this. Never on `chore(release)` or drafts. `node .claude/skills/pr-wait/self-check.mjs`
+threads, then this. Skip auto-merge for `chore(release)` and drafts. `node .claude/skills/pr-wait/self-check.mjs`
 runs the fixtures (DIRTY, BEHIND, failing, stuck, pending, green, merged).
