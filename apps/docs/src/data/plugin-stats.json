@@ -13,7 +13,7 @@
       "rules": 51,
       "description": "ESLint browser security and XSS rules — detects DOM XSS, postMessage abuse, tokens in localStorage, insecure cookies, clickjacking, mixed content, and CSP gaps",
       "category": "security",
-      "version": "3.1.9",
+      "version": "3.2.0",
       "published": true
     },
     {
@@ -197,7 +197,7 @@
       "rules": 50,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.9.0",
+      "version": "5.10.0",
       "published": true
     },
     {

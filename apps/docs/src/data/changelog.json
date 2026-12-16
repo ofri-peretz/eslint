@@ -7,6 +7,76 @@
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
+      "version": "5.10.0",
+      "date": "2026-12-16T23:30:41Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "eight array, promise and operator rules from unicorn, in `recommended` as warnings. `no-accidental-bitwise-operator` (`obj & obj.prop`), `no-array-push-result` (`return list.push(x)`), `no-async-finally-callback` (`p.finally(async () => ...)`), `require-join-separator` (`list.join()`), `no-confusing-array-splice` (`arr.splice(i, 1, x)`), `no-confusing-array-with` (`arr.with(-1, x)`), `no-combinable-comparison` (`a === b || a < b`) and `require-to-fixed-digits` (`n.toFixed()`). They match unicorn/no-accidental-bitwise-operator, no-return-array-push, no-async-promise-finally, require-array-join-separator, no-confusing-array-splice, no-confusing-array-with, no-double-comparison and require-number-to-fixed-digits-argument.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.10.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-browser-security",
+      "short": "oxlint-plugin-browser-security",
+      "version": "3.2.0",
+      "date": "2026-12-16T23:29:43Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Five rules from the unicorn gap: `no-document-cookie` (CWE-1004, strict only), `no-javascript-url` (CWE-79), `no-invalid-sri-integrity` (CWE-353), `require-css-escape` (CWE-74) and `no-ineffective-csp-directive` (CWE-693). The last four are `warn` in `recommended`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-browser-security@3.2.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.10.0",
+      "date": "2026-12-16T23:27:55Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "eight array, promise and operator rules from unicorn, in `recommended` as warnings. `no-accidental-bitwise-operator` (`obj & obj.prop`), `no-array-push-result` (`return list.push(x)`), `no-async-finally-callback` (`p.finally(async () => ...)`), `require-join-separator` (`list.join()`), `no-confusing-array-splice` (`arr.splice(i, 1, x)`), `no-confusing-array-with` (`arr.with(-1, x)`), `no-combinable-comparison` (`a === b || a < b`) and `require-to-fixed-digits` (`n.toFixed()`). They match unicorn/no-accidental-bitwise-operator, no-return-array-push, no-async-promise-finally, require-array-join-separator, no-confusing-array-splice, no-confusing-array-with, no-double-comparison and require-number-to-fixed-digits-argument.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-browser-security",
+      "short": "eslint-plugin-browser-security",
+      "version": "3.2.0",
+      "date": "2026-12-16T23:27:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Five rules from the unicorn gap: `no-document-cookie` (CWE-1004, strict only), `no-javascript-url` (CWE-79), `no-invalid-sri-integrity` (CWE-353), `require-css-escape` (CWE-74) and `no-ineffective-csp-directive` (CWE-693). The last four are `warn` in `recommended`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
       "version": "5.9.0",
       "date": "2026-12-14T22:32:32Z",
       "isApp": false,
@@ -36540,21 +36610,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-browser-security",
-      "short": "eslint-plugin-browser-security",
-      "version": "3.2.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Five rules from the unicorn gap: `no-document-cookie` (CWE-1004, strict only), `no-javascript-url` (CWE-79), `no-invalid-sri-integrity` (CWE-353), `require-css-escape` (CWE-74) and `no-ineffective-csp-directive` (CWE-693). The last four are `warn` in `recommended`.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -36940,21 +36995,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.10.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "eight array, promise and operator rules from unicorn, in `recommended` as warnings. `no-accidental-bitwise-operator` (`obj & obj.prop`), `no-array-push-result` (`return list.push(x)`), `no-async-finally-callback` (`p.finally(async () => ...)`), `require-join-separator` (`list.join()`), `no-confusing-array-splice` (`arr.splice(i, 1, x)`), `no-confusing-array-with` (`arr.with(-1, x)`), `no-combinable-comparison` (`a === b || a < b`) and `require-to-fixed-digits` (`n.toFixed()`). They match unicorn/no-accidental-bitwise-operator, no-return-array-push, no-async-promise-finally, require-array-join-separator, no-confusing-array-splice, no-confusing-array-with, no-double-comparison and require-number-to-fixed-digits-argument.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -36970,26 +37010,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-browser-security",
-      "short": "oxlint-plugin-browser-security",
-      "version": "3.2.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Five rules from the unicorn gap: `no-document-cookie` (CWE-1004, strict only), `no-javascript-url` (CWE-79), `no-invalid-sri-integrity` (CWE-353), `require-css-escape` (CWE-74) and `no-ineffective-csp-directive` (CWE-693). The last four are `warn` in `recommended`.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-browser-security@3.2.0`",
           "pr": null
         }
       ]
@@ -37150,26 +37170,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.10.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "eight array, promise and operator rules from unicorn, in `recommended` as warnings. `no-accidental-bitwise-operator` (`obj & obj.prop`), `no-array-push-result` (`return list.push(x)`), `no-async-finally-callback` (`p.finally(async () => ...)`), `require-join-separator` (`list.join()`), `no-confusing-array-splice` (`arr.splice(i, 1, x)`), `no-confusing-array-with` (`arr.with(-1, x)`), `no-combinable-comparison` (`a === b || a < b`) and `require-to-fixed-digits` (`n.toFixed()`). They match unicorn/no-accidental-bitwise-operator, no-return-array-push, no-async-promise-finally, require-array-join-separator, no-confusing-array-splice, no-confusing-array-with, no-double-comparison and require-number-to-fixed-digits-argument.",
-          "pr": null
-        },
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.10.0`",
           "pr": null
         }
       ]
