@@ -6,7 +6,7 @@ import { readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 
 const FIELDS =
-  'number,url,state,isDraft,mergeable,mergeStateStatus,statusCheckRollup';
+  'number,url,state,isDraft,mergeable,mergeStateStatus,headRefOid,statusCheckRollup';
 const PENDING = new Set([
   'QUEUED',
   'IN_PROGRESS',
@@ -26,11 +26,19 @@ const min = (ms) => Math.round(ms / 60000);
 /** stuck: "workflow=minutes,..." overrides the default per workflow (or check) name. */
 export function assess(
   pr,
-  { now = Date.now(), stuckMin = 30, stuck = {} } = {},
+  { now = Date.now(), stuckMin = 30, stuck = {}, sha } = {},
 ) {
   if (pr.state === 'MERGED') return { code: 0, lines: ['merged'] };
   if (pr.state === 'CLOSED')
     return { code: 1, lines: ['PR is closed, not merged'] };
+  // Just pushed: GitHub still shows the old head's checks (or none). Judge only our commit.
+  if (
+    sha &&
+    (!pr.headRefOid ||
+      (!pr.headRefOid.startsWith(sha) && !sha.startsWith(pr.headRefOid)) ||
+      !pr.statusCheckRollup?.length)
+  )
+    return { code: 2, lines: [`waiting for CI to pick up ${sha.slice(0, 9)}`] };
   const act = [];
   if (pr.mergeStateStatus === 'DIRTY' || pr.mergeable === 'CONFLICTING')
     act.push(
@@ -104,7 +112,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
       .map((p) => p.split('='))
       .map(([k, v]) => [k, +v]),
   );
-  const cfg = { stuckMin: +(opt('--stuck-min') ?? 30), stuck };
+  // ponytail: default to local HEAD only when the PR is the current branch's (no explicit target)
+  const sha =
+    opt('--sha') ??
+    (target
+      ? undefined
+      : execFileSync('git', ['rev-parse', 'HEAD'], {
+          encoding: 'utf8',
+        }).trim());
+  const cfg = { sha, stuckMin: +(opt('--stuck-min') ?? 30), stuck };
   const once = () => {
     const pr = opt('--fixture')
       ? JSON.parse(readFileSync(opt('--fixture'), 'utf8'))

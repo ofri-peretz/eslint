@@ -23,6 +23,7 @@ Start the long poll with `run_in_background: true` (or Monitor), never a foregro
 
 ```bash
 node .claude/skills/pr-wait/pr-wait.mjs <PR> --watch
+# right after a push add: --sha $(git rev-parse HEAD)  (exit 2 until the PR head is that commit and has checks; implied when no PR arg)
 ```
 
 It polls every 1 min for the first 10 min, then every 5, prints only when something changes, and

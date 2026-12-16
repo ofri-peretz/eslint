@@ -47,6 +47,30 @@ const cases = [
     2,
   ],
   [
+    'just pushed: old head failed',
+    pr({
+      headRefOid: 'old1',
+      statusCheckRollup: [run('a', 'COMPLETED', 'FAILURE', 5)],
+    }),
+    2,
+    { sha: 'new2' },
+  ],
+  [
+    'just pushed: no checks yet',
+    pr({ headRefOid: 'new2' }),
+    2,
+    { sha: 'new2' },
+  ],
+  [
+    'head matches: failing is judged',
+    pr({
+      headRefOid: 'new2',
+      statusCheckRollup: [run('a', 'COMPLETED', 'FAILURE', 5)],
+    }),
+    1,
+    { sha: 'new2' },
+  ],
+  [
     'per-workflow limit',
     pr({ statusCheckRollup: [run('slow', 'IN_PROGRESS', null, 45)] }),
     2,
