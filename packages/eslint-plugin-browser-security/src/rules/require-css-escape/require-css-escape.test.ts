@@ -62,6 +62,14 @@ ruleTester.run('require-css-escape', requireCssEscape, {
       errors: err,
     },
     {
+      name: 'every unescaped expression is reported',
+      code: 'el.querySelector(`#${a}${b}`);',
+      errors: [
+        { messageId: 'requireCssEscape', column: 22 },
+        { messageId: 'requireCssEscape', column: 26 },
+      ],
+    },
+    {
       name: 'concatenation',
       code: "document.querySelectorAll('.' + name);",
       errors: err,

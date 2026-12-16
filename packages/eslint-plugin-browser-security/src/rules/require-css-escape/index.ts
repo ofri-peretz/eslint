@@ -122,8 +122,11 @@ export const requireCssEscape = createRule<RuleOptions, MessageIds>({
         const arg = node.arguments[0];
         if (!arg) return;
         const parts = dynamicParts(arg);
-        const bad = parts?.find((part) => !isCssEscapeCall(part));
-        if (bad) context.report({ node: bad, messageId: 'requireCssEscape' });
+        for (const part of parts ?? []) {
+          if (!isCssEscapeCall(part)) {
+            context.report({ node: part, messageId: 'requireCssEscape' });
+          }
+        }
       },
     };
   },
