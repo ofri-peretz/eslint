@@ -1,0 +1,23 @@
+{
+  "cwe": "CWE-353",
+  "name": "Inadequate Verification of Data Authenticity",
+  "owasp": "A08:2021",
+  "severity": "MEDIUM",
+  "expectedPlugins": [
+    "eslint-plugin-browser-security"
+  ],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "sri-malformed-integrity.js",
+        "description": "integrity value is not a sha256/384/512 digest, so browsers skip the check"
+      }
+    ],
+    "safe": [
+      {
+        "file": "sri-valid-sha384.js",
+        "description": "A well-formed sha384 digest"
+      }
+    ]
+  }
+}

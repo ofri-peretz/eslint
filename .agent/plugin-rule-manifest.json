@@ -55,6 +55,12 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-document-cookie": {
+      "environment": "browser",
+      "detection": "structural-api",
+      "confidence": "enforcement",
+      "notes": "Fires on an assignment to document.cookie (CWE-1004)."
+    },
     "no-dynamic-service-worker-url": {
       "environment": "browser",
       "detection": "structural-pattern",
@@ -80,6 +86,12 @@
       "detection": "data-flow-lightweight",
       "confidence": "enforcement"
     },
+    "no-ineffective-csp-directive": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on frame-ancestors, report-uri, report-to or sandbox in a meta CSP (CWE-693)."
+    },
     "no-innerhtml": {
       "environment": "browser",
       "detection": "structural-pattern",
@@ -94,6 +106,18 @@
       "environment": "browser",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "no-invalid-sri-integrity": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on an integrity value that is not sha256/384/512 with a base64 digest of the right length (CWE-353)."
+    },
+    "no-javascript-url": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on a static javascript: URL in JSX URL attributes, href/src/action assignments, setAttribute, location.assign/replace and window.open (CWE-79)."
     },
     "no-jwt-in-storage": {
       "environment": "browser",
@@ -227,6 +251,12 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "require-css-escape": {
+      "environment": "browser",
+      "detection": "structural-api",
+      "confidence": "enforcement",
+      "notes": "Fires on a dynamic selector part not wrapped in CSS.escape passed to querySelector, querySelectorAll, matches or closest (CWE-74)."
     },
     "require-https-only": {
       "environment": "universal",

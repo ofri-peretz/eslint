@@ -7539,6 +7539,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0285",
+      "added": "2026-12-14",
+      "title": "A script sets document.cookie directly",
+      "rationale": "A cookie written from script cannot be HttpOnly, so any script on the page can read it. unicorn/no-document-cookie flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-1004",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/1004.html"],
+      "occurrences": [],
+      "code": "document.cookie = 'session=' + token;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/no-document-cookie",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-document-cookie/no-document-cookie.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0286",
+      "added": "2026-12-14",
+      "title": "A link navigates to a javascript: URL",
+      "rationale": "A javascript: URL runs as script when followed and is blocked by a strict CSP. unicorn/no-javascript-url flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-79",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/79.html"],
+      "occurrences": [],
+      "code": "link.href = 'javascript:doLogin()';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/no-javascript-url",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-javascript-url/no-javascript-url.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0287",
+      "added": "2026-12-14",
+      "title": "A script tag carries a malformed integrity value",
+      "rationale": "Browsers ignore a malformed integrity value, so the file loads unchecked. unicorn/no-invalid-integrity flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-353",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/353.html"],
+      "occurrences": [],
+      "code": "const s = document.createElement('script');\ns.src = 'https://cdn.example.com/lib.js';\ns.integrity = 'sha256-notadigest';\ndocument.head.appendChild(s);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/no-invalid-sri-integrity",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-invalid-sri-integrity/no-invalid-sri-integrity.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0288",
+      "added": "2026-12-14",
+      "title": "A selector is built from an unescaped id",
+      "rationale": "An id containing selector syntax changes the query or throws. unicorn/require-css-escape flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-74",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/74.html"],
+      "occurrences": [],
+      "code": "const el = document.querySelector(`#${id}`);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/require-css-escape",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/require-css-escape/require-css-escape.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0289",
+      "added": "2026-12-14",
+      "title": "A meta CSP lists frame-ancestors",
+      "rationale": "Browsers ignore frame-ancestors in a meta CSP, so the page can still be framed. unicorn/no-ineffective-csp-directives flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": "CWE-693",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": ["https://cwe.mitre.org/data/definitions/693.html"],
+      "occurrences": [],
+      "code": "const m = document.createElement('meta');\nm.httpEquiv = 'Content-Security-Policy';\nm.content = \"frame-ancestors 'none'\";\ndocument.head.appendChild(m);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/no-ineffective-csp-directive",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-ineffective-csp-directive/no-ineffective-csp-directive.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
