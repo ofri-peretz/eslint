@@ -7351,6 +7351,198 @@
     {
       "id": "ILB-0267",
       "added": "2026-12-14",
+      "title": "A bitwise & where a logical && was meant",
+      "rationale": "`user & user.isAdmin` coerces both sides to 32-bit integers, so the check is 0 or 1 by accident instead of a guard. unicorn/no-accidental-bitwise-operator flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function canEdit(user: { isAdmin: boolean } | null) {\n  return user & user.isAdmin;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-accidental-bitwise-operator",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-accidental-bitwise-operator.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0268",
+      "added": "2026-12-14",
+      "title": "The return value of push used as if it were the array",
+      "rationale": "`push` returns the new length, so `return list.push(item)` hands the caller a number. unicorn/no-return-array-push flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function add(list: string[], item: string) {\n  return list.push(item);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-array-push-result",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-array-push-result.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0269",
+      "added": "2026-12-14",
+      "title": "An async callback passed to Promise.finally",
+      "rationale": "`finally` ignores the callback's returned promise value, so a rejection inside the async cleanup replaces the original outcome and its awaited work is easy to misread. unicorn/no-async-promise-finally flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const job: Promise<void>;\ndeclare function cleanup(): Promise<void>;\nexport const done = job.finally(async () => {\n  await cleanup();\n});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-async-finally-callback",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-async-finally-callback.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0270",
+      "added": "2026-12-14",
+      "title": "Array join with no separator",
+      "rationale": "`join()` defaults to a comma, which readers often mistake for an empty string. unicorn/require-array-join-separator flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function label(parts: string[]) {\n  return parts.join();\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/require-join-separator",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/require-join-separator.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0271",
+      "added": "2026-12-14",
+      "title": "splice used to replace a single element",
+      "rationale": "`list.splice(i, 1, value)` replaces one element through an API built for removal; `list[i] = value` or `with` says it directly. unicorn/no-confusing-array-splice flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function replace(list: number[], i: number, value: number) {\n  list.splice(i, 1, value);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-confusing-array-splice",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-confusing-array-splice.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0272",
+      "added": "2026-12-14",
+      "title": "Array.with called with list.length as the index",
+      "rationale": "`list.with(list.length, v)` throws a RangeError: `with` cannot append. unicorn/no-confusing-array-with flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function append(list: number[], v: number) {\n  return list.with(list.length, v);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-confusing-array-with",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-confusing-array-with.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0273",
+      "added": "2026-12-14",
+      "title": "Two comparisons of the same operands joined by ||",
+      "rationale": "`a === b || a < b` is `a <= b` written twice, and the long form hides a typo when the operands drift. unicorn/no-double-comparison flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function within(a: number, b: number) {\n  return a === b || a < b;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-combinable-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-combinable-comparison.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0274",
+      "added": "2026-12-14",
+      "title": "toFixed called with no digits argument",
+      "rationale": "`n.toFixed()` rounds to zero digits, which reads like a formatting call that forgot its argument. unicorn/require-number-to-fixed-digits-argument flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function price(n: number) {\n  return n.toFixed();\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/require-to-fixed-digits",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/require-to-fixed-digits.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0285",
+      "added": "2026-12-14",
       "title": "A script sets document.cookie directly",
       "rationale": "A cookie written from script cannot be HttpOnly, so any script on the page can read it. unicorn/no-document-cookie flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
       "cwe": "CWE-1004",
@@ -7373,7 +7565,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0268",
+      "id": "ILB-0286",
       "added": "2026-12-14",
       "title": "A link navigates to a javascript: URL",
       "rationale": "A javascript: URL runs as script when followed and is blocked by a strict CSP. unicorn/no-javascript-url flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7397,7 +7589,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0269",
+      "id": "ILB-0287",
       "added": "2026-12-14",
       "title": "A script tag carries a malformed integrity value",
       "rationale": "Browsers ignore a malformed integrity value, so the file loads unchecked. unicorn/no-invalid-integrity flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7421,7 +7613,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0270",
+      "id": "ILB-0288",
       "added": "2026-12-14",
       "title": "A selector is built from an unescaped id",
       "rationale": "An id containing selector syntax changes the query or throws. unicorn/require-css-escape flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -7445,7 +7637,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0271",
+      "id": "ILB-0289",
       "added": "2026-12-14",
       "title": "A meta CSP lists frame-ancestors",
       "rationale": "Browsers ignore frame-ancestors in a meta CSP, so the page can still be framed. unicorn/no-ineffective-csp-directives flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

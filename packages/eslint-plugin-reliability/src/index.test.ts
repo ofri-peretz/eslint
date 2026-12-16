@@ -99,9 +99,25 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-impossible-char-comparison');
     expect(ruleKeys).toContain('no-double-promise-settle');
     expect(ruleKeys).toContain('reliability/no-double-promise-settle');
+    expect(ruleKeys).toContain('no-accidental-bitwise-operator');
+    expect(ruleKeys).toContain('reliability/no-accidental-bitwise-operator');
+    expect(ruleKeys).toContain('no-array-push-result');
+    expect(ruleKeys).toContain('reliability/no-array-push-result');
+    expect(ruleKeys).toContain('no-async-finally-callback');
+    expect(ruleKeys).toContain('reliability/no-async-finally-callback');
+    expect(ruleKeys).toContain('require-join-separator');
+    expect(ruleKeys).toContain('reliability/require-join-separator');
+    expect(ruleKeys).toContain('no-confusing-array-splice');
+    expect(ruleKeys).toContain('reliability/no-confusing-array-splice');
+    expect(ruleKeys).toContain('no-confusing-array-with');
+    expect(ruleKeys).toContain('reliability/no-confusing-array-with');
+    expect(ruleKeys).toContain('no-combinable-comparison');
+    expect(ruleKeys).toContain('reliability/no-combinable-comparison');
+    expect(ruleKeys).toContain('require-to-fixed-digits');
+    expect(ruleKeys).toContain('reliability/require-to-fixed-digits');
+    expect(ruleKeys.length).toBe(100); // 50 flat + 50 categorized
     expect(ruleKeys).toContain('no-unclosed-spawn-log-fd');
     expect(ruleKeys).toContain('reliability/no-unclosed-spawn-log-fd');
-    expect(ruleKeys.length).toBe(84); // 42 flat + 42 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

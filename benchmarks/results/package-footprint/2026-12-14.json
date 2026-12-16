@@ -1,0 +1,347 @@
+{
+  "date": "2026-12-14",
+  "node": "v24.22.3",
+  "worst": {
+    "sizeGrowthPct": 0,
+    "sizePackage": null,
+    "loadGrowthPct": 0,
+    "loadPackage": null
+  },
+  "packages": {
+    "@interlace/eslint-devkit": {
+      "version": "2.5.7",
+      "unpackedBytes": 960598,
+      "loadMs": 76.7
+    },
+    "@interlace/eslint-formatter": {
+      "version": "1.0.2",
+      "unpackedBytes": 55291,
+      "loadMs": 5.6
+    },
+    "@interlace/eslint-formatter-sarif": {
+      "version": "1.0.2",
+      "unpackedBytes": 23399,
+      "loadMs": 5.3
+    },
+    "eslint-plugin-anthropic-security": {
+      "version": "2.0.7",
+      "unpackedBytes": 31256,
+      "loadMs": 18.7
+    },
+    "eslint-plugin-browser-security": {
+      "version": "3.1.9",
+      "unpackedBytes": 343054,
+      "loadMs": 11.3
+    },
+    "eslint-plugin-conventions": {
+      "version": "7.4.0",
+      "unpackedBytes": 127469,
+      "loadMs": 8.1
+    },
+    "eslint-plugin-drizzle-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 35658,
+      "loadMs": 7.7
+    },
+    "eslint-plugin-express-security": {
+      "version": "4.5.0",
+      "unpackedBytes": 257589,
+      "loadMs": 7.9
+    },
+    "eslint-plugin-gemini-security": {
+      "version": "2.0.6",
+      "unpackedBytes": 33110,
+      "loadMs": 16
+    },
+    "eslint-plugin-grpc-security": {
+      "version": "1.0.1",
+      "unpackedBytes": 77236,
+      "loadMs": 18.9
+    },
+    "eslint-plugin-import-next": {
+      "version": "4.2.4",
+      "unpackedBytes": 418418,
+      "loadMs": 14.6
+    },
+    "eslint-plugin-jwt-security": {
+      "version": "4.1.2",
+      "unpackedBytes": 161919,
+      "loadMs": 24.7
+    },
+    "eslint-plugin-knex-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 38465,
+      "loadMs": 8
+    },
+    "eslint-plugin-lambda-security": {
+      "version": "3.0.10",
+      "unpackedBytes": 119610,
+      "loadMs": 7.8
+    },
+    "eslint-plugin-maintainability": {
+      "version": "4.3.1",
+      "unpackedBytes": 130614,
+      "loadMs": 7.9
+    },
+    "eslint-plugin-mcp-sdk-security": {
+      "version": "2.4.1",
+      "unpackedBytes": 223866,
+      "loadMs": 28.4
+    },
+    "eslint-plugin-modernization": {
+      "version": "4.0.6",
+      "unpackedBytes": 45034,
+      "loadMs": 8.1
+    },
+    "eslint-plugin-modularity": {
+      "version": "3.0.5",
+      "unpackedBytes": 56760,
+      "loadMs": 8.1
+    },
+    "eslint-plugin-mongodb-security": {
+      "version": "10.1.5",
+      "unpackedBytes": 128575,
+      "loadMs": 7.7
+    },
+    "eslint-plugin-mysql-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 34180,
+      "loadMs": 7.6
+    },
+    "eslint-plugin-nestjs-security": {
+      "version": "4.8.0",
+      "unpackedBytes": 145488,
+      "loadMs": 7.9
+    },
+    "eslint-plugin-node-security": {
+      "version": "6.5.0",
+      "unpackedBytes": 515905,
+      "loadMs": 7.9
+    },
+    "eslint-plugin-openai-security": {
+      "version": "2.0.6",
+      "unpackedBytes": 31205,
+      "loadMs": 15
+    },
+    "eslint-plugin-operability": {
+      "version": "5.0.8",
+      "unpackedBytes": 54581,
+      "loadMs": 7.7
+    },
+    "eslint-plugin-postgresql-security": {
+      "version": "3.0.10",
+      "unpackedBytes": 198206,
+      "loadMs": 7.6
+    },
+    "eslint-plugin-prisma-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 36200,
+      "loadMs": 7.6
+    },
+    "eslint-plugin-react-a11y": {
+      "version": "3.2.1",
+      "unpackedBytes": 177342,
+      "loadMs": 8.1
+    },
+    "eslint-plugin-react-features": {
+      "version": "2.4.8",
+      "unpackedBytes": 324516,
+      "loadMs": 8.8
+    },
+    "eslint-plugin-reliability": {
+      "version": "5.9.0",
+      "unpackedBytes": 231332,
+      "loadMs": 7.8
+    },
+    "eslint-plugin-secure-coding": {
+      "version": "6.5.15",
+      "unpackedBytes": 744971,
+      "loadMs": 7.6
+    },
+    "eslint-plugin-sequelize-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 37936,
+      "loadMs": 7.6
+    },
+    "eslint-plugin-sqlite-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 30368,
+      "loadMs": 7.7
+    },
+    "eslint-plugin-supabase-security": {
+      "version": "2.0.7",
+      "unpackedBytes": 54794,
+      "loadMs": 14
+    },
+    "eslint-plugin-typeorm-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 36978,
+      "loadMs": 7.5
+    },
+    "eslint-plugin-vercel-ai-security": {
+      "version": "3.0.8",
+      "unpackedBytes": 140225,
+      "loadMs": 20.9
+    },
+    "oxlint-plugin-anthropic-security": {
+      "version": "2.0.7",
+      "unpackedBytes": 22936,
+      "loadMs": 8
+    },
+    "oxlint-plugin-browser-security": {
+      "version": "3.1.9",
+      "unpackedBytes": 45123,
+      "loadMs": 8.4
+    },
+    "oxlint-plugin-conventions": {
+      "version": "7.4.0",
+      "unpackedBytes": 31926,
+      "loadMs": 8
+    },
+    "oxlint-plugin-drizzle-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 24115,
+      "loadMs": 8
+    },
+    "oxlint-plugin-express-security": {
+      "version": "4.5.0",
+      "unpackedBytes": 36760,
+      "loadMs": 8.4
+    },
+    "oxlint-plugin-gemini-security": {
+      "version": "2.0.6",
+      "unpackedBytes": 22674,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-grpc-security": {
+      "version": "1.0.1",
+      "unpackedBytes": 24382,
+      "loadMs": 8.2
+    },
+    "oxlint-plugin-import-next": {
+      "version": "4.2.4",
+      "unpackedBytes": 44001,
+      "loadMs": 15
+    },
+    "oxlint-plugin-jwt-security": {
+      "version": "4.1.2",
+      "unpackedBytes": 28011,
+      "loadMs": 8.7
+    },
+    "oxlint-plugin-knex-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 24328,
+      "loadMs": 8.2
+    },
+    "oxlint-plugin-lambda-security": {
+      "version": "3.0.10",
+      "unpackedBytes": 28722,
+      "loadMs": 8.4
+    },
+    "oxlint-plugin-maintainability": {
+      "version": "4.3.1",
+      "unpackedBytes": 30644,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-mcp-sdk-security": {
+      "version": "2.4.1",
+      "unpackedBytes": 30543,
+      "loadMs": 8.2
+    },
+    "oxlint-plugin-modernization": {
+      "version": "4.0.6",
+      "unpackedBytes": 24422,
+      "loadMs": 8
+    },
+    "oxlint-plugin-modularity": {
+      "version": "3.0.5",
+      "unpackedBytes": 25990,
+      "loadMs": 8.2
+    },
+    "oxlint-plugin-mongodb-security": {
+      "version": "10.1.5",
+      "unpackedBytes": 29683,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-mysql-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 23653,
+      "loadMs": 7.8
+    },
+    "oxlint-plugin-nestjs-security": {
+      "version": "4.8.0",
+      "unpackedBytes": 27259,
+      "loadMs": 7.9
+    },
+    "oxlint-plugin-node-security": {
+      "version": "6.5.0",
+      "unpackedBytes": 45994,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-openai-security": {
+      "version": "2.0.6",
+      "unpackedBytes": 22730,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-operability": {
+      "version": "5.0.8",
+      "unpackedBytes": 25650,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-postgresql-security": {
+      "version": "3.0.10",
+      "unpackedBytes": 28897,
+      "loadMs": 8
+    },
+    "oxlint-plugin-prisma-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 24111,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-react-a11y": {
+      "version": "3.2.1",
+      "unpackedBytes": 42774,
+      "loadMs": 8.8
+    },
+    "oxlint-plugin-react-features": {
+      "version": "2.4.8",
+      "unpackedBytes": 54055,
+      "loadMs": 9.8
+    },
+    "oxlint-plugin-reliability": {
+      "version": "5.8.0",
+      "unpackedBytes": 41803,
+      "loadMs": 8.3
+    },
+    "oxlint-plugin-secure-coding": {
+      "version": "6.5.15",
+      "unpackedBytes": 37901,
+      "loadMs": 8.6
+    },
+    "oxlint-plugin-sequelize-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 24667,
+      "loadMs": 8.5
+    },
+    "oxlint-plugin-sqlite-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 22816,
+      "loadMs": 8.5
+    },
+    "oxlint-plugin-supabase-security": {
+      "version": "2.0.7",
+      "unpackedBytes": 22989,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-typeorm-security": {
+      "version": "2.0.5",
+      "unpackedBytes": 24102,
+      "loadMs": 8.1
+    },
+    "oxlint-plugin-vercel-ai-security": {
+      "version": "3.0.8",
+      "unpackedBytes": 30207,
+      "loadMs": 8.3
+    }
+  }
+}

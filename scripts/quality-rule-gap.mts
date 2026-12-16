@@ -312,6 +312,21 @@ const MAP: Record<string, string> = {
     'covered:reliability/no-impossible-char-comparison',
   'unicorn/no-multiple-promise-resolver-calls':
     'covered:reliability/no-double-promise-settle',
+  'unicorn/no-accidental-bitwise-operator':
+    'covered:reliability/no-accidental-bitwise-operator',
+  'unicorn/no-return-array-push': 'covered:reliability/no-array-push-result',
+  'unicorn/no-async-promise-finally':
+    'covered:reliability/no-async-finally-callback',
+  'unicorn/require-array-join-separator':
+    'covered:reliability/require-join-separator',
+  'unicorn/no-confusing-array-splice':
+    'covered:reliability/no-confusing-array-splice',
+  'unicorn/no-confusing-array-with':
+    'covered:reliability/no-confusing-array-with',
+  'unicorn/no-double-comparison':
+    'covered:reliability/no-combinable-comparison',
+  'unicorn/require-number-to-fixed-digits-argument':
+    'covered:reliability/require-to-fixed-digits',
   // Triage for ranks 21–40 (2026-12-13): out of scope for a quality plugin.
   'unicorn/class-reference-in-static-methods':
     'style:preference between this and the class name',
