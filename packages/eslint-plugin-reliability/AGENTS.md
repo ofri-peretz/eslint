@@ -72,6 +72,19 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-accidental-bitwise-operator` (warn): Disallow a bitwise AND or OR where the operands show a logical operator was meant.
 - `no-array-push-result` (warn): Disallow using the result of `Array#push()` / `Array#unshift()`, which is the new length, not the array.
 - `no-async-finally-callback` (warn): Disallow an async function as a `Promise#finally()` callback, whose rejection replaces the original result.
+- `require-then-return` (warn): Require a `.then()` callback to return a value or throw on every path, so the next link of the chain gets one.
+- `no-nested-then` (warn): Disallow starting a `.then()` or `.catch()` inside the callback of another, which rebuilds the callback pyramid.
+- `no-callback-in-promise` (warn): Disallow calling a Node-style `callback`, `cb`, `next` or `done` from inside a promise chain.
+- `no-promise-in-callback` (warn): Disallow starting a promise chain inside a Node-style `(err, data)` callback, where nothing waits for it.
+- `no-finally-callback-return` (warn): Disallow returning a plain value from a `Promise#finally()` callback, since the value is discarded.
+- `prefer-await-to-callbacks` (off): Prefer `async`/`await` over Node-style `(err, data)` callbacks.
+- `prefer-await-to-then` (off): Prefer `await` to `.then()`, `.catch()` and `.finally()` inside functions.
+- `no-new-promise` (off): Disallow creating a promise with `new Promise()` outside of utility code that wraps a callback API.
+- `no-new-promise-static` (error): Disallow calling `new` on a Promise static method, which throws a TypeError.
+- `promise-executor-param-names` (warn): Enforce `resolve` and `reject` as the parameter names, in that order, of a `new Promise()` executor.
+- `no-nonstandard-promise-method` (off): Disallow a non-standard `Promise` static or prototype method, which only a library or polyfill provides.
+- `valid-promise-method-args` (warn): Require the number of arguments a Promise static or instance method accepts.
+- `prefer-catch` (off): Prefer `.catch()` to the second argument of `.then()` for handling errors.
 - `require-join-separator` (warn): Require the separator argument of `Array#join()`, so the default comma is a visible choice.
 - `no-confusing-array-splice` (warn): Disallow `splice(-1, 0, v)`, which inserts before the last element, and one-element `splice` replacements.
 - `no-confusing-array-with` (warn): Disallow `Array#with()` at `.length` (a RangeError) or at a negative index.

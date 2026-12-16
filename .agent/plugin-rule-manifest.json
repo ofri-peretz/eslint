@@ -2528,6 +2528,71 @@
       "detection": "data-flow-lightweight",
       "confidence": "review-prompt"
     },
+    "require-then-return": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-nested-then": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-callback-in-promise": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-promise-in-callback": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-finally-callback-return": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-await-to-callbacks": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "prefer-await-to-then": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-new-promise": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-new-promise-static": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "promise-executor-param-names": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-nonstandard-promise-method": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "valid-promise-method-args": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-catch": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "require-join-separator": {
       "environment": "universal",
       "detection": "structural-pattern",

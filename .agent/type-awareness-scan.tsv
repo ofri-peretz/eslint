@@ -582,6 +582,13 @@ reliability	no-double-promise-settle	unaware
 reliability	no-accidental-bitwise-operator	unaware	
 reliability	no-array-push-result	unaware	
 reliability	no-async-finally-callback	unaware	
+reliability	require-then-return	unaware	
+reliability	no-nested-then	unaware	
+reliability	no-callback-in-promise	unaware	
+reliability	no-promise-in-callback	unaware	
+reliability	no-finally-callback-return	unaware	
+reliability	prefer-await-to-callbacks	unaware	
+reliability	prefer-await-to-then	unaware	
 reliability	require-join-separator	unaware	
 reliability	no-confusing-array-splice	unaware	
 reliability	no-confusing-array-with	unaware	
@@ -593,3 +600,9 @@ node-security	no-path-resolved-command	unaware
 node-security	no-permissive-file-mode	unaware	
 node-security	no-short-key-size	unaware	
 reliability	no-unclosed-spawn-log-fd	unaware	
+reliability	no-new-promise	unaware	
+reliability	no-new-promise-static	unaware	
+reliability	promise-executor-param-names	unaware	
+reliability	no-nonstandard-promise-method	unaware	
+reliability	valid-promise-method-args	unaware	
+reliability	prefer-catch	unaware	

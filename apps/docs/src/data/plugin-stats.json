@@ -194,7 +194,7 @@
     },
     {
       "name": "eslint-plugin-reliability",
-      "rules": 50,
+      "rules": 63,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
       "version": "5.9.0",
@@ -265,8 +265,8 @@
       "published": true
     }
   ],
-  "totalRules": 587,
+  "totalRules": 600,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-12-14"
+  "generatedAt": "2026-12-16"
 }

@@ -62,7 +62,12 @@
     "maintainability/no-redundant-promise-wrap": 14,
     "reliability/no-single-promise-combinator": 2,
     "reliability/no-empty-collection-read": 2,
-    "reliability/no-confusing-array-splice": 5
+    "reliability/no-confusing-array-splice": 5,
+    "reliability/no-callback-in-promise": 4,
+    "reliability/no-nested-then": 22,
+    "reliability/no-promise-in-callback": 5,
+    "reliability/promise-executor-param-names": 1,
+    "reliability/require-then-return": 98
   },
   "triage": {
     "browser-security/no-eval": "okta-signin-widget scripts/buildtools/commands/generate-phone-codes.js: axios.get(METADATA_URI).then(({data}) => { ... eval(data) }). Evaluating a payload fetched over the network — the strongest true positive in this batch. A build script, so it is their risk to accept, but the rule is exactly right.",
@@ -135,7 +140,12 @@
     "maintainability/no-redundant-promise-wrap": "14, new rule (warn level). Sampled n=6 of 14 across 5 repos, all 6 true positives; the other 8 match the same syntactic shape and were not read one by one: `return Promise.resolve(x)` / `return Promise.reject(e)` directly inside an async function, where `return x` / `throw e` does the same. Sampled: Shopify extension-instance.ts:226 and :235 (`async keepBuiltSourcemapsLocally` returning Promise.resolve()), cli-kit error.ts:148, okta-auth-js oidc/mixin/index.ts:260, okta-signin-widget startLoginFlow.ts:20 (async arrow returning Promise.resolve({...})), twilio-node TokenAuthStrategy.ts:38. Same set as unicorn/no-useless-promise-resolve-reject. Budgeted: the code belongs to the targets.",
     "reliability/no-single-promise-combinator": "2, new rule, both true positives: Shopify/cli theme-environment.ts:180 and theme-ext-server.ts:56, `await Promise.all([new Promise((resolve) => server.close(resolve))])`, a combinator over a one-element array that is just `await new Promise(...)`. Budgeted: the code belongs to the target.",
     "reliability/no-empty-collection-read": "2, new rule, both true positives (n=2 of 2 read): Shopify/cli developer-platform-client.ts:151 `const defaultActiveFlags: Flag[] = []` then `return defaultActiveFlags.filter(...)`, a filter over an array that is never filled, so always `[]`; redis/ioredis .agents/skills/runtime-behavior-probe/templates/typescript_probe.ts:123 `const APPROVED_ENV_VARS: string[] = []` then `APPROVED_ENV_VARS.map(...)`, a template whose list is left empty. Same set as sonarjs/no-empty-collection. Budgeted: the code belongs to the targets.",
-    "reliability/no-confusing-array-splice": "5 x splice(i, 1, v) single-element replacements in okta-signin-widget (2 after a findIndex, 3 at index 0). Correct code; flagged as unicorn's replace-one-element style finding, kept for unicorn parity. The splice(-1, 0, v) bug case has 0 corpus hits."
+    "reliability/no-confusing-array-splice": "5 x splice(i, 1, v) single-element replacements in okta-signin-widget (2 after a findIndex, 3 at index 0). Correct code; flagged as unicorn's replace-one-element style finding, kept for unicorn parity. The splice(-1, 0, v) bug case has 0 corpus hits.",
+    "reliability/no-callback-in-promise": "twilio-node src/base/Version.ts: .then(v => callback(null, v)).catch(e => callback(e)) - the callback runs inside the promise, so a throw in it becomes a rejection. promise/no-callback-in-promise reports the same lines. True positives.",
+    "reliability/no-nested-then": "okta-signin-widget v1/v2 controllers nest .then inside .then callbacks that do not use the outer value; promise/no-nesting reports the same shape. Faithful port, warn in recommended.",
+    "reliability/no-promise-in-callback": "ioredis cluster/autoPipelining: promise chains started inside err-first callbacks. promise/no-promise-in-callback reports the same shape. Faithful port, warn in recommended.",
+    "reliability/promise-executor-param-names": "okta-signin-widget src/v3/src/util/makeRequest.ts: new Promise((_, reject) => ...). promise/param-names default pattern ^_?resolve$ also rejects bare _. Faithful port.",
+    "reliability/require-then-return": "Mostly .then(x => { log(x) }) at the end of a chain (twilio examples, okta samples, Shopify theme fs). promise/always-return reports these too (no ignoreLastCallback by default). Faithful port, warn in recommended."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,
