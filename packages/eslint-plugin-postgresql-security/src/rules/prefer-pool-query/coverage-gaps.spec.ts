@@ -25,6 +25,8 @@ import { preferPoolQuery } from './index';
  * evidence a real one would — otherwise the rule registers no listeners and
  * the gap under test is never reached.
  */
+/** The gate reads the text first; the synthetic AST stands for this import. */
+const PG_TEXT = "import { Pool } from 'pg';";
 const PG_AST = {
   type: 'Program',
   body: [
@@ -93,7 +95,7 @@ describe('prefer-pool-query — coverage gaps (Layer 1)', () => {
 
 describe('prefer-pool-query — coverage gaps (Layer 2, synthetic AST)', () => {
   it('returns silently when the declarator resolves to no variable', () => {
-    const { listeners, reports } = createWithMockContext(preferPoolQuery, { ast: PG_AST });
+    const { listeners, reports } = createWithMockContext(preferPoolQuery, { ast: PG_AST, sourceText: PG_TEXT });
     const node = {
       type: 'VariableDeclarator',
       id: { type: 'Identifier', name: 'client' },
