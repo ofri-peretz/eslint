@@ -43,7 +43,13 @@ g(TEXT);
 h(TEXT);
 ```
 
-## What is not reported
+## Options
+
+`threshold` (integer ≥ 2, default `3`): how many times a string may repeat before it is reported.
+
+`ignoreStrings` (string, default `application/json`): comma-separated strings to skip.
+
+## Known False Negatives
 
 Options `threshold` (default 3) and `ignoreStrings` (comma-separated). Strings under 10 characters, without a separator, MIME types, module specifiers, keys, JSX attributes, directives and type literals are skipped.
 

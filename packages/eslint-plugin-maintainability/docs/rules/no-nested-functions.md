@@ -39,7 +39,11 @@ const f1 = () => f();
 // extract the inner levels
 ```
 
-## What is not reported
+## Options
+
+`threshold` (integer, default `5`): the deepest function nesting allowed.
+
+## Known False Negatives
 
 Option `threshold` (default 5, counting the function itself). `describe`/`it`/`test`/hook callbacks do not count.
 

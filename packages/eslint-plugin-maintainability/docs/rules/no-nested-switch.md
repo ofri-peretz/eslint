@@ -47,7 +47,11 @@ switch (a) {
 }
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 A switch inside a function inside a switch is still reported.
 

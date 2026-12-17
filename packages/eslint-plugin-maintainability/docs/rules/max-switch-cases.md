@@ -44,7 +44,11 @@ const handlers = { 1: a /* ... */ };
 handlers[k]();
 ```
 
-## What is not reported
+## Options
+
+`max` (integer, default `30`): the most non-empty `case` clauses allowed in one `switch`.
+
+## Known False Negatives
 
 Option `max` (default 30). Empty fall-through cases and `default` are not counted.
 

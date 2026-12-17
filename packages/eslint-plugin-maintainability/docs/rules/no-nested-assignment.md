@@ -42,7 +42,11 @@ if (a) {
 }
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 Chained assignment, declarator initialisers, sequences, arrow bodies, `for` heads, `while ((m = re.exec(s)) !== null)` and `cond && (a = 1)` statements.
 

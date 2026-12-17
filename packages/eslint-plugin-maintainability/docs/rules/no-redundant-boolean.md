@@ -46,7 +46,11 @@ if (b) {
 x = false;
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 `===`/`!==` against a literal, and `a || false` in a value position (it coerces).
 

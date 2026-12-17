@@ -39,7 +39,11 @@ const inner = `b ${c}`;
 const s = `a ${inner}`;
 ```
 
-## What is not reported
+## Options
+
+This rule has no options.
+
+## Known False Negatives
 
 An inner template without substitutions, and an inner template that starts on a different line than the outer one ends on.
 

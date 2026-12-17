@@ -39,7 +39,11 @@ const ready = a && b;
 x = ready && c && d;
 ```
 
-## What is not reported
+## Options
+
+`max` (integer, default `3`): the most `&&`, `||`, `??` and ternary operators allowed in one expression.
+
+## Known False Negatives
 
 Option `max` (default 3). `??` is not counted.
 
