@@ -1281,6 +1281,8 @@ const JOSE_KEY_FACTORIES: ReadonlySet<string> = new Set([
   'importX509',
   'importPKCS8',
   'importJWK',
+  'importRawPublic',
+  'importRawSeed',
 ]);
 
 /**
@@ -1611,6 +1613,7 @@ const PUBLIC_KEY_EXPORTS: ReadonlyMap<string, ReadonlySet<string>> = new Map([
     new Set([
       'importSPKI',
       'importX509',
+      'importRawPublic',
       'createRemoteJWKSet',
       'createLocalJWKSet',
     ]),
