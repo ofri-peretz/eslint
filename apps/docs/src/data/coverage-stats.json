@@ -200,6 +200,13 @@
         "category": "quality"
       },
       {
+        "name": "eslint-plugin-modernization",
+        "slug": "modernization",
+        "coverage": 80,
+        "status": "production",
+        "category": "quality"
+      },
+      {
         "name": "eslint-plugin-modularity",
         "slug": "modularity",
         "coverage": 80,
@@ -219,13 +226,6 @@
         "coverage": 80,
         "status": "production",
         "category": "quality"
-      },
-      {
-        "name": "eslint-plugin-modernization",
-        "slug": "modernization",
-        "coverage": 80,
-        "status": "production",
-        "category": "quality"
       }
     ]
   },
@@ -235,7 +235,7 @@
     "qualityPlugins": 75
   },
   "meta": {
-    "generatedAt": "2026-12-07T08:31:39.748Z",
+    "generatedAt": "2026-12-16T23:55:07.872Z",
     "source": "estimated",
     "ttl": 14400
   }
