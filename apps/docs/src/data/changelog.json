@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1826,
+  "releaseCount": 1830,
   "packageCount": 68,
-  "entryCount": 3794,
+  "entryCount": 3798,
   "oldestYear": 2024,
   "releases": [
     {
@@ -36920,6 +36920,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.5.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-identical-operands` skips the `v - v !== 0` NaN/Infinity idiom, and `no-toctou-vulnerability` no longer reports a `stat` result tested only for truthiness before a read (an existence check, as in liquidjs `bin/liquid.js`). A called `isFile()` or a read of a Stats field such as `size` still reports.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -37050,6 +37065,21 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.10.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-identical-operands` skips the `v - v !== 0` NaN/Infinity idiom, and `no-toctou-vulnerability` no longer reports a `stat` result tested only for truthiness before a read (an existence check, as in liquidjs `bin/liquid.js`). A called `isFile()` or a read of a Stats field such as `size` still reports.",
           "pr": null
         }
       ]
@@ -37220,6 +37250,21 @@
       ]
     },
     {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.5.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.5.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-operability",
       "short": "oxlint-plugin-operability",
       "version": "5.0.3",
@@ -37230,6 +37275,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.10.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.10.1`",
           "pr": null
         }
       ]
