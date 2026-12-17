@@ -205,7 +205,7 @@
       "rules": 29,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
-      "version": "7.4.0",
+      "version": "7.5.0",
       "published": true
     },
     {
@@ -221,7 +221,7 @@
       "rules": 7,
       "description": "ESLint modernization rules for JavaScript — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)",
       "category": "quality",
-      "version": "4.0.6",
+      "version": "4.1.0",
       "published": true
     },
     {
@@ -268,5 +268,5 @@
   "totalRules": 602,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-12-16"
+  "generatedAt": "2026-12-17"
 }
