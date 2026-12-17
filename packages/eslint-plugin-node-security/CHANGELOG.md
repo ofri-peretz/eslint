@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.5.1
+
+### Patch Changes
+
+- **🐛 Fix** — `no-identical-operands` skips the `v - v !== 0` NaN/Infinity idiom, and `no-toctou-vulnerability` no longer reports a `stat` result tested only for truthiness before a read (an existence check, as in liquidjs `bin/liquid.js`). A called `isFile()` or a read of a Stats field such as `size` still reports.
+
 ## 6.5.0
 
 ### Minor Changes
