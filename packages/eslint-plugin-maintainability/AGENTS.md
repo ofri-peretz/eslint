@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 11    | 0      | 11       |
+| `recommended` | 19    | 0      | 19       |
 
 ### `recommended`
 
-11 rules:
+19 rules:
 
 - `cognitive-complexity` (warn): Enforces a maximum cognitive complexity threshold with refactoring guidance.
 - `identical-functions` (warn): Detects duplicate function implementations with DRY refactoring suggestions.
@@ -44,6 +44,14 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-redundant-jump` (warn): Disallow a bare return or continue that is the last thing its function or loop does.
 - `no-negated-comparison` (warn): Disallow negating an equality comparison.
 - `no-same-line-if` (warn): Disallow an if on the line where the previous multi-line if ends.
+- `expression-complexity` (warn): Limit the number of conditional operators in one expression.
+- `max-switch-cases` (warn): Limit the number of non-empty case clauses in a switch.
+- `no-duplicate-string` (warn): Disallow the same long string literal repeated across a file.
+- `no-nested-assignment` (warn): Disallow assignments inside sub-expressions.
+- `no-nested-functions` (warn): Limit how deeply functions can be nested.
+- `no-nested-switch` (warn): Disallow a switch nested in another switch.
+- `no-nested-template-literals` (warn): Disallow template literals nested in a template substitution.
+- `no-redundant-boolean` (warn): Disallow boolean literals in comparisons, negations and conditions.
 - `no-misleading-unbraced-body` (warn): Disallow a statement indented as if inside the unbraced body above it.
 - `no-same-value-returns` (warn): Disallow a function whose every return gives the same value.
 
