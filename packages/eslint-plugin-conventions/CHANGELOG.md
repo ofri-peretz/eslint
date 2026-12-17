@@ -5,6 +5,15 @@ All notable changes to `eslint-plugin-conventions` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 7.5.0
+
+### Minor Changes
+
+- **✨ Feature** — Add ten rules from the quality gap:
+
+  - `conventions/no-useless-re-export`, `require-module-specifiers`, `require-module-attributes`, `custom-error-definition` (in `recommended` at `warn`), and `prefer-export-from`, `no-todo-tag`, `no-fixme-tag` (opt-in).
+  - `modernization/no-global-this`, `prefer-promise-shorthand`, `prefer-while` (in `recommended` at `warn`).
+
 ## 7.4.0
 
 ### Minor Changes
