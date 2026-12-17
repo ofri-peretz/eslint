@@ -284,6 +284,13 @@ await jwtVerify(token, key, { ['algorithms']: ['HS384'] });`,
         errors: [{ messageId: 'algorithmConfusion' }],
       },
       {
+        name: "HS256 against jose's importRawPublic",
+        code: `import { importRawPublic, jwtVerify } from 'jose';
+const key = await importRawPublic(bytes, 'Ed25519');
+await jwtVerify(token, key, { algorithms: ['HS256'] });`,
+        errors: [{ messageId: 'algorithmConfusion' }],
+      },
+      {
         name: 'HS256 against a remote JWKS',
         code: `import * as jose from 'jose';
 const JWKS = jose.createRemoteJWKSet(new URL(u));

@@ -34,6 +34,7 @@ function context(file: string, code: string) {
     languageOptions: { parser },
     sourceCode: {
       ast: ast as TSESTree.Program,
+      getText: () => code,
       getScope: () => scopeManager!.globalScope!,
     },
   } as unknown as Parameters<typeof usesPostgres>[0];
@@ -97,6 +98,47 @@ describe('usesPostgres — evidence one relative import away', () => {
   });
 });
 
+describe('usesPostgres — cost', () => {
+  it('parses a neighbour once, and never one whose text can hold no evidence and no re-export', () => {
+    const dir = project('plain', {
+      'util.ts': 'export const add = (a: number, b: number) => a + b;\n',
+      'db.ts': "import { Pool } from 'pg';\nexport const pool = new Pool();\n",
+    });
+    const parsed: string[] = [];
+    const counting = {
+      parseForESLint: (code: string, options: { filePath: string }) => {
+        parsed.push(path.basename(options.filePath));
+        return parser.parseForESLint(code, options);
+      },
+    };
+    const gate = (file: string, code: string) => {
+      const ctx = context(path.join(dir, file), code);
+      (ctx.languageOptions as { parser: unknown }).parser = counting;
+      return usesPostgres(ctx);
+    };
+    expect(gate('a.ts', "import { add } from './util';")).toBe(false);
+    expect(gate('b.ts', "import { pool } from './db';")).toBe(true);
+    expect(gate('c.ts', "import { pool } from './db';")).toBe(true);
+    expect(parsed).toEqual(['db.ts']);
+  });
+
+  it('stays closed when a neighbour cannot be read', () => {
+    const dir = project('locked', {
+      'db.ts': "import { Pool } from 'pg';\nexport const pool = new Pool();\n",
+    });
+    fs.chmodSync(path.join(dir, 'db.ts'), 0o000);
+    try {
+      expect(
+        usesPostgres(
+          context(path.join(dir, 'r.ts'), "import { pool } from './db';"),
+        ),
+      ).toBe(false);
+    } finally {
+      fs.chmodSync(path.join(dir, 'db.ts'), 0o644);
+    }
+  });
+});
+
 describe('usesPostgres — a dependency graph is not a re-export chain', () => {
   // @found ILB-Corpus-Truth off-SDK regression, 2026-10-19
   // activepieces: a TypeORM DataSource module imports ~100 entity modules, one
@@ -141,6 +183,14 @@ describe('usesPostgres — a dependency graph is not a re-export chain', () => {
         context(
           migration,
           "import { DataSource } from 'typeorm';\nimport { notify } from '../barrel';\nawait queryRunner.release();",
+        ),
+      ),
+    ).toBe(false);
+    expect(
+      usesPostgres(
+        context(
+          migration,
+          "import { InjectRepository } from '@nestjs/typeorm';\nimport { notify } from '../barrel';",
         ),
       ),
     ).toBe(false);
