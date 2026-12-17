@@ -45,9 +45,15 @@ async function load(id) {
 }
 ```
 
+## Behaviour
+
+The rule also covers handlers passed to `.then(onOk, onErr)` and `.catch(onErr)`, including handlers wrapped in `.bind(...)`: what such a handler returns becomes the next promise's value, so `p.then(() => Promise.resolve(x))` is `p.then(() => x)`. This matches `promise/no-return-wrap`. Earlier versions reported async functions only.
+
+Deliberate difference: `return Promise.reject(e)` inside a local `try` with a `catch` is still not reported, in handlers as well as async functions, because `throw` would change where it lands.
+
 ## What is not reported
 
-- A function that is not `async`: it has to build the promise itself.
+- A function that is neither `async` nor a `.then`/`.catch` handler: it has to build the promise itself.
 - An async generator, whose `return` value is not awaited the same way.
 - `return Promise.reject(e)` inside a `try` block that has a `catch`: a `throw` there would be caught locally, so the rewrite is not equivalent.
 - `Promise.resolve` used as a value rather than returned (`const p = Promise.resolve(1)`).

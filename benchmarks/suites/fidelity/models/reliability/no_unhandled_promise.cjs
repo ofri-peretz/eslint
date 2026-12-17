@@ -35,13 +35,16 @@ const HANDLING = {
   ],
   PromiseAll: (p) => [`await Promise.all([${p}, save(0)]);`],
   Voided: (p) => [`void ${p};`],
+  CatchBracket: (p) => [`${p}['catch']((e) => log(e));`],
+  ThenEmptyReject: (p) => [`${p}.then(ok, function () {});`],
+  CypressChain: () => ["cy.get('.row').then(ok);"],
 };
 
 module.exports = withTestFile(
   {
     rule: 'no-unhandled-promise',
-    // Producers 9 x 2; Handlings 15 x 2; VoidOpt 2; EvidenceOpts 2 x 2.
-    domain: 18 + 30 + 2 + 4,
+    // Producers 9 x 2; Handlings 18 x 2; VoidOpt 2; EvidenceOpts 2 x 2.
+    domain: 18 + 36 + 2 + 4,
     traces: 1200,
     key: keyOf(
       'focus',
@@ -61,6 +64,7 @@ module.exports = withTestFile(
     code: (s) =>
       [
         'declare const client: { connect(): Promise<void> };',
+        'declare const cy: { get(s: string): { then(f: () => void): void } };',
         'declare function log(e: unknown): void;',
         'declare function onReady(): void;',
         'declare function ok(): void;',

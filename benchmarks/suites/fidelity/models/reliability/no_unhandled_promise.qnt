@@ -19,6 +19,9 @@
 // discard unless `ignoreVoidExpressions` (default false).
 // Handing the promise to a call the file cannot see into (`track(p)`) is
 // left out of this model (see the PR).
+// Also handled: `p["catch"](h)` (same as `.catch`) and a Cypress chain rooted at `cy`
+// (chainables, not promises). Unhandled: `.then(ok, () => {})` (an empty rejection
+// handler swallows).
 // `ignoreInTests` (default true) exempts test files.
 module no_unhandled_promise {
   type TestCtx = Prod | TestDefault | TestFlip
@@ -29,14 +32,14 @@ module no_unhandled_promise {
                 | AnnotatedParam | UnknownCall | SyncLocal
   type Handling = Bare | Catch | ThenTwoArgs | ThenOnly | FinallyOnly | CatchNoArg
                 | CatchThenFinally | Awaited | Returned | Assigned | PassedToLog | InTryNoAwait
-                | InTryAwait | PromiseAll | Voided
+                | InTryAwait | PromiseAll | Voided | CatchBracket | ThenEmptyReject | CypressChain
   type Listed = DefaultList | ListsLoadUser
 
   pure def producesPromise(p: Producer, listed: Listed, requireEvidence: bool): bool =
     Set(AsyncDecl, AsyncArrow, NewPromise, PromiseStatic, ThenChain, Fetch, AnnotatedParam).contains(p)
     or (p == UnknownCall and (listed == ListsLoadUser or not(requireEvidence)))
   pure def unhandled(h: Handling, ignoreVoid: bool): bool =
-    Set(Bare, ThenOnly, FinallyOnly, CatchNoArg, PassedToLog, InTryNoAwait).contains(h)
+    Set(Bare, ThenOnly, FinallyOnly, CatchNoArg, PassedToLog, InTryNoAwait, ThenEmptyReject).contains(h)
     or (h == Voided and not(ignoreVoid))
   pure def reports(p: Producer, h: Handling, ignoreVoid: bool, listed: Listed,
                    requireEvidence: bool): bool =
@@ -63,7 +66,7 @@ module no_unhandled_promise {
                 else if (fo == Handlings)
                   Set(Bare, Catch, ThenTwoArgs, ThenOnly, FinallyOnly, CatchNoArg,
                       CatchThenFinally, Awaited, Returned, Assigned, PassedToLog, InTryNoAwait,
-                      InTryAwait, PromiseAll, Voided)
+                      InTryAwait, PromiseAll, Voided, CatchBracket, ThenEmptyReject, CypressChain)
                 else if (fo == VoidOpt) Set(Voided)
                 else Set(Bare)).oneOf()
     nondet iv = (if (fo == VoidOpt) Set(false, true) else Set(false)).oneOf()
