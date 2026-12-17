@@ -59,6 +59,18 @@ const key = await importSPKI(pem, 'RS256');
 await jwtVerify(token, key);`,
       },
       {
+        name: "a key from jose 6.3's importRawSeed",
+        code: `import { jwtVerify, importRawSeed } from 'jose';
+const key = await importRawSeed(seed, 'ML-DSA-44');
+await jwtVerify(token, key);`,
+      },
+      {
+        name: "a key from jose 6.3's importRawPublic",
+        code: `import { jwtVerify, importRawPublic } from 'jose';
+const key = await importRawPublic(bytes, 'Ed25519');
+await jwtVerify(token, key);`,
+      },
+      {
         name: 'a renamed key-set import',
         code: `import { jwtVerify, createLocalJWKSet as makeSet } from 'jose';
 await jwtVerify(token, makeSet({ keys }));`,
