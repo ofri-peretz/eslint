@@ -47,7 +47,9 @@ const isAllowed = (node: TSESTree.AssignmentExpression): boolean => {
     case AST_NODE_TYPES.VariableDeclarator:
       return parent.init === node;
     case AST_NODE_TYPES.ForStatement:
-      return parent.init === node || parent.update === node;
+      return (
+        parent.init === node || parent.test === node || parent.update === node
+      );
     case AST_NODE_TYPES.WhileStatement:
     case AST_NODE_TYPES.DoWhileStatement:
       return parent.test === node;

@@ -33,6 +33,7 @@ ruleTester.run('no-nested-assignment', noNestedAssignment, {
     { name: 'while read idiom', code: 'while ((m = re.exec(s)) !== null) {}' },
     { name: 'do-while test', code: 'do {} while ((a = next()));' },
     { name: 'while test', code: 'while ((a = next())) {}' },
+    { name: 'for test', code: 'for (; (a = next()); ) {}' },
     { name: 'short-circuit statement', code: 'ok && (a = 1);' },
   ],
   invalid: [
