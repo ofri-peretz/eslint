@@ -46,10 +46,7 @@ const VOID_ELEMENTS = new Set([
 export const voidDomElementsNoChildren = createRule<RuleOptions, MessageIds>({
   name: 'void-dom-elements-no-children',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/void-dom-elements-no-children',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/void-dom-elements-no-children' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/void-dom-elements-no-children.md',

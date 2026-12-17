@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-17",
   "totalPlugins": 33,
-  "totalRules": 614,
-  "oxlintCompatible": 614,
+  "totalRules": 627,
+  "oxlintCompatible": 627,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3223,7 +3223,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 50,
+      "ruleCount": 63,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3298,6 +3298,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-callback-in-promise",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-combinable-comparison",
           "portability": "compatible",
           "blockers": [],
@@ -3353,6 +3359,12 @@
         },
         {
           "name": "reliability/no-extra-arguments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-finally-callback-return",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3424,6 +3436,30 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-nested-then",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-new-promise-static",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-new-promise",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-nonstandard-promise-method",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-overwritten-element",
           "portability": "compatible",
           "blockers": [],
@@ -3431,6 +3467,12 @@
         },
         {
           "name": "reliability/no-overwritten-increment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-promise-in-callback",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3508,6 +3550,30 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/prefer-await-to-callbacks",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/prefer-await-to-then",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/prefer-catch",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/promise-executor-param-names",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/require-join-separator",
           "portability": "compatible",
           "blockers": [],
@@ -3520,7 +3586,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/require-then-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/require-to-fixed-digits",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/valid-promise-method-args",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

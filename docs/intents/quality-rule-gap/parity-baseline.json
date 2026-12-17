@@ -7,6 +7,10 @@
     "eslint-plugin-sonarjs": [
       "4.2.3",
       "8a0a31290f3e2c7e53242dae882078747b354f94"
+    ],
+    "eslint-plugin-promise": [
+      "7.3.0",
+      "f1dd60596f7cf0d01eb1d208f2cfd07ff76ffa57"
     ]
   },
   "rules": {
@@ -2784,6 +2788,120 @@
       "total": 11,
       "passed": 7,
       "skipped": {}
+    },
+    "promise/param-names": {
+      "ours": "reliability/promise-executor-param-names",
+      "total": 14,
+      "passed": 14,
+      "skipped": {
+        "competitor options": 2
+      }
+    },
+    "promise/no-return-wrap": {
+      "ours": "maintainability/no-redundant-promise-wrap",
+      "total": 51,
+      "passed": 29,
+      "skipped": {
+        "competitor options": 2
+      }
+    },
+    "promise/always-return": {
+      "ours": "reliability/require-then-return",
+      "total": 52,
+      "passed": 52,
+      "skipped": {
+        "competitor options": 21
+      }
+    },
+    "promise/catch-or-return": {
+      "ours": "reliability/no-unhandled-promise",
+      "total": 43,
+      "passed": 26,
+      "skipped": {
+        "competitor options": 37
+      }
+    },
+    "promise/prefer-await-to-callbacks": {
+      "ours": "reliability/prefer-await-to-callbacks",
+      "total": 31,
+      "passed": 31,
+      "skipped": {}
+    },
+    "promise/prefer-await-to-then": {
+      "ours": "reliability/prefer-await-to-then",
+      "total": 20,
+      "passed": 20,
+      "skipped": {
+        "competitor options": 5
+      }
+    },
+    "promise/prefer-catch": {
+      "ours": "reliability/prefer-catch",
+      "total": 14,
+      "passed": 14,
+      "skipped": {}
+    },
+    "promise/no-callback-in-promise": {
+      "ours": "reliability/no-callback-in-promise",
+      "total": 24,
+      "passed": 24,
+      "skipped": {
+        "competitor options": 12
+      }
+    },
+    "promise/no-promise-in-callback": {
+      "ours": "reliability/no-promise-in-callback",
+      "total": 29,
+      "passed": 29,
+      "skipped": {
+        "competitor options": 1
+      }
+    },
+    "promise/no-nesting": {
+      "ours": "reliability/no-nested-then",
+      "total": 36,
+      "passed": 36,
+      "skipped": {}
+    },
+    "promise/avoid-new": {
+      "ours": "reliability/no-new-promise",
+      "total": 9,
+      "passed": 9,
+      "skipped": {}
+    },
+    "promise/no-new-statics": {
+      "ours": "reliability/no-new-promise-static",
+      "total": 17,
+      "passed": 17,
+      "skipped": {}
+    },
+    "promise/no-return-in-finally": {
+      "ours": "reliability/no-finally-callback-return",
+      "total": 9,
+      "passed": 9,
+      "skipped": {}
+    },
+    "promise/valid-params": {
+      "ours": "reliability/valid-promise-method-args",
+      "total": 58,
+      "passed": 58,
+      "skipped": {
+        "competitor options": 1
+      }
+    },
+    "promise/no-multiple-resolved": {
+      "ours": "reliability/no-double-promise-settle",
+      "total": 31,
+      "passed": 19,
+      "skipped": {}
+    },
+    "promise/spec-only": {
+      "ours": "reliability/no-nonstandard-promise-method",
+      "total": 21,
+      "passed": 21,
+      "skipped": {
+        "competitor options": 2
+      }
     }
   }
 }

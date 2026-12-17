@@ -143,7 +143,7 @@ Using one of these plugins in a public repository and want it listed? Open an is
 
 <!-- AUTO-GENERATED:NUMBERS:START - Do not edit manually -->
 
-**32 published plugins · 610 rules** — 23 security plugins (317 rules), 7 code-quality plugins (185 rules), 2 React plugins (108 rules). <sub>Counts generated 2026-12-17 from the source tree — never hand-typed.</sub>
+**32 published plugins · 623 rules** — 23 security plugins (317 rules), 7 code-quality plugins (198 rules), 2 React plugins (108 rules). <sub>Counts generated 2026-12-17 from the source tree — never hand-typed.</sub>
 
 <!-- AUTO-GENERATED:NUMBERS:END -->
 
@@ -199,11 +199,11 @@ that match your stack; ignore the other twenty-eight.
 
 ### ✨ Code quality
 
-<sub>6 plugins · 126 rules</sub>
+<sub>6 plugins · 139 rules</sub>
 
 | Package                                                                                        | Rules | What it catches                                                                                                   | Docs                                                                                                                                   | Downloads                                                                                          |
 | :--------------------------------------------------------------------------------------------- | ----: | :---------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------------------------- |
-| [`eslint-plugin-reliability`](https://www.npmjs.com/package/eslint-plugin-reliability)         |    50 | Enforces error handling, network timeouts, null checks, and safe type narrowing                                   | [docs](https://eslint.interlace.tools/docs/quality/plugin-reliability?utm_source=github&utm_medium=referral&utm_campaign=monorepo)     | ![downloads](https://img.shields.io/npm/dm/eslint-plugin-reliability?style=flat-square&label=)     |
+| [`eslint-plugin-reliability`](https://www.npmjs.com/package/eslint-plugin-reliability)         |    63 | Enforces error handling, network timeouts, null checks, and safe type narrowing                                   | [docs](https://eslint.interlace.tools/docs/quality/plugin-reliability?utm_source=github&utm_medium=referral&utm_campaign=monorepo)     | ![downloads](https://img.shields.io/npm/dm/eslint-plugin-reliability?style=flat-square&label=)     |
 | [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions)         |    29 | Enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage           | [docs](https://eslint.interlace.tools/docs/quality/plugin-conventions?utm_source=github&utm_medium=referral&utm_campaign=monorepo)     | ![downloads](https://img.shields.io/npm/dm/eslint-plugin-conventions?style=flat-square&label=)     |
 | [`eslint-plugin-maintainability`](https://www.npmjs.com/package/eslint-plugin-maintainability) |    28 | Limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors | [docs](https://eslint.interlace.tools/docs/quality/plugin-maintainability?utm_source=github&utm_medium=referral&utm_campaign=monorepo) | ![downloads](https://img.shields.io/npm/dm/eslint-plugin-maintainability?style=flat-square&label=) |
 | [`eslint-plugin-modernization`](https://www.npmjs.com/package/eslint-plugin-modernization)     |     7 | Auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)                   | [docs](https://eslint.interlace.tools/docs/quality/plugin-modernization?utm_source=github&utm_medium=referral&utm_campaign=monorepo)   | ![downloads](https://img.shields.io/npm/dm/eslint-plugin-modernization?style=flat-square&label=)   |

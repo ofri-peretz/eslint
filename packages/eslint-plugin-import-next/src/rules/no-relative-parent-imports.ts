@@ -29,10 +29,7 @@ type RuleOptions = [Options?];
 export const noRelativeParentImports = createRule<RuleOptions, MessageIds>({
   name: 'no-relative-parent-imports',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-relative-parent-imports',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-relative-parent-imports' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-relative-parent-imports.md',

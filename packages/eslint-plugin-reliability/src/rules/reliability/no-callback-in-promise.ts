@@ -1,0 +1,113 @@
+/**
+ * Copyright (c) 2026 Ofri Peretz
+ * Licensed under the MIT License. Use of this source code is governed by the
+ * MIT license that can be found in the LICENSE file.
+ */
+
+/**
+ * ESLint Rule: no-callback-in-promise
+ * Mixing Node-style callbacks into a promise chain makes errors flow two ways:
+ * a throw inside the callback you invoked becomes a rejection, which the same
+ * `.catch()` may then call the callback with a second time. Reported: a
+ * `.then()` / `.catch()` handed a bare `callback`, `cb`, `next` or `done`, and
+ * a call to one of those names inside a `.then()` / `.catch()` callback.
+ * Calls deferred through `setTimeout`, `setImmediate`, `requestAnimationFrame`
+ * or `nextTick` are left alone, since they run outside the chain.
+ */
+import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
+import {
+  AST_NODE_TYPES,
+  createRule,
+  formatLLMMessage,
+  MessageIcons,
+  propertyName,
+} from '@interlace/eslint-devkit';
+
+type MessageIds = 'callbackInPromise';
+type RuleOptions = [];
+
+const CALLBACK_NAMES = new Set(['callback', 'cb', 'next', 'done']);
+const DEFERRED = new Set([
+  'setImmediate',
+  'setTimeout',
+  'requestAnimationFrame',
+  'nextTick',
+]);
+
+const isFn = (n: TSESTree.Node): boolean =>
+  n.type === AST_NODE_TYPES.FunctionExpression ||
+  n.type === AST_NODE_TYPES.ArrowFunctionExpression;
+
+/** Name a call is made through: `a.then()` -> then, `f()` -> f. */
+const calleeName = (call: TSESTree.Node | undefined): string | null => {
+  if (call?.type !== AST_NODE_TYPES.CallExpression) return null;
+  const callee = call.callee;
+  if (callee.type === AST_NODE_TYPES.Identifier) return callee.name;
+  return callee.type === AST_NODE_TYPES.MemberExpression
+    ? propertyName(callee)
+    : null;
+};
+
+export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
+  name: 'no-callback-in-promise',
+  meta: {
+    interop: { runtimes: ['eslint'] },
+    type: 'suggestion',
+    docs: {
+      url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-callback-in-promise.md',
+      description:
+        'Disallow calling a Node-style `callback`, `cb`, `next` or `done` from inside a promise chain',
+    },
+    messages: {
+      callbackInPromise: formatLLMMessage({
+        icon: MessageIcons.WARNING,
+        issueName: 'Callback inside a promise',
+        description:
+          'A Node-style callback is mixed into a promise chain, so a throw in the callback is caught by the same chain and the callback runs twice',
+        severity: 'MEDIUM',
+        fix: 'Return the promise to the caller, or wrap the function with `util.callbackify()`',
+        documentationLink:
+          'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-callback-in-promise.md',
+      }),
+    },
+    schema: [],
+  },
+  defaultOptions: [],
+
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    return {
+      CallExpression(node: TSESTree.CallExpression) {
+        const name = calleeName(node);
+        if (name === 'then' || name === 'catch') {
+          // `p.then(cb)`: the callback itself is the handler.
+          const [first] = node.arguments;
+          if (
+            node.callee.type === AST_NODE_TYPES.MemberExpression &&
+            first?.type === AST_NODE_TYPES.Identifier &&
+            CALLBACK_NAMES.has(first.name)
+          )
+            context.report({ node: first, messageId: 'callbackInPromise' });
+          return;
+        }
+        if (
+          node.callee.type !== AST_NODE_TYPES.Identifier ||
+          !CALLBACK_NAMES.has(node.callee.name)
+        )
+          return;
+        let inChain = false;
+        for (let n: TSESTree.Node | undefined = node.parent; n; n = n.parent) {
+          if (!isFn(n)) continue;
+          const through = calleeName(n.parent);
+          if (through !== null && DEFERRED.has(through)) return;
+          if (
+            (through === 'then' || through === 'catch') &&
+            (n.parent as TSESTree.CallExpression).callee.type ===
+              AST_NODE_TYPES.MemberExpression
+          )
+            inChain = true;
+        }
+        if (inChain) context.report({ node, messageId: 'callbackInPromise' });
+      },
+    };
+  },
+});

@@ -36,9 +36,7 @@ const loneIf = (statement: TSESTree.Statement) => {
 export const preferMergedIf = createRule<RuleOptions, MessageIds>({
   name: 'prefer-merged-if',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/prefer-merged-if.md',

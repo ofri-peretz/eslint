@@ -60,9 +60,7 @@ const closes = (statement: TSESTree.Node): TSESTree.Node | null => {
 export const noRedundantJump = createRule<RuleOptions, MessageIds>({
   name: 'no-redundant-jump',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-redundant-jump.md',

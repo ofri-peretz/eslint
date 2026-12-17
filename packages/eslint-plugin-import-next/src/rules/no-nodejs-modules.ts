@@ -84,10 +84,7 @@ const BUILTIN_ALTERNATIVES: Record<string, string> = {
 export const noNodejsModules = createRule<RuleOptions, MessageIds>({
   name: 'no-nodejs-modules',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-nodejs-modules',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-nodejs-modules' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-nodejs-modules.md',
