@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 42    | 15     | 27       |
+| `recommended` | 50    | 16     | 34       |
 
 ### `recommended`
 
-42 rules:
+50 rules:
 
 - `no-silent-errors` (error): Detects empty catch blocks.
 - `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
@@ -77,14 +77,9 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-callback-in-promise` (warn): Disallow calling a Node-style `callback`, `cb`, `next` or `done` from inside a promise chain.
 - `no-promise-in-callback` (warn): Disallow starting a promise chain inside a Node-style `(err, data)` callback, where nothing waits for it.
 - `no-finally-callback-return` (warn): Disallow returning a plain value from a `Promise#finally()` callback, since the value is discarded.
-- `prefer-await-to-callbacks` (off): Prefer `async`/`await` over Node-style `(err, data)` callbacks.
-- `prefer-await-to-then` (off): Prefer `await` to `.then()`, `.catch()` and `.finally()` inside functions.
-- `no-new-promise` (off): Disallow creating a promise with `new Promise()` outside of utility code that wraps a callback API.
 - `no-new-promise-static` (error): Disallow calling `new` on a Promise static method, which throws a TypeError.
 - `promise-executor-param-names` (warn): Enforce `resolve` and `reject` as the parameter names, in that order, of a `new Promise()` executor.
-- `no-nonstandard-promise-method` (off): Disallow a non-standard `Promise` static or prototype method, which only a library or polyfill provides.
 - `valid-promise-method-args` (warn): Require the number of arguments a Promise static or instance method accepts.
-- `prefer-catch` (off): Prefer `.catch()` to the second argument of `.then()` for handling errors.
 - `require-join-separator` (warn): Require the separator argument of `Array#join()`, so the default comma is a visible choice.
 - `no-confusing-array-splice` (warn): Disallow `splice(-1, 0, v)`, which inserts before the last element, and one-element `splice` replacements.
 - `no-confusing-array-with` (warn): Disallow `Array#with()` at `.length` (a RangeError) or at a negative index.
@@ -93,7 +88,7 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 ### Rules in no preset
 
-Enable these by name (`'reliability/<rule>': 'error'`); README.md describes each: `no-unhandled-promise`, `no-missing-error-context`, `error-message`, `no-unsafe-type-narrowing`, `no-await-in-loop`, `no-unbounded-cause-recursion`, `no-unclosed-spawn-log-fd`.
+Enable these by name (`'reliability/<rule>': 'error'`); README.md describes each: `no-unhandled-promise`, `no-missing-error-context`, `error-message`, `no-unsafe-type-narrowing`, `no-await-in-loop`, `no-unbounded-cause-recursion`, `prefer-await-to-callbacks`, `prefer-await-to-then`, `no-new-promise`, `no-nonstandard-promise-method`, `prefer-catch`, `no-unclosed-spawn-log-fd`.
 
 ## More
 

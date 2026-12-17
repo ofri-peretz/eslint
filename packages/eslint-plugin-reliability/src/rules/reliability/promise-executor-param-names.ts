@@ -23,6 +23,10 @@ import {
 type MessageIds = 'resolveName' | 'rejectName';
 type RuleOptions = [];
 
+// @vocabulary eslint-plugin-promise param-names: the leading underscore marks an unused parameter.
+const RESOLVE_NAMES = new Set(['resolve', '_resolve']);
+const REJECT_NAMES = new Set(['reject', '_reject']);
+
 export const promiseExecutorParamNames = createRule<RuleOptions, MessageIds>({
   name: 'promise-executor-param-names',
   meta: {
@@ -74,12 +78,12 @@ export const promiseExecutorParamNames = createRule<RuleOptions, MessageIds>({
         const [resolver, rejecter] = executor!.params;
         if (
           resolver?.type === AST_NODE_TYPES.Identifier &&
-          !/^_?resolve$/.test(resolver.name)
+          !RESOLVE_NAMES.has(resolver.name)
         )
           context.report({ node: resolver, messageId: 'resolveName' });
         if (
           rejecter?.type === AST_NODE_TYPES.Identifier &&
-          !/^_?reject$/.test(rejecter.name)
+          !REJECT_NAMES.has(rejecter.name)
         )
           context.report({ node: rejecter, messageId: 'rejectName' });
       },

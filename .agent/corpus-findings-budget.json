@@ -70,7 +70,8 @@
     "reliability/no-nested-then": 22,
     "reliability/no-promise-in-callback": 5,
     "reliability/promise-executor-param-names": 1,
-    "reliability/require-then-return": 98
+    "reliability/require-then-return": 98,
+    "browser-security/require-css-escape": 4
   },
   "triage": {
     "browser-security/no-eval": "okta-signin-widget scripts/buildtools/commands/generate-phone-codes.js: axios.get(METADATA_URI).then(({data}) => { ... eval(data) }). Evaluating a payload fetched over the network — the strongest true positive in this batch. A build script, so it is their risk to accept, but the rule is exactly right.",
@@ -151,7 +152,8 @@
     "reliability/no-nested-then": "okta-signin-widget v1/v2 controllers nest .then inside .then callbacks that do not use the outer value; promise/no-nesting reports the same shape. Faithful port, warn in recommended.",
     "reliability/no-promise-in-callback": "ioredis cluster/autoPipelining: promise chains started inside err-first callbacks. promise/no-promise-in-callback reports the same shape. Faithful port, warn in recommended.",
     "reliability/promise-executor-param-names": "okta-signin-widget src/v3/src/util/makeRequest.ts: new Promise((_, reject) => ...). promise/param-names default pattern ^_?resolve$ also rejects bare _. Faithful port.",
-    "reliability/require-then-return": "Mostly .then(x => { log(x) }) at the end of a chain (twilio examples, okta samples, Shopify theme fs). promise/always-return reports these too (no ignoreLastCallback by default). Faithful port, warn in recommended."
+    "reliability/require-then-return": "Mostly .then(x => { log(x) }) at the end of a chain (twilio examples, okta samples, Shopify theme fs). promise/always-return reports these too (no ignoreLastCallback by default). Faithful port, warn in recommended.",
+    "browser-security/require-css-escape": "False positives, budgeted on first release (4). stripe-js src/index.test.ts:5,30 interpolates the module constant SCRIPT_SRC into script[src=\"...\"] in a test; auth0 express-openid-connect docs/assets/main.js is minified generated TypeDoc output. A constant-binding exemption would clear the stripe-js pair; lower this budget when it lands."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,
