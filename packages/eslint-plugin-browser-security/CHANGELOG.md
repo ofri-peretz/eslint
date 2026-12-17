@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-browser-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.2.0
+
+### Minor Changes
+
+- **✨ Feature** — Five rules from the unicorn gap: `no-document-cookie` (CWE-1004, strict only), `no-javascript-url` (CWE-79), `no-invalid-sri-integrity` (CWE-353), `require-css-escape` (CWE-74) and `no-ineffective-csp-directive` (CWE-693). The last four are `warn` in `recommended`.
+
 ## 3.1.9
 
 ### Patch Changes

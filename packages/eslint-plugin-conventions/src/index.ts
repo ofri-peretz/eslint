@@ -25,6 +25,13 @@ import { analyticsEventNaming } from './rules/conventions/analytics-event-naming
 import { noMagicNumbers } from './rules/conventions/no-magic-numbers';
 import { noBlanketEslintDisable } from './rules/conventions/no-blanket-eslint-disable';
 import { noEmptyFile } from './rules/conventions/no-empty-file';
+import { noUselessReExport } from './rules/conventions/no-useless-re-export';
+import { requireModuleSpecifiers } from './rules/conventions/require-module-specifiers';
+import { requireModuleAttributes } from './rules/conventions/require-module-attributes';
+import { preferExportFrom } from './rules/conventions/prefer-export-from';
+import { noTodoTag } from './rules/conventions/no-todo-tag';
+import { noFixmeTag } from './rules/conventions/no-fixme-tag';
+import { customErrorDefinition } from './rules/conventions/custom-error-definition';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -49,6 +56,13 @@ export const rules = {
   'no-magic-numbers': noMagicNumbers,
   'no-blanket-eslint-disable': noBlanketEslintDisable,
   'no-empty-file': noEmptyFile,
+  'no-useless-re-export': noUselessReExport,
+  'require-module-specifiers': requireModuleSpecifiers,
+  'require-module-attributes': requireModuleAttributes,
+  'prefer-export-from': preferExportFrom,
+  'no-todo-tag': noTodoTag,
+  'no-fixme-tag': noFixmeTag,
+  'custom-error-definition': customErrorDefinition,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,
@@ -103,6 +117,10 @@ export const configs = {
       'conventions/analytics-event-naming': 'error',
       'conventions/no-blanket-eslint-disable': 'warn',
       'conventions/no-empty-file': 'warn',
+      'conventions/no-useless-re-export': 'warn',
+      'conventions/require-module-specifiers': 'warn',
+      'conventions/require-module-attributes': 'warn',
+      'conventions/custom-error-definition': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 

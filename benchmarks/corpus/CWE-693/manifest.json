@@ -1,0 +1,23 @@
+{
+  "cwe": "CWE-693",
+  "name": "Protection Mechanism Failure",
+  "owasp": "A05:2021",
+  "severity": "MEDIUM",
+  "expectedPlugins": [
+    "eslint-plugin-browser-security"
+  ],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "meta-csp-frame-ancestors.js",
+        "description": "Browsers ignore frame-ancestors in a meta CSP"
+      }
+    ],
+    "safe": [
+      {
+        "file": "meta-csp-script-src.js",
+        "description": "script-src is honoured in a meta CSP"
+      }
+    ]
+  }
+}

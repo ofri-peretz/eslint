@@ -16,11 +16,10 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 382302e3d72a
-    head: c9cee050ee31
+    base: e09147ec4a09
+    head: a541710d5def
     reason: >-
-      no-path-resolved-command and the other new node-security rules fire on the
-      corpus. Every finding is a true positive: spawn('kubectl', args) and its
-      siblings resolve a bare program name through PATH (CWE-426). Fixtures
-      labelled safe are safe only for CWE-88, CWE-78 or CWE-248, which are
-      different weaknesses.
+      The per-rule fixtures for modernization/no-global-this, prefer-promise-shorthand and
+      prefer-while are new files. import-next/unambiguous reports the script-style fixture
+      the same way it does every other by-rule fixture (no-instanceof-array, prefer-at); no
+      existing finding moved.

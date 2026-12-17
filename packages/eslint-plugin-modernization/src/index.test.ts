@@ -12,23 +12,26 @@ describe('eslint-plugin-modernization plugin interface', () => {
   it('should export all modernization rules', () => {
     expect(plugin.rules).toBeDefined();
     const ruleKeys = Object.keys(plugin.rules || {});
-    
+
     expect(ruleKeys).toEqual([
       'no-instanceof-array',
       'prefer-at',
       'prefer-event-target',
       'prefer-template-literal',
+      'no-global-this',
+      'prefer-promise-shorthand',
+      'prefer-while',
     ]);
-    expect(ruleKeys.length).toBe(4);
+    expect(ruleKeys.length).toBe(7);
   });
 
   describe('configurations', () => {
     it('should provide recommended configuration', () => {
       expect(configs['recommended']).toBeDefined();
       expect(configs['recommended'].plugins?.['modernization']).toBeDefined();
-      
+
       const recommendedRules = configs['recommended'].rules || {};
-      Object.keys(recommendedRules).forEach(ruleName => {
+      Object.keys(recommendedRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^modernization\//);
       });
     });
@@ -36,12 +39,12 @@ describe('eslint-plugin-modernization plugin interface', () => {
     it('should provide strict configuration', () => {
       expect(configs['strict']).toBeDefined();
       expect(configs['strict'].plugins?.['modernization']).toBeDefined();
-      
+
       const strictRules = configs['strict'].rules || {};
-      Object.keys(strictRules).forEach(ruleName => {
+      Object.keys(strictRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^modernization\//);
       });
-      
+
       expect(Object.keys(strictRules).length).toBe(Object.keys(rules).length);
     });
   });

@@ -1,0 +1,23 @@
+{
+  "cwe": "CWE-074",
+  "name": "Injection (CSS selector)",
+  "owasp": "A03:2021",
+  "severity": "MEDIUM",
+  "expectedPlugins": [
+    "eslint-plugin-browser-security"
+  ],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "query-selector-unescaped-id.js",
+        "description": "An id from the URL goes into a selector without CSS.escape"
+      }
+    ],
+    "safe": [
+      {
+        "file": "query-selector-css-escaped-id.js",
+        "description": "CSS.escape neutralises selector syntax in the id"
+      }
+    ]
+  }
+}

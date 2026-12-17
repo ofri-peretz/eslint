@@ -15,6 +15,11 @@ describe('eslint-plugin-browser-security plugin interface', () => {
     expect(ruleKeys).toEqual([
       'no-innerhtml',
       'no-eval',
+      'no-javascript-url',
+      'require-css-escape',
+      'no-invalid-sri-integrity',
+      'no-ineffective-csp-directive',
+      'no-document-cookie',
       'require-postmessage-origin-check',
       'no-postmessage-wildcard-origin',
       'no-postmessage-innerhtml',
@@ -60,31 +65,31 @@ describe('eslint-plugin-browser-security plugin interface', () => {
       'no-disabled-certificate-validation',
       'no-client-side-auth-logic', // Migrated from secure-coding
     ]);
-    expect(ruleKeys.length).toBe(46);
+    expect(ruleKeys.length).toBe(51);
   });
 
   describe('configurations', () => {
     it('should provide recommended configuration', () => {
       expect(configs.recommended).toBeDefined();
       expect(configs.recommended.plugins?.['browser-security']).toBeDefined();
-      
+
       const recommendedRules = configs.recommended.rules || {};
-      Object.keys(recommendedRules).forEach(ruleName => {
+      Object.keys(recommendedRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^browser-security\//);
       });
-      
+
       expect(recommendedRules['browser-security/no-innerhtml']).toBe('error');
     });
 
     it('should provide strict configuration', () => {
       expect(configs.strict).toBeDefined();
       expect(configs.strict.plugins?.['browser-security']).toBeDefined();
-      
+
       const strictRules = configs.strict.rules || {};
-      Object.keys(strictRules).forEach(ruleName => {
+      Object.keys(strictRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^browser-security\//);
       });
-      
+
       expect(strictRules['browser-security/no-innerhtml']).toBe('error');
       expect(Object.keys(strictRules).length).toBe(Object.keys(rules).length);
     });
