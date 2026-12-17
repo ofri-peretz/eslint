@@ -113,7 +113,7 @@ export const noRedundantPromiseWrap = createRule<RuleOptions, MessageIds>({
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-redundant-promise-wrap.md',
       description:
-        'Disallow returning Promise.resolve or Promise.reject from an async function or a then/catch handler',
+        'Disallow return Promise.resolve/reject in async functions and then/catch',
     },
     messages: {
       redundantWrap: formatLLMMessage({
