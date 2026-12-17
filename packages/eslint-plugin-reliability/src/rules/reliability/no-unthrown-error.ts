@@ -40,9 +40,7 @@ function calleeName(callee: TSESTree.Expression): string | undefined {
 export const noUnthrownError = createRule<RuleOptions, MessageIds>({
   name: 'no-unthrown-error',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-unthrown-error.md',

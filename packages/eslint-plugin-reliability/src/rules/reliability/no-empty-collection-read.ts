@@ -111,9 +111,7 @@ function isIteration(id: TSESTree.Identifier): boolean {
 export const noEmptyCollectionRead = createRule<RuleOptions, MessageIds>({
   name: 'no-empty-collection-read',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-empty-collection-read.md',

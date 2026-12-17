@@ -24,10 +24,7 @@ type RuleOptions = [];
 export const noEmptyNamedBlocks = createRule<RuleOptions, MessageIds>({
   name: 'no-empty-named-blocks',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-empty-named-blocks',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-empty-named-blocks' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-empty-named-blocks.md',

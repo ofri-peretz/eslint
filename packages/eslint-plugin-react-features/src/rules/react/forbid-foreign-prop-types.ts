@@ -51,9 +51,7 @@ function isInsidePropTypesDeclaration(node: TSESTree.Node): boolean {
 export const forbidForeignPropTypes = createRule<Options, MessageIds>({
   name: 'forbid-foreign-prop-types',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/forbid-foreign-prop-types.md',

@@ -40,10 +40,7 @@ function configuredAsScript(languageOptions: object): boolean {
 export const unambiguous = createRule<RuleOptions, MessageIds>({
   name: 'unambiguous',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/unambiguous',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/unambiguous' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/unambiguous.md',
