@@ -59,6 +59,8 @@ const FN = {
     '};',
   ],
   AsyncArrowExpr: (_b, c) => [`export const f = async () => ${c};`],
+  ThenFn: (b) => ['load().then(function () {', ...indent(b), '});'],
+  ThenArrowExpr: (_b, c) => [`load().then(() => ${c});`],
   SyncFn: (b) => ['export function f() {', ...indent(b), '}'],
   SyncArrowExpr: (_b, c) => [`export const f = () => ${c};`],
   AsyncGen: (b) => ['export async function* f() {', ...indent(b), '}'],
@@ -66,8 +68,8 @@ const FN = {
 
 module.exports = {
   rule: 'no-redundant-promise-wrap',
-  // 5 block-bodied functions x 6 positions + 2 expression-bodied arrows, x 4 methods x 2 spellings.
-  domain: (5 * 6 + 2) * 4 * 2,
+  // 6 block-bodied functions x 6 positions + 3 expression-bodied arrows, x 4 methods x 2 spellings.
+  domain: (6 * 6 + 3) * 4 * 2,
   traces: 2500,
   key: keyOf('fn', 'method', 'spelling', 'position'),
   code: (s) => {

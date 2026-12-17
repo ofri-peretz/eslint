@@ -16,11 +16,13 @@ const body = (layout, a, b) =>
     IfElse: [`if (c) ${a}; else ${b};`],
     GuardReturn: [`if (c) { ${a}; return; }`, `${b};`],
     ThrowBetween: [`${a};`, "throw new Error('z');", `${b};`],
+    LoopFirst: [`while (c) ${a};`, `${b};`],
+    TryFinally: [`try { ${a}; } finally { ${b}; }`],
   })[layout];
 
 module.exports = {
   rule: 'no-double-promise-settle',
-  domain: 2 * 3 * 6 * 3,
+  domain: 2 * 3 * 8 * 3,
   traces: 6000,
   key: keyOf('first', 'second', 'layout', 'executor'),
   code: (s) => {
