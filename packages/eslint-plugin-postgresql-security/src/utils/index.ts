@@ -7,7 +7,8 @@
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import { AST_NODE_TYPES, staticString } from '@interlace/eslint-devkit';
 import { PG_PROTOCOLS } from '../constants';
-import { envOf, loadModule, resolveRelative } from './cross-file';
+import * as fs from 'node:fs';
+import { envOf, parseModule, resolveRelative } from './cross-file';
 
 /**
  * Packages that give a file a PostgreSQL client.
@@ -34,6 +35,27 @@ export const PG_MODULES: readonly string[] = [
 ];
 
 const PG_MODULE_SET: ReadonlySet<string> = new Set(PG_MODULES);
+
+/**
+ * Can this source text hold PostgreSQL evidence at all?
+ *
+ * Every arm of the gate needs a PostgreSQL package name in a specifier, or a
+ * `postgres://` DSN, so a file whose text contains none of them is closed
+ * without walking its tree. Measured under oxlint on 3.3k files, the
+ * full-tree walk this skips was 8 s of the plugin's 12 s.
+ *
+ * ponytail: substring test, so `'\u0070g'` (an escaped specifier) slips past;
+ * no real code spells a driver that way.
+ */
+function mayMentionPostgres(text: string): boolean {
+  return PG_MODULES.some((name) => text.includes(name));
+}
+
+/** Can this text re-export from another module? A superset test, never a miss. */
+const MAY_REEXPORT = /\bexport\b[^;]*?\bfrom\b/;
+
+/** Can this text load a relative or absolute path? */
+const MAY_LOAD_PATH = /['"`][./]/;
 
 /**
  * Whether an import specifier is a PostgreSQL client.
@@ -88,7 +110,6 @@ function isImportEqualsLoad(node: TSESTree.Node): boolean {
     isPgSpecifier(node.moduleReference.expression.value)
   );
 }
-
 
 /** `require('pg')` — the CommonJS half of the same evidence. */
 /**
@@ -341,38 +362,95 @@ function specifiersIn(ast: TSESTree.Program): string[] {
 /** How many relative hops a barrel chain is followed for evidence. */
 const MAX_MODULE_HOPS = 3;
 
+/** What the gate needs from a module one or more hops away. */
+interface ModuleSummary {
+  readonly mtimeMs: number;
+  /** It imports a PostgreSQL driver itself (a DSN does not count there). */
+  readonly usesPostgres: boolean;
+  readonly reexports: readonly string[];
+}
+
+/**
+ * Module summaries by absolute path, invalidated by modification time.
+ *
+ * Every linted file asks about its neighbours, and the same neighbours are
+ * asked about thousands of times. Caching only parsed ASTs (bounded, in
+ * `cross-file`) re-read and re-parsed them once evicted: 12 s of `readFile`
+ * on 3.3k files. A summary is a boolean and a few strings, so it is kept for
+ * every module, and a module whose text can hold no evidence and no re-export
+ * is never parsed at all.
+ *
+ * ponytail: unbounded, ~100 bytes a module (about 10 MB at the 106k-file
+ * corpus); add an LRU if a run ever holds millions of modules.
+ */
+const summaries = new Map<string, ModuleSummary>();
+
+function summarize(file: string, parser: unknown): ModuleSummary | null {
+  let mtimeMs: number;
+  let text: string;
+  try {
+    // `resolveRelative` found a file; it can still vanish or be unreadable.
+    ({ mtimeMs } = fs.statSync(file));
+    const cached = summaries.get(file);
+    if (cached !== undefined && cached.mtimeMs === mtimeMs) return cached;
+    text = fs.readFileSync(file, 'utf8');
+  } catch {
+    return null;
+  }
+  // A JSON module imports nothing and re-exports nothing.
+  const mentions = !file.endsWith('.json') && mayMentionPostgres(text);
+  const module =
+    mentions || (!file.endsWith('.json') && MAY_REEXPORT.test(text))
+      ? parseModule(text, file, parser)
+      : null;
+  const summary: ModuleSummary = {
+    mtimeMs,
+    usesPostgres:
+      module !== null && mentions && computeUsesPostgres(module.ast, false),
+    reexports: module === null ? [] : reexportSpecifiersIn(module.ast),
+  };
+  summaries.set(file, summary);
+  return summary;
+}
+
 /**
  * Does a RELATIVE import of this file lead, within a few hops, to a module that
  * itself imports a PostgreSQL driver?
  *
  * Only an import of a driver counts there — not a DSN string — so the evidence
  * one hop away is the same kind the cross-plugin gate contract accepts locally.
+ *
+ * The linted file's own imports are all candidates. Past the first hop only
+ * RE-EXPORTS are followed: a barrel that re-exports the pool hands it on, but a
+ * module that merely imports something which somewhere imports `pg` does not.
+ * Following every import made the gate a reachability search over the
+ * dependency graph — in a TypeORM app whose DataSource module imports a hundred
+ * entities, one of which reaches `pg`, every repository file "used PostgreSQL"
+ * and `repo.query('SELECT * …')` was reported.
  */
 function relativeModuleUsesPostgres(
-  ast: TSESTree.Program,
+  specifiers: readonly string[],
   file: string,
   parser: unknown,
   hops: number,
   visited: Set<string>,
 ): boolean {
   if (hops > MAX_MODULE_HOPS) return false;
-  // The linted file's own imports are all candidates. Past the first hop only
-  // RE-EXPORTS are followed: a barrel that re-exports the pool hands it on,
-  // but a module that merely imports something which somewhere imports `pg`
-  // does not. Following every import made the gate a reachability search over
-  // the dependency graph — in a TypeORM app whose DataSource module imports a
-  // hundred entities, one of which reaches `pg`, every repository file
-  // "used PostgreSQL" and `repo.query('SELECT * …')` was reported.
-  const specifiers = hops === 1 ? specifiersIn(ast) : reexportSpecifiersIn(ast);
   for (const specifier of specifiers) {
     const target = resolveRelative(file, specifier);
     if (target === null || visited.has(target)) continue;
     visited.add(target);
-    const module = loadModule(target, parser);
-    if (module === null) continue;
+    const summary = summarize(target, parser);
+    if (summary === null) continue;
     if (
-      computeUsesPostgres(module.ast, false) ||
-      relativeModuleUsesPostgres(module.ast, target, parser, hops + 1, visited)
+      summary.usesPostgres ||
+      relativeModuleUsesPostgres(
+        summary.reexports,
+        target,
+        parser,
+        hops + 1,
+        visited,
+      )
     ) {
       return true;
     }
@@ -409,8 +487,8 @@ const OTHER_SQL_CLIENTS: ReadonlySet<string> = new Set([
  * to own a `pg.Pool` is not a pg client released twice. Such a file opens the
  * gate only on its own PostgreSQL evidence.
  */
-function importsOtherSqlClient(ast: TSESTree.Program): boolean {
-  return specifiersIn(ast).some((specifier) => {
+function importsOtherSqlClient(specifiers: readonly string[]): boolean {
+  return specifiers.some((specifier) => {
     if (specifier.startsWith('.') || specifier.startsWith('/')) return false;
     const parts = specifier.split('/');
     const root = specifier.startsWith('@')
@@ -425,6 +503,7 @@ interface GateContext {
   readonly languageOptions?: { readonly parser?: unknown };
   readonly sourceCode: {
     readonly ast: TSESTree.Program;
+    getText(): string;
     getScope(node: TSESTree.Node): TSESLint.Scope.Scope;
   };
 }
@@ -444,13 +523,24 @@ interface GateContext {
  */
 export function usesPostgres(context: GateContext): boolean {
   const { ast } = context.sourceCode;
-  if (fileUsesPostgres(ast)) return true;
+  const text = context.sourceCode.getText();
+  if (mayMentionPostgres(text) && fileUsesPostgres(ast)) return true;
   const cached = relativeCache.get(ast);
   if (cached !== undefined) return cached;
-  const env = envOf(context);
-  const result =
-    !importsOtherSqlClient(ast) &&
-    relativeModuleUsesPostgres(ast, env.file, env.parser, 1, new Set());
+  let result = false;
+  if (MAY_LOAD_PATH.test(text)) {
+    const env = envOf(context);
+    const specifiers = specifiersIn(ast);
+    result =
+      !importsOtherSqlClient(specifiers) &&
+      relativeModuleUsesPostgres(
+        specifiers,
+        env.file,
+        env.parser,
+        1,
+        new Set(),
+      );
+  }
   relativeCache.set(ast, result);
   return result;
 }
