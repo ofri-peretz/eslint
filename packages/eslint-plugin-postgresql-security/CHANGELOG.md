@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-postgresql-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.11
+
+### Patch Changes
+
+- **🐛 Fix** — The PostgreSQL gate checks a file's text before walking or parsing it, and keeps a small summary of each relatively-imported module instead of re-parsing it. Under oxlint on 3.3k files the plugin's cost drops from 12 s to 5 s; findings are unchanged.
+
 ## 3.0.10
 
 ### Patch Changes
