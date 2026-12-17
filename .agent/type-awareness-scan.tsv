@@ -445,6 +445,9 @@ reliability	no-label-in-switch	unaware
 reliability	no-then-property	unaware	
 secure-coding	no-pii-in-logs	unaware	backfilled docs 2026-05-10
 modernization	prefer-template-literal	unaware	
+modernization	no-global-this	unaware	
+modernization	prefer-promise-shorthand	unaware	
+modernization	prefer-while	unaware	
 modularity	no-mutable-exports	unaware	
 sequelize-security	no-mass-assignment	unaware	
 sequelize-security	no-hardcoded-credentials	unaware	
@@ -494,6 +497,11 @@ node-security	no-insecure-http-parser	unaware
 node-security	no-unbounded-decompression	unaware	
 node-security	require-aead-tag-verification	unaware	
 browser-security	no-incomplete-url-sanitization	unaware	
+browser-security	require-css-escape	unaware	
+browser-security	no-javascript-url	unaware	
+browser-security	no-invalid-sri-integrity	unaware	
+browser-security	no-ineffective-csp-directive	unaware	
+browser-security	no-document-cookie	unaware	
 node-security	no-dynamic-algorithm-selection	unaware	
 node-security	no-shell-injection	unaware	
 node-security	no-modulo-biased-random	unaware	
@@ -558,6 +566,13 @@ maintainability	no-redundant-jump	unaware
 maintainability	no-negated-comparison	unaware	
 conventions	no-blanket-eslint-disable	unaware	
 conventions	no-empty-file	unaware	
+conventions	custom-error-definition	unaware	
+conventions	no-fixme-tag	unaware	
+conventions	no-todo-tag	unaware	
+conventions	no-useless-re-export	unaware	
+conventions	prefer-export-from	unaware	
+conventions	require-module-attributes	unaware	
+conventions	require-module-specifiers	unaware	
 reliability	no-write-only-collection	unaware	
 reliability	no-empty-collection-read	unaware	
 reliability	no-mismatched-loop-counter	unaware	
@@ -579,6 +594,14 @@ reliability	no-void-result-use	unaware
 reliability	no-extra-arguments	unaware	
 reliability	no-impossible-char-comparison	unaware	
 reliability	no-double-promise-settle	unaware	
+reliability	no-accidental-bitwise-operator	unaware	
+reliability	no-array-push-result	unaware	
+reliability	no-async-finally-callback	unaware	
+reliability	require-join-separator	unaware	
+reliability	no-confusing-array-splice	unaware	
+reliability	no-confusing-array-with	unaware	
+reliability	no-combinable-comparison	unaware	
+reliability	require-to-fixed-digits	unaware	
 node-security	no-hardcoded-tmp-path	unaware	
 node-security	no-legacy-tls-version	unaware	
 node-security	no-path-resolved-command	unaware	

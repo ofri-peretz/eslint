@@ -32,15 +32,17 @@ const MAP: Record<string, string> = {
   'unicorn/no-barrel-files': 'covered:import-next/no-barrel-file',
   'unicorn/prefer-module': 'partial:import-next/no-commonjs',
   'unicorn/no-magic-array-flat-depth': 'partial:conventions/no-magic-numbers',
-  'unicorn/no-document-cookie':
-    'partial:browser-security/no-sensitive-cookie-js',
-  'unicorn/no-javascript-url': 'partial:react-features/jsx-no-script-url',
+  'unicorn/no-document-cookie': 'covered:browser-security/no-document-cookie',
+  'unicorn/no-javascript-url': 'covered:browser-security/no-javascript-url',
   'unicorn/no-unsafe-dom-html': 'covered:browser-security/no-innerhtml',
   'unicorn/require-post-message-target-origin':
     'covered:browser-security/no-postmessage-wildcard-origin',
   'unicorn/prefer-https': 'covered:browser-security/no-http-urls',
   'unicorn/no-ineffective-csp-directives':
-    'partial:express-security/no-unsafe-csp-directives',
+    'covered:browser-security/no-ineffective-csp-directive',
+  'unicorn/no-invalid-integrity':
+    'covered:browser-security/no-invalid-sri-integrity',
+  'unicorn/require-css-escape': 'covered:browser-security/require-css-escape',
   'unicorn/no-new-buffer': 'covered:node-security/no-deprecated-buffer',
   'unicorn/no-unsafe-sqlite-interpolation':
     'covered:sqlite-security/no-unsafe-query',
@@ -100,8 +102,12 @@ const MAP: Record<string, string> = {
     'partial:maintainability/nested-complexity-hotspots',
   'sonarjs/nested-control-flow':
     'partial:maintainability/nested-complexity-hotspots',
-  'sonarjs/todo-tag': 'partial:conventions/expiring-todo-comments',
-  'sonarjs/fixme-tag': 'partial:conventions/expiring-todo-comments',
+  'sonarjs/todo-tag': 'covered:conventions/no-todo-tag',
+  'sonarjs/fixme-tag': 'covered:conventions/no-fixme-tag',
+  'sonarjs/prefer-while': 'covered:modernization/prefer-while',
+  'sonarjs/prefer-promise-shorthand':
+    'covered:modernization/prefer-promise-shorthand',
+  'sonarjs/no-global-this': 'partial:modernization/no-global-this',
   'sonarjs/no-hardcoded-passwords':
     'covered:secure-coding/no-hardcoded-credentials',
   'sonarjs/no-hardcoded-secrets':
@@ -222,6 +228,14 @@ const MAP: Record<string, string> = {
   'unicorn/no-abusive-eslint-disable':
     'covered:conventions/no-blanket-eslint-disable',
   'unicorn/no-empty-file': 'covered:conventions/no-empty-file',
+  'unicorn/no-useless-re-export': 'covered:conventions/no-useless-re-export',
+  'unicorn/require-module-specifiers':
+    'covered:conventions/require-module-specifiers',
+  'unicorn/require-module-attributes':
+    'partial:conventions/require-module-attributes',
+  'unicorn/prefer-export-from': 'partial:conventions/prefer-export-from',
+  'unicorn/custom-error-definition':
+    'partial:conventions/custom-error-definition',
   'sonarjs/no-try-promise': 'partial:reliability/no-unhandled-promise',
   'sonarjs/null-dereference': 'partial:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':
@@ -310,6 +324,21 @@ const MAP: Record<string, string> = {
     'covered:reliability/no-impossible-char-comparison',
   'unicorn/no-multiple-promise-resolver-calls':
     'covered:reliability/no-double-promise-settle',
+  'unicorn/no-accidental-bitwise-operator':
+    'covered:reliability/no-accidental-bitwise-operator',
+  'unicorn/no-return-array-push': 'covered:reliability/no-array-push-result',
+  'unicorn/no-async-promise-finally':
+    'covered:reliability/no-async-finally-callback',
+  'unicorn/require-array-join-separator':
+    'covered:reliability/require-join-separator',
+  'unicorn/no-confusing-array-splice':
+    'covered:reliability/no-confusing-array-splice',
+  'unicorn/no-confusing-array-with':
+    'covered:reliability/no-confusing-array-with',
+  'unicorn/no-double-comparison':
+    'covered:reliability/no-combinable-comparison',
+  'unicorn/require-number-to-fixed-digits-argument':
+    'covered:reliability/require-to-fixed-digits',
   // Triage for ranks 21–40 (2026-12-13): out of scope for a quality plugin.
   'unicorn/class-reference-in-static-methods':
     'style:preference between this and the class name',
@@ -465,7 +494,17 @@ const BASELINE = path.join(
   ROOT,
   'docs/intents/quality-rule-gap/parity-baseline.json',
 );
-const IN_SCOPE = new Set<Status>(['covered', 'partial', 'missing']);
+// Every bucket is in scope: style, framework, types and core rules are ours to
+// build too; a skip is listed per rule with its reason, not by bucket.
+const IN_SCOPE = new Set<Status>([
+  'covered',
+  'partial',
+  'missing',
+  'core',
+  'style',
+  'types',
+  'framework',
+]);
 type Baseline = {
   pins: Record<string, [string, string]>;
   rules: Record<string, import('./quality-parity.mts').Parity>;
@@ -483,7 +522,10 @@ if (process.argv.includes('--parity')) {
   const rows = sets
     .flatMap(([, r]) => r)
     .filter((r) => IN_SCOPE.has(r.status))
-    .map((r) => ({ id: r.id, ours: r.status === 'missing' ? '' : r.ours }));
+    .map((r) => ({
+      id: r.id,
+      ours: r.status === 'covered' || r.status === 'partial' ? r.ours : '',
+    }));
   const rules = await measureParity(rows);
   const { PINS: pins } = await import('./quality-parity.mts');
   if (process.argv.includes('--check')) {
@@ -524,7 +566,7 @@ for (const [label, rows] of sets) {
   const c = Object.fromEntries(
     STATUSES.map((s) => [s, rows.filter((r) => r.status === s).length]),
   ) as Record<Status, number>;
-  const inScope = c.covered + c.partial + c.missing;
+  const inScope = rows.length;
   const own = rows
     .map((r) => parity[r.id])
     .filter(Boolean)
@@ -540,7 +582,7 @@ if (process.argv.includes('--summary')) {
   const body = [
     '# Quality rule gap — unicorn and sonarjs mapped to ours',
     '',
-    `Generated by \`npx tsx scripts/quality-rule-gap.mts\` from the installed competitor plugins and \`apps/docs/src/data/rules-manifest.json\`. Do not edit by hand: change \`MAP\` in the script and re-run. Deprecated competitor rules are left out. "In scope" is covered + partial + missing. The ranked list of what to build is in [intent.md](./intent.md).`,
+    `Generated by \`npx tsx scripts/quality-rule-gap.mts\` from the installed competitor plugins and \`apps/docs/src/data/rules-manifest.json\`. Do not edit by hand: change \`MAP\` in the script and re-run. Deprecated competitor rules are left out. Every bucket is in scope: covered, partial, missing, core, style, types and framework; only deprecated rules are left out. The ranked list of what to build is in [intent.md](./intent.md).`,
     '',
     ...summary,
     '',

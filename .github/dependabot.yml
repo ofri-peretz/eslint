@@ -72,6 +72,11 @@ updates:
       # Lift this when typescript-eslint ships a TS7-capable release.
       - dependency-name: "typescript"
         update-types: ["version-update:semver-major"]
+      # fumadocs-mdx 16 ships no `fumadocs-mdx` bin, and apps/docs runs it as its
+      # postinstall, so every Build shard on #2173 and #2179 died at `fumadocs-mdx:
+      # not found`. Lift this when apps/docs moves to the v16 setup.
+      - dependency-name: "fumadocs-mdx"
+        update-types: ["version-update:semver-major"]
 
   # Maintain GitHub Actions
   - package-ecosystem: "github-actions"

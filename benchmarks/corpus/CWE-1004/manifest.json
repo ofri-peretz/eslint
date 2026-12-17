@@ -1,0 +1,23 @@
+{
+  "cwe": "CWE-1004",
+  "name": "Sensitive Cookie Without HttpOnly Flag",
+  "owasp": "A05:2021",
+  "severity": "MEDIUM",
+  "expectedPlugins": [
+    "eslint-plugin-browser-security"
+  ],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "document-cookie-write.js",
+        "description": "A session token written through document.cookie cannot carry HttpOnly"
+      }
+    ],
+    "safe": [
+      {
+        "file": "read-server-flag.js",
+        "description": "No script-written cookie"
+      }
+    ]
+  }
+}

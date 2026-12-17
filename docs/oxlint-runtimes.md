@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **687 of 719**
-rules (95.5%) run on both engines. The 32 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **708 of 750**
+rules (94.4%) run on both engines. The 42 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -28,9 +28,9 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | Plugin              | Rules on oxlint | Rules % | Cases passing | Cases % |
 | :------------------ | --------------: | ------: | ------------: | ------: |
 | anthropic-security  |           3 / 3 |    100% |     105 / 105 |    100% |
-| browser-security    |         46 / 46 |    100% |   3560 / 3560 |    100% |
+| browser-security    |         51 / 51 |    100% |   3678 / 3678 |    100% |
 | cli-floor           |           4 / 4 |    100% |     182 / 182 |    100% |
-| conventions         |         15 / 22 |   68.1% |     581 / 585 |   99.3% |
+| conventions         |         15 / 29 |   51.7% |     581 / 585 |   99.3% |
 | drizzle-security    |           4 / 4 |    100% |       86 / 86 |    100% |
 | express-security    |         28 / 30 |   93.3% |   1582 / 1582 |    100% |
 | gemini-security     |           3 / 3 |    100% |       72 / 72 |    100% |
@@ -41,7 +41,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | lambda-security     |         14 / 14 |    100% |     525 / 525 |    100% |
 | maintainability     |         40 / 40 |    100% |   1762 / 1762 |    100% |
 | mcp-sdk-security    |         11 / 16 |   68.7% |   1046 / 1052 |   99.4% |
-| modernization       |           4 / 4 |    100% |     187 / 187 |    100% |
+| modernization       |           4 / 7 |   57.1% |     187 / 187 |    100% |
 | modularity          |           4 / 6 |   66.6% |     193 / 209 |   92.3% |
 | mongodb-security    |         16 / 16 |    100% |     796 / 796 |    100% |
 | mysql-security      |           3 / 3 |    100% |       68 / 68 |    100% |
@@ -53,14 +53,14 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | prisma-security     |           4 / 4 |    100% |       71 / 71 |    100% |
 | react-a11y          |         37 / 40 |   92.5% |   1238 / 1238 |    100% |
 | react-features      |       132 / 136 |     97% |   4908 / 4908 |    100% |
-| reliability         |         84 / 84 |    100% |   3386 / 3386 |    100% |
+| reliability         |       100 / 100 |    100% |   3638 / 3638 |    100% |
 | secure-coding       |         35 / 36 |   97.2% |   5995 / 5995 |    100% |
 | sequelize-security  |           4 / 4 |    100% |       70 / 70 |    100% |
 | sqlite-security     |           1 / 1 |    100% |       30 / 30 |    100% |
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       687 / 719 |   95.5% | 39829 / 39923 |   99.7% |
+| **all**             |       708 / 750 |   94.4% | 40199 / 40293 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,16 +70,23 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |    15 |
+| No RuleTester cases to measure        | `unmeasured`      |    25 |
 
 | Rule                                             | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :----------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `conventions/custom-error-definition`            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/enforced-rule-in-prose`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/filename-case`                      | `harness`         | A RegExp option (`/^My/`) reaches oxlint's tester serialized, so `instanceof RegExp` fails; the rule works, the test translation loses the option. 1 of 37 cases fail.                                                             |
 | `conventions/guidance-budget`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-blanket-eslint-disable`          | `unsupported-api` | Reports at column -1 on purpose, so the blanket directive cannot suppress its own report; oxlint rejects an out-of-range column. 3 of 9 cases fail.                                                                                |
 | `conventions/no-duplicated-guidance`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-fixme-tag`                       | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-todo-tag`                        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-useless-re-export`               | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/prefer-export-from`                 | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/procedure-in-memory`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/require-module-attributes`          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/require-module-specifiers`          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/subagent-declares-model`            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `express-security/no-x-powered-by-header`        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `express-security/require-upload-size-limit`     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
@@ -92,6 +99,9 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `mcp-sdk-security/no-ssrf-in-tool`               | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 60 cases fail.                |
 | `mcp-sdk-security/no-tool-description-injection` | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 2 of 96 cases fail.                |
 | `mcp-sdk-security/no-unvalidated-tool-args`      | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 55 cases fail.                |
+| `modernization/no-global-this`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-promise-shorthand`         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-while`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modularity/ddd-anemic-domain-model`             | `harness`         | The suite sets `defaultFilenames` to a domain path the rule requires; the dual tester ignores it and lints `file.ts`. 15 of 56 cases fail.                                                                                         |
 | `modularity/enforce-naming`                      | `harness`         | A RegExp option (`/^My/`) reaches oxlint's tester serialized, so `instanceof RegExp` fails; the rule works, the test translation loses the option. 1 of 27 cases fail.                                                             |
 | `nestjs-security/no-missing-validation-pipe`     | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (undecoratedDto resolves the @Body() DTO and its decorators' origin when parserOptions.project is set; syntax-only behaviour is unchanged without it). |

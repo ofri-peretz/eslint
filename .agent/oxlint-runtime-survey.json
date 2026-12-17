@@ -53,6 +53,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-browser-security/no-document-cookie": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-browser-security/no-dynamic-service-worker-url": {
       "cases": 54,
       "failed": 0,
@@ -78,6 +83,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-browser-security/no-ineffective-csp-directive": {
+      "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-browser-security/no-innerhtml": {
       "cases": 215,
       "failed": 0,
@@ -90,6 +100,16 @@
     },
     "eslint-plugin-browser-security/no-insecure-websocket": {
       "cases": 36,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-browser-security/no-invalid-sri-integrity": {
+      "cases": 28,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-browser-security/no-javascript-url": {
+      "cases": 31,
       "failed": 0,
       "examples": []
     },
@@ -220,6 +240,11 @@
     },
     "eslint-plugin-browser-security/require-csp-headers": {
       "cases": 141,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-browser-security/require-css-escape": {
+      "cases": 23,
       "failed": 0,
       "examples": []
     },
@@ -2798,6 +2823,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-accidental-bitwise-operator": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-all-identical-branches": {
       "cases": 15,
       "failed": 0,
@@ -2805,6 +2835,16 @@
     },
     "eslint-plugin-reliability/no-always-zero-arithmetic": {
       "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-array-push-result": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-async-finally-callback": {
+      "cases": 13,
       "failed": 0,
       "examples": []
     },
@@ -2823,8 +2863,23 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-combinable-comparison": {
+      "cases": 19,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-combined-case-values": {
       "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-confusing-array-splice": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-confusing-array-with": {
+      "cases": 19,
       "failed": 0,
       "examples": []
     },
@@ -2998,6 +3053,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-accidental-bitwise-operator": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-all-identical-branches": {
       "cases": 15,
       "failed": 0,
@@ -3005,6 +3065,16 @@
     },
     "eslint-plugin-reliability/reliability/no-always-zero-arithmetic": {
       "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-array-push-result": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-async-finally-callback": {
+      "cases": 13,
       "failed": 0,
       "examples": []
     },
@@ -3023,8 +3093,23 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-combinable-comparison": {
+      "cases": 19,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-combined-case-values": {
       "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-confusing-array-splice": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-confusing-array-with": {
+      "cases": 19,
       "failed": 0,
       "examples": []
     },
@@ -3183,13 +3268,33 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/require-join-separator": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/require-network-timeout": {
       "cases": 42,
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/require-to-fixed-digits": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/require-join-separator": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/require-network-timeout": {
       "cases": 42,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/require-to-fixed-digits": {
+      "cases": 8,
       "failed": 0,
       "examples": []
     },
