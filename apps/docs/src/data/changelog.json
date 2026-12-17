@@ -1,9 +1,69 @@
 {
-  "releaseCount": 1822,
+  "releaseCount": 1826,
   "packageCount": 68,
-  "entryCount": 3790,
+  "entryCount": 3794,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.1.0",
+      "date": "2026-12-17T00:21:01Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.1.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.5.0",
+      "date": "2026-12-17T00:19:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.5.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
+      "version": "4.1.0",
+      "date": "2026-12-17T00:19:07Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add ten rules from the quality gap:",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.5.0",
+      "date": "2026-12-17T00:16:36Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add ten rules from the quality gap:",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
