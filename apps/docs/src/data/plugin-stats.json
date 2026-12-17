@@ -197,7 +197,7 @@
       "rules": 63,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.11.0",
+      "version": "5.12.0",
       "published": true
     },
     {
@@ -213,7 +213,7 @@
       "rules": 20,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
-      "version": "4.3.1",
+      "version": "4.4.0",
       "published": true
     },
     {
