@@ -27,6 +27,9 @@
  *   can have changed;
  * - `x !== x`, `x != x`, `x === x` and `x == x` on a plain identifier, the
  *   NaN test (and its negation);
+ * - `v - v` on a plain identifier when it is compared with `0` (`v - v !== 0`):
+ *   the Infinity/NaN test, `v - v` is `NaN` for both. Any other `v - v`,
+ *   and a member operand (`a.b - a.b`), is still reported;
  * - operands containing a call, `new`, `++`/`--`, an assignment, `await` or
  *   `yield`: two evaluations can differ (`Math.random() === Math.random()`).
  */
@@ -97,6 +100,28 @@ function isPure(node: TSESTree.Node): boolean {
     }
   }
   return true;
+}
+
+/**
+ * `v - v !== 0` (also `===`, `!=`, `==`, either side): true only when `v` is
+ * NaN or +/-Infinity. Neither eslint core's `no-self-compare` (comparisons
+ * only) nor sonarjs `no-identical-expressions` (which reports `-` and has no
+ * exemption for it) covers this, so the scope is kept to the idiom itself: a
+ * plain identifier, subtracted from itself, compared with the literal `0`.
+ */
+function isNonFiniteTest(node: TSESTree.BinaryExpression): boolean {
+  if (node.operator !== '-' || node.left.type !== AST_NODE_TYPES.Identifier) {
+    return false;
+  }
+  const parent = node.parent;
+  if (
+    parent?.type !== AST_NODE_TYPES.BinaryExpression ||
+    !EQUALITY.has(parent.operator)
+  ) {
+    return false;
+  }
+  const other = parent.left === node ? parent.right : parent.left;
+  return other.type === AST_NODE_TYPES.Literal && other.value === 0;
 }
 
 export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
@@ -170,6 +195,7 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
         ) {
           return; // `x !== x` / `x === x`: the NaN idiom
         }
+        if (isNonFiniteTest(node)) return;
         const text = key(node.left);
         if (text !== key(node.right) || !isPure(node.left)) return;
         context.report({

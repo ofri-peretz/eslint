@@ -54,6 +54,19 @@ import { noDoublePromiseSettle } from './rules/reliability/no-double-promise-set
 import { noAccidentalBitwiseOperator } from './rules/reliability/no-accidental-bitwise-operator';
 import { noArrayPushResult } from './rules/reliability/no-array-push-result';
 import { noAsyncFinallyCallback } from './rules/reliability/no-async-finally-callback';
+import { requireThenReturn } from './rules/reliability/require-then-return';
+import { noNestedThen } from './rules/reliability/no-nested-then';
+import { noCallbackInPromise } from './rules/reliability/no-callback-in-promise';
+import { noPromiseInCallback } from './rules/reliability/no-promise-in-callback';
+import { noFinallyCallbackReturn } from './rules/reliability/no-finally-callback-return';
+import { preferAwaitToCallbacks } from './rules/reliability/prefer-await-to-callbacks';
+import { preferAwaitToThen } from './rules/reliability/prefer-await-to-then';
+import { noNewPromise } from './rules/reliability/no-new-promise';
+import { noNewPromiseStatic } from './rules/reliability/no-new-promise-static';
+import { promiseExecutorParamNames } from './rules/reliability/promise-executor-param-names';
+import { noNonstandardPromiseMethod } from './rules/reliability/no-nonstandard-promise-method';
+import { validPromiseMethodArgs } from './rules/reliability/valid-promise-method-args';
+import { preferCatch } from './rules/reliability/prefer-catch';
 import { requireJoinSeparator } from './rules/reliability/require-join-separator';
 import { noConfusingArraySplice } from './rules/reliability/no-confusing-array-splice';
 import { noConfusingArrayWith } from './rules/reliability/no-confusing-array-with';
@@ -106,6 +119,19 @@ export const rules = {
   'no-accidental-bitwise-operator': noAccidentalBitwiseOperator,
   'no-array-push-result': noArrayPushResult,
   'no-async-finally-callback': noAsyncFinallyCallback,
+  'require-then-return': requireThenReturn,
+  'no-nested-then': noNestedThen,
+  'no-callback-in-promise': noCallbackInPromise,
+  'no-promise-in-callback': noPromiseInCallback,
+  'no-finally-callback-return': noFinallyCallbackReturn,
+  'prefer-await-to-callbacks': preferAwaitToCallbacks,
+  'prefer-await-to-then': preferAwaitToThen,
+  'no-new-promise': noNewPromise,
+  'no-new-promise-static': noNewPromiseStatic,
+  'promise-executor-param-names': promiseExecutorParamNames,
+  'no-nonstandard-promise-method': noNonstandardPromiseMethod,
+  'valid-promise-method-args': validPromiseMethodArgs,
+  'prefer-catch': preferCatch,
   'require-join-separator': requireJoinSeparator,
   'no-confusing-array-splice': noConfusingArraySplice,
   'no-confusing-array-with': noConfusingArrayWith,
@@ -159,6 +185,19 @@ export const rules = {
   'reliability/no-accidental-bitwise-operator': noAccidentalBitwiseOperator,
   'reliability/no-array-push-result': noArrayPushResult,
   'reliability/no-async-finally-callback': noAsyncFinallyCallback,
+  'reliability/require-then-return': requireThenReturn,
+  'reliability/no-nested-then': noNestedThen,
+  'reliability/no-callback-in-promise': noCallbackInPromise,
+  'reliability/no-promise-in-callback': noPromiseInCallback,
+  'reliability/no-finally-callback-return': noFinallyCallbackReturn,
+  'reliability/prefer-await-to-callbacks': preferAwaitToCallbacks,
+  'reliability/prefer-await-to-then': preferAwaitToThen,
+  'reliability/no-new-promise': noNewPromise,
+  'reliability/no-new-promise-static': noNewPromiseStatic,
+  'reliability/promise-executor-param-names': promiseExecutorParamNames,
+  'reliability/no-nonstandard-promise-method': noNonstandardPromiseMethod,
+  'reliability/valid-promise-method-args': validPromiseMethodArgs,
+  'reliability/prefer-catch': preferCatch,
   'reliability/require-join-separator': requireJoinSeparator,
   'reliability/no-confusing-array-splice': noConfusingArraySplice,
   'reliability/no-confusing-array-with': noConfusingArrayWith,
@@ -180,7 +219,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.10.0',
+    version: '5.10.1',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -228,6 +267,14 @@ export const configs = {
       'reliability/no-accidental-bitwise-operator': 'warn',
       'reliability/no-array-push-result': 'warn',
       'reliability/no-async-finally-callback': 'warn',
+      'reliability/require-then-return': 'warn',
+      'reliability/no-nested-then': 'warn',
+      'reliability/no-callback-in-promise': 'warn',
+      'reliability/no-promise-in-callback': 'warn',
+      'reliability/no-finally-callback-return': 'warn',
+      'reliability/no-new-promise-static': 'error',
+      'reliability/promise-executor-param-names': 'warn',
+      'reliability/valid-promise-method-args': 'warn',
       'reliability/require-join-separator': 'warn',
       'reliability/no-confusing-array-splice': 'warn',
       'reliability/no-confusing-array-with': 'warn',

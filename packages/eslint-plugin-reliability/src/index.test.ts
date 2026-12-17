@@ -105,6 +105,32 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-array-push-result');
     expect(ruleKeys).toContain('no-async-finally-callback');
     expect(ruleKeys).toContain('reliability/no-async-finally-callback');
+    expect(ruleKeys).toContain('require-then-return');
+    expect(ruleKeys).toContain('reliability/require-then-return');
+    expect(ruleKeys).toContain('no-nested-then');
+    expect(ruleKeys).toContain('reliability/no-nested-then');
+    expect(ruleKeys).toContain('no-callback-in-promise');
+    expect(ruleKeys).toContain('reliability/no-callback-in-promise');
+    expect(ruleKeys).toContain('no-promise-in-callback');
+    expect(ruleKeys).toContain('reliability/no-promise-in-callback');
+    expect(ruleKeys).toContain('no-finally-callback-return');
+    expect(ruleKeys).toContain('reliability/no-finally-callback-return');
+    expect(ruleKeys).toContain('prefer-await-to-callbacks');
+    expect(ruleKeys).toContain('reliability/prefer-await-to-callbacks');
+    expect(ruleKeys).toContain('prefer-await-to-then');
+    expect(ruleKeys).toContain('reliability/prefer-await-to-then');
+    expect(ruleKeys).toContain('no-new-promise');
+    expect(ruleKeys).toContain('reliability/no-new-promise');
+    expect(ruleKeys).toContain('no-new-promise-static');
+    expect(ruleKeys).toContain('reliability/no-new-promise-static');
+    expect(ruleKeys).toContain('promise-executor-param-names');
+    expect(ruleKeys).toContain('reliability/promise-executor-param-names');
+    expect(ruleKeys).toContain('no-nonstandard-promise-method');
+    expect(ruleKeys).toContain('reliability/no-nonstandard-promise-method');
+    expect(ruleKeys).toContain('valid-promise-method-args');
+    expect(ruleKeys).toContain('reliability/valid-promise-method-args');
+    expect(ruleKeys).toContain('prefer-catch');
+    expect(ruleKeys).toContain('reliability/prefer-catch');
     expect(ruleKeys).toContain('require-join-separator');
     expect(ruleKeys).toContain('reliability/require-join-separator');
     expect(ruleKeys).toContain('no-confusing-array-splice');
@@ -115,7 +141,7 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-combinable-comparison');
     expect(ruleKeys).toContain('require-to-fixed-digits');
     expect(ruleKeys).toContain('reliability/require-to-fixed-digits');
-    expect(ruleKeys.length).toBe(100); // 50 flat + 50 categorized
+    expect(ruleKeys.length).toBe(126); // 63 flat + 63 categorized
     expect(ruleKeys).toContain('no-unclosed-spawn-log-fd');
     expect(ruleKeys).toContain('reliability/no-unclosed-spawn-log-fd');
   });

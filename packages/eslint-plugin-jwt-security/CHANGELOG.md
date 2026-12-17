@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-jwt-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.1.3
+
+### Patch Changes
+
+- **🐛 Fix** — Treat jose 6.3's `importRawPublic` and `importRawSeed` as key factories. `importRawPublic` yields public key material, so verifying an HS* token against it is now reported as algorithm confusion, like `importSPKI`.
+
 ## 4.1.2
 
 ### Patch Changes

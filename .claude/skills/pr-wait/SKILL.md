@@ -1,6 +1,6 @@
 ---
 name: pr-wait
-description: Use BEFORE waiting on a PR, its CI or auto-merge. Tells a blocked PR (conflict, behind, failing or stuck check) from one legitimately waiting; long-polls in the background.
+description: Use BEFORE waiting on a PR, its CI or auto-merge, or on a background command (hook, push, test run). Tells blocked or stalled from legitimately waiting; long-polls in the background.
 ---
 
 # Don't wait on a PR that is blocked
@@ -36,3 +36,17 @@ runs long): `--stuck "Quality (Full) Gate=90,other=60"`.
 After `gh pr create`: `gh pr merge --auto --squash`, one `pr-blockers watch` pass for review
 threads, then this. Skip auto-merge for `chore(release)` and drafts. `node .claude/skills/pr-wait/self-check.mjs`
 runs the fixtures (DIRTY, BEHIND, failing, stuck, pending, green, merged).
+
+## Waiting on a local command
+
+A lefthook push, a Claude hook or a test run can stall (no CPU, hours) or finish while a child keeps
+the pipe open. Take its pid (`$!`, or `pgrep -f`) and poll it in the background the same way:
+
+```bash
+node .claude/skills/pr-wait/proc-wait.mjs <pid> --watch   # --stall-min 5, --max-min 20
+```
+
+Exit 0 exited, 1 stalled, 2 progressing. Stalled means no CPU progress in the whole tree, wall-clock
+over the limit, or the parent exited with children alive. It prints the tree (`*` marks the idle
+processes) and the `kill -TERM <pid>` candidates, and kills nothing: other sessions share this
+machine, so signal only a process you started.
