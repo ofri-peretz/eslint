@@ -59,6 +59,14 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
       code: `if (x != x || y == y) {}`,
     },
     {
+      name: 'the Infinity/NaN test v - v !== 0 (officeparser, ata-validator)',
+      code: `if (v - v !== 0) {}`,
+    },
+    {
+      name: 'the finite test v - v === 0, loose and reversed forms',
+      code: `const ok = v - v === 0 && 0 == w - w && !(x - x != 0);`,
+    },
+    {
       name: 'calls can return different values',
       code: `if (Math.random() === Math.random()) {}`,
     },
@@ -87,6 +95,16 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
     {
       name: 'subtraction of itself',
       code: `const z = y - y;`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a subtraction compared to something other than 0 is still reported',
+      code: `if (y - y !== 1) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a member subtraction is not the Infinity idiom',
+      code: `if (a.b - a.b !== 0) {}`,
       errors: [{ messageId: 'identicalOperands' }],
     },
     {
