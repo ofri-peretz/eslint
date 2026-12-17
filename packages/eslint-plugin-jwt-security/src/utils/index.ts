@@ -1313,7 +1313,8 @@ function importSourceOf(node: TSESTree.Node): string | null {
  *   carries its own `kty` / `alg`;
  * - raw bytes (`new TextEncoder().encode(secret)`, `new Uint8Array(...)`),
  *   which only `HS*` can use; or
- * - a typed key from `importSPKI` / `importX509` / `importPKCS8` / `importJWK`,
+ * - a typed key from `importSPKI` / `importX509` / `importPKCS8` / `importJWK`
+ *   / `importRawPublic` / `importRawSeed`,
  *
  * the token header cannot steer the verification to a weaker family. That is
  * a structural read of how the key was built in this file. A key that arrives
