@@ -608,3 +608,12 @@ node-security	no-path-resolved-command	unaware
 node-security	no-permissive-file-mode	unaware	
 node-security	no-short-key-size	unaware	
 reliability	no-unclosed-spawn-log-fd	unaware	
+modernization	prefer-string-trim-start-end	unaware	
+modernization	prefer-date-now	unaware	
+modernization	prefer-string-slice	unaware	
+modernization	throw-new-error	unaware	
+modernization	prefer-bigint-literals	unaware	
+modernization	prefer-reflect-apply	unaware	
+modernization	new-for-builtins	unaware	
+modernization	no-new-array	unaware	
+modernization	prefer-math-trunc	unaware	

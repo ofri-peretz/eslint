@@ -29,12 +29,12 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 7     | 1      | 6        |
-| `strict`      | 7     | 7      | 0        |
+| `recommended` | 16    | 1      | 15       |
+| `strict`      | 16    | 16     | 0        |
 
 ### `recommended`
 
-7 rules:
+16 rules:
 
 - `no-instanceof-array` (error): Prefer Array.isArray() over instanceof Array for better cross-realm compatibility.
 - `prefer-at` (warn): Prefer .at() method over bracket notation for accessing elements from the end.
@@ -43,6 +43,15 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `no-global-this` (warn): Disallow `this` at the top level of a script or module.
 - `prefer-promise-shorthand` (warn): Prefer `Promise.resolve(x)` / `Promise.reject(x)` over a Promise whose executor only settles it.
 - `prefer-while` (warn): Prefer `while` over a `for` loop that has only a test.
+- `prefer-string-trim-start-end` (warn): Prefer `trimStart()` and `trimEnd()` over the legacy `trimLeft()` and `trimRight()`.
+- `prefer-date-now` (warn): Prefer `Date.now()` over creating a `Date` object only to read its timestamp.
+- `prefer-string-slice` (warn): Prefer `slice()` over the deprecated `substr()` and the inconsistent `substring()`.
+- `throw-new-error` (warn): Require `new` when throwing a built-in error.
+- `prefer-bigint-literals` (warn): Prefer a `123n` literal over `BigInt(123)` when the value is a constant integer.
+- `prefer-reflect-apply` (warn): Prefer `Reflect.apply()` over `Function#apply()`.
+- `new-for-builtins` (warn): Require `new` for object-like built-ins and forbid it for primitive wrappers.
+- `no-new-array` (warn): Disallow `new Array(x)` with a single argument.
+- `prefer-math-trunc` (warn): Prefer `Math.trunc()` over bitwise tricks that truncate a number.
 
 ### `strict`
 
