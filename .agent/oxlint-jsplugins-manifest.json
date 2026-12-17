@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-17",
   "totalPlugins": 33,
-  "totalRules": 606,
-  "oxlintCompatible": 606,
+  "totalRules": 614,
+  "oxlintCompatible": 614,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1459,7 +1459,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 20,
+      "ruleCount": 28,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1498,6 +1498,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/expression-complexity",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/identical-functions",
           "portability": "compatible",
           "blockers": [],
@@ -1510,7 +1516,19 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/max-switch-cases",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/nested-complexity-hotspots",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-duplicate-string",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1534,7 +1552,37 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-nested-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-functions",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-switch",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-template-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-nested-ternary",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-boolean",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

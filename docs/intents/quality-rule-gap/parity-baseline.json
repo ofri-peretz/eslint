@@ -2063,7 +2063,7 @@
       }
     },
     "sonarjs/expression-complexity": {
-      "ours": "",
+      "ours": "maintainability/expression-complexity",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -2071,15 +2071,15 @@
       }
     },
     "sonarjs/no-nested-assignment": {
-      "ours": "",
+      "ours": "maintainability/no-nested-assignment",
       "total": 60,
-      "passed": 0,
+      "passed": 60,
       "skipped": {}
     },
     "sonarjs/no-redundant-boolean": {
-      "ours": "",
+      "ours": "maintainability/no-redundant-boolean",
       "total": 33,
-      "passed": 0,
+      "passed": 33,
       "skipped": {}
     },
     "sonarjs/prefer-single-boolean-return": {
@@ -2107,9 +2107,9 @@
       }
     },
     "sonarjs/no-duplicate-string": {
-      "ours": "",
+      "ours": "maintainability/no-duplicate-string",
       "total": 22,
-      "passed": 0,
+      "passed": 22,
       "skipped": {
         "competitor options": 4
       }
@@ -2145,9 +2145,9 @@
       "skipped": {}
     },
     "sonarjs/max-switch-cases": {
-      "ours": "",
+      "ours": "maintainability/max-switch-cases",
       "total": 2,
-      "passed": 0,
+      "passed": 2,
       "skipped": {
         "competitor options": 3
       }
@@ -2179,9 +2179,9 @@
       "skipped": {}
     },
     "sonarjs/no-nested-switch": {
-      "ours": "",
+      "ours": "maintainability/no-nested-switch",
       "total": 6,
-      "passed": 0,
+      "passed": 6,
       "skipped": {}
     },
     "sonarjs/no-duplicated-branches": {
@@ -2217,9 +2217,9 @@
       }
     },
     "sonarjs/no-nested-functions": {
-      "ours": "",
+      "ours": "maintainability/no-nested-functions",
       "total": 7,
-      "passed": 0,
+      "passed": 7,
       "skipped": {
         "competitor options": 1
       }
@@ -2528,9 +2528,9 @@
       "skipped": {}
     },
     "sonarjs/no-nested-template-literals": {
-      "ours": "",
+      "ours": "maintainability/no-nested-template-literals",
       "total": 10,
-      "passed": 0,
+      "passed": 10,
       "skipped": {}
     },
     "sonarjs/prefer-promise-shorthand": {
