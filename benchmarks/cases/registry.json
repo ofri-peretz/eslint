@@ -7899,6 +7899,318 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0290",
+      "added": "2026-12-16",
+      "title": "then callback that returns nothing",
+      "rationale": "A `.then` callback that neither returns nor throws hands `undefined` to the next link, so the chain loses the value. promise/always-return flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(api: { get(): Promise<string> }) {\n  return api.get().then((body) => {\n    JSON.parse(body);\n  });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/require-then-return",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/require-then-return.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0291",
+      "added": "2026-12-16",
+      "title": "then nested inside another then callback",
+      "rationale": "A `.then` chained inside another `.then` callback rebuilds callback nesting and splits error handling. promise/no-nesting flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(a: () => Promise<number>, b: (n: number) => Promise<number>) {\n  return a().then((n) => b(n).then((m) => m + 1));\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-nested-then",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-nested-then.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0292",
+      "added": "2026-12-16",
+      "title": "node-style callback invoked inside then",
+      "rationale": "Calling a node-style `cb` inside `.then` runs it inside the promise, so a throw from `cb` turns into a rejection nobody handles. promise/no-callback-in-promise flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(p: Promise<string>, cb: (err: unknown, v?: string) => void) {\n  p.then((v) => cb(null, v));\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-callback-in-promise",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-callback-in-promise.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0293",
+      "added": "2026-12-16",
+      "title": "promise created inside a node-style callback",
+      "rationale": "A promise chain started inside an `(err, data)` callback mixes two error models; its rejection escapes the callback's error path. promise/no-promise-in-callback flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { readFile } from 'node:fs';\nexport function load(save: (s: string) => Promise<void>) {\n  readFile('a.txt', 'utf8', (err, data) => {\n    if (err) return;\n    save(data).then(() => undefined);\n  });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-promise-in-callback",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-promise-in-callback.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0294",
+      "added": "2026-12-16",
+      "title": "value returned from a finally callback",
+      "rationale": "A value returned from a `.finally` callback is discarded, so the return reads like it changes the result when it does not. promise/no-return-in-finally flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(p: Promise<number>) {\n  return p.finally(() => {\n    return 0;\n  });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-finally-callback-return",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-finally-callback-return.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0295",
+      "added": "2026-12-16",
+      "title": "callback parameter instead of async",
+      "rationale": "A function taking a trailing `callback` keeps node-style control flow where `async`/`await` would read straight through. promise/prefer-await-to-callbacks flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(path: string, callback: (err: unknown, v?: string) => void) {\n  callback(null, path);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/prefer-await-to-callbacks",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/prefer-await-to-callbacks.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0296",
+      "added": "2026-12-16",
+      "title": "then chain inside an async function",
+      "rationale": "Inside an `async` function a `.then` chain can be an `await`, which keeps one control-flow style. promise/prefer-await-to-then flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export async function load(p: Promise<number>) {\n  return p.then((n) => n + 1);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/prefer-await-to-then",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/prefer-await-to-then.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0297",
+      "added": "2026-12-16",
+      "title": "new Promise constructed directly",
+      "rationale": "Hand-built `new Promise` is where most settle-twice and lost-rejection bugs start; promisified APIs avoid it. promise/avoid-new flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function wait(ms: number) {\n  return new Promise((resolve) => setTimeout(resolve, ms));\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-new-promise",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-new-promise.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0298",
+      "added": "2026-12-16",
+      "title": "Promise static called with new",
+      "rationale": "`new Promise.resolve(x)` throws a TypeError at runtime because the statics are not constructors. promise/no-new-statics flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(x: number) {\n  return new Promise.resolve(x);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-new-promise-static",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-new-promise-static.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0299",
+      "added": "2026-12-16",
+      "title": "executor parameters named against convention",
+      "rationale": "An executor whose parameters are not `resolve`/`reject` (here swapped) invites calling the wrong one. promise/param-names flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(ok: boolean) {\n  return new Promise((reject, resolve) => (ok ? resolve(1) : reject(new Error('no'))));\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/promise-executor-param-names",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/promise-executor-param-names.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0300",
+      "added": "2026-12-16",
+      "title": "non-standard Promise static",
+      "rationale": "`Promise.done` is not in the spec; it exists only in some libraries and is undefined on native Promise. promise/spec-only flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(p: Promise<number>) {\n  return Promise.done(p);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-nonstandard-promise-method",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-nonstandard-promise-method.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0301",
+      "added": "2026-12-16",
+      "title": "Promise.all called with two arguments",
+      "rationale": "`Promise.all` takes one iterable; a second argument is ignored and usually means the array brackets were forgotten. promise/valid-params flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(a: Promise<number>, b: Promise<number>) {\n  return Promise.all(a, b);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/valid-promise-method-args",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/valid-promise-method-args.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0302",
+      "added": "2026-12-16",
+      "title": "then with only a rejection handler",
+      "rationale": "`.then(null, onError)` is `.catch(onError)` written the long way. promise/prefer-catch flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function load(p: Promise<number>, onError: (e: unknown) => number) {\n  return p.then(undefined, onError);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/prefer-catch",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/prefer-catch.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

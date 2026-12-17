@@ -1,7 +1,7 @@
 #!/usr/bin/env tsx
 /**
- * quality-rule-gap.mts — maps every eslint-plugin-unicorn and eslint-plugin-sonarjs
- * rule to ours and writes docs/intents/quality-rule-gap/gap-list.md.
+ * quality-rule-gap.mts — maps every eslint-plugin-unicorn, eslint-plugin-sonarjs and
+ * eslint-plugin-promise rule to ours and writes docs/intents/quality-rule-gap/gap-list.md.
  *
  * A competitor rule is:
  *   covered  — one of our rules has the same name, or MAP says so
@@ -10,6 +10,8 @@
  *   style    — formatting prettier owns, or a pure naming/style preference
  *   types    — the competitor needs type information (docs/RULE_AUTHORING, type-unaware policy)
  *   framework— test runners, AWS CDK, Vue, Angular, jQuery: outside our quality plugins
+ *   skipped  — not worth porting, with a reason a customer would accept (e.g. obsolete on every
+ *              supported runtime)
  *   missing  — none of the above
  *
  * Re-run after shipping rules: same-name matches update by themselves.
@@ -20,7 +22,14 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 type Status =
-  'covered' | 'partial' | 'core' | 'style' | 'types' | 'framework' | 'missing';
+  | 'covered'
+  | 'partial'
+  | 'core'
+  | 'style'
+  | 'types'
+  | 'framework'
+  | 'skipped'
+  | 'missing';
 const ROOT = process.cwd();
 const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
 
@@ -406,6 +415,22 @@ const MAP: Record<string, string> = {
   'sonarjs/session-regeneration': 'framework:Express',
   'sonarjs/constructor-for-side-effects': 'core:no-new',
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
+  // ── promise ──
+  'promise/catch-or-return': 'partial:reliability/no-unhandled-promise',
+  'promise/no-return-wrap': 'partial:maintainability/no-redundant-promise-wrap',
+  'promise/no-multiple-resolved':
+    'partial:reliability/no-double-promise-settle',
+  'promise/always-return': 'covered:reliability/require-then-return',
+  'promise/no-nesting': 'covered:reliability/no-nested-then',
+  'promise/no-return-in-finally':
+    'covered:reliability/no-finally-callback-return',
+  'promise/avoid-new': 'covered:reliability/no-new-promise',
+  'promise/no-new-statics': 'covered:reliability/no-new-promise-static',
+  'promise/param-names': 'covered:reliability/promise-executor-param-names',
+  'promise/spec-only': 'covered:reliability/no-nonstandard-promise-method',
+  'promise/valid-params': 'covered:reliability/valid-promise-method-args',
+  'promise/no-native':
+    'skipped:flags `Promise` used without a polyfill import, a pre-ES2015 check: every supported runtime ships a native Promise',
 };
 // Test-runner and AWS CDK rules are matched by pattern, not listed one by one.
 const FRAMEWORK_PATTERNS: [RegExp, string][] = [
@@ -425,7 +450,9 @@ async function load(pkg: string, prefix: string): Promise<Rule[]> {
     .filter(([, r]) => !r.meta?.deprecated)
     .map(([k, r]) => ({
       id: `${prefix}/${k}`,
-      desc: String(r.meta?.docs?.description ?? '').replace(/\|/g, '\\|'),
+      desc: String(r.meta?.docs?.description ?? '')
+        .replace(/\[([^\]]+)\]\[\]/g, '$1') // upstream reference links have no definition here
+        .replace(/\|/g, '\\|'),
       tc: Boolean(r.meta?.docs?.requiresTypeChecking),
       rec: Boolean(r.meta?.docs?.recommended),
     }));
@@ -479,6 +506,12 @@ const sonarVersion = JSON.parse(
     'utf8',
   ),
 ).version;
+const promiseVersion = JSON.parse(
+  fs.readFileSync(
+    path.join(ROOT, 'node_modules/eslint-plugin-promise/package.json'),
+    'utf8',
+  ),
+).version;
 const sets: [string, Row[]][] = [
   [
     `eslint-plugin-unicorn ${unicornVersion}`,
@@ -487,6 +520,10 @@ const sets: [string, Row[]][] = [
   [
     `eslint-plugin-sonarjs ${sonarVersion}`,
     (await load('eslint-plugin-sonarjs', 'sonarjs')).map(classify),
+  ],
+  [
+    `eslint-plugin-promise ${promiseVersion}`,
+    (await load('eslint-plugin-promise', 'promise')).map(classify),
   ],
 ];
 
@@ -556,11 +593,12 @@ const STATUSES: Status[] = [
   'style',
   'types',
   'framework',
+  'skipped',
 ];
 const pct = (n: number, d: number) => `${((100 * n) / d).toFixed(1)}%`;
 const summary: string[] = [
-  '| Plugin | Rules | covered | partial | missing | core | style | types | framework | covered / all | covered / in scope | own tests passed, in scope |',
-  '| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |',
+  '| Plugin | Rules | covered | partial | missing | core | style | types | framework | skipped | covered / all | covered / in scope | own tests passed, in scope |',
+  '| --- | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: | --: |',
 ];
 for (const [label, rows] of sets) {
   const c = Object.fromEntries(
@@ -580,7 +618,7 @@ if (process.argv.includes('--summary')) {
   console.log(summary.join('\n'));
 } else {
   const body = [
-    '# Quality rule gap — unicorn and sonarjs mapped to ours',
+    '# Quality rule gap — unicorn, sonarjs and promise mapped to ours',
     '',
     `Generated by \`npx tsx scripts/quality-rule-gap.mts\` from the installed competitor plugins and \`apps/docs/src/data/rules-manifest.json\`. Do not edit by hand: change \`MAP\` in the script and re-run. Deprecated competitor rules are left out. Every bucket is in scope: covered, partial, missing, core, style, types and framework; only deprecated rules are left out. The ranked list of what to build is in [intent.md](./intent.md).`,
     '',

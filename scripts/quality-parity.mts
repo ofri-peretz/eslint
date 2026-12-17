@@ -2,7 +2,7 @@
  * Grades our rules by the competitors' own tests (PRINCIPLES.md: drop-in
  * compatibility graded by the incumbent's own tests).
  *
- * Fetches eslint-plugin-unicorn and SonarJS at the commit their installed npm
+ * Fetches eslint-plugin-unicorn, SonarJS and eslint-plugin-promise at the commit their installed npm
  * release was cut from, into node_modules/.cache (never committed: SonarJS is
  * source-available, so only pass/fail counts leave this script). Each
  * competitor test file is imported with its tester swapped for a shim that
@@ -15,7 +15,7 @@
  */
 import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
-import { register } from 'node:module';
+import { createRequire, register } from 'node:module';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { Linter } from 'eslint';
@@ -55,6 +55,10 @@ export const PINS: Record<string, [version: string, sha: string]> = {
   'eslint-plugin-sonarjs': [
     '4.2.3',
     '8a0a31290f3e2c7e53242dae882078747b354f94',
+  ],
+  'eslint-plugin-promise': [
+    '7.3.0',
+    'f1dd60596f7cf0d01eb1d208f2cfd07ff76ffa57',
   ],
 };
 function pin(pkg: string): string {
@@ -176,6 +180,59 @@ async function capture(file: string): Promise<Suite[] | string> {
   return P.suites;
 }
 
+// eslint-plugin-promise tests are CommonJS (`require('./rule-tester')`), which the ESM
+// hooks above do not see: run them as a function with a require that swaps the tester.
+function capturePromise(file: string): Suite[] | string {
+  const suites: Suite[] = [];
+  const toFlat = (c: any) => {
+    if (typeof c === 'string' || !c) return c;
+    const { parserOptions, globals: g, env, ...rest } = c;
+    const envGlobals = Object.assign(
+      {},
+      ...Object.keys(env ?? {}).map((k) => (globals as any)[k]),
+    );
+    const extra = { ...envGlobals, ...g };
+    return {
+      ...rest,
+      languageOptions: {
+        ...rest.languageOptions,
+        ...parserOptions,
+        ...(Object.keys(extra).length && {
+          globals: { ...BASE.globals, ...extra },
+        }),
+      },
+    };
+  };
+  function RuleTester(config: any = {}) {
+    return {
+      run(_n: string, _r: unknown, t: Suite) {
+        suites.push({
+          valid: t.valid.map(toFlat),
+          invalid: t.invalid.map(toFlat),
+          languageOptions: toFlat(config)?.languageOptions,
+        });
+      },
+    };
+  }
+  const real = createRequire(file);
+  const req = (spec: string) =>
+    spec === './rule-tester'
+      ? { RuleTester }
+      : spec.startsWith('../')
+        ? { rules: {} }
+        : real(spec);
+  try {
+    new Function('require', 'module', 'exports', fs.readFileSync(file, 'utf8'))(
+      req,
+      { exports: {} },
+      {},
+    );
+  } catch (error) {
+    if (!suites.length) return `load error: ${(error as Error)?.name}`;
+  }
+  return suites;
+}
+
 const linter = new Linter({ configType: 'flat' });
 const BASE = {
   ecmaVersion: 'latest' as const,
@@ -247,6 +304,11 @@ export async function measureParity(
     pin('eslint-plugin-sonarjs'),
     [`/${SONAR_RULES}/*/unit.test.ts`, `/${SONAR_RULES}/*/meta.ts`],
   );
+  const promiseDir = fetchAt(
+    'eslint-community/eslint-plugin-promise',
+    pin('eslint-plugin-promise'),
+    ['/__tests__/'],
+  );
   const sonarFile = new Map<string, string>();
   for (const s of fs.readdirSync(path.join(sonarDir, SONAR_RULES))) {
     const meta = path.join(sonarDir, SONAR_RULES, s, 'meta.ts');
@@ -263,14 +325,17 @@ export async function measureParity(
     const file =
       vendor === 'unicorn'
         ? path.join(unicornDir, 'test', `${name}.js`)
-        : sonarFile.get(name);
+        : vendor === 'promise'
+          ? path.join(promiseDir, '__tests__', `${name}.js`)
+          : sonarFile.get(name);
     const r: Parity = { ours, total: 0, passed: 0, skipped: {} };
     out[id] = r;
     if (!file || !fs.existsSync(file)) {
       r.skipped['no upstream test file'] = 1;
       continue;
     }
-    const suites = await capture(file);
+    const suites =
+      vendor === 'promise' ? capturePromise(file) : await capture(file);
     if (typeof suites === 'string') {
       r.skipped[suites] = 1;
       continue;
