@@ -49,6 +49,10 @@ for (const user of users) {
 - Other methods such as `.slice()` or `.flatMap()`.
 - Optional calls and computed method names.
 
+## Options
+
+This rule has no options.
+
 ## Known False Negatives
 
 - A lazy iterator held in a variable (`const it = set.values(); for (x of it.map(f))`) is not reported either way; only the call shape is inspected.

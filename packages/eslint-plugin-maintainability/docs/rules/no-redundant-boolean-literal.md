@@ -48,6 +48,10 @@ const off = true;
 - `x || false` and `x || true` used as a value.
 - `??` expressions.
 
+## Options
+
+This rule has no options.
+
 ## Known False Negatives
 
 - Booleans reached through a variable or a constant (`const T = true; x == T`) are not followed.

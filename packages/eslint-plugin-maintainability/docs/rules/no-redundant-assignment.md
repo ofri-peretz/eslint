@@ -45,6 +45,10 @@ let status = 'idle';
 - Right-hand sides other than a primitive literal or an identifier (a call, an object, a regular expression).
 - A copy of a variable whose source was written in between.
 
+## Options
+
+This rule has no options.
+
 ## Known False Negatives
 
 - Redundancy across branches or loops, which `sonarjs/no-redundant-assignments` finds with a data-flow analysis; this rule looks only along one statement list.
