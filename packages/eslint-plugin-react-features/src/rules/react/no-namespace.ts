@@ -17,10 +17,7 @@ type MessageIds = 'noNamespace';
 export const noNamespace = createRule<[], MessageIds>({
   name: 'no-namespace',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-namespace',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-namespace' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-namespace.md',

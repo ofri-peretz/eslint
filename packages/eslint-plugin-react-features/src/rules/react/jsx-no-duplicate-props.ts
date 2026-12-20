@@ -26,10 +26,7 @@ type RuleOptions = [Options?];
 export const jsxNoDuplicateProps = createRule<RuleOptions, MessageIds>({
   name: 'jsx-no-duplicate-props',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/jsx-no-duplicate-props',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/jsx-no-duplicate-props' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-no-duplicate-props.md',

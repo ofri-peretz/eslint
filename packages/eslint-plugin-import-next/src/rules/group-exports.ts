@@ -24,10 +24,7 @@ type RuleOptions = [];
 export const groupExports = createRule<RuleOptions, MessageIds>({
   name: 'group-exports',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/group-exports',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/group-exports' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/group-exports.md',

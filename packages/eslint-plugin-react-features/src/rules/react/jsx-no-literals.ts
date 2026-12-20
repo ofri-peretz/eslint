@@ -25,10 +25,7 @@ type RuleOptions = [Options?];
 export const jsxNoLiterals = createRule<RuleOptions, MessageIds>({
   name: 'jsx-no-literals',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/jsx-no-literals',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/jsx-no-literals' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-no-literals.md',

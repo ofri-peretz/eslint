@@ -47,43 +47,10 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 37 rules:
 
-- `alt-text` (error): Enforce alt text on images.
-- `anchor-has-content` (error): Enforce that anchors have content.
-- `aria-props` (error): Enforce that ARIA attributes are valid.
-- `aria-role` (error): Enforce that elements with ARIA roles have valid values.
-- `aria-unsupported-elements` (error): Disallow ARIA roles, states and properties on elements that don't support them.
-- `role-has-required-aria-props` (error): Enforce that elements with ARIA roles have all required ARIA attributes.
-- `role-supports-aria-props` (error): Enforce that elements with roles contain only supported ARIA properties.
-- `html-has-lang` (error): Enforce that html element has lang attribute.
-- `lang` (error): Enforce that lang attribute has a valid value.
-- `heading-has-content` (error): Enforce that headings have content.
-- `iframe-has-title` (error): Enforce that iframes have a title attribute.
-- `no-distracting-elements` (error): Enforce that distracting elements are not used.
-- `scope` (error): Enforce that scope prop is only used on th elements.
-- `no-aria-hidden-on-focusable` (error): Enforce that aria-hidden="true" is not used on focusable elements.
-- `click-events-have-key-events` (error): Enforce that onClick is accompanied by keyboard events.
-- `no-keyboard-inaccessible-elements` (error): Detects clickable divs without keyboard support.
-- `interactive-supports-focus` (error): Enforce that elements with interactive handlers are focusable.
-- `no-noninteractive-element-interactions` (warn): Enforce that non-interactive elements don't have interactive handlers.
-- `no-static-element-interactions` (warn): Enforce that static elements don't have interactive handlers.
-- `anchor-is-valid` (warn): Enforce that anchors are valid, navigable elements.
-- `anchor-ambiguous-text` (warn): Enforce that anchor text is not ambiguous.
-- `autocomplete-valid` (warn): Enforce that autocomplete attribute has valid value.
-- `control-has-associated-label` (warn): Enforce that controls (interactive elements) have associated labels.
-- `label-has-associated-control` (warn): Enforce that labels have accessible controls.
-- `media-has-caption` (warn): Enforce that media elements have captions.
-- `mouse-events-have-key-events` (warn): Enforce that onMouseOver/onMouseOut are accompanied by onFocus/onBlur.
-- `no-access-key` (warn): Enforce that accessKey attribute is not used.
-- `no-autofocus` (warn): Enforce that autoFocus prop is not used on elements.
-- `no-redundant-roles` (warn): Enforce that explicit roles don't repeat implicit roles.
-- `tabindex-no-positive` (warn): Enforce that tabIndex is not positive.
-- `aria-activedescendant-has-tabindex` (warn): Enforce that elements with aria-activedescendant have proper tabindex.
-- `img-redundant-alt` (warn): Enforce img alt attribute does not contain redundant words.
-- `no-missing-aria-labels` (warn): Detects elements missing ARIA labels.
-- `prefer-tag-over-role` (warn): Enforce semantic DOM elements over ARIA role properties.
-- `no-interactive-element-to-noninteractive-role` (warn): Enforce that interactive elements don't have non-interactive ARIA roles.
-- `no-noninteractive-element-to-interactive-role` (warn): Enforce that non-interactive elements don't have interactive ARIA roles.
-- `no-noninteractive-tabindex` (warn): Enforce that non-interactive elements do not have tabindex.
+README.md describes each rule.
+
+- error: `alt-text`, `anchor-has-content`, `aria-props`, `aria-role`, `aria-unsupported-elements`, `role-has-required-aria-props`, `role-supports-aria-props`, `html-has-lang`, `lang`, `heading-has-content`, `iframe-has-title`, `no-distracting-elements`, `scope`, `no-aria-hidden-on-focusable`, `click-events-have-key-events`, `no-keyboard-inaccessible-elements`, `interactive-supports-focus`
+- warn: `no-noninteractive-element-interactions`, `no-static-element-interactions`, `anchor-is-valid`, `anchor-ambiguous-text`, `autocomplete-valid`, `control-has-associated-label`, `label-has-associated-control`, `media-has-caption`, `mouse-events-have-key-events`, `no-access-key`, `no-autofocus`, `no-redundant-roles`, `tabindex-no-positive`, `aria-activedescendant-has-tabindex`, `img-redundant-alt`, `no-missing-aria-labels`, `prefer-tag-over-role`, `no-interactive-element-to-noninteractive-role`, `no-noninteractive-element-to-interactive-role`, `no-noninteractive-tabindex`
 
 ### `strict`
 
@@ -93,51 +60,17 @@ Same rules as `recommended`.
 
 16 rules:
 
-- `alt-text` (error): Enforce alt text on images.
-- `heading-has-content` (error): Enforce that headings have content.
-- `scope` (error): Enforce that scope prop is only used on th elements.
-- `role-has-required-aria-props` (error): Enforce that elements with ARIA roles have all required ARIA attributes.
-- `click-events-have-key-events` (error): Enforce that onClick is accompanied by keyboard events.
-- `no-keyboard-inaccessible-elements` (error): Detects clickable divs without keyboard support.
-- `interactive-supports-focus` (error): Enforce that elements with interactive handlers are focusable.
-- `anchor-has-content` (error): Enforce that anchors have content.
-- `html-has-lang` (error): Enforce that html element has lang attribute.
-- `lang` (error): Enforce that lang attribute has a valid value.
-- `aria-props` (error): Enforce that ARIA attributes are valid.
-- `aria-role` (error): Enforce that elements with ARIA roles have valid values.
-- `aria-unsupported-elements` (error): Disallow ARIA roles, states and properties on elements that don't support them.
-- `role-supports-aria-props` (error): Enforce that elements with roles contain only supported ARIA properties.
-- `iframe-has-title` (error): Enforce that iframes have a title attribute.
-- `no-distracting-elements` (error): Enforce that distracting elements are not used.
+README.md describes each rule.
+
+- error: `alt-text`, `heading-has-content`, `scope`, `role-has-required-aria-props`, `click-events-have-key-events`, `no-keyboard-inaccessible-elements`, `interactive-supports-focus`, `anchor-has-content`, `html-has-lang`, `lang`, `aria-props`, `aria-role`, `aria-unsupported-elements`, `role-supports-aria-props`, `iframe-has-title`, `no-distracting-elements`
 
 ### `wcag-aa`
 
 24 rules:
 
-- `alt-text` (error): Enforce alt text on images.
-- `heading-has-content` (error): Enforce that headings have content.
-- `scope` (error): Enforce that scope prop is only used on th elements.
-- `role-has-required-aria-props` (error): Enforce that elements with ARIA roles have all required ARIA attributes.
-- `click-events-have-key-events` (error): Enforce that onClick is accompanied by keyboard events.
-- `no-keyboard-inaccessible-elements` (error): Detects clickable divs without keyboard support.
-- `interactive-supports-focus` (error): Enforce that elements with interactive handlers are focusable.
-- `anchor-has-content` (error): Enforce that anchors have content.
-- `html-has-lang` (error): Enforce that html element has lang attribute.
-- `lang` (error): Enforce that lang attribute has a valid value.
-- `aria-props` (error): Enforce that ARIA attributes are valid.
-- `aria-role` (error): Enforce that elements with ARIA roles have valid values.
-- `aria-unsupported-elements` (error): Disallow ARIA roles, states and properties on elements that don't support them.
-- `role-supports-aria-props` (error): Enforce that elements with roles contain only supported ARIA properties.
-- `iframe-has-title` (error): Enforce that iframes have a title attribute.
-- `no-distracting-elements` (error): Enforce that distracting elements are not used.
-- `media-has-caption` (error): Enforce that media elements have captions.
-- `autocomplete-valid` (error): Enforce that autocomplete attribute has valid value.
-- `no-autofocus` (error): Enforce that autoFocus prop is not used on elements.
-- `control-has-associated-label` (error): Enforce that controls (interactive elements) have associated labels.
-- `label-has-associated-control` (error): Enforce that labels have accessible controls.
-- `tabindex-no-positive` (error): Enforce that tabIndex is not positive.
-- `no-aria-hidden-on-focusable` (error): Enforce that aria-hidden="true" is not used on focusable elements.
-- `mouse-events-have-key-events` (error): Enforce that onMouseOver/onMouseOut are accompanied by onFocus/onBlur.
+README.md describes each rule.
+
+- error: `alt-text`, `heading-has-content`, `scope`, `role-has-required-aria-props`, `click-events-have-key-events`, `no-keyboard-inaccessible-elements`, `interactive-supports-focus`, `anchor-has-content`, `html-has-lang`, `lang`, `aria-props`, `aria-role`, `aria-unsupported-elements`, `role-supports-aria-props`, `iframe-has-title`, `no-distracting-elements`, `media-has-caption`, `autocomplete-valid`, `no-autofocus`, `control-has-associated-label`, `label-has-associated-control`, `tabindex-no-positive`, `no-aria-hidden-on-focusable`, `mouse-events-have-key-events`
 
 ## More
 

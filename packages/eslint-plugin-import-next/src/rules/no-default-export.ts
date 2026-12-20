@@ -30,10 +30,7 @@ type RuleOptions = [Options?];
 export const noDefaultExport = createRule<RuleOptions, MessageIds>({
   name: 'no-default-export',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-default-export',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-default-export' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-default-export.md',

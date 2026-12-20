@@ -17,10 +17,7 @@ type MessageIds = 'jsxHandlerNames';
 export const jsxHandlerNames = createRule<[], MessageIds>({
   name: 'jsx-handler-names',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/jsx-handler-names',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/jsx-handler-names' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-handler-names.md',

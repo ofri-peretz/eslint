@@ -28,7 +28,7 @@ export const importsFirst: typeof first = {
     // oxlint has no native `imports-first`, so the alias must not inherit
     // `first`'s nativeEquivalent (`import/first`); the overlap triage keys on
     // the rule's own name.
-    interop: { runtimes: first.meta.interop!.runtimes },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     deprecated: true,
     replacedBy: ['first'],
     docs: {
