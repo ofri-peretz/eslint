@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-20",
   "totalPlugins": 33,
-  "totalRules": 619,
-  "oxlintCompatible": 619,
+  "totalRules": 625,
+  "oxlintCompatible": 625,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1459,7 +1459,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 20,
+      "ruleCount": 26,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1504,13 +1504,31 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/max-nested-calls",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/max-parameters",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "maintainability/max-switch-cases",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/nested-complexity-hotspots",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-intermediate-array-in-for-of",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1535,6 +1553,24 @@
         },
         {
           "name": "maintainability/no-nested-ternary",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-outer-scope-in-isolated-function",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-boolean-literal",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4277,13 +4313,19 @@
       "maintainability/consistent-function-scoping",
       "maintainability/error-message",
       "maintainability/identical-functions",
+      "maintainability/max-nested-calls",
       "maintainability/max-parameters",
+      "maintainability/max-switch-cases",
       "maintainability/nested-complexity-hotspots",
+      "maintainability/no-intermediate-array-in-for-of",
       "maintainability/no-lonely-if",
       "maintainability/no-misleading-unbraced-body",
       "maintainability/no-missing-error-context",
       "maintainability/no-negated-comparison",
       "maintainability/no-nested-ternary",
+      "maintainability/no-outer-scope-in-isolated-function",
+      "maintainability/no-redundant-assignment",
+      "maintainability/no-redundant-boolean-literal",
       "maintainability/no-redundant-jump",
       "maintainability/no-redundant-promise-wrap",
       "maintainability/no-same-line-if",
@@ -4293,13 +4335,19 @@
       "maintainability/no-unreadable-iife",
       "maintainability/prefer-direct-boolean-return",
       "maintainability/prefer-merged-if",
+      "max-nested-calls",
       "max-parameters",
+      "max-switch-cases",
       "nested-complexity-hotspots",
+      "no-intermediate-array-in-for-of",
       "no-lonely-if",
       "no-misleading-unbraced-body",
       "no-missing-error-context",
       "no-negated-comparison",
       "no-nested-ternary",
+      "no-outer-scope-in-isolated-function",
+      "no-redundant-assignment",
+      "no-redundant-boolean-literal",
       "no-redundant-jump",
       "no-redundant-promise-wrap",
       "no-same-line-if",

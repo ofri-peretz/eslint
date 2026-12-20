@@ -621,3 +621,9 @@ reliability	promise-executor-param-names	unaware
 reliability	no-nonstandard-promise-method	unaware	
 reliability	valid-promise-method-args	unaware	
 reliability	prefer-catch	unaware	
+maintainability	max-nested-calls	unaware	
+maintainability	max-switch-cases	unaware	
+maintainability	no-intermediate-array-in-for-of	unaware	
+maintainability	no-outer-scope-in-isolated-function	unaware	
+maintainability	no-redundant-assignment	unaware	
+maintainability	no-redundant-boolean-literal	unaware	

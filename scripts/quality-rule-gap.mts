@@ -111,6 +111,16 @@ const MAP: Record<string, string> = {
     'partial:maintainability/nested-complexity-hotspots',
   'sonarjs/nested-control-flow':
     'partial:maintainability/nested-complexity-hotspots',
+  'sonarjs/max-switch-cases': 'covered:maintainability/max-switch-cases',
+  'sonarjs/no-redundant-assignments':
+    'covered:maintainability/no-redundant-assignment',
+  'sonarjs/no-redundant-boolean':
+    'covered:maintainability/no-redundant-boolean-literal',
+  'unicorn/isolated-functions':
+    'covered:maintainability/no-outer-scope-in-isolated-function',
+  'unicorn/max-nested-calls': 'covered:maintainability/max-nested-calls',
+  'unicorn/no-duplicate-loops':
+    'covered:maintainability/no-intermediate-array-in-for-of',
   'sonarjs/todo-tag': 'covered:conventions/no-todo-tag',
   'sonarjs/fixme-tag': 'covered:conventions/no-fixme-tag',
   'sonarjs/prefer-while': 'covered:modernization/prefer-while',
@@ -417,7 +427,7 @@ const MAP: Record<string, string> = {
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
   // ── promise ──
   'promise/catch-or-return': 'partial:reliability/no-unhandled-promise',
-  'promise/no-return-wrap': 'partial:maintainability/no-redundant-promise-wrap',
+  'promise/no-return-wrap': 'covered:maintainability/no-redundant-promise-wrap',
   'promise/no-multiple-resolved':
     'partial:reliability/no-double-promise-settle',
   'promise/always-return': 'covered:reliability/require-then-return',

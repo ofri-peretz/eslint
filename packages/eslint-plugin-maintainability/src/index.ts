@@ -34,6 +34,12 @@ import { errorMessage } from './rules/error-handling/error-message';
 import { noMissingErrorContext } from './rules/error-handling/no-missing-error-context';
 import { noSilentErrors } from './rules/error-handling/no-silent-errors';
 import { noUnhandledPromise } from './rules/error-handling/no-unhandled-promise';
+import { maxSwitchCases } from './rules/maintainability/max-switch-cases';
+import { noRedundantBooleanLiteral } from './rules/maintainability/no-redundant-boolean-literal';
+import { maxNestedCalls } from './rules/maintainability/max-nested-calls';
+import { noIntermediateArrayInForOf } from './rules/maintainability/no-intermediate-array-in-for-of';
+import { noRedundantAssignment } from './rules/maintainability/no-redundant-assignment';
+import { noOuterScopeInIsolatedFunction } from './rules/maintainability/no-outer-scope-in-isolated-function';
 
 export const rules = {
   'cognitive-complexity': cognitiveComplexity,
@@ -56,6 +62,12 @@ export const rules = {
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
   'no-unhandled-promise': noUnhandledPromise,
+  'max-switch-cases': maxSwitchCases,
+  'no-redundant-boolean-literal': noRedundantBooleanLiteral,
+  'max-nested-calls': maxNestedCalls,
+  'no-intermediate-array-in-for-of': noIntermediateArrayInForOf,
+  'no-redundant-assignment': noRedundantAssignment,
+  'no-outer-scope-in-isolated-function': noOuterScopeInIsolatedFunction,
 
   // Categorized names
   'maintainability/cognitive-complexity': cognitiveComplexity,
@@ -70,6 +82,13 @@ export const rules = {
   'maintainability/prefer-merged-if': preferMergedIf,
   'maintainability/prefer-direct-boolean-return': preferDirectBooleanReturn,
   'maintainability/no-redundant-jump': noRedundantJump,
+  'maintainability/max-switch-cases': maxSwitchCases,
+  'maintainability/no-redundant-boolean-literal': noRedundantBooleanLiteral,
+  'maintainability/max-nested-calls': maxNestedCalls,
+  'maintainability/no-intermediate-array-in-for-of': noIntermediateArrayInForOf,
+  'maintainability/no-redundant-assignment': noRedundantAssignment,
+  'maintainability/no-outer-scope-in-isolated-function':
+    noOuterScopeInIsolatedFunction,
   'maintainability/no-negated-comparison': noNegatedComparison,
   'maintainability/no-same-line-if': noSameLineIf,
   'maintainability/no-misleading-unbraced-body': noMisleadingUnbracedBody,
@@ -115,6 +134,12 @@ export const configs = {
       'maintainability/prefer-merged-if': 'warn',
       'maintainability/prefer-direct-boolean-return': 'warn',
       'maintainability/no-redundant-jump': 'warn',
+      'maintainability/max-switch-cases': 'warn',
+      'maintainability/no-redundant-boolean-literal': 'warn',
+      'maintainability/max-nested-calls': 'warn',
+      'maintainability/no-intermediate-array-in-for-of': 'warn',
+      'maintainability/no-redundant-assignment': 'warn',
+      'maintainability/no-outer-scope-in-isolated-function': 'error',
       'maintainability/no-negated-comparison': 'warn',
       'maintainability/no-same-line-if': 'warn',
       'maintainability/no-misleading-unbraced-body': 'warn',

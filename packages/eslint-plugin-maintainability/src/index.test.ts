@@ -51,6 +51,12 @@ describe('eslint-plugin-maintainability plugin interface', () => {
 
     // Flat names
     expect(ruleKeys).toContain('cognitive-complexity');
+    expect(ruleKeys).toContain('no-outer-scope-in-isolated-function');
+    expect(ruleKeys).toContain('no-redundant-assignment');
+    expect(ruleKeys).toContain('no-intermediate-array-in-for-of');
+    expect(ruleKeys).toContain('max-nested-calls');
+    expect(ruleKeys).toContain('no-redundant-boolean-literal');
+    expect(ruleKeys).toContain('max-switch-cases');
     expect(ruleKeys).toContain('nested-complexity-hotspots');
     expect(ruleKeys).toContain('identical-functions');
     expect(ruleKeys).toContain('max-parameters');
@@ -84,6 +90,16 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-same-line-if');
     expect(ruleKeys).toContain('maintainability/no-misleading-unbraced-body');
     expect(ruleKeys).toContain('maintainability/no-same-value-returns');
+    expect(ruleKeys).toContain('maintainability/max-switch-cases');
+    expect(ruleKeys).toContain('maintainability/no-redundant-boolean-literal');
+    expect(ruleKeys).toContain('maintainability/max-nested-calls');
+    expect(ruleKeys).toContain(
+      'maintainability/no-intermediate-array-in-for-of',
+    );
+    expect(ruleKeys).toContain('maintainability/no-redundant-assignment');
+    expect(ruleKeys).toContain(
+      'maintainability/no-outer-scope-in-isolated-function',
+    );
 
     // Error-handling rules wired 2026-05-09 — implementations + docs both
     // existed but the plugin index didn't register them. Dual-exported
@@ -98,7 +114,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(40); // 20 flat + 20 categorized
+    expect(ruleKeys.length).toBe(52); // 26 flat + 26 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

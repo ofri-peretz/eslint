@@ -1136,6 +1136,36 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "max-switch-cases": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-redundant-boolean-literal": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "max-nested-calls": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-intermediate-array-in-for-of": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-redundant-assignment": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-outer-scope-in-isolated-function": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "enforcement"
     }
   },
   "eslint-plugin-mcp-sdk-security": {

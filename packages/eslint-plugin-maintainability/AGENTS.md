@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 11    | 0      | 11       |
+| `recommended` | 17    | 1      | 16       |
 
 ### `recommended`
 
-11 rules:
+17 rules:
 
 - `cognitive-complexity` (warn): Enforces a maximum cognitive complexity threshold with refactoring guidance.
 - `identical-functions` (warn): Detects duplicate function implementations with DRY refactoring suggestions.
@@ -42,6 +42,12 @@ Each preset is one flat config object: put it in the array as an element, do not
 - `prefer-merged-if` (warn): Prefer one if with && over an if whose only statement is another if, neither with an else.
 - `prefer-direct-boolean-return` (warn): Prefer returning a condition over an if that returns true in one branch and false in the other.
 - `no-redundant-jump` (warn): Disallow a bare return or continue that is the last thing its function or loop does.
+- `max-switch-cases` (warn): Limit the number of non-empty cases in a switch statement.
+- `no-redundant-boolean-literal` (warn): Disallow boolean literals in comparisons, logical expressions and negations that add nothing.
+- `max-nested-calls` (warn): Limit how deep calls are nested inside call arguments.
+- `no-intermediate-array-in-for-of` (warn): Disallow .map() and .filter() directly in a for...of header, which allocates an array just to loop over it.
+- `no-redundant-assignment` (warn): Disallow assigning a variable the value it already holds in straight-line code.
+- `no-outer-scope-in-isolated-function` (error): Disallow functions that are serialised and run elsewhere from using variables of their enclosing scope.
 - `no-negated-comparison` (warn): Disallow negating an equality comparison.
 - `no-same-line-if` (warn): Disallow an if on the line where the previous multi-line if ends.
 - `no-misleading-unbraced-body` (warn): Disallow a statement indented as if inside the unbraced body above it.
