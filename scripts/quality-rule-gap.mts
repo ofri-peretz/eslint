@@ -132,7 +132,7 @@ const MAP: Record<string, string> = {
     'covered:express-security/no-insecure-cookie-options',
   'sonarjs/cookie-no-httponly':
     'covered:browser-security/require-cookie-secure-attrs',
-  'sonarjs/pseudo-random': 'partial:node-security/no-math-random-crypto',
+  'sonarjs/pseudo-random': 'covered:node-security/no-math-random-crypto',
   'sonarjs/file-uploads': 'covered:express-security/require-upload-size-limit',
   'sonarjs/xml-parser-xxe': 'covered:secure-coding/no-xxe-injection',
   'sonarjs/post-message':

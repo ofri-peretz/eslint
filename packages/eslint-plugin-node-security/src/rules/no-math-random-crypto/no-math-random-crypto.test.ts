@@ -87,6 +87,7 @@ describe('no-math-random-crypto', () => {
       },
       // FN GUARD — turning the option off reports everywhere, including fixtures.
       {
+        name: 'allowInTests: false reports a token draw inside a test-utils file',
         code: 'const token = Math.random().toString(36);',
         filename: 'src/test-utils/build-user.ts',
         options: [{ allowInTests: false }],

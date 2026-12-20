@@ -56,3 +56,54 @@ export const token = random().toString(36);`,
     ],
   });
 });
+
+describe('no-math-random-crypto key-material sinks', () => {
+  ruleTester.run(
+    'a draw passed to a node:crypto key slot',
+    noMathRandomCrypto,
+    {
+      valid: [
+        {
+          name: 'a draw hashed with createHash is a digest input, not key material',
+          code: `import { createHash } from 'node:crypto';
+export const h = createHash('sha1').update(String(Math.random())).digest('hex');`,
+        },
+        {
+          name: 'the algorithm slot of createHmac is not key material',
+          code: `import { createHmac } from 'node:crypto';
+export const h = createHmac(pick(Math.random()), key);`,
+        },
+        {
+          name: 'a same-named local createHmac is not node:crypto',
+          code: `const createHmac = (a, b) => b;
+export const h = createHmac('sha256', String(Math.random()));`,
+        },
+        {
+          name: 'a CSPRNG key is fine',
+          code: `import { createHmac, randomBytes } from 'node:crypto';
+export const h = createHmac('sha256', randomBytes(32));`,
+        },
+      ],
+      invalid: [
+        {
+          name: 'createHmac key from Math.random',
+          code: `import { createHmac } from 'node:crypto';
+export const h = createHmac('sha256', String(Math.random())).update(d).digest();`,
+          errors: 1,
+        },
+        {
+          name: 'createCipheriv iv from Math.random through a namespace import',
+          code: `import * as c from 'crypto';
+export const x = c.createCipheriv('aes-256-cbc', key, Buffer.from(Math.random().toString()));`,
+          errors: 1,
+        },
+        {
+          name: 'pbkdf2Sync salt from Math.random through require',
+          code: `const { pbkdf2Sync } = require('node:crypto');
+module.exports = pbkdf2Sync(pw, String(Math.random()), 1000, 32, 'sha256');`,
+          errors: 1,
+        },
+      ],
+    },
+  );
+});
