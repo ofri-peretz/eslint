@@ -48,9 +48,10 @@ export const maxSwitchCases = createRule<RuleOptions, MessageIds>({
     ],
   },
   defaultOptions: [{ max: 30 }],
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>, [{ max }]) {
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>, options) {
     return {
       SwitchStatement(node: TSESTree.SwitchStatement) {
+        const [{ max }] = options();
         const count = node.cases.filter(
           (c) => c.test !== null && c.consequent.length > 0,
         ).length;

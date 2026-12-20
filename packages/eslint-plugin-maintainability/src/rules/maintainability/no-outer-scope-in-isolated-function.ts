@@ -76,10 +76,10 @@ export const noOuterScopeInIsolatedFunction = createRule<
   defaultOptions: [
     { functions: ['makeSynchronous', 'workerize'], comments: ['@isolated'] },
   ],
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>, [options]) {
-    const functions = new Set(options.functions);
-    const { comments } = options;
-    const { sourceCode } = context;
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>, options) {
+    let functions: Set<string>;
+    let comments: string[];
+    let sourceCode: TSESLint.SourceCode;
 
     function reasonFor(node: Fn): string | null {
       const parent = node.parent;
@@ -124,6 +124,12 @@ export const noOuterScopeInIsolatedFunction = createRule<
       }
     }
     return {
+      before() {
+        const [o] = options();
+        functions = new Set(o.functions);
+        comments = o.comments;
+        sourceCode = context.sourceCode;
+      },
       FunctionDeclaration: check,
       FunctionExpression: check,
       ArrowFunctionExpression: check,

@@ -60,8 +60,9 @@ export const maxNestedCalls = createRule<RuleOptions, MessageIds>({
     ],
   },
   defaultOptions: [{ max: 3 }],
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>, [{ max }]) {
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>, options) {
     const check = (node: TSESTree.CallExpression | TSESTree.NewExpression) => {
+      const [{ max }] = options();
       let depth = 1;
       let child: TSESTree.Node = node;
       for (
