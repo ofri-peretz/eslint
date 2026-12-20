@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-react-features` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.4.9
+
+### Patch Changes
+
+- **🐛 Fix** — Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.
+
 ## 2.4.8
 
 ### Patch Changes
