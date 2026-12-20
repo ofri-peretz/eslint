@@ -115,7 +115,7 @@ const PLUGIN_ALLOWED_ENVIRONMENTS: Record<string, string[]> = {
   // Every rule gates on a CLI host (commander, yargs, burgee) proven by binding.
   'eslint-plugin-cli-floor': ['cli'],
   // Quality plugins — all universal
-  'eslint-plugin-conventions': ['universal'],
+  'eslint-plugin-conventions': ['universal', 'node'],
   'eslint-plugin-maintainability': ['universal'],
   'eslint-plugin-reliability': ['universal'],
   'eslint-plugin-modernization': ['universal'],

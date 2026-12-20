@@ -621,3 +621,8 @@ reliability	promise-executor-param-names	unaware
 reliability	no-nonstandard-promise-method	unaware	
 reliability	valid-promise-method-args	unaware	
 reliability	prefer-catch	unaware	
+conventions	class-name	unaware	
+conventions	consistent-date-clone	unaware	
+conventions	consistent-empty-array-spread	unaware	
+conventions	consistent-json-file-read	unaware	
+conventions	consistent-optional-chaining	unaware	

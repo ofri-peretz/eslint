@@ -263,6 +263,11 @@ describe('Social Embeds - Tweet Integrity', () => {
           );
         }
       } catch (error: unknown) {
+        // 403 = the API refuses this client (rate limit / IP block), not a missing tweet: unverifiable.
+        if ((error as { status?: number })?.status === 403) {
+          console.warn(`Tweet ${id}: API returned 403, cannot verify`);
+          continue;
+        }
         const errorMessage =
           error instanceof Error ? error.message : String(error);
         brokenTweets.push({

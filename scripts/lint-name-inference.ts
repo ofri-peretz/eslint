@@ -338,6 +338,12 @@ const REGISTERED: RegistryEntry[] = [
 
   // --- The spelling IS the specification. Not a heuristic. ---
   {
+    file: 'eslint-plugin-conventions/src/rules/conventions/consistent-json-file-read.ts',
+    direction: 'report',
+    reason:
+      'The regex tests the VALUE of an encoding string literal (`utf8`, `utf-8`, `UTF8`) passed to `readFile`, not an identifier name; the encoding spelling is the specification.',
+  },
+  {
     file: 'eslint-plugin-conventions/src/rules/conventions/custom-error-definition.ts',
     direction: 'report',
     reason:

@@ -1,0 +1,56 @@
+---
+title: consistent-date-clone
+description: "Disallow `new Date(date.getTime())`; pass the date itself."
+tags: ['conventions']
+category: quality
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                                                                                                                                |
+| ------------ | -------------------------------------------------------------------------------------------------------------------------------------- |
+| **Severity** | Low                                                                                                                                    |
+| **Auto-Fix** | Auto-fix                                                                                                                               |
+| **Category** | Conventions                                                                                                                            |
+| **Same as**  | [`unicorn/consistent-date-clone`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-date-clone.md) |
+
+## Examples
+
+### ❌ Incorrect
+
+```js
+const copy = new Date(date.getTime());
+```
+
+### ✅ Correct
+
+```js
+const copy = new Date(date);
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- A `getTime()` call with arguments.
+- `new Date(+date)` and `new Date(Number(date))`.
+- A `getTime` call on something that is not a `Date` (it cannot be told apart without types).
+
+## When Not To Use It
+
+Turn it off if [`unicorn/consistent-date-clone`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-date-clone.md) already runs on the same files.
