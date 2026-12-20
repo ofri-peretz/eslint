@@ -418,6 +418,25 @@ function isPromiseReturningAnnotation(
   );
 }
 
+/**
+ * Cypress commands (`cy.get(...).click().then(...)`) are chainables, not
+ * promises: `.then` there takes a callback and nothing rejects into the void.
+ * The chain's root is the global `cy`, matched by exact name.
+ */
+function isCypressChain(node: TSESTree.CallExpression): boolean {
+  let current: TSESTree.Node = node;
+  for (;;) {
+    if (current.type === AST_NODE_TYPES.CallExpression)
+      current = current.callee;
+    else if (current.type === AST_NODE_TYPES.MemberExpression)
+      current = current.object;
+    else
+      return (
+        current.type === AST_NODE_TYPES.Identifier && current.name === 'cy'
+      );
+  }
+}
+
 export function isLikelyPromiseExpression(node: TSESTree.Node): boolean {
   if (node.type !== 'CallExpression') return false;
   const callee = (node as TSESTree.CallExpression).callee;
@@ -624,6 +643,15 @@ function isValueConsumed(node: TSESTree.Node): boolean {
   }
 }
 
+function isEmptyFunction(node: TSESTree.Node): boolean {
+  return (
+    (node.type === AST_NODE_TYPES.ArrowFunctionExpression ||
+      node.type === AST_NODE_TYPES.FunctionExpression) &&
+    node.body.type === AST_NODE_TYPES.BlockStatement &&
+    node.body.body.length === 0
+  );
+}
+
 /**
  * `p.then(onFulfilled, onRejected)` — the rejection handler is the second argument.
  *
@@ -650,6 +678,10 @@ function isThenWithRejectionHandler(node: TSESTree.CallExpression): boolean {
   ) {
     candidate = candidate.expression;
   }
+
+  // An empty function swallows the rejection without handling it — the same
+  // verdict the `.catch(() => {})` branch gives.
+  if (isEmptyFunction(candidate)) return false;
 
   switch (candidate.type) {
     case AST_NODE_TYPES.ArrowFunctionExpression:
@@ -1017,13 +1049,30 @@ export const noUnhandledPromise = createRule<RuleOptions, MessageIds>({
         return;
       }
 
+      if (isCypressChain(node)) return;
+
+      // `p["catch"](h)`: the inner call is handled by the computed catch. Only
+      // `catch` — the `["then"]` spelling keeps its documented double report.
+      {
+        const up = node.parent;
+        if (
+          up?.type === AST_NODE_TYPES.MemberExpression &&
+          up.object === node &&
+          up.computed &&
+          propertyName(up) === 'catch' &&
+          up.parent?.type === AST_NODE_TYPES.CallExpression &&
+          up.parent.callee === up &&
+          catchHasHandler(up.parent)
+        ) {
+          return;
+        }
+      }
+
       // Skip calls to promise methods (.then, .catch, .finally) as they are handled by definition
       // But only if they have meaningful callbacks
-      if (
-        node.callee.type === 'MemberExpression' &&
-        node.callee.property.type === 'Identifier'
-      ) {
-        const methodName = node.callee.property.name;
+      if (node.callee.type === 'MemberExpression') {
+        // `p["catch"](h)` is `p.catch(h)`.
+        const methodName = propertyName(node.callee);
         /**
          * `.catch` terminates a chain; `.then` and `.finally` do not.
          *

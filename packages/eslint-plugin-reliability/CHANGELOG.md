@@ -5,6 +5,18 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.12.0
+
+### Minor Changes
+
+- **✨ Feature** — three promise rules now report what eslint-plugin-promise reports, so each may report more on upgrade (see each rule's "Behaviour" section). `no-double-promise-settle` follows every path through the executor (branches, loops, `switch`, `try`/`catch`/`finally`, nested callbacks) and passes all 31 of `no-multiple-resolved`'s cases. `no-redundant-promise-wrap` also reports `Promise.resolve`/`Promise.reject` returned from `.then(ok, err)` and `.catch` handlers: 51/51 of `no-return-wrap`. `no-unhandled-promise` treats `p["catch"](h)` as `.catch`, ignores Cypress `cy` chains and reports an empty `.then` rejection handler: 31/43 of `catch-or-return`, the rest deliberate (a two-argument `.then` counts as handled).
+
+## 5.11.0
+
+### Minor Changes
+
+- **✨ Feature** — thirteen promise rules matching eslint-plugin-promise. In `recommended`: `require-then-return` (always-return), `no-nested-then` (no-nesting), `no-callback-in-promise`, `no-promise-in-callback`, `no-finally-callback-return` (no-return-in-finally), `promise-executor-param-names` (param-names) and `valid-promise-method-args` (valid-params) as warnings, and `no-new-promise-static` (no-new-statics) as an error. Exported but off by default: `no-new-promise` (avoid-new), `no-nonstandard-promise-method` (spec-only), `prefer-await-to-callbacks`, `prefer-await-to-then` and `prefer-catch`.
+
 ## 5.10.1
 
 ### Patch Changes

@@ -219,7 +219,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.10.1',
+    version: '5.12.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
