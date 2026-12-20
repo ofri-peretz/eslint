@@ -18,18 +18,22 @@
 // `import post = require('m')` is judged exactly like the same property
 // anywhere else (ImportEqualsProp): the binding is not a session middleware,
 // and resolving it must not end the run.
+// A literal handed to a wallet SDK's mnemonic importer (`Wallet.fromPhrase` bound
+// from 'ethers') is reported whatever its shape (WalletImporter): a seed phrase
+// in the source is compromised.
 // (The test-file skip is not modelled: the harness lints one filename per model.)
 module no_hardcoded_credentials {
   type Value = StripeLive | GithubPat | AwsAkia | Jwt | DbUrl | Blob32
              | Blob25 | WeakPwd | MixedClass
              | I18nKey | Sentence | Placeholder | Repeated | Charset
-             | RouteTemplate | ErrorCode | CodeWithDigit
-  type Slot = CredVar | NeutralVar | CredProp | WeakKeyProp | ImportEqualsProp
+             | RouteTemplate | ErrorCode | CodeWithDigit | Mnemonic
+  type Slot = CredVar | NeutralVar | CredProp | WeakKeyProp | ImportEqualsProp | WalletImporter
 
   pure def structural(v: Value): bool = Set(StripeLive, GithubPat, AwsAkia, Jwt, DbUrl, Blob32).contains(v)
 
   pure def reports(v: Value, s: Slot): bool =
-    structural(v)
+    s == WalletImporter
+      or structural(v)
       or (Set(CredVar, CredProp, ImportEqualsProp).contains(s) and Set(Blob25, WeakPwd, MixedClass, Charset, CodeWithDigit).contains(v))
       or (s == CredVar and v == ErrorCode)
       or (s == WeakKeyProp and v == Blob25)
@@ -41,8 +45,8 @@ module no_hardcoded_credentials {
   action step = {
     nondet v = Set(StripeLive, GithubPat, AwsAkia, Jwt, DbUrl, Blob32, Blob25, WeakPwd, MixedClass,
                    I18nKey, Sentence, Placeholder, Repeated, Charset,
-                   RouteTemplate, ErrorCode, CodeWithDigit).oneOf()
-    nondet s = Set(CredVar, NeutralVar, CredProp, WeakKeyProp, ImportEqualsProp).oneOf()
+                   RouteTemplate, ErrorCode, CodeWithDigit, Mnemonic).oneOf()
+    nondet s = Set(CredVar, NeutralVar, CredProp, WeakKeyProp, ImportEqualsProp, WalletImporter).oneOf()
     all { value' = v, slot' = s, verdict' = reports(v, s) }
   }
 
