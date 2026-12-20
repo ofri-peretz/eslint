@@ -318,6 +318,21 @@ for (const prop of pollutionAttempts) {
 | **ESLint MCP**                    | ✅ Optimized            | ❌ No                  | ❌ No                 |
 | **Fix Suggestions**               | ✅ Detailed             | ⚠️ Basic               | ⚠️ Basic              |
 
+## When Not To Use It
+
+- **Tools whose keys are always yours.** Build scripts, code generators and migrations index objects with keys they made themselves. No outside input reaches the key, so the report is noise.
+- **Objects with no prototype.** If the target is made with `Object.create(null)` or is a `Map`, a key like `__proto__` is just an ordinary key. Disable the rule on that line.
+- **Test files.** Tests often write to an object with a computed key on purpose. Turn the rule off for the test folder instead of the whole project.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/detect-object-injection -- key comes from our own fixed list
+cache[key] = value;
+```
+
+If the key can come from a user, do not disable the rule. Check the key against an allow-list first.
+
 ## Related Rules
 
 - [`detect-eval-with-expression`](./detect-eval-with-expression.md) - Prevents code injection via eval()

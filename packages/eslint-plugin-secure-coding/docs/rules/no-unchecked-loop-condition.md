@@ -206,6 +206,19 @@ loop bounds reached from user input. See
 `benchmarks/rule-corpus/secure-coding__no-unchecked-loop-condition/MANIFEST.md`, which
 keeps undecidable shapes as measured misses rather than guessed reports.
 
+## When Not To Use It
+
+- A worker, daemon or server loop that is meant to run for the life of the process, such as `while (true) { await queue.next(); }`, and stops only when the process is killed. Disable the one line.
+- A loop count taken from a request field that a validation layer (a schema check, for example) has already capped before this code runs. The rule only sees names, so it still reports. Disable that line and say where the cap is.
+- Test files and fixtures with loops over fake data.
+
+```js
+// eslint-disable-next-line secure-coding/no-unchecked-loop-condition -- worker loop; process manager stops it
+while (true) {
+  await handleNextJob();
+}
+```
+
 ## Further Reading
 
 - **[CWE-400](https://cwe.mitre.org/data/definitions/400.html)** - Uncontrolled resource consumption

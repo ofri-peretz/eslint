@@ -125,7 +125,7 @@ import { Pool } from 'pg';
 pool.query('SELECT * FROM users WHERE id = ' + req.params.id); // → pg/no-unsafe-query
 ```
 
-## Known limits
+## Known False Negatives
 
 - A **reassigned** query builder (`let sql = '…'; sql += ' AND x = ' + x`) is not
   followed. The driver-scoped rules track `+=` because they already know the
