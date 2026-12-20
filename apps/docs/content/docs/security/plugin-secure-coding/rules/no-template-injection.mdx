@@ -133,7 +133,7 @@ Handlebars.compile(tpl); // not reported: `tpl` says nothing about its origin
 
 ```js
 Handlebars.compile(req.template); // not reported: `req` alone is not enough
-Handlebars.compile(process.env.TPL); // not reported: only `process.argv` counts
+Handlebars.compile(process.env.TPL); // not reported: `TPL` has no untrusted-name word, and `process.env` is not a request root
 ```
 
 ### A deeply nested expression
