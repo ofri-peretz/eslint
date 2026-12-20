@@ -63,8 +63,14 @@ const UTIL_FILE = /(?:^|\/)src\/utils\/([^/]+)\.ts$/;
 /**
  * `src/rules/<rule>/index.ts` or `src/rules/<rule>.ts` → `<rule>`. Test files are never mutated, but a
  * caller can pass any path (e.g. a git diff) so they are filtered here too.
+ *
+ * Given `pluginDir`, a folder with no `index.ts` is a CATEGORY (the layout
+ * reliability, conventions, maintainability, operability and react-features
+ * use): `src/rules/<category>/<rule>.ts` → `<category>/<rule>`, one unit per
+ * rule. Without it every rule in a category would share one unit, so a new
+ * rule there would never need its own banked score.
  */
-export function ruleOf(file: string): string | undefined {
+export function ruleOf(file: string, pluginDir?: string): string | undefined {
   if (/\.(test|spec)\.ts$/.test(file) || file.includes('/__tests__/'))
     return undefined;
   // A shared helper the rules import is graded as its own unit.
@@ -72,7 +78,16 @@ export function ruleOf(file: string): string | undefined {
   if (util) return util === 'index' ? undefined : `utils/${util}`;
   const m = RULE_FILE.exec(file.replaceAll('\\', '/'));
   const rule = m?.[1] ?? m?.[2];
-  return rule === 'index' ? undefined : rule;
+  if (rule === 'index') return undefined;
+  const base = m?.[1] && m[0].slice(m[0].lastIndexOf('/') + 1, -'.ts'.length);
+  if (
+    pluginDir &&
+    base &&
+    base !== 'index' &&
+    !existsSync(join(pluginDir, 'src', 'rules', rule!, 'index.ts'))
+  )
+    return `${rule}/${base}`;
+  return rule;
 }
 
 /**
@@ -101,11 +116,12 @@ export function ruleOf(file: string): string | undefined {
 export function scoreReport(
   report: MutationReport,
   ran: Iterable<string>,
+  pluginDir?: string,
 ): Record<string, RuleScore> {
   const inRun = new Set(ran);
   const tally = new Map<string, Omit<RuleScore, 'score'>>();
   for (const [file, { mutants }] of Object.entries(report.files)) {
-    const rule = ruleOf(file);
+    const rule = ruleOf(file, pluginDir);
     if (!rule || !inRun.has(rule)) continue;
     const t = tally.get(rule) ?? {
       killed: 0,
@@ -234,8 +250,14 @@ export function shippedRules(pluginDir: string): string[] {
   const dir = join(pluginDir, 'src', 'rules');
   const utils = join(pluginDir, 'src', 'utils');
   return [
-    ...readdirSync(dir).map((d) =>
-      statSync(join(dir, d)).isDirectory() ? d : ruleOf(`src/rules/${d}`),
+    ...readdirSync(dir).flatMap((d) =>
+      !statSync(join(dir, d)).isDirectory()
+        ? [ruleOf(`src/rules/${d}`)]
+        : existsSync(join(dir, d, 'index.ts'))
+          ? [d]
+          : readdirSync(join(dir, d)).map((f) =>
+              ruleOf(`src/rules/${d}/${f}`, pluginDir),
+            ),
     ),
     ...(existsSync(utils)
       ? readdirSync(utils).map((f) => ruleOf(`src/utils/${f}`))

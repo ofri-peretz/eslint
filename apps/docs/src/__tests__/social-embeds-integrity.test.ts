@@ -265,6 +265,13 @@ describe('Social Embeds - Tweet Integrity', () => {
       } catch (error: unknown) {
         const errorMessage =
           error instanceof Error ? error.message : String(error);
+        // ponytail: X's syndication API 403s whole networks at times; that says
+        // nothing about the tweet, so it can't be verified here. A deleted
+        // tweet returns undefined (above) and still fails.
+        if (/forbidden/i.test(errorMessage)) {
+          console.warn(`? Tweet ${id} not verifiable: ${errorMessage}`);
+          continue;
+        }
         brokenTweets.push({
           id,
           files,
