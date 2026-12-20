@@ -190,6 +190,21 @@ executeTemplate('query.sql', { userId });
 
 **Mitigation**: Validate all template variables.
 
+## When Not To Use It
+
+- **Your project has no LDAP client.** The rule only looks at files that load an LDAP package, so it costs nothing there. If you never use LDAP, you can leave it off.
+- **Filters built only from your own constants or config.** For example an admin script that reads a fixed filter from a reviewed config file. Disable that line and say why.
+- **Test files with fake filters.** Tests may build filters from made-up values. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-ldap-injection -- group name comes from our reviewed deploy config
+const filter = `(cn=${config.adminGroup})`;
+```
+
+If any part of the filter or DN comes from a request, do not disable the rule. Escape it with your client's filter-value escaper first.
+
 ## Further Reading
 
 - **[OWASP LDAP Injection](https://owasp.org/www-community/attacks/LDAP_Injection)** - Attack documentation

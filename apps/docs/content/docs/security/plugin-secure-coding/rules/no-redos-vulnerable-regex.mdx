@@ -222,6 +222,17 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- The regex only ever runs on short input you wrote yourself, such as a build script that parses your own config file. A slow pattern there cannot be attacked.
+- The pattern runs through a linear-time engine. The rule already skips a pattern passed to `new RE2(...)` from the `re2` package, so you rarely need to disable it for that.
+- Test files that hold slow patterns on purpose, for example to prove a fix. Disable the rule for those files.
+
+```js
+// eslint-disable-next-line secure-coding/no-redos-vulnerable-regex -- runs only on our own fixed 20-char build tags
+const tag = /(a+)+$/;
+```
+
 ## Further Reading
 
 - [OWASP: Regular Expression Denial of Service](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS)

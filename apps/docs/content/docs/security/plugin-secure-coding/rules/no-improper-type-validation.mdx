@@ -195,6 +195,22 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- **Code that never sees data from outside.** Internal helpers whose arguments are always built by your own code, where `typeof x === 'object'` is a real, known-safe check.
+- **Code that runs in a single realm.** If nothing in your app creates objects in an iframe, a worker or a `vm` context, `instanceof` is reliable. Set `allowInstanceofSameRealm` or disable the rule on those lines.
+- **Loose equality between values you know have the same type.** The rule cannot prove the types of two variables, so it may report `a == b`. (`x == null` is never reported.) If your project already runs `eqeqeq`, set `checkLooseEquality: false`, or disable the rule on that line.
+- **Test files.** Tests may check odd values with loose operators. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-improper-type-validation -- internal helper, value is always built by our own code
+if (typeof config === 'object') use(config);
+```
+
+If the value can come from a user, do not disable the rule. Check `null` explicitly or validate with a schema library.
+
 ## Further Reading
 
 - **[CWE-1287](https://cwe.mitre.org/data/definitions/1287.html)** - Improper validation of specified type
