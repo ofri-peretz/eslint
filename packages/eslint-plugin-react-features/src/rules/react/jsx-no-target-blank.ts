@@ -180,10 +180,7 @@ function componentAttributes(
 export const jsxNoTargetBlank = createRule<RuleOptions, MessageIds>({
   name: 'jsx-no-target-blank',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/jsx-no-target-blank',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/jsx-no-target-blank' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-no-target-blank.md',

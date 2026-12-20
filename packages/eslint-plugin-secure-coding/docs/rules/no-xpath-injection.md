@@ -157,6 +157,17 @@ executeTemplate('query.sql', { userId });
 
 **Mitigation**: Validate all template variables.
 
+## When Not To Use It
+
+- Tools that query XML you own, such as a build script that reads your own config file with a fixed query. No outside user can change the query text.
+- The value in the query is checked against a fixed list or pattern first, in a way the rule cannot recognize. The rule knows validators by name (see `xpathValidationFunctions`), so adding your validator there is better than turning the rule off.
+- Test files that build XPath strings from fixtures.
+
+```js
+// eslint-disable-next-line secure-coding/no-xpath-injection -- `section` is checked against SECTIONS above
+const nodes = xpath.select(`/doc/${section}/item`, doc);
+```
+
 ## Further Reading
 
 - **[OWASP XPath Injection](https://owasp.org/www-community/attacks/XPATH_Injection)** - Attack documentation

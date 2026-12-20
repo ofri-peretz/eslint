@@ -31,9 +31,7 @@ const INVERSE: Record<string, string> = {
 export const noNegatedComparison = createRule<RuleOptions, MessageIds>({
   name: 'no-negated-comparison',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-negated-comparison.md',

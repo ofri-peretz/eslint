@@ -18,10 +18,7 @@ type MessageIds = 'noRedundantShouldComponentUpdate';
 export const noRedundantShouldComponentUpdate = createRule<[], MessageIds>({
   name: 'no-redundant-should-component-update',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-redundant-should-component-update',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-redundant-should-component-update' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-redundant-should-component-update.md',

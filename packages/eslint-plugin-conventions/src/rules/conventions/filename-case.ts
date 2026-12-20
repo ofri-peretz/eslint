@@ -55,10 +55,7 @@ type RuleOptions = [Options?];
 export const filenameCase = createRule<RuleOptions, MessageIds>({
   name: 'filename-case',
   meta: {
-    interop: {
-      runtimes: ['eslint'],
-      nativeEquivalent: 'unicorn/filename-case',
-    },
+    interop: { runtimes: ['eslint'], nativeEquivalent: 'unicorn/filename-case' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/filename-case.md',

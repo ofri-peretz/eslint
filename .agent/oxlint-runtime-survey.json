@@ -1047,6 +1047,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/expression-complexity": {
+      "cases": 13,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/identical-functions": {
       "cases": 55,
       "failed": 0,
@@ -1067,6 +1072,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/expression-complexity": {
+      "cases": 13,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/identical-functions": {
       "cases": 55,
       "failed": 0,
@@ -1077,8 +1087,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/max-switch-cases": {
+      "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/nested-complexity-hotspots": {
       "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-duplicate-string": {
+      "cases": 27,
       "failed": 0,
       "examples": []
     },
@@ -1102,8 +1122,33 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/no-nested-assignment": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-nested-functions": {
+      "cases": 9,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-nested-switch": {
+      "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-nested-template-literals": {
+      "cases": 7,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/no-nested-ternary": {
       "cases": 69,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-redundant-boolean": {
+      "cases": 18,
       "failed": 0,
       "examples": []
     },
@@ -1157,8 +1202,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/max-switch-cases": {
+      "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/nested-complexity-hotspots": {
       "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-duplicate-string": {
+      "cases": 27,
       "failed": 0,
       "examples": []
     },
@@ -1182,8 +1237,33 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/no-nested-assignment": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-nested-functions": {
+      "cases": 9,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-nested-switch": {
+      "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-nested-template-literals": {
+      "cases": 7,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/no-nested-ternary": {
       "cases": 69,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-redundant-boolean": {
+      "cases": 18,
       "failed": 0,
       "examples": []
     },

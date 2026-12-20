@@ -134,9 +134,7 @@ function collectUpdated(node: TSESTree.Node, out: Set<string>): void {
 export const noMismatchedLoopCounter = createRule<RuleOptions, MessageIds>({
   name: 'no-mismatched-loop-counter',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-mismatched-loop-counter.md',

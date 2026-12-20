@@ -19,9 +19,7 @@ import { getFragmentPragma, getPragma } from '../../utils/react-settings';
 export const jsxUsesReact = createRule<[], never>({
   name: 'jsx-uses-react',
   meta: {
-    interop: {
-      runtimes: ['eslint'],
-    },
+    interop: { runtimes: ['eslint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-uses-react.md',

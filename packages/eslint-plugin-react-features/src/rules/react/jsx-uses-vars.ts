@@ -18,9 +18,7 @@ const INTRINSIC = /^[a-z]/;
 export const jsxUsesVars = createRule<[], never>({
   name: 'jsx-uses-vars',
   meta: {
-    interop: {
-      runtimes: ['eslint'],
-    },
+    interop: { runtimes: ['eslint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-uses-vars.md',

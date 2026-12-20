@@ -80,10 +80,7 @@ type LinkComponentSetting =
 export const jsxNoScriptUrl = createRule<RuleOptions, MessageIds>({
   name: 'jsx-no-script-url',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/jsx-no-script-url',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/jsx-no-script-url' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-no-script-url.md',

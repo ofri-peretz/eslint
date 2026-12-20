@@ -200,6 +200,41 @@ function corpus(): SocialCorpus {
   return c;
 }
 
+// Tweet 20 (the first public tweet) is the control. When the syndication
+// endpoint refuses it, the endpoint is down or blocking us (it answers
+// "Forbidden." for every ID since Dec 2026), and no embed can be judged.
+const CONTROL_TWEET_ID = '20';
+
+type FetchTweet = (id: string) => Promise<unknown>;
+
+async function fetchError(fetchTweet: FetchTweet, id: string) {
+  try {
+    return (await fetchTweet(id))
+      ? undefined
+      : 'Tweet not found (returned undefined)';
+  } catch (error: unknown) {
+    return error instanceof Error ? error.message : String(error);
+  }
+}
+
+async function checkTweets(
+  ids: string[],
+  fetchTweet: FetchTweet,
+): Promise<{ skipped: string } | { broken: { id: string; error: string }[] }> {
+  const controlError = await fetchError(fetchTweet, CONTROL_TWEET_ID);
+  if (controlError) {
+    return {
+      skipped: `Tweet syndication endpoint refused control tweet ${CONTROL_TWEET_ID} (${controlError}); live check skipped, embeds are verified against cached-tweets.json instead.`,
+    };
+  }
+  const broken: { id: string; error: string }[] = [];
+  for (const id of ids) {
+    const error = await fetchError(fetchTweet, id);
+    if (error) broken.push({ id, error });
+  }
+  return { broken };
+}
+
 // ============================================================================
 // Tests: Tweet Embed Validation
 // ============================================================================
@@ -232,7 +267,7 @@ describe('Social Embeds - Tweet Integrity', () => {
     expect(tweetReferences.size).toBeGreaterThan(0);
   });
 
-  it('should validate all tweet IDs are fetchable (no "Tweet not found" errors)', async () => {
+  it('should validate all tweet IDs are fetchable (no "Tweet not found" errors)', async (ctx) => {
     const { tweets: tweetReferences } = corpus();
 
     if (tweetReferences.size === 0) {
@@ -240,78 +275,57 @@ describe('Social Embeds - Tweet Integrity', () => {
       return;
     }
 
-    const brokenTweets: {
-      id: string;
-      files: string[];
-      error: string;
-    }[] = [];
-
-    // Validate each tweet ID
-    for (const [id, { files }] of tweetReferences) {
-      try {
-        const tweet = await getTweet(id);
-
-        if (!tweet) {
-          brokenTweets.push({
-            id,
-            files,
-            error: 'Tweet not found (returned undefined)',
-          });
-        } else {
-          console.log(
-            `✓ Tweet ${id} is valid: "@${tweet.user?.screen_name}" - "${tweet.text?.slice(0, 50)}..."`,
-          );
-        }
-      } catch (error: unknown) {
-        const errorMessage =
-          error instanceof Error ? error.message : String(error);
-        // ponytail: X's syndication API 403s whole networks at times; that says
-        // nothing about the tweet, so it can't be verified here. A deleted
-        // tweet returns undefined (above) and still fails.
-        if (/forbidden/i.test(errorMessage)) {
-          console.warn(`? Tweet ${id} not verifiable: ${errorMessage}`);
-          continue;
-        }
-        brokenTweets.push({
-          id,
-          files,
-          error: errorMessage,
-        });
-      }
+    const result = await checkTweets([...tweetReferences.keys()], getTweet);
+    if ('skipped' in result) {
+      // Visible in the reporter as a skip with this note, never a silent pass.
+      // Prod is still covered: the home page fetcher is cache-first and
+      // "should have all embedded tweets cached" below fails on a missing entry.
+      console.warn(result.skipped);
+      ctx.skip(result.skipped);
+      return;
     }
 
-    // Report failures with clear instructions
-    if (brokenTweets.length > 0) {
-      const report = brokenTweets
-        .map(
-          ({ id, files, error }) =>
-            `\n  Tweet ID: ${id}\n  Used in: ${files.join(', ')}\n  Error: ${error}`,
-        )
-        .join('\n');
-
-      expect(brokenTweets).toHaveLength(0);
-      console.error(`
-╔════════════════════════════════════════════════════════════════════╗
-║  BROKEN TWEET EMBEDS DETECTED - "Tweet not found" errors will     ║
-║  appear on the production site!                                    ║
-╠════════════════════════════════════════════════════════════════════╣
-║  ACTION REQUIRED:                                                  ║
-║  1. Find a valid, public tweet to replace the broken embed        ║
-║  2. Or remove the TweetCard component entirely                     ║
-║  3. Or replace with a static testimonial card                      ║
-╚════════════════════════════════════════════════════════════════════╝
-
-Broken tweets found:${report}
-
-To fix: Update the tweet ID in the file(s) listed above.
-`);
-    }
+    const report = result.broken
+      .map(
+        ({ id, error }) =>
+          `\n  Tweet ID: ${id}\n  Used in: ${tweetReferences.get(id)?.files.join(', ')}\n  Error: ${error}`,
+      )
+      .join('\n');
 
     expect(
-      brokenTweets,
-      `Found ${brokenTweets.length} broken tweet embed(s) that will show "Tweet not found" on production!`,
+      result.broken,
+      `Found ${result.broken.length} broken tweet embed(s) that will show "Tweet not found" on production! Replace or remove them:${report}`,
     ).toHaveLength(0);
   }, 30000); // 30s timeout for network calls
+});
+
+describe('checkTweets (live-fetch policy)', () => {
+  const live = new Set([CONTROL_TWEET_ID, '111', '222']);
+  const fake = async (id: string) => (live.has(id) ? { id_str: id } : undefined);
+
+  it('fails on the one missing tweet when the control and the others load', async () => {
+    expect(await checkTweets(['111', '999', '222'], fake)).toEqual({
+      broken: [{ id: '999', error: 'Tweet not found (returned undefined)' }],
+    });
+  });
+
+  it('reports a thrown error for one tweet as broken, not as an outage', async () => {
+    const throwsFor999 = async (id: string) => {
+      if (id === '999') throw new Error('Forbidden.');
+      return fake(id);
+    };
+    expect(await checkTweets(['111', '999'], throwsFor999)).toEqual({
+      broken: [{ id: '999', error: 'Forbidden.' }],
+    });
+  });
+
+  it('skips, with the reason, only when the control tweet is refused too', async () => {
+    const forbidden = async () => {
+      throw new Error('Forbidden.');
+    };
+    const result = await checkTweets(['111'], forbidden);
+    expect(result).toEqual({ skipped: expect.stringContaining('Forbidden.') });
+  });
 });
 
 // ============================================================================
