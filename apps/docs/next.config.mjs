@@ -203,15 +203,7 @@ const config = {
 
   // Bundle optimization: externalize heavy packages from SSR bundles
   // Required for twoslash TypeScript code hints
-  // typescript-estree >=8.76 requires its optional `@typescript/native` peer
-  // lazily; bundling it fails to resolve that peer, so Node loads it instead.
-  serverExternalPackages: [
-    'katex',
-    'mermaid',
-    'typescript',
-    'twoslash',
-    '@typescript-eslint/typescript-estree',
-  ],
+  serverExternalPackages: ['katex', 'mermaid', 'typescript', 'twoslash'],
 
   // Image optimization for maximum performance
   images: {

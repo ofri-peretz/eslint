@@ -13,3 +13,33 @@ bypass this advisory describes cannot happen. glob 14 is promise-only and breaks
 callback call, so no override is possible. The root and every published package's tree are
 on glob 14. Revisit when the eslint8-compat suite is retired, or by the date above.
 """
+
+# minimatch 10.2.6 at the root, pulled in only by @typescript-eslint/typescript-estree 8.68
+# (`minimatch: ^10.2.2`). typescript-eslint 8.76 moves to minimatch 11 but changes the AST
+# types that published plugins compile against, so that upgrade is its own PR.
+[[IgnoredVulns]]
+id = "GHSA-c859-jr93-m5j4"
+ignoreUntil = 2027-01-19
+reason = """
+minimatch.escape() can match more or less than its literal input. typescript-estree 8.68's
+one minimatch call (useProgramFromProjectService.js) is minimatch(filePath, pattern,
+{ dot: true }) over parserOptions.projectService.allowDefaultProject. It never calls escape().
+Clears when the typescript-eslint 8.76 upgrade lands, or by the date above.
+Dev-only, not shipped in any published package: no packages/* manifest names minimatch, glob
+or picomatch, and none has a runtime @typescript-eslint dependency. Removing exceptions like
+this one is tracked in docs/intents/2026-11-03-our-code-owns-the-tree.
+"""
+
+[[IgnoredVulns]]
+id = "GHSA-g3hv-75wg-m249"
+ignoreUntil = 2027-01-19
+reason = """
+Pattern amplification DoS that needs optimizationLevel >= 2 and an attacker-controlled
+pattern. typescript-estree 8.68 calls minimatch(filePath, pattern, { dot: true }) with the
+default optimizationLevel, and its patterns come from the repo's own allowDefaultProject
+config, not untrusted input. Clears when the typescript-eslint 8.76 upgrade lands, or by
+the date above.
+Dev-only, not shipped in any published package: no packages/* manifest names minimatch, glob
+or picomatch, and none has a runtime @typescript-eslint dependency. Removing exceptions like
+this one is tracked in docs/intents/2026-11-03-our-code-owns-the-tree.
+"""
