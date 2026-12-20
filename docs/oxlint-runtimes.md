@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **708 of 776**
-rules (91.2%) run on both engines. The 68 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **708 of 785**
+rules (90.1%) run on both engines. The 77 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -41,7 +41,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | lambda-security     |         14 / 14 |    100% |     525 / 525 |    100% |
 | maintainability     |         40 / 40 |    100% |   1762 / 1762 |    100% |
 | mcp-sdk-security    |         11 / 16 |   68.7% |   1046 / 1052 |   99.4% |
-| modernization       |           4 / 7 |   57.1% |     187 / 187 |    100% |
+| modernization       |          4 / 16 |     25% |     187 / 187 |    100% |
 | modularity          |           4 / 6 |   66.6% |     193 / 209 |   92.3% |
 | mongodb-security    |         16 / 16 |    100% |     796 / 796 |    100% |
 | mysql-security      |           3 / 3 |    100% |       68 / 68 |    100% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       708 / 776 |   91.2% | 40199 / 40293 |   99.7% |
+| **all**             |       708 / 785 |   90.1% | 40199 / 40293 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,7 +70,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |    51 |
+| No RuleTester cases to measure        | `unmeasured`      |    60 |
 
 | Rule                                             | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :----------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -99,9 +99,18 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `mcp-sdk-security/no-ssrf-in-tool`               | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 60 cases fail.                |
 | `mcp-sdk-security/no-tool-description-injection` | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 2 of 96 cases fail.                |
 | `mcp-sdk-security/no-unvalidated-tool-args`      | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 55 cases fail.                |
+| `modernization/new-for-builtins`                 | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/no-global-this`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/no-new-array`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-bigint-literals`           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-date-now`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-math-trunc`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-promise-shorthand`         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-reflect-apply`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-string-slice`              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-string-trim-start-end`     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-while`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/throw-new-error`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modularity/ddd-anemic-domain-model`             | `harness`         | The suite sets `defaultFilenames` to a domain path the rule requires; the dual tester ignores it and lints `file.ts`. 15 of 56 cases fail.                                                                                         |
 | `modularity/enforce-naming`                      | `harness`         | A RegExp option (`/^My/`) reaches oxlint's tester serialized, so `instanceof RegExp` fails; the rule works, the test translation loses the option. 1 of 27 cases fail.                                                             |
 | `nestjs-security/no-missing-validation-pipe`     | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (undecoratedDto resolves the @Body() DTO and its decorators' origin when parserOptions.project is set; syntax-only behaviour is unchanged without it). |
