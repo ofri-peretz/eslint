@@ -173,6 +173,17 @@ executeTemplate('query.sql', { userId });
 
 **Mitigation**: Validate all template variables.
 
+## When Not To Use It
+
+- The XML comes from a file you ship and control, such as a build script that parses your own config. No outside party can add an entity declaration to it.
+- A parser you have configured to refuse entities in a way the rule cannot see. The rule knows the common option names (see `safeParserOptions`), so use those when you can.
+- Test files that parse fixture XML, including XML with entity declarations used to prove your parser rejects them.
+
+```js
+// eslint-disable-next-line secure-coding/no-xxe-injection -- parses our own bundled schema, never request data
+const schema = parser.parse(bundledSchemaXml);
+```
+
 ## Further Reading
 
 - **[OWASP XXE Prevention](https://cheatsheetseries.owasp.org/cheatsheets/XML_External_Entity_Prevention_Cheat_Sheet.html)** - Prevention cheat sheet

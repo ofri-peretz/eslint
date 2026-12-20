@@ -225,6 +225,20 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- **Your project already runs `eqeqeq`.** That core rule flags the same `==` and `!=` lines. Set `reportLooseEquality: false` to keep only this rule's secret-comparison findings and avoid two reports for one line.
+- **Test files.** Tests often compare odd values on purpose. Set `allowInTests: true` instead of turning the rule off.
+- **Generated or vendored code** that you do not edit. Ignore those folders in your ESLint config.
+- **One comparison where coercion is intended.** Disable that line and say why.
+
+```js
+// eslint-disable-next-line secure-coding/no-insecure-comparison -- query string value is compared to a number on purpose
+if (req.query.page == pageNumber) next();
+```
+
+If either side is a secret, a token or a user id, do not disable the rule. Use `===`, or a timing-safe compare for secrets.
+
 ## Related Rules
 
 - [`no-unvalidated-user-input`](./no-unvalidated-user-input) - Detects unvalidated user input

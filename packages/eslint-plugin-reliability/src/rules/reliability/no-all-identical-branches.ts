@@ -30,9 +30,7 @@ type RuleOptions = [];
 export const noAllIdenticalBranches = createRule<RuleOptions, MessageIds>({
   name: 'no-all-identical-branches',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-all-identical-branches.md',

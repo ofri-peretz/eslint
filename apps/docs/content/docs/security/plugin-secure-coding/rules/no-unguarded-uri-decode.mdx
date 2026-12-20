@@ -80,6 +80,10 @@ app.get('/files/:name', (req, res) => {
 const q = new URL(req.url, base).searchParams.get('q');
 ```
 
+## Options
+
+This rule has no options.
+
 ## Not a finding
 
 - **No request or location input.** A configured URL (`new URL(process.env.HTTP_PROXY).password`) throws at startup, where the throw is the error report; an argument of unknown origin (a function parameter) is not judged.
@@ -108,6 +112,17 @@ decodeURIComponent(name);
 ```
 
 **Mitigation:** Guard the decode where the value is read, or inside the helper.
+
+## When Not To Use It
+
+- The decode sits in code that only ever sees values you built yourself, never client text. The rule only reports input it can trace to a request or the page location, so this is rare, but a wrapper that always catches the error upstream can look unguarded.
+- A framework error boundary already turns a thrown `URIError` into a 400 and you accept that for one handler. Disable that line with a reason.
+- Test files that decode fixture strings on purpose.
+
+```js
+// eslint-disable-next-line secure-coding/no-unguarded-uri-decode -- caller wraps this in try/catch and returns 400
+const name = decodeURIComponent(req.params.name);
+```
 
 ## Further Reading
 

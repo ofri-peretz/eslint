@@ -29,5 +29,10 @@
     "eslint-plugin-security-node": "^1.1.4",
     "eslint-plugin-sonarjs": "^4.2.0",
     "oxlint": "^1.0.0"
+  },
+  "overrides": {
+    "eslint-plugin-n": {
+      "minimatch": "^11.0.19"
+    }
   }
 }

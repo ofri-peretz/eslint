@@ -69,10 +69,7 @@ const FRESH = new Set<string>([
 export const noObjectTypeAsDefaultProp = createRule<[], MessageIds>({
   name: 'no-object-type-as-default-prop',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-object-type-as-default-prop',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-object-type-as-default-prop' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-object-type-as-default-prop.md',

@@ -8211,6 +8211,198 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0303",
+      "added": "2026-12-16",
+      "title": "One expression with five chained conditional operators",
+      "rationale": "`ok = a && b && c && d && e;` makes the reader hold five operands at once and a wrong `&&` or `||` hides in the middle. sonarjs/expression-complexity catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a, b, c, d, e) {\n  return a && b && c && d && e;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/expression-complexity",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/expression-complexity.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0304",
+      "added": "2026-12-16",
+      "title": "A switch with more than thirty cases",
+      "rationale": "A switch of 31 cases is a lookup table written as control flow: each new case grows a function nobody can read whole. sonarjs/max-switch-cases catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a) {\n  switch (a) {\n    case 0:\n      return 0;\n    case 1:\n      return 1;\n    case 2:\n      return 2;\n    case 3:\n      return 3;\n    case 4:\n      return 4;\n    case 5:\n      return 5;\n    case 6:\n      return 6;\n    case 7:\n      return 7;\n    case 8:\n      return 8;\n    case 9:\n      return 9;\n    case 10:\n      return 10;\n    case 11:\n      return 11;\n    case 12:\n      return 12;\n    case 13:\n      return 13;\n    case 14:\n      return 14;\n    case 15:\n      return 15;\n    case 16:\n      return 16;\n    case 17:\n      return 17;\n    case 18:\n      return 18;\n    case 19:\n      return 19;\n    case 20:\n      return 20;\n    case 21:\n      return 21;\n    case 22:\n      return 22;\n    case 23:\n      return 23;\n    case 24:\n      return 24;\n    case 25:\n      return 25;\n    case 26:\n      return 26;\n    case 27:\n      return 27;\n    case 28:\n      return 28;\n    case 29:\n      return 29;\n    case 30:\n      return 30;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-switch-cases",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-switch-cases.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0305",
+      "added": "2026-12-16",
+      "title": "The same long string literal written three times",
+      "rationale": "`\"Something went wrong, try again\"` pasted three times drifts: one copy is fixed, two are not. sonarjs/no-duplicate-string catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = \"Something went wrong, try again\";\nconst b = \"Something went wrong, try again\";\nconst c = \"Something went wrong, try again\";\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-duplicate-string",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-duplicate-string.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0306",
+      "added": "2026-12-16",
+      "title": "An assignment hidden inside another expression",
+      "rationale": "`if ((user = find(id))) { ... }` reads like a comparison, and a missing paren turns it into a bug. sonarjs/no-nested-assignment catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(id) {\n  if ((user = find(id))) {\n    return user;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0307",
+      "added": "2026-12-16",
+      "title": "Functions nested six deep",
+      "rationale": "Six levels of function inside function put the variable in scope three screens away from the code using it. sonarjs/no-nested-functions catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function a() {\n  function b() {\n    function c() {\n      function d() {\n        function e() {\n          function f() {}\n        }\n      }\n    }\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-functions",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-functions.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0308",
+      "added": "2026-12-16",
+      "title": "A switch inside a switch",
+      "rationale": "Two switches nested multiply the cases a reader must track and the inner `break` only leaves the inner one. sonarjs/no-nested-switch catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a, b) {\n  switch (a) {\n    case 1:\n      switch (b) {\n        case 1:\n          return 1;\n      }\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-switch",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-switch.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0309",
+      "added": "2026-12-16",
+      "title": "A template literal nested inside another template literal",
+      "rationale": "`${a ? `x ${b}` : c}` makes the reader count backticks to find where one string ends. sonarjs/no-nested-template-literals catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = `a ${`b ${c}`}`;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-template-literals",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-template-literals.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0310",
+      "added": "2026-12-16",
+      "title": "A comparison against a boolean literal",
+      "rationale": "`if (done == true)` says in four tokens what `if (done)` says in one, and the loose `==` coerces. sonarjs/no-redundant-boolean catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(done) {\n  if (done == true) {\n    return 1;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-boolean",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-boolean.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

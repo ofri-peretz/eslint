@@ -159,6 +159,19 @@ audit(req.body.username);
 
 **Mitigation**: Do not rely on the absence of a finding as proof a value was neutralized; the rule reports what it can attribute, not everything that is unsafe.
 
+## When Not To Use It
+
+- Your logger (or a wrapper around it) already escapes `\r` and `\n` in every message. The rule cannot see inside your logger, so it still reports. Turn it off for that one line, or for the file that holds the wrapper.
+- Test files or fixtures that log a fake `req` object. Nothing there can forge a real log record.
+- The log goes to a place where line breaks mean nothing, such as a throwaway local script.
+
+Prefer a narrow disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-log-injection -- logger escapes CR/LF in its formatter
+logger.info('login attempt: ' + req.body.username);
+```
+
 ## Further Reading
 
 - **[CWE-117](https://cwe.mitre.org/data/definitions/117.html)** — Improper Output Neutralization for Logs

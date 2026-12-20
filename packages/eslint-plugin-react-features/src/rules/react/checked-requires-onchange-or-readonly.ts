@@ -45,10 +45,7 @@ export const checkedRequiresOnchangeOrReadonly = createRule<
 >({
   name: 'checked-requires-onchange-or-readonly',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/checked-requires-onchange-or-readonly',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/checked-requires-onchange-or-readonly' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/checked-requires-onchange-or-readonly.md',

@@ -9,7 +9,7 @@
     "bytes": 4316
   },
   "packages/eslint-plugin-browser-security/AGENTS.md": {
-    "bytes": 9974
+    "bytes": 7449
   },
   "packages/eslint-plugin-conventions/AGENTS.md": {
     "bytes": 4325
@@ -18,7 +18,7 @@
     "bytes": 4634
   },
   "packages/eslint-plugin-express-security/AGENTS.md": {
-    "bytes": 9265
+    "bytes": 6601
   },
   "packages/eslint-plugin-gemini-security/AGENTS.md": {
     "bytes": 4264
@@ -27,8 +27,8 @@
     "bytes": 4879
   },
   "packages/eslint-plugin-import-next/AGENTS.md": {
-    "bytes": 11325,
-    "lines": 212
+    "bytes": 9605,
+    "lines": 186
   },
   "packages/eslint-plugin-jwt-security/AGENTS.md": {
     "bytes": 6255
@@ -40,7 +40,7 @@
     "bytes": 5306
   },
   "packages/eslint-plugin-mcp-sdk-security/AGENTS.md": {
-    "bytes": 6597
+    "bytes": 4888
   },
   "packages/eslint-plugin-mongodb-security/AGENTS.md": {
     "bytes": 6443
@@ -52,7 +52,7 @@
     "bytes": 5475
   },
   "packages/eslint-plugin-node-security/AGENTS.md": {
-    "bytes": 8952
+    "bytes": 5206
   },
   "packages/eslint-plugin-openai-security/AGENTS.md": {
     "bytes": 4269
@@ -64,16 +64,16 @@
     "bytes": 4625
   },
   "packages/eslint-plugin-react-a11y/AGENTS.md": {
-    "bytes": 8897
+    "bytes": 4142
   },
   "packages/eslint-plugin-react-features/AGENTS.md": {
     "bytes": 4881
   },
   "packages/eslint-plugin-reliability/AGENTS.md": {
-    "bytes": 7819
+    "bytes": 3384
   },
   "packages/eslint-plugin-secure-coding/AGENTS.md": {
-    "bytes": 9252
+    "bytes": 6398
   },
   "packages/eslint-plugin-sequelize-security/AGENTS.md": {
     "bytes": 4757

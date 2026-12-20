@@ -454,6 +454,21 @@ const cred = credentials[type];
 
 **Mitigation**: Audit all credential access patterns.
 
+## When Not To Use It
+
+- **Test files with fixture secrets.** Test paths are already skipped by default (`allowInTests: true`). If your fixtures live elsewhere, add a pattern to `ignorePatterns` instead of turning the rule off.
+- **Documentation and example code.** A sample app that shows a fake key on purpose is not leaking anything. Mark the value as a placeholder (`changeme`, `your-secret-here`) or disable the rule on that line.
+- **Public-by-design values.** Some keys are meant to ship in client code, such as a publishable key. Disable the rule on that line and say why.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-hardcoded-credentials -- publishable key, public by design
+const publishableKey = 'pk_live_FAKE_FOR_DOCS_ONLY_0000000000';
+```
+
+If the value is a real secret, do not disable the rule. Move it to an environment variable or a secrets manager, and rotate it, because it is already in git history.
+
 ## Related Rules
 
 - [`no-sql-injection`](./no-sql-injection.md) - Detects SQL injection vulnerabilities

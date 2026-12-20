@@ -99,9 +99,7 @@ function some(
 export const noOverwrittenElement = createRule<RuleOptions, MessageIds>({
   name: 'no-overwritten-element',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-overwritten-element.md',

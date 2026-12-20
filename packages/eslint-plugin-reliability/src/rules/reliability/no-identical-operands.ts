@@ -127,9 +127,7 @@ function isNonFiniteTest(node: TSESTree.BinaryExpression): boolean {
 export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
   name: 'no-identical-operands',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-identical-operands.md',
