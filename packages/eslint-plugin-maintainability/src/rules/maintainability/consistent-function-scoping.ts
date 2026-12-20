@@ -61,10 +61,7 @@ const LITERAL_CONTAINERS: ReadonlySet<string> = new Set([
 export const consistentFunctionScoping = createRule<RuleOptions, MessageIds>({
   name: 'consistent-function-scoping',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'unicorn/consistent-function-scoping',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/consistent-function-scoping' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/consistent-function-scoping.md',

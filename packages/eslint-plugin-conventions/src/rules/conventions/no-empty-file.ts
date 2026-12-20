@@ -30,9 +30,7 @@ const isNoCode = (statement: TSESTree.ProgramStatement) =>
 export const noEmptyFile = createRule<RuleOptions, MessageIds>({
   name: 'no-empty-file',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/no-empty-file.md',

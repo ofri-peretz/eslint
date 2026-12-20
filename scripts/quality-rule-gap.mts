@@ -235,6 +235,18 @@ const MAP: Record<string, string> = {
     'covered:maintainability/prefer-direct-boolean-return',
   'sonarjs/no-redundant-jump': 'covered:maintainability/no-redundant-jump',
   'sonarjs/no-same-line-conditional': 'covered:maintainability/no-same-line-if',
+  'sonarjs/expression-complexity':
+    'covered:maintainability/expression-complexity',
+  'sonarjs/max-switch-cases': 'covered:maintainability/max-switch-cases',
+  'sonarjs/no-duplicate-string': 'covered:maintainability/no-duplicate-string',
+  'sonarjs/no-nested-assignment':
+    'covered:maintainability/no-nested-assignment',
+  'sonarjs/no-nested-functions': 'covered:maintainability/no-nested-functions',
+  'sonarjs/no-nested-switch': 'covered:maintainability/no-nested-switch',
+  'sonarjs/no-nested-template-literals':
+    'covered:maintainability/no-nested-template-literals',
+  'sonarjs/no-redundant-boolean':
+    'covered:maintainability/no-redundant-boolean',
   'sonarjs/no-unenclosed-multiline-block':
     'covered:maintainability/no-misleading-unbraced-body',
   'sonarjs/no-invariant-returns':

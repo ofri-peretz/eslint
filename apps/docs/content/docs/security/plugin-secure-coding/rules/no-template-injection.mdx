@@ -76,6 +76,25 @@ if (!view) return res.status(404).end();
 ejs.renderFile(view, { user: req.user });
 ```
 
+## Examples
+
+### ❌ Incorrect
+
+```js
+Handlebars.compile(req.body.template);
+pug.compile('<h1>' + req.query.title + '</h1>');
+nunjucks.renderString(userString, ctx);
+Handlebars.compile(userTemplate);
+```
+
+### ✅ Correct
+
+```js
+Handlebars.compile('<h1>{{title}}</h1>');
+ejs.render('<p><%= name %></p>', { name });
+Mustache.render('Hello {{name}}', data);
+```
+
 ## Engines covered
 
 Handlebars, EJS, Pug/Jade, Nunjucks, Mustache, Lodash/Underscore `template`, and `dot`.
@@ -95,12 +114,41 @@ developers from disk, where the template path is not reachable from a request. I
 call site is trusted, prefer a scoped `eslint-disable-next-line` with a comment explaining
 why the input cannot be attacker-controlled.
 
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+The rule reports a template argument only when the argument itself shows where it came from: a request property, `process.argv`, a file read, or a name like `userTemplate`. A value with a neutral name is not reported.
+
+### A request value stored under a neutral name
+
+```js
+const tpl = req.body.template;
+Handlebars.compile(tpl); // not reported: `tpl` says nothing about its origin
+```
+
+### A request root without a request property
+
+```js
+Handlebars.compile(req.template); // not reported: `req` alone is not enough
+Handlebars.compile(process.env.TPL); // not reported: `TPL` has no untrusted-name word, and `process.env` is not a request root
+```
+
+### A deeply nested expression
+
+```js
+// not reported: the rule looks at most six levels deep
+Handlebars.compile('a' + ('b' + ('c' + ('d' + ('e' + ('f' + ('g' + userTpl)))))));
+```
+
 ## Related
 
 - [`no-directive-injection`](./no-directive-injection)
 - [`no-format-string-injection`](./no-format-string-injection)
 
-## ⚙️ Options
+## Options
 
 | Option | Type | Default | Description |
 | ------ | ---- | ------- | ----------- |
@@ -112,3 +160,16 @@ why the input cannot be attacker-controlled.
 | `additionalRequestProperties` | `string[]` | `[]` | Extra request properties, on top of `requestProperties` — hapi's `request.payload` belongs here. |
 | `untrustedNameWords` | `string[]` | `["user","untrusted","attacker","external","remote","client","payload","input"]` | Words with which an author states a value came from outside, compared as a WHOLE word of the split identifier and never as a substring. Replaces the built-in list. |
 | `additionalUntrustedNameWords` | `string[]` | `[]` | Extra untrusted-provenance words, on top of `untrustedNameWords`. |
+
+Example: treat `hbs` as an engine and read hapi's `request.payload` as request data.
+
+```js
+{
+  rules: {
+    'secure-coding/no-template-injection': ['error', {
+      additionalTemplateEngines: ['hbs'],
+      additionalRequestProperties: ['payload'],
+    }],
+  },
+}
+```

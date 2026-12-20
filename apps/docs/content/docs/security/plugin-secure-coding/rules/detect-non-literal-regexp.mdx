@@ -228,6 +228,21 @@ const maliciousInputs = [
 | **ESLint MCP**      | ✅ Optimized              | ❌ No                  | ❌ No                 |
 | **Fix Suggestions** | ✅ Detailed               | ⚠️ Basic               | ⚠️ Basic              |
 
+## When Not To Use It
+
+- **Build scripts and CLI tools run by developers.** If the pattern comes from the person running the tool (for example a `--filter` flag), nobody else can feed it a hostile pattern.
+- **Patterns that come from your own reviewed config.** A value read from a file in your repo is as trusted as the code. The rule cannot prove that from one file, so disable it for that line and say why.
+- **Test files.** Tests often build a regex from a fixture to check a matcher. Turn the rule off for the test folder, not for the whole project.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/detect-non-literal-regexp -- pattern comes from our reviewed config
+const matcher = new RegExp(config.pattern);
+```
+
+If the pattern can come from a user, do not disable the rule. Escape the input or use a fixed pattern.
+
 ## Related Rules
 
 - [`detect-eval-with-expression`](./detect-eval-with-expression) - Prevents code injection via eval()

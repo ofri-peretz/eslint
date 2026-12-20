@@ -41,10 +41,7 @@ export const consistentExistenceIndexCheck = createRule<
 >({
   name: 'consistent-existence-index-check',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'unicorn/consistent-existence-index-check',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/consistent-existence-index-check' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/consistent-existence-index-check.md',

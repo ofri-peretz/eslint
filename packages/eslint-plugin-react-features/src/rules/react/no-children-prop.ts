@@ -19,10 +19,7 @@ type Options = [{ allowFunctions?: boolean }?];
 export const noChildrenProp = createRule<Options, MessageIds>({
   name: 'no-children-prop',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-children-prop',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-children-prop' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-children-prop.md',

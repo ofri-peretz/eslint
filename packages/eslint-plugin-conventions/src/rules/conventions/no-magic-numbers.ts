@@ -201,10 +201,7 @@ export const noMagicNumbers = createRule<RuleOptions, MessageIds>({
   // elsewhere, if it is in the repository at all.
   skipMinifiedFiles: true,
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'eslint/no-magic-numbers',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'eslint/no-magic-numbers' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/no-magic-numbers.md',

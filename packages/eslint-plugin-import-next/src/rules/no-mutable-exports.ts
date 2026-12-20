@@ -27,10 +27,7 @@ type RuleOptions = [Options?];
 export const noMutableExports = createRule<RuleOptions, MessageIds>({
   name: 'no-mutable-exports',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-mutable-exports',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-mutable-exports' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-mutable-exports.md',

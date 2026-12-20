@@ -164,6 +164,17 @@ const options = {
 
 **Mitigation**: Regularly audit the documentation for all sensitive libraries and ensure security-related settings are hardened.
 
+## When Not To Use It
+
+- Local development and test setup, such as a dev server config with `secure: false` because it runs over plain `http://localhost`. Disable the rule for those config files, or for the one line, with a reason.
+- Test files that turn a security setting off on purpose to check how your code handles it.
+- A setting that shares a name with a security option but means something else in a particular library. Disable that line and say which library.
+
+```js
+// eslint-disable-next-line secure-coding/require-secure-defaults -- local dev server only, served over http://localhost
+const devSession = { cookie: { secure: false } };
+```
+
 ## References
 
 - [CWE-1188: Insecure Default Initialization](https://cwe.mitre.org/data/definitions/1188.html)

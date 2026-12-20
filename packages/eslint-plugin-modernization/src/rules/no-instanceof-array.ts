@@ -28,10 +28,7 @@ type RuleOptions = [Options?];
 export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
   name: 'no-instanceof-array',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'unicorn/no-instanceof-array',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/no-instanceof-array' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-modernization/docs/rules/no-instanceof-array.md',

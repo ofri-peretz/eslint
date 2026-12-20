@@ -217,6 +217,17 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- Code that implements a (de)serialization protocol, such as a class with its own `deserialize` method that hands off to the next layer. The rule already skips calls inside functions named `deserialize`, `unserialize`, `fromJSON` or `fromBuffer`, but a differently named layer may still be reported. Disable that line.
+- A YAML load that you have checked is safe in a way the rule cannot see. Pinning a safe schema (`schema: JSON_SCHEMA`) is already recognized, so prefer that to a disable.
+- Test files that feed fixed strings to these functions.
+
+```js
+// eslint-disable-next-line secure-coding/no-unsafe-deserialization -- input is our own signed cache blob, verified above
+const state = deserialize(blob);
+```
+
 ## Further Reading
 
 - **[OWASP Deserialization](https://owasp.org/www-project-web-security-testing-guide/latest/4-Web_Application_Security_Testing/07-Input_Validation_Testing/16-Testing_for_Insecure_Deserialization)** - Testing guide

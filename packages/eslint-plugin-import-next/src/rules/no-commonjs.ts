@@ -111,10 +111,7 @@ function isConditional(node: TSESTree.Node): boolean {
 export const noCommonjs = createRule<RuleOptions, MessageIds>({
   name: 'no-commonjs',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-commonjs',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-commonjs' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-commonjs.md',

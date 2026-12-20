@@ -129,6 +129,21 @@ AST.
 
 **Mitigation**: Accepted; the rule does not do data-flow.
 
+## When Not To Use It
+
+- **Templates that render only text you wrote.** A script that builds a static page or an email from your own strings, with no outside input in any template, has nothing to escape.
+- **Engines used for non-HTML output.** If you render plain text, Markdown or a config file, HTML escaping would corrupt the output. Disable the rule on that one engine setup.
+- **Test files.** Tests may turn escaping off to check the raw output. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-disabled-template-escaping -- renders plain-text email, no HTML
+swig.setDefaults({ autoescape: false });
+```
+
+If any template can show a user's value as HTML, do not disable the rule. Keep escaping on.
+
 ## Further Reading
 
 - **[CWE-79](https://cwe.mitre.org/data/definitions/79.html)** — Improper Neutralization of Input During Web Page Generation

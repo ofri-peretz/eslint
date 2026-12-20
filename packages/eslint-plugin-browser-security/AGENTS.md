@@ -50,43 +50,10 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 37 rules:
 
-- `no-innerhtml` (error): Disallow dangerous innerHTML/outerHTML assignments that can lead to XSS.
-- `no-eval` (error): Disallow eval(), Function(), and other code execution patterns.
-- `no-javascript-url` (warn): Disallow javascript: URLs.
-- `no-invalid-sri-integrity` (warn): Disallow a malformed Subresource Integrity (integrity) value.
-- `no-ineffective-csp-directive` (warn): Disallow CSP directives that a meta-tag policy ignores (frame-ancestors, report-uri, report-to, sandbox).
-- `require-css-escape` (warn): Require CSS.escape() for a dynamic value spliced into a DOM selector.
-- `require-postmessage-origin-check` (error): Require origin validation in postMessage event listeners.
-- `no-postmessage-wildcard-origin` (error): Disallow using wildcard (*) as targetOrigin in postMessage calls.
-- `no-postmessage-innerhtml` (error): Disallow using innerHTML or similar methods with postMessage data.
-- `no-sensitive-localstorage` (error): Disallow storing sensitive data like passwords and keys in localStorage.
-- `no-jwt-in-storage` (error): Disallow storing JWTs and other bearer credentials in localStorage or sessionStorage.
-- `no-sensitive-sessionstorage` (error): Disallow storing sensitive data in sessionStorage.
-- `no-sensitive-indexeddb` (error): Disallow storing sensitive data in IndexedDB.
-- `no-sensitive-cookie-js` (error): Disallow storing sensitive data (passwords, keys, regulated identifiers) in cookies via JavaScript.
-- `no-cookie-auth-tokens` (error): Disallow storing auth tokens in cookies via JavaScript.
-- `require-cookie-secure-attrs` (error): Require Secure and SameSite attributes when setting cookies.
-- `require-websocket-wss` (error): Require secure WebSocket connections (wss://) instead of unencrypted (ws://).
-- `no-websocket-innerhtml` (error): Disallow using innerHTML or similar methods with WebSocket message data.
-- `no-websocket-eval` (error): Disallow using eval() or Function() with WebSocket message data.
-- `no-filereader-innerhtml` (error): Disallow using innerHTML or similar methods with FileReader data.
-- `require-blob-url-revocation` (warn): Require revoking Blob URLs to prevent memory leaks.
-- `no-dynamic-service-worker-url` (error): Disallow dynamic URLs in service worker registration.
-- `no-worker-message-innerhtml` (error): Disallow using innerHTML with Web Worker message data.
-- `no-unsafe-inline-csp` (error): Disallow 'unsafe-inline' in Content Security Policy.
-- `no-unsafe-eval-csp` (error): Disallow 'unsafe-eval' in Content Security Policy.
-- `detect-mixed-content` (error): Detect HTTP resources in HTTPS pages.
-- `no-unencrypted-transmission` (error): Detects unencrypted data transmission (HTTP vs HTTPS, plain text protocols).
-- `no-allow-arbitrary-loads` (error): Prevent configuration allowing insecure loads.
-- `no-credentials-in-query-params` (error): Disallow credentials in URL query parameters.
-- `no-http-urls` (error): Disallow hardcoded HTTP URLs (require HTTPS).
-- `no-incomplete-url-sanitization` (error): Disallow URL substring tests and partial scheme denylists as security decisions.
-- `no-insecure-redirects` (error): Detects open redirect vulnerabilities.
-- `no-disabled-certificate-validation` (error): Prevent disabled SSL/TLS certificate validation.
-- `require-https-only` (error): Enforce HTTPS for all external requests.
-- `no-insecure-websocket` (error): Require secure WebSocket connections (wss://).
-- `no-unvalidated-deeplinks` (error): Require validation of deep link URLs.
-- `no-client-side-auth-logic` (error): Prevent authentication logic in client code.
+README.md describes each rule.
+
+- error: `no-innerhtml`, `no-eval`, `require-postmessage-origin-check`, `no-postmessage-wildcard-origin`, `no-postmessage-innerhtml`, `no-sensitive-localstorage`, `no-jwt-in-storage`, `no-sensitive-sessionstorage`, `no-sensitive-indexeddb`, `no-sensitive-cookie-js`, `no-cookie-auth-tokens`, `require-cookie-secure-attrs`, `require-websocket-wss`, `no-websocket-innerhtml`, `no-websocket-eval`, `no-filereader-innerhtml`, `no-dynamic-service-worker-url`, `no-worker-message-innerhtml`, `no-unsafe-inline-csp`, `no-unsafe-eval-csp`, `detect-mixed-content`, `no-unencrypted-transmission`, `no-allow-arbitrary-loads`, `no-credentials-in-query-params`, `no-http-urls`, `no-incomplete-url-sanitization`, `no-insecure-redirects`, `no-disabled-certificate-validation`, `require-https-only`, `no-insecure-websocket`, `no-unvalidated-deeplinks`, `no-client-side-auth-logic`
+- warn: `no-javascript-url`, `no-invalid-sri-integrity`, `no-ineffective-csp-directive`, `require-css-escape`, `require-blob-url-revocation`
 
 ### `strict`
 
