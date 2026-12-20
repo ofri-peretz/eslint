@@ -45,7 +45,7 @@ This rule has no options.
 
 ## Known False Negatives
 
-An inner template without substitutions, and an inner template that ends on an earlier line than the outer one.
+An inner template without substitutions, and an inner template that starts on a different line than the one the outer template ends on.
 
 ## When Not To Use It
 

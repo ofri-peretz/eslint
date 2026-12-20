@@ -49,12 +49,12 @@ export const noNestedTemplateLiterals = createRule<RuleOptions, MessageIds>({
     return {
       TemplateLiteral(node: TSESTree.TemplateLiteral) {
         const outer = outers.at(-1);
-        // A nested literal without substitutions is just a string; one that ends
-        // on an earlier line than its outer literal is laid out on purpose.
+        // A nested literal without substitutions is just a string; one that starts
+        // on a different line than its outer literal ends on is laid out on purpose.
         if (
           outer &&
           node.expressions.length > 0 &&
-          node.loc.end.line === outer.loc.end.line
+          node.loc.start.line === outer.loc.end.line
         )
           context.report({ node, messageId: 'nestedTemplate' });
         outers.push(node);

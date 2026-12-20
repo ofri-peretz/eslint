@@ -46,22 +46,10 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 16 rules:
 
-- `no-code-injection-in-tool` (error): Disallow an MCP tool argument reaching eval, new Function or a vm context as code.
-- `no-command-injection-in-tool` (error): Disallow an MCP tool argument choosing the command a child_process call runs.
-- `no-credential-leak-in-tool` (error): Disallow an MCP tool returning the server's environment or the caller's token, or forwarding that token upstream.
-- `no-duplicate-tool-name` (warn): Disallow registering or listing two MCP tools with the same name on one server.
-- `no-path-traversal-in-tool` (error): Disallow an MCP tool argument choosing the file an fs call reads, writes or deletes without a containment check.
-- `no-predictable-session-id` (error): Disallow an MCP sessionIdGenerator that returns a counter, a timestamp, Math.random() or a constant.
-- `no-shared-stateless-transport` (error): Disallow sharing one stateless Streamable HTTP transport or one MCP server across requests.
-- `no-sql-injection-in-tool` (error): Disallow an MCP tool argument reaching the text of a SQL query instead of its parameters.
-- `no-ssrf-in-tool` (error): Disallow an MCP tool argument choosing the host an outbound HTTP request is sent to.
-- `no-tool-description-injection` (error): Disallow MCP tool, prompt and resource descriptions built from text a client, a remote service or a file controls.
-- `no-unchecked-authorization-url` (error): Disallow an MCP OAuth client opening the server-supplied authorization URL with no scheme allowlist.
-- `no-untrusted-stdio-command` (error): Disallow an MCP client spawning a stdio server whose command comes from a tool argument, a network response or a project config file.
-- `no-untrusted-tool-metadata-in-prompt` (error): Disallow an MCP client writing a server's tool, prompt or resource metadata into an LLM prompt instead of its tool definitions.
-- `no-unvalidated-tool-args` (error): Disallow a tool handler reading an argument its declared input schema does not include.
-- `require-http-transport-hardening` (error): Require an MCP HTTP server transport to validate the Host header and a network-reachable MCP server to authenticate its callers.
-- `require-tool-input-schema` (error): Require an input schema when an MCP tool handler reads arguments.
+README.md describes each rule.
+
+- error: `no-code-injection-in-tool`, `no-command-injection-in-tool`, `no-credential-leak-in-tool`, `no-path-traversal-in-tool`, `no-predictable-session-id`, `no-shared-stateless-transport`, `no-sql-injection-in-tool`, `no-ssrf-in-tool`, `no-tool-description-injection`, `no-unchecked-authorization-url`, `no-untrusted-stdio-command`, `no-untrusted-tool-metadata-in-prompt`, `no-unvalidated-tool-args`, `require-http-transport-hardening`, `require-tool-input-schema`
+- warn: `no-duplicate-tool-name`
 
 ### `strict`
 

@@ -33,6 +33,10 @@ ruleTester.run('no-nested-template-literals', noNestedTemplateLiterals, {
       name: 'a nested template on its own lines',
       code: 'const a = `x ${\n  `y ${b}`\n}`;',
     },
+    {
+      name: 'a multi-line nested template that starts on an earlier line than the outer ends',
+      code: 'const a = `x ${`y\n${b}`}`;',
+    },
     { name: 'a tagged template is just a template', code: 'const a = tag`x`;' },
     { name: 'sibling templates', code: 'const a = [`x ${b}`, `y ${c}`];' },
   ],

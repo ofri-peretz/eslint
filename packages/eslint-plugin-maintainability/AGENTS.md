@@ -35,25 +35,9 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 19 rules:
 
-- `cognitive-complexity` (warn): Enforces a maximum cognitive complexity threshold with refactoring guidance.
-- `identical-functions` (warn): Detects duplicate function implementations with DRY refactoring suggestions.
-- `max-parameters` (warn): Detects functions with too many parameters.
-- `no-redundant-promise-wrap` (warn): Disallow returning Promise.resolve or Promise.reject from an async function.
-- `prefer-merged-if` (warn): Prefer one if with && over an if whose only statement is another if, neither with an else.
-- `prefer-direct-boolean-return` (warn): Prefer returning a condition over an if that returns true in one branch and false in the other.
-- `no-redundant-jump` (warn): Disallow a bare return or continue that is the last thing its function or loop does.
-- `no-negated-comparison` (warn): Disallow negating an equality comparison.
-- `no-same-line-if` (warn): Disallow an if on the line where the previous multi-line if ends.
-- `expression-complexity` (warn): Limit the number of conditional operators in one expression.
-- `max-switch-cases` (warn): Limit the number of non-empty case clauses in a switch.
-- `no-duplicate-string` (warn): Disallow the same long string literal repeated across a file.
-- `no-nested-assignment` (warn): Disallow assignments inside sub-expressions.
-- `no-nested-functions` (warn): Limit how deeply functions can be nested.
-- `no-nested-switch` (warn): Disallow a switch nested in another switch.
-- `no-nested-template-literals` (warn): Disallow template literals nested in a template substitution.
-- `no-redundant-boolean` (warn): Disallow boolean literals in comparisons, negations and conditions.
-- `no-misleading-unbraced-body` (warn): Disallow a statement indented as if inside the unbraced body above it.
-- `no-same-value-returns` (warn): Disallow a function whose every return gives the same value.
+README.md describes each rule.
+
+- warn: `cognitive-complexity`, `identical-functions`, `max-parameters`, `no-redundant-promise-wrap`, `prefer-merged-if`, `prefer-direct-boolean-return`, `no-redundant-jump`, `no-negated-comparison`, `no-same-line-if`, `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals`, `no-redundant-boolean`, `no-misleading-unbraced-body`, `no-same-value-returns`
 
 ### Rules in no preset
 
