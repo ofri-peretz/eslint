@@ -5,6 +5,186 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.5.0",
+      "date": "2026-12-20T22:58:34Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.5.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-react-features",
+      "short": "oxlint-plugin-react-features",
+      "version": "2.4.9",
+      "date": "2026-12-20T22:58:14Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-react-features@2.4.9`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.5.1",
+      "date": "2026-12-20T22:57:12Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.5.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-import-next",
+      "short": "oxlint-plugin-import-next",
+      "version": "4.2.5",
+      "date": "2026-12-20T22:57:04Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.12.1",
+      "date": "2026-12-20T22:56:42Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.12.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.1.1",
+      "date": "2026-12-20T22:56:40Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.1.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.5.1",
+      "date": "2026-12-20T22:55:37Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.5.0",
+      "date": "2026-12-20T22:55:34Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add eight sonarjs-parity rules, each in `recommended` at `warn`: `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals` and `no-redundant-boolean`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-import-next",
+      "short": "eslint-plugin-import-next",
+      "version": "4.2.5",
+      "date": "2026-12-20T22:55:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-react-features",
+      "short": "eslint-plugin-react-features",
+      "version": "2.4.9",
+      "date": "2026-12-20T22:55:26Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.12.1",
+      "date": "2026-12-20T22:55:01Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
+      "version": "4.1.1",
+      "date": "2026-12-20T22:54:50Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
       "version": "5.12.0",
@@ -36895,21 +37075,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-conventions",
-      "short": "eslint-plugin-conventions",
-      "version": "7.5.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -36995,21 +37160,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.5.1`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-import-next",
-      "short": "eslint-plugin-import-next",
-      "version": "4.2.5",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
           "pr": null
         }
       ]
@@ -37155,36 +37305,6 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-maintainability",
-      "short": "eslint-plugin-maintainability",
-      "version": "4.5.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add eight sonarjs-parity rules, each in `recommended` at `warn`: `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals` and `no-redundant-boolean`.",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-modernization",
-      "short": "eslint-plugin-modernization",
-      "version": "4.1.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
           "pr": null
         }
       ]
@@ -37340,36 +37460,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-react-features",
-      "short": "eslint-plugin-react-features",
-      "version": "2.4.9",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.12.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -37385,21 +37475,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-conventions",
-      "short": "oxlint-plugin-conventions",
-      "version": "7.5.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.5.1`",
           "pr": null
         }
       ]
@@ -37507,21 +37582,6 @@
     {
       "package": "oxlint-plugin-import-next",
       "short": "oxlint-plugin-import-next",
-      "version": "4.2.5",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.5`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-import-next",
-      "short": "oxlint-plugin-import-next",
       "version": "4.1.4",
       "date": null,
       "isApp": false,
@@ -37545,36 +37605,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-import-next@4.1.2`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-maintainability",
-      "short": "oxlint-plugin-maintainability",
-      "version": "4.5.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.5.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-modernization",
-      "short": "oxlint-plugin-modernization",
-      "version": "4.1.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.1.1`",
           "pr": null
         }
       ]
@@ -37605,36 +37635,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-react-features",
-      "short": "oxlint-plugin-react-features",
-      "version": "2.4.9",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-react-features@2.4.9`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.12.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.12.1`",
           "pr": null
         }
       ]
