@@ -9363,6 +9363,251 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0357",
+      "added": "2026-12-21",
+      "title": "A declared name with a leading underscore",
+      "rationale": "`const _hidden` fails the default `^[A-Za-z$][A-Za-z0-9$]*$` format; unicorn has no equivalent, ESLint core id-match is the model. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const _hidden = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/id-match",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/id-match.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0358",
+      "added": "2026-12-21",
+      "title": "A verb-prefixed name that holds a string",
+      "rationale": "`const getUser = 'ada'` reads as a function but is data, so callers write `getUser()` and crash. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const getUser = 'ada';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-non-function-verb-prefix",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-non-function-verb-prefix.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0359",
+      "added": "2026-12-21",
+      "title": "An arrow body wrapped in braces for one return",
+      "rationale": "`(x) => { return x; }` is `(x) => x`; sonarjs/arrow-function-convention (S3524) makes the choice explicit. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const f = (x) => { return x; };\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/arrow-function-convention",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/arrow-function-convention.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0360",
+      "added": "2026-12-21",
+      "title": "An optional boolean parameter with no default",
+      "rationale": "`flag?: boolean` has three states: true, false and undefined; sonarjs/bool-param-default (S4798) asks for a default. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(flag?: boolean) {\n  return flag;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/bool-param-default",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/bool-param-default.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0361",
+      "added": "2026-12-21",
+      "title": "A call whose parenthesis starts on the next line",
+      "rationale": "`foo\\n(1)` parses as a call but reads as two statements; sonarjs/call-argument-line (S1472). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare function foo(a: number): void;\nfoo\n(1);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/call-argument-line",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/call-argument-line.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0362",
+      "added": "2026-12-21",
+      "title": "A comment that matches a banned pattern",
+      "rationale": "With `regularExpression: \"FIXME\"` a `// FIXME` comment is reported; sonarjs/comment-regex (S124). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "// FIXME remove after the migration\nexport const x = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/comment-regex",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/comment-regex.test.ts",
+          "options": [
+            {
+              "regularExpression": "FIXME"
+            }
+          ]
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0363",
+      "added": "2026-12-21",
+      "title": "An else-if chain with no final else",
+      "rationale": "`if (a) {} else if (b) {}` silently ignores every other case; sonarjs/elseif-without-else (S126). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const a: boolean, b: boolean;\nif (a) {\n  console.log(1);\n} else if (b) {\n  console.log(2);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/elseif-without-else",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/elseif-without-else.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0364",
+      "added": "2026-12-21",
+      "title": "A var in an ES module is not a global declaration",
+      "rationale": "NOT a defect. A module has its own top-level scope, so `var` and function declarations never reach the global object; sonarjs/declarations-in-global-scope (S1472 family) must stay silent. The reporting side only exists for classic scripts, which this register's module-mode linter cannot express; it is pinned in declarations-in-global-scope.test.ts. Constructed from docs/intents/quality-rule-gap.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export {};\nvar counter = 0;\nfunction bump() { counter += 1; }\n",
+      "kind": "decoy",
+      "coverage": [
+        {
+          "rule": "conventions/declarations-in-global-scope",
+          "expect": "silent",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/declarations-in-global-scope.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0365",
+      "added": "2026-12-21",
+      "title": "A function whose name breaks the camelCase format",
+      "rationale": "`function My_Fn() {}` is called from camelCase code; sonarjs/function-name (S100) enforces one format for functions and methods. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function My_Fn() {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/function-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/function-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0366",
+      "added": "2026-12-21",
+      "title": "A local variable in snake_case",
+      "rationale": "`const local_value` inside a function; sonarjs/variable-name (S117) enforces one format for locals and parameters. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(myParam) {\n  const local_value = myParam;\n  return local_value;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/variable-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/variable-name.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

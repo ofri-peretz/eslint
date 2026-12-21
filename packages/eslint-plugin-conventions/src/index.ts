@@ -37,6 +37,16 @@ import { consistentEmptyArraySpread } from './rules/conventions/consistent-empty
 import { consistentJsonFileRead } from './rules/conventions/consistent-json-file-read';
 import { consistentOptionalChaining } from './rules/conventions/consistent-optional-chaining';
 import { className } from './rules/conventions/class-name';
+import { functionName } from './rules/conventions/function-name';
+import { variableName } from './rules/conventions/variable-name';
+import { idMatch } from './rules/conventions/id-match';
+import { noNonFunctionVerbPrefix } from './rules/conventions/no-non-function-verb-prefix';
+import { arrowFunctionConvention } from './rules/conventions/arrow-function-convention';
+import { boolParamDefault } from './rules/conventions/bool-param-default';
+import { callArgumentLine } from './rules/conventions/call-argument-line';
+import { commentRegex } from './rules/conventions/comment-regex';
+import { declarationsInGlobalScope } from './rules/conventions/declarations-in-global-scope';
+import { elseifWithoutElse } from './rules/conventions/elseif-without-else';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -73,6 +83,16 @@ export const rules = {
   'consistent-json-file-read': consistentJsonFileRead,
   'consistent-optional-chaining': consistentOptionalChaining,
   'class-name': className,
+  'function-name': functionName,
+  'variable-name': variableName,
+  'id-match': idMatch,
+  'no-non-function-verb-prefix': noNonFunctionVerbPrefix,
+  'arrow-function-convention': arrowFunctionConvention,
+  'bool-param-default': boolParamDefault,
+  'call-argument-line': callArgumentLine,
+  'comment-regex': commentRegex,
+  'declarations-in-global-scope': declarationsInGlobalScope,
+  'elseif-without-else': elseifWithoutElse,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,

@@ -1744,9 +1744,37 @@
     },
     "conventions": {
       "rules": {
+        "conventions/arrow-function-convention": {
+          "score": 91.4,
+          "killed": 64,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/bool-param-default": {
+          "score": 88.2,
+          "killed": 15,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/call-argument-line": {
+          "score": 82.6,
+          "killed": 19,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/class-name": {
           "score": 94.7,
           "killed": 18,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/comment-regex": {
+          "score": 94.1,
+          "killed": 16,
           "survived": 1,
           "noCoverage": 0,
           "timeout": 0
@@ -1776,6 +1804,48 @@
           "score": 94.1,
           "killed": 80,
           "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/declarations-in-global-scope": {
+          "score": 100,
+          "killed": 18,
+          "survived": 0,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/elseif-without-else": {
+          "score": 87.5,
+          "killed": 14,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/function-name": {
+          "score": 92.5,
+          "killed": 50,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/id-match": {
+          "score": 94.8,
+          "killed": 55,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-non-function-verb-prefix": {
+          "score": 96,
+          "killed": 73,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/variable-name": {
+          "score": 92.6,
+          "killed": 38,
+          "survived": 3,
           "noCoverage": 0,
           "timeout": 0
         }

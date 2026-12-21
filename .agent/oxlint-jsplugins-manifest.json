@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 667,
-  "oxlintCompatible": 667,
+  "totalRules": 677,
+  "oxlintCompatible": 677,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -388,7 +388,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 34,
+      "ruleCount": 44,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -397,7 +397,31 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/arrow-function-convention",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/bool-param-default",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/call-argument-line",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/class-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/comment-regex",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -439,6 +463,18 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/declarations-in-global-scope",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/elseif-without-else",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/expiring-todo-comments",
           "portability": "compatible",
           "blockers": [],
@@ -446,6 +482,18 @@
         },
         {
           "name": "conventions/filename-case",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/function-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/id-match",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -491,6 +539,12 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-non-function-verb-prefix",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "conventions/no-raw-cross-property-href",
@@ -554,6 +608,12 @@
         },
         {
           "name": "conventions/utm-taxonomy",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/variable-name",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4375,17 +4435,25 @@
     ],
     "conventions": [
       "analytics-event-naming",
+      "arrow-function-convention",
+      "bool-param-default",
+      "call-argument-line",
       "class-name",
+      "comment-regex",
       "consistent-date-clone",
       "consistent-empty-array-spread",
       "consistent-existence-index-check",
       "consistent-json-file-read",
       "consistent-optional-chaining",
       "custom-error-definition",
+      "declarations-in-global-scope",
+      "elseif-without-else",
       "enforced-rule-in-prose",
       "expiring-todo-comments",
       "filename-case",
+      "function-name",
       "guidance-budget",
+      "id-match",
       "no-blanket-eslint-disable",
       "no-commented-code",
       "no-console-spaces",
@@ -4395,6 +4463,7 @@
       "no-fixme-tag",
       "no-json-schema-tags",
       "no-magic-numbers",
+      "no-non-function-verb-prefix",
       "no-raw-cross-property-href",
       "no-todo-tag",
       "no-useless-re-export",
@@ -4407,7 +4476,8 @@
       "require-module-attributes",
       "require-module-specifiers",
       "subagent-declares-model",
-      "utm-taxonomy"
+      "utm-taxonomy",
+      "variable-name"
     ],
     "drizzle-security": [
       "no-mass-assignment",

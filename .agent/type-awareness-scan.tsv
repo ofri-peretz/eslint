@@ -674,3 +674,13 @@ maintainability	no-unnecessary-fetch-options	unaware
 maintainability	no-unnecessary-global-this	unaware	
 express-security	no-session-cookies-on-static-assets	unaware	
 express-security	session-regeneration	unaware	
+conventions	function-name	unaware	
+conventions	variable-name	unaware	
+conventions	id-match	unaware	
+conventions	no-non-function-verb-prefix	optional	  hasParserServices,
+conventions	arrow-function-convention	unaware	
+conventions	bool-param-default	unaware	
+conventions	call-argument-line	unaware	
+conventions	comment-regex	unaware	
+conventions	declarations-in-global-scope	unaware	
+conventions	elseif-without-else	unaware	

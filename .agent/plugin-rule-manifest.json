@@ -290,10 +290,30 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "arrow-function-convention": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "bool-param-default": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "call-argument-line": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "class-name": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "comment-regex": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "consistent-date-clone": {
       "environment": "universal",
@@ -325,6 +345,16 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "declarations-in-global-scope": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "elseif-without-else": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "enforced-rule-in-prose": {
       "environment": "universal",
       "detection": "source-text",
@@ -341,11 +371,21 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "function-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "guidance-budget": {
       "environment": "universal",
       "detection": "source-text",
       "confidence": "opt-in",
       "notes": "Markdown (@eslint/markdown), guidance preset. Bytes and lines of CLAUDE.md/AGENTS.md/GEMINI.md, body lines of SKILL.md and subagents, skill description length, against defaults or a per-repo ratchet file that may only go down."
+    },
+    "id-match": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "no-blanket-eslint-disable": {
       "environment": "universal",
@@ -392,6 +432,11 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-non-function-verb-prefix": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "no-raw-cross-property-href": {
       "environment": "universal",
@@ -459,6 +504,11 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "variable-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     }
   },
   "eslint-plugin-express-security": {

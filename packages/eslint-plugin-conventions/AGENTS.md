@@ -66,7 +66,7 @@ export default [{ plugins: { markdown } }, conventions.configs.guidance];
 
 ### Rules in no preset
 
-Enable these by name (`'conventions/<rule>': 'error'`); README.md describes each: `prefer-code-point`, `prefer-dom-node-text-content`, `no-console-spaces`, `prefer-dependency-version-strategy`, `filename-case`, `consistent-existence-index-check`, `no-json-schema-tags`, `require-data-testid`, `no-magic-numbers`, `prefer-export-from`, `no-todo-tag`, `no-fixme-tag`, `consistent-date-clone`, `consistent-empty-array-spread`, `consistent-json-file-read`, `consistent-optional-chaining`, `class-name`.
+Enable these by name (`'conventions/<rule>': 'error'`); README.md describes each: `prefer-code-point`, `prefer-dom-node-text-content`, `no-console-spaces`, `prefer-dependency-version-strategy`, `filename-case`, `consistent-existence-index-check`, `no-json-schema-tags`, `require-data-testid`, `no-magic-numbers`, `prefer-export-from`, `no-todo-tag`, `no-fixme-tag`, `consistent-date-clone`, `consistent-empty-array-spread`, `consistent-json-file-read`, `consistent-optional-chaining`, `class-name`, `function-name`, `variable-name`, `id-match`, `no-non-function-verb-prefix`, `arrow-function-convention`, `bool-param-default`, `call-argument-line`, `comment-regex`, `declarations-in-global-scope`, `elseif-without-else`.
 
 ## More
 
