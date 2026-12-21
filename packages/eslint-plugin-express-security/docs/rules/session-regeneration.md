@@ -95,6 +95,7 @@ When sign-in goes through a library that regenerates the session for you and you
 
 - **Identity stored through a helper:** `setUser(req, user)` hides the assignment from this file.
 - **Keys outside `identityKeys`:** an identity under an unlisted key is not recognised until it is configured.
+- **Conditional regeneration:** `if (cond) req.session.regenerate(cb)` followed by an identity assignment passes even when `cond` can be false. The rule does not perform control-flow analysis.
 
 ## Further Reading
 

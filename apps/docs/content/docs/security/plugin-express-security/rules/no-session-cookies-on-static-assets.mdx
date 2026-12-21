@@ -88,6 +88,7 @@ When every response of the app is dynamic and the static middleware only serves 
 
 - **Mounts split across files:** the rule reads one file, so a session mounted in one module and static files in another are not compared.
 - **Session through a router:** `router.use(session())` is compared with static mounts on the same `router` only.
+- **Both middlewares in one call:** `app.use(session(), express.static('public'))` runs the session first but is not reported; only a session mounted alone is.
 
 ## Further Reading
 
