@@ -51,7 +51,11 @@ p.then((data) => {
 
 ## Options
 
-This rule has no options. The `exceptions` and `timeoutsErr` options are not supported; the defaults apply.
+| Option            | Type      | Default | Description                                                                                  |
+| ----------------- | --------- | ------- | -------------------------------------------------------------------------------------------- |
+| `ignoreTestFiles` | `boolean` | `true`  | Skip test files, where `.then(() => done()).catch(done)` is how Mocha and tape tests finish. |
+
+The `exceptions` and `timeoutsErr` options are not supported; the defaults apply.
 
 ## Known False Negatives
 
