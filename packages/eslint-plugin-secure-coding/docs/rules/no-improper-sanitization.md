@@ -184,6 +184,21 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- **Code that does not put text into markup.** A `.replace(/</g, ...)` that cleans text for a log file or a plain-text report is not an HTML sanitizer. Disable the rule on that line.
+- **A reviewed escaping helper that is the one place escaping happens.** If that file is the project's own escaper and has its own tests, report-by-report disables there are fine. Better still, name it in `trustedSanitizers` so callers are not reported.
+- **Test files.** Tests for a sanitizer feed it bad input on purpose. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-improper-sanitization -- cleans text for a plain-text log, not HTML
+const line = userInput.replace(/</g, '');
+```
+
+If the value ends up in HTML, a URL, a query or a command, do not disable the rule. Use `DOMPurify.sanitize` or a context-aware encoder.
+
 ## Further Reading
 
 - **[OWASP XSS Prevention](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html)** - XSS prevention cheat sheet

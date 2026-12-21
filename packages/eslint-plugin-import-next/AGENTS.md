@@ -70,35 +70,9 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 Everything in `recommended` plus 29 more (some shared rules run at a different severity here):
 
-- `extensions` (error): Ensure consistent use of file extensions in imports.
-- `no-absolute-path` (error): Forbid import of modules using absolute paths.
-- `no-dynamic-require` (error): Forbid require() calls with expressions.
-- `no-useless-path-segments` (error): Forbid unnecessary path segments in import and require statements.
-- `no-commonjs` (error): Prevents CommonJS require/module.exports.
-- `no-nodejs-modules` (error): Prevents Node.js builtin imports.
-- `no-import-module-exports` (error): Forbid import statements with CommonJS module.exports.
-- `unambiguous` (error): Forbid potentially ambiguous parse goal (script vs. module).
-- `no-internal-modules` (error): Forbid importing the submodules of other modules.
-- `no-cross-domain-imports` (error): Prevents imports across domain/feature boundaries.
-- `enforce-dependency-direction` (error): Ensures dependencies flow in the correct architectural direction.
-- `no-restricted-paths` (error): Enforce which files can be imported in a given folder.
-- `no-relative-parent-imports` (error): Prevents ../ imports.
-- `no-relative-packages` (error): Forbid importing packages through relative paths.
-- `no-anonymous-default-export` (error): Forbid anonymous values as default exports.
-- `no-mutable-exports` (error): Forbid the use of mutable exports with `var` or `let`.
-- `no-deprecated` (error): Forbid imported names marked with @deprecated documentation tag.
-- `exports-last` (error): Ensure all exports appear after other statements.
-- `group-exports` (error): Prefer named exports to be grouped together in a single export declaration.
-- `enforce-import-order` (error): Enforces a specific order for import statements.
-- `no-unassigned-import` (error): Prevents unassigned imports.
-- `first` (error): Ensure all imports appear before other statements.
-- `newline-after-import` (error): Enforce a newline after import statements.
-- `no-named-default` (error): Forbid named default exports.
-- `no-namespace` (error): Forbid namespace (a.k.a. "wildcard" *) imports.
-- `consistent-type-specifier-style` (error): Enforce or ban the use of inline type-only markers for named imports.
-- `no-unused-modules` (error): Forbid modules without exports.
-- `max-dependencies` (error): Enforce the maximum number of dependencies a module can have.
-- `prefer-node-protocol` (error): Prefer using the node: protocol when importing Node.js builtin modules.
+README.md describes each rule.
+
+- error: `extensions`, `no-absolute-path`, `no-dynamic-require`, `no-useless-path-segments`, `no-commonjs`, `no-nodejs-modules`, `no-import-module-exports`, `unambiguous`, `no-internal-modules`, `no-cross-domain-imports`, `enforce-dependency-direction`, `no-restricted-paths`, `no-relative-parent-imports`, `no-relative-packages`, `no-anonymous-default-export`, `no-mutable-exports`, `no-deprecated`, `exports-last`, `group-exports`, `enforce-import-order`, `no-unassigned-import`, `first`, `newline-after-import`, `no-named-default`, `no-namespace`, `consistent-type-specifier-style`, `no-unused-modules`, `max-dependencies`, `prefer-node-protocol`
 
 ### `typescript`
 

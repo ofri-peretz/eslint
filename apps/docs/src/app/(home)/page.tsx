@@ -19,16 +19,13 @@ import { BorderBeam } from '@interlace/ui/effects/border-beam';
 import { NumberTicker } from '@interlace/ui/effects/number-ticker';
 import { Section } from '@interlace/ui/section';
 import { SectionHeader } from '@interlace/ui/blocks/section-header';
-import { TweetCard } from '#interlace/components/marketing/tweet-card';
 import { DevToCard } from '#interlace/components/marketing/devto-card';
-import { createTweetFetcher } from '#interlace/lib/tweet-loader';
 import { createDevToFetcher } from '#interlace/lib/devto-loader';
 import { ShimmerButton } from '@interlace/ui/effects/shimmer-button';
 import { getDisplayStats } from '@/lib/stats-loader';
 import { getGitHubStars } from '@/lib/github-stars';
 import { HeroSection } from '@/components/home/hero-section';
 import { InstallSnippet } from '@/components/mdx/install-snippet';
-import cachedTweets from '@/data/cached-tweets.json';
 import cachedDevToArticles from '@/data/cached-devto-articles.json';
 import { JsonLd } from '@/components/json-ld';
 import { homeJsonLd } from '@/lib/seo';
@@ -45,9 +42,8 @@ export const metadata: Metadata = {
   alternates: { canonical: '/' },
 };
 
-// Cache-aware fetchers — fall back to JSON cache when Twitter / DEV.to API
+// Cache-aware fetcher — falls back to JSON cache when the DEV.to API
 // is rate-limited during Vercel builds (preserves the previous behavior).
-const tweetFetcher = createTweetFetcher({ cache: cachedTweets });
 const devtoFetcher = createDevToFetcher({ cache: cachedDevToArticles });
 
 // LAYOUT_PHILOSOPHY.md adherence:
@@ -283,12 +279,8 @@ export default async function HomePage() {
           tagline="Articles about these plugins that DEV Community featured and shared."
         />
 
-        <div className="grid md:grid-cols-2 gap-4 md:gap-6 lg:gap-8 items-stretch">
+        <div className="grid gap-4 md:gap-6 lg:gap-8 items-stretch max-w-[36rem] mx-auto">
           {/* Async slot — min-h matches destination geometry (LAYOUT §6 reserve space) */}
-          <div className="flex justify-center min-h-[420px]">
-            <TweetCard id="2006790779537121585" fetcher={tweetFetcher} />
-          </div>
-
           <div className="flex justify-center min-h-[420px]">
             <DevToCard path="devteam/top-7-featured-dev-posts-of-the-week-2cgm" fetcher={devtoFetcher} />
           </div>

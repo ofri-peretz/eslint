@@ -227,10 +227,7 @@ function carriesAwaitedValue(
 export const noAwaitInLoop = createRule<RuleOptions, MessageIds>({
   name: 'no-await-in-loop',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'eslint/no-await-in-loop',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'eslint/no-await-in-loop' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-await-in-loop.md',

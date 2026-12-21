@@ -24,9 +24,7 @@ type RuleOptions = [];
 export const noLabelInSwitch = createRule<RuleOptions, MessageIds>({
   name: 'no-label-in-switch',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-label-in-switch.md',

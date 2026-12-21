@@ -22,6 +22,14 @@ import { preferDirectBooleanReturn } from './rules/maintainability/prefer-direct
 import { noRedundantJump } from './rules/maintainability/no-redundant-jump';
 import { noNegatedComparison } from './rules/maintainability/no-negated-comparison';
 import { noSameLineIf } from './rules/maintainability/no-same-line-if';
+import { expressionComplexity } from './rules/maintainability/expression-complexity';
+import { maxSwitchCases } from './rules/maintainability/max-switch-cases';
+import { noDuplicateString } from './rules/maintainability/no-duplicate-string';
+import { noNestedAssignment } from './rules/maintainability/no-nested-assignment';
+import { noNestedFunctions } from './rules/maintainability/no-nested-functions';
+import { noNestedSwitch } from './rules/maintainability/no-nested-switch';
+import { noNestedTemplateLiterals } from './rules/maintainability/no-nested-template-literals';
+import { noRedundantBoolean } from './rules/maintainability/no-redundant-boolean';
 import { noMisleadingUnbracedBody } from './rules/maintainability/no-misleading-unbraced-body';
 import { noSameValueReturns } from './rules/maintainability/no-same-value-returns';
 
@@ -34,8 +42,6 @@ import { errorMessage } from './rules/error-handling/error-message';
 import { noMissingErrorContext } from './rules/error-handling/no-missing-error-context';
 import { noSilentErrors } from './rules/error-handling/no-silent-errors';
 import { noUnhandledPromise } from './rules/error-handling/no-unhandled-promise';
-import { maxSwitchCases } from './rules/maintainability/max-switch-cases';
-import { noRedundantBooleanLiteral } from './rules/maintainability/no-redundant-boolean-literal';
 import { maxNestedCalls } from './rules/maintainability/max-nested-calls';
 import { noIntermediateArrayInForOf } from './rules/maintainability/no-intermediate-array-in-for-of';
 import { noRedundantAssignment } from './rules/maintainability/no-redundant-assignment';
@@ -56,14 +62,20 @@ export const rules = {
   'no-redundant-jump': noRedundantJump,
   'no-negated-comparison': noNegatedComparison,
   'no-same-line-if': noSameLineIf,
+  'expression-complexity': expressionComplexity,
+  'max-switch-cases': maxSwitchCases,
+  'no-duplicate-string': noDuplicateString,
+  'no-nested-assignment': noNestedAssignment,
+  'no-nested-functions': noNestedFunctions,
+  'no-nested-switch': noNestedSwitch,
+  'no-nested-template-literals': noNestedTemplateLiterals,
+  'no-redundant-boolean': noRedundantBoolean,
   'no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'no-same-value-returns': noSameValueReturns,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
   'no-unhandled-promise': noUnhandledPromise,
-  'max-switch-cases': maxSwitchCases,
-  'no-redundant-boolean-literal': noRedundantBooleanLiteral,
   'max-nested-calls': maxNestedCalls,
   'no-intermediate-array-in-for-of': noIntermediateArrayInForOf,
   'no-redundant-assignment': noRedundantAssignment,
@@ -82,8 +94,6 @@ export const rules = {
   'maintainability/prefer-merged-if': preferMergedIf,
   'maintainability/prefer-direct-boolean-return': preferDirectBooleanReturn,
   'maintainability/no-redundant-jump': noRedundantJump,
-  'maintainability/max-switch-cases': maxSwitchCases,
-  'maintainability/no-redundant-boolean-literal': noRedundantBooleanLiteral,
   'maintainability/max-nested-calls': maxNestedCalls,
   'maintainability/no-intermediate-array-in-for-of': noIntermediateArrayInForOf,
   'maintainability/no-redundant-assignment': noRedundantAssignment,
@@ -91,6 +101,14 @@ export const rules = {
     noOuterScopeInIsolatedFunction,
   'maintainability/no-negated-comparison': noNegatedComparison,
   'maintainability/no-same-line-if': noSameLineIf,
+  'maintainability/expression-complexity': expressionComplexity,
+  'maintainability/max-switch-cases': maxSwitchCases,
+  'maintainability/no-duplicate-string': noDuplicateString,
+  'maintainability/no-nested-assignment': noNestedAssignment,
+  'maintainability/no-nested-functions': noNestedFunctions,
+  'maintainability/no-nested-switch': noNestedSwitch,
+  'maintainability/no-nested-template-literals': noNestedTemplateLiterals,
+  'maintainability/no-redundant-boolean': noRedundantBoolean,
   'maintainability/no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'maintainability/no-same-value-returns': noSameValueReturns,
   'maintainability/error-message': errorMessage,
@@ -134,14 +152,20 @@ export const configs = {
       'maintainability/prefer-merged-if': 'warn',
       'maintainability/prefer-direct-boolean-return': 'warn',
       'maintainability/no-redundant-jump': 'warn',
-      'maintainability/max-switch-cases': 'warn',
-      'maintainability/no-redundant-boolean-literal': 'warn',
       'maintainability/max-nested-calls': 'warn',
       'maintainability/no-intermediate-array-in-for-of': 'warn',
       'maintainability/no-redundant-assignment': 'warn',
       'maintainability/no-outer-scope-in-isolated-function': 'error',
       'maintainability/no-negated-comparison': 'warn',
       'maintainability/no-same-line-if': 'warn',
+      'maintainability/expression-complexity': 'warn',
+      'maintainability/max-switch-cases': 'warn',
+      'maintainability/no-duplicate-string': 'warn',
+      'maintainability/no-nested-assignment': 'warn',
+      'maintainability/no-nested-functions': 'warn',
+      'maintainability/no-nested-switch': 'warn',
+      'maintainability/no-nested-template-literals': 'warn',
+      'maintainability/no-redundant-boolean': 'warn',
       'maintainability/no-misleading-unbraced-body': 'warn',
       'maintainability/no-same-value-returns': 'warn',
     },

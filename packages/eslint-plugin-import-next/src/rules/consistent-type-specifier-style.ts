@@ -28,10 +28,7 @@ export const consistentTypeSpecifierStyle = createRule<RuleOptions, MessageIds>(
   {
     name: 'consistent-type-specifier-style',
     meta: {
-      interop: {
-        runtimes: ['eslint', 'oxlint'],
-        nativeEquivalent: 'import/consistent-type-specifier-style',
-      },
+      interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/consistent-type-specifier-style' },
       type: 'suggestion',
       docs: {
         url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/consistent-type-specifier-style.md',

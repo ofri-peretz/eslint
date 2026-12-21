@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-20",
   "totalPlugins": 33,
-  "totalRules": 625,
-  "oxlintCompatible": 625,
+  "totalRules": 631,
+  "oxlintCompatible": 631,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1459,7 +1459,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 26,
+      "ruleCount": 32,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1498,6 +1498,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/expression-complexity",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/identical-functions",
           "portability": "compatible",
           "blockers": [],
@@ -1528,6 +1534,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-duplicate-string",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-intermediate-array-in-for-of",
           "portability": "compatible",
           "blockers": [],
@@ -1552,6 +1564,30 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-nested-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-functions",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-switch",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-template-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-nested-ternary",
           "portability": "compatible",
           "blockers": [],
@@ -1570,7 +1606,7 @@
           "isTypeAware": false
         },
         {
-          "name": "maintainability/no-redundant-boolean-literal",
+          "name": "maintainability/no-redundant-boolean",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4308,24 +4344,31 @@
       "cognitive-complexity",
       "consistent-function-scoping",
       "error-message",
+      "expression-complexity",
       "identical-functions",
       "maintainability/cognitive-complexity",
       "maintainability/consistent-function-scoping",
       "maintainability/error-message",
+      "maintainability/expression-complexity",
       "maintainability/identical-functions",
       "maintainability/max-nested-calls",
       "maintainability/max-parameters",
       "maintainability/max-switch-cases",
       "maintainability/nested-complexity-hotspots",
+      "maintainability/no-duplicate-string",
       "maintainability/no-intermediate-array-in-for-of",
       "maintainability/no-lonely-if",
       "maintainability/no-misleading-unbraced-body",
       "maintainability/no-missing-error-context",
       "maintainability/no-negated-comparison",
+      "maintainability/no-nested-assignment",
+      "maintainability/no-nested-functions",
+      "maintainability/no-nested-switch",
+      "maintainability/no-nested-template-literals",
       "maintainability/no-nested-ternary",
       "maintainability/no-outer-scope-in-isolated-function",
       "maintainability/no-redundant-assignment",
-      "maintainability/no-redundant-boolean-literal",
+      "maintainability/no-redundant-boolean",
       "maintainability/no-redundant-jump",
       "maintainability/no-redundant-promise-wrap",
       "maintainability/no-same-line-if",
@@ -4339,15 +4382,20 @@
       "max-parameters",
       "max-switch-cases",
       "nested-complexity-hotspots",
+      "no-duplicate-string",
       "no-intermediate-array-in-for-of",
       "no-lonely-if",
       "no-misleading-unbraced-body",
       "no-missing-error-context",
       "no-negated-comparison",
+      "no-nested-assignment",
+      "no-nested-functions",
+      "no-nested-switch",
+      "no-nested-template-literals",
       "no-nested-ternary",
       "no-outer-scope-in-isolated-function",
       "no-redundant-assignment",
-      "no-redundant-boolean-literal",
+      "no-redundant-boolean",
       "no-redundant-jump",
       "no-redundant-promise-wrap",
       "no-same-line-if",

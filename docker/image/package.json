@@ -14,5 +14,13 @@
     "eslint-plugin-postgresql-security": "1.5.2",
     "eslint-plugin-secure-coding": "3.4.4",
     "eslint-plugin-vercel-ai-security": "1.5.3"
+  },
+  "overrides": {
+    "eslint": {
+      "minimatch": "^11.0.19"
+    },
+    "@eslint/config-array": {
+      "minimatch": "^11.0.19"
+    }
   }
 }

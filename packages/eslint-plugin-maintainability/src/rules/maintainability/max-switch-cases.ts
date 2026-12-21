@@ -6,8 +6,7 @@
 
 /**
  * ESLint Rule: max-switch-cases
- * A `switch` with dozens of non-empty cases is a lookup table written as code.
- * Empty cases that fall through to the next one, and `default`, are not counted.
+ * A switch with more non-empty case clauses than the limit (default 30).
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -17,7 +16,7 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'tooManyCases';
-type RuleOptions = [{ max: number }];
+type RuleOptions = [{ max?: number }?];
 
 export const maxSwitchCases = createRule<RuleOptions, MessageIds>({
   name: 'max-switch-cases',
@@ -26,15 +25,16 @@ export const maxSwitchCases = createRule<RuleOptions, MessageIds>({
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/max-switch-cases.md',
-      description: 'Limit the number of non-empty cases in a switch statement',
+      description: 'Limit the number of non-empty case clauses in a switch',
     },
     messages: {
       tooManyCases: formatLLMMessage({
-        icon: MessageIcons.COMPLEXITY,
-        issueName: 'Too many switch cases',
-        description: '{{count}} non-empty cases (max: {{max}})',
-        severity: 'MEDIUM',
-        fix: 'Replace the switch with a lookup object or Map, or split it by concern',
+        icon: MessageIcons.WARNING,
+        issueName: 'switch with too many cases',
+        description:
+          'This switch has more non-empty case clauses than the limit',
+        severity: 'LOW',
+        fix: 'Replace the switch with a lookup table, or split it by case group',
         documentationLink:
           'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/max-switch-cases.md',
       }),
@@ -48,20 +48,16 @@ export const maxSwitchCases = createRule<RuleOptions, MessageIds>({
     ],
   },
   defaultOptions: [{ max: 30 }],
-  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>, options) {
+
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     return {
       SwitchStatement(node: TSESTree.SwitchStatement) {
-        const [{ max }] = options();
+        const max = context.options[0]?.max ?? 30;
+        // A case that falls through from an empty clause counts once, with its body.
         const count = node.cases.filter(
           (c) => c.test !== null && c.consequent.length > 0,
         ).length;
-        if (count <= max) return;
-        const keyword = context.sourceCode.getFirstToken(node)!;
-        context.report({
-          loc: keyword.loc,
-          messageId: 'tooManyCases',
-          data: { count: String(count), max: String(max) },
-        });
+        if (count > max) context.report({ node, messageId: 'tooManyCases' });
       },
     };
   },

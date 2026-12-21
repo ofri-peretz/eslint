@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **708 of 788**
-rules (89.8%) run on both engines. The 80 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **724 of 800**
+rules (90.5%) run on both engines. The 76 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -39,7 +39,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | jwt-security        |         13 / 13 |    100% |     949 / 949 |    100% |
 | knex-security       |           5 / 5 |    100% |     119 / 119 |    100% |
 | lambda-security     |         14 / 14 |    100% |     525 / 525 |    100% |
-| maintainability     |         40 / 52 |   76.9% |   1762 / 1762 |    100% |
+| maintainability     |         56 / 64 |   87.5% |   1964 / 1964 |    100% |
 | mcp-sdk-security    |         11 / 16 |   68.7% |   1046 / 1052 |   99.4% |
 | modernization       |           4 / 7 |   57.1% |     187 / 187 |    100% |
 | modularity          |           4 / 6 |   66.6% |     193 / 209 |   92.3% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       708 / 788 |   89.8% | 40199 / 40293 |   99.7% |
+| **all**             |       724 / 800 |   90.5% | 40401 / 40495 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,7 +70,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |    63 |
+| No RuleTester cases to measure        | `unmeasured`      |    59 |
 
 | Rule                                                  | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :---------------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -98,14 +98,10 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `maintainability/maintainability`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `maintainability/maintainability`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `maintainability/maintainability`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
-| `maintainability/maintainability`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
-| `maintainability/maintainability`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `maintainability/max-nested-calls`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
-| `maintainability/max-switch-cases`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `maintainability/no-intermediate-array-in-for-of`     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `maintainability/no-outer-scope-in-isolated-function` | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `maintainability/no-redundant-assignment`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
-| `maintainability/no-redundant-boolean-literal`        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `mcp-sdk-security/no-duplicate-tool-name`             | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 31 cases fail.                |
 | `mcp-sdk-security/no-sql-injection-in-tool`           | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 29 cases fail.                |
 | `mcp-sdk-security/no-ssrf-in-tool`                    | `unsupported-api` | Following a relative import needs `languageOptions.parser.parseForESLint` and a scope manager (`utils/module-resolver.ts`); oxlint exposes no parser, so cases that import a local module miss. 1 of 60 cases fail.                |

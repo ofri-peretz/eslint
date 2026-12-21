@@ -21,10 +21,7 @@ type Options = [{ noTemplateLiterals?: boolean }?];
 export const noStringRefs = createRule<Options, MessageIds>({
   name: 'no-string-refs',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-string-refs',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-string-refs' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-string-refs.md',

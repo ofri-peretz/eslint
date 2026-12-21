@@ -35,10 +35,7 @@ type RuleOptions = [Options?];
 export const preferDefaultExport = createRule<RuleOptions, MessageIds>({
   name: 'prefer-default-export',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/prefer-default-export',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/prefer-default-export' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/prefer-default-export.md',

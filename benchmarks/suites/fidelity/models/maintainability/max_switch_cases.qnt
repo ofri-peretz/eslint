@@ -1,17 +1,16 @@
 // Model of eslint-plugin-maintainability/max-switch-cases.
-// Written from docs/rules/max-switch-cases.md: A `switch` with dozens of non-empty cases is a lookup table written as code. Cases that only fall through to the next one, and `default`, are not counted. The default maximum is 30; set `max` to change it.
+// Written from docs/rules/max-switch-cases.md: a switch is reported when it has more than 30 non-empty cases (default).
 module max_switch_cases {
-  type Scenario = AtLimit | OverLimit | FallThroughOnly | DefaultNotCounted
+  type Shape = Few | Exactly30 | Over30 | EmptyFallthrough
 
-  pure def reports(c: Scenario): bool =
-    Set(OverLimit).contains(c)
+  pure def reports(s: Shape): bool = Set(Over30).contains(s)
 
-  var scenario: Scenario
+  var shape: Shape
   var verdict: bool
 
   action step = {
-    nondet c = Set(AtLimit, OverLimit, FallThroughOnly, DefaultNotCounted).oneOf()
-    all { scenario' = c, verdict' = reports(c) }
+    nondet s = Set(Few, Exactly30, Over30, EmptyFallthrough).oneOf()
+    all { shape' = s, verdict' = reports(s) }
   }
 
   action init = step

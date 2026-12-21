@@ -162,6 +162,21 @@ executeTemplate('query.sql', { userId });
 
 **Mitigation**: Validate all template variables.
 
+## When Not To Use It
+
+- **Code that only handles markup you wrote.** A script that builds static HTML or compiles templates read from your own repo never mixes in outside input.
+- **Generated or vendored code.** You do not edit it, so a report there cannot be acted on. Exclude those paths in your ESLint config.
+- **Test files.** Tests often feed `innerHTML` or `Handlebars.compile` a fixture on purpose. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-directive-injection -- html comes from our own build step
+element.innerHTML = renderedDocs;
+```
+
+If a user can influence the value, do not disable the rule. Sanitize the HTML first.
+
 ## Further Reading
 
 - **[Angular Security](https://angular.io/guide/security)** - Angular security best practices

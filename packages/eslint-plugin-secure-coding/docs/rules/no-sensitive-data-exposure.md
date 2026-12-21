@@ -211,6 +211,17 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- A command-line tool whose job is to print a credential for the person who asked, such as a `login` command that shows the token it just created. The output goes to that person's terminal, not a shared log. Disable the one line.
+- Test files and fixtures that log dummy secrets like `'password: hunter2'`. Disable the rule for those files in your ESLint config.
+- A startup banner with a generated demo credential. The rule reports it by design (see "Reported Even When Intended"), so suppress it inline where you want it.
+
+```js
+// eslint-disable-next-line secure-coding/no-sensitive-data-exposure -- CLI prints the new token to the user's own terminal
+console.log(`Your token: ${newToken}`);
+```
+
 ## Further Reading
 
 - **[OWASP Selective Data Exposure](https://owasp.org/www-community/vulnerabilities/Sensitive_Data_Exposure)** - Guidelines

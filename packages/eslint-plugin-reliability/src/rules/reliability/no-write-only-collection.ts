@@ -85,9 +85,7 @@ function isExported(node: TSESTree.VariableDeclarator): boolean {
 export const noWriteOnlyCollection = createRule<RuleOptions, MessageIds>({
   name: 'no-write-only-collection',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-write-only-collection.md',

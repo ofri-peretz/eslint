@@ -55,7 +55,6 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('no-redundant-assignment');
     expect(ruleKeys).toContain('no-intermediate-array-in-for-of');
     expect(ruleKeys).toContain('max-nested-calls');
-    expect(ruleKeys).toContain('no-redundant-boolean-literal');
     expect(ruleKeys).toContain('max-switch-cases');
     expect(ruleKeys).toContain('nested-complexity-hotspots');
     expect(ruleKeys).toContain('identical-functions');
@@ -70,6 +69,13 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('no-redundant-jump');
     expect(ruleKeys).toContain('no-negated-comparison');
     expect(ruleKeys).toContain('no-same-line-if');
+    expect(ruleKeys).toContain('no-redundant-boolean');
+    expect(ruleKeys).toContain('no-nested-template-literals');
+    expect(ruleKeys).toContain('no-nested-switch');
+    expect(ruleKeys).toContain('no-nested-functions');
+    expect(ruleKeys).toContain('no-nested-assignment');
+    expect(ruleKeys).toContain('no-duplicate-string');
+    expect(ruleKeys).toContain('expression-complexity');
     expect(ruleKeys).toContain('no-misleading-unbraced-body');
     expect(ruleKeys).toContain('no-same-value-returns');
 
@@ -88,10 +94,16 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-redundant-jump');
     expect(ruleKeys).toContain('maintainability/no-negated-comparison');
     expect(ruleKeys).toContain('maintainability/no-same-line-if');
+    expect(ruleKeys).toContain('maintainability/no-redundant-boolean');
+    expect(ruleKeys).toContain('maintainability/no-nested-template-literals');
+    expect(ruleKeys).toContain('maintainability/no-nested-switch');
+    expect(ruleKeys).toContain('maintainability/no-nested-functions');
+    expect(ruleKeys).toContain('maintainability/no-nested-assignment');
+    expect(ruleKeys).toContain('maintainability/no-duplicate-string');
+    expect(ruleKeys).toContain('maintainability/max-switch-cases');
+    expect(ruleKeys).toContain('maintainability/expression-complexity');
     expect(ruleKeys).toContain('maintainability/no-misleading-unbraced-body');
     expect(ruleKeys).toContain('maintainability/no-same-value-returns');
-    expect(ruleKeys).toContain('maintainability/max-switch-cases');
-    expect(ruleKeys).toContain('maintainability/no-redundant-boolean-literal');
     expect(ruleKeys).toContain('maintainability/max-nested-calls');
     expect(ruleKeys).toContain(
       'maintainability/no-intermediate-array-in-for-of',
@@ -114,7 +126,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(52); // 26 flat + 26 categorized
+    expect(ruleKeys.length).toBe(64); // 32 flat + 32 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

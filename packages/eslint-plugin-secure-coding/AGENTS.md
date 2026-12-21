@@ -48,24 +48,10 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 18 rules:
 
-- `no-graphql-injection` (warn): Detects GraphQL injection vulnerabilities and DoS attacks.
-- `no-xxe-injection` (error): Detect XML External Entity (XXE) injection vulnerabilities.
-- `no-xpath-injection` (error): Detects XPath injection vulnerabilities.
-- `no-ldap-injection` (error): Detects LDAP injection vulnerabilities.
-- `no-sql-injection` (error): Prevent SQL injection when a query is built from attacker-controlled input and executed through a driver-agnostic handle.
-- `no-log-injection` (error): Detects request data concatenated into a log message, which lets an attacker forge log records.
-- `no-fail-open-auth` (error): Detects authentication and authorization checks whose catch block fails open.
-- `no-homoglyph-identifiers` (error): Detects homoglyph identifiers and invisible characters that hide what the code actually does.
-- `no-unsafe-deserialization` (warn): Detects unsafe deserialization of untrusted data.
-- `no-redos-vulnerable-regex` (error): Detects ReDoS-vulnerable regex patterns in literal regex patterns.
-- `no-unsafe-regex-construction` (error): Detects unsafe regex construction patterns (user input without escaping, dynamic flags).
-- `no-hardcoded-credentials` (error): Detects hardcoded passwords, API keys, tokens, and other sensitive credentials.
-- `no-template-injection` (error): Disallow dynamic strings as template arguments to server-side template engines (CWE-94).
-- `no-improper-sanitization` (error): Detects improper sanitization of user input.
-- `no-privilege-escalation` (warn): Detects potential privilege escalation vulnerabilities.
-- `no-weak-password-recovery` (warn): Detects weak password recovery mechanisms.
-- `no-sensitive-data-exposure` (warn): Detects PII/credentials in logs, responses, or error messages.
-- `no-unlimited-resource-allocation` (warn): Detects unlimited resource allocation that could cause DoS.
+README.md describes each rule.
+
+- error: `no-xxe-injection`, `no-xpath-injection`, `no-ldap-injection`, `no-sql-injection`, `no-log-injection`, `no-fail-open-auth`, `no-homoglyph-identifiers`, `no-redos-vulnerable-regex`, `no-unsafe-regex-construction`, `no-hardcoded-credentials`, `no-template-injection`, `no-improper-sanitization`
+- warn: `no-graphql-injection`, `no-unsafe-deserialization`, `no-privilege-escalation`, `no-weak-password-recovery`, `no-sensitive-data-exposure`, `no-unlimited-resource-allocation`
 
 ### `recommended-strict`
 
@@ -75,24 +61,9 @@ Same rules as `recommended`.
 
 Everything in `recommended` plus 18 more (some shared rules run at a different severity here):
 
-- `no-directive-injection` (error): Detects directive injection vulnerabilities in templates.
-- `no-format-string-injection` (error): Detects format string injection vulnerabilities.
-- `detect-non-literal-regexp` (error): Detects RegExp(variable), which might allow an attacker to DOS your server with a long-running regular expression.
-- `detect-object-injection` (error): Detects variable[key] written as an assignment target, or read and then invoked.
-- `no-insecure-comparison` (error): Detects insecure comparison operators (==, !=) that can lead to type coercion vulnerabilities.
-- `no-improper-type-validation` (error): Detects improper type validation in user input handling.
-- `no-missing-authentication` (error): Detects missing authentication checks in route handlers.
-- `require-backend-authorization` (error): Require server-side authorization checks.
-- `no-pii-in-logs` (error): Prevent PII (email, SSN, credit cards) in console logs.
-- `no-unchecked-loop-condition` (error): Detects unchecked loop conditions that could cause DoS.
-- `no-unguarded-uri-decode` (error): Disallow decodeURIComponent/decodeURI on request input outside a try/catch.
-- `detect-weak-password-validation` (error): Identify weak password requirements.
-- `no-electron-security-issues` (error): Detects Electron security vulnerabilities and insecure configurations.
-- `no-hardcoded-session-tokens` (error): Detect hardcoded session/JWT tokens.
-- `require-secure-defaults` (error): Ensure secure default configurations.
-- `no-bidi-characters` (error): Disallows Unicode bidirectional control characters, which let source render differently than it compiles (Trojan Source, CWE-1007).
-- `no-invisible-characters` (error): Disallows invisible letters such as the Hangul fillers (U+3164, U+FFA0), which hide identifiers, values and comment text from code review (CWE-1007).
-- `no-disabled-template-escaping` (error): Disallows turning off template HTML auto-escaping: `escapeMarkup = false`, swig/nunjucks `autoescape: false`, Handlebars `noEscape: true` (CWE-79).
+README.md describes each rule.
+
+- error: `no-directive-injection`, `no-format-string-injection`, `detect-non-literal-regexp`, `detect-object-injection`, `no-insecure-comparison`, `no-improper-type-validation`, `no-missing-authentication`, `require-backend-authorization`, `no-pii-in-logs`, `no-unchecked-loop-condition`, `no-unguarded-uri-decode`, `detect-weak-password-validation`, `no-electron-security-issues`, `no-hardcoded-session-tokens`, `require-secure-defaults`, `no-bidi-characters`, `no-invisible-characters`, `no-disabled-template-escaping`
 
 ### `owasp-top-10`
 

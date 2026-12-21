@@ -106,9 +106,7 @@ const caughtLocally = (call: TSESTree.CallExpression): boolean => {
 export const noRedundantPromiseWrap = createRule<RuleOptions, MessageIds>({
   name: 'no-redundant-promise-wrap',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-redundant-promise-wrap.md',

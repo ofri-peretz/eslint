@@ -18,10 +18,7 @@ type MessageIds = 'noDidMountSetState';
 export const noDidMountSetState = createRule<[], MessageIds>({
   name: 'no-did-mount-set-state',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-did-mount-set-state',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-did-mount-set-state' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-did-mount-set-state.md',
