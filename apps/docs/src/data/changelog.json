@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1878,
+  "releaseCount": 1880,
   "packageCount": 68,
-  "entryCount": 3854,
+  "entryCount": 3856,
   "oldestYear": 2024,
   "releases": [
     {
@@ -37875,6 +37875,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.2",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unhandled-promise` no longer reports `void promise()`, and `no-callback-in-promise` allows `.catch(next)` when `next` is a parameter of the enclosing function.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -38050,6 +38065,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.2",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.2`",
           "pr": null
         }
       ]
