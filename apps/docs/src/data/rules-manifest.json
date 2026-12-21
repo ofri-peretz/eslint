@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T12:09:40.092Z",
+  "generatedAt": "2026-12-21T12:30:29.302Z",
   "totals": {
     "plugins": 32,
     "rules": 663,
@@ -2961,7 +2961,7 @@
       "deprecated": false,
       "recommended": "warn",
       "docsUrl": "https://eslint.interlace.tools/docs/security/plugin-express-security/rules/no-session-cookies-on-static-assets",
-      "typeAware": null,
+      "typeAware": "unaware",
       "corpusFindings": null,
       "budgetReason": null,
       "seal": null,
@@ -3276,7 +3276,7 @@
       "deprecated": false,
       "recommended": "warn",
       "docsUrl": "https://eslint.interlace.tools/docs/security/plugin-express-security/rules/session-regeneration",
-      "typeAware": null,
+      "typeAware": "unaware",
       "corpusFindings": null,
       "budgetReason": null,
       "seal": null,
