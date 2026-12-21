@@ -51,6 +51,11 @@ describe('eslint-plugin-maintainability plugin interface', () => {
 
     // Flat names
     expect(ruleKeys).toContain('cognitive-complexity');
+    expect(ruleKeys).toContain('no-outer-scope-in-isolated-function');
+    expect(ruleKeys).toContain('no-redundant-assignment');
+    expect(ruleKeys).toContain('no-intermediate-array-in-for-of');
+    expect(ruleKeys).toContain('max-nested-calls');
+    expect(ruleKeys).toContain('max-switch-cases');
     expect(ruleKeys).toContain('nested-complexity-hotspots');
     expect(ruleKeys).toContain('identical-functions');
     expect(ruleKeys).toContain('max-parameters');
@@ -70,7 +75,6 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('no-nested-functions');
     expect(ruleKeys).toContain('no-nested-assignment');
     expect(ruleKeys).toContain('no-duplicate-string');
-    expect(ruleKeys).toContain('max-switch-cases');
     expect(ruleKeys).toContain('expression-complexity');
     expect(ruleKeys).toContain('no-misleading-unbraced-body');
     expect(ruleKeys).toContain('no-same-value-returns');
@@ -100,6 +104,14 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/expression-complexity');
     expect(ruleKeys).toContain('maintainability/no-misleading-unbraced-body');
     expect(ruleKeys).toContain('maintainability/no-same-value-returns');
+    expect(ruleKeys).toContain('maintainability/max-nested-calls');
+    expect(ruleKeys).toContain(
+      'maintainability/no-intermediate-array-in-for-of',
+    );
+    expect(ruleKeys).toContain('maintainability/no-redundant-assignment');
+    expect(ruleKeys).toContain(
+      'maintainability/no-outer-scope-in-isolated-function',
+    );
 
     // Error-handling rules wired 2026-05-09 — implementations + docs both
     // existed but the plugin index didn't register them. Dual-exported
@@ -114,7 +126,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(56); // 28 flat + 28 categorized
+    expect(ruleKeys.length).toBe(64); // 32 flat + 32 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

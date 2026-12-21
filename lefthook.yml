@@ -220,7 +220,15 @@ pre-push:
       # `lint:severity-consistency` reads the built dist too, so it rides the
       # same chain. It ran only in CI's conditional `Benchmark configs load`
       # job, which is how #1578 reached main with a contradiction (~1s here).
-      run: perl -e 'alarm 420; exec @ARGV' -- bash -c 'set -f; FILTER=; git rev-parse --verify --quiet origin/main >/dev/null && FILTER=--filter=...[origin/main]; npx --no turbo run build --output-logs=errors-only && npx --no turbo run test $FILTER --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
+      #
+      # The docs app is left out unless the branch changes apps/docs. It
+      # depends on every plugin, so any plugin change pulled in its Next build
+      # and its 2,300-test suite (one of which fetches live tweets): on a
+      # one-line jwt-security change that was 456s of a 508s push
+      # (2026-12-20). No step after the build reads the docs build. CI still
+      # builds and tests docs on every PR. `git diff --quiet` exits 1 on a
+      # change and 128 when it cannot tell; both keep docs in.
+      run: perl -e 'alarm 420; exec @ARGV' -- bash -c 'set -f; FILTER=; git rev-parse --verify --quiet origin/main >/dev/null && FILTER=--filter=...[origin/main]; NODOCS=; git diff --quiet origin/main...HEAD -- apps/docs 2>/dev/null && NODOCS=--filter=!docs; npx --no turbo run build $NODOCS --output-logs=errors-only && npx --no turbo run test $FILTER $NODOCS --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
     # Only the markdown this push actually changes. `lint:md` walks 832 files
     # every time; a push that touches one .md paid for all of them.
     #

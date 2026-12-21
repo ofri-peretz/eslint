@@ -24,9 +24,34 @@ ruleTester.run('no-always-zero-arithmetic', noAlwaysZeroArithmetic, {
     { name: 'divide by zero is not this rule', code: 'const a = x / 0;' },
     { name: 'add zero', code: 'const a = x + 0;' },
     { name: 'or zero', code: 'const a = x | 0;' },
+    {
+      // cordis packages/cli/src/command.ts:239
+      name: 'finite-number test',
+      code: 'if (value * 0 === 0) {}',
+    },
+    {
+      // cordis packages/fs/core/src/index.ts:131-143
+      name: 'negated and reversed finite-number tests',
+      code: 'const ok = 0 === value * 0 && !(a * 0 !== 0) && b * 0 == 0 && 0 != c * 0;',
+    },
     { name: 'string zero', code: "const a = x * '0';" },
   ],
   invalid: [
+    {
+      name: 'product compared with a non-zero value',
+      code: 'if (x * 0 === 1) {}',
+      errors: [{ messageId: 'alwaysZero' }],
+    },
+    {
+      name: 'product compared with ordering',
+      code: 'if (x * 0 > 0) {}',
+      errors: [{ messageId: 'alwaysZero' }],
+    },
+    {
+      name: 'bitwise and with zero compared with zero',
+      code: 'if ((x & 0) === 0) {}',
+      errors: [{ messageId: 'alwaysZero' }],
+    },
     {
       name: 'times zero',
       code: 'const a = x * 0;',

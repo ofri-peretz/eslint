@@ -38,6 +38,17 @@ const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
 const MAP: Record<string, string> = {
   // ── unicorn ──
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
+  'unicorn/prefer-string-trim-start-end':
+    'covered:modernization/prefer-string-trim-start-end',
+  'unicorn/prefer-date-now': 'covered:modernization/prefer-date-now',
+  'unicorn/prefer-string-slice': 'covered:modernization/prefer-string-slice',
+  'unicorn/throw-new-error': 'covered:modernization/throw-new-error',
+  'unicorn/prefer-bigint-literals':
+    'covered:modernization/prefer-bigint-literals',
+  'unicorn/prefer-reflect-apply': 'covered:modernization/prefer-reflect-apply',
+  'unicorn/new-for-builtins': 'covered:modernization/new-for-builtins',
+  'unicorn/no-new-array': 'covered:modernization/no-new-array',
+  'unicorn/prefer-math-trunc': 'covered:modernization/prefer-math-trunc',
   'unicorn/no-barrel-files': 'covered:import-next/no-barrel-file',
   'unicorn/prefer-module': 'partial:import-next/no-commonjs',
   'unicorn/no-magic-array-flat-depth': 'covered:conventions/no-magic-numbers',
@@ -119,6 +130,13 @@ const MAP: Record<string, string> = {
     'partial:maintainability/nested-complexity-hotspots',
   'sonarjs/nested-control-flow':
     'partial:maintainability/nested-complexity-hotspots',
+  'sonarjs/no-redundant-assignments':
+    'covered:maintainability/no-redundant-assignment',
+  'unicorn/isolated-functions':
+    'covered:maintainability/no-outer-scope-in-isolated-function',
+  'unicorn/max-nested-calls': 'covered:maintainability/max-nested-calls',
+  'unicorn/no-duplicate-loops':
+    'covered:maintainability/no-intermediate-array-in-for-of',
   'sonarjs/todo-tag': 'covered:conventions/no-todo-tag',
   'sonarjs/fixme-tag': 'covered:conventions/no-fixme-tag',
   'sonarjs/prefer-while': 'covered:modernization/prefer-while',
@@ -140,7 +158,7 @@ const MAP: Record<string, string> = {
     'covered:express-security/no-insecure-cookie-options',
   'sonarjs/cookie-no-httponly':
     'covered:browser-security/require-cookie-secure-attrs',
-  'sonarjs/pseudo-random': 'partial:node-security/no-math-random-crypto',
+  'sonarjs/pseudo-random': 'covered:node-security/no-math-random-crypto',
   'sonarjs/file-uploads': 'covered:express-security/require-upload-size-limit',
   'sonarjs/xml-parser-xxe': 'covered:secure-coding/no-xxe-injection',
   'sonarjs/post-message':
@@ -437,7 +455,7 @@ const MAP: Record<string, string> = {
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
   // ── promise ──
   'promise/catch-or-return': 'partial:reliability/no-unhandled-promise',
-  'promise/no-return-wrap': 'partial:maintainability/no-redundant-promise-wrap',
+  'promise/no-return-wrap': 'covered:maintainability/no-redundant-promise-wrap',
   'promise/no-multiple-resolved':
     'partial:reliability/no-double-promise-settle',
   'promise/always-return': 'covered:reliability/require-then-return',

@@ -20,9 +20,93 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/catch-error-name": {
+      "ours": "",
+      "total": 82,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 38
+      }
+    },
+    "unicorn/class-reference-in-static-methods": {
+      "ours": "",
+      "total": 83,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 52
+      }
+    },
+    "unicorn/comma-spacing": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 117
+      }
+    },
+    "unicorn/comment-content": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "load error: ERR_MODULE_NOT_FOUND": 1
+      }
+    },
+    "unicorn/consistent-arrow-return-style": {
+      "ours": "",
+      "total": 80,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/consistent-assert": {
+      "ours": "",
+      "total": 31,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/consistent-boolean-name": {
+      "ours": "",
+      "total": 1280,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 780,
+        "svelte parser": 3
+      }
+    },
+    "unicorn/consistent-class-member-order": {
+      "ours": "",
+      "total": 35,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 3
+      }
+    },
+    "unicorn/consistent-compound-words": {
+      "ours": "",
+      "total": 108,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 46,
+        "non-JS language": 66
+      }
+    },
+    "unicorn/consistent-conditional-object-spread": {
+      "ours": "",
+      "total": 148,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 25
+      }
+    },
     "unicorn/consistent-date-clone": {
       "ours": "",
       "total": 26,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/consistent-destructuring": {
+      "ours": "",
+      "total": 187,
       "passed": 0,
       "skipped": {}
     },
@@ -38,12 +122,28 @@
       "passed": 15,
       "skipped": {}
     },
+    "unicorn/consistent-export-decorator-position": {
+      "ours": "",
+      "total": 38,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 33
+      }
+    },
     "unicorn/consistent-function-scoping": {
       "ours": "maintainability/consistent-function-scoping",
       "total": 168,
       "passed": 128,
       "skipped": {
         "competitor options": 2
+      }
+    },
+    "unicorn/consistent-function-style": {
+      "ours": "",
+      "total": 20,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 55
       }
     },
     "unicorn/consistent-json-file-read": {
@@ -60,12 +160,48 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/consistent-template-literal-escape": {
+      "ours": "",
+      "total": 20,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/consistent-tuple-labels": {
+      "ours": "",
+      "total": 30,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/custom-error-definition": {
       "ours": "conventions/custom-error-definition",
-      "total": 0,
+      "total": 313,
+      "passed": 153,
+      "skipped": {
+        "parse error": 2
+      }
+    },
+    "unicorn/default-export-style": {
+      "ours": "",
+      "total": 60,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 315
+        "competitor options": 39
+      }
+    },
+    "unicorn/dom-node-dataset": {
+      "ours": "",
+      "total": 158,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 180
+      }
+    },
+    "unicorn/empty-brace-spaces": {
+      "ours": "",
+      "total": 213,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 58
       }
     },
     "unicorn/error-message": {
@@ -74,12 +210,38 @@
       "passed": 64,
       "skipped": {}
     },
+    "unicorn/escape-case": {
+      "ours": "",
+      "total": 99,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 133,
+        "non-JS language": 19
+      }
+    },
     "unicorn/expiring-todo-comments": {
       "ours": "conventions/expiring-todo-comments",
       "total": 0,
       "passed": 0,
       "skipped": {
         "load error: ERR_MODULE_NOT_FOUND": 1
+      }
+    },
+    "unicorn/explicit-length-check": {
+      "ours": "",
+      "total": 220,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 8,
+        "vue parser": 28
+      }
+    },
+    "unicorn/explicit-timer-delay": {
+      "ours": "",
+      "total": 32,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 28
       }
     },
     "unicorn/filename-case": {
@@ -90,12 +252,29 @@
         "load error: ERR_MODULE_NOT_FOUND": 1
       }
     },
+    "unicorn/id-match": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 30,
+        "non-JS language": 66
+      }
+    },
     "unicorn/import-style": {
       "ours": "import-next/no-namespace",
       "total": 42,
       "passed": 19,
       "skipped": {
         "competitor options": 149
+      }
+    },
+    "unicorn/indent": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 86
       }
     },
     "unicorn/isolated-functions": {
@@ -106,6 +285,30 @@
         "competitor options": 11
       }
     },
+    "unicorn/iteration-fallback-style": {
+      "ours": "",
+      "total": 61,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 50
+      }
+    },
+    "unicorn/key-name-casing": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 62
+      }
+    },
+    "unicorn/logical-assignment-operators": {
+      "ours": "",
+      "total": 4,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 15
+      }
+    },
     "unicorn/max-nested-calls": {
       "ours": "",
       "total": 24,
@@ -114,8 +317,18 @@
         "competitor options": 2
       }
     },
-    "unicorn/new-for-builtins": {
+    "unicorn/name-replacements": {
       "ours": "",
+      "total": 289,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 91,
+        "vue parser": 2,
+        "non-JS language": 72
+      }
+    },
+    "unicorn/new-for-builtins": {
+      "ours": "modernization/new-for-builtins",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -138,11 +351,9 @@
     },
     "unicorn/no-accidental-bitwise-operator": {
       "ours": "reliability/no-accidental-bitwise-operator",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 66
-      }
+      "total": 66,
+      "passed": 66,
+      "skipped": {}
     },
     "unicorn/no-anonymous-default-export": {
       "ours": "import-next/no-anonymous-default-export",
@@ -166,10 +377,10 @@
     },
     "unicorn/no-array-fill-with-reference-type": {
       "ours": "reliability/no-shared-fill-reference",
-      "total": 0,
-      "passed": 0,
+      "total": 126,
+      "passed": 106,
       "skipped": {
-        "crash: TypeError": 127
+        "parse error": 1
       }
     },
     "unicorn/no-array-from-fill": {
@@ -189,6 +400,14 @@
       "total": 137,
       "passed": 0,
       "skipped": {}
+    },
+    "unicorn/no-array-reduce": {
+      "ours": "",
+      "total": 425,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 57
+      }
     },
     "unicorn/no-array-reverse": {
       "ours": "",
@@ -218,6 +437,14 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/no-asterisk-prefix-in-documentation-comments": {
+      "ours": "",
+      "total": 64,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 15
+      }
+    },
     "unicorn/no-async-iterator-callback": {
       "ours": "",
       "total": 150,
@@ -226,18 +453,22 @@
     },
     "unicorn/no-async-promise-finally": {
       "ours": "reliability/no-async-finally-callback",
-      "total": 0,
+      "total": 51,
+      "passed": 44,
+      "skipped": {}
+    },
+    "unicorn/no-await-expression-member": {
+      "ours": "",
+      "total": 72,
       "passed": 0,
-      "skipped": {
-        "crash: TypeError": 51
-      }
+      "skipped": {}
     },
     "unicorn/no-await-in-promise-methods": {
       "ours": "reliability/no-await-in-promise-combinator",
-      "total": 0,
-      "passed": 0,
+      "total": 111,
+      "passed": 61,
       "skipped": {
-        "crash: TypeError": 113
+        "parse error": 2
       }
     },
     "unicorn/no-barrel-files": {
@@ -256,10 +487,10 @@
     },
     "unicorn/no-boolean-sort-comparator": {
       "ours": "reliability/no-boolean-sort-comparator",
-      "total": 0,
-      "passed": 0,
+      "total": 183,
+      "passed": 164,
       "skipped": {
-        "crash: TypeError": 184
+        "parse error": 1
       }
     },
     "unicorn/no-break-in-nested-loop": {
@@ -273,6 +504,12 @@
     "unicorn/no-canvas-to-image": {
       "ours": "",
       "total": 41,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/no-chained-comparison": {
+      "ours": "",
+      "total": 126,
       "passed": 0,
       "skipped": {}
     },
@@ -298,18 +535,18 @@
     },
     "unicorn/no-confusing-array-splice": {
       "ours": "reliability/no-confusing-array-splice",
-      "total": 0,
-      "passed": 0,
+      "total": 124,
+      "passed": 114,
       "skipped": {
-        "crash: TypeError": 126
+        "parse error": 2
       }
     },
     "unicorn/no-confusing-array-with": {
       "ours": "reliability/no-confusing-array-with",
-      "total": 0,
-      "passed": 0,
+      "total": 49,
+      "passed": 38,
       "skipped": {
-        "crash: TypeError": 52
+        "parse error": 3
       }
     },
     "unicorn/no-console-spaces": {
@@ -320,11 +557,9 @@
     },
     "unicorn/no-constant-zero-expression": {
       "ours": "reliability/no-always-zero-arithmetic",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 52
-      }
+      "total": 52,
+      "passed": 52,
+      "skipped": {}
     },
     "unicorn/no-declarations-before-early-exit": {
       "ours": "",
@@ -333,26 +568,22 @@
       "skipped": {}
     },
     "unicorn/no-document-cookie": {
-      "ours": "browser-security/no-sensitive-cookie-js",
+      "ours": "browser-security/no-document-cookie",
       "total": 21,
-      "passed": 11,
+      "passed": 17,
       "skipped": {}
     },
     "unicorn/no-double-comparison": {
       "ours": "reliability/no-combinable-comparison",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 83
-      }
+      "total": 83,
+      "passed": 80,
+      "skipped": {}
     },
     "unicorn/no-duplicate-if-branches": {
       "ours": "reliability/no-duplicate-branch-body",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 30
-      }
+      "total": 30,
+      "passed": 16,
+      "skipped": {}
     },
     "unicorn/no-duplicate-logical-operands": {
       "ours": "reliability/no-identical-operands",
@@ -370,22 +601,27 @@
     },
     "unicorn/no-duplicate-set-values": {
       "ours": "reliability/no-duplicate-set-entry",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 40
-      }
+      "total": 40,
+      "passed": 40,
+      "skipped": {}
     },
     "unicorn/no-empty-file": {
       "ours": "conventions/no-empty-file",
-      "total": 12,
-      "passed": 1,
+      "total": 58,
+      "passed": 38,
       "skipped": {
-        "crash: TypeError": 46,
         "vue parser": 3,
         "html parser": 5,
         "competitor options": 12,
         "non-JS language": 36
+      }
+    },
+    "unicorn/no-empty-link-text": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 169
       }
     },
     "unicorn/no-error-property-assignment": {
@@ -397,6 +633,12 @@
     "unicorn/no-exports-in-scripts": {
       "ours": "",
       "total": 22,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/no-for-each": {
+      "ours": "",
+      "total": 431,
       "passed": 0,
       "skipped": {}
     },
@@ -422,10 +664,10 @@
     },
     "unicorn/no-impossible-length-comparison": {
       "ours": "reliability/no-impossible-length-comparison",
-      "total": 0,
-      "passed": 0,
+      "total": 77,
+      "passed": 76,
       "skipped": {
-        "crash: TypeError": 79
+        "parse error": 2
       }
     },
     "unicorn/no-incomplete-accessor-override": {
@@ -449,9 +691,9 @@
       "skipped": {}
     },
     "unicorn/no-ineffective-csp-directives": {
-      "ours": "express-security/no-unsafe-csp-directives",
+      "ours": "browser-security/no-ineffective-csp-directive",
       "total": 40,
-      "passed": 26,
+      "passed": 29,
       "skipped": {
         "parse error": 1,
         "non-JS language": 60
@@ -482,11 +724,9 @@
     },
     "unicorn/no-invalid-character-comparison": {
       "ours": "reliability/no-impossible-char-comparison",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 115
-      }
+      "total": 115,
+      "passed": 82,
+      "skipped": {}
     },
     "unicorn/no-invalid-dom-token": {
       "ours": "",
@@ -509,11 +749,13 @@
       }
     },
     "unicorn/no-invalid-integrity": {
-      "ours": "",
-      "total": 125,
-      "passed": 0,
+      "ours": "browser-security/no-invalid-sri-integrity",
+      "total": 115,
+      "passed": 83,
       "skipped": {
-        "html parser": 54
+        "html parser": 54,
+        "parse error": 5,
+        "crash: TypeError": 5
       }
     },
     "unicorn/no-invalid-intl-options": {
@@ -530,11 +772,9 @@
     },
     "unicorn/no-invalid-remove-event-listener": {
       "ours": "reliability/no-inline-listener-removal",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 42
-      }
+      "total": 42,
+      "passed": 38,
+      "skipped": {}
     },
     "unicorn/no-invalid-response-options": {
       "ours": "",
@@ -570,11 +810,19 @@
       "skipped": {}
     },
     "unicorn/no-javascript-url": {
-      "ours": "react-features/jsx-no-script-url",
+      "ours": "browser-security/no-javascript-url",
       "total": 0,
       "passed": 0,
       "skipped": {
         "non-JS language": 30
+      }
+    },
+    "unicorn/no-keyword-prefix": {
+      "ours": "",
+      "total": 71,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 27
       }
     },
     "unicorn/no-late-current-target-access": {
@@ -589,6 +837,17 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/no-leading-empty-lines": {
+      "ours": "",
+      "total": 28,
+      "passed": 0,
+      "skipped": {
+        "vue parser": 1,
+        "svelte parser": 1,
+        "html parser": 1,
+        "non-JS language": 27
+      }
+    },
     "unicorn/no-lonely-if": {
       "ours": "maintainability/no-lonely-if",
       "total": 20,
@@ -601,11 +860,27 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/no-loss-of-precision": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 58
+      }
+    },
     "unicorn/no-magic-array-flat-depth": {
       "ours": "conventions/no-magic-numbers",
       "total": 27,
       "passed": 19,
       "skipped": {}
+    },
+    "unicorn/no-manually-wrapped-comments": {
+      "ours": "",
+      "total": 107,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 55
+      }
     },
     "unicorn/no-mismatched-map-key": {
       "ours": "",
@@ -615,10 +890,10 @@
     },
     "unicorn/no-misrefactored-assignment": {
       "ours": "reliability/no-repeated-compound-target",
-      "total": 0,
-      "passed": 0,
+      "total": 79,
+      "passed": 79,
       "skipped": {
-        "crash: TypeError": 80
+        "parse error": 1
       }
     },
     "unicorn/no-missing-local-resource": {
@@ -631,10 +906,10 @@
     },
     "unicorn/no-multiple-promise-resolver-calls": {
       "ours": "reliability/no-double-promise-settle",
-      "total": 0,
-      "passed": 0,
+      "total": 292,
+      "passed": 130,
       "skipped": {
-        "crash: TypeError": 293
+        "parse error": 1
       }
     },
     "unicorn/no-named-default": {
@@ -654,20 +929,27 @@
     },
     "unicorn/no-negated-comparison": {
       "ours": "maintainability/no-negated-comparison",
-      "total": 0,
-      "passed": 0,
+      "total": 74,
+      "passed": 73,
       "skipped": {
         "competitor options": 43,
-        "crash: TypeError": 76,
+        "parse error": 2,
         "svelte parser": 1
+      }
+    },
+    "unicorn/no-negated-condition": {
+      "ours": "",
+      "total": 136,
+      "passed": 0,
+      "skipped": {
+        "svelte parser": 9
       }
     },
     "unicorn/no-negation-in-equality-check": {
       "ours": "reliability/no-negated-equality-operand",
-      "total": 0,
-      "passed": 0,
+      "total": 34,
+      "passed": 32,
       "skipped": {
-        "crash: TypeError": 34,
         "svelte parser": 1
       }
     },
@@ -678,9 +960,9 @@
       "skipped": {}
     },
     "unicorn/no-new-array": {
-      "ours": "",
+      "ours": "modernization/no-new-array",
       "total": 111,
-      "passed": 0,
+      "passed": 101,
       "skipped": {}
     },
     "unicorn/no-new-buffer": {
@@ -689,11 +971,28 @@
       "passed": 82,
       "skipped": {}
     },
+    "unicorn/no-non-function-verb-prefix": {
+      "ours": "",
+      "total": 119,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 6,
+        "vue parser": 4
+      }
+    },
     "unicorn/no-nonstandard-builtin-properties": {
       "ours": "",
       "total": 195,
       "passed": 0,
       "skipped": {}
+    },
+    "unicorn/no-null": {
+      "ours": "",
+      "total": 78,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 23
+      }
     },
     "unicorn/no-object-as-default-parameter": {
       "ours": "",
@@ -739,10 +1038,10 @@
     },
     "unicorn/no-return-array-push": {
       "ours": "reliability/no-array-push-result",
-      "total": 0,
-      "passed": 0,
+      "total": 187,
+      "passed": 143,
       "skipped": {
-        "crash: TypeError": 191
+        "parse error": 4
       }
     },
     "unicorn/no-selector-as-dom-name": {
@@ -761,12 +1060,17 @@
     },
     "unicorn/no-single-promise-in-promise-methods": {
       "ours": "reliability/no-single-promise-combinator",
-      "total": 0,
-      "passed": 0,
+      "total": 143,
+      "passed": 138,
       "skipped": {
-        "crash: TypeError": 143,
         "svelte parser": 2
       }
+    },
+    "unicorn/no-static-only-class": {
+      "ours": "",
+      "total": 91,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/no-subtraction-comparison": {
       "ours": "",
@@ -776,10 +1080,22 @@
     },
     "unicorn/no-thenable": {
       "ours": "reliability/no-then-property",
-      "total": 0,
+      "total": 178,
+      "passed": 136,
+      "skipped": {}
+    },
+    "unicorn/no-this-assignment": {
+      "ours": "",
+      "total": 23,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/no-this-outside-of-class": {
+      "ours": "",
+      "total": 48,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 178
+        "vue parser": 1
       }
     },
     "unicorn/no-top-level-assignment-in-function": {
@@ -803,6 +1119,15 @@
       "passed": 0,
       "skipped": {
         "non-JS language": 21
+      }
+    },
+    "unicorn/no-typeof-undefined": {
+      "ours": "",
+      "total": 83,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 23,
+        "svelte parser": 1
       }
     },
     "unicorn/no-uncalled-method": {
@@ -910,10 +1235,42 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/no-unreadable-array-destructuring": {
+      "ours": "",
+      "total": 93,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 11
+      }
+    },
+    "unicorn/no-unreadable-for-of-expression": {
+      "ours": "",
+      "total": 108,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/no-unreadable-iife": {
       "ours": "maintainability/no-unreadable-iife",
       "total": 14,
       "passed": 2,
+      "skipped": {}
+    },
+    "unicorn/no-unreadable-new-expression": {
+      "ours": "",
+      "total": 40,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/no-unreadable-object-destructuring": {
+      "ours": "",
+      "total": 78,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/no-unsafe-buffer-conversion": {
+      "ours": "",
+      "total": 137,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/no-unsafe-dom-html": {
@@ -1002,15 +1359,25 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/no-useless-concat": {
+      "ours": "",
+      "total": 69,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/no-useless-continue": {
       "ours": "maintainability/no-redundant-jump",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 43
-      }
+      "total": 43,
+      "passed": 40,
+      "skipped": {}
     },
     "unicorn/no-useless-delete-check": {
+      "ours": "",
+      "total": 127,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/no-useless-else": {
       "ours": "",
       "total": 127,
       "passed": 0,
@@ -1050,21 +1417,23 @@
         "svelte parser": 6
       }
     },
+    "unicorn/no-useless-override": {
+      "ours": "",
+      "total": 85,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/no-useless-promise-resolve-reject": {
       "ours": "maintainability/no-redundant-promise-wrap",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 121
-      }
+      "total": 121,
+      "passed": 62,
+      "skipped": {}
     },
     "unicorn/no-useless-re-export": {
       "ours": "conventions/no-useless-re-export",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 22
-      }
+      "total": 22,
+      "passed": 20,
+      "skipped": {}
     },
     "unicorn/no-useless-recursion": {
       "ours": "",
@@ -1096,6 +1465,15 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/no-useless-undefined": {
+      "ours": "",
+      "total": 278,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 3,
+        "vue parser": 3
+      }
+    },
     "unicorn/no-using-resource-escape": {
       "ours": "",
       "total": 125,
@@ -1104,10 +1482,43 @@
     },
     "unicorn/no-xor-as-exponentiation": {
       "ours": "reliability/no-xor-as-power",
-      "total": 0,
+      "total": 34,
+      "passed": 34,
+      "skipped": {}
+    },
+    "unicorn/no-zero-fractions": {
+      "ours": "",
+      "total": 193,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 34
+        "non-JS language": 32
+      }
+    },
+    "unicorn/number-literal-case": {
+      "ours": "",
+      "total": 50,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 12,
+        "non-JS language": 40,
+        "vue parser": 7
+      }
+    },
+    "unicorn/numeric-separators-style": {
+      "ours": "",
+      "total": 90,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 38,
+        "non-JS language": 25
+      }
+    },
+    "unicorn/operator-assignment": {
+      "ours": "",
+      "total": 17,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 4
       }
     },
     "unicorn/prefer-abort-signal-any": {
@@ -1233,9 +1644,9 @@
       "skipped": {}
     },
     "unicorn/prefer-bigint-literals": {
-      "ours": "",
+      "ours": "modernization/prefer-bigint-literals",
       "total": 109,
-      "passed": 0,
+      "passed": 59,
       "skipped": {}
     },
     "unicorn/prefer-blob-reading-methods": {
@@ -1253,6 +1664,12 @@
     "unicorn/prefer-boolean-return": {
       "ours": "",
       "total": 72,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/prefer-class-fields": {
+      "ours": "",
+      "total": 71,
       "passed": 0,
       "skipped": {}
     },
@@ -1287,9 +1704,9 @@
       }
     },
     "unicorn/prefer-date-now": {
-      "ours": "",
+      "ours": "modernization/prefer-date-now",
       "total": 61,
-      "passed": 0,
+      "passed": 44,
       "skipped": {}
     },
     "unicorn/prefer-default-parameters": {
@@ -1354,6 +1771,12 @@
         "competitor options": 114
       }
     },
+    "unicorn/prefer-else-if": {
+      "ours": "",
+      "total": 128,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/prefer-error-is-error": {
       "ours": "",
       "total": 65,
@@ -1376,10 +1799,9 @@
     },
     "unicorn/prefer-export-from": {
       "ours": "conventions/prefer-export-from",
-      "total": 0,
-      "passed": 0,
+      "total": 136,
+      "passed": 110,
       "skipped": {
-        "crash: TypeError": 136,
         "competitor options": 22
       }
     },
@@ -1432,6 +1854,12 @@
       "skipped": {
         "load error: ERR_MODULE_NOT_FOUND": 1
       }
+    },
+    "unicorn/prefer-identifier-import-export-specifiers": {
+      "ours": "",
+      "total": 56,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/prefer-import-meta-properties": {
       "ours": "",
@@ -1503,11 +1931,28 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/prefer-literal-ascii": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "load error: ERR_MODULE_NOT_FOUND": 1
+      }
+    },
     "unicorn/prefer-location-assign": {
       "ours": "",
       "total": 54,
       "passed": 0,
       "skipped": {}
+    },
+    "unicorn/prefer-logical-operator-over-ternary": {
+      "ours": "",
+      "total": 480,
+      "passed": 0,
+      "skipped": {
+        "vue parser": 3,
+        "svelte parser": 5
+      }
     },
     "unicorn/prefer-map-from-entries": {
       "ours": "",
@@ -1534,10 +1979,12 @@
       "skipped": {}
     },
     "unicorn/prefer-math-trunc": {
-      "ours": "",
-      "total": 143,
-      "passed": 0,
-      "skipped": {}
+      "ours": "modernization/prefer-math-trunc",
+      "total": 142,
+      "passed": 114,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/prefer-minimal-ternary": {
       "ours": "",
@@ -1637,6 +2084,12 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/prefer-optional-catch-binding": {
+      "ours": "",
+      "total": 25,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/prefer-options-parameter": {
       "ours": "",
       "total": 12,
@@ -1698,10 +2151,12 @@
       }
     },
     "unicorn/prefer-reflect-apply": {
-      "ours": "",
-      "total": 80,
-      "passed": 0,
-      "skipped": {}
+      "ours": "modernization/prefer-reflect-apply",
+      "total": 79,
+      "passed": 58,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/prefer-regexp-escape": {
       "ours": "",
@@ -1758,6 +2213,28 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/prefer-short-arrow-method": {
+      "ours": "",
+      "total": 39,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 22
+      }
+    },
+    "unicorn/prefer-short-escape-sequences": {
+      "ours": "",
+      "total": 42,
+      "passed": 0,
+      "skipped": {
+        "non-JS language": 25
+      }
+    },
+    "unicorn/prefer-simple-condition-first": {
+      "ours": "",
+      "total": 187,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/prefer-simple-sort-comparator": {
       "ours": "",
       "total": 66,
@@ -1787,6 +2264,12 @@
       "skipped": {
         "competitor options": 4
       }
+    },
+    "unicorn/prefer-single-object-destructuring": {
+      "ours": "",
+      "total": 111,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/prefer-single-replace": {
       "ours": "",
@@ -1830,6 +2313,12 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/prefer-string-raw": {
+      "ours": "",
+      "total": 238,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/prefer-string-repeat": {
       "ours": "",
       "total": 76,
@@ -1845,9 +2334,9 @@
       "skipped": {}
     },
     "unicorn/prefer-string-slice": {
-      "ours": "",
+      "ours": "modernization/prefer-string-slice",
       "total": 142,
-      "passed": 0,
+      "passed": 123,
       "skipped": {}
     },
     "unicorn/prefer-string-starts-ends-with": {
@@ -1857,9 +2346,9 @@
       "skipped": {}
     },
     "unicorn/prefer-string-trim-start-end": {
-      "ours": "",
+      "ours": "modernization/prefer-string-trim-start-end",
       "total": 23,
-      "passed": 0,
+      "passed": 22,
       "skipped": {}
     },
     "unicorn/prefer-structured-clone": {
@@ -1868,6 +2357,14 @@
       "passed": 0,
       "skipped": {
         "competitor options": 4
+      }
+    },
+    "unicorn/prefer-switch": {
+      "ours": "",
+      "total": 63,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 12
       }
     },
     "unicorn/prefer-temporal": {
@@ -1881,6 +2378,20 @@
     "unicorn/prefer-temporal-conversion": {
       "ours": "",
       "total": 167,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/prefer-ternary": {
+      "ours": "",
+      "total": 123,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 19
+      }
+    },
+    "unicorn/prefer-then-catch": {
+      "ours": "",
+      "total": 44,
       "passed": 0,
       "skipped": {}
     },
@@ -1904,6 +2415,12 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/prefer-type-literal-last": {
+      "ours": "",
+      "total": 37,
+      "passed": 0,
+      "skipped": {}
+    },
     "unicorn/prefer-uint8array-base64": {
       "ours": "",
       "total": 291,
@@ -1919,6 +2436,18 @@
       "skipped": {
         "competitor options": 8
       }
+    },
+    "unicorn/prefer-unary-minus": {
+      "ours": "",
+      "total": 71,
+      "passed": 0,
+      "skipped": {}
+    },
+    "unicorn/prefer-unicode-code-point-escapes": {
+      "ours": "",
+      "total": 79,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/prefer-url-can-parse": {
       "ours": "",
@@ -1944,13 +2473,20 @@
       "passed": 0,
       "skipped": {}
     },
-    "unicorn/require-array-join-separator": {
-      "ours": "reliability/require-join-separator",
-      "total": 0,
+    "unicorn/relative-url-style": {
+      "ours": "",
+      "total": 149,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 80
+        "competitor options": 405,
+        "non-JS language": 383
       }
+    },
+    "unicorn/require-array-join-separator": {
+      "ours": "reliability/require-join-separator",
+      "total": 80,
+      "passed": 59,
+      "skipped": {}
     },
     "unicorn/require-array-sort-compare": {
       "ours": "",
@@ -1959,36 +2495,38 @@
       "skipped": {}
     },
     "unicorn/require-css-escape": {
-      "ours": "",
+      "ours": "browser-security/require-css-escape",
       "total": 51,
-      "passed": 0,
+      "passed": 26,
       "skipped": {
         "competitor options": 3
       }
     },
-    "unicorn/require-module-attributes": {
-      "ours": "conventions/require-module-attributes",
+    "unicorn/require-frontmatter-fields": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 35
+        "non-JS language": 16
       }
+    },
+    "unicorn/require-module-attributes": {
+      "ours": "conventions/require-module-attributes",
+      "total": 35,
+      "passed": 27,
+      "skipped": {}
     },
     "unicorn/require-module-specifiers": {
       "ours": "conventions/require-module-specifiers",
-      "total": 2,
-      "passed": 2,
-      "skipped": {
-        "crash: TypeError": 66
-      }
+      "total": 68,
+      "passed": 55,
+      "skipped": {}
     },
     "unicorn/require-number-to-fixed-digits-argument": {
       "ours": "reliability/require-to-fixed-digits",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 15
-      }
+      "total": 15,
+      "passed": 14,
+      "skipped": {}
     },
     "unicorn/require-passive-events": {
       "ours": "",
@@ -2008,17 +2546,75 @@
       "passed": 0,
       "skipped": {}
     },
+    "unicorn/require-spread-parentheses": {
+      "ours": "",
+      "total": 35,
+      "passed": 0,
+      "skipped": {
+        "vue parser": 3
+      }
+    },
     "unicorn/require-text-decoder-streaming": {
       "ours": "",
       "total": 160,
       "passed": 0,
       "skipped": {}
     },
-    "unicorn/throw-new-error": {
+    "unicorn/single-line-block-comment-style": {
       "ours": "",
-      "total": 90,
+      "total": 121,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 52,
+        "non-JS language": 29
+      }
+    },
+    "unicorn/string-content": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "load error: ERR_MODULE_NOT_FOUND": 1
+      }
+    },
+    "unicorn/switch-case-braces": {
+      "ours": "",
+      "total": 20,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 36
+      }
+    },
+    "unicorn/switch-case-break-position": {
+      "ours": "",
+      "total": 30,
       "passed": 0,
       "skipped": {}
+    },
+    "unicorn/template-indent": {
+      "ours": "",
+      "total": 64,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 15
+      }
+    },
+    "unicorn/text-encoding-identifier-case": {
+      "ours": "",
+      "total": 47,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 54,
+        "non-JS language": 23
+      }
+    },
+    "unicorn/throw-new-error": {
+      "ours": "modernization/throw-new-error",
+      "total": 86,
+      "passed": 46,
+      "skipped": {
+        "parse error": 4
+      }
     },
     "unicorn/try-complexity": {
       "ours": "",
@@ -2028,10 +2624,62 @@
         "competitor options": 6
       }
     },
+    "sonarjs/function-name": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 29
+      }
+    },
+    "sonarjs/class-name": {
+      "ours": "",
+      "total": 3,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 6
+      }
+    },
+    "sonarjs/max-lines": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 3
+      }
+    },
+    "sonarjs/variable-name": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 17
+      }
+    },
+    "sonarjs/comment-regex": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 8
+      }
+    },
     "sonarjs/no-commented-code": {
       "ours": "conventions/no-commented-code",
       "total": 32,
       "passed": 25,
+      "skipped": {}
+    },
+    "sonarjs/elseif-without-else": {
+      "ours": "",
+      "total": 7,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-fallthrough": {
+      "ours": "",
+      "total": 16,
+      "passed": 0,
       "skipped": {}
     },
     "sonarjs/nested-control-flow": {
@@ -2041,6 +2689,28 @@
       "skipped": {
         "competitor options": 6
       }
+    },
+    "sonarjs/too-many-break-or-continue-in-loop": {
+      "ours": "",
+      "total": 12,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 12
+      }
+    },
+    "sonarjs/max-lines-per-function": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 13
+      }
+    },
+    "sonarjs/no-nested-incdec": {
+      "ours": "",
+      "total": 24,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/no-equals-in-for-termination": {
       "ours": "reliability/no-equality-loop-exit",
@@ -2052,19 +2722,15 @@
     },
     "sonarjs/no-extra-arguments": {
       "ours": "reliability/no-extra-arguments",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 16
-      }
+      "total": 16,
+      "passed": 8,
+      "skipped": {}
     },
     "sonarjs/no-collapsible-if": {
       "ours": "maintainability/prefer-merged-if",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 8
-      }
+      "total": 8,
+      "passed": 8,
+      "skipped": {}
     },
     "sonarjs/expression-complexity": {
       "ours": "maintainability/expression-complexity",
@@ -2073,6 +2739,18 @@
       "skipped": {
         "competitor options": 20
       }
+    },
+    "sonarjs/links-identical-texts-different-targets": {
+      "ours": "",
+      "total": 40,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-labels": {
+      "ours": "",
+      "total": 23,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/no-nested-assignment": {
       "ours": "maintainability/no-nested-assignment",
@@ -2088,26 +2766,36 @@
     },
     "sonarjs/prefer-single-boolean-return": {
       "ours": "maintainability/prefer-direct-boolean-return",
+      "total": 22,
+      "passed": 21,
+      "skipped": {}
+    },
+    "sonarjs/unused-import": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 22
+        "type-aware tester": 55
       }
     },
     "sonarjs/fixme-tag": {
       "ours": "conventions/no-fixme-tag",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 7
-      }
+      "total": 7,
+      "passed": 7,
+      "skipped": {}
     },
     "sonarjs/todo-tag": {
       "ours": "conventions/no-todo-tag",
+      "total": 22,
+      "passed": 19,
+      "skipped": {}
+    },
+    "sonarjs/no-unused-function-argument": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 22
+        "load error: ERR_MODULE_NOT_FOUND": 1
       }
     },
     "sonarjs/no-duplicate-string": {
@@ -2120,11 +2808,15 @@
     },
     "sonarjs/no-case-label-in-switch": {
       "ours": "reliability/no-label-in-switch",
-      "total": 0,
+      "total": 8,
+      "passed": 7,
+      "skipped": {}
+    },
+    "sonarjs/no-parameter-reassignment": {
+      "ours": "",
+      "total": 13,
       "passed": 0,
-      "skipped": {
-        "crash: TypeError": 8
-      }
+      "skipped": {}
     },
     "sonarjs/no-floating-point-equality": {
       "ours": "",
@@ -2136,15 +2828,53 @@
     },
     "sonarjs/prefer-while": {
       "ours": "modernization/prefer-while",
-      "total": 0,
+      "total": 12,
+      "passed": 12,
+      "skipped": {}
+    },
+    "sonarjs/no-sonar-comments": {
+      "ours": "",
+      "total": 12,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-small-switch": {
+      "ours": "",
+      "total": 11,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 12
+        "type-aware tester": 9
       }
     },
     "sonarjs/no-hardcoded-ip": {
       "ours": "",
       "total": 7,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/label-position": {
+      "ours": "",
+      "total": 8,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/public-static-readonly": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/file-header": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 19
+      }
+    },
+    "sonarjs/call-argument-line": {
+      "ours": "",
+      "total": 18,
       "passed": 0,
       "skipped": {}
     },
@@ -2156,15 +2886,73 @@
         "competitor options": 3
       }
     },
+    "sonarjs/no-unused-vars": {
+      "ours": "",
+      "total": 7,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/prefer-immediate-return": {
+      "ours": "",
+      "total": 32,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 3
+      }
+    },
+    "sonarjs/function-inside-loop": {
+      "ours": "",
+      "total": 16,
+      "passed": 0,
+      "skipped": {}
+    },
     "sonarjs/code-eval": {
       "ours": "browser-security/no-eval node-security/detect-eval-with-expression",
       "total": 31,
       "passed": 15,
       "skipped": {}
     },
+    "sonarjs/no-variable-usage-before-declaration": {
+      "ours": "",
+      "total": 13,
+      "passed": 0,
+      "skipped": {}
+    },
     "sonarjs/future-reserved-words": {
       "ours": "",
       "total": 2,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/array-constructor": {
+      "ours": "",
+      "total": 14,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/bitwise-operators": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 15
+      }
+    },
+    "sonarjs/no-function-declaration-in-block": {
+      "ours": "",
+      "total": 5,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-primitive-wrappers": {
+      "ours": "",
+      "total": 14,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/for-in": {
+      "ours": "",
+      "total": 8,
       "passed": 0,
       "skipped": {}
     },
@@ -2176,10 +2964,18 @@
         "competitor options": 656
       }
     },
+    "sonarjs/no-skipped-tests": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "load error: ERR_MODULE_NOT_FOUND": 1
+      }
+    },
     "sonarjs/no-identical-expressions": {
       "ours": "reliability/no-identical-operands",
       "total": 35,
-      "passed": 27,
+      "passed": 28,
       "skipped": {}
     },
     "sonarjs/no-nested-switch": {
@@ -2188,13 +2984,31 @@
       "passed": 6,
       "skipped": {}
     },
-    "sonarjs/no-duplicated-branches": {
-      "ours": "reliability/no-duplicate-branch-body",
-      "total": 0,
+    "sonarjs/constructor-for-side-effects": {
+      "ours": "",
+      "total": 111,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 24
+        "type-aware tester": 23
       }
+    },
+    "sonarjs/no-dead-store": {
+      "ours": "",
+      "total": 41,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-identical-conditions": {
+      "ours": "",
+      "total": 36,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-duplicated-branches": {
+      "ours": "reliability/no-duplicate-branch-body",
+      "total": 24,
+      "passed": 18,
+      "skipped": {}
     },
     "sonarjs/deprecation": {
       "ours": "import-next/no-deprecated",
@@ -2206,19 +3020,15 @@
     },
     "sonarjs/no-inverted-boolean-check": {
       "ours": "maintainability/no-negated-comparison",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 17
-      }
+      "total": 17,
+      "passed": 11,
+      "skipped": {}
     },
     "sonarjs/misplaced-loop-counter": {
       "ours": "reliability/no-mismatched-loop-counter",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 3
-      }
+      "total": 3,
+      "passed": 3,
+      "skipped": {}
     },
     "sonarjs/no-nested-functions": {
       "ours": "maintainability/no-nested-functions",
@@ -2256,16 +3066,56 @@
       "passed": 8,
       "skipped": {}
     },
+    "sonarjs/no-globals-shadowing": {
+      "ours": "",
+      "total": 28,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-undefined-assignment": {
+      "ours": "",
+      "total": 14,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-empty-test-file": {
+      "ours": "",
+      "total": 31,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-ignored-return": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 23
+      }
+    },
     "sonarjs/no-wildcard-import": {
       "ours": "import-next/no-namespace",
       "total": 4,
       "passed": 3,
       "skipped": {}
     },
+    "sonarjs/arguments-order": {
+      "ours": "",
+      "total": 61,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 42
+      }
+    },
     "sonarjs/pseudo-random": {
       "ours": "node-security/no-math-random-crypto",
       "total": 63,
       "passed": 42,
+      "skipped": {}
+    },
+    "sonarjs/for-loop-increment-sign": {
+      "ours": "",
+      "total": 84,
+      "passed": 0,
       "skipped": {}
     },
     "sonarjs/null-dereference": {
@@ -2276,13 +3126,37 @@
         "type-aware tester": 39
       }
     },
-    "sonarjs/updated-loop-counter": {
-      "ours": "reliability/no-loop-counter-reassignment",
-      "total": 0,
+    "sonarjs/no-selector-parameter": {
+      "ours": "",
+      "total": 1,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 41
+        "type-aware tester": 26
       }
+    },
+    "sonarjs/updated-loop-counter": {
+      "ours": "reliability/no-loop-counter-reassignment",
+      "total": 41,
+      "passed": 41,
+      "skipped": {}
+    },
+    "sonarjs/block-scoped-var": {
+      "ours": "",
+      "total": 16,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-built-in-override": {
+      "ours": "",
+      "total": 20,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/prefer-object-literal": {
+      "ours": "",
+      "total": 18,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/no-ignored-exceptions": {
       "ours": "maintainability/no-silent-errors",
@@ -2300,27 +3174,57 @@
     },
     "sonarjs/file-uploads": {
       "ours": "express-security/require-upload-size-limit",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 10
-      }
+      "total": 10,
+      "passed": 8,
+      "skipped": {}
     },
     "sonarjs/file-permissions": {
       "ours": "node-security/no-permissive-file-mode",
+      "total": 32,
+      "passed": 18,
+      "skipped": {}
+    },
+    "sonarjs/no-empty-character-class": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 32
+        "no upstream test file": 1
       }
     },
     "sonarjs/no-unenclosed-multiline-block": {
       "ours": "maintainability/no-misleading-unbraced-body",
+      "total": 20,
+      "passed": 20,
+      "skipped": {}
+    },
+    "sonarjs/index-of-compare-to-positive-number": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 20
+        "type-aware tester": 8
       }
+    },
+    "sonarjs/assertions-in-tests": {
+      "ours": "",
+      "total": 232,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 158
+      }
+    },
+    "sonarjs/no-implicit-global": {
+      "ours": "",
+      "total": 14,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-useless-catch": {
+      "ours": "",
+      "total": 10,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/xml-parser-xxe": {
       "ours": "secure-coding/no-xxe-injection",
@@ -2342,13 +3246,72 @@
         "type-aware tester": 63
       }
     },
-    "sonarjs/no-global-this": {
-      "ours": "modernization/no-global-this",
+    "sonarjs/no-array-delete": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 28
+        "no upstream test file": 1
       }
+    },
+    "sonarjs/no-alphabetical-sort": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 124
+      }
+    },
+    "sonarjs/no-fixed-wait-in-tests": {
+      "ours": "",
+      "total": 19,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-incomplete-assertions": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-global-this": {
+      "ours": "modernization/no-global-this",
+      "total": 28,
+      "passed": 24,
+      "skipped": {}
+    },
+    "sonarjs/new-operator-misuse": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 1,
+        "type-aware tester": 18
+      }
+    },
+    "sonarjs/no-delete-var": {
+      "ours": "",
+      "total": 12,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 12
+      }
+    },
+    "sonarjs/strings-comparison": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 12
+      }
+    },
+    "sonarjs/file-name-differ-from-class": {
+      "ours": "",
+      "total": 23,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/cookie-no-httponly": {
       "ours": "browser-security/require-cookie-secure-attrs",
@@ -2362,13 +3325,81 @@
       "passed": 11,
       "skipped": {}
     },
-    "sonarjs/no-invariant-returns": {
-      "ours": "maintainability/no-same-value-returns",
+    "sonarjs/no-incorrect-string-concat": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 23
+        "type-aware tester": 17
       }
+    },
+    "sonarjs/different-types-comparison": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 32
+      }
+    },
+    "sonarjs/inverted-assertion-arguments": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/shorthand-property-grouping": {
+      "ours": "",
+      "total": 4,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/updated-const-var": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/arguments-usage": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/destructuring-assignment-syntax": {
+      "ours": "",
+      "total": 5,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-invariant-returns": {
+      "ours": "maintainability/no-same-value-returns",
+      "total": 23,
+      "passed": 23,
+      "skipped": {}
+    },
+    "sonarjs/arrow-function-convention": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 9
+      }
+    },
+    "sonarjs/class-prototype": {
+      "ours": "",
+      "total": 6,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 5
+      }
+    },
+    "sonarjs/generator-without-yield": {
+      "ours": "",
+      "total": 16,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/no-require-or-define": {
       "ours": "import-next/no-commonjs import-next/no-amd",
@@ -2376,6 +3407,14 @@
       "passed": 1,
       "skipped": {
         "type-aware tester": 18
+      }
+    },
+    "sonarjs/no-associative-arrays": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 7
       }
     },
     "sonarjs/comma-or-logical-or-case": {
@@ -2386,11 +3425,9 @@
     },
     "sonarjs/no-redundant-jump": {
       "ours": "maintainability/no-redundant-jump",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 10
-      }
+      "total": 10,
+      "passed": 9,
+      "skipped": {}
     },
     "sonarjs/inconsistent-function-call": {
       "ours": "",
@@ -2400,10 +3437,40 @@
     },
     "sonarjs/no-use-of-empty-return-value": {
       "ours": "reliability/no-void-result-use",
-      "total": 0,
+      "total": 46,
+      "passed": 35,
+      "skipped": {}
+    },
+    "sonarjs/void-use": {
+      "ours": "",
+      "total": 10,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 46
+        "type-aware tester": 20
+      }
+    },
+    "sonarjs/operation-returning-nan": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 12
+      }
+    },
+    "sonarjs/values-not-convertible-to-numbers": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 22
+      }
+    },
+    "sonarjs/non-number-in-arithmetic-expression": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 16
       }
     },
     "sonarjs/cognitive-complexity": {
@@ -2414,20 +3481,76 @@
         "load error: ERR_MODULE_NOT_FOUND": 1
       }
     },
-    "sonarjs/no-all-duplicated-branches": {
-      "ours": "reliability/no-all-identical-branches",
-      "total": 0,
+    "sonarjs/argument-type": {
+      "ours": "",
+      "total": 1,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 25
+        "type-aware tester": 14
       }
+    },
+    "sonarjs/in-operator-type-error": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 8
+      }
+    },
+    "sonarjs/array-callback-without-return": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 30
+      }
+    },
+    "sonarjs/declarations-in-global-scope": {
+      "ours": "",
+      "total": 30,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/function-return-type": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 43
+      }
+    },
+    "sonarjs/no-inconsistent-returns": {
+      "ours": "",
+      "total": 13,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 48
+      }
+    },
+    "sonarjs/no-reference-error": {
+      "ours": "",
+      "total": 13,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-all-duplicated-branches": {
+      "ours": "reliability/no-all-identical-branches",
+      "total": 25,
+      "passed": 24,
+      "skipped": {}
     },
     "sonarjs/no-same-line-conditional": {
       "ours": "maintainability/no-same-line-if",
-      "total": 0,
+      "total": 14,
+      "passed": 14,
+      "skipped": {}
+    },
+    "sonarjs/no-collection-size-mischeck": {
+      "ours": "",
+      "total": 4,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 14
+        "type-aware tester": 9
       }
     },
     "sonarjs/no-unthrown-error": {
@@ -2438,11 +3561,9 @@
     },
     "sonarjs/no-unused-collection": {
       "ours": "reliability/no-write-only-collection",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 17
-      }
+      "total": 17,
+      "passed": 17,
+      "skipped": {}
     },
     "sonarjs/no-os-command-from-path": {
       "ours": "node-security/no-path-resolved-command",
@@ -2452,13 +3573,27 @@
         "no upstream test file": 1
       }
     },
-    "sonarjs/no-element-overwrite": {
-      "ours": "reliability/no-overwritten-element",
+    "sonarjs/no-misleading-array-reverse": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 20
+        "type-aware tester": 59
       }
+    },
+    "sonarjs/no-for-in-iterable": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 12
+      }
+    },
+    "sonarjs/no-element-overwrite": {
+      "ours": "reliability/no-overwritten-element",
+      "total": 20,
+      "passed": 17,
+      "skipped": {}
     },
     "sonarjs/no-identical-functions": {
       "ours": "maintainability/identical-functions",
@@ -2470,11 +3605,9 @@
     },
     "sonarjs/no-empty-collection": {
       "ours": "reliability/no-empty-collection-read",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 33
-      }
+      "total": 33,
+      "passed": 33,
+      "skipped": {}
     },
     "sonarjs/no-redundant-assignments": {
       "ours": "",
@@ -2488,6 +3621,20 @@
       "passed": 0,
       "skipped": {}
     },
+    "sonarjs/use-type-alias": {
+      "ours": "",
+      "total": 12,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-return-type-any": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 21
+      }
+    },
     "sonarjs/no-implicit-dependencies": {
       "ours": "import-next/no-extraneous-dependencies",
       "total": 0,
@@ -2497,21 +3644,25 @@
         "type-aware tester": 4
       }
     },
-    "sonarjs/weak-ssl": {
-      "ours": "node-security/no-legacy-tls-version",
+    "sonarjs/no-useless-intersection": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 16
+        "type-aware tester": 28
       }
+    },
+    "sonarjs/weak-ssl": {
+      "ours": "node-security/no-legacy-tls-version",
+      "total": 16,
+      "passed": 8,
+      "skipped": {}
     },
     "sonarjs/no-weak-keys": {
       "ours": "node-security/no-short-key-size",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 11
-      }
+      "total": 11,
+      "passed": 5,
+      "skipped": {}
     },
     "sonarjs/csrf": {
       "ours": "express-security/require-csrf-protection",
@@ -2525,11 +3676,41 @@
       "passed": 3,
       "skipped": {}
     },
+    "sonarjs/prefer-default-last": {
+      "ours": "",
+      "total": 5,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-in-misuse": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 9
+      }
+    },
     "sonarjs/no-duplicate-in-composite": {
       "ours": "",
       "total": 17,
       "passed": 0,
       "skipped": {}
+    },
+    "sonarjs/max-union-size": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 16
+      }
+    },
+    "sonarjs/no-undefined-argument": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 14
+      }
     },
     "sonarjs/no-nested-template-literals": {
       "ours": "maintainability/no-nested-template-literals",
@@ -2539,10 +3720,16 @@
     },
     "sonarjs/prefer-promise-shorthand": {
       "ours": "modernization/prefer-promise-shorthand",
-      "total": 0,
+      "total": 9,
+      "passed": 9,
+      "skipped": {}
+    },
+    "sonarjs/no-redundant-optional": {
+      "ours": "",
+      "total": 5,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 9
+        "type-aware tester": 69
       }
     },
     "sonarjs/hashing": {
@@ -2552,6 +3739,12 @@
       "skipped": {
         "no upstream test file": 1
       }
+    },
+    "sonarjs/bool-param-default": {
+      "ours": "",
+      "total": 14,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/no-try-promise": {
       "ours": "reliability/no-unhandled-promise",
@@ -2591,6 +3784,38 @@
         "no upstream test file": 1
       }
     },
+    "sonarjs/table-header": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-table-as-layout": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/table-header-reference": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/object-alt-content": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
     "sonarjs/no-clear-text-protocols": {
       "ours": "browser-security/no-http-urls",
       "total": 34,
@@ -2599,11 +3824,9 @@
     },
     "sonarjs/publicly-writable-directories": {
       "ours": "node-security/no-hardcoded-tmp-path",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 3
-      }
+      "total": 3,
+      "passed": 1,
+      "skipped": {}
     },
     "sonarjs/unverified-hostname": {
       "ours": "browser-security/no-disabled-certificate-validation",
@@ -2633,11 +3856,9 @@
     },
     "sonarjs/x-powered-by": {
       "ours": "express-security/no-x-powered-by-header",
-      "total": 0,
-      "passed": 0,
-      "skipped": {
-        "crash: TypeError": 26
-      }
+      "total": 26,
+      "passed": 16,
+      "skipped": {}
     },
     "sonarjs/content-length": {
       "ours": "express-security/require-express-body-parser-limits",
@@ -2645,6 +3866,14 @@
       "passed": 0,
       "skipped": {
         "competitor options": 20
+      }
+    },
+    "sonarjs/disabled-resource-integrity": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 30
       }
     },
     "sonarjs/content-security-policy": {
@@ -2671,14 +3900,205 @@
       "passed": 13,
       "skipped": {}
     },
+    "sonarjs/empty-string-repetition": {
+      "ours": "",
+      "total": 37,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/regex-complexity": {
+      "ours": "",
+      "total": 3,
+      "passed": 0,
+      "skipped": {
+        "competitor options": 40,
+        "type-aware tester": 2
+      }
+    },
+    "sonarjs/no-incompatible-assertion-types": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 46
+      }
+    },
+    "sonarjs/anchor-precedence": {
+      "ours": "",
+      "total": 51,
+      "passed": 0,
+      "skipped": {}
+    },
     "sonarjs/slow-regex": {
       "ours": "secure-coding/no-redos-vulnerable-regex",
       "total": 7,
       "passed": 6,
       "skipped": {}
     },
+    "sonarjs/no-invalid-regexp": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 10
+      }
+    },
+    "sonarjs/unused-named-groups": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 50
+      }
+    },
+    "sonarjs/no-same-argument-assert": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/unicode-aware-regex": {
+      "ours": "",
+      "total": 20,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-misleading-character-class": {
+      "ours": "",
+      "total": 129,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/duplicates-in-character-class": {
+      "ours": "",
+      "total": 55,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/session-regeneration": {
+      "ours": "",
+      "total": 7,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/prefer-specific-assertions": {
+      "ours": "",
+      "total": 35,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-trivial-assertions": {
+      "ours": "",
+      "total": 168,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/test-check-exception": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/stable-tests": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/parameterized-tests": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "load error: ERR_MODULE_NOT_FOUND": 1
+      }
+    },
+    "sonarjs/no-empty-after-reluctant": {
+      "ours": "",
+      "total": 8,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/single-character-alternation": {
+      "ours": "",
+      "total": 18,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-code-after-done": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/disabled-timeout": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/chai-determinate-assertion": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/aws-s3-bucket-insecure-http": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-s3-bucket-versioning": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-s3-bucket-granted-access": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-angular-bypass-sanitization": {
+      "ours": "",
+      "total": 8,
+      "passed": 0,
+      "skipped": {}
+    },
     "sonarjs/aws-iam-public-access": {
       "ours": "lambda-security/no-overly-permissive-iam-policy",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-ec2-unencrypted-ebs-volume": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-s3-bucket-public-access": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -2693,8 +4113,24 @@
         "no upstream test file": 1
       }
     },
+    "sonarjs/aws-rds-unencrypted-databases": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
     "sonarjs/aws-iam-all-resources-accessible": {
       "ours": "lambda-security/no-overly-permissive-iam-policy",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-opensearchservice-domain": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -2709,11 +4145,113 @@
         "no upstream test file": 1
       }
     },
+    "sonarjs/aws-sagemaker-unencrypted-notebook": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-restricted-ip-admin-access": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-empty-alternatives": {
+      "ours": "",
+      "total": 19,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-control-regex": {
+      "ours": "",
+      "total": 153,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-regex-spaces": {
+      "ours": "",
+      "total": 10,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/aws-sns-unencrypted-topics": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/existing-groups": {
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 27
+      }
+    },
+    "sonarjs/aws-ec2-rds-dms-public": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-sqs-unencrypted-queue": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-empty-group": {
+      "ours": "",
+      "total": 13,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/aws-efs-unencrypted": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/aws-apigateway-public-api": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
     "sonarjs/stateful-regex": {
       "ours": "",
       "total": 39,
       "passed": 0,
       "skipped": {}
+    },
+    "sonarjs/concise-regex": {
+      "ours": "",
+      "total": 32,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/single-char-in-character-classes": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
     },
     "sonarjs/no-hardcoded-secrets": {
       "ours": "secure-coding/no-hardcoded-credentials",
@@ -2723,13 +4261,61 @@
         "competitor options": 1
       }
     },
+    "sonarjs/no-exclusive-tests": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
     "sonarjs/hardcoded-secret-signatures": {
       "ours": "jwt-security/no-hardcoded-secret",
       "total": 15,
       "passed": 12,
       "skipped": {}
     },
+    "sonarjs/jsx-no-leaked-render": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 9
+      }
+    },
+    "sonarjs/no-hook-setter-in-body": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-useless-react-setstate": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-uniq-key": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
     "sonarjs/redundant-type-aliases": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/prefer-regexp-exec": {
       "ours": "",
       "total": 0,
       "passed": 0,
@@ -2745,12 +4331,32 @@
         "no upstream test file": 1
       }
     },
-    "sonarjs/no-literal-call": {
-      "ours": "reliability/no-literal-call",
+    "sonarjs/prefer-read-only-props": {
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
-        "crash: TypeError": 28
+        "type-aware tester": 10
+      }
+    },
+    "sonarjs/no-literal-call": {
+      "ours": "reliability/no-literal-call",
+      "total": 28,
+      "passed": 15,
+      "skipped": {}
+    },
+    "sonarjs/reduce-initial-value": {
+      "ours": "",
+      "total": 5,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-async-constructor": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
       }
     },
     "sonarjs/review-blockchain-mnemonic": {
@@ -2767,6 +4373,72 @@
       "passed": 0,
       "skipped": {
         "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-session-cookies-on-static-assets": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/dompurify-unsafe-config": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-duplicate-test-title": {
+      "ours": "",
+      "total": 55,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/async-test-assertions": {
+      "ours": "",
+      "total": 36,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-empty-test-title": {
+      "ours": "",
+      "total": 21,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/hooks-before-test-cases": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-forced-browser-interaction": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/assertions-in-test-cases": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/synchronous-suite-callback": {
+      "ours": "",
+      "total": 25,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 23
       }
     },
     "sonarjs/super-linear-regex": {
@@ -2902,6 +4574,152 @@
       "skipped": {
         "competitor options": 2
       }
+    },
+    "sonarjs/memoize-cache-key": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-debug-commands-in-ui-tests": {
+      "ours": "",
+      "total": 24,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-mixed-completion-style": {
+      "ours": "",
+      "total": 13,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-interpolation-in-inline-snapshots": {
+      "ours": "",
+      "total": 14,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/explicit-test-skip": {
+      "ours": "",
+      "total": 20,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-empty-parameterized-test-dataset": {
+      "ours": "",
+      "total": 33,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/testing-library-query-assertion": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/synchronous-exception-assertions": {
+      "ours": "",
+      "total": 1,
+      "passed": 0,
+      "skipped": {
+        "type-aware tester": 39
+      }
+    },
+    "sonarjs/composite-assertions": {
+      "ours": "",
+      "total": 41,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-duplicate-parameterized-test-case": {
+      "ours": "",
+      "total": 17,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-debounce-throttle-in-render": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/avoid-mutating-nested-properties-of-shallow-clones": {
+      "ours": "",
+      "total": 41,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/prefer-native-jquery-alternative": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-vue-class-component": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/no-vue-mixins": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/testing-library-prefer-query-by-disappearance": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/prefer-cypress-should": {
+      "ours": "",
+      "total": 51,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-mutate-reactive-state-in-updated-hook": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/vitest-mock-at-module-scope": {
+      "ours": "",
+      "total": 3,
+      "passed": 0,
+      "skipped": {}
+    },
+    "sonarjs/no-networkidle-wait": {
+      "ours": "",
+      "total": 0,
+      "passed": 0,
+      "skipped": {
+        "no upstream test file": 1
+      }
+    },
+    "sonarjs/prefer-native-axios-alternative": {
+      "ours": "",
+      "total": 27,
+      "passed": 0,
+      "skipped": {}
     }
   }
 }

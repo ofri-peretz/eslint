@@ -5,6 +5,18 @@ All notable changes to `eslint-plugin-maintainability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.6.0
+
+### Minor Changes
+
+- **✨ Feature** — four maintainability rules close gaps against eslint-plugin-sonarjs and eslint-plugin-unicorn: `no-redundant-assignment`, `max-nested-calls`, `no-intermediate-array-in-for-of` and `no-outer-scope-in-isolated-function`.
+
+## 4.5.0
+
+### Minor Changes
+
+- **✨ Feature** — Add eight sonarjs-parity rules, each in `recommended` at `warn`: `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals` and `no-redundant-boolean`.
+
 ## 4.4.0
 
 ### Minor Changes
