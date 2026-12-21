@@ -46,20 +46,10 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 14 rules:
 
-- `no-unsafe-query` (error): Prevent NoSQL injection via direct use of user input in MongoDB queries.
-- `no-operator-injection` (error): Prevent MongoDB operator injection attacks via user input.
-- `no-unsafe-where` (error): Prevent $where operator RCE attacks (CVE-2025-23061).
-- `no-unsafe-regex-query` (error): Prevent ReDoS attacks via $regex with user input.
-- `no-hardcoded-connection-string` (error): Prevent hardcoded MongoDB connection strings with credentials.
-- `no-hardcoded-credentials` (error): Prevent hardcoded MongoDB authentication credentials.
-- `require-tls-connection` (warn): Require TLS for MongoDB connections in production.
-- `require-auth-mechanism` (warn): Require explicit authentication mechanism (SCRAM-SHA-256).
-- `require-schema-validation` (warn): Require validation on Mongoose schema fields.
-- `no-select-sensitive-fields` (warn): Prevent returning sensitive fields like password in queries.
-- `no-bypass-middleware` (warn): Prevent bypassing Mongoose pre/post middleware hooks.
-- `no-unsafe-populate` (error): Prevent user-controlled populate() paths (CVE-2025-23061).
-- `no-unbounded-find` (warn): Require limit() on find queries to prevent resource exhaustion.
-- `no-debug-mode-production` (error): Prevent Mongoose debug mode in production.
+README.md describes each rule.
+
+- error: `no-unsafe-query`, `no-operator-injection`, `no-unsafe-where`, `no-unsafe-regex-query`, `no-hardcoded-connection-string`, `no-hardcoded-credentials`, `no-unsafe-populate`, `no-debug-mode-production`
+- warn: `require-tls-connection`, `require-auth-mechanism`, `require-schema-validation`, `no-select-sensitive-fields`, `no-bypass-middleware`, `no-unbounded-find`
 
 ### `strict`
 

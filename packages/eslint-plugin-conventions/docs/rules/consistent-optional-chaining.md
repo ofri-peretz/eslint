@@ -1,6 +1,6 @@
 ---
 title: consistent-optional-chaining
-description: 'Disallow a redundant `?.` after the same reference was already checked, and an unchecked access after an `||` check.'
+description: 'Disallow a redundant `?.` after the same reference was already checked, and an unchecked access after an or-check.'
 tags: ['conventions']
 category: quality
 autofix: true
@@ -10,7 +10,7 @@ autofix: true
 
 <!-- @rule-summary -->
 
-Disallow a redundant `?.` after the same reference was already checked, and an unchecked access after an `||` check.
+Disallow a redundant `?.` after the same reference was already checked, and an unchecked access after an or-check.
 <!-- @/rule-summary -->
 
 This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).

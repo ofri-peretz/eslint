@@ -4,6 +4,7 @@ import {
   createRule,
   formatLLMMessage,
   MessageIcons,
+  propertyName,
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
@@ -13,17 +14,22 @@ type RuleOptions = [];
 const DOCS =
   'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/consistent-optional-chaining.md';
 
-/** A reference that can be compared by text: `a`, `this`, `a.b.c`. */
-function isSimpleRef(node: TSESTree.Node): boolean {
+/** A comparable key for `a`, `this`, `a.b.c` (`a["b"]` is `a.b`), or null. */
+function refKey(node: TSESTree.Node): string | null {
   switch (node.type) {
     case AST_NODE_TYPES.Identifier:
+      return node.name;
     case AST_NODE_TYPES.ThisExpression:
+      return 'this';
     case AST_NODE_TYPES.Super:
-      return true;
-    case AST_NODE_TYPES.MemberExpression:
-      return !node.computed && isSimpleRef(node.object);
+      return 'super';
+    case AST_NODE_TYPES.MemberExpression: {
+      const base = refKey(node.object);
+      const name = propertyName(node);
+      return base === null || name === null ? null : `${base}.${name}`;
+    }
     default:
-      return false;
+      return null;
   }
 }
 
@@ -73,7 +79,6 @@ export const consistentOptionalChaining = createRule<RuleOptions, MessageIds>({
     return {
       LogicalExpression(node: TSESTree.LogicalExpression) {
         if (node.operator !== '&&' && node.operator !== '||') return;
-        const { sourceCode } = context;
         const unwrap = (n: TSESTree.Node) =>
           n.type === AST_NODE_TYPES.ChainExpression ? n.expression : n;
         const left = unwrap(node.left);
@@ -81,8 +86,8 @@ export const consistentOptionalChaining = createRule<RuleOptions, MessageIds>({
         if (
           left.type !== AST_NODE_TYPES.MemberExpression ||
           right.type !== AST_NODE_TYPES.MemberExpression ||
-          !isSimpleRef(left.object) ||
-          sourceCode.getText(left.object) !== sourceCode.getText(right.object)
+          refKey(left.object) === null ||
+          refKey(left.object) !== refKey(right.object)
         )
           return;
 

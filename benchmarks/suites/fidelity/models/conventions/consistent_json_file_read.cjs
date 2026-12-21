@@ -1,6 +1,7 @@
 const { tag } = require('../../lib.cjs');
 const { keyOf } = require('../../quality.cjs');
 
+const HEAD = "import fs from 'node:fs';\n";
 const BODY = {
   Buffer: 'JSON.parse(fs.readFileSync(f));',
   Utf8: 'JSON.parse(fs.readFileSync(f, "utf8"));',
@@ -10,8 +11,8 @@ const BODY = {
 
 module.exports = {
   rule: 'consistent-json-file-read',
-  domain: 6,
+  domain: 4,
   traces: 300,
   key: keyOf('shape'),
-  code: (s) => BODY[tag(s.shape)],
+  code: (s) => HEAD + BODY[tag(s.shape)],
 };

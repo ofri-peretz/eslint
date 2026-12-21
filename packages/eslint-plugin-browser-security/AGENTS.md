@@ -59,20 +59,9 @@ README.md describes each rule.
 
 Everything in `recommended` plus 14 more (some shared rules run at a different severity here):
 
-- `no-document-cookie` (error): Disallow writing document.cookie; use the Cookie Store API instead.
-- `no-clickjacking` (error): Detects clickjacking vulnerabilities and missing frame protections.
-- `no-missing-cors-check` (error): Detects missing CORS validation (wildcard CORS, missing origin check).
-- `no-missing-csrf-protection` (error): Detects missing CSRF token validation in POST/PUT/DELETE requests.
-- `no-missing-security-headers` (error): Detects missing security headers in HTTP responses.
-- `no-password-in-url` (error): Prevent passwords in URLs.
-- `no-permissive-cors` (error): Prevent overly permissive CORS configuration.
-- `no-sensitive-data-in-analytics` (error): Prevent PII being sent to analytics services.
-- `no-sensitive-data-in-cache` (error): Prevent caching credential-bearing responses in the Cache Storage API.
-- `no-tracking-without-consent` (error): Require consent before analytics tracking.
-- `no-unescaped-url-parameter` (error): Detects unescaped URL parameters.
-- `require-csp-headers` (error): Require Content Security Policy headers.
-- `require-url-validation` (error): Enforce URL validation before navigation.
-- `require-mime-type-validation` (error): Require MIME type validation for file uploads.
+README.md describes each rule.
+
+- error: `no-document-cookie`, `no-clickjacking`, `no-missing-cors-check`, `no-missing-csrf-protection`, `no-missing-security-headers`, `no-password-in-url`, `no-permissive-cors`, `no-sensitive-data-in-analytics`, `no-sensitive-data-in-cache`, `no-tracking-without-consent`, `no-unescaped-url-parameter`, `require-csp-headers`, `require-url-validation`, `require-mime-type-validation`
 
 ### `xss`
 

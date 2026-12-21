@@ -36,18 +36,10 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 12 rules:
 
-- `no-commented-code` (warn): Detects commented-out code blocks.
-- `expiring-todo-comments` (warn): Add expiration conditions to TODO comments to prevent forgotten tasks.
-- `no-deprecated-api` (warn): Prevent usage of deprecated APIs with migration context.
-- `utm-taxonomy` (error): Validate utm_source and utm_medium values against the fixed taxonomy in UTM_PHILOSOPHY.md.
-- `no-raw-cross-property-href` (error): Forbid hand-written cross-property hrefs; use buildUtmHref() from lib/utm.ts.
-- `analytics-event-naming` (error): Analytics event names (track/capture) must follow ANALYTICS_PHILOSOPHY.md principle 4: lowercase snake_case, category:object_action, fixed verb list.
-- `no-blanket-eslint-disable` (warn): Disallow eslint-disable comments that name no rule.
-- `no-empty-file` (warn): Disallow source files that contain no code.
-- `no-useless-re-export` (warn): Disallow `export { a } from "x"` in a file that already has `export * from "x"`.
-- `require-module-specifiers` (warn): Disallow `import {} from "x"` and `export {} from "x"`.
-- `require-module-attributes` (warn): Disallow an empty import attributes clause (`with {}`).
-- `custom-error-definition` (warn): Enforce the shape of a custom Error subclass: name, `name` property, `super()`.
+README.md describes each rule.
+
+- error: `utm-taxonomy`, `no-raw-cross-property-href`, `analytics-event-naming`
+- warn: `no-commented-code`, `expiring-todo-comments`, `no-deprecated-api`, `no-blanket-eslint-disable`, `no-empty-file`, `no-useless-re-export`, `require-module-specifiers`, `require-module-attributes`, `custom-error-definition`
 
 ### `guidance`
 

@@ -26,8 +26,24 @@ ruleTester.run('consistent-optional-chaining', consistentOptionalChaining, {
     { name: 'accepts: x && a?.b', code: 'x && a?.b' },
     { name: 'accepts: this.a && this.b', code: 'this.a && this.b' },
     { name: 'accepts: super.a || super.b', code: 'super.a || super.b' },
+    { name: 'accepts: a[k].b && a[k]?.c', code: 'a[k].b && a[k]?.c' },
   ],
   invalid: [
+    {
+      name: 'reports: this.a["b"] && this["a"]?.c (string subscript is a.b)',
+      code: 'this.a["b"] && this["a"]?.c',
+      errors: [
+        {
+          messageId: 'unnecessary',
+          suggestions: [
+            {
+              messageId: 'removeOptional',
+              output: 'this.a["b"] && this["a"].c',
+            },
+          ],
+        },
+      ],
+    },
     {
       name: 'reports: a.b && a?.c',
       code: 'a.b && a?.c',

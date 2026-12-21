@@ -11,7 +11,7 @@ const BODY = {
 
 module.exports = {
   rule: 'consistent-date-clone',
-  domain: 6,
+  domain: 5,
   traces: 300,
   key: keyOf('shape'),
   code: (s) => BODY[tag(s.shape)],

@@ -9,10 +9,10 @@
     "bytes": 4316
   },
   "packages/eslint-plugin-browser-security/AGENTS.md": {
-    "bytes": 7449
+    "bytes": 6626
   },
   "packages/eslint-plugin-conventions/AGENTS.md": {
-    "bytes": 4325
+    "bytes": 3543
   },
   "packages/eslint-plugin-drizzle-security/AGENTS.md": {
     "bytes": 4634
@@ -27,7 +27,7 @@
     "bytes": 4879
   },
   "packages/eslint-plugin-import-next/AGENTS.md": {
-    "bytes": 9605,
+    "bytes": 8799,
     "lines": 186
   },
   "packages/eslint-plugin-jwt-security/AGENTS.md": {
@@ -37,7 +37,7 @@
     "bytes": 4838
   },
   "packages/eslint-plugin-lambda-security/AGENTS.md": {
-    "bytes": 5306
+    "bytes": 4303
   },
   "packages/eslint-plugin-maintainability/AGENTS.md": {
     "bytes": 2568
@@ -49,7 +49,7 @@
     "bytes": 2279
   },
   "packages/eslint-plugin-mongodb-security/AGENTS.md": {
-    "bytes": 6443
+    "bytes": 5566
   },
   "packages/eslint-plugin-mysql-security/AGENTS.md": {
     "bytes": 4532
@@ -64,7 +64,7 @@
     "bytes": 4269
   },
   "packages/eslint-plugin-postgresql-security/AGENTS.md": {
-    "bytes": 5478
+    "bytes": 4419
   },
   "packages/eslint-plugin-prisma-security/AGENTS.md": {
     "bytes": 4625

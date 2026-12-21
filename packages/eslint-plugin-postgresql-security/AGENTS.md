@@ -45,19 +45,10 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 13 rules:
 
-- `no-unsafe-query` (error): Prevent SQL injection by disallowing string concatenation or unsafe template literals in queries.
-- `no-insecure-ssl` (error): Prevent the use of insecure SSL configurations (rejectUnauthorized: false).
-- `no-hardcoded-credentials` (error): Detect hardcoded credentials in pg Client or Pool initialization.
-- `no-unsafe-search-path` (error): Prevent unsafe SET search_path usage with dynamic values, which can lead to schema hijacking.
-- `no-unsafe-copy-from` (error): Prevent unsafe COPY FROM usage with dynamic file paths, which can lead to arbitrary file read/RCE.
-- `no-transaction-on-pool` (error): Prevent starting transactions directly on the Pool, which is unsafe due to lack of client affinity.
-- `no-missing-client-release` (error): Ensure pg client is released after use to prevent pool exhaustion.
-- `prevent-double-release` (warn): Prevent releasing a pg client multiple times.
-- `no-floating-query` (warn): Ensure all queries are awaited or returned to prevent unhandled promise rejections.
-- `check-query-params` (warn): Ensure the number of query parameters matches the arguments array.
-- `no-select-all` (warn): Prevent using * in SELECT statements (implicit columns).
-- `prefer-pool-query` (warn): Prefer pool.query() over client.query() for single-shot queries.
-- `no-batch-insert-loop` (warn): Prevent executing database queries within loops (N+1 problem).
+README.md describes each rule.
+
+- error: `no-unsafe-query`, `no-insecure-ssl`, `no-hardcoded-credentials`, `no-unsafe-search-path`, `no-unsafe-copy-from`, `no-transaction-on-pool`, `no-missing-client-release`
+- warn: `prevent-double-release`, `no-floating-query`, `check-query-params`, `no-select-all`, `prefer-pool-query`, `no-batch-insert-loop`
 
 ### `strict`
 

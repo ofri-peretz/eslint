@@ -10,7 +10,7 @@ const BODY = {
 
 module.exports = {
   rule: 'class-name',
-  domain: 6,
+  domain: 4,
   traces: 300,
   key: keyOf('shape'),
   code: (s) => BODY[tag(s.shape)],
