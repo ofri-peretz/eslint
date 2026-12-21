@@ -5,10 +5,17 @@
   "pages": [
     "no-global-this",
     "no-instanceof-array",
+    "prefer-abort-signal-any",
+    "prefer-abort-signal-timeout",
+    "prefer-add-event-listener",
+    "prefer-add-event-listener-options",
+    "prefer-aggregate-error",
+    "prefer-array-find",
     "prefer-at",
     "prefer-event-target",
     "prefer-promise-shorthand",
     "prefer-template-literal",
+    "prefer-type-guard",
     "prefer-while"
   ]
 }

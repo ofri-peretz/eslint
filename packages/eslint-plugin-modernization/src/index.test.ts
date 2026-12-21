@@ -21,8 +21,15 @@ describe('eslint-plugin-modernization plugin interface', () => {
       'no-global-this',
       'prefer-promise-shorthand',
       'prefer-while',
+      'prefer-type-guard',
+      'prefer-abort-signal-any',
+      'prefer-abort-signal-timeout',
+      'prefer-add-event-listener',
+      'prefer-add-event-listener-options',
+      'prefer-aggregate-error',
+      'prefer-array-find',
     ]);
-    expect(ruleKeys.length).toBe(7);
+    expect(ruleKeys.length).toBe(14);
   });
 
   describe('configurations', () => {

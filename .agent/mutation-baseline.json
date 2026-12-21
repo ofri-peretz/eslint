@@ -1932,10 +1932,72 @@
       ]
     },
     "modernization": {
-      "rules": {},
+      "rules": {
+        "no-global-this": {
+          "score": 92.5,
+          "killed": 25,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-instanceof-array": {
+          "score": 91,
+          "killed": 51,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-abort-signal-any": {
+          "score": 94.7,
+          "killed": 197,
+          "survived": 11,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-abort-signal-timeout": {
+          "score": 93.2,
+          "killed": 150,
+          "survived": 11,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "prefer-add-event-listener": {
+          "score": 95.5,
+          "killed": 43,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-add-event-listener-options": {
+          "score": 93.9,
+          "killed": 31,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-aggregate-error": {
+          "score": 95.9,
+          "killed": 191,
+          "survived": 8,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-find": {
+          "score": 96.6,
+          "killed": 198,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "prefer-type-guard": {
+          "score": 93,
+          "killed": 121,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
       "pending": [
-        "no-global-this",
-        "no-instanceof-array",
         "prefer-at",
         "prefer-event-target",
         "prefer-promise-shorthand",

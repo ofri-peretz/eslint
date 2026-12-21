@@ -52,7 +52,7 @@ The rule provides **LLM-optimized error messages** with actionable technical gui
 
 ## Rule Details
 
-This rule flags an `instanceof` whose right-hand side is the built-in `Array` constructor, written `Array` or `globalThis.Array`. It is decided by binding: an `Array` the file declares itself (an import such as effect's `Array` module, a parameter, a local class) is not the built-in and is not reported. `Array` on the left of `instanceof` tests the constructor, not a value, and is not reported.
+This rule flags an `instanceof` whose right-hand side is the built-in `Array` constructor, written `Array` or `globalThis.Array`. It also flags the primitive wrappers `String`, `Number`, `Boolean`, `BigInt`, `Symbol` and the `Function` constructor (the loose strategy of `unicorn/no-instanceof-builtins`): `"a" instanceof String` is `false`, and a function from another realm is not `instanceof Function`; use `typeof value === 'string'` (or `'function'`, ...). `Object`, `Error`, `Map` and other classes are left alone. There is no autofix: `instanceof` and `typeof` differ for wrapper objects (`new String('a')`). It is decided by binding: an `Array` the file declares itself (an import such as effect's `Array` module, a parameter, a local class) is not the built-in and is not reported. `Array` on the left of `instanceof` tests the constructor, not a value, and is not reported.
 
 The `allow` option silences a file when one of its entries appears anywhere in the source text.
 
@@ -107,6 +107,10 @@ if (value instanceof Array) {
 }
 
 const isArray = (v: any) => v instanceof Array;
+
+// Never true for a primitive
+const isText = (v: unknown) => v instanceof String;
+const isFn = (v: unknown) => v instanceof Function;
 ```
 
 ### ✅ Correct
@@ -118,6 +122,9 @@ if (Array.isArray(value)) {
 }
 
 const isArray = (v: any) => Array.isArray(v);
+
+const isText = (v: unknown) => typeof v === 'string';
+const isFn = (v: unknown) => typeof v === 'function';
 ```
 
 ## Related Rules
