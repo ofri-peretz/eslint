@@ -8619,6 +8619,174 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0320",
+      "added": "2026-12-20",
+      "title": "Two abort sources wired by hand",
+      "rationale": "Forwarding two signals into one AbortController by hand leaks listeners and misses already-aborted sources. AbortSignal.any does it natively. unicorn-gap rule; constructed from docs/intents/quality-rule-gap, not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new AbortController();\na.addEventListener(\"abort\", () => c.abort());\nb.addEventListener(\"abort\", () => c.abort());\nuse(c.signal);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-abort-signal-any",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-abort-signal-any.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0321",
+      "added": "2026-12-20",
+      "title": "A timeout wired to an AbortController by hand",
+      "rationale": "setTimeout(() => c.abort()) never clears its timer when the request finishes first. AbortSignal.timeout owns the timer. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new AbortController();\nsetTimeout(() => c.abort(), 5000);\nfetch(u, { signal: c.signal });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-abort-signal-timeout",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-abort-signal-timeout.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0322",
+      "added": "2026-12-20",
+      "title": "An event handler assigned to an on* property",
+      "rationale": "`el.onclick = f` silently replaces any earlier handler; addEventListener composes. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "button.onclick = () => go();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-add-event-listener",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-add-event-listener.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0323",
+      "added": "2026-12-20",
+      "title": "A bare boolean passed as the capture argument",
+      "rationale": "`addEventListener(t, f, true)` hides what the flag means; an options object names it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "el.addEventListener(\"click\", f, true);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-add-event-listener-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-add-event-listener-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0324",
+      "added": "2026-12-20",
+      "title": "Several collected errors thrown as one plain Error",
+      "rationale": "Throwing `new Error(msg)` after collecting an errors array drops every error but the message. AggregateError keeps them. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const errors: Error[] = [];\nif (errors.length > 0) {\n  throw new Error(\"Validation failed.\");\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-aggregate-error",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-aggregate-error.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0325",
+      "added": "2026-12-20",
+      "title": "filter(...)[0] to get the first match",
+      "rationale": "`items.filter(fn)[0]` scans and allocates the whole array to read one element; find stops at the first match. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const item = items.filter((x) => x.ok)[0];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-find",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-find.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0326",
+      "added": "2026-12-20",
+      "title": "A boolean function that is really a type guard",
+      "rationale": "`function isStr(x: unknown): boolean` makes callers re-assert the type; `x is string` narrows it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function isStr(x: unknown): boolean {\n  return typeof x === 'string';\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-type-guard",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-type-guard.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
