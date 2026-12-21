@@ -1,9 +1,74 @@
 {
-  "releaseCount": 1870,
+  "releaseCount": 1874,
   "packageCount": 68,
-  "entryCount": 3845,
+  "entryCount": 3850,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.6.0",
+      "date": "2026-12-21T12:36:32Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.6.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.6.0",
+      "date": "2026-12-21T12:33:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-hardcoded-credentials` now reports a seed phrase written as a literal into a wallet SDK's mnemonic importer (`ethers` `fromPhrase`/`fromMnemonic`, `viem/accounts` `mnemonicToAccount`, `tronweb` `fromMnemonic`). The callee is resolved to its module; same-named local functions are not reported.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.7.1",
+      "date": "2026-12-21T12:15:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "chore",
+          "title": "`no-unnecessary-array-flat-map` drops a null check that only produced equivalent mutants; no behaviour change.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.7.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.7.1",
+      "date": "2026-12-21T12:12:58Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "chore",
+          "title": "`no-unnecessary-array-flat-map` drops a null check that only produced equivalent mutants; no behaviour change.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-maintainability",
       "short": "oxlint-plugin-maintainability",
