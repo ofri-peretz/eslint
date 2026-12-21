@@ -8403,6 +8403,390 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0311",
+      "added": "2026-12-20",
+      "title": "`Set` called without `new`",
+      "rationale": "`Set([1])` throws a TypeError at runtime; builtins that are constructors need `new`. unicorn/new-for-builtins catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const seen = Set([1]);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/new-for-builtins",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/new-for-builtins.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0312",
+      "added": "2026-12-20",
+      "title": "`new Array(n)` with one numeric argument",
+      "rationale": "`new Array(3)` makes three holes, not `[3]`; the one-argument form means two different things. unicorn/no-new-array catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const slots = new Array(3);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/no-new-array",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/no-new-array.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0313",
+      "added": "2026-12-20",
+      "title": "`BigInt()` called on a literal",
+      "rationale": "`BigInt(123)` is the literal `123n` spelled as a call. unicorn/prefer-bigint-literals catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const limit = BigInt(123);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-bigint-literals",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-bigint-literals.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0314",
+      "added": "2026-12-20",
+      "title": "A `Date` built only to read the time",
+      "rationale": "`new Date().getTime()` allocates a Date to get `Date.now()`. unicorn/prefer-date-now catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const stamp = () => new Date().getTime();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-date-now",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-date-now.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0315",
+      "added": "2026-12-20",
+      "title": "Bitwise truncation of a number",
+      "rationale": "`x | 0` truncates through int32 and wraps above 2^31; `Math.trunc` does not. unicorn/prefer-math-trunc catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const whole = (x) => x | 0;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-math-trunc",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-math-trunc.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0316",
+      "added": "2026-12-20",
+      "title": "`Function#apply` called through the function",
+      "rationale": "`fn.apply(null, args)` breaks when `fn` has its own `apply`; `Reflect.apply` does not. unicorn/prefer-reflect-apply catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const call = (fn, args) => fn.apply(null, args);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-reflect-apply",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-reflect-apply.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0317",
+      "added": "2026-12-20",
+      "title": "Deprecated `String#substr`",
+      "rationale": "`substr` is a legacy Annex B method with argument rules unlike `slice`. unicorn/prefer-string-slice catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const tail = (str) => str.substr(1);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-string-slice",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-string-slice.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0318",
+      "added": "2026-12-20",
+      "title": "Legacy `trimLeft` alias",
+      "rationale": "`trimLeft`/`trimRight` are legacy aliases of `trimStart`/`trimEnd`. unicorn/prefer-string-trim-start-end catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const clean = (str) => str.trimLeft();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-string-trim-start-end",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-string-trim-start-end.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0319",
+      "added": "2026-12-20",
+      "title": "An error thrown without `new`",
+      "rationale": "`throw Error('x')` relies on Error being callable and reads unlike every other constructor. unicorn/throw-new-error catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const fail = () => {\n  throw Error('x');\n};\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/throw-new-error",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/throw-new-error.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0320",
+      "added": "2026-12-20",
+      "title": "Two abort sources wired by hand",
+      "rationale": "Forwarding two signals into one AbortController by hand leaks listeners and misses already-aborted sources. AbortSignal.any does it natively. unicorn-gap rule; constructed from docs/intents/quality-rule-gap, not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new AbortController();\na.addEventListener(\"abort\", () => c.abort());\nb.addEventListener(\"abort\", () => c.abort());\nuse(c.signal);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-abort-signal-any",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-abort-signal-any.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0321",
+      "added": "2026-12-20",
+      "title": "A timeout wired to an AbortController by hand",
+      "rationale": "setTimeout(() => c.abort()) never clears its timer when the request finishes first. AbortSignal.timeout owns the timer. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new AbortController();\nsetTimeout(() => c.abort(), 5000);\nfetch(u, { signal: c.signal });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-abort-signal-timeout",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-abort-signal-timeout.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0322",
+      "added": "2026-12-20",
+      "title": "An event handler assigned to an on* property",
+      "rationale": "`el.onclick = f` silently replaces any earlier handler; addEventListener composes. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "button.onclick = () => go();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-add-event-listener",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-add-event-listener.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0323",
+      "added": "2026-12-20",
+      "title": "A bare boolean passed as the capture argument",
+      "rationale": "`addEventListener(t, f, true)` hides what the flag means; an options object names it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "el.addEventListener(\"click\", f, true);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-add-event-listener-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-add-event-listener-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0324",
+      "added": "2026-12-20",
+      "title": "Several collected errors thrown as one plain Error",
+      "rationale": "Throwing `new Error(msg)` after collecting an errors array drops every error but the message. AggregateError keeps them. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const errors: Error[] = [];\nif (errors.length > 0) {\n  throw new Error(\"Validation failed.\");\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-aggregate-error",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-aggregate-error.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0325",
+      "added": "2026-12-20",
+      "title": "filter(...)[0] to get the first match",
+      "rationale": "`items.filter(fn)[0]` scans and allocates the whole array to read one element; find stops at the first match. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const item = items.filter((x) => x.ok)[0];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-find",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-find.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0326",
+      "added": "2026-12-20",
+      "title": "A boolean function that is really a type guard",
+      "rationale": "`function isStr(x: unknown): boolean` makes callers re-assert the type; `x is string` narrows it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function isStr(x: unknown): boolean {\n  return typeof x === 'string';\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-type-guard",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-type-guard.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

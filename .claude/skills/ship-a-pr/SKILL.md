@@ -82,3 +82,23 @@ job summary.
 
 Per the regression policy in CLAUDE.md: confirm the lock for this change would have caught the
 bug pre-deploy.
+
+## Gotchas
+
+Each one cost a session time on 2026-12-20 (`~/repos/.decisions/STUCK-LOG.md`).
+
+- **A push that times out may still have landed.** Under machine load the pre-push battery can
+  run past the harness limit. Before you retry, run `git log origin/<branch> -1`. Run it through
+  `test-slot` in the background, never with `--no-verify`.
+- **Another session may own the branch.** If `git log origin/<branch>` shows commits you did not
+  push, stop and leave the PR to that session. Two sessions pushing the same branch is how
+  burgee#2101 stalled.
+- **A commitlint rejection is a message problem.** Pick a scope from the list it prints. Don't
+  touch the code to get past it.
+- **Opening the PR is not the end.** Run `gh pr merge --auto --squash` and turn on the Auto-fix
+  monitor in the same turn. A PR left without an owner is the main reason PRs stall here.
+- **The Auto-fix monitor can only bind to a PR from this session's folder.** A PR opened from a
+  worktree of another repo is refused. Open it from a session in that repo, or let pr-shepherd
+  own it.
+- **A bot checklist comment is not a review thread.** pr-state counts it as unaddressed. Check
+  `gh pr view <PR> --json reviewDecision,reviews` before you spend a turn on it.

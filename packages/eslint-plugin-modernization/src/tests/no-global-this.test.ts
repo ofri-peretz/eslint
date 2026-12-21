@@ -28,6 +28,30 @@ ruleTester.run('no-global-this', noGlobalThis, {
       code: 'class A { m() { return () => this.x; } }',
     },
     { name: 'globalThis', code: 'globalThis.foo = 1;' },
+    {
+      name: 'a function with a this parameter',
+      code: 'function f(this: Window) { return this.x; }',
+    },
+    {
+      name: 'arrow inside a plain function',
+      code: 'function f() { return () => this.x; }',
+    },
+    {
+      name: 'object method with an arrow inside',
+      code: 'const o = { m() { return [1].map(() => this.x); } };',
+    },
+    {
+      name: 'inside a namespace',
+      code: 'namespace N { export function g() { return this.x; } }',
+    },
+    {
+      name: 'directly in a namespace block',
+      code: 'namespace N { this.x = 1; }',
+    },
+    {
+      name: 'the value of a computed field is not its key',
+      code: 'class A { [k] = this.x; }',
+    },
   ],
   invalid: [
     {
@@ -51,8 +75,38 @@ ruleTester.run('no-global-this', noGlobalThis, {
       errors: [{ messageId: 'noGlobalThis' }],
     },
     {
+      name: 'property read (sonarjs/no-global-this shape)',
+      code: 'const v = this.value;',
+      errors: [{ messageId: 'noGlobalThis' }],
+    },
+    {
+      name: 'passed as an argument',
+      code: 'register(this);',
+      errors: [{ messageId: 'noGlobalThis' }],
+    },
+    {
+      name: 'nested arrows at top level',
+      code: 'const f = () => () => this.x;',
+      errors: [{ messageId: 'noGlobalThis' }],
+    },
+    {
+      name: 'two uses are two reports',
+      code: 'this.a = this.b;',
+      errors: [{ messageId: 'noGlobalThis' }, { messageId: 'noGlobalThis' }],
+    },
+    {
+      name: 'inside a top-level template literal',
+      code: 'const s = `${this.x}`;',
+      errors: [{ messageId: 'noGlobalThis' }],
+    },
+    {
       name: 'a computed class key is evaluated outside',
       code: 'class A { [this.k]() {} }',
+      errors: [{ messageId: 'noGlobalThis' }],
+    },
+    {
+      name: 'a computed key that is exactly this',
+      code: 'class A { [this]() {} }',
       errors: [{ messageId: 'noGlobalThis' }],
     },
   ],

@@ -42,6 +42,9 @@
   "packages/eslint-plugin-mcp-sdk-security/AGENTS.md": {
     "bytes": 4888
   },
+  "packages/eslint-plugin-modernization/AGENTS.md": {
+    "bytes": 2279
+  },
   "packages/eslint-plugin-mongodb-security/AGENTS.md": {
     "bytes": 6443
   },

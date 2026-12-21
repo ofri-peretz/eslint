@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 630,
-  "oxlintCompatible": 630,
+  "totalRules": 646,
+  "oxlintCompatible": 646,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1741,8 +1741,14 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 7,
+      "ruleCount": 23,
       "rules": [
+        {
+          "name": "new-for-builtins",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
         {
           "name": "no-global-this",
           "portability": "compatible",
@@ -1756,13 +1762,73 @@
           "isTypeAware": false
         },
         {
+          "name": "no-new-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-any",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-timeout",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-aggregate-error",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-find",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-at",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": true
         },
         {
+          "name": "prefer-bigint-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-date-now",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-event-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-math-trunc",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1774,13 +1840,43 @@
           "isTypeAware": false
         },
         {
+          "name": "prefer-reflect-apply",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-slice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-trim-start-end",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-template-literal",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "prefer-type-guard",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-while",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "throw-new-error",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4411,13 +4507,29 @@
       "require-tool-input-schema"
     ],
     "modernization": [
+      "new-for-builtins",
       "no-global-this",
       "no-instanceof-array",
+      "no-new-array",
+      "prefer-abort-signal-any",
+      "prefer-abort-signal-timeout",
+      "prefer-add-event-listener",
+      "prefer-add-event-listener-options",
+      "prefer-aggregate-error",
+      "prefer-array-find",
       "prefer-at",
+      "prefer-bigint-literals",
+      "prefer-date-now",
       "prefer-event-target",
+      "prefer-math-trunc",
       "prefer-promise-shorthand",
+      "prefer-reflect-apply",
+      "prefer-string-slice",
+      "prefer-string-trim-start-end",
       "prefer-template-literal",
-      "prefer-while"
+      "prefer-type-guard",
+      "prefer-while",
+      "throw-new-error"
     ],
     "modularity": [
       "ddd-anemic-domain-model",
@@ -4738,6 +4850,7 @@
       "void-dom-elements-no-children"
     ],
     "reliability": [
+      "consistent-new-call",
       "error-handling/error-message",
       "error-handling/no-missing-error-context",
       "error-handling/no-silent-errors",
@@ -4759,10 +4872,12 @@
       "no-double-promise-settle",
       "no-duplicate-branch-body",
       "no-duplicate-set-entry",
+      "no-duplicate-type-constituent",
       "no-empty-collection-read",
       "no-equality-loop-exit",
       "no-extra-arguments",
       "no-finally-callback-return",
+      "no-future-reserved-word",
       "no-identical-operands",
       "no-impossible-char-comparison",
       "no-impossible-length-comparison",
@@ -4800,6 +4915,7 @@
       "prefer-await-to-then",
       "prefer-catch",
       "promise-executor-param-names",
+      "reliability/consistent-new-call",
       "reliability/no-accidental-bitwise-operator",
       "reliability/no-all-identical-branches",
       "reliability/no-always-zero-arithmetic",
@@ -4816,10 +4932,12 @@
       "reliability/no-double-promise-settle",
       "reliability/no-duplicate-branch-body",
       "reliability/no-duplicate-set-entry",
+      "reliability/no-duplicate-type-constituent",
       "reliability/no-empty-collection-read",
       "reliability/no-equality-loop-exit",
       "reliability/no-extra-arguments",
       "reliability/no-finally-callback-return",
+      "reliability/no-future-reserved-word",
       "reliability/no-identical-operands",
       "reliability/no-impossible-char-comparison",
       "reliability/no-impossible-length-comparison",

@@ -59,13 +59,11 @@ export const noGlobalThis = createRule<RuleOptions, MessageIds>({
             return true;
           case AST_NODE_TYPES.ClassBody: {
             // a computed key is evaluated where the class is written, not on an instance
-            const member = child as TSESTree.ClassElement;
+            const member = child as
+              TSESTree.MethodDefinition | TSESTree.PropertyDefinition;
+            // the key precedes the value, so only its end can exclude `this`
             const inKey =
-              'computed' in member &&
-              member.computed &&
-              'key' in member &&
-              node.range[0] >= member.key.range[0] &&
-              node.range[1] <= member.key.range[1];
+              member.computed && node.range[1] <= member.key.range[1];
             if (!inKey) return true;
           }
         }
