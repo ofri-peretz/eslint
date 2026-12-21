@@ -84,7 +84,7 @@
       "examples": []
     },
     "eslint-plugin-browser-security/no-ineffective-csp-directive": {
-      "cases": 22,
+      "cases": 27,
       "failed": 0,
       "examples": []
     },
@@ -109,7 +109,7 @@
       "examples": []
     },
     "eslint-plugin-browser-security/no-javascript-url": {
-      "cases": 31,
+      "cases": 34,
       "failed": 0,
       "examples": []
     },
@@ -244,7 +244,7 @@
       "examples": []
     },
     "eslint-plugin-browser-security/require-css-escape": {
-      "cases": 23,
+      "cases": 24,
       "failed": 0,
       "examples": []
     },
@@ -303,6 +303,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/custom-error-definition": {
+      "cases": 19,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/expiring-todo-comments": {
       "cases": 3,
       "failed": 0,
@@ -342,6 +347,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/no-fixme-tag": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/no-json-schema-tags": {
       "cases": 22,
       "failed": 0,
@@ -354,6 +364,16 @@
     },
     "eslint-plugin-conventions/no-raw-cross-property-href": {
       "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-todo-tag": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-useless-re-export": {
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
@@ -372,8 +392,23 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/prefer-export-from": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/require-data-testid": {
       "cases": 32,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/require-module-attributes": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/require-module-specifiers": {
+      "cases": 11,
       "failed": 0,
       "examples": []
     },
@@ -502,6 +537,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-express-security/no-x-powered-by-header": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-express-security/require-case-insensitive-path-guard": {
       "cases": 63,
       "failed": 0,
@@ -539,6 +579,11 @@
     },
     "eslint-plugin-express-security/require-strict-transport-security": {
       "cases": 40,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-express-security/require-upload-size-limit": {
+      "cases": 31,
       "failed": 0,
       "examples": []
     },
@@ -873,7 +918,7 @@
       "examples": []
     },
     "eslint-plugin-jwt-security/no-algorithm-confusion": {
-      "cases": 49,
+      "cases": 50,
       "failed": 0,
       "examples": []
     },
@@ -908,7 +953,7 @@
       "examples": []
     },
     "eslint-plugin-jwt-security/require-algorithm-whitelist": {
-      "cases": 113,
+      "cases": 115,
       "failed": 0,
       "examples": []
     },
@@ -1172,6 +1217,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/no-redundant-comparison": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/no-redundant-jump": {
       "cases": 14,
       "failed": 0,
@@ -1179,6 +1229,11 @@
     },
     "eslint-plugin-maintainability/maintainability/no-redundant-promise-wrap": {
       "cases": 36,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-repeated-call-wrappers": {
+      "cases": 28,
       "failed": 0,
       "examples": []
     },
@@ -1199,6 +1254,46 @@
     },
     "eslint-plugin-maintainability/maintainability/no-unhandled-promise": {
       "cases": 154,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-array-flat-depth": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-array-flat-map": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-array-splice-count": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-await": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-boolean-comparison": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-default-arguments": {
+      "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-fetch-options": {
+      "cases": 62,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-global-this": {
+      "cases": 134,
       "failed": 0,
       "examples": []
     },
@@ -1307,6 +1402,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/no-redundant-comparison": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/no-redundant-jump": {
       "cases": 14,
       "failed": 0,
@@ -1314,6 +1414,11 @@
     },
     "eslint-plugin-maintainability/no-redundant-promise-wrap": {
       "cases": 36,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-repeated-call-wrappers": {
+      "cases": 28,
       "failed": 0,
       "examples": []
     },
@@ -1334,6 +1439,46 @@
     },
     "eslint-plugin-maintainability/no-unhandled-promise": {
       "cases": 154,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-array-flat-depth": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-array-flat-map": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-array-splice-count": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-await": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-boolean-comparison": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-default-arguments": {
+      "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-fetch-options": {
+      "cases": 62,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-global-this": {
+      "cases": 134,
       "failed": 0,
       "examples": []
     },
@@ -1443,8 +1588,53 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-modernization/new-for-builtins": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/no-global-this": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-modernization/no-instanceof-array": {
-      "cases": 16,
+      "cases": 39,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/no-new-array": {
+      "cases": 13,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-abort-signal-any": {
+      "cases": 60,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-abort-signal-timeout": {
+      "cases": 47,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-add-event-listener": {
+      "cases": 81,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-add-event-listener-options": {
+      "cases": 17,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-aggregate-error": {
+      "cases": 45,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-array-find": {
+      "cases": 60,
       "failed": 0,
       "examples": []
     },
@@ -1453,13 +1643,63 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-modernization/prefer-bigint-literals": {
+      "cases": 19,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-date-now": {
+      "cases": 13,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-modernization/prefer-event-target": {
       "cases": 54,
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-modernization/prefer-math-trunc": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-promise-shorthand": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-reflect-apply": {
+      "cases": 19,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-string-slice": {
+      "cases": 17,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-string-trim-start-end": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-modernization/prefer-template-literal": {
       "cases": 21,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-type-guard": {
+      "cases": 42,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/prefer-while": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-modernization/throw-new-error": {
+      "cases": 12,
       "failed": 0,
       "examples": []
     },
@@ -1762,12 +2002,12 @@
       "examples": []
     },
     "eslint-plugin-node-security/no-legacy-tls-version": {
-      "cases": 33,
+      "cases": 34,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-node-security/no-math-random-crypto": {
-      "cases": 273,
+      "cases": 332,
       "failed": 0,
       "examples": []
     },
@@ -1782,7 +2022,7 @@
       "examples": []
     },
     "eslint-plugin-node-security/no-permissive-file-mode": {
-      "cases": 40,
+      "cases": 41,
       "failed": 0,
       "examples": []
     },
@@ -1802,7 +2042,7 @@
       "examples": []
     },
     "eslint-plugin-node-security/no-short-key-size": {
-      "cases": 29,
+      "cases": 30,
       "failed": 0,
       "examples": []
     },
@@ -1822,7 +2062,7 @@
       "examples": []
     },
     "eslint-plugin-node-security/no-toctou-vulnerability": {
-      "cases": 162,
+      "cases": 176,
       "failed": 0,
       "examples": []
     },
@@ -2918,6 +3158,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/consistent-new-call": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/error-handling/error-message": {
       "cases": 53,
       "failed": 0,
@@ -2934,7 +3179,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/error-handling/no-unhandled-promise": {
-      "cases": 166,
+      "cases": 187,
       "failed": 0,
       "examples": []
     },
@@ -2944,7 +3189,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-accidental-bitwise-operator": {
-      "cases": 16,
+      "cases": 17,
       "failed": 0,
       "examples": []
     },
@@ -2954,12 +3199,12 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-always-zero-arithmetic": {
-      "cases": 11,
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/no-array-push-result": {
-      "cases": 23,
+      "cases": 49,
       "failed": 0,
       "examples": []
     },
@@ -2983,6 +3228,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-callback-in-promise": {
+      "cases": 46,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-combinable-comparison": {
       "cases": 19,
       "failed": 0,
@@ -2999,12 +3249,12 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-confusing-array-with": {
-      "cases": 19,
+      "cases": 22,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/no-double-promise-settle": {
-      "cases": 25,
+      "cases": 90,
       "failed": 0,
       "examples": []
     },
@@ -3015,6 +3265,11 @@
     },
     "eslint-plugin-reliability/no-duplicate-set-entry": {
       "cases": 40,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-duplicate-type-constituent": {
+      "cases": 17,
       "failed": 0,
       "examples": []
     },
@@ -3033,8 +3288,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/no-finally-callback-return": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-future-reserved-word": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/no-identical-operands": {
-      "cases": 31,
+      "cases": 35,
       "failed": 0,
       "examples": []
     },
@@ -3044,7 +3309,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-impossible-length-comparison": {
-      "cases": 66,
+      "cases": 90,
       "failed": 0,
       "examples": []
     },
@@ -3084,12 +3349,32 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-missing-null-checks": {
-      "cases": 296,
+      "cases": 324,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/no-negated-equality-operand": {
       "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-nested-then": {
+      "cases": 50,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-new-promise": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-new-promise-static": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-nonstandard-promise-method": {
+      "cases": 30,
       "failed": 0,
       "examples": []
     },
@@ -3100,6 +3385,11 @@
     },
     "eslint-plugin-reliability/no-overwritten-increment": {
       "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/no-promise-in-callback": {
+      "cases": 52,
       "failed": 0,
       "examples": []
     },
@@ -3144,7 +3434,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/no-unhandled-promise": {
-      "cases": 166,
+      "cases": 187,
       "failed": 0,
       "examples": []
     },
@@ -3173,8 +3463,33 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/prefer-await-to-callbacks": {
+      "cases": 60,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/prefer-await-to-then": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/prefer-catch": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/promise-executor-param-names": {
+      "cases": 20,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/consistent-new-call": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-accidental-bitwise-operator": {
-      "cases": 16,
+      "cases": 17,
       "failed": 0,
       "examples": []
     },
@@ -3184,12 +3499,12 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-always-zero-arithmetic": {
-      "cases": 11,
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-array-push-result": {
-      "cases": 23,
+      "cases": 49,
       "failed": 0,
       "examples": []
     },
@@ -3213,6 +3528,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-callback-in-promise": {
+      "cases": 46,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-combinable-comparison": {
       "cases": 19,
       "failed": 0,
@@ -3229,12 +3549,12 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-confusing-array-with": {
-      "cases": 19,
+      "cases": 22,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-double-promise-settle": {
-      "cases": 25,
+      "cases": 90,
       "failed": 0,
       "examples": []
     },
@@ -3245,6 +3565,11 @@
     },
     "eslint-plugin-reliability/reliability/no-duplicate-set-entry": {
       "cases": 40,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-duplicate-type-constituent": {
+      "cases": 17,
       "failed": 0,
       "examples": []
     },
@@ -3263,8 +3588,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/no-finally-callback-return": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-future-reserved-word": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/no-identical-operands": {
-      "cases": 31,
+      "cases": 35,
       "failed": 0,
       "examples": []
     },
@@ -3274,7 +3609,7 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-impossible-length-comparison": {
-      "cases": 66,
+      "cases": 90,
       "failed": 0,
       "examples": []
     },
@@ -3309,12 +3644,32 @@
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-missing-null-checks": {
-      "cases": 296,
+      "cases": 324,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-reliability/reliability/no-negated-equality-operand": {
       "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-nested-then": {
+      "cases": 50,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-new-promise": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-new-promise-static": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-nonstandard-promise-method": {
+      "cases": 30,
       "failed": 0,
       "examples": []
     },
@@ -3325,6 +3680,11 @@
     },
     "eslint-plugin-reliability/reliability/no-overwritten-increment": {
       "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/no-promise-in-callback": {
+      "cases": 52,
       "failed": 0,
       "examples": []
     },
@@ -3388,6 +3748,26 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/prefer-await-to-callbacks": {
+      "cases": 60,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/prefer-await-to-then": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/prefer-catch": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/promise-executor-param-names": {
+      "cases": 20,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/require-join-separator": {
       "cases": 12,
       "failed": 0,
@@ -3398,8 +3778,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/reliability/require-then-return": {
+      "cases": 110,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/reliability/require-to-fixed-digits": {
       "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/reliability/valid-promise-method-args": {
+      "cases": 68,
       "failed": 0,
       "examples": []
     },
@@ -3413,8 +3803,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-reliability/require-then-return": {
+      "cases": 110,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-reliability/require-to-fixed-digits": {
       "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-reliability/valid-promise-method-args": {
+      "cases": 68,
       "failed": 0,
       "examples": []
     },

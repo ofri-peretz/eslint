@@ -8,6 +8,16 @@ import type { TSESLint } from '@interlace/eslint-devkit';
 import { withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 
 // Maintainability rules
+import { noRedundantComparison } from './rules/maintainability/no-redundant-comparison';
+import { noRepeatedCallWrappers } from './rules/maintainability/no-repeated-call-wrappers';
+import { noUnnecessaryArrayFlatDepth } from './rules/maintainability/no-unnecessary-array-flat-depth';
+import { noUnnecessaryArrayFlatMap } from './rules/maintainability/no-unnecessary-array-flat-map';
+import { noUnnecessaryArraySpliceCount } from './rules/maintainability/no-unnecessary-array-splice-count';
+import { noUnnecessaryAwait } from './rules/maintainability/no-unnecessary-await';
+import { noUnnecessaryBooleanComparison } from './rules/maintainability/no-unnecessary-boolean-comparison';
+import { noUnnecessaryDefaultArguments } from './rules/maintainability/no-unnecessary-default-arguments';
+import { noUnnecessaryFetchOptions } from './rules/maintainability/no-unnecessary-fetch-options';
+import { noUnnecessaryGlobalThis } from './rules/maintainability/no-unnecessary-global-this';
 import { cognitiveComplexity } from './rules/maintainability/cognitive-complexity';
 import { nestedComplexityHotspots } from './rules/maintainability/nested-complexity-hotspots';
 import { identicalFunctions } from './rules/maintainability/identical-functions';
@@ -72,6 +82,16 @@ export const rules = {
   'no-redundant-boolean': noRedundantBoolean,
   'no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'no-same-value-returns': noSameValueReturns,
+  'no-redundant-comparison': noRedundantComparison,
+  'no-repeated-call-wrappers': noRepeatedCallWrappers,
+  'no-unnecessary-array-flat-depth': noUnnecessaryArrayFlatDepth,
+  'no-unnecessary-array-flat-map': noUnnecessaryArrayFlatMap,
+  'no-unnecessary-array-splice-count': noUnnecessaryArraySpliceCount,
+  'no-unnecessary-await': noUnnecessaryAwait,
+  'no-unnecessary-boolean-comparison': noUnnecessaryBooleanComparison,
+  'no-unnecessary-default-arguments': noUnnecessaryDefaultArguments,
+  'no-unnecessary-fetch-options': noUnnecessaryFetchOptions,
+  'no-unnecessary-global-this': noUnnecessaryGlobalThis,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
@@ -111,6 +131,20 @@ export const rules = {
   'maintainability/no-redundant-boolean': noRedundantBoolean,
   'maintainability/no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'maintainability/no-same-value-returns': noSameValueReturns,
+  'maintainability/no-redundant-comparison': noRedundantComparison,
+  'maintainability/no-repeated-call-wrappers': noRepeatedCallWrappers,
+  'maintainability/no-unnecessary-array-flat-depth':
+    noUnnecessaryArrayFlatDepth,
+  'maintainability/no-unnecessary-array-flat-map': noUnnecessaryArrayFlatMap,
+  'maintainability/no-unnecessary-array-splice-count':
+    noUnnecessaryArraySpliceCount,
+  'maintainability/no-unnecessary-await': noUnnecessaryAwait,
+  'maintainability/no-unnecessary-boolean-comparison':
+    noUnnecessaryBooleanComparison,
+  'maintainability/no-unnecessary-default-arguments':
+    noUnnecessaryDefaultArguments,
+  'maintainability/no-unnecessary-fetch-options': noUnnecessaryFetchOptions,
+  'maintainability/no-unnecessary-global-this': noUnnecessaryGlobalThis,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -168,6 +202,16 @@ export const configs = {
       'maintainability/no-redundant-boolean': 'warn',
       'maintainability/no-misleading-unbraced-body': 'warn',
       'maintainability/no-same-value-returns': 'warn',
+      'maintainability/no-redundant-comparison': 'warn',
+      'maintainability/no-repeated-call-wrappers': 'warn',
+      'maintainability/no-unnecessary-array-flat-depth': 'warn',
+      'maintainability/no-unnecessary-array-flat-map': 'warn',
+      'maintainability/no-unnecessary-array-splice-count': 'warn',
+      'maintainability/no-unnecessary-await': 'warn',
+      'maintainability/no-unnecessary-boolean-comparison': 'warn',
+      'maintainability/no-unnecessary-default-arguments': 'warn',
+      'maintainability/no-unnecessary-fetch-options': 'warn',
+      'maintainability/no-unnecessary-global-this': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

@@ -202,7 +202,7 @@
     },
     {
       "name": "eslint-plugin-maintainability",
-      "rules": 32,
+      "rules": 42,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
       "version": "4.6.0",
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 646,
+  "totalRules": 656,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-21"

@@ -37,6 +37,26 @@ const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
 // competitor's requiresTypeChecking flag, then `missing`.
 const MAP: Record<string, string> = {
   // ── unicorn ──
+  'unicorn/no-redundant-comparison':
+    'covered:maintainability/no-redundant-comparison',
+  'unicorn/no-repeated-call-wrappers':
+    'covered:maintainability/no-repeated-call-wrappers',
+  'unicorn/no-unnecessary-array-flat-depth':
+    'covered:maintainability/no-unnecessary-array-flat-depth',
+  'unicorn/no-unnecessary-array-flat-map':
+    'covered:maintainability/no-unnecessary-array-flat-map',
+  'unicorn/no-unnecessary-array-splice-count':
+    'covered:maintainability/no-unnecessary-array-splice-count',
+  'unicorn/no-unnecessary-await':
+    'covered:maintainability/no-unnecessary-await',
+  'unicorn/no-unnecessary-boolean-comparison':
+    'covered:maintainability/no-unnecessary-boolean-comparison',
+  'unicorn/no-unnecessary-default-arguments':
+    'covered:maintainability/no-unnecessary-default-arguments',
+  'unicorn/no-unnecessary-fetch-options':
+    'covered:maintainability/no-unnecessary-fetch-options',
+  'unicorn/no-unnecessary-global-this':
+    'covered:maintainability/no-unnecessary-global-this',
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
   'unicorn/prefer-string-trim-start-end':
     'covered:modernization/prefer-string-trim-start-end',
