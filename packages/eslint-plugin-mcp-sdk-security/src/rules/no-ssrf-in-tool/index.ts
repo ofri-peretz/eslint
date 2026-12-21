@@ -252,9 +252,14 @@ export const noSsrfInTool = createRule<[], MessageIds>({
 
         /**
          * The argument that decides the origin of `node`, or null when the
-         * origin is fixed in code (or nothing here is an argument).
+         * origin is fixed in code (or nothing here is an argument). `before` is
+         * the text already in front of `node` in the URL being built.
          */
-        const originOf = (node: TSESTree.Node, depth: number): Taint | null => {
+        const originOf = (
+          node: TSESTree.Node,
+          depth: number,
+          before = '',
+        ): Taint | null => {
           if (depth > MAX_ORIGIN_DEPTH) return null;
           node = unwrapTypeOnly(node);
           if (
@@ -264,22 +269,35 @@ export const noSsrfInTool = createRule<[], MessageIds>({
             return originOf(
               node.type === 'AwaitExpression' ? node.argument : node.expression,
               depth + 1,
+              before,
             );
           const parts = textParts(node);
           if (parts !== undefined) {
-            let prefix = '';
+            let prefix = before;
             for (const part of parts) {
               if (typeof part === 'string') {
                 prefix += part;
                 continue;
               }
               const t = value(part);
-              if (t) return authorityOpen(prefix) ? t : null;
+              if (t) {
+                if (!authorityOpen(prefix)) return null;
+                if (originOf(part, depth + 1, prefix)) return t;
+                // This part closes the host itself (`/leads/${id}`), but not on
+                // every path we can prove, so the prefix stays open.
+                continue;
+              }
               const fixed = resolve(part);
               prefix += (fixed && fixedText(fixed, depth + 1)) ?? OPAQUE;
             }
             return null;
           }
+          if (node.type === 'ConditionalExpression')
+            return (
+              value(node) &&
+              (originOf(node.consequent, depth + 1, before) ??
+                originOf(node.alternate, depth + 1, before))
+            );
           if (isUrlConstructor(node)) {
             const [input, base] = node.arguments;
             if (input === undefined) return null;
@@ -294,7 +312,7 @@ export const noSsrfInTool = createRule<[], MessageIds>({
           // `url.href` / `url.toString()` / `String(url)` — the same URL.
           // The message cites the read as the value flow spells it.
           const same = (inner: TSESTree.Node): Taint | null =>
-            cite(node, originOf(inner, depth + 1));
+            cite(node, originOf(inner, depth + 1, before));
           if (
             node.type === 'MemberExpression' &&
             URL_TEXT_MEMBERS.has(propertyName(node) ?? '')
@@ -316,7 +334,7 @@ export const noSsrfInTool = createRule<[], MessageIds>({
             if (helper !== undefined) {
               if (guards.sanitizes(helper)) return null;
               for (const returned of returnedExpressions(helper)) {
-                const t = cite(node, originOf(returned, depth + 1));
+                const t = cite(node, originOf(returned, depth + 1, before));
                 if (t) return t;
               }
               return null;
@@ -324,7 +342,7 @@ export const noSsrfInTool = createRule<[], MessageIds>({
           }
           if (node.type === 'Identifier') {
             const init = constInitializer(node, scope);
-            if (init !== undefined) return originOf(init, depth + 1);
+            if (init !== undefined) return originOf(init, depth + 1, before);
             const variable = lookupVariable(node.name, scope);
             const def = variable?.defs[0];
             // A `let`: the origin of every value written to it.
@@ -332,7 +350,7 @@ export const noSsrfInTool = createRule<[], MessageIds>({
               def?.type === 'Variable' ? plainWrites(variable!) : undefined;
             if (writes !== undefined) {
               for (const write of writes) {
-                const t = originOf(write, depth + 1);
+                const t = originOf(write, depth + 1, before);
                 if (t) return t;
               }
               return null;
@@ -356,7 +374,7 @@ export const noSsrfInTool = createRule<[], MessageIds>({
                   guards.guarded(call, arg)
                 )
                   continue;
-                const t = originOf(arg, depth + 1);
+                const t = originOf(arg, depth + 1, before);
                 if (t) return t;
               }
               if (callsOf(fn).length > 0) return null;
