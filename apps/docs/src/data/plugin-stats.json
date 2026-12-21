@@ -205,7 +205,7 @@
       "rules": 44,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
-      "version": "7.6.0",
+      "version": "7.7.0",
       "published": true
     },
     {
