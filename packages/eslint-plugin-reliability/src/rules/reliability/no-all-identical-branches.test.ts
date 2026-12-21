@@ -19,6 +19,10 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('no-all-identical-branches', noAllIdenticalBranches, {
   valid: [
+    {
+      name: 'comments inside a branch record why it matches',
+      code: 'if (a) { // fast path\n save(); } else { // slow path, same call for now\n save(); }',
+    },
     { name: 'different branches', code: 'if (a) { x(); } else { y(); }' },
     {
       name: 'no final else: the condition still matters',
