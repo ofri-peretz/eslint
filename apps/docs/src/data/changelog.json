@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1856,
+  "releaseCount": 1860,
   "packageCount": 68,
-  "entryCount": 3827,
+  "entryCount": 3831,
   "oldestYear": 2024,
   "releases": [
     {
@@ -37372,6 +37372,21 @@
     {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
+      "version": "4.3.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add 7 rules from the quality gap: `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`. `no-instanceof-array` now also reports `instanceof` on String, Number, Boolean, BigInt, Symbol and Function.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
       "version": "4.0.3",
       "date": null,
       "isApp": false,
@@ -37515,6 +37530,21 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.12.2",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-always-zero-arithmetic` no longer reports `x * 0 === 0` used as a finite-number check. `no-array-push-result` no longer reports a push returned from a forEach-style callback or compared against a length.",
           "pr": null
         }
       ]
@@ -37672,6 +37702,21 @@
     {
       "package": "oxlint-plugin-modernization",
       "short": "oxlint-plugin-modernization",
+      "version": "4.3.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.3.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
       "version": "4.0.3",
       "date": null,
       "isApp": false,
@@ -37695,6 +37740,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.12.2",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.12.2`",
           "pr": null
         }
       ]

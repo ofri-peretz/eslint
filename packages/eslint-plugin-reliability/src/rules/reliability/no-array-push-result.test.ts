@@ -35,6 +35,29 @@ ruleTester.run('no-array-push-result', noArrayPushResult, {
     { name: 'other method', code: 'const n = list.pop(x);' },
     { name: 'optional statement', code: 'list?.push(x);' },
     { name: 'process stdout', code: 'const ok = process.stdout.push(x);' },
+    {
+      // react-tabs src/helpers/propTypes.js:20
+      name: 'helper forEach with an expression body',
+      code: 'deepForEach(children, (listChild) => listTabs.push(listChild));',
+    },
+    {
+      // react-redux-firebase src/utils/populate.js:149
+      name: 'lodash forEach returning the push',
+      code: 'forEach(list, (p) => { if (p.ok) { return out.push(p.a); } return out.push(p.b); });',
+    },
+    {
+      name: 'method forEach returning the push',
+      code: 'xs.forEach(function (x) { return out.push(x); });',
+    },
+    {
+      // cote src/components/component.ts:63
+      name: 'push compared with the first-item count',
+      code: 'if (scans.push(scan) === 1) scan();',
+    },
+    {
+      name: 'push compared with a number, reversed and negated',
+      code: 'if (0 !== a.push(x) && 2 <= b.unshift(y)) {}',
+    },
     { name: 'forEach body', code: 'xs.forEach((x) => out.push(x));' },
     {
       name: 'super push',
@@ -96,6 +119,26 @@ ruleTester.run('no-array-push-result', noArrayPushResult, {
     {
       name: 'map body',
       code: 'xs.map((x) => out.push(x));',
+      errors: [{ messageId: 'pushResult' }],
+    },
+    {
+      name: 'computed callee is not a forEach',
+      code: 'xs[k]((x) => out.push(x));',
+      errors: [{ messageId: 'pushResult' }],
+    },
+    {
+      name: 'push compared with a non-number',
+      code: 'const same = a.push(x) === other;',
+      errors: [{ messageId: 'pushResult' }],
+    },
+    {
+      name: 'return of push in a map callback',
+      code: 'xs.map((x) => { return out.push(x); });',
+      errors: [{ messageId: 'pushResult' }],
+    },
+    {
+      name: 'return of push in a nested function inside forEach',
+      code: 'xs.forEach((x) => { const g = () => { return out.push(x); }; use(g); });',
       errors: [{ messageId: 'pushResult' }],
     },
     {

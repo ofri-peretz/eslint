@@ -47,6 +47,7 @@ const tax = 0;
 - `x / 0`, which is `Infinity`, a different bug.
 - `x + 0`, `x | 0` and `x - 0`, which are common number coercions.
 - A string `'0'` operand.
+- `x * 0 === 0` (and `!==`, `==`, `!=`, either side), the finite-number test: `NaN * 0` and `Infinity * 0` are `NaN`, so the product equals `0` only for a finite `x`.
 
 ## Options
 
