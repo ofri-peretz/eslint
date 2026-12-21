@@ -36,10 +36,7 @@ type RuleOptions = [Options?];
 export const noUnreadableIife = createRule<RuleOptions, MessageIds>({
   name: 'no-unreadable-iife',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'unicorn/no-unreadable-iife',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/no-unreadable-iife' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/no-unreadable-iife.md',

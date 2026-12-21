@@ -27,10 +27,7 @@ type RuleOptions = [];
 export const noDangerWithChildren = createRule<RuleOptions, MessageIds>({
   name: 'no-danger-with-children',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-danger-with-children',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-danger-with-children' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-danger-with-children.md',

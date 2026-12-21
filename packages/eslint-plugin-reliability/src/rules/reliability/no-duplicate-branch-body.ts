@@ -40,9 +40,7 @@ interface Branch {
 export const noDuplicateBranchBody = createRule<RuleOptions, MessageIds>({
   name: 'no-duplicate-branch-body',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-duplicate-branch-body.md',

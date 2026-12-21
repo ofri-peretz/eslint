@@ -69,20 +69,14 @@ describe('Homepage: Structure Lock', () => {
       );
     });
 
-    it('imports TweetCard from the @interlace/docs-baseline marketing layer', () => {
-      expect(homepageSource).toContain(
-        "import { TweetCard } from '#interlace/components/marketing/tweet-card'",
-      );
-    });
-
     it('imports DevToCard from the @interlace/docs-baseline marketing layer', () => {
       expect(homepageSource).toContain(
         "import { DevToCard } from '#interlace/components/marketing/devto-card'",
       );
     });
 
-    it('wires cache-aware fetchers via createTweetFetcher / createDevToFetcher', () => {
-      expect(homepageSource).toContain('createTweetFetcher');
+    it('wires the cache-aware fetcher via createDevToFetcher (tweet embed dropped: tweet no longer fetchable)', () => {
+      expect(homepageSource).not.toContain('TweetCard');
       expect(homepageSource).toContain('createDevToFetcher');
     });
 

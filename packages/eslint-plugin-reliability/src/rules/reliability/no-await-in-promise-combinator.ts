@@ -40,9 +40,7 @@ export const promiseCombinator = (node: TSESTree.CallExpression) => {
 export const noAwaitInPromiseCombinator = createRule<RuleOptions, MessageIds>({
   name: 'no-await-in-promise-combinator',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-await-in-promise-combinator.md',

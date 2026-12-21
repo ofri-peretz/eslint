@@ -34,9 +34,7 @@ export const noTransposedAssignmentOperator = createRule<
 >({
   name: 'no-transposed-assignment-operator',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-transposed-assignment-operator.md',

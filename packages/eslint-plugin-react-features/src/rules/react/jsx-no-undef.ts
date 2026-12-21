@@ -19,9 +19,7 @@ type Options = [{ allowGlobals?: boolean }?];
 export const jsxNoUndef = createRule<Options, MessageIds>({
   name: 'jsx-no-undef',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-no-undef.md',

@@ -40,9 +40,7 @@ function path(node: TSESTree.Node): string | undefined {
 export const noOverwrittenIncrement = createRule<RuleOptions, MessageIds>({
   name: 'no-overwritten-increment',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-overwritten-increment.md',

@@ -208,6 +208,12 @@ for (const plugin of plugins) {
   } catch (e) {
     usage(`${plugin}: ${(e as Error).message}`);
   }
+  // A plugin with every rule still pending has nothing graded yet: skip it
+  // rather than hand oxmutate a glob of exclusions only.
+  if (selected.length === 0) {
+    console.log(`\n  ${plugin}: every rule is pending — skipped`);
+    continue;
+  }
   // Only narrow the glob when something is actually left out; a full plugin
   // keeps the config's own `mutate`.
   const scoped = selected.length < shipped.length;
@@ -221,7 +227,7 @@ for (const plugin of plugins) {
     : undefined;
   if (since) {
     mutate = changedRuleFiles(pluginDir, since).filter((f) =>
-      selected.includes(ruleOf(f) ?? ''),
+      selected.includes(ruleOf(f, pluginDir) ?? ''),
     );
     if (mutate.length === 0) {
       console.log(
@@ -254,12 +260,15 @@ for (const plugin of plugins) {
 
   // Grade only what this run mutated: the report also carries every other
   // rule's last incremental result (see scoreReport).
-  const ran = since ? (mutate ?? []).map((f) => ruleOf(f) ?? '') : selected;
+  const ran = since
+    ? (mutate ?? []).map((f) => ruleOf(f, pluginDir) ?? '')
+    : selected;
   const scores: Record<string, RuleScore> = scoreReport(
     ignoreRuleMeta(
       JSON.parse(fs.readFileSync(report, 'utf8')),
     ) as MutationReport,
     ran,
+    pluginDir,
   );
   const verdicts = grade(scores, baseline.plugins[plugin]?.rules);
 

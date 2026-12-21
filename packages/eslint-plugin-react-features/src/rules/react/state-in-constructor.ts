@@ -25,10 +25,7 @@ export type Options = 'always' | 'never';
 export const stateInConstructor = createRule<[Options], MessageIds>({
   name: 'state-in-constructor',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/state-in-constructor',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/state-in-constructor' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/state-in-constructor.md',

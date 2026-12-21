@@ -147,6 +147,17 @@ if (mode === 'ADMIN') { ... }
 
 **Mitigation**: Always assume the client-side code is compromised and enforce everything at the network edge.
 
+## When Not To Use It
+
+- The check only decides what the screen shows, such as hiding a menu item, and the API enforces the same permission on its own. Disable that line with a note saying which endpoint enforces it.
+- Server-side files. The rule only reports files it can show run in a browser (a `'use client'` directive, JSX, or a browser-only global) and that import no server-only module, so you rarely need to disable it there.
+- Storybook stories and test files that set `role` or `isAdmin` on fake users to render each state.
+
+```js
+// eslint-disable-next-line secure-coding/require-backend-authorization -- menu visibility only; /api/admin/* checks the role itself
+if (user.isAdmin) showAdminMenu();
+```
+
 ## References
 
 - [CWE-602: Client-Side Enforcement of Server-Side Security](https://cwe.mitre.org/data/definitions/602.html)

@@ -171,10 +171,7 @@ function collectReexportSources(
 export const noBarrelFile = createRule<RuleOptions, MessageIds>({
   name: 'no-barrel-file',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'oxc/no-barrel-file',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'oxc/no-barrel-file' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-barrel-file.md',

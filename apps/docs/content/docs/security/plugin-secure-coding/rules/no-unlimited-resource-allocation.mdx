@@ -186,6 +186,17 @@ readAll(stream, { limit: '1mb' });
 
 **Mitigation**: Make sure the consumer that reads the stream enforces the limit it is given.
 
+## When Not To Use It
+
+- Build scripts and one-off tools where the size comes from your own config or a trusted file, not from a request. A huge allocation there can only be your own mistake.
+- Code where a different layer already caps the size, such as a body-size limit in your HTTP server or gateway. The rule cannot see that, so it still reports. Disable that line and name the layer.
+- Test files that allocate big buffers on purpose to test your limits.
+
+```js
+// eslint-disable-next-line secure-coding/no-unlimited-resource-allocation -- gateway rejects bodies over 1 MB
+const buf = Buffer.alloc(req.query.size);
+```
+
 ## Further Reading
 
 - **[CWE-770](https://cwe.mitre.org/data/definitions/770.html)** - Allocation without limits

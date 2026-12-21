@@ -471,9 +471,10 @@
     "eslint-plugin-n": {
       "minimatch": "^11.0.10"
     },
+    "node-gyp": "^13.2.0",
     "@microsoft/eslint-plugin-sdl": {
       "eslint-plugin-n": {
-        "minimatch": "^11.0.10"
+        "minimatch": "^11.0.19"
       }
     }
   },

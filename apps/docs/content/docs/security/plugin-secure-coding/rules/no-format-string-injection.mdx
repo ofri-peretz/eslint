@@ -159,6 +159,21 @@ executeTemplate('query.sql', { userId });
 
 **Mitigation**: Validate all template variables.
 
+## When Not To Use It
+
+- **Command-line scripts and dev tooling.** If the only person who can supply the format is the developer running the script, there is no attacker to exploit it.
+- **Your own logging wrapper that never forwards untrusted text as the format.** The rule checks `console.log`, `util.format`, `sprintf` and the other calls in `formatFunctions`. Remove a call from that list if your project uses the same name for something else.
+- **Test files.** Tests often pass odd formats to check a formatter. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-format-string-injection -- format comes from our own i18n table
+const line = util.format(translations[key], name);
+```
+
+If the format can come from a user, do not disable the rule. Use a fixed format and pass the user's value as an argument: `util.format('%s', value)`.
+
 ## Further Reading
 
 - **[CWE-134](https://cwe.mitre.org/data/definitions/134.html)** - Format string vulnerability

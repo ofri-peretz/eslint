@@ -25,10 +25,7 @@ type RuleOptions = [];
 export const noIsMounted = createRule<RuleOptions, MessageIds>({
   name: 'no-is-mounted',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-is-mounted',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-is-mounted' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-is-mounted.md',

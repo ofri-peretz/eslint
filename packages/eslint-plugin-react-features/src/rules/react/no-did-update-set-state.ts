@@ -25,10 +25,7 @@ type RuleOptions = [Options?];
 export const noDidUpdateSetState = createRule<RuleOptions, MessageIds>({
   name: 'no-did-update-set-state',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-did-update-set-state',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-did-update-set-state' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-did-update-set-state.md',

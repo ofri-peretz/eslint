@@ -70,9 +70,7 @@ function tagParts(name: TSESTree.JSXTagNameExpression): string[] {
 export const jsxPascalCase = createRule<Options, MessageIds>({
   name: 'jsx-pascal-case',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-pascal-case.md',
