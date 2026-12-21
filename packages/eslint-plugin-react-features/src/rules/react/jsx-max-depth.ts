@@ -23,10 +23,7 @@ type RuleOptions = [Options?];
 export const jsxMaxDepth = createRule<RuleOptions, MessageIds>({
   name: 'jsx-max-depth',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/jsx-max-depth',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/jsx-max-depth' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-max-depth.md',

@@ -32,9 +32,7 @@ const isFresh = (node: TSESTree.Node) =>
 export const noInlineListenerRemoval = createRule<RuleOptions, MessageIds>({
   name: 'no-inline-listener-removal',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-inline-listener-removal.md',

@@ -25,9 +25,7 @@ function isNonNullaryLiteral(node: TSESTree.Node): boolean {
 export const stylePropObject = createRule<Options, MessageIds>({
   name: 'style-prop-object',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/style-prop-object.md',

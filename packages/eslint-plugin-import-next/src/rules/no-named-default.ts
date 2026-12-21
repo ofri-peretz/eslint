@@ -24,10 +24,7 @@ type RuleOptions = [];
 export const noNamedDefault = createRule<RuleOptions, MessageIds>({
   name: 'no-named-default',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-named-default',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-named-default' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-named-default.md',

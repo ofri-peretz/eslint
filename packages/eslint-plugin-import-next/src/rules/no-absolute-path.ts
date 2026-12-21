@@ -35,10 +35,7 @@ type RuleOptions = [Options?];
 export const noAbsolutePath = createRule<RuleOptions, MessageIds>({
   name: 'no-absolute-path',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-absolute-path',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-absolute-path' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-absolute-path.md',

@@ -37,7 +37,7 @@
  */
 
 import { describe, it, expect } from 'vitest';
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import {
   bank,
@@ -236,6 +236,19 @@ describe('scoreReport', () => {
     expect(ruleOf('src/rules/alt-text.ts')).toBe('alt-text');
     expect(ruleOf('src/rules/index.ts')).toBeUndefined();
   });
+
+  // A category folder (no index.ts) holds many rules: each is its own unit,
+  // or a new rule there would hide inside its category's banked score.
+  it('maps a rule in a category folder to <category>/<rule>', () => {
+    const rel = join(ROOT, 'packages', 'eslint-plugin-reliability');
+    expect(ruleOf('src/rules/error-handling/no-silent-errors.ts', rel)).toBe(
+      'error-handling/no-silent-errors',
+    );
+    const sec = join(ROOT, 'packages', 'eslint-plugin-browser-security');
+    expect(ruleOf('src/rules/no-http-urls/helpers.ts', sec)).toBe(
+      'no-http-urls',
+    );
+  });
 });
 
 describe('the committed baseline', () => {
@@ -247,6 +260,20 @@ describe('the committed baseline', () => {
     expect(Object.keys(baseline.plugins).length).toBeGreaterThan(0);
   });
 
+  // Every plugin is opted in, its ungraded rules parked in `pending`. So a NEW
+  // rule in any plugin fails the next test until its score is banked: this
+  // required lock, not the path-filtered mutation job, is what makes it stick.
+  it('opts every plugin in, so a new rule anywhere needs a banked score', () => {
+    const all = readdirSync(join(ROOT, 'packages'))
+      .filter((d) => d.startsWith('eslint-plugin-'))
+      .map((d) => d.slice('eslint-plugin-'.length))
+      .toSorted();
+    expect(
+      all.filter((p) => !(p in baseline.plugins)),
+      'add the plugin to .agent/mutation-baseline.json: { "rules": {}, "pending": [<every rule it ships>] }',
+    ).toEqual([]);
+  });
+
   it.each(Object.keys(baseline.plugins))(
     '%s has a banked score, or a place in its pending backlog, for every rule and helper it ships',
     (plugin) => {
@@ -256,7 +283,10 @@ describe('the committed baseline', () => {
       const { rules, pending = [] } = baseline.plugins[plugin];
       // Disjoint: a rule is graded or it is pending, never both.
       expect(pending.filter((r) => r in rules)).toEqual([]);
-      expect([...Object.keys(rules), ...pending].toSorted()).toEqual(shipped);
+      expect(
+        [...Object.keys(rules), ...pending].toSorted(),
+        `new rule? bank it: npm run mutation -- --plugin ${plugin} --rules <rule> --update-baseline (removed or renamed one: edit its pending entry)`,
+      ).toEqual(shipped);
     },
   );
 });

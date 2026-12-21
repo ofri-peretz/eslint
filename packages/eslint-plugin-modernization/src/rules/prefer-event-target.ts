@@ -31,10 +31,7 @@ type RuleOptions = [Options?];
 export const preferEventTarget = createRule<RuleOptions, MessageIds>({
   name: 'prefer-event-target',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'unicorn/prefer-event-target',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/prefer-event-target' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-modernization/docs/rules/prefer-event-target.md',

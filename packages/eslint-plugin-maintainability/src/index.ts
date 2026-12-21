@@ -22,6 +22,14 @@ import { preferDirectBooleanReturn } from './rules/maintainability/prefer-direct
 import { noRedundantJump } from './rules/maintainability/no-redundant-jump';
 import { noNegatedComparison } from './rules/maintainability/no-negated-comparison';
 import { noSameLineIf } from './rules/maintainability/no-same-line-if';
+import { expressionComplexity } from './rules/maintainability/expression-complexity';
+import { maxSwitchCases } from './rules/maintainability/max-switch-cases';
+import { noDuplicateString } from './rules/maintainability/no-duplicate-string';
+import { noNestedAssignment } from './rules/maintainability/no-nested-assignment';
+import { noNestedFunctions } from './rules/maintainability/no-nested-functions';
+import { noNestedSwitch } from './rules/maintainability/no-nested-switch';
+import { noNestedTemplateLiterals } from './rules/maintainability/no-nested-template-literals';
+import { noRedundantBoolean } from './rules/maintainability/no-redundant-boolean';
 import { noMisleadingUnbracedBody } from './rules/maintainability/no-misleading-unbraced-body';
 import { noSameValueReturns } from './rules/maintainability/no-same-value-returns';
 
@@ -50,6 +58,14 @@ export const rules = {
   'no-redundant-jump': noRedundantJump,
   'no-negated-comparison': noNegatedComparison,
   'no-same-line-if': noSameLineIf,
+  'expression-complexity': expressionComplexity,
+  'max-switch-cases': maxSwitchCases,
+  'no-duplicate-string': noDuplicateString,
+  'no-nested-assignment': noNestedAssignment,
+  'no-nested-functions': noNestedFunctions,
+  'no-nested-switch': noNestedSwitch,
+  'no-nested-template-literals': noNestedTemplateLiterals,
+  'no-redundant-boolean': noRedundantBoolean,
   'no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'no-same-value-returns': noSameValueReturns,
   'error-message': errorMessage,
@@ -72,6 +88,14 @@ export const rules = {
   'maintainability/no-redundant-jump': noRedundantJump,
   'maintainability/no-negated-comparison': noNegatedComparison,
   'maintainability/no-same-line-if': noSameLineIf,
+  'maintainability/expression-complexity': expressionComplexity,
+  'maintainability/max-switch-cases': maxSwitchCases,
+  'maintainability/no-duplicate-string': noDuplicateString,
+  'maintainability/no-nested-assignment': noNestedAssignment,
+  'maintainability/no-nested-functions': noNestedFunctions,
+  'maintainability/no-nested-switch': noNestedSwitch,
+  'maintainability/no-nested-template-literals': noNestedTemplateLiterals,
+  'maintainability/no-redundant-boolean': noRedundantBoolean,
   'maintainability/no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'maintainability/no-same-value-returns': noSameValueReturns,
   'maintainability/error-message': errorMessage,
@@ -97,7 +121,7 @@ export const plugin = {
     // `@interlace` scope; a scoped name here drifts from how consumers install
     // and reference the plugin. Locked in index.test.ts.
     name: 'eslint-plugin-maintainability',
-    version: '4.4.0',
+    version: '4.5.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -117,6 +141,14 @@ export const configs = {
       'maintainability/no-redundant-jump': 'warn',
       'maintainability/no-negated-comparison': 'warn',
       'maintainability/no-same-line-if': 'warn',
+      'maintainability/expression-complexity': 'warn',
+      'maintainability/max-switch-cases': 'warn',
+      'maintainability/no-duplicate-string': 'warn',
+      'maintainability/no-nested-assignment': 'warn',
+      'maintainability/no-nested-functions': 'warn',
+      'maintainability/no-nested-switch': 'warn',
+      'maintainability/no-nested-template-literals': 'warn',
+      'maintainability/no-redundant-boolean': 'warn',
       'maintainability/no-misleading-unbraced-body': 'warn',
       'maintainability/no-same-value-returns': 'warn',
     },

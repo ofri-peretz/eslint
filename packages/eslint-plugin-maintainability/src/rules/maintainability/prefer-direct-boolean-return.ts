@@ -54,9 +54,7 @@ const nextStatement = (node: TSESTree.IfStatement) => {
 export const preferDirectBooleanReturn = createRule<RuleOptions, MessageIds>({
   name: 'prefer-direct-boolean-return',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-maintainability/docs/rules/prefer-direct-boolean-return.md',

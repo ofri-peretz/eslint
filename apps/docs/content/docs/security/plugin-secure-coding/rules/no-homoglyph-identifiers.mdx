@@ -156,6 +156,21 @@ const ZERO_WIDTH_SPACE = '\u200B';
 
 **Mitigation**: Accepted. Reporting it would flag every non-English identifier and every i18n bundle in the repository.
 
+## When Not To Use It
+
+- **A team that names identifiers in a non-Latin script on purpose and mixes in ASCII letters.** For example a Cyrillic name with an ASCII suffix. The rule cannot tell this from an attack. If that is your house style, set `checkIdentifiers: false` rather than turning the whole rule off, and keep `checkStrings` on.
+- **Text data that needs invisible characters next to ASCII.** Some localisation strings use a zero-width joiner or non-joiner beside Latin letters. Disable the rule on that line, or write the character as an escape such as `'\u200C'`, which the rule does not report.
+- **Test files.** Tests for a unicode or security tool may contain these characters on purpose. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-homoglyph-identifiers -- fixture for the unicode normaliser test
+const sample = 'admin​';
+```
+
+If you did not put the character there yourself, do not disable the rule. Treat it as a possible attack and review the change.
+
 ## Further Reading
 
 - **[CWE-1007](https://cwe.mitre.org/data/definitions/1007.html)** — Insufficient Visual Distinction of Homoglyphs Presented to User

@@ -100,7 +100,18 @@ logger.debug({ user: redactPii(user) });
 - PII reached via aliasing (`const e = user.email; log(e);`) is tracked one assignment hop; deeper chains require type-aware enabling.
 - PII embedded inside an HTTP request body that incidentally surfaces in an error message (e.g. `JSON.stringify(req.body)` in a `catch` block) is not always reached without type info.
 
-## ⚙️ Options
+## When Not To Use It
+
+- Test files and fixtures that log fake users, such as `user.email = 'test@example.com'`. Disable the rule for those files in your ESLint config.
+- Code whose logger already redacts PII fields before output. The rule cannot see inside your logger, so disable the one line with a reason.
+- Internal tools whose logs never leave an access-controlled machine and that you are allowed to keep personal data in.
+
+```js
+// eslint-disable-next-line secure-coding/no-pii-in-logs -- logger redacts `email` before it ships
+logger.info('signed in', user.email);
+```
+
+## Options
 
 | Option                     | Type       | Default                                                        | Description                                                                                                                                                                      |
 | -------------------------- | ---------- | -------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -114,3 +125,16 @@ logger.debug({ user: redactPii(user) });
 | `additionalLoggers`        | `string[]` | `[]`                                                           | Extra logger receiver names, on top of `loggers`.                                                                                                                                |
 | `piiRecords`               | `string[]` | `["user","person","customer","account","applicant","patient"]` | Words naming a whole person record, matched as WHOLE WORDS of an identifier. `JSON.stringify` of one is reported. Replaces the built-in list.                                    |
 | `additionalPiiRecords`     | `string[]` | `[]`                                                           | Extra person-record words, on top of `piiRecords`.                                                                                                                               |
+
+Example: add your own logger name and PII field word on top of the defaults.
+
+```js
+{
+  rules: {
+    'secure-coding/no-pii-in-logs': ['error', {
+      additionalLoggers: ['audit'],
+      additionalPiiTerms: ['passport'],
+    }],
+  },
+}
+```

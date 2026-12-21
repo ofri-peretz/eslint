@@ -28,10 +28,7 @@ type RuleOptions = [Options?];
 export const noMultiComp = createRule<RuleOptions, MessageIds>({
   name: 'no-multi-comp',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-multi-comp',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-multi-comp' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-multi-comp.md',

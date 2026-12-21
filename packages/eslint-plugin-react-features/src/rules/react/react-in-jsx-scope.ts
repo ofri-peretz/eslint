@@ -18,10 +18,7 @@ type MessageIds = 'reactInJsxScope';
 export const reactInJsxScope = createRule<[], MessageIds>({
   name: 'react-in-jsx-scope',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/react-in-jsx-scope',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/react-in-jsx-scope' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/react-in-jsx-scope.md',

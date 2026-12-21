@@ -28,9 +28,7 @@ const SINGLE = new Set(['all', 'any', 'race']);
 export const noSinglePromiseCombinator = createRule<RuleOptions, MessageIds>({
   name: 'no-single-promise-combinator',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-single-promise-combinator.md',

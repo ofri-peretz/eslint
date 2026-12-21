@@ -34,11 +34,7 @@ export const blanketDirective = (comment: TSESTree.Comment) => {
 export const noBlanketEslintDisable = createRule<RuleOptions, MessageIds>({
   name: 'no-blanket-eslint-disable',
   meta: {
-    interop: {
-      // ESLint only: the report sits at column -1 so the blanket directive it
-      // names cannot suppress it, and oxlint rejects an out-of-range column.
-      runtimes: ['eslint'],
-    },
+    interop: { runtimes: ['eslint'] },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/no-blanket-eslint-disable.md',

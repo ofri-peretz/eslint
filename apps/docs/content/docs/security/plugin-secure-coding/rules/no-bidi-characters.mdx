@@ -59,6 +59,45 @@ if (accessLevel !== 'user') {
 const messages = { he: 'שלום', ar: 'مرحبا' };
 ```
 
+## Examples
+
+The control characters are invisible, so the lines below say where each one sits.
+
+### ❌ Incorrect
+
+```js
+// U+202E (right-to-left override) sits just before "admin":
+const label = '‮admin';
+```
+
+```js
+// U+202E sits at the end of this comment. A comment is checked too:
+// begin admins only ‮
+const x = 1;
+```
+
+```js
+// U+200F (right-to-left mark) sits inside the quotes. Marks are reported by default:
+const s = '‏';
+```
+
+### ✅ Correct
+
+```js
+// The escape sequence is visible in review, so it is allowed:
+const rtl = '\u202E';
+```
+
+```js
+// Arabic text is fine. Its letters carry their own direction:
+const arabic = 'مرحبا';
+```
+
+```js
+// With { allowDirectionalMarks: true }, a right-to-left mark in a string is allowed:
+const s = '‏';
+```
+
 ## Why this rule reports what it does
 
 The distinction that matters is **control characters versus script**. Hebrew, Arabic,
@@ -101,6 +140,46 @@ localisation string, silently removing it on `--fix` would corrupt the copy.
 If your build pipeline already rejects non-ASCII source outright, this rule is redundant.
 Otherwise, keep it on — the cost is a single scan and the failure mode it prevents is a
 code review that cannot be trusted.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+The rule scans the raw text of each linted file for a fixed list of code points. It does not
+run your code. So these slip through:
+
+### Other invisible characters
+
+Only the bidi controls and the two directional marks are on the default list. A zero-width
+space (`U+200B`) or the Arabic letter mark (`U+061C`) is not reported unless you add it to
+`additionalCharacters`.
+
+```js
+// U+200B sits between "is" and "Admin". Not reported by default:
+const is​Admin = true;
+```
+
+**Mitigation**: `'secure-coding/no-bidi-characters': ['error', { additionalCharacters: ['U+200B', 'U+061C'] }]`.
+
+### Characters built at run time
+
+The rule reads source text, not values. A bidi character made by code is never in the text.
+
+```js
+const rlo = String.fromCharCode(0x202e); // not reported
+const label = rlo + 'admin';
+```
+
+**Mitigation**: Review code that builds strings from code points.
+
+### Files the linter never sees
+
+A file that ESLint does not lint (vendored code, `node_modules`, generated output, JSON or
+Markdown without a matching config) is not scanned.
+
+**Mitigation**: Lint the file types you ship, or scan the repository with a tool such as `anti-trojan-source`.
 
 ## Related
 

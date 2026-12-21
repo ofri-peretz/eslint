@@ -33,10 +33,7 @@ const DEFAULT_FORBID: readonly Forbidden[] = [
 export const noUnescapedEntities = createRule<Options, MessageIds>({
   name: 'no-unescaped-entities',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-unescaped-entities',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-unescaped-entities' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-unescaped-entities.md',
