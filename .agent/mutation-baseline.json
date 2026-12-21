@@ -1979,23 +1979,23 @@
           "timeout": 0
         },
         "maintainability/no-unnecessary-array-flat-depth": {
-          "score": 94.1,
-          "killed": 32,
+          "score": 93.1,
+          "killed": 27,
           "survived": 2,
           "noCoverage": 0,
           "timeout": 0
         },
         "maintainability/no-unnecessary-array-flat-map": {
-          "score": 98.2,
-          "killed": 55,
-          "survived": 1,
+          "score": 96.2,
+          "killed": 51,
+          "survived": 2,
           "noCoverage": 0,
           "timeout": 0
         },
         "maintainability/no-unnecessary-array-splice-count": {
-          "score": 94.3,
-          "killed": 84,
-          "survived": 5,
+          "score": 96.1,
+          "killed": 74,
+          "survived": 3,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2021,9 +2021,9 @@
           "timeout": 1
         },
         "maintainability/no-unnecessary-fetch-options": {
-          "score": 90.6,
-          "killed": 117,
-          "survived": 12,
+          "score": 94,
+          "killed": 111,
+          "survived": 7,
           "noCoverage": 0,
           "timeout": 0
         },
