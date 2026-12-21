@@ -1172,6 +1172,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/no-redundant-comparison": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/no-redundant-jump": {
       "cases": 14,
       "failed": 0,
@@ -1179,6 +1184,11 @@
     },
     "eslint-plugin-maintainability/maintainability/no-redundant-promise-wrap": {
       "cases": 36,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-repeated-call-wrappers": {
+      "cases": 28,
       "failed": 0,
       "examples": []
     },
@@ -1199,6 +1209,46 @@
     },
     "eslint-plugin-maintainability/maintainability/no-unhandled-promise": {
       "cases": 154,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-array-flat-depth": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-array-flat-map": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-array-splice-count": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-await": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-boolean-comparison": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-default-arguments": {
+      "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-fetch-options": {
+      "cases": 62,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-unnecessary-global-this": {
+      "cases": 134,
       "failed": 0,
       "examples": []
     },
@@ -1307,6 +1357,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/no-redundant-comparison": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/no-redundant-jump": {
       "cases": 14,
       "failed": 0,
@@ -1314,6 +1369,11 @@
     },
     "eslint-plugin-maintainability/no-redundant-promise-wrap": {
       "cases": 36,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-repeated-call-wrappers": {
+      "cases": 28,
       "failed": 0,
       "examples": []
     },
@@ -1334,6 +1394,46 @@
     },
     "eslint-plugin-maintainability/no-unhandled-promise": {
       "cases": 154,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-array-flat-depth": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-array-flat-map": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-array-splice-count": {
+      "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-await": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-boolean-comparison": {
+      "cases": 37,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-default-arguments": {
+      "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-fetch-options": {
+      "cases": 62,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-unnecessary-global-this": {
+      "cases": 134,
       "failed": 0,
       "examples": []
     },

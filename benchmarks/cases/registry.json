@@ -9078,6 +9078,246 @@
     },
     {
       "id": "ILB-0345",
+      "added": "2026-12-20",
+      "title": "equality repeated in an && chain",
+      "rationale": "`a === b && a === 1 && b === 1` repeats a comparison the other operands already imply; unicorn/no-redundant-comparison flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(a: number, b: number) {\n  if (a === b && a === 1 && b === 1) return true;\n  return false;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-comparison.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0346",
+      "added": "2026-12-20",
+      "title": "every call of a function wrapped in the same conversion",
+      "rationale": "`String(getId())` repeated at every call site belongs inside the function; unicorn/no-repeated-call-wrappers flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function getId() {\n  return 1;\n}\nexport const a = String(getId());\nexport const b = String(getId());\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-repeated-call-wrappers",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-repeated-call-wrappers.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0347",
+      "added": "2026-12-20",
+      "title": "flat called with the default depth",
+      "rationale": "`rows.flat(1)` repeats the default depth of flat(); unicorn/no-unnecessary-array-flat-depth flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const rows: number[][];\nexport const values = rows.flat(1);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-array-flat-depth",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-array-flat-depth.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0348",
+      "added": "2026-12-20",
+      "title": "flatMap whose callback returns a one-item array",
+      "rationale": "`rows.flatMap((row) => [row.id])` wraps each result only to unwrap it; unicorn/no-unnecessary-array-flat-map flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const rows: { id: number }[];\nexport const ids = rows.flatMap((row) => [row.id]);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-array-flat-map",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-array-flat-map.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0349",
+      "added": "2026-12-20",
+      "title": "splice given the array length as its count",
+      "rationale": "`items.splice(1, items.length)` removes everything from index 1 on; omitting the count does the same. unicorn/no-unnecessary-array-splice-count flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const items: number[];\nexport const removed = items.splice(1, items.length);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-array-splice-count",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-array-splice-count.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0350",
+      "added": "2026-12-20",
+      "title": "awaiting a literal",
+      "rationale": "`await 1` waits on a value that is never a promise. Unicorn flags it; the value is used at once with no microtask needed. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "async function load() {\n  await 1;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-await",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-await.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0351",
+      "added": "2026-12-20",
+      "title": "negation compared with true",
+      "rationale": "`!a === true` compares a boolean expression against a boolean literal, which repeats the value. Unicorn flags the same shape. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const a: boolean;\nexport const x = !a === true;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-boolean-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-boolean-comparison.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0352",
+      "added": "2026-12-20",
+      "title": "trailing argument equals its default",
+      "rationale": "`f(2, 'x')` passes `'x'` again although `b` already defaults to it. Unicorn flags the trailing default argument. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a = 1, b = 'x') {}\nexport const v = f(2, 'x');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-default-arguments",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-default-arguments.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0353",
+      "added": "2026-12-20",
+      "title": "fetch with default method",
+      "rationale": "`fetch(url, { method: 'GET' })` repeats the method fetch already uses. Unicorn flags the same options object. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const r = fetch('/api/users', { method: 'GET' });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-fetch-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-fetch-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0354",
+      "added": "2026-12-20",
+      "title": "read of a built-in through globalThis",
+      "rationale": "`globalThis.JSON.parse(s)` reads the same global as `JSON.parse(s)`. Unicorn flags the globalThis prefix on a known global. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const s: string;\nexport const v = globalThis.JSON.parse(s);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-global-this",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-global-this.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0355",
       "added": "2026-12-21",
       "title": "A function whose name breaks the camelCase format",
       "rationale": "`function My_Fn() {}` is called from camelCase code; sonarjs/function-name (S100) enforces one format for functions and methods. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9101,7 +9341,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0346",
+      "id": "ILB-0356",
       "added": "2026-12-21",
       "title": "A local variable in snake_case",
       "rationale": "`const local_value` inside a function; sonarjs/variable-name (S117) enforces one format for locals and parameters. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9125,7 +9365,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0347",
+      "id": "ILB-0357",
       "added": "2026-12-21",
       "title": "A declared name with a leading underscore",
       "rationale": "`const _hidden` fails the default `^[A-Za-z$][A-Za-z0-9$]*$` format; unicorn has no equivalent, ESLint core id-match is the model. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9149,7 +9389,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0348",
+      "id": "ILB-0358",
       "added": "2026-12-21",
       "title": "A verb-prefixed name that holds a string",
       "rationale": "`const getUser = 'ada'` reads as a function but is data, so callers write `getUser()` and crash. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9173,7 +9413,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0349",
+      "id": "ILB-0359",
       "added": "2026-12-21",
       "title": "An arrow body wrapped in braces for one return",
       "rationale": "`(x) => { return x; }` is `(x) => x`; sonarjs/arrow-function-convention (S3524) makes the choice explicit. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9197,7 +9437,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0350",
+      "id": "ILB-0360",
       "added": "2026-12-21",
       "title": "An optional boolean parameter with no default",
       "rationale": "`flag?: boolean` has three states: true, false and undefined; sonarjs/bool-param-default (S4798) asks for a default. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9221,7 +9461,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0351",
+      "id": "ILB-0361",
       "added": "2026-12-21",
       "title": "A call whose parenthesis starts on the next line",
       "rationale": "`foo\\n(1)` parses as a call but reads as two statements; sonarjs/call-argument-line (S1472). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9245,7 +9485,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0352",
+      "id": "ILB-0362",
       "added": "2026-12-21",
       "title": "A comment that matches a banned pattern",
       "rationale": "With `regularExpression: \"FIXME\"` a `// FIXME` comment is reported; sonarjs/comment-regex (S124). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -9274,7 +9514,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0353",
+      "id": "ILB-0363",
       "added": "2026-12-21",
       "title": "An else-if chain with no final else",
       "rationale": "`if (a) {} else if (b) {}` silently ignores every other case; sonarjs/elseif-without-else (S126). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
