@@ -2548,6 +2548,21 @@
     }
   },
   "eslint-plugin-reliability": {
+    "consistent-new-call": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-duplicate-type-constituent": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-future-reserved-word": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "error-message": {
       "environment": "universal",
       "detection": "structural-pattern",

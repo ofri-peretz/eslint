@@ -29,15 +29,15 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 50    | 16     | 34       |
+| `recommended` | 53    | 19     | 34       |
 
 ### `recommended`
 
-50 rules:
+53 rules:
 
 README.md describes each rule.
 
-- error: `no-silent-errors`, `require-network-timeout`, `no-await-in-promise-combinator`, `no-single-promise-combinator`, `no-inline-listener-removal`, `no-identical-operands`, `no-combined-case-values`, `no-transposed-assignment-operator`, `no-overwritten-increment`, `no-unthrown-error`, `no-all-identical-branches`, `no-duplicate-branch-body`, `no-overwritten-element`, `no-label-in-switch`, `no-then-property`, `no-new-promise-static`
+- error: `no-silent-errors`, `require-network-timeout`, `no-await-in-promise-combinator`, `no-single-promise-combinator`, `no-inline-listener-removal`, `no-identical-operands`, `no-combined-case-values`, `no-transposed-assignment-operator`, `no-overwritten-increment`, `no-unthrown-error`, `no-all-identical-branches`, `no-duplicate-branch-body`, `no-overwritten-element`, `no-label-in-switch`, `no-then-property`, `no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`, `no-new-promise-static`
 - warn: `no-missing-null-checks`, `no-write-only-collection`, `no-empty-collection-read`, `no-mismatched-loop-counter`, `no-xor-as-power`, `no-negated-equality-operand`, `no-repeated-compound-target`, `no-always-zero-arithmetic`, `no-impossible-length-comparison`, `no-loop-counter-reassignment`, `no-equality-loop-exit`, `no-boolean-sort-comparator`, `no-shared-fill-reference`, `no-duplicate-set-entry`, `no-literal-call`, `no-void-result-use`, `no-extra-arguments`, `no-impossible-char-comparison`, `no-double-promise-settle`, `no-accidental-bitwise-operator`, `no-array-push-result`, `no-async-finally-callback`, `require-then-return`, `no-nested-then`, `no-callback-in-promise`, `no-promise-in-callback`, `no-finally-callback-return`, `promise-executor-param-names`, `valid-promise-method-args`, `require-join-separator`, `no-confusing-array-splice`, `no-confusing-array-with`, `no-combinable-comparison`, `require-to-fixed-digits`
 
 ### Rules in no preset

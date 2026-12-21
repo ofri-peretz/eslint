@@ -226,6 +226,12 @@ const MAP: Record<string, string> = {
   'sonarjs/no-useless-increment':
     'covered:reliability/no-overwritten-increment',
   'sonarjs/no-unthrown-error': 'covered:reliability/no-unthrown-error',
+  'sonarjs/future-reserved-words':
+    'covered:reliability/no-future-reserved-word',
+  'sonarjs/inconsistent-function-call':
+    'covered:reliability/consistent-new-call',
+  'sonarjs/no-duplicate-in-composite':
+    'covered:reliability/no-duplicate-type-constituent',
   'unicorn/no-await-in-promise-methods':
     'covered:reliability/no-await-in-promise-combinator',
   'unicorn/no-single-promise-in-promise-methods':

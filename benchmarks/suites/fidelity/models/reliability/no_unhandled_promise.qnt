@@ -4,7 +4,8 @@
 // a promise-producing call whose value is thrown away without a rejection
 // handler. It decides "promise-producing" from what the file shows
 // (`requirePromiseEvidence`, default true): a function declared `async` in
-// scope (declaration or arrow), `new Promise`, a `Promise` static, a `.then`
+// scope (declaration or arrow), a non-async function whose `return` hands back a promise
+// (`return Promise.resolve(x)`, `return new Promise(...)`), `x().finally(f)`, `new Promise`, a `Promise` static, a `.then`
 // chain, a parameter annotated to return a Promise, or a name the consumer
 // lists in `promiseReturning` (default `['fetch']`). With the option off, any
 // call not known to be synchronous counts. A non-async local function and an
@@ -29,14 +30,14 @@ module no_unhandled_promise {
 
   type Focus = Producers | Handlings | VoidOpt | EvidenceOpts
   type Producer = AsyncDecl | AsyncArrow | NewPromise | PromiseStatic | ThenChain | Fetch
-                | AnnotatedParam | UnknownCall | SyncLocal
+                | AnnotatedParam | UnknownCall | SyncLocal | ReturnsPromise | FinallyOnCall
   type Handling = Bare | Catch | ThenTwoArgs | ThenOnly | FinallyOnly | CatchNoArg
                 | CatchThenFinally | Awaited | Returned | Assigned | PassedToLog | InTryNoAwait
                 | InTryAwait | PromiseAll | Voided | CatchBracket | ThenEmptyReject | CypressChain
   type Listed = DefaultList | ListsLoadUser
 
   pure def producesPromise(p: Producer, listed: Listed, requireEvidence: bool): bool =
-    Set(AsyncDecl, AsyncArrow, NewPromise, PromiseStatic, ThenChain, Fetch, AnnotatedParam).contains(p)
+    Set(AsyncDecl, AsyncArrow, NewPromise, PromiseStatic, ThenChain, Fetch, AnnotatedParam, ReturnsPromise, FinallyOnCall).contains(p)
     or (p == UnknownCall and (listed == ListsLoadUser or not(requireEvidence)))
   pure def unhandled(h: Handling, ignoreVoid: bool): bool =
     Set(Bare, ThenOnly, FinallyOnly, CatchNoArg, PassedToLog, InTryNoAwait, ThenEmptyReject).contains(h)
@@ -58,7 +59,7 @@ module no_unhandled_promise {
     nondet fo = Set(Producers, Handlings, VoidOpt, EvidenceOpts).oneOf()
     nondet p = (if (fo == Producers)
                   Set(AsyncDecl, AsyncArrow, NewPromise, PromiseStatic, ThenChain, Fetch,
-                      AnnotatedParam, UnknownCall, SyncLocal)
+                      AnnotatedParam, UnknownCall, SyncLocal, ReturnsPromise, FinallyOnCall)
                 else if (fo == Handlings) Set(AsyncDecl, ThenChain)
                 else if (fo == VoidOpt) Set(AsyncDecl)
                 else Set(UnknownCall)).oneOf()

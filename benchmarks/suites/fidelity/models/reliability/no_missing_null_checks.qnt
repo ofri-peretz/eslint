@@ -14,6 +14,9 @@
 // unknown call's result, a constructed object) is silent. A `null` that some
 // path overwrites before the read (`if (flag) hit = pick()`) is judgment - the
 // branch may be the lazy-init guard that makes the read safe - so it is silent.
+// A dereference that a dominating test PROVES null or undefined is a certain TypeError and
+// is reported with no evidence needed: `if (hit === undefined) { hit.name }`, `hit == null && hit.name`,
+// `hit != null || hit.name`, and `for (const i of hit)` over a value with evidence.
 // `ignoreInTests` (default true) exempts test files.
 module no_missing_null_checks {
   type TestCtx = Prod | TestDefault | TestFlip
@@ -24,11 +27,13 @@ module no_missing_null_checks {
                 | QuerySelector | GetElementById | NoEvidence | NewObject
   type Guard = Unguarded | OptionalChain | IfTruthy | AndGuard | Ternary | NotNullCheck
              | EarlyReturn | EarlyThrow | NonNullAssertion | GuardOtherBinding | NullishFallback
-  type Deref = Member | Bracket | MethodCall | Destructure
+             | NullBranch | AndNullish | OrNotNull
+  type Deref = Member | Bracket | MethodCall | Destructure | ForOf
 
   pure def mayBeNull(e: Evidence): bool = not(Set(NoEvidence, NewObject, ConditionalWrite).contains(e))
   pure def unguarded(g: Guard): bool = Set(Unguarded, GuardOtherBinding).contains(g)
-  pure def reports(e: Evidence, g: Guard): bool = mayBeNull(e) and unguarded(g)
+  pure def provenNull(g: Guard): bool = Set(NullBranch, AndNullish, OrNotNull).contains(g)
+  pure def reports(e: Evidence, g: Guard): bool = (mayBeNull(e) and unguarded(g)) or provenNull(g)
 
   var focus: Focus
   var evidence: Evidence
@@ -42,14 +47,15 @@ module no_missing_null_checks {
     nondet e = (if (fo == Evidences)
                   Set(UninitLet, NullInit, UndefinedInit, ConditionalWrite, ArrayFind, StringMatch, RegexExec,
                       QuerySelector, GetElementById, NoEvidence, NewObject)
-                else if (fo == Guards) Set(ArrayFind, NullInit)
+                else if (fo == Guards) Set(ArrayFind, NullInit, NoEvidence)
                 else Set(ArrayFind, QuerySelector)).oneOf()
     nondet g = (if (fo == Guards)
                   Set(Unguarded, OptionalChain, IfTruthy, AndGuard, Ternary, NotNullCheck,
-                      EarlyReturn, EarlyThrow, NonNullAssertion, GuardOtherBinding, NullishFallback)
+                      EarlyReturn, EarlyThrow, NonNullAssertion, GuardOtherBinding, NullishFallback,
+                      NullBranch, AndNullish, OrNotNull)
                 else if (fo == Derefs) Set(Unguarded, IfTruthy)
                 else Set(Unguarded)).oneOf()
-    nondet d = (if (fo == Derefs) Set(Member, Bracket, MethodCall, Destructure)
+    nondet d = (if (fo == Derefs) Set(Member, Bracket, MethodCall, Destructure, ForOf)
                 else Set(Member)).oneOf()
     nondet tc = Set(Prod, TestDefault, TestFlip).oneOf()
     all { focus' = fo, evidence' = e, guard' = g, deref' = d, testCtx' = tc,
