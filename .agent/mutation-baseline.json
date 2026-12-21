@@ -1666,6 +1666,20 @@
           "survived": 47,
           "noCoverage": 0,
           "timeout": 3
+        },
+        "no-session-cookies-on-static-assets": {
+          "score": 80.1,
+          "killed": 81,
+          "survived": 20,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "session-regeneration": {
+          "score": 75.9,
+          "killed": 101,
+          "survived": 32,
+          "noCoverage": 0,
+          "timeout": 0
         }
       },
       "pending": [

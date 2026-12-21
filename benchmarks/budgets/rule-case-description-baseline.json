@@ -367,7 +367,7 @@
     "reliability/no-missing-error-context": 23,
     "reliability/no-missing-null-checks": 102,
     "reliability/no-silent-errors": 29,
-    "reliability/no-unhandled-promise": 36,
+    "reliability/no-unhandled-promise": 35,
     "reliability/no-unsafe-type-narrowing": 25,
     "reliability/require-network-timeout": 6,
     "secure-coding/detect-non-literal-regexp": 55,

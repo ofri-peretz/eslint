@@ -41,9 +41,11 @@ describe('eslint-plugin-express-security plugin interface', () => {
         'no-idor-resource-access',
         'require-upload-size-limit',
         'no-x-powered-by-header',
+        'no-session-cookies-on-static-assets',
+        'session-regeneration',
       ]),
     );
-    expect(ruleKeys.length).toBe(30);
+    expect(ruleKeys.length).toBe(32);
   });
 
   describe('configurations', () => {
@@ -101,7 +103,7 @@ import * as typeExports from './types';
 describe('oxlint sub-export', () => {
   it('exposes the plugin object directly (module.exports = plugin)', () => {
     expect(oxlint).toBe(plugin);
-    expect(Object.keys(oxlint.rules || {})).toHaveLength(30);
+    expect(Object.keys(oxlint.rules || {})).toHaveLength(32);
   });
 });
 

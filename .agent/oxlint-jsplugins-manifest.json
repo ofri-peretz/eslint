@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 665,
-  "oxlintCompatible": 665,
+  "totalRules": 667,
+  "oxlintCompatible": 667,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -634,7 +634,7 @@
       "short": "express-security",
       "shim": "tools/oxlint-plugins/interlace-express-security.cjs",
       "subpath": "eslint-plugin-express-security/oxlint",
-      "ruleCount": 30,
+      "ruleCount": 32,
       "rules": [
         {
           "name": "no-client-controlled-authorization",
@@ -733,6 +733,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-session-cookies-on-static-assets",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-static-root-exposure",
           "portability": "compatible",
           "blockers": [],
@@ -812,6 +818,12 @@
         },
         {
           "name": "require-upload-size-limit",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "session-regeneration",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4420,6 +4432,7 @@
       "no-permissive-cors",
       "no-permissive-trust-proxy",
       "no-sensitive-data-in-query",
+      "no-session-cookies-on-static-assets",
       "no-static-root-exposure",
       "no-unsafe-csp-directives",
       "no-user-controlled-redirect",
@@ -4433,7 +4446,8 @@
       "require-rate-limiting",
       "require-route-authentication",
       "require-strict-transport-security",
-      "require-upload-size-limit"
+      "require-upload-size-limit",
+      "session-regeneration"
     ],
     "gemini-security": [
       "no-disabled-safety-settings",

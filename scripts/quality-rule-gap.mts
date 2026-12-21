@@ -475,8 +475,10 @@ const MAP: Record<string, string> = {
   'sonarjs/table-header': 'framework:JSX a11y',
   'sonarjs/table-header-reference': 'framework:JSX a11y',
   'sonarjs/no-mixed-completion-style': 'framework:test runner',
-  'sonarjs/no-session-cookies-on-static-assets': 'framework:Express',
-  'sonarjs/session-regeneration': 'framework:Express',
+  'sonarjs/no-session-cookies-on-static-assets':
+    'covered:express-security/no-session-cookies-on-static-assets',
+  'sonarjs/session-regeneration':
+    'covered:express-security/session-regeneration',
   'sonarjs/constructor-for-side-effects': 'core:no-new',
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
   // ── promise ──
