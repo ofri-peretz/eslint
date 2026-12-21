@@ -18,18 +18,22 @@
  * an enclosing function — the Express middleware idiom `.catch(next)` /
  * `.catch((err) => next(err))`, where forwarding the error is the contract.
  * `.then()` handlers and every other callback name still report.
+ *
+ * Test files are skipped (`ignoreTestFiles`, default true): handing `done` to a
+ * chain (`.then(() => done()).catch(done)`) is how Mocha and tape tests end.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
   AST_NODE_TYPES,
   createRule,
   formatLLMMessage,
+  isTestFilePath,
   MessageIcons,
   propertyName,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'callbackInPromise';
-type RuleOptions = [];
+type RuleOptions = [{ ignoreTestFiles?: boolean }?];
 
 const CALLBACK_NAMES = new Set(['callback', 'cb', 'next', 'done']);
 const DEFERRED = new Set([
@@ -89,11 +93,33 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
           'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-callback-in-promise.md',
       }),
     },
-    schema: [],
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          ignoreTestFiles: {
+            type: 'boolean',
+            default: true,
+            description: 'Skip test files.',
+          },
+        },
+        additionalProperties: false,
+      },
+    ],
   },
-  defaultOptions: [],
+  defaultOptions: [{ ignoreTestFiles: true }],
 
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    const report = (node: TSESTree.Node) => {
+      // Read per report, not in createOnce: options and filename are per file.
+      if (
+        (context.options[0]?.ignoreTestFiles ?? true) &&
+        isTestFilePath(context.filename)
+      )
+        return;
+      context.report({ node, messageId: 'callbackInPromise' });
+    };
+
     return {
       CallExpression(node: TSESTree.CallExpression) {
         const name = calleeName(node);
@@ -110,7 +136,7 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
               isEnclosingParam(first, 'next')
             )
           )
-            context.report({ node: first, messageId: 'callbackInPromise' });
+            report(first);
           return;
         }
         if (
@@ -133,7 +159,7 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
           )
             inChain = true;
         }
-        if (inChain) context.report({ node, messageId: 'callbackInPromise' });
+        if (inChain) report(node);
       },
     };
   },

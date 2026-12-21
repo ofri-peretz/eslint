@@ -242,3 +242,29 @@ ruleTester.run('no-callback-in-promise', noCallbackInPromise, {
     },
   ],
 });
+
+describe('no-callback-in-promise: test files', () => {
+  const code = 'save().then(() => done()).catch(done);';
+  ruleTester.run('no-callback-in-promise (test files)', noCallbackInPromise, {
+    valid: [
+      { name: 'done in a test directory', code, filename: 'test/unit.js' },
+      {
+        name: 'done in a *.test.js file',
+        code,
+        filename: 'src/promises.test.js',
+      },
+    ],
+    invalid: [
+      {
+        name: 'ignoreTestFiles: false reports test files',
+        code,
+        filename: 'test/unit.js',
+        options: [{ ignoreTestFiles: false }],
+        errors: [
+          { messageId: 'callbackInPromise' },
+          { messageId: 'callbackInPromise' },
+        ],
+      },
+    ],
+  });
+});

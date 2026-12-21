@@ -317,6 +317,49 @@ function isPopGuardedByLength(
   return false;
 }
 
+/**
+ * `const parts = s.split('@'); parts.pop()` — splitting on a non-empty string
+ * always yields at least one element, so the FIRST pop or shift cannot miss.
+ * A second removal, or one inside a loop or a later callback, still can.
+ */
+function isFirstRemovalFromSplit(
+  call: TSESTree.CallExpression,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  const { object } = call.callee as TSESTree.MemberExpression;
+  if (isNeverEmptySplit(object)) return true;
+  if (object.type !== 'Identifier') return false;
+  let s: TSESLint.Scope.Scope | null = scope;
+  while (s && !s.variables.some((v) => v.name === object.name)) s = s.upper;
+  const def = s?.variables.find((v) => v.name === object.name)?.defs[0];
+  if (def?.type !== 'Variable' || !def.node.init) return false;
+  if (!isNeverEmptySplit(def.node.init)) return false;
+  const home = def.parent.parent as TSESTree.Node;
+  for (
+    let p: TSESTree.Node | undefined = call.parent;
+    p && p !== home;
+    p = p.parent
+  ) {
+    if (/Function|(?:While|For\w*)Statement$/.test(p.type)) return false;
+  }
+  return countShrinkingCalls(home, object.name, call.range[1]) === 1;
+}
+
+/** `x.split(',')`. An empty or pattern separator can yield `[]`, as can a limit. */
+function isNeverEmptySplit(node: TSESTree.Node): boolean {
+  if (node.type !== 'CallExpression' || node.arguments.length !== 1) {
+    return false;
+  }
+  const [separator] = node.arguments;
+  return (
+    node.callee.type === 'MemberExpression' &&
+    propertyName(node.callee) === 'split' &&
+    separator.type === 'Literal' &&
+    typeof separator.value === 'string' &&
+    separator.value !== ''
+  );
+}
+
 function nullabilityEvidence(
   ident: TSESTree.Identifier,
   scope: TSESLint.Scope.Scope,
@@ -504,7 +547,8 @@ function nullabilityEvidence(
       const method = propertyName(init.callee);
       if (
         (method === 'pop' || method === 'shift') &&
-        isPopGuardedByLength(init, declarator)
+        (isPopGuardedByLength(init, declarator) ||
+          isFirstRemovalFromSplit(init, s))
       ) {
         return null;
       }
