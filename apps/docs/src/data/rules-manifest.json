@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-20T22:51:09.555Z",
+  "generatedAt": "2026-12-21T00:30:58.047Z",
   "totals": {
     "plugins": 32,
     "rules": 627,
@@ -8,7 +8,7 @@
     "withCwe": 352,
     "withSealRecord": 101,
     "sealed": 0,
-    "firingOnCorpus": 74,
+    "firingOnCorpus": 75,
     "withDetection": 94,
     "perfectDetection": 75,
     "duelled": 7
@@ -5413,8 +5413,8 @@
       "recommended": "warn",
       "docsUrl": "https://eslint.interlace.tools/docs/quality/plugin-maintainability/rules/max-nested-calls",
       "typeAware": "unaware",
-      "corpusFindings": null,
-      "budgetReason": null,
+      "corpusFindings": 194,
+      "budgetReason": "194, new rule (warn level, default max 3). Mostly schema builders and wrapper chains at depth 4; each is a true report by the rule definition, so the count reflects idiom in the targets, not a false-positive shape. Users who find it noisy raise `max`. Budgeted: the code belongs to the targets.",
       "seal": null,
       "detection": null
     },
