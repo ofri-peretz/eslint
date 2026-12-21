@@ -205,6 +205,7 @@ function isNumberGuard(
     const t = a.type === AST_NODE_TYPES.UnaryExpression ? a : b;
     const lit = t === a ? b : a;
     return (
+      (n.operator === '===' || n.operator === '==') &&
       t.type === AST_NODE_TYPES.UnaryExpression &&
       t.operator === 'typeof' &&
       isRead(t.argument) &&

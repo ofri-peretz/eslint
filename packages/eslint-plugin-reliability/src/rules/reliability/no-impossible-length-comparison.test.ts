@@ -158,6 +158,13 @@ ruleTester.run(
     ],
     invalid: [
       {
+        name: 'negated typeof guard proves nothing',
+        code: "function f(x) { return typeof x.length !== 'number' && x.length >= 0; }",
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
         name: 'typeof compared with another type',
         code: "function f(x) { return typeof x.length === 'string' && x.length >= 0; }",
         errors: [
