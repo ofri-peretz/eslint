@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1876,
+  "releaseCount": 1878,
   "packageCount": 68,
-  "entryCount": 3852,
+  "entryCount": 3854,
   "oldestYear": 2024,
   "releases": [
     {
@@ -37460,6 +37460,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.7.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `function-name`, `variable-name`, `id-match`, `no-non-function-verb-prefix`, `arrow-function-convention`, `bool-param-default`, `call-argument-line`, `comment-regex`, `declarations-in-global-scope` and `elseif-without-else`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -37860,6 +37875,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.7.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.7.0`",
           "pr": null
         }
       ]
