@@ -24,6 +24,10 @@ ruleTester.run('id-match', idMatch, {
       code: 'const o = { foo_bar: 1 }; o.a_b = 1;',
     },
     {
+      name: 'accepts: class members d_e without properties',
+      code: 'class K { d_e() {} f_g = 1 }',
+    },
+    {
       name: 'accepts: properties on: plain keys',
       code: 'const o = { fooBar: 1 }; o.ab = 2; o[x_y] = 3; o.p = 4;',
       options: [{ properties: true }],
@@ -49,6 +53,17 @@ ruleTester.run('id-match', idMatch, {
     },
   ],
   invalid: [
+    {
+      name: "reports: properties on: computed string keys ['foo_bar']",
+      code: "const o = { ['foo_bar']: 1 }; class K { ['d_e']() {} ['f_g'] = 1 }; o['x_y'] = 2;",
+      options: [{ properties: true }],
+      errors: [
+        { messageId: 'badName' },
+        { messageId: 'badName' },
+        { messageId: 'badName' },
+        { messageId: 'badName' },
+      ],
+    },
     {
       name: 'reports: const foo_bar = 1',
       code: 'const foo_bar = 1',

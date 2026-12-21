@@ -1,4 +1,5 @@
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
+import { keyName } from '../../lib/key-name';
 import {
   createRule,
   formatLLMMessage,
@@ -46,12 +47,13 @@ export const functionName = createRule<RuleOptions, MessageIds>({
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     let format = DEFAULT_FORMAT;
     let re = new RegExp(DEFAULT_FORMAT);
-    const check = (id: TSESTree.Node | null) => {
-      if (id?.type === 'Identifier' && !re.test(id.name))
+    const check = (id: TSESTree.Node | null, computed = false) => {
+      const name = id && keyName(computed, id);
+      if (id && name !== null && !re.test(name))
         context.report({
           node: id,
           messageId: 'badName',
-          data: { name: id.name, format },
+          data: { name, format },
         });
     };
     const isFn = (n: TSESTree.Node | null | undefined) =>
@@ -66,13 +68,13 @@ export const functionName = createRule<RuleOptions, MessageIds>({
         if (isFn(n.init)) check(n.id);
       },
       MethodDefinition: (n: TSESTree.MethodDefinition) => {
-        if (!n.computed && n.kind !== 'constructor') check(n.key);
+        if (n.kind !== 'constructor') check(n.key, n.computed);
       },
       Property: (n: TSESTree.Property) => {
-        if (!n.computed && (n.method || isFn(n.value))) check(n.key);
+        if (n.method || isFn(n.value)) check(n.key, n.computed);
       },
       PropertyDefinition: (n: TSESTree.PropertyDefinition) => {
-        if (!n.computed && isFn(n.value)) check(n.key);
+        if (isFn(n.value)) check(n.key, n.computed);
       },
     };
   },

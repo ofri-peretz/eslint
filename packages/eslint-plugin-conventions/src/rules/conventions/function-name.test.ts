@@ -54,6 +54,15 @@ ruleTester.run('function-name', functionName, {
   ],
   invalid: [
     {
+      name: "reports: computed string key ['Run']",
+      code: "({ ['Run']: () => 1 }); class K { ['Go']() {} ['Stop'] = () => 1 }",
+      errors: [
+        { messageId: 'badName' },
+        { messageId: 'badName' },
+        { messageId: 'badName' },
+      ],
+    },
+    {
       name: 'reports: function Foo() {}',
       code: 'function Foo() {}',
       errors: [{ messageId: 'badName' }],

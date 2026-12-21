@@ -1,4 +1,5 @@
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
+import { keyName } from '../../lib/key-name';
 import {
   createRule,
   formatLLMMessage,
@@ -50,12 +51,13 @@ export const idMatch = createRule<RuleOptions, MessageIds>({
     let format = DEFAULT_FORMAT;
     let re = new RegExp(DEFAULT_FORMAT);
     let properties = false;
-    const check = (id: TSESTree.Node) => {
-      if (id.type === 'Identifier' && !re.test(id.name))
+    const check = (id: TSESTree.Node, computed = false) => {
+      const name = keyName(computed, id);
+      if (name !== null && !re.test(name))
         context.report({
           node: id,
           messageId: 'badName',
-          data: { name: id.name, format },
+          data: { name, format },
         });
     };
     return {
@@ -76,21 +78,17 @@ export const idMatch = createRule<RuleOptions, MessageIds>({
               }
       },
       Property: (n: TSESTree.Property) => {
-        if (properties && !n.computed && !n.shorthand) check(n.key);
+        if (properties && !n.shorthand) check(n.key, n.computed);
       },
       PropertyDefinition: (n: TSESTree.PropertyDefinition) => {
-        if (properties && !n.computed) check(n.key);
+        if (properties) check(n.key, n.computed);
       },
       MethodDefinition: (n: TSESTree.MethodDefinition) => {
-        if (properties && !n.computed) check(n.key);
+        if (properties) check(n.key, n.computed);
       },
       AssignmentExpression: (n: TSESTree.AssignmentExpression) => {
-        if (
-          properties &&
-          n.left.type === 'MemberExpression' &&
-          !n.left.computed
-        )
-          check(n.left.property);
+        if (properties && n.left.type === 'MemberExpression')
+          check(n.left.property, n.left.computed);
       },
     };
   },

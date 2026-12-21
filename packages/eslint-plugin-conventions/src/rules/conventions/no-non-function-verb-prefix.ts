@@ -1,4 +1,5 @@
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
+import { keyName } from '../../lib/key-name';
 import {
   createRule,
   formatLLMMessage,
@@ -86,18 +87,21 @@ export const noNonFunctionVerbPrefix = createRule<RuleOptions, MessageIds>({
         value.type === 'ObjectExpression'
       );
     };
-    const check = (key: TSESTree.Node, value: TSESTree.Node | null) => {
-      if (key.type !== 'Identifier' || !value) return;
+    const check = (
+      key: TSESTree.Node,
+      value: TSESTree.Node | null,
+      computed = false,
+    ) => {
+      const name = keyName(computed, key);
+      if (name === null || !value) return;
       const verb = verbs.find(
-        (v) =>
-          key.name.startsWith(v) &&
-          /^[A-Z0-9_$]/.test(key.name.slice(v.length)),
+        (v) => name.startsWith(v) && /^[A-Z0-9_$]/.test(name.slice(v.length)),
       );
       if (verb && notFunction(value))
         context.report({
           node: key,
           messageId: 'notAFunction',
-          data: { name: key.name, verb },
+          data: { name, verb },
         });
     };
     return {
@@ -107,11 +111,11 @@ export const noNonFunctionVerbPrefix = createRule<RuleOptions, MessageIds>({
       VariableDeclarator: (n: TSESTree.VariableDeclarator) =>
         check(n.id, n.init),
       PropertyDefinition: (n: TSESTree.PropertyDefinition) => {
-        if (!n.computed) check(n.key, n.value);
+        check(n.key, n.value, n.computed);
       },
       Property: (n: TSESTree.Property) => {
-        if (!n.computed && !n.method && n.parent.type === 'ObjectExpression')
-          check(n.key, n.value);
+        if (!n.method && n.parent.type === 'ObjectExpression')
+          check(n.key, n.value, n.computed);
       },
     };
   },

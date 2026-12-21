@@ -61,6 +61,11 @@ ruleTester.run('no-non-function-verb-prefix', noNonFunctionVerbPrefix, {
     },
   ],
   invalid: [
+    {
+      name: "reports: computed string key ['getUser']",
+      code: "const o = { ['getUser']: 1 }; class K { ['setName'] = 'x' }",
+      errors: [{ messageId: 'notAFunction' }, { messageId: 'notAFunction' }],
+    },
     ...['calculate', 'delete', 'remove', 'render', 'validate'].map((verb) => ({
       name: `reports: default verb ${verb}`,
       code: `const ${verb}Total = 1`,
