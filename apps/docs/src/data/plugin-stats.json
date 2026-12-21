@@ -197,7 +197,7 @@
       "rules": 66,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.13.0",
+      "version": "5.13.1",
       "published": true
     },
     {
@@ -213,7 +213,7 @@
       "rules": 34,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
-      "version": "7.5.1",
+      "version": "7.6.0",
       "published": true
     },
     {
