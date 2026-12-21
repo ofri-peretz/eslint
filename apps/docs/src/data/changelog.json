@@ -5,6 +5,36 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.7.0",
+      "date": "2026-12-21T15:30:03Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.7.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.7.0",
+      "date": "2026-12-21T15:27:39Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `function-name`, `variable-name`, `id-match`, `no-non-function-verb-prefix`, `arrow-function-convention`, `bool-param-default`, `call-argument-line`, `comment-regex`, `declarations-in-global-scope` and `elseif-without-else`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-express-security",
       "short": "oxlint-plugin-express-security",
       "version": "4.6.0",
@@ -37460,21 +37490,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-conventions",
-      "short": "eslint-plugin-conventions",
-      "version": "7.7.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add `function-name`, `variable-name`, `id-match`, `no-non-function-verb-prefix`, `arrow-function-convention`, `bool-param-default`, `call-argument-line`, `comment-regex`, `declarations-in-global-scope` and `elseif-without-else`.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -37875,21 +37890,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-conventions",
-      "short": "oxlint-plugin-conventions",
-      "version": "7.7.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.7.0`",
           "pr": null
         }
       ]
