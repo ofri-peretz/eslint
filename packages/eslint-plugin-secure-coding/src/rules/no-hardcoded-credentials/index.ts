@@ -21,6 +21,7 @@ import {
   propertyName,
   objectKeyName,
   AST_NODE_TYPES,
+  resolveModuleBinding,
 } from '@interlace/eslint-devkit';
 import {
   createModuleEvidence,
@@ -1244,6 +1245,42 @@ function looksLikeCredential(
 // @coverage-note: Not currently used, reserved for future enhancement
 
 /**
+ * Wallet SDKs whose mnemonic importers take the seed phrase as argument 0.
+ *
+ * @protocol-constant these are module specifiers and export names of third-party wallet SDK APIs, fixed by those packages; no consumer vocabulary can change what they export.
+ */
+const MNEMONIC_MODULES: ReadonlySet<string> = new Set([
+  'ethers',
+  'viem/accounts',
+  'tronweb',
+]);
+/**
+ * Export names of the mnemonic importers above.
+ *
+ * @protocol-constant these are the SDKs' own export names, resolved through the module binding, not words matched against user identifiers.
+ */
+const MNEMONIC_IMPORTERS: ReadonlySet<string> = new Set([
+  'fromPhrase',
+  'fromMnemonic',
+  'mnemonicToAccount',
+]);
+
+/**
+ * Is this the phrase argument of a blockchain wallet's mnemonic importer
+ * (`ethers.Wallet.fromPhrase`, `viem/accounts`' `mnemonicToAccount`,
+ * `tronweb`'s `fromMnemonic`)? Decided by the module the callee RESOLVES to,
+ * never by the spelling of the method alone.
+ */
+function isMnemonicPhraseArgument(
+  call: TSESTree.CallExpression,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  const bound = resolveModuleBinding(call.callee, scope);
+  if (bound === undefined || !MNEMONIC_MODULES.has(bound.module)) return false;
+  return MNEMONIC_IMPORTERS.has(bound.path[bound.path.length - 1] ?? '');
+}
+
+/**
  * Packages whose `secret` option signs session cookies.
  *
  * @protocol-constant npm package names whose documented options define the signing slot; they identify an API, not English words a project could extend.
@@ -2183,6 +2220,29 @@ export const noHardcodedCredentials = createRule<RuleOptions, MessageIds>({
       },
       Literal(node: TSESTree.Literal) {
         checkStringLiteral(node, node.parent);
+      },
+
+      CallExpression(node: TSESTree.CallExpression) {
+        if (isTestFile) return;
+        const phrase = node.arguments[0];
+        if (
+          phrase === undefined ||
+          !isMnemonicPhraseArgument(node, context.sourceCode.getScope(node))
+        )
+          return;
+        const value = staticString(phrase);
+        if (value === null || value === '') return;
+        // A phrase committed to the file is public the moment the file is: the
+        // wallet it unlocks must be treated as compromised, not just moved. No
+        // suggestion: `process.env.X || '<phrase>'` would keep it committed.
+        context.report({
+          node: phrase,
+          messageId: 'useEnvironmentVariable',
+          data: {
+            credentialType: 'blockchain mnemonic',
+            envVarName: 'WALLET_MNEMONIC',
+          },
+        });
       },
 
       TemplateLiteral(node: TSESTree.TemplateLiteral) {
