@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 627,
-  "oxlintCompatible": 627,
+  "totalRules": 634,
+  "oxlintCompatible": 634,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1741,7 +1741,7 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 7,
+      "ruleCount": 14,
       "rules": [
         {
           "name": "no-global-this",
@@ -1751,6 +1751,42 @@
         },
         {
           "name": "no-instanceof-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-any",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-timeout",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-aggregate-error",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-find",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1775,6 +1811,12 @@
         },
         {
           "name": "prefer-template-literal",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-type-guard",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
