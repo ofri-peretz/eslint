@@ -11,8 +11,6 @@ export interface MermaidProps {
   theme?: 'light' | 'dark';
   /** Optional class on the wrapper div. */
   className?: string;
-  /** Optional CSS injected into mermaid (e.g., `'margin: 1.5rem auto 0;'`). */
-  themeCSS?: string;
 }
 
 function usePrefersDark(): boolean {
@@ -42,7 +40,6 @@ export function Mermaid({
   chart,
   theme,
   className,
-  themeCSS = 'margin: 1.5rem auto 0;',
 }: MermaidProps) {
   const [mounted, setMounted] = useState(false);
   const [svgContent, setSvgContent] = useState<string | null>(null);
@@ -65,7 +62,6 @@ export function Mermaid({
           startOnLoad: false,
           securityLevel: 'loose',
           fontFamily: 'inherit',
-          themeCSS,
           theme: resolved === 'dark' ? 'dark' : 'default',
         });
         const normalizedChart = chart
@@ -86,7 +82,7 @@ export function Mermaid({
     return () => {
       cancelled = true;
     };
-  }, [mounted, chart, resolved, id, themeCSS]);
+  }, [mounted, chart, resolved, id]);
 
   if (!mounted) return null;
   if (error)
@@ -103,7 +99,7 @@ export function Mermaid({
   if (!svgContent) return null;
   return (
     <div
-      className={cn('flex justify-center', className)}
+      className={cn('mt-6 flex justify-center', className)}
       // biome-ignore lint/security/noDangerouslySetInnerHtml: mermaid SVG output is the component's purpose
       dangerouslySetInnerHTML={{ __html: svgContent }}
     />
