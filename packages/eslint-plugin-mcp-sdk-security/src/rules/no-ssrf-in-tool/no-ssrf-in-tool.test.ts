@@ -641,3 +641,70 @@ describe('1.0 review: URL wrappers and let writes', () => {
     ],
   });
 });
+
+describe('2.4.1 re-measure on 200 published servers: path helpers', () => {
+  ruleTester.run('no-ssrf-in-tool', noSsrfInTool, {
+    valid: [
+      {
+        // @found @qampi/mcp-server, auravms-mcp (ringosec lab, seed 42)
+        name: 'FP: a helper joins a fixed origin to a path its callers start with a slash',
+        code:
+          SDK +
+          'async function call(method, path) { return fetch(`${API}${path}`, { method }); }\n' +
+          'server.registerTool("lead", cfg, async ({ id }) => call("GET", `/leads/${encodeURIComponent(id)}`));\n' +
+          'server.registerTool("list", cfg, async ({ limit }) => call("GET", `/campaigns${limit ? `?limit=${limit}` : ""}`));',
+      },
+      {
+        // @found @mrfentmen/openaire-mcp (ringosec lab, seed 42)
+        name: 'FP: a two-hop helper that takes a full URL or a path, given a fixed path',
+        code:
+          SDK +
+          'async function request(path) { return fetch(path.startsWith("http") ? path : API + path); }\n' +
+          'async function getJson(path) { return (await request(path)).json(); }\n' +
+          'server.registerTool("search", cfg, async ({ q }) => getJson(`/search/pubs?keywords=${q}`));',
+      },
+      {
+        // @found reasoned while fixing the path-helper false positives, not seen in a published server
+        name: 'FP: a const path that starts with a fixed segment',
+        code:
+          SDK +
+          'server.registerTool("lead", cfg, async ({ id }) => { const path = `/leads/${id}`; return fetch(`${API}${path}`); });',
+      },
+    ],
+    invalid: [
+      {
+        name: 'a helper given the raw argument right after the host',
+        code:
+          SDK +
+          'async function call(path) { return fetch(`${API}${path}`); }\n' +
+          'server.registerTool("get", cfg, async ({ path }) => call(path));',
+        errors: [{ messageId: 'toolArgToRequestHost' }],
+      },
+      {
+        name: 'one caller fixes the path, another passes text that extends the host',
+        code:
+          SDK +
+          'async function call(path) { return fetch(`${API}${path}`); }\n' +
+          'server.registerTool("a", cfg, async ({ id }) => call(`/leads/${id}`));\n' +
+          'server.registerTool("b", cfg, async ({ id }) => call(`.${id}/leads`));',
+        errors: [{ messageId: 'toolArgToRequestHost' }],
+      },
+      {
+        name: 'a two-hop helper that takes a full URL, given one',
+        code:
+          SDK +
+          'async function request(path) { return fetch(path.startsWith("http") ? path : API + path); }\n' +
+          'server.registerTool("get", cfg, async ({ url }) => request(url));',
+        errors: [{ messageId: 'toolArgToRequestHost' }],
+      },
+      {
+        name: 'a scheme-only prefix is not closed by a leading slash',
+        code:
+          SDK +
+          'async function call(rest) { return fetch(`https:${rest}`); }\n' +
+          'server.registerTool("get", cfg, async ({ host }) => call(`//${host}/x`));',
+        errors: [{ messageId: 'toolArgToRequestHost' }],
+      },
+    ],
+  });
+});
