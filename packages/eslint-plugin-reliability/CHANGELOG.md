@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.12.2
+
+### Patch Changes
+
+- **🐛 Fix** — `no-always-zero-arithmetic` no longer reports `x * 0 === 0` used as a finite-number check. `no-array-push-result` no longer reports a push returned from a forEach-style callback or compared against a length.
+
 ## 5.12.1
 
 ### Patch Changes

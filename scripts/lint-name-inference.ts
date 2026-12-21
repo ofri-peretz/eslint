@@ -446,6 +446,13 @@ const REGISTERED: RegistryEntry[] = [
       'startsWith(".") is a dotfile check on a DIRECTORY ENTRY, not an identifier spelling. Filesystem convention, not inference.',
   },
 
+  {
+    file: 'eslint-plugin-reliability/src/rules/reliability/no-array-push-result.ts',
+    direction: 'suppress',
+    reason:
+      'Only withholds a report: a push inside a `forEach`/`xForEach(list, fn)` callback returns into an iterator that drops the value (`deepForEach(children, c => tabs.push(c))`, seen in an outside repo). A misnamed helper can only hide a finding, never raise one; resolving every helper to its definition is not possible across files.',
+  },
+
   // --- Real debt: a name deciding a type. ---
   {
     file: 'eslint-plugin-maintainability/src/rules/error-handling/no-missing-error-context.ts',
