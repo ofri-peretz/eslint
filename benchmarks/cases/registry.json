@@ -9536,6 +9536,30 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0364",
+      "added": "2026-12-21",
+      "title": "A var in an ES module is not a global declaration",
+      "rationale": "NOT a defect. A module has its own top-level scope, so `var` and function declarations never reach the global object; sonarjs/declarations-in-global-scope (S1472 family) must stay silent. The reporting side only exists for classic scripts, which this register's module-mode linter cannot express; it is pinned in declarations-in-global-scope.test.ts. Constructed from docs/intents/quality-rule-gap.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export {};\nvar counter = 0;\nfunction bump() { counter += 1; }\n",
+      "kind": "decoy",
+      "coverage": [
+        {
+          "rule": "conventions/declarations-in-global-scope",
+          "expect": "silent",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/declarations-in-global-scope.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
