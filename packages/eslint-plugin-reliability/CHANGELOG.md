@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.13.5
+
+### Patch Changes
+
+- **🐛 Fix** — - `no-callback-in-promise` skips test files by default (`ignoreTestFiles: false` restores the old behaviour). - `no-missing-null-checks` no longer reports the first `pop()` / `shift()` of a `split()` on a non-empty string.
+
 ## 5.13.4
 
 ### Patch Changes
