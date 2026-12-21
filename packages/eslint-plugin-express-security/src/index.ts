@@ -30,6 +30,8 @@ import { requireCsrfProtection } from './rules/require-csrf-protection';
 import { noInsecureCookieOptions } from './rules/no-insecure-cookie-options';
 import { requireUploadSizeLimit } from './rules/require-upload-size-limit';
 import { noXPoweredByHeader } from './rules/no-x-powered-by-header';
+import { noSessionCookiesOnStaticAssets } from './rules/no-session-cookies-on-static-assets';
+import { sessionRegeneration } from './rules/session-regeneration';
 
 // Security rules - Rate Limiting
 import { requireRateLimiting } from './rules/require-rate-limiting';
@@ -129,6 +131,10 @@ export const rules: Record<
   // sonarjs gap (2026-12): upload size cap and fingerprint header
   'require-upload-size-limit': requireUploadSizeLimit,
   'no-x-powered-by-header': noXPoweredByHeader,
+
+  // sonarjs gap (2026-12): session cookies on static assets and fixation
+  'no-session-cookies-on-static-assets': noSessionCookiesOnStaticAssets,
+  'session-regeneration': sessionRegeneration,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -147,7 +153,7 @@ withCanonicalDocsUrls('plugin-express-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-express-security',
-    version: '4.5.0',
+    version: '4.6.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -240,6 +246,8 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   // sonarjs gap (2026-12): structural, review-prompt severity
   'express-security/require-upload-size-limit': 'warn',
   'express-security/no-x-powered-by-header': 'warn',
+  'express-security/no-session-cookies-on-static-assets': 'warn',
+  'express-security/session-regeneration': 'warn',
 };
 
 /**

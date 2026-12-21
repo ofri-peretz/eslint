@@ -21,11 +21,12 @@ const V = {
   RouteTemplate: '/access-token/{id}',
   ErrorCode: 'infra_token/invalid_token',
   CodeWithDigit: 'invalid_tok9n/x',
+  Mnemonic: 'test test test test test test test test test test test junk',
 };
 
 module.exports = {
-  domain: 85,
-  traces: 800,
+  domain: 108,
+  traces: 1600,
   rule: 'no-hardcoded-credentials',
   key: (s) => `${tag(s.value)}|${tag(s.slot)}`,
   config: () => ({}),
@@ -36,6 +37,7 @@ module.exports = {
       NeutralVar: `export const label = ${lit};\n`,
       CredProp: `export const cfg = { apiKey: ${lit} };\n`,
       WeakKeyProp: `export const cfg = { key: ${lit} };\n`,
+      WalletImporter: `import { Wallet } from 'ethers';\nexport const w = Wallet.fromPhrase(${lit});\n`,
       ImportEqualsProp: `import post = require('./post');\nexport const send = () => {\n  const cfg = { apiKey: ${lit} };\n  return post(cfg);\n};\n`,
     }[tag(s.slot)];
   },

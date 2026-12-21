@@ -170,7 +170,7 @@ const MAP: Record<string, string> = {
   'sonarjs/hardcoded-secret-signatures':
     'covered:jwt-security/no-hardcoded-secret',
   'sonarjs/review-blockchain-mnemonic':
-    'partial:secure-coding/no-hardcoded-credentials',
+    'covered:secure-coding/no-hardcoded-credentials',
   'sonarjs/code-eval':
     'covered:browser-security/no-eval node-security/detect-eval-with-expression',
   'sonarjs/sql-queries': 'covered:postgresql-security/no-unsafe-query',
@@ -475,8 +475,10 @@ const MAP: Record<string, string> = {
   'sonarjs/table-header': 'framework:JSX a11y',
   'sonarjs/table-header-reference': 'framework:JSX a11y',
   'sonarjs/no-mixed-completion-style': 'framework:test runner',
-  'sonarjs/no-session-cookies-on-static-assets': 'framework:Express',
-  'sonarjs/session-regeneration': 'framework:Express',
+  'sonarjs/no-session-cookies-on-static-assets':
+    'covered:express-security/no-session-cookies-on-static-assets',
+  'sonarjs/session-regeneration':
+    'covered:express-security/session-regeneration',
   'sonarjs/constructor-for-side-effects': 'core:no-new',
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
   // ── promise ──

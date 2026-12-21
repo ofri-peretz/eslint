@@ -21,7 +21,7 @@
       "rules": 36,
       "description": "ESLint security rules for secure coding — detects LDAP, XPath, XXE, GraphQL and template injection, unsafe deserialization, ReDoS, missing authentication, and PII in logs",
       "category": "security",
-      "version": "6.5.15",
+      "version": "6.6.0",
       "published": true
     },
     {
@@ -162,10 +162,10 @@
     },
     {
       "name": "eslint-plugin-express-security",
-      "rules": 30,
+      "rules": 32,
       "description": "ESLint Express security rules — detects permissive CORS, missing CSRF protection, missing helmet headers, insecure cookies, and GraphQL introspection in production",
       "category": "framework",
-      "version": "4.5.0",
+      "version": "4.6.0",
       "published": true
     },
     {
@@ -213,7 +213,7 @@
       "rules": 42,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
-      "version": "4.7.0",
+      "version": "4.7.1",
       "published": true
     },
     {
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 671,
+  "totalRules": 673,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-21"

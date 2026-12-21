@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 675,
-  "oxlintCompatible": 675,
+  "totalRules": 677,
+  "oxlintCompatible": 677,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -694,7 +694,7 @@
       "short": "express-security",
       "shim": "tools/oxlint-plugins/interlace-express-security.cjs",
       "subpath": "eslint-plugin-express-security/oxlint",
-      "ruleCount": 30,
+      "ruleCount": 32,
       "rules": [
         {
           "name": "no-client-controlled-authorization",
@@ -793,6 +793,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-session-cookies-on-static-assets",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-static-root-exposure",
           "portability": "compatible",
           "blockers": [],
@@ -872,6 +878,12 @@
         },
         {
           "name": "require-upload-size-limit",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "session-regeneration",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4423,25 +4435,17 @@
     ],
     "conventions": [
       "analytics-event-naming",
-      "arrow-function-convention",
-      "bool-param-default",
-      "call-argument-line",
       "class-name",
-      "comment-regex",
       "consistent-date-clone",
       "consistent-empty-array-spread",
       "consistent-existence-index-check",
       "consistent-json-file-read",
       "consistent-optional-chaining",
       "custom-error-definition",
-      "declarations-in-global-scope",
-      "elseif-without-else",
       "enforced-rule-in-prose",
       "expiring-todo-comments",
       "filename-case",
-      "function-name",
       "guidance-budget",
-      "id-match",
       "no-blanket-eslint-disable",
       "no-commented-code",
       "no-console-spaces",
@@ -4451,7 +4455,6 @@
       "no-fixme-tag",
       "no-json-schema-tags",
       "no-magic-numbers",
-      "no-non-function-verb-prefix",
       "no-raw-cross-property-href",
       "no-todo-tag",
       "no-useless-re-export",
@@ -4464,8 +4467,7 @@
       "require-module-attributes",
       "require-module-specifiers",
       "subagent-declares-model",
-      "utm-taxonomy",
-      "variable-name"
+      "utm-taxonomy"
     ],
     "drizzle-security": [
       "no-mass-assignment",
@@ -4490,6 +4492,7 @@
       "no-permissive-cors",
       "no-permissive-trust-proxy",
       "no-sensitive-data-in-query",
+      "no-session-cookies-on-static-assets",
       "no-static-root-exposure",
       "no-unsafe-csp-directives",
       "no-user-controlled-redirect",
@@ -4503,7 +4506,8 @@
       "require-rate-limiting",
       "require-route-authentication",
       "require-strict-transport-security",
-      "require-upload-size-limit"
+      "require-upload-size-limit",
+      "session-regeneration"
     ],
     "gemini-security": [
       "no-disabled-safety-settings",

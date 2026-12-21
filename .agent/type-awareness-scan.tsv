@@ -672,6 +672,8 @@ maintainability	no-unnecessary-boolean-comparison	unaware
 maintainability	no-unnecessary-default-arguments	unaware	
 maintainability	no-unnecessary-fetch-options	unaware	
 maintainability	no-unnecessary-global-this	unaware	
+express-security	no-session-cookies-on-static-assets	unaware	
+express-security	session-regeneration	unaware	
 conventions	function-name	unaware	
 conventions	variable-name	unaware	
 conventions	id-match	unaware	
