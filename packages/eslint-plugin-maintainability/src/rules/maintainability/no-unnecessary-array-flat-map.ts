@@ -24,7 +24,7 @@ type RuleOptions = [];
 /** The method name and member node of a plain `receiver.name(…)` call. */
 function methodOf(
   node: TSESTree.CallExpression,
-): { name: string; property: TSESTree.Node } | undefined {
+): { name: string | null; property: TSESTree.Node } | undefined {
   const { callee } = node;
   if (
     node.optional ||
@@ -32,8 +32,7 @@ function methodOf(
     callee.optional
   )
     return undefined;
-  const name = propertyName(callee);
-  return name === null ? undefined : { name, property: callee.property };
+  return { name: propertyName(callee), property: callee.property };
 }
 
 export const noUnnecessaryArrayFlatMap = createRule<RuleOptions, MessageIds>({
