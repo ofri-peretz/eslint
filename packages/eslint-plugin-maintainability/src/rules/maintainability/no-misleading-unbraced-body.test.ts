@@ -24,6 +24,12 @@ ruleTester.run('no-misleading-unbraced-body', noMisleadingUnbracedBody, {
       code: 'if (a) {\n  one();\n  two();\n}',
     },
     {
+      // browserify test/multi_bundle/_prelude.js:1 — minifier output has no
+      // spaces between statements, so no layout is being misread.
+      name: 'minified statements packed with no whitespace between them',
+      code: 'function s(o){if(!t[o]){if(i)return i(o,!0);throw new Error("x")}return n}',
+    },
+    {
       name: 'the next statement lines up with the if',
       code: 'if (a)\n  one();\ntwo();',
     },

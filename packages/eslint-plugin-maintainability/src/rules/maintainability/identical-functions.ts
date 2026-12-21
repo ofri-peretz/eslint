@@ -661,6 +661,18 @@ export const identicalFunctions = createRule<RuleOptions, MessageIds>({
         | TSESTree.FunctionExpression
         | TSESTree.ArrowFunctionExpression,
     ) {
+      // A subclass constructor cannot be extracted: it owns its `super` target
+      // and its class name (envalid src/errors.ts:5).
+      const method = node.parent;
+      if (
+        method?.type === 'MethodDefinition' &&
+        method.kind === 'constructor' &&
+        method.parent.parent &&
+        'superClass' in method.parent.parent &&
+        method.parent.parent.superClass
+      )
+        return;
+
       const body = node.body ? sourceCode.getText(node.body) : '';
       const lines = body.split('\n').length;
 
