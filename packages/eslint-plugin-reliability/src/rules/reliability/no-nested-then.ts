@@ -81,17 +81,46 @@ export const noNestedThen = createRule<RuleOptions, MessageIds>({
         if (!callback) return;
         // Only the closest callback decides: an argument that reads one of its
         // variables cannot move out to the outer chain.
-        const usesCallbackVariable = context.sourceCode
-          .getScope(callback)
-          .variables.some((variable) =>
-            variable.references.some((ref) =>
-              node.arguments.some(
-                (arg) =>
-                  arg.range[0] <= ref.identifier.range[0] &&
-                  ref.identifier.range[1] <= arg.range[1],
+        // The arguments of this call and of every link that continues its chain
+        // (`.catch(() => false).then((ok) => outer && ok)`): the chain cannot be
+        // flattened if any link reads the outer data.
+        const args: TSESTree.Node[] = [...node.arguments];
+        for (
+          let link: TSESTree.Node = node;
+          link.parent?.type === AST_NODE_TYPES.MemberExpression &&
+          link.parent.object === link &&
+          link.parent.parent?.type === AST_NODE_TYPES.CallExpression &&
+          link.parent.parent.callee === link.parent;
+          link = link.parent.parent
+        )
+          args.push(...link.parent.parent.arguments);
+        // Variables of the callback and of any function between it and the call
+        // (`paths.map((file) => { const path = …; return p(path).then(…) })`).
+        const scopes: Callback[] = [callback];
+        for (
+          let n: TSESTree.Node | undefined = node.parent;
+          n && n !== callback;
+          n = n.parent
+        )
+          if (
+            n.type === AST_NODE_TYPES.FunctionExpression ||
+            n.type === AST_NODE_TYPES.ArrowFunctionExpression ||
+            n.type === AST_NODE_TYPES.FunctionDeclaration
+          )
+            scopes.push(n as Callback);
+        const usesCallbackVariable = scopes.some((fn) =>
+          context.sourceCode
+            .getScope(fn)
+            .variables.some((variable) =>
+              variable.references.some((ref) =>
+                args.some(
+                  (arg) =>
+                    arg.range[0] <= ref.identifier.range[0] &&
+                    ref.identifier.range[1] <= arg.range[1],
+                ),
               ),
             ),
-          );
+        );
         if (usesCallbackVariable) return;
         context.report({
           node: (node.callee as TSESTree.MemberExpression).property,

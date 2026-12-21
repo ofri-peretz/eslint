@@ -148,7 +148,10 @@ function looksLikeCode(comment: string, isBlockComment: boolean): boolean {
   const BARE_WORD_RUN = /^[A-Za-z_$][\w$]*\s+[A-Za-z_$]/;
 
   const codePatterns = [
-    /^(const|let|var|function|class|if|for|while|return|import|export)\s+/,
+    /^(const|let|var|function|class|return|import|export)\s+/,
+    // `if`/`for`/`while` open a statement only with a paren; `if the format
+    // property is …` is a sentence that starts with a keyword.
+    /^(if|for|while)\s*\(/,
     LABEL_OR_ASSIGN,
     // No whitespace before the paren. `foo(x)` is a call; `Copyright (c)` and
     // `Authn (classic) api` are prose with a parenthetical, and allowing the
@@ -164,6 +167,22 @@ function looksLikeCode(comment: string, isBlockComment: boolean): boolean {
    * reads as a label — so every documentation link in a comment reported.
    */
   const URL_LINE = /^[a-z][a-z0-9+.-]*:\/\//i;
+
+  /**
+   * A keyword or call followed by plain words is a sentence that starts like
+   * code: `Number() rejects trailing garbage (...);`, `return the original path
+   * in case ...`. In JS a call or a `return` operand is not followed by a bare
+   * identifier, except the word operators and the unary keywords below.
+   */
+  const WORD_OPERATOR = '(?:in|instanceof|as|satisfies|of)';
+  const PROSE_AFTER_CODE_START = [
+    new RegExp(
+      `^[A-Za-z_$][\\w$]*\\([^)]*\\)\\s+(?!${WORD_OPERATOR}\\b)[A-Za-z_$]`,
+    ),
+    new RegExp(
+      `^return\\s+(?!(?:new|typeof|await|yield|void|delete|function|class|async)\\b)[A-Za-z_$][\\w$]*\\s+(?!${WORD_OPERATOR}\\b)[A-Za-z_$]`,
+    ),
+  ];
 
   /** A statement ends in punctuation; a sentence ends in a word. */
   const ENDS_LIKE_CODE = /[;{},()[\]]$|=>$/;
@@ -212,6 +231,10 @@ function looksLikeCode(comment: string, isBlockComment: boolean): boolean {
 
     if (STRUCTURAL_CODE.some((pattern) => pattern.test(line))) {
       codeLikeLines++;
+      continue;
+    }
+
+    if (PROSE_AFTER_CODE_START.some((pattern) => pattern.test(line))) {
       continue;
     }
 

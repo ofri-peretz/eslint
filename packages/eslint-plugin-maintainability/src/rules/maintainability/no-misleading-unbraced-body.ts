@@ -78,7 +78,8 @@ export const noMisleadingUnbracedBody = createRule<RuleOptions, MessageIds>({
         if (!body) continue;
         let misleading: boolean;
         if (next.loc.start.line === body.loc.end.line) {
-          misleading = true;
+          // Touching statements (`if(a)b();c()`) are minifier output, not a layout.
+          misleading = next.range[0] > body.range[1];
         } else {
           const header = context.sourceCode.getTokenBefore(body);
           const inline = header?.loc.end.line === body.loc.start.line;

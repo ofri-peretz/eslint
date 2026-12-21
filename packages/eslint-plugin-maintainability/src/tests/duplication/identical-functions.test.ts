@@ -37,6 +37,34 @@ describe('identical-functions', () => {
             "function openReadPort(p) {\n  const mode = 'use `read` on the port, and only the port, when opening it';\n  log(mode);\n  return p;\n}\n" +
             "function openWritePort(p) {\n  const mode = 'use `write` on the port, and only the port, when opening it';\n  log(mode);\n  return p;\n}",
         },
+        {
+          // envalid src/errors.ts:5 — each subclass must write its own
+          // constructor (its own `super` target and its own class name), so the
+          // shared lines cannot be extracted into a function.
+          name: 'constructors of two subclasses with the same boilerplate',
+          code: `
+            class EnvError extends TypeError {
+              constructor(message) {
+                super(message);
+                Object.setPrototypeOf(this, new.target.prototype);
+                if (typeof Error.captureStackTrace === 'function') {
+                  Error.captureStackTrace(this, EnvError);
+                }
+                this.name = this.constructor.name;
+              }
+            }
+            class EnvMissingError extends ReferenceError {
+              constructor(message) {
+                super(message);
+                Object.setPrototypeOf(this, new.target.prototype);
+                if (typeof Error.captureStackTrace === 'function') {
+                  Error.captureStackTrace(this, EnvMissingError);
+                }
+                this.name = this.constructor.name;
+              }
+            }
+          `,
+        },
         // Unique functions
         {
           name: 'two functions that do different things',

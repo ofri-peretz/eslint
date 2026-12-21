@@ -46,6 +46,18 @@ ruleTester.run('no-nested-then', noNestedThen, {
       name: 'second argument reads the parameter',
       code: 'p.then(null, (e) => a.catch(() => log(e)));',
     },
+    // Found in the wild (dataloader resources/watch.js): the `.catch()` has no
+    // outer variable, but the `.then()` that follows it in the same chain does.
+    {
+      name: 'a later link of the inner chain reads the parameter',
+      code: "prev.then((prevSuccess) => exec('eslint').catch(() => false).then((success) => prevSuccess && success));",
+    },
+    // Found in the wild (nexe src/steps/artifacts.ts): the variable is a local
+    // of a function BETWEEN the inner call and the enclosing callback.
+    {
+      name: 'reads a local of an intermediate function',
+      code: 'read(dir).then((paths) => Promise.all(paths.map((file) => { const path = join(dir, file); return isDir(path).then((x) => (x ? read(path) : path)); })));',
+    },
     // Cases from eslint-plugin-promise's own tests (no options).
     {
       name: 'upstream: Promise.resolve(4).then(function(x) { return x })',

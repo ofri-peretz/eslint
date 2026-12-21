@@ -66,6 +66,26 @@ describe('no-commented-code', () => {
         { code: '/**  */' },
         // Descriptive text that doesn't match code patterns
         { code: '// This describes what the function does' },
+        // Prose that opens like code (found in the wild: envalid,
+        // node-convict, nexe) — none of it is commented-out code.
+        {
+          name: 'a call-shaped subject followed by a sentence',
+          code: [
+            '// Number() rejects trailing garbage ("30s") but accepts hex/binary/octal ("0x10");',
+            '// parseFloat() rejects those prefixes and empty strings. Require both to agree.',
+          ].join('\n'),
+        },
+        {
+          name: 'a sentence that starts with if',
+          code: [
+            '// if the format property is a built-in JavaScript constructor,',
+            '// assert that the value is of that type',
+          ].join('\n'),
+        },
+        {
+          name: 'a sentence that starts with return',
+          code: "// return the original path in case it wasn't under /snapshot, e.g. if it was for a node module - otherwise the node module parent path is the wrong one (and other things resolve relative to that)",
+        },
       ],
       invalid: [],
     });
