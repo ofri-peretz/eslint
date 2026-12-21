@@ -1,5 +1,6 @@
 import { RuleTester } from '@typescript-eslint/rule-tester';
-import { afterAll, describe, it } from 'vitest';
+import { afterAll, describe, expect, it } from 'vitest';
+import { Linter } from 'eslint';
 import parser from '@typescript-eslint/parser';
 import { className } from '../../rules/conventions/class-name';
 
@@ -66,4 +67,18 @@ ruleTester.run('class-name', className, {
       errors: [{ messageId: 'badName' }],
     },
   ],
+});
+
+describe('class-name invalid format', () => {
+  it('throws a clear error for an invalid regex', () => {
+    const linter = new Linter();
+    expect(() =>
+      linter.verify('class Foo {}', [
+        {
+          plugins: { c: { rules: { 'class-name': className } } },
+          rules: { 'c/class-name': ['error', { format: '(' }] },
+        },
+      ]),
+    ).toThrow(/invalid "format" regex/);
+  });
 });

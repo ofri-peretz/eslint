@@ -56,7 +56,13 @@ export const className = createRule<RuleOptions, MessageIds>({
     return {
       before() {
         format = context.options[0]?.format ?? DEFAULT_FORMAT;
-        re = new RegExp(format);
+        try {
+          re = new RegExp(format);
+        } catch (e) {
+          throw new Error(
+            `conventions/class-name: invalid "format" regex ${JSON.stringify(format)}: ${(e as Error).message}`,
+          );
+        }
       },
       ClassDeclaration: (n: TSESTree.ClassDeclaration) => check(n.id),
       ClassExpression: (n: TSESTree.ClassExpression) => check(n.id),
