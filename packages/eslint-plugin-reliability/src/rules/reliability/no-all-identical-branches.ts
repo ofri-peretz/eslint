@@ -14,7 +14,9 @@
  *
  * Not reported: a chain without a final `else` or a switch without
  * `default` (some values do nothing, so the condition matters), and branches
- * that are all empty.
+ * that are all empty. In an if/else chain or a switch, a comment inside any
+ * branch counts as the author saying why the branches match (`// same for
+ * now`), so the conditional is skipped. Ternaries get no such exemption.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -73,6 +75,8 @@ export const noAllIdenticalBranches = createRule<RuleOptions, MessageIds>({
           : stmts,
       );
     };
+    const explained = (nodes: TSESTree.Node[]) =>
+      nodes.some((n) => context.sourceCode.getCommentsInside(n).length > 0);
     const allSame = (keys: string[]) =>
       keys.length > 1 && keys[0] !== '' && keys.every((k) => k === keys[0]);
 
@@ -85,14 +89,17 @@ export const noAllIdenticalBranches = createRule<RuleOptions, MessageIds>({
           return; // checked from the head of the chain
         }
         const keys: string[] = [];
+        const branches: TSESTree.Node[] = [];
         let current: TSESTree.Statement | null = node;
         while (current?.type === AST_NODE_TYPES.IfStatement) {
+          branches.push(current.consequent);
           keys.push(body(current.consequent));
           current = current.alternate;
         }
         if (!current) return; // no final else
         keys.push(body(current));
-        if (allSame(keys)) {
+        branches.push(current);
+        if (allSame(keys) && !explained(branches)) {
           context.report({
             node,
             messageId: 'allIdentical',
@@ -106,7 +113,7 @@ export const noAllIdenticalBranches = createRule<RuleOptions, MessageIds>({
         const keys = node.cases
           .filter((c) => c.consequent.length > 0)
           .map(caseBody);
-        if (allSame(keys)) {
+        if (allSame(keys) && !explained(node.cases)) {
           context.report({
             node,
             messageId: 'allIdentical',

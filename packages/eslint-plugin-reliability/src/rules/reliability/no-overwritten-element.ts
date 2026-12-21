@@ -14,7 +14,8 @@
  * Reported: two adjacent statements that write the same target, where the
  * target is a plain path (`a.b[0]`, `this.x[key]`) and the second value does
  * not read the object it writes to.
- * Not reported: a write straight onto `this` (`this.x = a; this.x = b`, a
+ * Not reported: a first write of an empty value (`a.list = []; a.list = load()`,
+ * a reset before a refill), a write straight onto `this` (`this.x = a; this.x = b`, a
  * setter may react), writes with other statements between them, targets whose path
  * holds a call or an update (`a[i++]`, `next().x`), and `a[i] = a[i] + 1`.
  */
@@ -52,6 +53,15 @@ const changesState = (node: TSESTree.Node) =>
       n.type === AST_NODE_TYPES.UpdateExpression ||
       n.type === AST_NODE_TYPES.AssignmentExpression,
   );
+
+// `scope.items = []; scope.items = load();` resets, then refills.
+const isEmptyReset = (node: TSESTree.Node) =>
+  (node.type === AST_NODE_TYPES.ArrayExpression &&
+    node.elements.length === 0) ||
+  (node.type === AST_NODE_TYPES.ObjectExpression &&
+    node.properties.length === 0) ||
+  (node.type === AST_NODE_TYPES.Literal &&
+    (node.value === null || node.value === ''));
 
 /** The root name of a plain path (`a` in `a.b[c]`), or null if it is not one. */
 function plainRoot(node: TSESTree.Node): string | null {
@@ -173,7 +183,12 @@ export const noOverwrittenElement = createRule<RuleOptions, MessageIds>({
     function checkList(statements: TSESTree.Node[]) {
       for (let i = 1; i < statements.length; i++) {
         const before = writeOf(statements[i - 1]);
-        if (!before || before.value.some(changesState)) continue;
+        if (
+          !before ||
+          before.value.some(changesState) ||
+          before.value.some(isEmptyReset)
+        )
+          continue;
         const after = writeOf(statements[i]);
         if (
           after &&

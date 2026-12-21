@@ -20,6 +20,9 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('valid-promise-method-args', validPromiseMethodArgs, {
   valid: [
+    { name: 'RSVP label on then', code: 'p.then(a, b, "label")' },
+    { name: 'RSVP label on catch', code: 'p.catch(fn, "label")' },
+    { name: 'RSVP label on finally', code: 'p.finally(fn, "label")' },
     {
       name: 'allows Promise.resolve with no argument',
       code: 'Promise.resolve()',

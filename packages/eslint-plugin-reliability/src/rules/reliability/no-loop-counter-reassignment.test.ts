@@ -21,6 +21,10 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-loop-counter-reassignment', noLoopCounterReassignment, {
   valid: [
     {
+      name: 'skip ahead to a scan result computed in the body',
+      code: 'for (let i = 0; i < s.length; i++) { const end = scan(s, i); tokens.push(s.slice(i, end)); i = end; }',
+    },
+    {
       name: 'another variable',
       code: 'for (let i = 0; i < 3; i++) { let j = 0; j = 2; }',
     },

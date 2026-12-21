@@ -20,6 +20,14 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-overwritten-element', noOverwrittenElement, {
   valid: [
     {
+      name: 'reset to an empty value, then refilled from a getter',
+      code: 'scope.commandPage = []; scope.commandPage = getCommands(page);',
+    },
+    {
+      name: 'reset to an empty object, then refilled',
+      code: 'state.cache = {}; state.cache = load();',
+    },
+    {
       name: 'the second write reads this through a nested path',
       code: 'class C { m() { this.cache[a] = 1; this.cache[a] = this.cache[b]; } }',
     },

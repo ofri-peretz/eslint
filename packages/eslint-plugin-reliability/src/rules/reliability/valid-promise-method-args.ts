@@ -13,7 +13,8 @@
  * `Promise.resolve` / `Promise.reject` take 0 or 1, `.then` takes 1 or 2,
  * `Promise.all` / `allSettled` / `any` / `race` and `.catch` / `.finally`
  * take exactly 1. A call with a spread argument is skipped, its count being
- * unknown.
+ * unknown. An extra trailing string on `.then` / `.catch` / `.finally` is the
+ * debug label RSVP and similar libraries accept, so it is not reported.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -89,6 +90,15 @@ export const validPromiseMethodArgs = createRule<RuleOptions, MessageIds>({
           return;
         const received = node.arguments.length;
         if (received >= spec[0] && received <= spec[1]) return;
+        const last = node.arguments[received - 1];
+        if (
+          INSTANCE.has(name) &&
+          received === spec[1] + 1 &&
+          (last.type === AST_NODE_TYPES.TemplateLiteral ||
+            (last.type === AST_NODE_TYPES.Literal &&
+              typeof last.value === 'string'))
+        )
+          return; // RSVP-style label
         context.report({
           node,
           messageId: 'invalidArgCount',

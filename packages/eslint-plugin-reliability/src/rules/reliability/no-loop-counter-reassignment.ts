@@ -10,7 +10,9 @@
  * inside the body (or stepping an outer counter from a nested loop's update)
  * makes the loop's progress hard to follow. Step-ahead writes in the body
  * (`i++`, `i += n`) stay allowed, and so does `i = …` right after a
- * `.splice()` call, which compensates for the removed element.
+ * `.splice()` call, which compensates for the removed element. Assigning a
+ * variable the body itself declared (`const end = scan(s, i); i = end;`) is a
+ * skip-ahead to a scan result and stays allowed too.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -89,6 +91,26 @@ function compensatesSplice(node: TSESTree.Node, name: string): boolean {
   );
 }
 
+/** `value` is a variable declared directly in `loop`'s body block (`const end = …`). */
+function declaredInBody(
+  scope: TSESLint.Scope.Scope | null,
+  value: TSESTree.Node,
+  loop: TSESTree.ForStatement,
+): boolean {
+  if (value.type !== AST_NODE_TYPES.Identifier) return false;
+  for (let s = scope; s; s = s.upper) {
+    const variable = s.set.get(value.name);
+    if (!variable) continue;
+    return variable.defs.some(
+      (d) =>
+        d.node.type === AST_NODE_TYPES.VariableDeclarator &&
+        d.node.parent.parent?.type === AST_NODE_TYPES.BlockStatement &&
+        d.node.parent.parent === loop.body,
+    );
+  }
+  return false;
+}
+
 const inUpdateClause = (node: TSESTree.Node): boolean => {
   const p =
     node.parent?.type === AST_NODE_TYPES.SequenceExpression
@@ -126,9 +148,18 @@ export const noLoopCounterReassignment = createRule<RuleOptions, MessageIds>({
   defaultOptions: [],
 
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    const report = (node: TSESTree.Node, name: string, at: TSESTree.Node) => {
+    const report = (
+      node: TSESTree.Node,
+      name: string,
+      at: TSESTree.Node,
+      value?: TSESTree.Node,
+    ) => {
+      const scope = value ? context.sourceCode.getScope(at) : null;
       for (const loop of enclosingLoops(at))
-        if (counterWrites(loop.update).some((c) => c.name === name))
+        if (
+          counterWrites(loop.update).some((c) => c.name === name) &&
+          !(value && declaredInBody(scope, value, loop))
+        )
           context.report({
             node,
             messageId: 'counterReassigned',
@@ -143,7 +174,7 @@ export const noLoopCounterReassignment = createRule<RuleOptions, MessageIds>({
           !inUpdateClause(node) && // ForStatement below reports those
           !compensatesSplice(node, node.left.name)
         )
-          report(node, node.left.name, node);
+          report(node, node.left.name, node, node.right);
       },
       ForStatement(node: TSESTree.ForStatement) {
         // A nested loop's update clause that steps an outer counter.
