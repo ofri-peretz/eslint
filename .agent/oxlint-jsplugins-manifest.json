@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 647,
-  "oxlintCompatible": 647,
+  "totalRules": 650,
+  "oxlintCompatible": 650,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3343,7 +3343,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 63,
+      "ruleCount": 66,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3365,6 +3365,12 @@
         },
         {
           "name": "error-handling/no-unhandled-promise",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/consistent-new-call",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3466,6 +3472,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-duplicate-type-constituent",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-empty-collection-read",
           "portability": "compatible",
           "blockers": [],
@@ -3485,6 +3497,12 @@
         },
         {
           "name": "reliability/no-finally-callback-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-future-reserved-word",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4864,6 +4882,7 @@
       "void-dom-elements-no-children"
     ],
     "reliability": [
+      "consistent-new-call",
       "error-handling/error-message",
       "error-handling/no-missing-error-context",
       "error-handling/no-silent-errors",
@@ -4885,10 +4904,12 @@
       "no-double-promise-settle",
       "no-duplicate-branch-body",
       "no-duplicate-set-entry",
+      "no-duplicate-type-constituent",
       "no-empty-collection-read",
       "no-equality-loop-exit",
       "no-extra-arguments",
       "no-finally-callback-return",
+      "no-future-reserved-word",
       "no-identical-operands",
       "no-impossible-char-comparison",
       "no-impossible-length-comparison",
@@ -4926,6 +4947,7 @@
       "prefer-await-to-then",
       "prefer-catch",
       "promise-executor-param-names",
+      "reliability/consistent-new-call",
       "reliability/no-accidental-bitwise-operator",
       "reliability/no-all-identical-branches",
       "reliability/no-always-zero-arithmetic",
@@ -4942,10 +4964,12 @@
       "reliability/no-double-promise-settle",
       "reliability/no-duplicate-branch-body",
       "reliability/no-duplicate-set-entry",
+      "reliability/no-duplicate-type-constituent",
       "reliability/no-empty-collection-read",
       "reliability/no-equality-loop-exit",
       "reliability/no-extra-arguments",
       "reliability/no-finally-callback-return",
+      "reliability/no-future-reserved-word",
       "reliability/no-identical-operands",
       "reliability/no-impossible-char-comparison",
       "reliability/no-impossible-length-comparison",

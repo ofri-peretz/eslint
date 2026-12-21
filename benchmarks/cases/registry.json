@@ -8883,6 +8883,78 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0331",
+      "added": "2026-12-21",
+      "title": "A local function called both with and without `new`",
+      "rationale": "`F()` and `new F()` on the same local function: one of the two calls is wrong, since `this` and the return value differ. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function F() {}\nF();\nnew F();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/consistent-new-call",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/consistent-new-call.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0332",
+      "added": "2026-12-21",
+      "title": "A type union that lists the same member twice",
+      "rationale": "`type T = string | number | string` carries a redundant constituent that hides a missing one. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "type T = string | number | string;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-duplicate-type-constituent",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-duplicate-type-constituent.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0333",
+      "added": "2026-12-21",
+      "title": "A strict-mode reserved word used as an identifier",
+      "rationale": "`var package = 1` parses in sloppy scripts and throws once the file becomes a module or gains `'use strict'`. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "var package = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-future-reserved-word",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-future-reserved-word.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

@@ -629,6 +629,9 @@ reliability	promise-executor-param-names	unaware
 reliability	no-nonstandard-promise-method	unaware	
 reliability	valid-promise-method-args	unaware	
 reliability	prefer-catch	unaware	
+reliability	consistent-new-call	unaware	
+reliability	no-duplicate-type-constituent	unaware	
+reliability	no-future-reserved-word	unaware	
 modernization	prefer-abort-signal-any	unaware	
 modernization	prefer-abort-signal-timeout	unaware	
 modernization	prefer-add-event-listener-options	unaware	

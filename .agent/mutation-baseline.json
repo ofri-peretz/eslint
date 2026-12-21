@@ -2271,7 +2271,29 @@
       ]
     },
     "reliability": {
-      "rules": {},
+      "rules": {
+        "reliability/consistent-new-call": {
+          "score": 92.1,
+          "killed": 35,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-duplicate-type-constituent": {
+          "score": 93.3,
+          "killed": 14,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-future-reserved-word": {
+          "score": 94.7,
+          "killed": 18,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
       "pending": [
         "error-handling/error-message",
         "error-handling/no-missing-error-context",
