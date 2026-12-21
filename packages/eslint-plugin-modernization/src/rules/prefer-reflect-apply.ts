@@ -13,7 +13,7 @@ import {
   propertyName,
 } from '@interlace/eslint-devkit';
 
-type MessageIds = 'preferReflectApply';
+type MessageIds = 'preferReflectApply' | 'useReflectApply';
 type RuleOptions = [];
 
 const DOCS =
@@ -40,6 +40,7 @@ export const preferReflectApply = createRule<RuleOptions, MessageIds>({
     interop: { runtimes: ['eslint'] },
     type: 'suggestion',
     fixable: 'code',
+    hasSuggestions: true,
     docs: {
       url: DOCS,
       description: 'Prefer `Reflect.apply()` over `Function#apply()`',
@@ -54,6 +55,8 @@ export const preferReflectApply = createRule<RuleOptions, MessageIds>({
         fix: 'Call `Reflect.apply(fn, thisArg, args)`',
         documentationLink: DOCS,
       }),
+      useReflectApply:
+        'Replace with `Reflect.apply()` (check the receiver is a function)',
     },
     schema: [],
   },
@@ -92,14 +95,22 @@ export const preferReflectApply = createRule<RuleOptions, MessageIds>({
         // fn.apply(thisArg, args)
         if (method !== 'apply' || node.arguments.length !== 2) return;
         if (isFunctionPrototypeApply(callee)) return;
+        // A suggestion, not a fix: the name alone does not prove the receiver is a
+        // function, and `{ apply(ctx, opts) {} }.apply(a, b)` would be rewritten to
+        // call `a`. The `Function.prototype.apply.call` form above is unambiguous.
         context.report({
           node,
           messageId: 'preferReflectApply',
-          fix: (fixer) =>
-            fixer.replaceText(
-              node,
-              `Reflect.apply(${sc.getText(callee.object)}, ${sc.getText(node.arguments[0]!)}, ${sc.getText(node.arguments[1]!)})`,
-            ),
+          suggest: [
+            {
+              messageId: 'useReflectApply',
+              fix: (fixer) =>
+                fixer.replaceText(
+                  node,
+                  `Reflect.apply(${sc.getText(callee.object)}, ${sc.getText(node.arguments[0]!)}, ${sc.getText(node.arguments[1]!)})`,
+                ),
+            },
+          ],
         });
       },
     };

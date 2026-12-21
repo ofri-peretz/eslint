@@ -47,32 +47,89 @@ ruleTester.run('prefer-reflect-apply', preferReflectApply, {
     {
       name: 'string-keyed apply',
       code: 'fn["apply"](null, args);',
-      output: 'Reflect.apply(fn, null, args);',
-      errors: [{ messageId: 'preferReflectApply' }],
+      output: null,
+      errors: [
+        {
+          messageId: 'preferReflectApply',
+          suggestions: [
+            {
+              messageId: 'useReflectApply',
+              output: 'Reflect.apply(fn, null, args);',
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'null this',
       code: 'fn.apply(null, args);',
-      output: 'Reflect.apply(fn, null, args);',
-      errors: [{ messageId: 'preferReflectApply' }],
+      output: null,
+      errors: [
+        {
+          messageId: 'preferReflectApply',
+          suggestions: [
+            {
+              messageId: 'useReflectApply',
+              output: 'Reflect.apply(fn, null, args);',
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'object this',
       code: 'obj.method.apply(obj, [1, 2]);',
-      output: 'Reflect.apply(obj.method, obj, [1, 2]);',
-      errors: [{ messageId: 'preferReflectApply' }],
+      output: null,
+      errors: [
+        {
+          messageId: 'preferReflectApply',
+          suggestions: [
+            {
+              messageId: 'useReflectApply',
+              output: 'Reflect.apply(obj.method, obj, [1, 2]);',
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'this',
       code: 'fn.apply(this, arguments);',
-      output: 'Reflect.apply(fn, this, arguments);',
-      errors: [{ messageId: 'preferReflectApply' }],
+      output: null,
+      errors: [
+        {
+          messageId: 'preferReflectApply',
+          suggestions: [
+            {
+              messageId: 'useReflectApply',
+              output: 'Reflect.apply(fn, this, arguments);',
+            },
+          ],
+        },
+      ],
     },
     {
       name: 'Function.prototype.apply.call',
       code: 'Function.prototype.apply.call(fn, null, args);',
       output: 'Reflect.apply(fn, null, args);',
       errors: [{ messageId: 'preferReflectApply' }],
+    },
+    {
+      name: 'object with its own apply method gets a suggestion, not a fix',
+      code: 'const o = { apply(ctx, opts) {} }; o.apply(a, b);',
+      output: null,
+      errors: [
+        {
+          messageId: 'preferReflectApply',
+          suggestions: [
+            {
+              messageId: 'useReflectApply',
+              output:
+                'const o = { apply(ctx, opts) {} }; Reflect.apply(o, a, b);',
+            },
+          ],
+        },
+      ],
     },
   ],
 });

@@ -44,7 +44,7 @@ export const preferMathTrunc = createRule<RuleOptions, MessageIds>({
         icon: MessageIcons.INFO,
         issueName: 'use Math.trunc',
         description:
-          '`Math.trunc` states the intent; it differs from the bitwise form only outside the 32-bit range',
+          '`Math.trunc` states the intent; it differs from the bitwise form outside the 32-bit range, and returns `-0` where the bitwise form returns `0` for values in (-1, 0)',
         severity: 'LOW',
         fix: 'Replace with `Math.trunc(x)`',
         documentationLink: DOCS,
