@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **732 of 822**
-rules (89%) run on both engines. The 90 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **732 of 827**
+rules (88.5%) run on both engines. The 95 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -30,7 +30,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | anthropic-security  |           3 / 3 |    100% |     105 / 105 |    100% |
 | browser-security    |         51 / 51 |    100% |   3678 / 3678 |    100% |
 | cli-floor           |           4 / 4 |    100% |     182 / 182 |    100% |
-| conventions         |         15 / 29 |   51.7% |     581 / 585 |   99.3% |
+| conventions         |         15 / 34 |   44.1% |     581 / 585 |   99.3% |
 | drizzle-security    |           4 / 4 |    100% |       86 / 86 |    100% |
 | express-security    |         28 / 30 |   93.3% |   1582 / 1582 |    100% |
 | gemini-security     |           3 / 3 |    100% |       72 / 72 |    100% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       732 / 822 |     89% | 40541 / 40635 |   99.7% |
+| **all**             |       732 / 827 |   88.5% | 40541 / 40635 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,10 +70,15 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |    73 |
+| No RuleTester cases to measure        | `unmeasured`      |    78 |
 
 | Rule                                              | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :------------------------------------------------ | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `conventions/class-name`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/consistent-date-clone`               | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/consistent-empty-array-spread`       | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/consistent-json-file-read`           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/consistent-optional-chaining`        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/custom-error-definition`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/enforced-rule-in-prose`              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/filename-case`                       | `harness`         | A RegExp option (`/^My/`) reaches oxlint's tester serialized, so `instanceof RegExp` fails; the rule works, the test translation loses the option. 1 of 37 cases fail.                                                             |

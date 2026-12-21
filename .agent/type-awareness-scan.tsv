@@ -573,6 +573,16 @@ conventions	no-useless-re-export	unaware
 conventions	prefer-export-from	unaware	
 conventions	require-module-attributes	unaware	
 conventions	require-module-specifiers	unaware	
+conventions	class-name	unaware	
+conventions	consistent-date-clone	unaware	
+conventions	consistent-empty-array-spread	unaware	
+conventions	consistent-json-file-read	unaware	
+conventions	consistent-optional-chaining	unaware	
+conventions	class-name	unaware	
+conventions	consistent-date-clone	unaware	
+conventions	consistent-empty-array-spread	unaware	
+conventions	consistent-json-file-read	unaware	
+conventions	consistent-optional-chaining	unaware	
 reliability	no-write-only-collection	unaware	
 reliability	no-empty-collection-read	unaware	
 reliability	no-mismatched-loop-counter	unaware	

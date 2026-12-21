@@ -35,6 +35,14 @@ export interface Options {
   ignoreArrayIndexes?: boolean;
 
   /**
+   * Report a numeric depth other than 1 in `array.flat(depth)` even when the
+   * number is in `ignore` or would be exempt by context — `.flat(2)` hides
+   * how deep the data is. Default: false. `.flat(Infinity)` names its intent
+   * and is never reported.
+   */
+  flatDepth?: boolean;
+
+  /**
    * Report numbers used as object property VALUES — `{ timeout: 5000 }`.
    * Default: false.
    *
@@ -231,6 +239,7 @@ export const noMagicNumbers = createRule<RuleOptions, MessageIds>({
           ignoreDefaultValues: { type: 'boolean', default: true },
           ignoreEnums: { type: 'boolean', default: true },
           ignoreBitwiseExpressions: { type: 'boolean', default: false },
+          flatDepth: { type: 'boolean', default: false },
         },
         additionalProperties: false,
       },
@@ -248,6 +257,7 @@ export const noMagicNumbers = createRule<RuleOptions, MessageIds>({
       ignoreDefaultValues: true,
       ignoreEnums: true,
       ignoreBitwiseExpressions: false,
+      flatDepth: false,
     },
   ],
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
@@ -261,6 +271,7 @@ export const noMagicNumbers = createRule<RuleOptions, MessageIds>({
     let ignoreDefaultValues: boolean;
     let ignoreEnums: boolean;
     let ignoreBitwiseExpressions: boolean;
+    let flatDepth: boolean;
     let ignoredValues: Set<number>;
     let MAX_ARRAY_INDEX: number;
 
@@ -555,6 +566,19 @@ export const noMagicNumbers = createRule<RuleOptions, MessageIds>({
       );
     }
 
+    /** The sole argument of `x.flat(n)`; a `-n` is not a depth, so only bare literals. */
+    function isFlatDepth(node: TSESTree.Literal): boolean {
+      const call = node.parent;
+      return (
+        call?.type === 'CallExpression' &&
+        !call.optional &&
+        call.arguments.length === 1 &&
+        call.arguments[0] === node &&
+        call.callee.type === 'MemberExpression' &&
+        propertyName(call.callee) === 'flat'
+      );
+    }
+
     return {
       before() {
         const [options = {}] = context.options;
@@ -569,6 +593,7 @@ export const noMagicNumbers = createRule<RuleOptions, MessageIds>({
           ignoreDefaultValues = true,
           ignoreEnums = true,
           ignoreBitwiseExpressions = false,
+          flatDepth = false,
         } = options);
 
         ignoredValues = new Set<number>([...DEFAULT_IGNORE, ...ignore]);
@@ -585,6 +610,17 @@ export const noMagicNumbers = createRule<RuleOptions, MessageIds>({
       Literal(node: TSESTree.Literal) {
         if (typeof node.value !== 'number') return;
         const value = node.value;
+
+        // `.flat(n)`: the depth is magic whatever the allow-list says.
+        if (flatDepth && isFlatDepth(node)) {
+          if (value !== 1)
+            context.report({
+              node,
+              messageId: 'noMagicNumber',
+              data: { value: String(value) },
+            });
+          return;
+        }
 
         // Skip universally ignored values
         if (isIgnoredNumber(node, value)) return;

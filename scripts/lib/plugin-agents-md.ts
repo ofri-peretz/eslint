@@ -138,7 +138,7 @@ const cap = (s: string) => (s.endsWith('.') ? s : `${s}.`);
 const stripQuery = (u?: string) => (u ? u.replace(/\?.*$/, '') : undefined);
 
 /** A preset listing more rules than this names them without descriptions. */
-const NAMES_ONLY_ABOVE = 15;
+const NAMES_ONLY_ABOVE = 11;
 
 export async function renderAgentsMd(
   f: PluginFacts,

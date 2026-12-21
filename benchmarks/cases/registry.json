@@ -8955,6 +8955,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0340",
+      "added": "2026-12-21",
+      "title": "A class whose name is not PascalCase",
+      "rationale": "`class foo {}` reads as a function or a variable at every use site, and `Foo_Bar` mixes two conventions. unicorn/filename-case style naming for classes is the norm; nothing in this repo checked it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class foo {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/class-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/class-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0341",
+      "added": "2026-12-21",
+      "title": "Cloning a Date through getTime()",
+      "rationale": "`new Date(d.getTime())` takes a detour through a number to do what `new Date(d)` does directly, and the detour loses nothing only by accident of the Date constructor. unicorn/consistent-date-clone catches it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "new Date(d.getTime());\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-date-clone",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-date-clone.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0342",
+      "added": "2026-12-21",
+      "title": "A spread whose empty branch is not an array",
+      "rationale": "`[...(x ? [1] : \"\")]` spreads a string in one branch and an array in the other; the empty case should be `[]` so both branches have the same type. unicorn/consistent-empty-array-spread catches it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [...(x ? [1] : \"\")];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-empty-array-spread",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-empty-array-spread.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0343",
+      "added": "2026-12-21",
+      "title": "JSON.parse of a file read without an encoding",
+      "rationale": "`JSON.parse(fs.readFileSync(f))` parses a Buffer, which JSON.parse coerces with toString(); naming the encoding states the intent. unicorn/prefer-json-parse-buffer catches the opposite taste; this rule is configurable both ways. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import fs from \"node:fs\";\nJSON.parse(fs.readFileSync(f));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-json-file-read",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-json-file-read.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0344",
+      "added": "2026-12-21",
+      "title": "A chain that mixes ?. and . on the same object",
+      "rationale": "`a.b && a?.c` guards `a` once and then re-guards it, so the reader cannot tell which access is the safe one. unicorn has no equivalent; sonarjs/no-unnecessary-optional-chain is the closest. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "a.b && a?.c;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-optional-chaining",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-optional-chaining.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

@@ -290,10 +290,35 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "class-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "consistent-date-clone": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "consistent-empty-array-spread": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "consistent-existence-index-check": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "consistent-json-file-read": {
+      "environment": "node",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "consistent-optional-chaining": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     },
     "custom-error-definition": {
       "environment": "universal",

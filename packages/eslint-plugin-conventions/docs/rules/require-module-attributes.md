@@ -3,7 +3,7 @@ title: require-module-attributes
 description: 'Disallow an empty import attributes clause (`with {}`).'
 tags: ['conventions']
 category: quality
-autofix: false
+autofix: true
 ---
 
 > **Keywords:** require-module-attributes, ESLint rule, oxlint
@@ -20,7 +20,7 @@ This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package
 | Aspect       | Details                                                                                                                                        |
 | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------- |
 | **Severity** | Low                                                                                                                                            |
-| **Auto-Fix** | None                                                                                                                                           |
+| **Auto-Fix** | Auto-fix                                                                                                                                       |
 | **Category** | Conventions                                                                                                                                    |
 | **Same as**  | [`unicorn/require-module-attributes`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/require-module-attributes.md) |
 
