@@ -1,13 +1,13 @@
 {
   "schema": "ilb-headline-site/v1",
-  "generatedAt": "2026-12-08T00:34:29.809Z",
+  "generatedAt": "2026-12-21T20:09:28.363Z",
   "repo": "shadcn-ui",
   "glob": "apps/**/*.{js,jsx,ts,tsx,mjs,cjs}",
   "repeat": 5,
   "versions": {
     "eslint": "v9.39.4",
     "oxlint": "1.63.0",
-    "node": "v24.22.3"
+    "node": "v24.24.0"
   },
   "fileSet": {
     "ours": 3844,
@@ -21,10 +21,10 @@
     {
       "key": "ours",
       "label": "Interlace (ESLint)",
-      "coldMs": 2388.4665449999993,
-      "warmMs": 1092.2837299999956,
-      "coldMin": 2359.101202,
-      "coldMax": 2421.554979999999,
+      "coldMs": 1851.9596609999999,
+      "warmMs": 891.1782259999964,
+      "coldMin": 1841.9138490000005,
+      "coldMax": 1890.9718659999999,
       "findings": 694,
       "files": 3844,
       "ok": true
@@ -32,10 +32,10 @@
     {
       "key": "competitor",
       "label": "Community plugins (ESLint)",
-      "coldMs": 4095.582595,
-      "warmMs": 1225.3464099999983,
-      "coldMin": 4068.851493000002,
-      "coldMax": 4157.533655000003,
+      "coldMs": 3345.180545000003,
+      "warmMs": 1006.211206,
+      "coldMin": 3332.3116499999996,
+      "coldMax": 3369.95204,
       "findings": 19,
       "files": 3844,
       "ok": true
@@ -43,10 +43,10 @@
     {
       "key": "oxlintNative",
       "label": "oxlint (native)",
-      "coldMs": 1273.7592799999984,
-      "warmMs": 1267.9097179999953,
-      "coldMin": 1266.4550149999995,
-      "coldMax": 1290.7045260000014,
+      "coldMs": 1103.1347979999991,
+      "warmMs": 1106.0737050000025,
+      "coldMin": 1096.2191729999977,
+      "coldMax": 1115.4135349999997,
       "findings": 48516,
       "files": 3850,
       "ok": true
