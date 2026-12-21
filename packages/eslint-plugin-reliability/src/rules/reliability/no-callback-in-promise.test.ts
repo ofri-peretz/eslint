@@ -29,6 +29,22 @@ ruleTester.run('no-callback-in-promise', noCallbackInPromise, {
     { name: 'cb in a finally callback', code: 'a.finally(() => cb());' },
     { name: 'cb in a method callback', code: 'run(() => cb());' },
     {
+      name: 'Express: .catch(next) forwards to the error middleware',
+      code: 'app.get("/", (req, res, next) => { load().then((d) => res.json(d)).catch(next); });',
+    },
+    {
+      name: 'Express: .catch(err => next(err))',
+      code: 'app.get("/", (req, res, next) => { load().then((d) => res.json(d)).catch((err) => next(err)); });',
+    },
+    {
+      name: 'Express: function-expression catch handler calling next(err)',
+      code: 'function mw(req, res, next) { load().catch(function (err) { next(err); }); }',
+    },
+    {
+      name: 'Express: async middleware with .catch(next)',
+      code: 'const mw = async (req, res, next) => { await prep(); run().catch(next); };',
+    },
+    {
       name: 'method named cb is not the callback',
       code: 'a.then(() => obj.cb());',
     },
@@ -109,6 +125,26 @@ ruleTester.run('no-callback-in-promise', noCallbackInPromise, {
     },
   ],
   invalid: [
+    {
+      name: 'true positive: next that is not a parameter of an enclosing function',
+      code: 'a.catch(next);',
+      errors: [{ messageId: 'callbackInPromise' }],
+    },
+    {
+      name: 'true positive: next called from catch when no enclosing function receives it',
+      code: 'a.catch((err) => next(err));',
+      errors: [{ messageId: 'callbackInPromise' }],
+    },
+    {
+      name: 'true positive: next called from a then callback inside a middleware',
+      code: 'function mw(req, res, next) { load().then((d) => next(d)); }',
+      errors: [{ messageId: 'callbackInPromise' }],
+    },
+    {
+      name: 'true positive: cb is not exempt even when it is a parameter',
+      code: 'function f(cb) { load().catch(cb); }',
+      errors: [{ messageId: 'callbackInPromise' }],
+    },
     {
       name: 'optional chain then with cb',
       code: 'a?.then(cb);',

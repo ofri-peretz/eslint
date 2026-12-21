@@ -85,6 +85,18 @@ ruleTester.run('no-double-promise-settle', noDoublePromiseSettle, {
       code: 'new Promise(async (resolve, reject) => { try { const r = await foo(); resolve(r); } catch (e) { reject(e); } });',
     },
     {
+      name: 'resolve in try, reject in catch: the settle argument reads a property before it settles',
+      code: 'new Promise((resolve, reject) => { try { resolve(obj.value); } catch (e) { reject(e); } });',
+    },
+    {
+      name: 'resolve in try, reject in catch: the settle argument awaits and reads before it settles',
+      code: 'new Promise((resolve, reject) => { (async () => { try { const r = await foo(); resolve(r.value); } catch (e) { reject(e); } })(); });',
+    },
+    {
+      name: 'resolve in try, reject in catch: the settle argument is a call',
+      code: 'new Promise((resolve, reject) => { try { resolve(compute(obj.value)); } catch (e) { reject(e); } });',
+    },
+    {
       name: 'same flag tested twice, exclusive',
       code: 'new Promise((resolve, reject) => { cb((err, v) => { if (err) reject(err); if (!err) resolve(v); }); });',
     },
@@ -264,6 +276,16 @@ ruleTester.run('no-double-promise-settle', noDoublePromiseSettle, {
     {
       name: 'finally settles after a conditional settle',
       code: 'new Promise((resolve, reject) => { try { if (a) reject(1); } finally { resolve(2); } });',
+      errors: [{ messageId: 'doubleSettle' }],
+    },
+    {
+      name: 'true positive: two resolves on the same path',
+      code: 'new Promise((resolve) => { resolve(1); resolve(2); });',
+      errors: [{ messageId: 'doubleSettle' }],
+    },
+    {
+      name: 'true positive: reject in catch after a resolve that is followed by a throwing read',
+      code: 'new Promise((resolve, reject) => { try { resolve(1); log(obj.value); } catch (e) { reject(e); } });',
       errors: [{ messageId: 'doubleSettle' }],
     },
     {

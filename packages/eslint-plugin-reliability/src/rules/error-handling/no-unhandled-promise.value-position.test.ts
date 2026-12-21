@@ -81,8 +81,9 @@ describe('no-unhandled-promise — value positions (reliability)', () => {
         errors: [{ messageId: 'unhandledPromise' as const }],
       },
       {
-        name: 'void does not count as using the value',
+        name: 'void does not count as using the value (option off)',
         code: 'async function work() { return 1; } export function f() { void work(); }',
+        options: [{ ignoreVoidExpressions: false }],
         errors: [{ messageId: 'unhandledPromise' as const }],
       },
     ],
