@@ -87,6 +87,17 @@ describe('no-missing-null-checks — a test that proves the value nullish', () =
     ],
     invalid: [
       {
+        name: 'a typeof test on a call result keys by its source text',
+        code: "export function f(g: any) { return typeof g() === 'undefined' && g().a === 0; }",
+        errors: err,
+      },
+      {
+        name: 'a string-subscript test proves the dotted read nullish',
+        code: 'export function f(x: any) { return x["prop"] != undefined || x.prop["prop2"] === 0; }',
+        errors: err,
+      },
+
+      {
         name: 'x == null && x.prop',
         code: 'export function f(x: any) { return x == null && x.prop === 0; }',
         errors: err,

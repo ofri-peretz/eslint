@@ -1279,11 +1279,14 @@ function nullishComparison(
     [right, left],
   ] as const) {
     if (isNullish(b) && !isNullish(a)) {
-      return { text: sourceCode.getText(a), nullishWhenTrue };
+      return { text: accessKey(a) ?? sourceCode.getText(a), nullishWhenTrue };
     }
     const inner = typeofOperand(a);
     if (inner && isTypeofUndefined(b)) {
-      return { text: sourceCode.getText(inner), nullishWhenTrue };
+      return {
+        text: accessKey(inner) ?? sourceCode.getText(inner),
+        nullishWhenTrue,
+      };
     }
   }
   return null;
@@ -1336,7 +1339,7 @@ function isProvenNullishHere(
   object: TSESTree.Expression,
   sourceCode: TSESLint.SourceCode,
 ): boolean {
-  const key = sourceCode.getText(object);
+  const key = accessKey(object) ?? sourceCode.getText(object);
   const rootName = key.split(/[.[]/)[0];
   const says = (test: TSESTree.Expression, nullish: boolean): boolean => {
     const c = nullishComparison(test, sourceCode);

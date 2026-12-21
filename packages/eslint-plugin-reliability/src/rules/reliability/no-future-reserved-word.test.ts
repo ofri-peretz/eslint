@@ -21,6 +21,10 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-future-reserved-word', noFutureReservedWord, {
   valid: [
     {
+      name: 'an enum member named like a reserved word is a property name',
+      code: 'declare enum ScopeType { class = "class", for = "for" }',
+    },
+    {
       name: 'ordinary names',
       code: 'var foo = 1; function bar(baz) { return baz; }',
     },

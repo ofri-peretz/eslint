@@ -78,7 +78,8 @@ export const noFutureReservedWord = createRule<RuleOptions, MessageIds>({
           for (const variable of scope.variables) {
             if (!RESERVED.has(variable.name)) continue;
             const def = variable.defs[0];
-            if (!def) continue;
+            // An enum member is a property name, not a binding.
+            if (!def || def.node.type === 'TSEnumMember') continue;
             context.report({
               node: def.name,
               messageId: 'reservedWord',
