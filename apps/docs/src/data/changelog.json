@@ -1,9 +1,69 @@
 {
-  "releaseCount": 1868,
+  "releaseCount": 1870,
   "packageCount": 68,
-  "entryCount": 3842,
+  "entryCount": 3845,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.6.0",
+      "date": "2026-12-21T10:21:28Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.6.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.1",
+      "date": "2026-12-21T10:18:43Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.6.0",
+      "date": "2026-12-21T10:17:11Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `class-name`, `consistent-date-clone`, `consistent-empty-array-spread`, `consistent-json-file-read` and `consistent-optional-chaining`; widen `no-magic-numbers` (`flatDepth`), `require-module-attributes` (autofix) and `custom-error-definition` (`passMessage`).",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.1",
+      "date": "2026-12-21T10:17:05Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-missing-null-checks` skips `specs/` directories and `*_spec.*` files; `no-transposed-assignment-operator` no longer reports a declarator whose unary operand is glued to `=` (`=-(a)`, `=-z`, `=!ready`). The spaced `let total =- 5` is still reported.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
@@ -37270,21 +37330,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-conventions",
-      "short": "eslint-plugin-conventions",
-      "version": "7.6.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "Add `class-name`, `consistent-date-clone`, `consistent-empty-array-spread`, `consistent-json-file-read` and `consistent-optional-chaining`; widen `no-magic-numbers` (`flatDepth`), `require-module-attributes` (autofix) and `custom-error-definition` (`passMessage`).",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -37520,6 +37565,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.7.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "ten maintainability rules close gaps against eslint-plugin-unicorn: `no-redundant-comparison`, `no-repeated-call-wrappers`, `no-unnecessary-array-flat-depth`, `no-unnecessary-array-flat-map`, `no-unnecessary-array-splice-count`, `no-unnecessary-await`, `no-unnecessary-boolean-comparison`, `no-unnecessary-default-arguments`, `no-unnecessary-fetch-options` and `no-unnecessary-global-this`.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
       "version": "4.0.3",
@@ -37670,21 +37730,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.13.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-missing-null-checks` skips `specs/` directories and `*_spec.*` files; `no-transposed-assignment-operator` no longer reports a declarator whose unary operand is glued to `=` (`=-(a)`, `=-z`, `=!ready`). The spaced `let total =- 5` is still reported.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -37700,21 +37745,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-conventions",
-      "short": "oxlint-plugin-conventions",
-      "version": "7.6.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.6.0`",
           "pr": null
         }
       ]
@@ -37850,6 +37880,26 @@
       ]
     },
     {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.7.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "ten maintainability rules close gaps against eslint-plugin-unicorn: `no-redundant-comparison`, `no-repeated-call-wrappers`, `no-unnecessary-array-flat-depth`, `no-unnecessary-array-flat-map`, `no-unnecessary-array-splice-count`, `no-unnecessary-await`, `no-unnecessary-boolean-comparison`, `no-unnecessary-default-arguments`, `no-unnecessary-fetch-options` and `no-unnecessary-global-this`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.7.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-modernization",
       "short": "oxlint-plugin-modernization",
       "version": "4.0.3",
@@ -37875,21 +37925,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.13.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.1`",
           "pr": null
         }
       ]
