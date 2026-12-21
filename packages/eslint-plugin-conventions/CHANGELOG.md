@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-conventions` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 7.7.1
+
+### Patch Changes
+
+- **🐛 Fix** — Fewer false positives found on 15 real repos: no-commented-code skips prose that opens with if/return/a call, no-nested-then sees later chain links and intermediate-function locals, identical-functions skips subclass constructors, no-misleading-unbraced-body skips minified code.
+
 ## 7.7.0
 
 ### Minor Changes
