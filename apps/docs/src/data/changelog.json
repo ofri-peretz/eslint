@@ -5,6 +5,36 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.5",
+      "date": "2026-12-21T22:34:25Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.5",
+      "date": "2026-12-21T22:32:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "- `no-callback-in-promise` skips test files by default (`ignoreTestFiles: false` restores the old behaviour). - `no-missing-null-checks` no longer reports the first `pop()` / `shift()` of a `split()` on a non-empty string.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-maintainability",
       "short": "oxlint-plugin-maintainability",
       "version": "4.7.3",
@@ -38085,21 +38115,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.13.5",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "- `no-callback-in-promise` skips test files by default (`ignoreTestFiles: false` restores the old behaviour). - `no-missing-null-checks` no longer reports the first `pop()` / `shift()` of a `split()` on a non-empty string.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -38275,21 +38290,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.13.5",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.5`",
           "pr": null
         }
       ]
