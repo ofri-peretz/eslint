@@ -177,6 +177,7 @@ describe('no-hardcoded-credentials', () => {
         // The escape hatch still works in the strict direction: a project that
         // wants test fixtures reported can still ask for it.
         {
+          name: 'allowInTests false still reports a password literal in a test file',
           code: 'const password = "supersecret123";',
           filename: 'integration/auth.test.js',
           options: [{ allowInTests: false }],

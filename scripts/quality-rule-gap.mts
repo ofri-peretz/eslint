@@ -170,7 +170,7 @@ const MAP: Record<string, string> = {
   'sonarjs/hardcoded-secret-signatures':
     'covered:jwt-security/no-hardcoded-secret',
   'sonarjs/review-blockchain-mnemonic':
-    'partial:secure-coding/no-hardcoded-credentials',
+    'covered:secure-coding/no-hardcoded-credentials',
   'sonarjs/code-eval':
     'covered:browser-security/no-eval node-security/detect-eval-with-expression',
   'sonarjs/sql-queries': 'covered:postgresql-security/no-unsafe-query',

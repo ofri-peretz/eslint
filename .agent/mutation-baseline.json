@@ -1210,9 +1210,9 @@
           "timeout": 9
         },
         "no-hardcoded-credentials": {
-          "score": 93.5,
-          "killed": 1211,
-          "survived": 83,
+          "score": 93.7,
+          "killed": 1322,
+          "survived": 89,
           "noCoverage": 0,
           "timeout": 2
         },
