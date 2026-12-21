@@ -645,3 +645,7 @@ modernization	prefer-reflect-apply	unaware
 modernization	new-for-builtins	unaware	
 modernization	no-new-array	unaware	
 modernization	prefer-math-trunc	unaware	
+maintainability	max-nested-calls	unaware	
+maintainability	no-intermediate-array-in-for-of	unaware	
+maintainability	no-outer-scope-in-isolated-function	unaware	
+maintainability	no-redundant-assignment	unaware	
