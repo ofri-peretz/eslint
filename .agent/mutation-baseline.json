@@ -1210,9 +1210,9 @@
           "timeout": 9
         },
         "no-hardcoded-credentials": {
-          "score": 93.5,
-          "killed": 1211,
-          "survived": 83,
+          "score": 93.7,
+          "killed": 1322,
+          "survived": 89,
           "noCoverage": 0,
           "timeout": 2
         },
@@ -1666,6 +1666,20 @@
           "survived": 47,
           "noCoverage": 0,
           "timeout": 3
+        },
+        "no-session-cookies-on-static-assets": {
+          "score": 80.1,
+          "killed": 81,
+          "survived": 20,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "session-regeneration": {
+          "score": 75.9,
+          "killed": 101,
+          "survived": 32,
+          "noCoverage": 0,
+          "timeout": 0
         }
       },
       "pending": [
@@ -1961,6 +1975,76 @@
           "score": 90,
           "killed": 63,
           "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-redundant-comparison": {
+          "score": 94,
+          "killed": 88,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 6
+        },
+        "maintainability/no-repeated-call-wrappers": {
+          "score": 96.1,
+          "killed": 101,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-array-flat-depth": {
+          "score": 93.1,
+          "killed": 27,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-array-flat-map": {
+          "score": 98,
+          "killed": 49,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-array-splice-count": {
+          "score": 96.1,
+          "killed": 74,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-await": {
+          "score": 95.2,
+          "killed": 19,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "maintainability/no-unnecessary-boolean-comparison": {
+          "score": 92.1,
+          "killed": 35,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-default-arguments": {
+          "score": 86.5,
+          "killed": 57,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "maintainability/no-unnecessary-fetch-options": {
+          "score": 94,
+          "killed": 111,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-global-this": {
+          "score": 92.4,
+          "killed": 146,
+          "survived": 12,
           "noCoverage": 0,
           "timeout": 0
         }

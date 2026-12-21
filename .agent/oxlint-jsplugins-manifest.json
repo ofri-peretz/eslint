@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 655,
-  "oxlintCompatible": 655,
+  "totalRules": 667,
+  "oxlintCompatible": 667,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -634,7 +634,7 @@
       "short": "express-security",
       "shim": "tools/oxlint-plugins/interlace-express-security.cjs",
       "subpath": "eslint-plugin-express-security/oxlint",
-      "ruleCount": 30,
+      "ruleCount": 32,
       "rules": [
         {
           "name": "no-client-controlled-authorization",
@@ -733,6 +733,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-session-cookies-on-static-assets",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-static-root-exposure",
           "portability": "compatible",
           "blockers": [],
@@ -812,6 +818,12 @@
         },
         {
           "name": "require-upload-size-limit",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "session-regeneration",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1489,7 +1501,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 32,
+      "ruleCount": 42,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1642,6 +1654,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-redundant-comparison",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-redundant-jump",
           "portability": "compatible",
           "blockers": [],
@@ -1654,6 +1672,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-repeated-call-wrappers",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-same-line-if",
           "portability": "compatible",
           "blockers": [],
@@ -1661,6 +1685,54 @@
         },
         {
           "name": "maintainability/no-same-value-returns",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-array-flat-depth",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-array-flat-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-array-splice-count",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-await",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-boolean-comparison",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-default-arguments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-fetch-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-global-this",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4360,6 +4432,7 @@
       "no-permissive-cors",
       "no-permissive-trust-proxy",
       "no-sensitive-data-in-query",
+      "no-session-cookies-on-static-assets",
       "no-static-root-exposure",
       "no-unsafe-csp-directives",
       "no-user-controlled-redirect",
@@ -4373,7 +4446,8 @@
       "require-rate-limiting",
       "require-route-authentication",
       "require-strict-transport-security",
-      "require-upload-size-limit"
+      "require-upload-size-limit",
+      "session-regeneration"
     ],
     "gemini-security": [
       "no-disabled-safety-settings",
@@ -4518,12 +4592,22 @@
       "maintainability/no-outer-scope-in-isolated-function",
       "maintainability/no-redundant-assignment",
       "maintainability/no-redundant-boolean",
+      "maintainability/no-redundant-comparison",
       "maintainability/no-redundant-jump",
       "maintainability/no-redundant-promise-wrap",
+      "maintainability/no-repeated-call-wrappers",
       "maintainability/no-same-line-if",
       "maintainability/no-same-value-returns",
       "maintainability/no-silent-errors",
       "maintainability/no-unhandled-promise",
+      "maintainability/no-unnecessary-array-flat-depth",
+      "maintainability/no-unnecessary-array-flat-map",
+      "maintainability/no-unnecessary-array-splice-count",
+      "maintainability/no-unnecessary-await",
+      "maintainability/no-unnecessary-boolean-comparison",
+      "maintainability/no-unnecessary-default-arguments",
+      "maintainability/no-unnecessary-fetch-options",
+      "maintainability/no-unnecessary-global-this",
       "maintainability/no-unreadable-iife",
       "maintainability/prefer-direct-boolean-return",
       "maintainability/prefer-merged-if",
@@ -4545,12 +4629,22 @@
       "no-outer-scope-in-isolated-function",
       "no-redundant-assignment",
       "no-redundant-boolean",
+      "no-redundant-comparison",
       "no-redundant-jump",
       "no-redundant-promise-wrap",
+      "no-repeated-call-wrappers",
       "no-same-line-if",
       "no-same-value-returns",
       "no-silent-errors",
       "no-unhandled-promise",
+      "no-unnecessary-array-flat-depth",
+      "no-unnecessary-array-flat-map",
+      "no-unnecessary-array-splice-count",
+      "no-unnecessary-await",
+      "no-unnecessary-boolean-comparison",
+      "no-unnecessary-default-arguments",
+      "no-unnecessary-fetch-options",
+      "no-unnecessary-global-this",
       "no-unreadable-iife",
       "prefer-direct-boolean-return",
       "prefer-merged-if"

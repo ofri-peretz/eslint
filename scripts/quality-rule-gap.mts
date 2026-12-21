@@ -37,6 +37,26 @@ const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
 // competitor's requiresTypeChecking flag, then `missing`.
 const MAP: Record<string, string> = {
   // ── unicorn ──
+  'unicorn/no-redundant-comparison':
+    'covered:maintainability/no-redundant-comparison',
+  'unicorn/no-repeated-call-wrappers':
+    'covered:maintainability/no-repeated-call-wrappers',
+  'unicorn/no-unnecessary-array-flat-depth':
+    'covered:maintainability/no-unnecessary-array-flat-depth',
+  'unicorn/no-unnecessary-array-flat-map':
+    'covered:maintainability/no-unnecessary-array-flat-map',
+  'unicorn/no-unnecessary-array-splice-count':
+    'covered:maintainability/no-unnecessary-array-splice-count',
+  'unicorn/no-unnecessary-await':
+    'covered:maintainability/no-unnecessary-await',
+  'unicorn/no-unnecessary-boolean-comparison':
+    'covered:maintainability/no-unnecessary-boolean-comparison',
+  'unicorn/no-unnecessary-default-arguments':
+    'covered:maintainability/no-unnecessary-default-arguments',
+  'unicorn/no-unnecessary-fetch-options':
+    'covered:maintainability/no-unnecessary-fetch-options',
+  'unicorn/no-unnecessary-global-this':
+    'covered:maintainability/no-unnecessary-global-this',
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
   'unicorn/prefer-string-trim-start-end':
     'covered:modernization/prefer-string-trim-start-end',
@@ -150,7 +170,7 @@ const MAP: Record<string, string> = {
   'sonarjs/hardcoded-secret-signatures':
     'covered:jwt-security/no-hardcoded-secret',
   'sonarjs/review-blockchain-mnemonic':
-    'partial:secure-coding/no-hardcoded-credentials',
+    'covered:secure-coding/no-hardcoded-credentials',
   'sonarjs/code-eval':
     'covered:browser-security/no-eval node-security/detect-eval-with-expression',
   'sonarjs/sql-queries': 'covered:postgresql-security/no-unsafe-query',
@@ -455,8 +475,10 @@ const MAP: Record<string, string> = {
   'sonarjs/table-header': 'framework:JSX a11y',
   'sonarjs/table-header-reference': 'framework:JSX a11y',
   'sonarjs/no-mixed-completion-style': 'framework:test runner',
-  'sonarjs/no-session-cookies-on-static-assets': 'framework:Express',
-  'sonarjs/session-regeneration': 'framework:Express',
+  'sonarjs/no-session-cookies-on-static-assets':
+    'covered:express-security/no-session-cookies-on-static-assets',
+  'sonarjs/session-regeneration':
+    'covered:express-security/session-regeneration',
   'sonarjs/constructor-for-side-effects': 'core:no-new',
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
   // ── promise ──

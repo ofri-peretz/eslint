@@ -18,7 +18,7 @@
     "bytes": 4634
   },
   "packages/eslint-plugin-express-security/AGENTS.md": {
-    "bytes": 6601
+    "bytes": 6664
   },
   "packages/eslint-plugin-gemini-security/AGENTS.md": {
     "bytes": 4264
@@ -40,7 +40,7 @@
     "bytes": 4303
   },
   "packages/eslint-plugin-maintainability/AGENTS.md": {
-    "bytes": 2568
+    "bytes": 2888
   },
   "packages/eslint-plugin-mcp-sdk-security/AGENTS.md": {
     "bytes": 4888

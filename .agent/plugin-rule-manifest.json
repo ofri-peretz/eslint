@@ -552,6 +552,11 @@
       "confidence": "review-prompt",
       "notes": "Token-based matching of sensitive parameter names on req.query reads — names are the signal, so ships as warn per I3."
     },
+    "no-session-cookies-on-static-assets": {
+      "environment": "express",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-static-root-exposure": {
       "environment": "express",
       "detection": "structural-api",
@@ -631,6 +636,12 @@
       "detection": "structural-api",
       "confidence": "enforcement",
       "notes": "Fires on multer, express-fileupload, busboy or formidable created with no per-file size cap (limits.fileSize or maxFileSize); abstains on unreadable options (CWE-770)."
+    },
+    "session-regeneration": {
+      "environment": "express",
+      "detection": "naming-heuristic",
+      "confidence": "review-prompt",
+      "notes": "Structural half is a req.session.<key> assignment in a handler with no req.session.regenerate before it; the sign-in key vocabulary (user/userId/isAuthenticated) is the name-based half, so it ships as warn per I3."
     }
   },
   "eslint-plugin-gemini-security": {
@@ -1221,6 +1232,56 @@
       "environment": "universal",
       "detection": "data-flow-lightweight",
       "confidence": "enforcement"
+    },
+    "no-redundant-comparison": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-repeated-call-wrappers": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-array-flat-depth": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-array-flat-map": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-array-splice-count": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-await": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-boolean-comparison": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-default-arguments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-fetch-options": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-global-this": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-mcp-sdk-security": {

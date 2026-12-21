@@ -18,6 +18,7 @@
     "no-permissive-cors",
     "no-permissive-trust-proxy",
     "no-sensitive-data-in-query",
+    "no-session-cookies-on-static-assets",
     "no-static-root-exposure",
     "no-unsafe-csp-directives",
     "no-user-controlled-redirect",
@@ -31,6 +32,7 @@
     "require-rate-limiting",
     "require-route-authentication",
     "require-strict-transport-security",
-    "require-upload-size-limit"
+    "require-upload-size-limit",
+    "session-regeneration"
   ]
 }

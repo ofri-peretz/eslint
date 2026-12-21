@@ -5,6 +5,23 @@ All notable changes to `oxlint-plugin-maintainability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.7.1
+
+### Patch Changes
+
+- **🧹 Refactor** — `no-unnecessary-array-flat-map` drops a null check that only produced equivalent mutants; no behaviour change.
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-maintainability@4.7.1`
+
+## 4.7.0
+
+### Minor Changes
+
+- **✨ Feature** — ten maintainability rules close gaps against eslint-plugin-unicorn: `no-redundant-comparison`, `no-repeated-call-wrappers`, `no-unnecessary-array-flat-depth`, `no-unnecessary-array-flat-map`, `no-unnecessary-array-splice-count`, `no-unnecessary-await`, `no-unnecessary-boolean-comparison`, `no-unnecessary-default-arguments`, `no-unnecessary-fetch-options` and `no-unnecessary-global-this`.
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-maintainability@4.7.0`
+
 ## 4.6.0
 
 ### Minor Changes

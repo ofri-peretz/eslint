@@ -662,3 +662,15 @@ maintainability	max-nested-calls	unaware
 maintainability	no-intermediate-array-in-for-of	unaware	
 maintainability	no-outer-scope-in-isolated-function	unaware	
 maintainability	no-redundant-assignment	unaware	
+maintainability	no-redundant-comparison	unaware	
+maintainability	no-repeated-call-wrappers	unaware	
+maintainability	no-unnecessary-array-flat-depth	unaware	
+maintainability	no-unnecessary-array-flat-map	unaware	
+maintainability	no-unnecessary-array-splice-count	unaware	
+maintainability	no-unnecessary-await	unaware	
+maintainability	no-unnecessary-boolean-comparison	unaware	
+maintainability	no-unnecessary-default-arguments	unaware	
+maintainability	no-unnecessary-fetch-options	unaware	
+maintainability	no-unnecessary-global-this	unaware	
+express-security	no-session-cookies-on-static-assets	unaware	
+express-security	session-regeneration	unaware	

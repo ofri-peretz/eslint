@@ -29,16 +29,16 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 23    | 1      | 22       |
+| `recommended` | 33    | 1      | 32       |
 
 ### `recommended`
 
-23 rules:
+33 rules:
 
 README.md describes each rule.
 
 - error: `no-outer-scope-in-isolated-function`
-- warn: `cognitive-complexity`, `identical-functions`, `max-parameters`, `no-redundant-promise-wrap`, `prefer-merged-if`, `prefer-direct-boolean-return`, `no-redundant-jump`, `max-nested-calls`, `no-intermediate-array-in-for-of`, `no-redundant-assignment`, `no-negated-comparison`, `no-same-line-if`, `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals`, `no-redundant-boolean`, `no-misleading-unbraced-body`, `no-same-value-returns`
+- warn: `cognitive-complexity`, `identical-functions`, `max-parameters`, `no-redundant-promise-wrap`, `prefer-merged-if`, `prefer-direct-boolean-return`, `no-redundant-jump`, `max-nested-calls`, `no-intermediate-array-in-for-of`, `no-redundant-assignment`, `no-negated-comparison`, `no-same-line-if`, `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals`, `no-redundant-boolean`, `no-misleading-unbraced-body`, `no-same-value-returns`, `no-redundant-comparison`, `no-repeated-call-wrappers`, `no-unnecessary-array-flat-depth`, `no-unnecessary-array-flat-map`, `no-unnecessary-array-splice-count`, `no-unnecessary-await`, `no-unnecessary-boolean-comparison`, `no-unnecessary-default-arguments`, `no-unnecessary-fetch-options`, `no-unnecessary-global-this`
 
 ### Rules in no preset
 
