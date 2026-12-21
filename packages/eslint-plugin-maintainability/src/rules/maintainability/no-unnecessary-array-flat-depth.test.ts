@@ -32,7 +32,6 @@ ruleTester.run('no-unnecessary-array-flat-depth', noUnnecessaryArrayFlatDepth, {
     { name: 'flat with two arguments', code: 'a.flat(1, 2);' },
     { name: 'flat with a spread argument', code: 'a.flat(...args);' },
     { name: 'a different method with 1', code: 'a.map(1);' },
-    { name: 'a computed flat member', code: "a['flat'](1);" },
     { name: 'a computed property name', code: 'a[flat](1);' },
     { name: 'an optional member call', code: 'a?.flat(1);' },
     { name: 'an optional call', code: 'a.flat?.(1);' },
@@ -40,6 +39,11 @@ ruleTester.run('no-unnecessary-array-flat-depth', noUnnecessaryArrayFlatDepth, {
     { name: 'a plain function call', code: 'flat(1);' },
   ],
   invalid: [
+    {
+      name: 'flat reached through a string subscript',
+      code: "a['flat'](1);",
+      errors: [{ messageId: 'unnecessaryFlatDepth' }],
+    },
     {
       name: 'flat with depth 1',
       code: 'a.flat(1);',

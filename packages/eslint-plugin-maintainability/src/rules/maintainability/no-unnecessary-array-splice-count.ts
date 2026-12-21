@@ -14,11 +14,19 @@ import {
   AST_NODE_TYPES,
   createRule,
   formatLLMMessage,
+  propertyName,
   MessageIcons,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'unnecessaryCount';
 type RuleOptions = [];
+
+/** Receiver texts compare equal across `a.b` and `a['b']` spellings. */
+const same = (x: string, y: string): boolean => {
+  const norm = (t: string) =>
+    t.replace(/\[(['"])([A-Za-z_$][\w$]*)\1\]/g, '.$2');
+  return norm(x) === norm(y);
+};
 
 /** The description of a count that means "to the end", or `undefined`. */
 function toEndDescription(
@@ -32,9 +40,7 @@ function toEndDescription(
     count.type === AST_NODE_TYPES.MemberExpression &&
     count.object.type === AST_NODE_TYPES.Identifier &&
     count.object.name === 'Number' &&
-    !count.computed &&
-    count.property.type === AST_NODE_TYPES.Identifier &&
-    count.property.name === 'POSITIVE_INFINITY'
+    propertyName(count) === 'POSITIVE_INFINITY'
   )
     return 'Number.POSITIVE_INFINITY';
   // `arr.length` or `arr?.length`, read from the same array the method runs on.
@@ -42,10 +48,8 @@ function toEndDescription(
   const member = chained ? count.expression : count;
   if (
     member.type === AST_NODE_TYPES.MemberExpression &&
-    !member.computed &&
-    member.property.type === AST_NODE_TYPES.Identifier &&
-    member.property.name === 'length' &&
-    text(member.object) === text(receiver)
+    propertyName(member) === 'length' &&
+    same(text(member.object), text(receiver))
   )
     return `${text(receiver)}${chained ? '?.' : '.'}length`;
   return undefined;
@@ -88,12 +92,10 @@ export const noUnnecessaryArraySpliceCount = createRule<
           node.optional ||
           node.arguments.length !== 2 ||
           callee.type !== AST_NODE_TYPES.MemberExpression ||
-          callee.optional ||
-          callee.computed ||
-          callee.property.type !== AST_NODE_TYPES.Identifier
+          callee.optional
         )
           return;
-        const method = callee.property.name;
+        const method = propertyName(callee);
         if (method !== 'splice' && method !== 'toSpliced') return;
         const [, count] = node.arguments;
         const { sourceCode } = context;

@@ -13,6 +13,7 @@ import {
   AST_NODE_TYPES,
   createRule,
   formatLLMMessage,
+  propertyName,
   MessageIcons,
 } from '@interlace/eslint-devkit';
 
@@ -25,12 +26,10 @@ function methodName(node: TSESTree.CallExpression): string | undefined {
   if (
     node.optional ||
     callee.type !== AST_NODE_TYPES.MemberExpression ||
-    callee.computed ||
-    callee.optional ||
-    callee.property.type !== AST_NODE_TYPES.Identifier
+    callee.optional
   )
     return undefined;
-  return callee.property.name;
+  return propertyName(callee) ?? undefined;
 }
 
 export const noUnnecessaryArrayFlatDepth = createRule<RuleOptions, MessageIds>({

@@ -17,6 +17,7 @@ import {
   AST_NODE_TYPES,
   createRule,
   formatLLMMessage,
+  objectKeyName,
   MessageIcons,
 } from '@interlace/eslint-devkit';
 
@@ -68,12 +69,7 @@ function isLiteralUrl(node: TSESTree.CallExpressionArgument): boolean {
 }
 
 function keyName(property: TSESTree.Property): string | undefined {
-  if (property.computed) return undefined;
-  if (property.key.type === AST_NODE_TYPES.Identifier) return property.key.name;
-  return property.key.type === AST_NODE_TYPES.Literal &&
-    typeof property.key.value === 'string'
-    ? property.key.value
-    : undefined;
+  return objectKeyName(property) ?? undefined;
 }
 
 function isDefault(name: string, value: TSESTree.Expression): boolean {

@@ -14,6 +14,7 @@ import {
   AST_NODE_TYPES,
   createRule,
   formatLLMMessage,
+  propertyName,
   MessageIcons,
 } from '@interlace/eslint-devkit';
 
@@ -23,17 +24,16 @@ type RuleOptions = [];
 /** The method name and member node of a plain `receiver.name(…)` call. */
 function methodOf(
   node: TSESTree.CallExpression,
-): { name: string; property: TSESTree.Identifier } | undefined {
+): { name: string; property: TSESTree.Node } | undefined {
   const { callee } = node;
   if (
     node.optional ||
     callee.type !== AST_NODE_TYPES.MemberExpression ||
-    callee.computed ||
-    callee.optional ||
-    callee.property.type !== AST_NODE_TYPES.Identifier
+    callee.optional
   )
     return undefined;
-  return { name: callee.property.name, property: callee.property };
+  const name = propertyName(callee);
+  return name === null ? undefined : { name, property: callee.property };
 }
 
 export const noUnnecessaryArrayFlatMap = createRule<RuleOptions, MessageIds>({

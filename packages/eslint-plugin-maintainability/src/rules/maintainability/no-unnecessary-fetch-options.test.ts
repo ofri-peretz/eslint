@@ -70,8 +70,8 @@ ruleTester.run('no-unnecessary-fetch-options', noUnnecessaryFetchOptions, {
       code: "fetch('/a', { method: 'GET', method: 'GET' });",
     },
     {
-      name: 'a computed key is not checked',
-      code: "fetch('/a', { ['method']: 'GET' });",
+      name: 'a dynamic computed key is not checked',
+      code: "fetch('/a', { [key]: 'GET' });",
     },
     {
       name: 'a numeric key is not checked',
@@ -154,6 +154,11 @@ ruleTester.run('no-unnecessary-fetch-options', noUnnecessaryFetchOptions, {
     },
   ],
   invalid: [
+    {
+      name: 'a default option written with a string-literal computed key',
+      code: "fetch('/a', { ['method']: 'GET', headers: h });",
+      errors: [{ messageId: 'defaultOption' }],
+    },
     {
       name: 'empty options',
       code: "fetch('/a', {});",

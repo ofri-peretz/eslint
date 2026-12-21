@@ -24,6 +24,7 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('no-unnecessary-array-flat-map', noUnnecessaryArrayFlatMap, {
   valid: [
+    { name: 'a dynamic subscript call', code: 'a[method]((x) => [x]);' },
     { name: 'a map call', code: 'a.map((x) => [x]);' },
     {
       name: 'a flatMap with a block body',
@@ -65,7 +66,6 @@ ruleTester.run('no-unnecessary-array-flat-map', noUnnecessaryArrayFlatMap, {
       name: 'a flatMap on an optional member',
       code: 'a?.flatMap((x) => [x]);',
     },
-    { name: 'a computed flatMap member', code: "a['flatMap']((x) => [x]);" },
     {
       name: 'a flatMap that is an optional call',
       code: 'a.flatMap?.((x) => [x]);',
@@ -77,6 +77,11 @@ ruleTester.run('no-unnecessary-array-flat-map', noUnnecessaryArrayFlatMap, {
     { name: 'a plain function named flatMap', code: 'flatMap((x) => [x]);' },
   ],
   invalid: [
+    {
+      name: 'flatMap reached through a string subscript',
+      code: "a['flatMap']((x) => [x]);",
+      errors: [{ messageId: 'unnecessaryFlatMap' }],
+    },
     {
       name: 'a callback that returns a one-item array',
       code: 'a.flatMap((x) => [x]);',

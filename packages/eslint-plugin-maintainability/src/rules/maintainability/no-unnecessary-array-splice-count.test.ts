@@ -35,7 +35,6 @@ ruleTester.run(
       },
       { name: 'length of another array', code: 'a.splice(1, b.length);' },
       { name: 'length of a different property', code: 'a.splice(1, a.size);' },
-      { name: 'a computed length', code: "a.splice(1, a['length']);" },
       {
         name: 'a length of a non-identifier object',
         code: 'a.splice(1, b.a.length);',
@@ -45,10 +44,6 @@ ruleTester.run(
         code: 'a.splice(1, Number.NEGATIVE_INFINITY);',
       },
       {
-        name: 'a computed Number property',
-        code: "a.splice(1, Number['POSITIVE_INFINITY']);",
-      },
-      {
         name: 'a POSITIVE_INFINITY on another object',
         code: 'a.splice(1, Math.POSITIVE_INFINITY);',
       },
@@ -56,7 +51,6 @@ ruleTester.run(
       { name: 'a plain identifier count', code: 'a.splice(1, n);' },
       { name: 'an optional splice call', code: 'a?.splice(1, Infinity);' },
       { name: 'an optional method call', code: 'a.splice?.(1, Infinity);' },
-      { name: 'a computed splice member', code: "a['splice'](1, Infinity);" },
       { name: 'a different method', code: 'a.slice(1, Infinity);' },
       {
         name: 'a private member named splice',
@@ -66,6 +60,52 @@ ruleTester.run(
       { name: 'toSpliced with one argument', code: 'a.toSpliced(1);' },
     ],
     invalid: [
+      {
+        name: 'a receiver spelled with a dot and with a subscript',
+        code: "this['items'].splice(0, this.items.length);",
+        errors: [
+          {
+            messageId: 'unnecessaryCount',
+            data: {
+              description: "this['items'].length",
+              argumentName: 'deleteCount',
+            },
+          },
+        ],
+      },
+      {
+        name: 'a length read through a string subscript',
+        code: "a.splice(1, a['length']);",
+        errors: [
+          {
+            messageId: 'unnecessaryCount',
+            data: { description: 'a.length', argumentName: 'deleteCount' },
+          },
+        ],
+      },
+      {
+        name: 'POSITIVE_INFINITY read through a string subscript',
+        code: "a.splice(1, Number['POSITIVE_INFINITY']);",
+        errors: [
+          {
+            messageId: 'unnecessaryCount',
+            data: {
+              description: 'Number.POSITIVE_INFINITY',
+              argumentName: 'deleteCount',
+            },
+          },
+        ],
+      },
+      {
+        name: 'splice reached through a string subscript',
+        code: "a['splice'](1, Infinity);",
+        errors: [
+          {
+            messageId: 'unnecessaryCount',
+            data: { description: 'Infinity', argumentName: 'deleteCount' },
+          },
+        ],
+      },
       {
         name: 'splice with Infinity',
         code: 'a.splice(1, Infinity);',
