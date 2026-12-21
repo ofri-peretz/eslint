@@ -9,6 +9,7 @@ const express = require('express');
 const session = require('express-session');
 
 const app = express();
+app.disable('x-powered-by');
 app.use(express.static('public'));
 app.use(
   session({
