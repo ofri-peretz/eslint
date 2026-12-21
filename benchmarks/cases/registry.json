@@ -8790,6 +8790,102 @@
     },
     {
       "id": "ILB-0327",
+      "added": "2026-12-20",
+      "title": "calls nested four deep",
+      "rationale": "`a(b(c(d())))` forces the reader to unwind four calls inside out; unicorn/max-nested-calls flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const v = a(b(c(d())));\ndeclare function a(x: unknown): unknown;\ndeclare function b(x: unknown): unknown;\ndeclare function c(x: unknown): unknown;\ndeclare function d(): unknown;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-nested-calls",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-nested-calls.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0328",
+      "added": "2026-12-20",
+      "title": "for-of over a mapped array",
+      "rationale": "`for (const x of xs.map(f))` allocates an array only to walk it once; unicorn/no-duplicate-loops style fusion is the fix. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function run(xs: number[], f: (n: number) => number, g: (n: number) => void) {\n  for (const x of xs.map(f)) g(x);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-intermediate-array-in-for-of",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-intermediate-array-in-for-of.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0329",
+      "added": "2026-12-20",
+      "title": "assigning the value a variable already holds",
+      "rationale": "`let a = 1; a = 1;` writes a value that is already there; sonarjs/no-redundant-assignments flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f() {\n  let a = 1;\n  a = 1;\n  return a;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0330",
+      "added": "2026-12-20",
+      "title": "isolated function reading an outer variable",
+      "rationale": "A function marked `@isolated` is serialised and runs elsewhere, so an outer variable is undefined there; unicorn/isolated-functions flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const x = 1;\n/** @isolated */\nexport function f() {\n  return x;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-outer-scope-in-isolated-function",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-outer-scope-in-isolated-function.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0331",
       "added": "2026-12-21",
       "title": "A local function called both with and without `new`",
       "rationale": "`F()` and `new F()` on the same local function: one of the two calls is wrong, since `this` and the return value differ. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -8813,7 +8909,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0328",
+      "id": "ILB-0332",
       "added": "2026-12-21",
       "title": "A type union that lists the same member twice",
       "rationale": "`type T = string | number | string` carries a redundant constituent that hides a missing one. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -8837,7 +8933,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0329",
+      "id": "ILB-0333",
       "added": "2026-12-21",
       "title": "A strict-mode reserved word used as an identifier",
       "rationale": "`var package = 1` parses in sloppy scripts and throws once the file becomes a module or gains `'use strict'`. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

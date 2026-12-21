@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 646,
-  "oxlintCompatible": 646,
+  "totalRules": 650,
+  "oxlintCompatible": 650,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1459,7 +1459,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 28,
+      "ruleCount": 32,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1510,6 +1510,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/max-nested-calls",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/max-parameters",
           "portability": "compatible",
           "blockers": [],
@@ -1529,6 +1535,12 @@
         },
         {
           "name": "maintainability/no-duplicate-string",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-intermediate-array-in-for-of",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1577,6 +1589,18 @@
         },
         {
           "name": "maintainability/no-nested-ternary",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-outer-scope-in-isolated-function",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-assignment",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

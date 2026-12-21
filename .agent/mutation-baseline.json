@@ -1899,7 +1899,36 @@
       ]
     },
     "maintainability": {
-      "rules": {},
+      "rules": {
+        "maintainability/max-nested-calls": {
+          "score": 100,
+          "killed": 27,
+          "survived": 0,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-intermediate-array-in-for-of": {
+          "score": 88.8,
+          "killed": 56,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-outer-scope-in-isolated-function": {
+          "score": 94.3,
+          "killed": 49,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "maintainability/no-redundant-assignment": {
+          "score": 90,
+          "killed": 63,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
       "pending": [
         "error-handling/error-message",
         "error-handling/no-missing-error-context",
