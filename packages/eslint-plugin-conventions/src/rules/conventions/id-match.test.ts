@@ -15,6 +15,11 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('id-match', idMatch, {
   valid: [
+    {
+      name: 'accepts: computed keys with no static name, whatever the format',
+      code: 'const xo = { [foo]: 1 }; xo[bar] = 2;',
+      options: [{ format: '^x', properties: true }],
+    },
     { name: 'accepts: const fooBar = 1', code: 'const fooBar = 1' },
     { name: 'accepts: function f($a) {}', code: 'function f($a) {}' },
     { name: 'accepts: import { a } from "m"', code: 'import { a } from "m"' },

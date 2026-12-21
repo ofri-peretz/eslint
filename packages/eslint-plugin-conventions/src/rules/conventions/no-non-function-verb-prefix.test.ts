@@ -18,6 +18,10 @@ const N = (n: number) =>
 ruleTester.run('no-non-function-verb-prefix', noNonFunctionVerbPrefix, {
   valid: [
     {
+      name: 'accepts: a verb not followed by a word boundary (getawayX)',
+      code: 'const getawayX = 1',
+    },
+    {
       name: 'accepts: const getUser = () => 1',
       code: 'const getUser = () => 1',
     },

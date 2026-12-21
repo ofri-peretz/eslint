@@ -15,6 +15,25 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('function-name', functionName, {
   valid: [
+    {
+      name: 'accepts: a computed key with no static name, whatever the format',
+      code: '({ [foo]() {} })',
+      options: [{ format: '^x' }],
+    },
+    {
+      name: 'accepts: an anonymous default export, whatever the format',
+      code: 'export default function () {}',
+      options: [{ format: '^x' }],
+    },
+    {
+      name: 'accepts: a constructor, whatever the format',
+      code: 'class A { constructor() {} }',
+      options: [{ format: '^x' }],
+    },
+    {
+      name: 'accepts: let a; and a class field with no value',
+      code: 'let a; class B { c; }',
+    },
     { name: 'accepts: function fooBar() {}', code: 'function fooBar() {}' },
     { name: 'accepts: function _x() {}', code: 'function _x() {}' },
     {

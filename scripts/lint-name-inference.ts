@@ -344,12 +344,6 @@ const REGISTERED: RegistryEntry[] = [
       'The regex tests the VALUE of an encoding string literal (`utf8`, `utf-8`, `UTF8`) passed to `readFile`, not an identifier name; the encoding spelling is the specification.',
   },
   {
-    file: 'eslint-plugin-conventions/src/rules/conventions/no-non-function-verb-prefix.ts',
-    direction: 'report',
-    reason:
-      'The rule IS a naming convention: a non-function property named like a verb (`getX`, `setX`) is the finding, and the verb list plus a capital-letter boundary (`getter` stays out) is the specification, not a guess about a type.',
-  },
-  {
     file: 'eslint-plugin-conventions/src/rules/conventions/custom-error-definition.ts',
     direction: 'report',
     reason:
