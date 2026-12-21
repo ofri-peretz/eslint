@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1892,
+  "releaseCount": 1894,
   "packageCount": 68,
-  "entryCount": 3868,
+  "entryCount": 3870,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.7.3",
+      "date": "2026-12-21T22:11:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.7.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.7.3",
+      "date": "2026-12-21T22:09:41Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-duplicate-string` no longer reports in test and example files, where repeated titles, fixtures and assertion messages are intended. Set `ignoreTestFiles: false` to report there too.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-maintainability",
       "short": "oxlint-plugin-maintainability",
@@ -37905,21 +37935,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-maintainability",
-      "short": "eslint-plugin-maintainability",
-      "version": "4.7.3",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "`no-duplicate-string` no longer reports in test and example files, where repeated titles, fixtures and assertion messages are intended. Set `ignoreTestFiles: false` to report there too.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
       "version": "4.0.3",
@@ -38065,6 +38080,21 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.5",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "- `no-callback-in-promise` skips test files by default (`ignoreTestFiles: false` restores the old behaviour). - `no-missing-null-checks` no longer reports the first `pop()` / `shift()` of a `split()` on a non-empty string.",
           "pr": null
         }
       ]
@@ -38220,21 +38250,6 @@
       ]
     },
     {
-      "package": "oxlint-plugin-maintainability",
-      "short": "oxlint-plugin-maintainability",
-      "version": "4.7.3",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.7.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "oxlint-plugin-modernization",
       "short": "oxlint-plugin-modernization",
       "version": "4.0.3",
@@ -38260,6 +38275,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.5",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.5`",
           "pr": null
         }
       ]
