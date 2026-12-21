@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-mcp-sdk-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.4.2
+
+### Patch Changes
+
+- **🐛 Fix** — `no-ssrf-in-tool` no longer reports a request helper like ``fetch(`${API}${path}`)`` when every caller passes a path that starts with fixed text, such as `` `/leads/${id}` ``. A caller that passes a raw tool argument there is still reported, because `.evil.com` or `@evil.com` would change the host.
+
 ## 2.4.1
 
 ### Patch Changes

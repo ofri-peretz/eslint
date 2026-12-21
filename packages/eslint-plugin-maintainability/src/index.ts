@@ -168,7 +168,7 @@ export const plugin = {
     // `@interlace` scope; a scoped name here drifts from how consumers install
     // and reference the plugin. Locked in index.test.ts.
     name: 'eslint-plugin-maintainability',
-    version: '4.7.1',
+    version: '4.7.2',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
