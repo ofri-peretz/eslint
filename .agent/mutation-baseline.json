@@ -1752,9 +1752,9 @@
           "timeout": 0
         },
         "conventions/bool-param-default": {
-          "score": 88.2,
-          "killed": 15,
-          "survived": 2,
+          "score": 90.9,
+          "killed": 40,
+          "survived": 4,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -1822,23 +1822,23 @@
           "timeout": 0
         },
         "conventions/function-name": {
-          "score": 92.5,
+          "score": 98,
           "killed": 50,
-          "survived": 4,
+          "survived": 1,
           "noCoverage": 0,
           "timeout": 0
         },
         "conventions/id-match": {
-          "score": 94.8,
-          "killed": 55,
-          "survived": 3,
+          "score": 95.9,
+          "killed": 47,
+          "survived": 2,
           "noCoverage": 0,
           "timeout": 0
         },
         "conventions/no-non-function-verb-prefix": {
-          "score": 96,
-          "killed": 73,
-          "survived": 3,
+          "score": 98.5,
+          "killed": 70,
+          "survived": 1,
           "noCoverage": 0,
           "timeout": 0
         },
