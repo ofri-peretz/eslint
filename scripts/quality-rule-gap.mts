@@ -71,7 +71,15 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-math-trunc': 'covered:modernization/prefer-math-trunc',
   'unicorn/no-barrel-files': 'covered:import-next/no-barrel-file',
   'unicorn/prefer-module': 'partial:import-next/no-commonjs',
-  'unicorn/no-magic-array-flat-depth': 'partial:conventions/no-magic-numbers',
+  'unicorn/no-magic-array-flat-depth': 'covered:conventions/no-magic-numbers',
+  'unicorn/consistent-date-clone': 'covered:conventions/consistent-date-clone',
+  'unicorn/consistent-empty-array-spread':
+    'covered:conventions/consistent-empty-array-spread',
+  'unicorn/consistent-json-file-read':
+    'covered:conventions/consistent-json-file-read',
+  'unicorn/consistent-optional-chaining':
+    'covered:conventions/consistent-optional-chaining',
+
   'unicorn/no-document-cookie': 'covered:browser-security/no-document-cookie',
   'unicorn/no-javascript-url': 'covered:browser-security/no-javascript-url',
   'unicorn/no-unsafe-dom-html': 'covered:browser-security/no-innerhtml',
@@ -297,7 +305,7 @@ const MAP: Record<string, string> = {
   'unicorn/require-module-specifiers':
     'covered:conventions/require-module-specifiers',
   'unicorn/require-module-attributes':
-    'partial:conventions/require-module-attributes',
+    'covered:conventions/require-module-attributes',
   'unicorn/prefer-export-from': 'partial:conventions/prefer-export-from',
   'unicorn/custom-error-definition':
     'partial:conventions/custom-error-definition',
@@ -317,7 +325,7 @@ const MAP: Record<string, string> = {
   'sonarjs/max-lines': 'core:max-lines',
   'sonarjs/max-lines-per-function': 'core:max-lines-per-function',
   'sonarjs/function-name': 'core:id-match',
-  'sonarjs/class-name': 'core:id-match',
+  'sonarjs/class-name': 'covered:conventions/class-name',
   'sonarjs/variable-name': 'core:id-match',
   'sonarjs/no-unused-vars': 'core:no-unused-vars',
   'sonarjs/no-unused-function-argument': 'core:no-unused-vars args',

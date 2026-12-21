@@ -15,6 +15,10 @@ const ruleTester = new RuleTester({
 ruleTester.run('custom-error-definition', customErrorDefinition, {
   valid: [
     {
+      name: 'message passed to super()',
+      code: "class FooError extends Error { name = 'FooError'; constructor(message) { super(message); } }",
+    },
+    {
       name: 'super() inside a branch',
       code: "class BarError extends Error { name = 'BarError'; constructor(t) { if (t) super('a'); else super('b'); } }",
     },
@@ -56,6 +60,11 @@ ruleTester.run('custom-error-definition', customErrorDefinition, {
     },
   ],
   invalid: [
+    {
+      name: 'super() without the message',
+      code: "class FooError extends Error { name = 'FooError'; constructor(message) { super(); } }",
+      errors: [{ messageId: 'passMessage' }],
+    },
     {
       name: 'super() only inside a nested function',
       code: "class BarError extends Error { name = 'BarError'; constructor() { function f() { super(); } } }",

@@ -1,0 +1,55 @@
+---
+title: consistent-empty-array-spread
+description: "Require the empty fallback of an array spread to match the other branch (`[]` for arrays, `\"\"` for strings)."
+tags: ['conventions']
+category: quality
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                                                                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| **Severity** | Low                                                                                                                                                    |
+| **Auto-Fix** | Auto-fix                                                                                                                                               |
+| **Category** | Conventions                                                                                                                                            |
+| **Same as**  | [`unicorn/consistent-empty-array-spread`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-empty-array-spread.md) |
+
+## Examples
+
+### ❌ Incorrect
+
+```js
+const all = [...(cond ? [1] : '')];
+```
+
+### ✅ Correct
+
+```js
+const all = [...(cond ? [1] : [])];
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Branches whose type is not visible from the syntax (identifiers, calls).
+- Logical fallbacks such as `[...(a || "")]`.
+
+## When Not To Use It
+
+Turn it off if [`unicorn/consistent-empty-array-spread`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-empty-array-spread.md) already runs on the same files.

@@ -1,6 +1,6 @@
 ---
 title: no-magic-numbers
-description: "Disallow magic numbers (numeric literals without a named constant)"
+description: 'Disallow magic numbers (numeric literals without a named constant)'
 tags: ['quality', 'conventions']
 category: quality
 autofix: suggestions
@@ -27,18 +27,18 @@ object key (`{ 404: 'Not found' }`) is not reported either.
 
 Each further exemption has an option:
 
-| Option                     | Default | Exempts                                                     |
-| -------------------------- | ------- | ----------------------------------------------------------- |
-| `ignore`                   | `[]`    | These numbers; `-42` is matched as written (`ignore: [-42]`) |
-| `ignoreArrayIndexes`       | `true`  | An integer index: `items[42]`                               |
+| Option                     | Default | Exempts                                                       |
+| -------------------------- | ------- | ------------------------------------------------------------- |
+| `ignore`                   | `[]`    | These numbers; `-42` is matched as written (`ignore: [-42]`)  |
+| `ignoreArrayIndexes`       | `true`  | An integer index: `items[42]`                                 |
 | `detectObjects`            | `false` | When `true`, object values (`{ timeout: 5000 }`) are reported |
-| `ignoreLoopBounds`         | `true`  | A `for` loop's init, test and update: `i < 42`              |
-| `ignoreLengthComparisons`  | `true`  | An equality with a `.length`: `xs.length === 42`            |
-| `ignoreDefaultValues`      | `true`  | A default value: `(x = 42) => x`                            |
-| `ignoreEnums`              | `true`  | An enum member's value: `enum E { A = 42 }`                 |
-| `ignoreBitwiseExpressions` | `false` | When `true`, an operand of `&`, `\|`, `^`, `<<`, `>>`, `>>>` |
-| `ignoreNumericArrays`      | `true`  | A data array of two or more numbers: `[42, 43]`             |
-| `namedConstArithmetic`     | `true`  | Arithmetic of literals that initialises a named variable    |
+| `ignoreLoopBounds`         | `true`  | A `for` loop's init, test and update: `i < 42`                |
+| `ignoreLengthComparisons`  | `true`  | An equality with a `.length`: `xs.length === 42`              |
+| `ignoreDefaultValues`      | `true`  | A default value: `(x = 42) => x`                              |
+| `ignoreEnums`              | `true`  | An enum member's value: `enum E { A = 42 }`                   |
+| `ignoreBitwiseExpressions` | `false` | When `true`, an operand of `&`, `\|`, `^`, `<<`, `>>`, `>>>`  |
+| `ignoreNumericArrays`      | `true`  | A data array of two or more numbers: `[42, 43]`               |
+| `namedConstArithmetic`     | `true`  | Arithmetic of literals that initialises a named variable      |
 
 ## Examples
 
@@ -58,7 +58,7 @@ const MAX_RETRIES = 3;
 setTimeout(poll, TIMEOUT_MS);
 if (attempts > MAX_RETRIES) giveUp();
 
-const first = items[0];   // structural allowlist: 0, 1, -1, 2
+const first = items[0]; // structural allowlist: 0, 1, -1, 2
 ```
 
 ## Configuration Examples
@@ -85,6 +85,14 @@ const first = items[0];   // structural allowlist: 0, 1, -1, 2
     ],
   },
 }
+```
+
+### Array flat depth
+
+`flatDepth: true` also reports a depth other than `1` in `.flat(n)`, even when `n` is in `ignore` (same as `unicorn/no-magic-array-flat-depth`):
+
+```js
+{ rules: { 'conventions/no-magic-numbers': ['warn', { flatDepth: true }] } }
 ```
 
 ## When Not To Use It

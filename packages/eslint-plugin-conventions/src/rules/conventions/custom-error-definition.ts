@@ -7,7 +7,8 @@ import {
   staticString,
 } from '@interlace/eslint-devkit';
 
-type MessageIds = 'className' | 'missingSuper' | 'missingName' | 'wrongName';
+type MessageIds =
+  'className' | 'missingSuper' | 'missingName' | 'wrongName' | 'passMessage';
 type RuleOptions = [];
 
 const DOCS =
@@ -50,6 +51,11 @@ export const customErrorDefinition = createRule<RuleOptions, MessageIds>({
         'Missing super()',
         'This Error subclass constructor never calls `super()`',
         'Call `super(message)` first',
+      ),
+      passMessage: msg(
+        'Message not passed to super()',
+        'The constructor takes a parameter but `super()` is called without the message',
+        'Call `super(message)` with the first parameter',
       ),
       missingName: msg(
         'Missing name',
@@ -95,25 +101,37 @@ export const customErrorDefinition = createRule<RuleOptions, MessageIds>({
       if (constructor) {
         const keys = context.sourceCode.visitorKeys;
         // a `super()` call anywhere in the body, not inside a nested function or class
-        const hasSuper = (n: TSESTree.Node): boolean => {
+        const findSuper = (
+          n: TSESTree.Node,
+        ): TSESTree.CallExpression | null => {
           if (
             n.type === AST_NODE_TYPES.CallExpression &&
             n.callee.type === AST_NODE_TYPES.Super
           )
-            return true;
-          if (/^(?:Function|ArrowFunction|Class)/.test(n.type)) return false;
-          return keys[n.type]!.some((k) => {
+            return n;
+          if (/^(?:Function|ArrowFunction|Class)/.test(n.type)) return null;
+          for (const k of keys[n.type]!) {
             const c = (n as unknown as Record<string, unknown>)[k];
-            return (Array.isArray(c) ? c : [c]).some(
-              (x) => x && typeof x === 'object' && hasSuper(x as TSESTree.Node),
-            );
-          });
+            for (const x of Array.isArray(c) ? c : [c]) {
+              const found =
+                x && typeof x === 'object'
+                  ? findSuper(x as TSESTree.Node)
+                  : null;
+              if (found) return found;
+            }
+          }
+          return null;
         };
-        const calls = hasSuper(
+        const call = findSuper(
           constructor.value.body as TSESTree.BlockStatement,
         );
-        if (!calls)
+        if (!call)
           context.report({ node: constructor, messageId: 'missingSuper' });
+        else if (
+          constructor.value.params.length > 0 &&
+          call.arguments.length === 0
+        )
+          context.report({ node: call, messageId: 'passMessage' });
       }
 
       // `name = '…'` field, or `this.name = '…'` at the top of the constructor

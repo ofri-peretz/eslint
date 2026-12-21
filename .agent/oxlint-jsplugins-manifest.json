@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 660,
-  "oxlintCompatible": 660,
+  "totalRules": 665,
+  "oxlintCompatible": 665,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -388,7 +388,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 29,
+      "ruleCount": 34,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -397,7 +397,37 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/class-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-date-clone",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-empty-array-spread",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/consistent-existence-index-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-json-file-read",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-optional-chaining",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4333,7 +4363,12 @@
     ],
     "conventions": [
       "analytics-event-naming",
+      "class-name",
+      "consistent-date-clone",
+      "consistent-empty-array-spread",
       "consistent-existence-index-check",
+      "consistent-json-file-read",
+      "consistent-optional-chaining",
       "custom-error-definition",
       "enforced-rule-in-prose",
       "expiring-todo-comments",

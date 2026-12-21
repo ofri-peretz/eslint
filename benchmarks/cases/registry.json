@@ -8957,7 +8957,127 @@
       "peers": []
     },
     {
-      "id": "ILB-0334",
+      "id": "ILB-0340",
+      "added": "2026-12-21",
+      "title": "A class whose name is not PascalCase",
+      "rationale": "`class foo {}` reads as a function or a variable at every use site, and `Foo_Bar` mixes two conventions. unicorn/filename-case style naming for classes is the norm; nothing in this repo checked it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class foo {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/class-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/class-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0341",
+      "added": "2026-12-21",
+      "title": "Cloning a Date through getTime()",
+      "rationale": "`new Date(d.getTime())` takes a detour through a number to do what `new Date(d)` does directly, and the detour loses nothing only by accident of the Date constructor. unicorn/consistent-date-clone catches it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "new Date(d.getTime());\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-date-clone",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-date-clone.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0342",
+      "added": "2026-12-21",
+      "title": "A spread whose empty branch is not an array",
+      "rationale": "`[...(x ? [1] : \"\")]` spreads a string in one branch and an array in the other; the empty case should be `[]` so both branches have the same type. unicorn/consistent-empty-array-spread catches it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [...(x ? [1] : \"\")];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-empty-array-spread",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-empty-array-spread.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0343",
+      "added": "2026-12-21",
+      "title": "JSON.parse of a file read without an encoding",
+      "rationale": "`JSON.parse(fs.readFileSync(f))` parses a Buffer, which JSON.parse coerces with toString(); naming the encoding states the intent. unicorn/prefer-json-parse-buffer catches the opposite taste; this rule is configurable both ways. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import fs from \"node:fs\";\nJSON.parse(fs.readFileSync(f));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-json-file-read",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-json-file-read.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0344",
+      "added": "2026-12-21",
+      "title": "A chain that mixes ?. and . on the same object",
+      "rationale": "`a.b && a?.c` guards `a` once and then re-guards it, so the reader cannot tell which access is the safe one. unicorn has no equivalent; sonarjs/no-unnecessary-optional-chain is the closest. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "a.b && a?.c;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-optional-chaining",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-optional-chaining.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0345",
       "added": "2026-12-20",
       "title": "equality repeated in an && chain",
       "rationale": "`a === b && a === 1 && b === 1` repeats a comparison the other operands already imply; unicorn/no-redundant-comparison flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
@@ -8981,7 +9101,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0335",
+      "id": "ILB-0346",
       "added": "2026-12-20",
       "title": "every call of a function wrapped in the same conversion",
       "rationale": "`String(getId())` repeated at every call site belongs inside the function; unicorn/no-repeated-call-wrappers flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
@@ -9005,7 +9125,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0336",
+      "id": "ILB-0347",
       "added": "2026-12-20",
       "title": "flat called with the default depth",
       "rationale": "`rows.flat(1)` repeats the default depth of flat(); unicorn/no-unnecessary-array-flat-depth flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
@@ -9029,7 +9149,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0337",
+      "id": "ILB-0348",
       "added": "2026-12-20",
       "title": "flatMap whose callback returns a one-item array",
       "rationale": "`rows.flatMap((row) => [row.id])` wraps each result only to unwrap it; unicorn/no-unnecessary-array-flat-map flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
@@ -9053,7 +9173,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0338",
+      "id": "ILB-0349",
       "added": "2026-12-20",
       "title": "splice given the array length as its count",
       "rationale": "`items.splice(1, items.length)` removes everything from index 1 on; omitting the count does the same. unicorn/no-unnecessary-array-splice-count flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
@@ -9077,7 +9197,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0339",
+      "id": "ILB-0350",
       "added": "2026-12-20",
       "title": "awaiting a literal",
       "rationale": "`await 1` waits on a value that is never a promise. Unicorn flags it; the value is used at once with no microtask needed. Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -9101,7 +9221,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0340",
+      "id": "ILB-0351",
       "added": "2026-12-20",
       "title": "negation compared with true",
       "rationale": "`!a === true` compares a boolean expression against a boolean literal, which repeats the value. Unicorn flags the same shape. Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -9125,7 +9245,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0341",
+      "id": "ILB-0352",
       "added": "2026-12-20",
       "title": "trailing argument equals its default",
       "rationale": "`f(2, 'x')` passes `'x'` again although `b` already defaults to it. Unicorn flags the trailing default argument. Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -9149,7 +9269,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0342",
+      "id": "ILB-0353",
       "added": "2026-12-20",
       "title": "fetch with default method",
       "rationale": "`fetch(url, { method: 'GET' })` repeats the method fetch already uses. Unicorn flags the same options object. Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -9173,7 +9293,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0343",
+      "id": "ILB-0354",
       "added": "2026-12-20",
       "title": "read of a built-in through globalThis",
       "rationale": "`globalThis.JSON.parse(s)` reads the same global as `JSON.parse(s)`. Unicorn flags the globalThis prefix on a known global. Constructed from the rule's own docs; not observed in a third-party repository.",

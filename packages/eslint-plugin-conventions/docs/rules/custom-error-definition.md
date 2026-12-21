@@ -46,6 +46,7 @@ This rule has no options.
 
 ## Known False Negatives
 
+- `super()` called with an argument other than the message is not checked; only an empty `super()` next to a constructor parameter is reported (`passMessage`).
 - Classes that do not extend a `*Error` identifier.
 - Computed `name` values.
 - Not checked, unlike the upstream rule: the constructor's message and options parameters.

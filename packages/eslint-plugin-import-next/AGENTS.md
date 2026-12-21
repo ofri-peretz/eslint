@@ -52,19 +52,10 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 13 rules:
 
-- `no-unresolved` (error): Ensures imports point to resolvable modules.
-- `named` (error): Ensure named imports correspond to a named export in the remote file.
-- `default` (error): Ensure a default export is present, given a default import.
-- `namespace` (warn): Ensure imported namespaces contain dereferenced properties as they are dereferenced.
-- `no-duplicates` (error): Reports duplicate imports.
-- `export` (error): Forbid any invalid exports, i.e. re-export of the same name.
-- `no-cycle` (error): Detect circular dependencies that cause bundle memory bloat and initialization issues.
-- `no-self-import` (error): Forbid a module from importing itself.
-- `no-named-as-default` (warn): Forbid use of exported name as identifier of default export.
-- `no-named-as-default-member` (warn): Forbid use of exported name as property of default export.
-- `no-amd` (warn): Prevents AMD require/define calls.
-- `no-empty-named-blocks` (warn): Forbid empty named import blocks.
-- `no-extraneous-dependencies` (warn): Forbid the use of extraneous packages not listed in package.json.
+README.md describes each rule.
+
+- error: `no-unresolved`, `named`, `default`, `no-duplicates`, `export`, `no-cycle`, `no-self-import`
+- warn: `namespace`, `no-named-as-default`, `no-named-as-default-member`, `no-amd`, `no-empty-named-blocks`, `no-extraneous-dependencies`
 
 ### `strict`
 

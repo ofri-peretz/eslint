@@ -497,3 +497,28 @@ describe('no-magic-numbers: ignore matches the signed number', () => {
     ],
   });
 });
+
+describe('no-magic-numbers: flatDepth', () => {
+  const options = [{ flatDepth: true }];
+  const loose = [{ flatDepth: true, ignore: [3, 4] }];
+  ruleTester.run('no-magic-numbers', noMagicNumbers, {
+    valid: [
+      { name: 'off by default: .flat(2) is in the allow-list', code: 'a.flat(2);' },
+      { name: 'depth 1', code: 'a.flat(1);', options },
+      { name: 'no argument', code: 'a.flat();', options },
+      { name: 'Infinity names its intent', code: 'a.flat(Infinity);', options },
+      { name: 'optional call', code: 'a.flat?.(3);', options: loose },
+      { name: 'another method', code: 'a.map(3);', options: loose },
+      { name: 'plain function', code: 'flat(3);', options: loose },
+      { name: 'two arguments', code: 'a.flat(3, 4);', options: loose },
+      { name: 'not the argument', code: 'a.flat(b)[3];', options },
+      { name: 'named constant', code: 'const DEPTH = 3; a.flat(DEPTH);', options },
+    ],
+    invalid: [
+      { name: 'depth 2 despite the allow-list', code: 'a.flat(2);', options, errors: [{ messageId: 'noMagicNumber' }] },
+      { name: 'computed method', code: 'a["flat"](3);', options, errors: [{ messageId: 'noMagicNumber' }] },
+      { name: 'depth 0', code: 'a.flat(0);', options, errors: [{ messageId: 'noMagicNumber' }] },
+      { name: 'depth 3', code: 'a.b.flat(3);', options, errors: [{ messageId: 'noMagicNumber' }] },
+    ],
+  });
+});

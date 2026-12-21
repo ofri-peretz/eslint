@@ -1729,7 +1729,43 @@
       ]
     },
     "conventions": {
-      "rules": {},
+      "rules": {
+        "conventions/class-name": {
+          "score": 94.7,
+          "killed": 18,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-date-clone": {
+          "score": 95.1,
+          "killed": 39,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-empty-array-spread": {
+          "score": 92.1,
+          "killed": 47,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-json-file-read": {
+          "score": 83.8,
+          "killed": 191,
+          "survived": 37,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "conventions/consistent-optional-chaining": {
+          "score": 94.1,
+          "killed": 80,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
       "pending": [
         "conventions/analytics-event-naming",
         "conventions/consistent-existence-index-check",
