@@ -142,5 +142,12 @@
   "enabledMcpjsonServers": [],
   "enabledPlugins": {
     "typescript-lsp@claude-plugins-official": true
+  },
+  "env": {
+    "GIT_EDITOR": "true",
+    "GIT_SEQUENCE_EDITOR": "true",
+    "GIT_MERGE_AUTOEDIT": "no",
+    "GIT_TERMINAL_PROMPT": "0",
+    "GIT_PAGER": "cat"
   }
 }
