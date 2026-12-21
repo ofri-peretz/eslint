@@ -61,6 +61,11 @@ ruleTester.run('no-non-function-verb-prefix', noNonFunctionVerbPrefix, {
     },
   ],
   invalid: [
+    ...['calculate', 'delete', 'remove', 'render', 'validate'].map((verb) => ({
+      name: `reports: default verb ${verb}`,
+      code: `const ${verb}Total = 1`,
+      errors: N(1),
+    })),
     {
       name: 'reports: const getUser = 1',
       code: 'const getUser = 1',
