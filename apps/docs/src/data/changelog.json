@@ -1,7 +1,7 @@
 {
-  "releaseCount": 1862,
+  "releaseCount": 1864,
   "packageCount": 68,
-  "entryCount": 3834,
+  "entryCount": 3838,
   "oldestYear": 2024,
   "releases": [
     {
@@ -37615,6 +37615,26 @@
       ]
     },
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "three rules matching eslint-plugin-sonarjs (`no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`), and wider `no-unhandled-promise` (promise-returning functions, `.finally` chains) and `no-missing-null-checks` (reads after a test that proves the value nullish).",
+          "pr": null
+        },
+        {
+          "kind": "fix",
+          "title": "`no-impossible-length-comparison` reports `.size` only on a Map or Set, and skips comparisons guarded by a `typeof x === 'number'` or `Number.isInteger` check",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -37790,6 +37810,26 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "three rules matching eslint-plugin-sonarjs (`no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`), and wider `no-unhandled-promise` (promise-returning functions, `.finally` chains) and `no-missing-null-checks` (reads after a test that proves the value nullish).",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.0`",
           "pr": null
         }
       ]
