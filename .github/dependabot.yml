@@ -62,6 +62,10 @@ updates:
       # fumadocs-ui 16.20.5 renders a second navigation landmark named "on this
       # page" on docs pages; axe landmark-unique fails the strict a11y scan on
       # docs-getting-started and rule-page. Held at 16.19.10 (core and ui move together).
+      # mermaid 13 drops `themeCSS` from InitializeConfig, so packages/ui
+      # mermaid.tsx no longer typechecks; stay on 12.x until it is ported.
+      - dependency-name: "mermaid"
+        versions: [">=13.0.0"]
       - dependency-name: "fumadocs-ui"
         versions: [">=16.20.0"]
       - dependency-name: "fumadocs-core"

@@ -42,7 +42,7 @@
     "fumadocs-core": "16.19.11",
     "fumadocs-mdx": "^15.6.6",
     "fumadocs-ui": "16.19.11",
-    "mermaid": "^13.0.0",
+    "mermaid": "^12.4.1",
     "motion": "^15.0.2",
     "next": "^16.5.1",
     "posthog-js": "^1.458.10",
