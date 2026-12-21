@@ -662,3 +662,13 @@ maintainability	max-nested-calls	unaware
 maintainability	no-intermediate-array-in-for-of	unaware	
 maintainability	no-outer-scope-in-isolated-function	unaware	
 maintainability	no-redundant-assignment	unaware	
+conventions	function-name	unaware	
+conventions	variable-name	unaware	
+conventions	id-match	unaware	
+conventions	no-non-function-verb-prefix	optional	  hasParserServices,
+conventions	arrow-function-convention	unaware	
+conventions	bool-param-default	unaware	
+conventions	call-argument-line	unaware	
+conventions	comment-regex	unaware	
+conventions	declarations-in-global-scope	unaware	
+conventions	elseif-without-else	unaware	

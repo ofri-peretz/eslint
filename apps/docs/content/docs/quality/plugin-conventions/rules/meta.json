@@ -4,17 +4,25 @@
   "defaultOpen": false,
   "pages": [
     "analytics-event-naming",
+    "arrow-function-convention",
+    "bool-param-default",
+    "call-argument-line",
     "class-name",
+    "comment-regex",
     "consistent-date-clone",
     "consistent-empty-array-spread",
     "consistent-existence-index-check",
     "consistent-json-file-read",
     "consistent-optional-chaining",
     "custom-error-definition",
+    "declarations-in-global-scope",
+    "elseif-without-else",
     "enforced-rule-in-prose",
     "expiring-todo-comments",
     "filename-case",
+    "function-name",
     "guidance-budget",
+    "id-match",
     "no-blanket-eslint-disable",
     "no-commented-code",
     "no-console-spaces",
@@ -24,6 +32,7 @@
     "no-fixme-tag",
     "no-json-schema-tags",
     "no-magic-numbers",
+    "no-non-function-verb-prefix",
     "no-raw-cross-property-href",
     "no-todo-tag",
     "no-useless-re-export",
@@ -36,6 +45,7 @@
     "require-module-attributes",
     "require-module-specifiers",
     "subagent-declares-model",
-    "utm-taxonomy"
+    "utm-taxonomy",
+    "variable-name"
   ]
 }
