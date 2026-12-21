@@ -22,3 +22,11 @@ approved:
       modernization/prefer-add-event-listener is new and reports the `ws.onmessage = ...`
       assignment at browser-security/no-eval/safe/case-01.js:9, which is the pattern it exists
       for. That fixture is safe for no-eval only.
+  - input: corpus.txt
+    base: 769b111fc337
+    head: 1e599a8231ae
+    reason: >-
+      express-security/no-session-cookies-on-static-assets is new and reports the one vulnerable
+      CWE-524 fixture. The two new CWE-524 fixtures also add the import-next findings every
+      CommonJS corpus file gets, and the regenerate line added to the CWE-598 safe fixture moves
+      its import-next/no-commonjs finding down one line. No existing rule's behaviour changed.
