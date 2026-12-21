@@ -1,0 +1,54 @@
+---
+title: prefer-string-trim-start-end
+description: "Prefer `trimStart()` and `trimEnd()` over the legacy `trimLeft()` and `trimRight()`."
+tags: ['modernization']
+category: modernization
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-modernization`](https://www.npmjs.com/package/eslint-plugin-modernization).
+
+## Quick Summary
+
+| Aspect       | Details                                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Severity** | Warning (modern JavaScript)                                                                                                                          |
+| **Auto-Fix** | Yes                                                                                                                                                  |
+| **Category** | Modernization                                                                                                                                        |
+| **Same as**  | [`unicorn/prefer-string-trim-start-end`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-string-trim-start-end.md) |
+
+## Examples
+
+### ❌ Incorrect
+
+```js
+const out = input.trimLeft().trimRight();
+```
+
+### ✅ Correct
+
+```js
+const out = input.trimStart().trimEnd();
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Calls through an alias (`const t = s.trimLeft; t.call(s)`) and computed access (`s["trimLeft"]()`).
+
+## When Not To Use It
+
+Turn it off if `unicorn/prefer-string-trim-start-end` already runs on the same files.

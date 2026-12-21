@@ -84,4 +84,64 @@ describe('no-instanceof-array', () => {
       ],
     });
   });
+
+  // Widened to cover unicorn/no-instanceof-builtins (loose strategy).
+  describe('primitive wrappers and Function', () => {
+    ruleTester.run('builtins', noInstanceofArray, {
+      valid: [
+        { name: 'typeof string', code: "const ok = typeof v === 'string';" },
+        { name: 'Object stays an instanceof target', code: 'v instanceof Object' },
+        { name: 'Map is a real class', code: 'v instanceof Map' },
+        { name: 'Date is a real class', code: 'v instanceof Date' },
+        {
+          name: 'a local String class is not the built-in',
+          code: 'class String {}\nconst ok = v instanceof String;',
+        },
+        {
+          name: 'an imported Function is not the built-in',
+          code: "import { Function } from 'effect';\nconst ok = v instanceof Function;",
+        },
+        {
+          name: 'the wrapper on the left tests the constructor',
+          code: 'const ok = String instanceof F;',
+        },
+        {
+          name: 'allow silences the builtin check too',
+          code: '// legacy\nconst ok = v instanceof Function;',
+          options: [{ allow: ['legacy'] }],
+        },
+        { name: 'a non-instanceof operator is not tested', code: 'v === Array; v == String; v in Function;' },
+        { name: 'a call as the right side is not decided', code: 'v instanceof getCtor()' },
+        { name: 'a nested member is not decided', code: 'v instanceof a.b.Array' },
+        { name: 'computed member is not decided', code: 'v instanceof globalThis[k]' },
+        { name: 'member of another object is not the built-in', code: 'v instanceof lib.Array' },
+        { name: 'a locally declared globalThis is not the global', code: 'const globalThis = { Array: Foo }; v instanceof globalThis.Array;' },
+      ],
+      invalid: [
+        ...['String', 'Number', 'Boolean', 'BigInt', 'Symbol', 'Function'].map(
+          (name) => ({
+            name: `instanceof ${name}`,
+            code: `const ok = v instanceof ${name};`,
+            errors: [{ messageId: 'noInstanceofBuiltin' as const }],
+          }),
+        ),
+        {
+          name: 'globalThis.String is the same built-in',
+          code: 'const ok = v instanceof globalThis.String;',
+          errors: [{ messageId: 'noInstanceofBuiltin' }],
+        },
+        {
+          name: 'an options object without allow allows nothing',
+          code: '// Stryker was here\nconst ok = v instanceof Array;',
+          options: [{}],
+          errors: [{ messageId: 'noInstanceofArray' }],
+        },
+        {
+          name: 'Array keeps its own message',
+          code: 'const ok = v instanceof Array;',
+          errors: [{ messageId: 'noInstanceofArray' }],
+        },
+      ],
+    });
+  });
 });

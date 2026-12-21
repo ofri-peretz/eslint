@@ -1,9 +1,69 @@
 {
-  "releaseCount": 1854,
+  "releaseCount": 1856,
   "packageCount": 68,
-  "entryCount": 3825,
+  "entryCount": 3827,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.2.0",
+      "date": "2026-12-21T03:05:38Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.2.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
+      "version": "4.2.0",
+      "date": "2026-12-21T03:03:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add nine rules from the unicorn gap: `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.6.0",
+      "date": "2026-12-21T02:26:47Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.6.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.6.0",
+      "date": "2026-12-21T02:24:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-math-random-crypto` also reports a `Math.random()` draw passed as the key, IV or salt of a `node:crypto` call (`createHmac`, `createCipheriv`, `pbkdf2`, `scrypt`, `hkdf`, …), whatever the value is named.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-maintainability",
       "short": "oxlint-plugin-maintainability",
@@ -37325,21 +37385,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-node-security",
-      "short": "eslint-plugin-node-security",
-      "version": "6.6.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "`no-math-random-crypto` also reports a `Math.random()` draw passed as the key, IV or salt of a `node:crypto` call (`createHmac`, `createCipheriv`, `pbkdf2`, `scrypt`, `hkdf`, …), whatever the value is named.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -37635,21 +37680,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-modernization@4.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-node-security",
-      "short": "oxlint-plugin-node-security",
-      "version": "6.6.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.6.0`",
           "pr": null
         }
       ]

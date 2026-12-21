@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 631,
-  "oxlintCompatible": 631,
+  "totalRules": 647,
+  "oxlintCompatible": 647,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1765,8 +1765,14 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 7,
+      "ruleCount": 23,
       "rules": [
+        {
+          "name": "new-for-builtins",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
         {
           "name": "no-global-this",
           "portability": "compatible",
@@ -1780,13 +1786,73 @@
           "isTypeAware": false
         },
         {
+          "name": "no-new-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-any",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-timeout",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-aggregate-error",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-find",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-at",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": true
         },
         {
+          "name": "prefer-bigint-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-date-now",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-event-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-math-trunc",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1798,13 +1864,43 @@
           "isTypeAware": false
         },
         {
+          "name": "prefer-reflect-apply",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-slice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-trim-start-end",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-template-literal",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "prefer-type-guard",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-while",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "throw-new-error",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
