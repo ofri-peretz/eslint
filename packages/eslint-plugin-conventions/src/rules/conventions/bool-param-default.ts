@@ -11,6 +11,15 @@ type RuleOptions = [];
 const DOCS =
   'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/bool-param-default.md';
 
+/** `boolean` or a union of only `boolean` and `undefined`. */
+const isBooleanAnnotation = (t: TSESTree.TypeNode | undefined): boolean => {
+  if (!t) return false;
+  if (t.type === 'TSBooleanKeyword') return true;
+  if (t.type !== 'TSUnionType') return false;
+  const rest = t.types.filter((m) => m.type !== 'TSUndefinedKeyword');
+  return rest.length > 0 && rest.every((m) => m.type === 'TSBooleanKeyword');
+};
+
 export const boolParamDefault = createRule<RuleOptions, MessageIds>({
   name: 'bool-param-default',
   meta: {
@@ -42,7 +51,7 @@ export const boolParamDefault = createRule<RuleOptions, MessageIds>({
         if (
           p.type === 'Identifier' &&
           p.optional &&
-          p.typeAnnotation?.typeAnnotation.type === 'TSBooleanKeyword'
+          isBooleanAnnotation(p.typeAnnotation?.typeAnnotation)
         )
           context.report({
             node: p,

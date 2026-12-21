@@ -15,6 +15,14 @@ const ruleTester = new RuleTester({
 ruleTester.run('bool-param-default', boolParamDefault, {
   valid: [
     {
+      name: 'accepts: function f(a?: boolean | string) {}',
+      code: 'function f(a?: boolean | string) {}',
+    },
+    {
+      name: 'accepts: function f(a?: undefined) {}',
+      code: 'function f(a?: undefined) {}',
+    },
+    {
       name: 'accepts: function f(a: boolean = false) {}',
       code: 'function f(a: boolean = false) {}',
     },
@@ -41,6 +49,11 @@ ruleTester.run('bool-param-default', boolParamDefault, {
     },
   ],
   invalid: [
+    {
+      name: 'reports: function f(a?: boolean | undefined) {}',
+      code: 'function f(a?: boolean | undefined) {}',
+      errors: [{ messageId: 'needsDefault' }],
+    },
     {
       name: 'reports: function f(a?: boolean) {}',
       code: 'function f(a?: boolean) {}',
