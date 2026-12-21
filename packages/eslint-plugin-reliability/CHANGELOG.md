@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.13.2
+
+### Patch Changes
+
+- **🐛 Fix** — `no-unhandled-promise` no longer reports `void promise()`, and `no-callback-in-promise` allows `.catch(next)` when `next` is a parameter of the enclosing function.
+
+  To report `void` calls again, set `{ ignoreVoidExpressions: false }` on `no-unhandled-promise`.
+
 ## 5.13.1
 
 ### Patch Changes
