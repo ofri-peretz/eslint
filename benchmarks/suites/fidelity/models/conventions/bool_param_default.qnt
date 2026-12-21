@@ -4,7 +4,7 @@ module bool_param_default {
   type Param = OptBool | OptBoolArrow | Defaulted | Required | OptString | OptUnion | Overload
 
   pure def reports(param: Param): bool =
-    Set(OptBool, OptBoolArrow).contains(param)
+    Set(OptBool, OptBoolArrow, OptUnion).contains(param)
 
   var param: Param
   var verdict: bool
