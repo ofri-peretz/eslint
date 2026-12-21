@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.13.3
+
+### Patch Changes
+
+- **🐛 Fix** — Fewer false positives from outside-repo scans. `no-overwritten-element` skips a reset to an empty value that is refilled next (`scope.items = []; scope.items = load()`). `no-loop-counter-reassignment` allows a skip-ahead to a scan result the loop body declared (`const end = scan(s, i); i = end`). `valid-promise-method-args` allows the trailing string label RSVP-style `.then`, `.catch` and `.finally` accept. `no-all-identical-branches` skips a conditional whose branches carry a comment explaining why they match.
+
 ## 5.13.2
 
 ### Patch Changes
