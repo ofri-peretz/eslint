@@ -99,6 +99,60 @@ ruleTester.run('no-duplicate-string', noDuplicateString, {
       name: 'a non-require call with a computed property',
       code: 'x = { ["some-long-key"]: 1 }; y = { ["some-long-key"]: 1 };',
     },
+    {
+      name: 'describe and it titles repeated across suites',
+      filename: 'src/cart.test.ts',
+      code: `
+        describe('adds an item', () => { it('returns the new total', () => {}); });
+        describe('removes an item', () => { it('returns the new total', () => {}); });
+        describe('clears the cart', () => { it('returns the new total', () => {}); });
+      `,
+    },
+    {
+      name: 'fixture strings in a test directory',
+      filename: 'test/validators.js',
+      code: `
+        assert.equal(isEmail('foo@bar.example'), true);
+        assert.equal(isURL('foo@bar.example'), false);
+        assert.equal(isFQDN('foo@bar.example'), false);
+      `,
+    },
+    {
+      name: 'expect messages in a spec file',
+      filename: 'packages/api/users.spec.tsx',
+      code: `
+        expect(a, 'should reject the request').toBe(false);
+        expect(b, 'should reject the request').toBe(false);
+        expect(c, 'should reject the request').toBe(false);
+      `,
+    },
+    {
+      name: 'a root test.js, the layout of small npm packages',
+      filename: 'test.js',
+      code: `
+        t.equal(process('# Hello world'), a, 'should compile markdown');
+        t.equal(process('# Hello world'), b, 'should compile markdown');
+        t.equal(process('# Hello world'), c, 'should compile markdown');
+      `,
+    },
+    {
+      name: 'an examples directory',
+      filename: 'examples/express/server.js',
+      code: `
+        app.get('/a', (req, res) => res.send('Hello from example'));
+        app.get('/b', (req, res) => res.send('Hello from example'));
+        app.get('/c', (req, res) => res.send('Hello from example'));
+      `,
+    },
+    {
+      name: 'a sample directory',
+      filename: 'sample/sample1-simple-validation/app.ts',
+      code: `
+        a.title = 'Hello class-validator';
+        b.title = 'Hello class-validator';
+        c.title = 'Hello class-validator';
+      `,
+    },
   ],
   invalid: [
     {
@@ -143,6 +197,25 @@ ruleTester.run('no-duplicate-string', noDuplicateString, {
     {
       name: 'an expression statement that is not a directive',
       code: 'function f() { x; "some long text"; }\nf("some long text"); f("some long text");',
+      errors: [{ messageId: 'duplicateString' }],
+    },
+    {
+      name: 'source files with test-like names still report',
+      filename: 'src/latest/contest-examples.ts',
+      code: 'f("some long text"); f("some long text"); f("some long text");',
+      errors: [{ messageId: 'duplicateString' }],
+    },
+    {
+      name: 'an absolute source path under the working directory',
+      filename: `${process.cwd()}/src/a.js`,
+      code: 'f("some long text"); f("some long text"); f("some long text");',
+      errors: [{ messageId: 'duplicateString' }],
+    },
+    {
+      name: 'ignoreTestFiles: false reports in a test file',
+      filename: 'src/cart.test.ts',
+      code: 'it("returns the new total"); it("returns the new total"); it("returns the new total");',
+      options: [{ ignoreTestFiles: false }],
       errors: [{ messageId: 'duplicateString' }],
     },
   ],

@@ -49,6 +49,8 @@ h(TEXT);
 
 `ignoreStrings` (string, default `application/json`): comma-separated strings to skip.
 
+`ignoreTestFiles` (boolean, default `true`): skip test and example files. Titles, fixtures and assertion messages repeat on purpose there, and SonarQube runs the same rule (S1192) on main sources only. Skipped paths are `*.test.*`, `*.spec.*`, `*.mock.*`, `*.fixture.*` and `*.stories.*`, a `test.js` or `tests.ts`, and anything under a test, fixtures, mocks, `examples/` or `samples/` directory. Set it to `false` to report there too.
+
 ## Known False Negatives
 
 Options `threshold` (default 3) and `ignoreStrings` (comma-separated). Strings under 10 characters, without a separator, MIME types, module specifiers, keys, JSX attributes, directives and type literals are skipped.

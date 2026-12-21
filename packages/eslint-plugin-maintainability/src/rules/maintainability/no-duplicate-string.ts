@@ -7,20 +7,38 @@
 /**
  * ESLint Rule: no-duplicate-string
  * The same string literal (10+ characters, with a separator) used threshold times (default 3).
+ * Test and example files are skipped: titles, fixtures and messages repeat there on purpose.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
   AST_NODE_TYPES,
   createRule,
   formatLLMMessage,
+  isTestFilePath,
   MessageIcons,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'duplicateString';
-type RuleOptions = [{ threshold?: number; ignoreStrings?: string }?];
+type RuleOptions = [
+  {
+    threshold?: number;
+    ignoreStrings?: string;
+    ignoreTestFiles?: boolean;
+  }?,
+];
 
 const MIN_LENGTH = 10;
 const MIME = /^\w+\/[-+.\w]+$/;
+/** What the devkit's test predicate leaves out: a bare `test.js`, and demo directories. */
+const TEST_OR_DEMO =
+  /(?:^|[\\/])(?:tests?\.[cm]?[jt]sx?$|(?:examples?|samples?)[\\/])/;
+
+/** Matched below the working directory, so where the repo is checked out does not count. */
+const isTestOrDemoFile = (filename: string, cwd: string): boolean =>
+  isTestFilePath(filename) ||
+  TEST_OR_DEMO.test(
+    cwd && filename.startsWith(cwd) ? filename.slice(cwd.length) : filename,
+  );
 
 /** Literals whose position makes a constant pointless: module specifiers, keys, JSX props, types. */
 const isIgnoredPosition = (node: TSESTree.Literal): boolean => {
@@ -82,16 +100,31 @@ export const noDuplicateString = createRule<RuleOptions, MessageIds>({
         properties: {
           threshold: { type: 'integer', minimum: 2 },
           ignoreStrings: { type: 'string' },
+          ignoreTestFiles: { type: 'boolean' },
         },
         additionalProperties: false,
       },
     ],
   },
-  defaultOptions: [{ threshold: 3, ignoreStrings: 'application/json' }],
+  defaultOptions: [
+    {
+      threshold: 3,
+      ignoreStrings: 'application/json',
+      ignoreTestFiles: true,
+    },
+  ],
 
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     let seen = new Map<string, TSESTree.Literal[]>();
     return {
+      before() {
+        if (
+          (context.options[0]?.ignoreTestFiles ?? true) &&
+          isTestOrDemoFile(context.filename, context.cwd)
+        )
+          return false;
+        return undefined;
+      },
       Program() {
         seen = new Map();
       },
