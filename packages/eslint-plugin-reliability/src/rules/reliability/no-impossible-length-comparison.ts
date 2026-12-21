@@ -10,7 +10,13 @@
  * false and `arr.length >= 0` is always true. The check was meant to be
  * `=== 0` or `> 0`. Reported: a comparison of `x.length` or `x.size` with a
  * static number (a literal, `Number.X`/`Math.X`, or a `const` bound to one)
- * whose result is fixed by that fact. Not reported: a `this` or `super`
+ * whose result is fixed by that fact. `.size` is a collection count only on a
+ * Map/Set, so it is reported only on a receiver that is one (`new Map/Set`, or
+ * a `Map`/`Set` type annotation) or that is not declared in the file; a
+ * parameter or local of unknown origin is a plain record whose numeric `size`
+ * field (a file size, a bubble size) may be a sentinel. A `.length` read that
+ * a `typeof x.length === 'number'` or `Number.isX(x.length)` check in the same
+ * `&&` chain proves to be a plain number is skipped as well. Not reported: a `this` or `super`
  * receiver (a class may define its own `size`), an optional chain, an object
  * literal binding (its `length` is whatever it says), and a `width`/`height`/
  * `depth` check beside it (`length` is a dimension there).
@@ -125,6 +131,116 @@ function findVariable(
     if (v) return v;
   }
   return undefined;
+}
+
+const COLLECTIONS = new Set([
+  'Map',
+  'Set',
+  'WeakMap',
+  'WeakSet',
+  'ReadonlyMap',
+  'ReadonlySet',
+]);
+
+/** `new Map()` / `new Set()` and friends, behind any assertion. */
+function isCollectionInit(init: TSESTree.Node | null | undefined): boolean {
+  const n = init ? unwrap(init) : undefined;
+  return (
+    n?.type === AST_NODE_TYPES.NewExpression &&
+    n.callee.type === AST_NODE_TYPES.Identifier &&
+    COLLECTIONS.has(n.callee.name)
+  );
+}
+
+/** A `: Map<K, V>` / `: Set<T>` annotation on the binding identifier. */
+function hasCollectionAnnotation(id: TSESTree.Identifier): boolean {
+  const t = id.typeAnnotation?.typeAnnotation;
+  return (
+    t?.type === AST_NODE_TYPES.TSTypeReference &&
+    t.typeName.type === AST_NODE_TYPES.Identifier &&
+    COLLECTIONS.has(t.typeName.name)
+  );
+}
+
+/**
+ * Whether `.size` on this receiver may be a Map/Set count: a collection
+ * expression, a binding initialised or annotated as one, or a name that is not
+ * declared in the file (a global or an import-free snippet).
+ */
+function isCollectionReceiver(
+  object: TSESTree.Node,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  if (isCollectionInit(object)) return true;
+  if (object.type !== AST_NODE_TYPES.Identifier) return false;
+  const defs = findVariable(object.name, scope)?.defs ?? [];
+  if (defs.length === 0) return true;
+  return defs.some(
+    (d) =>
+      hasCollectionAnnotation(d.name as TSESTree.Identifier) ||
+      (d.node.type === AST_NODE_TYPES.VariableDeclarator &&
+        isCollectionInit(d.node.init)),
+  );
+}
+
+const NUMBER_GUARDS = new Set(['isInteger', 'isSafeInteger', 'isFinite']);
+
+/** `typeof x.length === 'number'` or `Number.isInteger(x.length)`: a plain number field. */
+function isNumberGuard(
+  n: TSESTree.Node,
+  object: string,
+  prop: string,
+  text: (n: TSESTree.Node) => string,
+): boolean {
+  const isRead = (m: TSESTree.Node) => {
+    const u = unwrap(m);
+    return (
+      u.type === AST_NODE_TYPES.MemberExpression &&
+      propertyName(u) === prop &&
+      text(u.object) === object
+    );
+  };
+  if (n.type === AST_NODE_TYPES.BinaryExpression) {
+    const [a, b] = [unwrap(n.left), unwrap(n.right)];
+    const t = a.type === AST_NODE_TYPES.UnaryExpression ? a : b;
+    const lit = t === a ? b : a;
+    return (
+      t.type === AST_NODE_TYPES.UnaryExpression &&
+      t.operator === 'typeof' &&
+      isRead(t.argument) &&
+      lit.type === AST_NODE_TYPES.Literal &&
+      lit.value === 'number'
+    );
+  }
+  if (n.type !== AST_NODE_TYPES.CallExpression) return false;
+  const c = n.callee;
+  return (
+    c.type === AST_NODE_TYPES.MemberExpression &&
+    c.object.type === AST_NODE_TYPES.Identifier &&
+    c.object.name === 'Number' &&
+    NUMBER_GUARDS.has(propertyName(c) ?? '') &&
+    n.arguments.length === 1 &&
+    isRead(n.arguments[0])
+  );
+}
+
+/** A sibling of `node` in an enclosing `&&` chain proves `object.prop` is a plain number. */
+function hasNumberGuard(
+  node: TSESTree.Node,
+  object: string,
+  prop: string,
+  text: (n: TSESTree.Node) => string,
+): boolean {
+  for (
+    let p = node.parent;
+    p?.type === AST_NODE_TYPES.LogicalExpression && p.operator === '&&';
+    p = p.parent
+  )
+    for (const o of [p.left, p.right]) {
+      const u = unwrap(o);
+      if (u !== node && isNumberGuard(u, object, prop, text)) return true;
+    }
+  return false;
 }
 
 const NUMERIC_GLOBALS: Record<string, Record<string, number>> = {
@@ -254,7 +370,12 @@ export const noImpossibleLengthComparison = createRule<RuleOptions, MessageIds>(
           const value = numberValue(other, scope);
           if (value === undefined || !Number.isFinite(value)) return;
           const receiver = unwrap(member.object);
+          const prop = propertyName(member) as string;
           if (
+            (prop === 'size' && !isCollectionReceiver(receiver, scope)) ||
+            hasNumberGuard(node, sourceCode.getText(receiver), prop, (n) =>
+              sourceCode.getText(n),
+            ) ||
             hasUnknownReceiver(receiver) ||
             isObjectLiteralBinding(receiver, scope) ||
             isShapeCheck(node, sourceCode.getText(receiver), (n) =>

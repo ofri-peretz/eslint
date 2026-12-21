@@ -23,6 +23,53 @@ ruleTester.run(
   noImpossibleLengthComparison,
   {
     valid: [
+      {
+        name: 'size on a binding with no init',
+        code: 'let m; if (m.size < 0) {}',
+      },
+      {
+        name: 'size on new of a non-collection',
+        code: 'const m = new Foo(); if (m.size < 0) {}',
+      },
+      {
+        name: 'size on new of a namespaced Map',
+        code: 'const m = new ns.Map(); if (m.size < 0) {}',
+      },
+      {
+        name: 'typeof guard written reversed',
+        code: "function f(x) { return 'number' === typeof x.length && x.length >= 0; }",
+      },
+      // False positives from the l740 adoption scans: a numeric `size` field.
+      {
+        name: 'FP: Number.isInteger-guarded size field (Saki-Panel)',
+        // @found real-source scan (adoption-campaign l740, Saki-Panel)
+        code: 'function f(snapshot) { if (!Number.isInteger(snapshot.size) || snapshot.size < 0) return; }',
+      },
+      {
+        name: 'FP: file record size (file-viewer board.ts)',
+        // @found real-source scan (adoption-campaign l740, file-viewer)
+        code: 'function f(file, max) { if (file.size < 0 || file.size > max) return; }',
+      },
+      {
+        name: 'FP: attachment size sentinel (file-viewer email.ts)',
+        // @found real-source scan (adoption-campaign l740, file-viewer)
+        code: "const label = (attachment) => attachment.size < 0 ? '-' : String(attachment.size);",
+      },
+      {
+        name: 'FP: bubble point size (file-viewer chart-special)',
+        // @found real-source scan (adoption-campaign l740, file-viewer)
+        code: 'function f(point, o) { if (point.size < 0 && !o.show) return; }',
+      },
+      {
+        name: 'FP: fs stats size (cordis)',
+        // @found real-source scan (adoption-campaign l740, cordis)
+        code: 'function f(stats) { return Number.isSafeInteger(stats.size) && stats.size >= 0; }',
+      },
+      {
+        name: 'FP: typeof-guarded array-like length (nodus-research)',
+        // @found real-source scan (adoption-campaign l740, nodus-research)
+        code: "function isLen(value) { return typeof value.length === 'number' && value.length >= 0; }",
+      },
       { name: 'expression bound', code: 'if (a.length < x - 1) {}' },
       {
         name: 'optional chain in parentheses',
@@ -110,6 +157,97 @@ ruleTester.run(
       { name: 'loose not equal positive', code: 'if (a.length != 1) {}' },
     ],
     invalid: [
+      {
+        name: 'typeof compared with another type',
+        code: "function f(x) { return typeof x.length === 'string' && x.length >= 0; }",
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'sibling comparison in the && chain',
+        code: 'if (a.length > 0 && a.length >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'sibling identifier in the && chain',
+        code: 'if (ok && a.length >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'sibling plain call in the && chain',
+        code: 'if (check(a.length) && a.length >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'sibling Number.isNaN is not a number guard',
+        code: 'if (Number.isNaN(a.length) && a.length >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'sibling isInteger on another object',
+        code: 'if (util.isInteger(a.length) && a.length >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'sibling Number.isInteger with two arguments',
+        code: 'if (Number.isInteger(a.length, 2) && a.length >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'Number guard on another receiver',
+        code: 'if (Number.isInteger(b.length) && a.length >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'typeof guard on another property',
+        code: "if (typeof a.count === 'number' && a.length >= 0) {}",
+        errors: [
+          { messageId: 'impossible', data: { prop: 'length', result: 'true' } },
+        ],
+      },
+      {
+        name: 'size on a let annotated as a Map',
+        code: 'let m: Map<string, number> = make(); if (m.size >= 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'size', result: 'true' } },
+        ],
+      },
+      {
+        name: 'size on a new Map binding',
+        code: 'const m = new Map(); if (m.size < 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'size', result: 'false' } },
+        ],
+      },
+      {
+        name: 'size on a Set-annotated parameter',
+        code: 'function f(s: Set<string>) { return s.size >= 0; }',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'size', result: 'true' } },
+        ],
+      },
+      {
+        name: 'size on an inline new Set',
+        code: 'if (new Set(xs).size < 0) {}',
+        errors: [
+          { messageId: 'impossible', data: { prop: 'size', result: 'false' } },
+        ],
+      },
       {
         name: 'width beside an || group is not a shape check',
         code: 'if (d.width && (d.length < 0 || fallback)) {}',
