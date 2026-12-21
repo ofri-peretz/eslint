@@ -89,10 +89,10 @@
     "@interlace/eslint-devkit": "^2.5.7"
   },
   "devDependencies": {
-    "@ai-sdk/openai": "^4.0.129",
+    "@ai-sdk/openai": "^4.0.134",
     "@typescript-eslint/parser": "^8.68.0",
     "@typescript-eslint/rule-tester": "^8.68.0",
-    "ai": "^7.1.0"
+    "ai": "^7.1.5"
   },
   "scripts": {
     "build": "tsx ../../scripts/build-package.ts",
