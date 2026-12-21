@@ -43,7 +43,7 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 README.md describes each rule.
 
 - error: `require-helmet`, `no-permissive-cors`, `no-insecure-cookie-options`, `require-rate-limiting`, `no-cors-credentials-wildcard`, `no-express-unsafe-regex-route`, `no-exposed-debug-endpoints`, `no-user-controlled-redirect`, `no-host-header-in-links`, `no-error-details-in-response`, `no-user-controlled-render-locals`, `no-static-root-exposure`, `no-disabled-helmet-protections`, `require-strict-transport-security`, `no-unsafe-csp-directives`, `no-permissive-trust-proxy`
-- warn: `require-csrf-protection`, `no-graphql-introspection-production`, `require-express-body-parser-limits`, `no-sensitive-data-in-query`, `require-case-insensitive-path-guard`, `require-query-type-guard`, `require-route-authentication`, `no-client-controlled-authorization`, `no-idor-resource-access`, `require-upload-size-limit`, `no-x-powered-by-header`
+- warn: `require-csrf-protection`, `no-graphql-introspection-production`, `require-express-body-parser-limits`, `no-sensitive-data-in-query`, `require-case-insensitive-path-guard`, `require-query-type-guard`, `require-route-authentication`, `no-client-controlled-authorization`, `no-idor-resource-access`, `require-upload-size-limit`, `no-x-powered-by-header`, `no-session-cookies-on-static-assets`, `session-regeneration`
 
 ### `strict`
 
