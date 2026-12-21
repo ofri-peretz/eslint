@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1874,
+  "releaseCount": 1876,
   "packageCount": 68,
-  "entryCount": 3850,
+  "entryCount": 3852,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-express-security",
+      "short": "oxlint-plugin-express-security",
+      "version": "4.6.0",
+      "date": "2026-12-21T14:08:49Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-express-security@4.6.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-express-security",
+      "short": "eslint-plugin-express-security",
+      "version": "4.6.0",
+      "date": "2026-12-21T14:05:59Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `no-session-cookies-on-static-assets` (session middleware mounted before the static file middleware) and `session-regeneration` (identity stored on `req.session` without `regenerate()`).",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-secure-coding",
       "short": "oxlint-plugin-secure-coding",
