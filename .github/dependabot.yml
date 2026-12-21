@@ -53,6 +53,19 @@ updates:
           - "tslib"
           - "@swc/*"
     ignore:
+      # oxlint 1.97.0 crashes its own RuleTester (plugins-dev.js lint() ->
+      # getNodeByRangeIndex -> traverse: "Cannot read properties of undefined
+      # (reading 'start')") on any TS namespace/module declaration. It is in
+      # oxlint's code, not in a rule. Pinned to 1.96.0 until a release fixes it.
+      - dependency-name: "oxlint"
+        versions: [">=1.97.0"]
+      # fumadocs-ui 16.20.5 renders a second navigation landmark named "on this
+      # page" on docs pages; axe landmark-unique fails the strict a11y scan on
+      # docs-getting-started and rule-page. Held at 16.19.10 (core and ui move together).
+      - dependency-name: "fumadocs-ui"
+        versions: [">=16.20.0"]
+      - dependency-name: "fumadocs-core"
+        versions: [">=16.20.0"]
       # TypeScript 7 is the Go port (tsgo). Its package exports map `"."` to
       # `./lib/version.cjs` — a version string — and moves the compiler API
       # under `./unstable/*`, where `TypeChecker` and `ParserServices` do not

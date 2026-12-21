@@ -16,10 +16,10 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: e09147ec4a09
-    head: a541710d5def
+    base: a541710d5def
+    head: b85ce7120f75
     reason: >-
-      The per-rule fixtures for modernization/no-global-this, prefer-promise-shorthand and
-      prefer-while are new files. import-next/unambiguous reports the script-style fixture
-      the same way it does every other by-rule fixture (no-instanceof-array, prefer-at); no
-      existing finding moved.
+      The dependency bump hoists yargs into the root node_modules, so the cli-floor
+      require-command-example fixture's `import yargs` now resolves: import-next/no-unresolved
+      gives way to import-next/no-extraneous-dependencies on the same line. No rule's own
+      behavior changed.

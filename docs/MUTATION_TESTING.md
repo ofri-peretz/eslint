@@ -93,7 +93,15 @@ like that fixture. The corpus answers that.
 ## The ratchet
 
 [`.agent/mutation-baseline.json`](../.agent/mutation-baseline.json) holds a
-banked score per rule. A plugin with an entry there is **opted in**.
+banked score per rule. **Every plugin has an entry**, so every plugin is opted in;
+a rule nobody has graded yet sits in its plugin's `pending` backlog. A lock
+test fails when a plugin is missing, so a **new rule in any plugin** fails CI
+until its score is banked:
+
+```bash
+npm run mutation -- --plugin <name> --rules <new-rule>                    # run, then kill survivors with fixtures
+npm run mutation -- --plugin <name> --rules <new-rule> --update-baseline  # bank it
+```
 
 - A rule whose score drops below its banked score **fails** the run.
 - A rule in an opted-in plugin with **no** banked score fails too — a new rule
