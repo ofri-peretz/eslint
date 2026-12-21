@@ -16,10 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: e09147ec4a09
-    head: a541710d5def
+    base: a541710d5def
+    head: b62810ae3307
     reason: >-
-      The per-rule fixtures for modernization/no-global-this, prefer-promise-shorthand and
-      prefer-while are new files. import-next/unambiguous reports the script-style fixture
-      the same way it does every other by-rule fixture (no-instanceof-array, prefer-at); no
-      existing finding moved.
+      modernization/prefer-string-slice is new and reports `location.hash.substring(1)` in
+      CWE-079/vulnerable/document-write-dynamic.js:6, a true positive (`slice(1)` is the same
+      call). The existing browser-security/no-innerhtml finding on line 7 did not move.
