@@ -29,27 +29,17 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 14    | 1      | 13       |
-| `strict`      | 14    | 14     | 0        |
+| `recommended` | 23    | 1      | 22       |
+| `strict`      | 23    | 23     | 0        |
 
 ### `recommended`
 
-14 rules:
+23 rules:
 
-- `no-instanceof-array` (error): Prefer Array.isArray() over instanceof Array, and typeof over instanceof String/Number/Boolean/BigInt/Symbol/Function.
-- `prefer-at` (warn): Prefer .at() method over bracket notation for accessing elements from the end.
-- `prefer-event-target` (warn): Prefer EventTarget over EventEmitter for cross-platform compatibility.
-- `prefer-template-literal` (warn): Prefer template literals over string concatenation with the + operator.
-- `no-global-this` (warn): Disallow `this` at the top level of a script or module.
-- `prefer-promise-shorthand` (warn): Prefer `Promise.resolve(x)` / `Promise.reject(x)` over a Promise whose executor only settles it.
-- `prefer-while` (warn): Prefer `while` over a `for` loop that has only a test.
-- `prefer-type-guard` (warn): Prefer a type predicate (`x is T`) over `boolean` for a function that only tests the type of its parameter.
-- `prefer-abort-signal-any` (warn): Prefer `AbortSignal.any([...])` over forwarding several signals into one `AbortController`.
-- `prefer-abort-signal-timeout` (warn): Prefer `AbortSignal.timeout(ms)` over an `AbortController` aborted by `setTimeout`.
-- `prefer-add-event-listener` (warn): Prefer `addEventListener` over assigning to an `on<event>` handler property.
-- `prefer-add-event-listener-options` (warn): Prefer an options object over a boolean in `.addEventListener()`.
-- `prefer-aggregate-error` (warn): Prefer `AggregateError` when throwing a collected array of errors.
-- `prefer-array-find` (warn): Prefer `.find(…)` over taking the first element of `.filter(…)`.
+README.md describes each rule.
+
+- error: `no-instanceof-array`
+- warn: `prefer-at`, `prefer-event-target`, `prefer-template-literal`, `no-global-this`, `prefer-promise-shorthand`, `prefer-while`, `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`, `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`
 
 ### `strict`
 

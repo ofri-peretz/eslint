@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.6.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-math-random-crypto` also reports a `Math.random()` draw passed as the key, IV or salt of a `node:crypto` call (`createHmac`, `createCipheriv`, `pbkdf2`, `scrypt`, `hkdf`, …), whatever the value is named.
+
 ## 6.5.1
 
 ### Patch Changes

@@ -3,8 +3,10 @@
   "icon": "BookOpen",
   "defaultOpen": false,
   "pages": [
+    "new-for-builtins",
     "no-global-this",
     "no-instanceof-array",
+    "no-new-array",
     "prefer-abort-signal-any",
     "prefer-abort-signal-timeout",
     "prefer-add-event-listener",
@@ -12,10 +14,17 @@
     "prefer-aggregate-error",
     "prefer-array-find",
     "prefer-at",
+    "prefer-bigint-literals",
+    "prefer-date-now",
     "prefer-event-target",
+    "prefer-math-trunc",
     "prefer-promise-shorthand",
+    "prefer-reflect-apply",
+    "prefer-string-slice",
+    "prefer-string-trim-start-end",
     "prefer-template-literal",
     "prefer-type-guard",
-    "prefer-while"
+    "prefer-while",
+    "throw-new-error"
   ]
 }

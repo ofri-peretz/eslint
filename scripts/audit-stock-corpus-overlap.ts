@@ -149,12 +149,10 @@ export function computeOverlap(
   // multiple namespaces (e.g. `no-deprecated` in both `import` and
   // `typescript`); we track all of them.
   const slugToOxlintNs = new Map<string, Set<string>>();
-  let oxlintTotal = 0;
   for (const ns of oxlintNamespaces) {
     for (const slug of ns.rules) {
       if (!slugToOxlintNs.has(slug)) slugToOxlintNs.set(slug, new Set());
       slugToOxlintNs.get(slug)!.add(ns.namespace);
-      oxlintTotal += 1;
     }
   }
   const oxlintUniqueSlugs = slugToOxlintNs.size;

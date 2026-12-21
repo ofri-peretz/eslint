@@ -18,6 +18,15 @@ import { preferAddEventListener } from './rules/prefer-add-event-listener';
 import { preferAddEventListenerOptions } from './rules/prefer-add-event-listener-options';
 import { preferAggregateError } from './rules/prefer-aggregate-error';
 import { preferArrayFind } from './rules/prefer-array-find';
+import { preferStringTrimStartEnd } from './rules/prefer-string-trim-start-end';
+import { preferDateNow } from './rules/prefer-date-now';
+import { preferStringSlice } from './rules/prefer-string-slice';
+import { throwNewError } from './rules/throw-new-error';
+import { preferBigintLiterals } from './rules/prefer-bigint-literals';
+import { preferReflectApply } from './rules/prefer-reflect-apply';
+import { newForBuiltins } from './rules/new-for-builtins';
+import { noNewArray } from './rules/no-new-array';
+import { preferMathTrunc } from './rules/prefer-math-trunc';
 
 import { TSESLint, withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 
@@ -42,6 +51,15 @@ export const rules: Record<
   'prefer-add-event-listener-options': preferAddEventListenerOptions,
   'prefer-aggregate-error': preferAggregateError,
   'prefer-array-find': preferArrayFind,
+  'prefer-string-trim-start-end': preferStringTrimStartEnd,
+  'prefer-date-now': preferDateNow,
+  'prefer-string-slice': preferStringSlice,
+  'throw-new-error': throwNewError,
+  'prefer-bigint-literals': preferBigintLiterals,
+  'prefer-reflect-apply': preferReflectApply,
+  'new-for-builtins': newForBuiltins,
+  'no-new-array': noNewArray,
+  'prefer-math-trunc': preferMathTrunc,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -83,6 +101,15 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   'modernization/prefer-add-event-listener-options': 'warn',
   'modernization/prefer-aggregate-error': 'warn',
   'modernization/prefer-array-find': 'warn',
+  'modernization/prefer-string-trim-start-end': 'warn',
+  'modernization/prefer-date-now': 'warn',
+  'modernization/prefer-string-slice': 'warn',
+  'modernization/throw-new-error': 'warn',
+  'modernization/prefer-bigint-literals': 'warn',
+  'modernization/prefer-reflect-apply': 'warn',
+  'modernization/new-for-builtins': 'warn',
+  'modernization/no-new-array': 'warn',
+  'modernization/prefer-math-trunc': 'warn',
 };
 
 export const configs: Record<string, TSESLint.FlatConfig.Config> = {

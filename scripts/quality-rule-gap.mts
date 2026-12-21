@@ -38,6 +38,17 @@ const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
 const MAP: Record<string, string> = {
   // ── unicorn ──
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
+  'unicorn/prefer-string-trim-start-end':
+    'covered:modernization/prefer-string-trim-start-end',
+  'unicorn/prefer-date-now': 'covered:modernization/prefer-date-now',
+  'unicorn/prefer-string-slice': 'covered:modernization/prefer-string-slice',
+  'unicorn/throw-new-error': 'covered:modernization/throw-new-error',
+  'unicorn/prefer-bigint-literals':
+    'covered:modernization/prefer-bigint-literals',
+  'unicorn/prefer-reflect-apply': 'covered:modernization/prefer-reflect-apply',
+  'unicorn/new-for-builtins': 'covered:modernization/new-for-builtins',
+  'unicorn/no-new-array': 'covered:modernization/no-new-array',
+  'unicorn/prefer-math-trunc': 'covered:modernization/prefer-math-trunc',
   'unicorn/no-barrel-files': 'covered:import-next/no-barrel-file',
   'unicorn/prefer-module': 'partial:import-next/no-commonjs',
   'unicorn/no-magic-array-flat-depth': 'partial:conventions/no-magic-numbers',
@@ -132,7 +143,7 @@ const MAP: Record<string, string> = {
     'covered:express-security/no-insecure-cookie-options',
   'sonarjs/cookie-no-httponly':
     'covered:browser-security/require-cookie-secure-attrs',
-  'sonarjs/pseudo-random': 'partial:node-security/no-math-random-crypto',
+  'sonarjs/pseudo-random': 'covered:node-security/no-math-random-crypto',
   'sonarjs/file-uploads': 'covered:express-security/require-upload-size-limit',
   'sonarjs/xml-parser-xxe': 'covered:secure-coding/no-xxe-injection',
   'sonarjs/post-message':

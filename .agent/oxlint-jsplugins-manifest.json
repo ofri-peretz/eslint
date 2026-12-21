@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 634,
-  "oxlintCompatible": 634,
+  "totalRules": 643,
+  "oxlintCompatible": 643,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1741,8 +1741,14 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 14,
+      "ruleCount": 23,
       "rules": [
+        {
+          "name": "new-for-builtins",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
         {
           "name": "no-global-this",
           "portability": "compatible",
@@ -1751,6 +1757,12 @@
         },
         {
           "name": "no-instanceof-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-new-array",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1798,13 +1810,49 @@
           "isTypeAware": true
         },
         {
+          "name": "prefer-bigint-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-date-now",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-event-target",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "prefer-math-trunc",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-promise-shorthand",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-reflect-apply",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-slice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-trim-start-end",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1823,6 +1871,12 @@
         },
         {
           "name": "prefer-while",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "throw-new-error",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4435,8 +4489,10 @@
       "require-tool-input-schema"
     ],
     "modernization": [
+      "new-for-builtins",
       "no-global-this",
       "no-instanceof-array",
+      "no-new-array",
       "prefer-abort-signal-any",
       "prefer-abort-signal-timeout",
       "prefer-add-event-listener",
@@ -4444,11 +4500,18 @@
       "prefer-aggregate-error",
       "prefer-array-find",
       "prefer-at",
+      "prefer-bigint-literals",
+      "prefer-date-now",
       "prefer-event-target",
+      "prefer-math-trunc",
       "prefer-promise-shorthand",
+      "prefer-reflect-apply",
+      "prefer-string-slice",
+      "prefer-string-trim-start-end",
       "prefer-template-literal",
       "prefer-type-guard",
-      "prefer-while"
+      "prefer-while",
+      "throw-new-error"
     ],
     "modularity": [
       "ddd-anemic-domain-model",
