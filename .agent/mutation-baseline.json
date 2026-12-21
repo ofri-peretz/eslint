@@ -1986,9 +1986,9 @@
           "timeout": 0
         },
         "maintainability/no-unnecessary-array-flat-map": {
-          "score": 96.2,
-          "killed": 51,
-          "survived": 2,
+          "score": 98,
+          "killed": 49,
+          "survived": 1,
           "noCoverage": 0,
           "timeout": 0
         },
