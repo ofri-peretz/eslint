@@ -457,13 +457,24 @@
     "@istanbuljs/load-nyc-config": {
       "js-yaml": "^4.1.0"
     },
-    "tar": "^7.5.24",
+    "tar": "^8.1.10",
     "ws": "^8.23.0",
     "@verdaccio/core": {
       "minimatch": "^11.0.10"
     },
     "@verdaccio/package-filter": {
       "minimatch": "^11.0.10"
+    },
+    "@typescript-eslint/typescript-estree": {
+      "minimatch": "^11.0.10"
+    },
+    "eslint-plugin-n": {
+      "minimatch": "^11.0.10"
+    },
+    "@microsoft/eslint-plugin-sdl": {
+      "eslint-plugin-n": {
+        "minimatch": "^11.0.10"
+      }
     }
   },
   "dependencies": {
