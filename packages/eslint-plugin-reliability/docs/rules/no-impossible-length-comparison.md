@@ -52,6 +52,8 @@ The number may be a literal (`-1`), a `Number`/`Math` constant (`-Number.EPSILON
 - Optional chains (`a?.length < 0`, `(a?.items).length < 0`), where the value may be `undefined`.
 - An object literal binding (`const o = { length: -1 }; o.length < 0`): its `length` is whatever it says.
 - A `.width`, `.height` or `.depth` check on the same object as an operand of an enclosing `&&` (`d.width && d.length < 0`): `length` is a dimension there, not a count.
+- `.size` on a parameter or local that is not a `Map`/`Set` (`new Map()`, or a `Map<K, V>`/`Set<T>` annotation): it is a plain record whose numeric `size` field (a file size, a bubble size) may use a negative sentinel. `.size` on an undeclared name is still reported.
+- A read that `typeof x.length === 'number'` or `Number.isInteger/isSafeInteger/isFinite(x.length)` guards in the same `&&` chain: it is a plain number field, not a collection length.
 - A computed key that is not a static string (`a[k]`). `a['length']` is read like `a.length`.
 - Comparisons with a `let`, a parameter, or any other value that can change.
 

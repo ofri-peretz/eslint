@@ -9,11 +9,17 @@ const BODY = {
   Func: 'function f() { return this.x; }',
   Field: 'class A { a = this.b; }',
   Global: 'globalThis.a = 1;',
+  Read: 'const v = this.value;',
+  Argument: 'register(this);',
+  NestedArrow: 'const f = () => () => this.x;',
+  ThisParam: 'function f(this: Window) { return this.x; }',
+  StaticBlock: 'class A { static { this.x = 1; } }',
+  Template: 'const s = `${this.x}`;',
 };
 
 module.exports = {
   rule: 'no-global-this',
-  domain: 7,
+  domain: 13,
   traces: 300,
   key: keyOf('shape'),
   code: (s) => BODY[tag(s.shape)],

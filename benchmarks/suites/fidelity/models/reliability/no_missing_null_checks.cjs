@@ -26,6 +26,7 @@ const DEREF = {
   Bracket: (v) => [`out = ${v}['name'];`],
   MethodCall: (v) => [`out = ${v}.toString();`],
   Destructure: (v) => [`const { name } = ${v};`, 'out = name;'],
+  ForOf: (v) => [`for (const item of ${v}) {`, '  out = String(item);', '}'],
 };
 
 function guarded(guard, deref) {
@@ -52,6 +53,16 @@ function guarded(guard, deref) {
       return read('hit!');
     case 'GuardOtherBinding':
       return ['if (other) {', ...read('hit').map((l) => `  ${l}`), '}'];
+    case 'NullBranch':
+      return [
+        'if (hit === undefined) {',
+        ...read('hit').map((l) => `  ${l}`),
+        '}',
+      ];
+    case 'AndNullish':
+      return [`out = hit == null && ${inline('hit')};`];
+    case 'OrNotNull':
+      return [`out = hit != null || ${inline('hit')};`];
     default: // NullishFallback
       return read('(hit ?? fallback)');
   }
@@ -60,8 +71,8 @@ function guarded(guard, deref) {
 module.exports = withTestFile(
   {
     rule: 'no-missing-null-checks',
-    // Evidences 11; Guards 11 x 2 evidences; Derefs 4 x 2 evidences x 2 guards.
-    domain: 11 + 22 + 16,
+    // Evidences 11; Guards 14 x 3 evidences; Derefs 5 x 2 evidences x 2 guards.
+    domain: 11 + 42 + 20,
     traces: 900,
     key: keyOf('focus', 'evidence', 'guard', 'deref'),
     code: (s) =>

@@ -65,10 +65,6 @@ describe('no-unhandled-promise — a call is not a promise', () => {
         name: 'a wrapper chained through a computed catch',
         code: 'wrap(fetch(url))["catch"](handle);',
       },
-      {
-        name: 'a wrapper chained through a computed finally',
-        code: 'wrap(fetch(url))["finally"](handle);',
-      },
       // CALLEE position, not argument position. `fetch(url)(arg)` calls the
       // result, so the outer call is not "a promise handed to something" — it
       // is the promise being invoked, which this rule does not report on.
@@ -173,6 +169,14 @@ describe('no-unhandled-promise — a call is not a promise', () => {
       },
     ],
     invalid: [
+      {
+        // `.finally` only exists on promises and passes a rejection through,
+        // so the outer call floats once; the inner call is skipped.
+        name: 'a wrapper chained through a computed finally reports once',
+        code: 'wrap(fetch(url))["finally"](handle);',
+        errors: [{ messageId: 'unhandledPromise' }],
+      },
+
       {
         // Reaches the RESOLVER arm of the outer-call test: `load` is a local
         // async function, so deciding whether the outer call is a promise

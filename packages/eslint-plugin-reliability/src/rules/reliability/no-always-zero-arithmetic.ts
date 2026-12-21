@@ -11,6 +11,9 @@
  * Reported: `*` or `&` with a literal `0` on either side, and `/` with a
  * literal `0` on the left. `x / 0` is a different bug (Infinity) and is not
  * reported here.
+ * Not reported: `x * 0 === 0` and its `!==`, `==`, `!=` forms (either side).
+ * It is the finite-number test: `NaN * 0` and `Infinity * 0` are `NaN`, which
+ * never equals `0`, so the product only compares equal to `0` for a finite `x`.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -25,6 +28,20 @@ type RuleOptions = [];
 
 const isZero = (n: TSESTree.Node): boolean =>
   n.type === AST_NODE_TYPES.Literal && n.value === 0;
+
+const EQUALITY = new Set(['===', '!==', '==', '!=']);
+
+/** `x * 0 === 0`: the `x` is finite exactly when this holds. */
+function isFiniteTest(node: TSESTree.BinaryExpression): boolean {
+  const parent = node.parent;
+  if (
+    node.operator !== '*' ||
+    parent.type !== AST_NODE_TYPES.BinaryExpression ||
+    !EQUALITY.has(parent.operator)
+  )
+    return false;
+  return isZero(parent.left === node ? parent.right : parent.left);
+}
 
 const DOC =
   'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-always-zero-arithmetic.md';
@@ -62,7 +79,7 @@ export const noAlwaysZeroArithmetic = createRule<RuleOptions, MessageIds>({
           op === '*' || op === '&'
             ? isZero(left) || isZero(right)
             : op === '/' && isZero(left);
-        if (hit)
+        if (hit && !isFiniteTest(node))
           context.report({ node, messageId: 'alwaysZero', data: { op } });
       },
     };

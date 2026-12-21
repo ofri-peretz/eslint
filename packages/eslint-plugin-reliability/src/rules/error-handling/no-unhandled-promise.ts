@@ -382,9 +382,20 @@ export function hasPromiseEvidence(
     // silent the moment a `.finally` was appended to it.
     if (
       (member === 'finally' || member === 'catch') &&
-      object.type === 'CallExpression'
+      object.type === 'CallExpression' &&
+      hasPromiseEvidence(object, promiseReturning, resolveBinding)
     ) {
-      return hasPromiseEvidence(object, promiseReturning, resolveBinding);
+      return true;
+    }
+    // `.finally(fn)` straight on a call's result: no other API this rule
+    // meets takes a `finally` callback, and the promise's rejection passes
+    // through it untouched, so `x().finally(fn)` floats whatever `x` is.
+    if (
+      member === 'finally' &&
+      object.type === 'CallExpression' &&
+      node.arguments.length === 1
+    ) {
+      return true;
     }
     return object.type === 'Identifier' && promiseReturning.has(object.name);
   }
@@ -392,10 +403,78 @@ export function hasPromiseEvidence(
   if (node.callee.type === 'Identifier') {
     if (promiseReturning.has(node.callee.name)) return true;
     const bound = resolveBinding(node.callee.name);
-    return isAsyncFunctionNode(bound) || isPromiseReturningAnnotation(bound);
+    return (
+      isAsyncFunctionNode(bound) ||
+      isPromiseReturningAnnotation(bound) ||
+      returnsPromiseExpression(bound)
+    );
   }
 
   return false;
+}
+
+/** A returned value that is a promise by its own syntax: no scope lookups. */
+function isPromiseValue(value: TSESTree.Node | null | undefined): boolean {
+  if (!value) return false;
+  if (
+    value.type === AST_NODE_TYPES.NewExpression &&
+    value.callee.type === AST_NODE_TYPES.Identifier &&
+    value.callee.name === 'Promise'
+  ) {
+    return true;
+  }
+  return (
+    value.type === AST_NODE_TYPES.CallExpression &&
+    hasPromiseEvidence(value, new Set(), () => null)
+  );
+}
+
+/**
+ * A NON-async function that hands a promise back: `function load() { return
+ * Promise.reject(e) }`, `() => new Promise(...)`, `() => p.then(f)`. Calling it
+ * produces a promise exactly as an `async` function does, so an un-awaited
+ * call is as floating. Any `return` of the function's OWN body counts (nested
+ * functions return for themselves); the other branch may throw or return a
+ * plain value, the call can still yield a promise.
+ */
+function returnsPromiseExpression(
+  fn: TSESTree.Node | null | undefined,
+): boolean {
+  if (
+    !fn ||
+    (fn.type !== AST_NODE_TYPES.FunctionDeclaration &&
+      fn.type !== AST_NODE_TYPES.FunctionExpression &&
+      fn.type !== AST_NODE_TYPES.ArrowFunctionExpression) ||
+    fn.async ||
+    fn.generator
+  ) {
+    return false;
+  }
+  if (fn.body.type !== AST_NODE_TYPES.BlockStatement) {
+    return isPromiseValue(fn.body);
+  }
+  const visit = (node: unknown): boolean => {
+    if (!node || typeof node !== 'object') return false;
+    if (Array.isArray(node)) return node.some(visit);
+    const cur = node as TSESTree.Node;
+    if (typeof cur.type !== 'string') return false;
+    if (
+      cur.type === AST_NODE_TYPES.FunctionDeclaration ||
+      cur.type === AST_NODE_TYPES.FunctionExpression ||
+      cur.type === AST_NODE_TYPES.ArrowFunctionExpression
+    ) {
+      return false;
+    }
+    if (cur.type === AST_NODE_TYPES.ReturnStatement) {
+      return isPromiseValue(cur.argument);
+    }
+    return Object.keys(cur).some(
+      (key) =>
+        key !== 'parent' &&
+        visit((cur as unknown as Record<string, unknown>)[key]),
+    );
+  };
+  return visit(fn.body.body);
 }
 
 /**

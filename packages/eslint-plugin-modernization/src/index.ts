@@ -11,6 +11,22 @@ import { preferTemplateLiteral } from './rules/prefer-template-literal';
 import { noGlobalThis } from './rules/no-global-this';
 import { preferPromiseShorthand } from './rules/prefer-promise-shorthand';
 import { preferWhile } from './rules/prefer-while';
+import { preferTypeGuard } from './rules/prefer-type-guard';
+import { preferAbortSignalAny } from './rules/prefer-abort-signal-any';
+import { preferAbortSignalTimeout } from './rules/prefer-abort-signal-timeout';
+import { preferAddEventListener } from './rules/prefer-add-event-listener';
+import { preferAddEventListenerOptions } from './rules/prefer-add-event-listener-options';
+import { preferAggregateError } from './rules/prefer-aggregate-error';
+import { preferArrayFind } from './rules/prefer-array-find';
+import { preferStringTrimStartEnd } from './rules/prefer-string-trim-start-end';
+import { preferDateNow } from './rules/prefer-date-now';
+import { preferStringSlice } from './rules/prefer-string-slice';
+import { throwNewError } from './rules/throw-new-error';
+import { preferBigintLiterals } from './rules/prefer-bigint-literals';
+import { preferReflectApply } from './rules/prefer-reflect-apply';
+import { newForBuiltins } from './rules/new-for-builtins';
+import { noNewArray } from './rules/no-new-array';
+import { preferMathTrunc } from './rules/prefer-math-trunc';
 
 import { TSESLint, withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 
@@ -28,6 +44,22 @@ export const rules: Record<
   'no-global-this': noGlobalThis,
   'prefer-promise-shorthand': preferPromiseShorthand,
   'prefer-while': preferWhile,
+  'prefer-type-guard': preferTypeGuard,
+  'prefer-abort-signal-any': preferAbortSignalAny,
+  'prefer-abort-signal-timeout': preferAbortSignalTimeout,
+  'prefer-add-event-listener': preferAddEventListener,
+  'prefer-add-event-listener-options': preferAddEventListenerOptions,
+  'prefer-aggregate-error': preferAggregateError,
+  'prefer-array-find': preferArrayFind,
+  'prefer-string-trim-start-end': preferStringTrimStartEnd,
+  'prefer-date-now': preferDateNow,
+  'prefer-string-slice': preferStringSlice,
+  'throw-new-error': throwNewError,
+  'prefer-bigint-literals': preferBigintLiterals,
+  'prefer-reflect-apply': preferReflectApply,
+  'new-for-builtins': newForBuiltins,
+  'no-new-array': noNewArray,
+  'prefer-math-trunc': preferMathTrunc,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -46,7 +78,7 @@ withCanonicalDocsUrls('plugin-modernization', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-modernization',
-    version: '4.1.1',
+    version: '4.3.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -62,6 +94,22 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   'modernization/no-global-this': 'warn',
   'modernization/prefer-promise-shorthand': 'warn',
   'modernization/prefer-while': 'warn',
+  'modernization/prefer-type-guard': 'warn',
+  'modernization/prefer-abort-signal-any': 'warn',
+  'modernization/prefer-abort-signal-timeout': 'warn',
+  'modernization/prefer-add-event-listener': 'warn',
+  'modernization/prefer-add-event-listener-options': 'warn',
+  'modernization/prefer-aggregate-error': 'warn',
+  'modernization/prefer-array-find': 'warn',
+  'modernization/prefer-string-trim-start-end': 'warn',
+  'modernization/prefer-date-now': 'warn',
+  'modernization/prefer-string-slice': 'warn',
+  'modernization/throw-new-error': 'warn',
+  'modernization/prefer-bigint-literals': 'warn',
+  'modernization/prefer-reflect-apply': 'warn',
+  'modernization/new-for-builtins': 'warn',
+  'modernization/no-new-array': 'warn',
+  'modernization/prefer-math-trunc': 'warn',
 };
 
 export const configs: Record<string, TSESLint.FlatConfig.Config> = {

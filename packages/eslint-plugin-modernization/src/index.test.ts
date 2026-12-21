@@ -21,8 +21,24 @@ describe('eslint-plugin-modernization plugin interface', () => {
       'no-global-this',
       'prefer-promise-shorthand',
       'prefer-while',
+      'prefer-type-guard',
+      'prefer-abort-signal-any',
+      'prefer-abort-signal-timeout',
+      'prefer-add-event-listener',
+      'prefer-add-event-listener-options',
+      'prefer-aggregate-error',
+      'prefer-array-find',
+      'prefer-string-trim-start-end',
+      'prefer-date-now',
+      'prefer-string-slice',
+      'throw-new-error',
+      'prefer-bigint-literals',
+      'prefer-reflect-apply',
+      'new-for-builtins',
+      'no-new-array',
+      'prefer-math-trunc',
     ]);
-    expect(ruleKeys.length).toBe(7);
+    expect(ruleKeys.length).toBe(23);
   });
 
   describe('configurations', () => {

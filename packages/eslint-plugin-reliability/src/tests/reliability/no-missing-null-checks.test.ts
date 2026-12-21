@@ -719,13 +719,20 @@ describe('no-missing-null-checks', () => {
     });
 
     ruleTester.run('if-statement guard variants', noMissingNullChecks, {
-      valid: [
-        // Equality-to-null test text matches — current behavior treats any
-        // ===/==/!==/!= comparison against null/undefined as "has a check"
-        { code: 'if (obj === null) { obj.prop; }', filename: 'src/utils.ts' },
-        { code: 'if (obj == undefined) { obj.prop; }', filename: 'src/utils.ts' },
-      ],
+      valid: [],
       invalid: [
+        // A test that proves the value nullish makes the read in its own
+        // branch a certain error, not a guarded one.
+        {
+          code: 'if (obj === null) { obj.prop; }',
+          filename: 'src/utils.ts',
+          errors: [{ messageId: 'missingNullCheck' }],
+        },
+        {
+          code: 'if (obj == undefined) { obj.prop; }',
+          filename: 'src/utils.ts',
+          errors: [{ messageId: 'missingNullCheck' }],
+        },
         // Unrelated truthy test does not guard obj
         {
           code: 'let obj; if (ready) { obj.prop; }',

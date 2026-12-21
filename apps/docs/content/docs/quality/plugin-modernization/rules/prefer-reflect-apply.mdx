@@ -1,0 +1,56 @@
+---
+title: prefer-reflect-apply
+description: "Prefer `Reflect.apply()` over `Function#apply()`."
+tags: ['modernization']
+category: modernization
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-modernization`](https://www.npmjs.com/package/eslint-plugin-modernization).
+
+## Quick Summary
+
+| Aspect       | Details                                                                                                                              |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------ |
+| **Severity** | Warning (modern JavaScript)                                                                                                          |
+| **Auto-Fix** | Yes                                                                                                                                  |
+| **Category** | Modernization                                                                                                                        |
+| **Same as**  | [`unicorn/prefer-reflect-apply`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/prefer-reflect-apply.md) |
+
+## Examples
+
+### ❌ Incorrect
+
+```js
+const result = handler.apply(context, args);
+```
+
+### ✅ Correct
+
+```js
+const result = Reflect.apply(handler, context, args);
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- `apply` reached through a computed name or an alias.
+- Calls with a spread argument, and `fn.apply(thisArg)` without an argument list.
+- Any object with its own two-argument `apply` method is reported too, because the rule does not know types.
+
+## When Not To Use It
+
+Turn it off if `unicorn/prefer-reflect-apply` already runs on the same files.

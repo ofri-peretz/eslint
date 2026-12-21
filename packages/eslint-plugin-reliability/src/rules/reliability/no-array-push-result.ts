@@ -13,7 +13,10 @@
  * used. Skipped: a discarded result (a statement, `void`, the branch of a
  * ternary or `||` that is itself a statement, a non-last sequence item), a result whose
  * member is read (`router.push(...).catch(...)`), the expression body of a
- * `forEach` callback, `super.push(...)`, a result cast to a non-number type
+ * `forEach` callback (or a `return` in one, or a `deepForEach` helper, or a
+ * two-argument lodash `forEach(list, fn)`), a result compared with a number
+ * literal (`scans.push(scan) === 1`: the length is what is wanted),
+ * `super.push(...)`, a result cast to a non-number type
  * (`q.push(x) as Promise<T>`), a receiver the source proves
  * is not an array, and the well-known non-array `push` APIs below.
  */
@@ -26,6 +29,8 @@ import {
   propertyName,
 } from '@interlace/eslint-devkit';
 import { knownArray, knownNotArray } from '../../lib/array-receiver';
+
+const COMPARISON = new Set(['===', '!==', '==', '!=', '<', '<=', '>', '>=']);
 
 type MessageIds = 'pushResult';
 type RuleOptions = [];
@@ -103,17 +108,59 @@ function castAway(n: TSESTree.Node, top: TSESTree.Node): boolean {
   return false;
 }
 
-/** `xs.forEach(x => out.push(x))`: `forEach` drops the arrow's value. */
-function forEachBody(n: TSESTree.Node): boolean {
-  const fn = n.parent!;
-  if (fn.type !== AST_NODE_TYPES.ArrowFunctionExpression || fn.body !== n)
-    return false;
-  const call = fn.parent!;
+/** Names of iterators that drop the value their callback returns. */
+function dropsCallbackValue(call: TSESTree.CallExpression): boolean {
+  const callee = call.callee;
+  if (callee.type === AST_NODE_TYPES.MemberExpression)
+    return /^forEach$|[a-z\d]ForEach$/.test(propertyName(callee) ?? '');
+  // A bare `forEach(list, fn)` is lodash's; `deepForEach(list, fn)` is a helper.
   return (
-    call.type === AST_NODE_TYPES.CallExpression &&
-    call.callee.type === AST_NODE_TYPES.MemberExpression &&
-    propertyName(call.callee) === 'forEach'
+    callee.type === AST_NODE_TYPES.Identifier &&
+    (/[a-z\d]ForEach$/.test(callee.name) ||
+      (callee.name === 'forEach' && call.arguments.length >= 2))
   );
+}
+
+/**
+ * `xs.forEach(x => out.push(x))`, `forEach(xs, (x) => { return out.push(x); })`:
+ * the iterator drops the callback's value, expression body or `return` alike.
+ */
+function callbackValueDropped(n: TSESTree.Node): boolean {
+  let fn = n.parent!;
+  if (fn.type === AST_NODE_TYPES.ReturnStatement) {
+    for (let up: TSESTree.Node | undefined = fn.parent; up; up = up.parent) {
+      if (
+        up.type === AST_NODE_TYPES.ArrowFunctionExpression ||
+        up.type === AST_NODE_TYPES.FunctionExpression ||
+        up.type === AST_NODE_TYPES.FunctionDeclaration
+      ) {
+        fn = up;
+        break;
+      }
+    }
+  } else if (
+    fn.type !== AST_NODE_TYPES.ArrowFunctionExpression ||
+    fn.body !== n
+  )
+    return false;
+  const call = fn.parent;
+  return (
+    call?.type === AST_NODE_TYPES.CallExpression &&
+    call.arguments.includes(fn as TSESTree.CallExpressionArgument) &&
+    dropsCallbackValue(call)
+  );
+}
+
+/** `scans.push(scan) === 1`: compared with a number, so the length is wanted. */
+function comparedWithNumber(n: TSESTree.Node): boolean {
+  const parent = n.parent;
+  if (
+    parent?.type !== AST_NODE_TYPES.BinaryExpression ||
+    !COMPARISON.has(parent.operator)
+  )
+    return false;
+  const other = parent.left === n ? parent.right : parent.left;
+  return other.type === AST_NODE_TYPES.Literal && Number.isFinite(other.value);
 }
 
 export const noArrayPushResult = createRule<RuleOptions, MessageIds>({
@@ -156,7 +203,12 @@ export const noArrayPushResult = createRule<RuleOptions, MessageIds>({
         const typed = outermost(node);
         if (castAway(node, typed)) return;
         const top = consumer(typed);
-        if (top === null || forEachBody(top)) return;
+        if (
+          top === null ||
+          callbackValueDropped(top) ||
+          comparedWithNumber(top)
+        )
+          return;
         const parent = top.parent!;
         if (
           parent.type === AST_NODE_TYPES.ExpressionStatement ||

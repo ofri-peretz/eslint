@@ -1082,13 +1082,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/maintainability/max-nested-calls": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/maintainability/max-parameters": {
       "cases": 25,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/max-switch-cases": {
-      "cases": 6,
+      "cases": 7,
       "failed": 0,
       "examples": []
     },
@@ -1098,7 +1103,12 @@
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/no-duplicate-string": {
-      "cases": 27,
+      "cases": 26,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-intermediate-array-in-for-of": {
+      "cases": 12,
       "failed": 0,
       "examples": []
     },
@@ -1123,7 +1133,7 @@
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/no-nested-assignment": {
-      "cases": 15,
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
@@ -1138,12 +1148,22 @@
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/no-nested-template-literals": {
-      "cases": 7,
+      "cases": 9,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/no-nested-ternary": {
       "cases": 69,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-outer-scope-in-isolated-function": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/maintainability/no-redundant-assignment": {
+      "cases": 12,
       "failed": 0,
       "examples": []
     },
@@ -1158,7 +1178,7 @@
       "examples": []
     },
     "eslint-plugin-maintainability/maintainability/no-redundant-promise-wrap": {
-      "cases": 18,
+      "cases": 36,
       "failed": 0,
       "examples": []
     },
@@ -1197,13 +1217,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-maintainability/max-nested-calls": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-maintainability/max-parameters": {
       "cases": 25,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-maintainability/max-switch-cases": {
-      "cases": 6,
+      "cases": 7,
       "failed": 0,
       "examples": []
     },
@@ -1213,7 +1238,12 @@
       "examples": []
     },
     "eslint-plugin-maintainability/no-duplicate-string": {
-      "cases": 27,
+      "cases": 26,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-intermediate-array-in-for-of": {
+      "cases": 12,
       "failed": 0,
       "examples": []
     },
@@ -1238,7 +1268,7 @@
       "examples": []
     },
     "eslint-plugin-maintainability/no-nested-assignment": {
-      "cases": 15,
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
@@ -1253,12 +1283,22 @@
       "examples": []
     },
     "eslint-plugin-maintainability/no-nested-template-literals": {
-      "cases": 7,
+      "cases": 9,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-maintainability/no-nested-ternary": {
       "cases": 69,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-outer-scope-in-isolated-function": {
+      "cases": 15,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-maintainability/no-redundant-assignment": {
+      "cases": 12,
       "failed": 0,
       "examples": []
     },
@@ -1273,7 +1313,7 @@
       "examples": []
     },
     "eslint-plugin-maintainability/no-redundant-promise-wrap": {
-      "cases": 18,
+      "cases": 36,
       "failed": 0,
       "examples": []
     },

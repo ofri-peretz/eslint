@@ -67,6 +67,9 @@ import { promiseExecutorParamNames } from './rules/reliability/promise-executor-
 import { noNonstandardPromiseMethod } from './rules/reliability/no-nonstandard-promise-method';
 import { validPromiseMethodArgs } from './rules/reliability/valid-promise-method-args';
 import { preferCatch } from './rules/reliability/prefer-catch';
+import { noFutureReservedWord } from './rules/reliability/no-future-reserved-word';
+import { consistentNewCall } from './rules/reliability/consistent-new-call';
+import { noDuplicateTypeConstituent } from './rules/reliability/no-duplicate-type-constituent';
 import { requireJoinSeparator } from './rules/reliability/require-join-separator';
 import { noConfusingArraySplice } from './rules/reliability/no-confusing-array-splice';
 import { noConfusingArrayWith } from './rules/reliability/no-confusing-array-with';
@@ -132,6 +135,9 @@ export const rules = {
   'no-nonstandard-promise-method': noNonstandardPromiseMethod,
   'valid-promise-method-args': validPromiseMethodArgs,
   'prefer-catch': preferCatch,
+  'no-future-reserved-word': noFutureReservedWord,
+  'consistent-new-call': consistentNewCall,
+  'no-duplicate-type-constituent': noDuplicateTypeConstituent,
   'require-join-separator': requireJoinSeparator,
   'no-confusing-array-splice': noConfusingArraySplice,
   'no-confusing-array-with': noConfusingArrayWith,
@@ -198,6 +204,9 @@ export const rules = {
   'reliability/no-nonstandard-promise-method': noNonstandardPromiseMethod,
   'reliability/valid-promise-method-args': validPromiseMethodArgs,
   'reliability/prefer-catch': preferCatch,
+  'reliability/no-future-reserved-word': noFutureReservedWord,
+  'reliability/consistent-new-call': consistentNewCall,
+  'reliability/no-duplicate-type-constituent': noDuplicateTypeConstituent,
   'reliability/require-join-separator': requireJoinSeparator,
   'reliability/no-confusing-array-splice': noConfusingArraySplice,
   'reliability/no-confusing-array-with': noConfusingArrayWith,
@@ -219,7 +228,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.12.1',
+    version: '5.13.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -246,6 +255,9 @@ export const configs = {
       'reliability/no-overwritten-element': 'error',
       'reliability/no-label-in-switch': 'error',
       'reliability/no-then-property': 'error',
+      'reliability/no-future-reserved-word': 'error',
+      'reliability/consistent-new-call': 'error',
+      'reliability/no-duplicate-type-constituent': 'error',
       'reliability/no-write-only-collection': 'warn',
       'reliability/no-empty-collection-read': 'warn',
       'reliability/no-mismatched-loop-counter': 'warn',
