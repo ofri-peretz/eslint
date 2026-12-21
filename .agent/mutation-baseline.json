@@ -1708,6 +1708,82 @@
         "utils/import-bindings",
         "utils/route-shapes"
       ]
+    },
+    "modernization": {
+      "rules": {
+        "new-for-builtins": {
+          "score": 86.8,
+          "killed": 33,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-new-array": {
+          "score": 87.7,
+          "killed": 43,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-bigint-literals": {
+          "score": 80.5,
+          "killed": 54,
+          "survived": 13,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-date-now": {
+          "score": 85.5,
+          "killed": 59,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-math-trunc": {
+          "score": 87.2,
+          "killed": 41,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-reflect-apply": {
+          "score": 86.5,
+          "killed": 58,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-string-slice": {
+          "score": 81.8,
+          "killed": 72,
+          "survived": 16,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-string-trim-start-end": {
+          "score": 90.9,
+          "killed": 20,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "throw-new-error": {
+          "score": 90,
+          "killed": 18,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
+      "pending": [
+        "no-global-this",
+        "no-instanceof-array",
+        "prefer-at",
+        "prefer-event-target",
+        "prefer-promise-shorthand",
+        "prefer-template-literal",
+        "prefer-while"
+      ]
     }
   }
 }

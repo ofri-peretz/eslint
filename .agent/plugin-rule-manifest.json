@@ -1136,6 +1136,46 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "expression-complexity": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "max-switch-cases": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-duplicate-string": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-nested-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-nested-functions": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-nested-switch": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-nested-template-literals": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-redundant-boolean": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-mcp-sdk-security": {
@@ -1267,6 +1307,51 @@
       "confidence": "review-prompt"
     },
     "prefer-while": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "new-for-builtins": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-new-array": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-bigint-literals": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-date-now": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-math-trunc": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-reflect-apply": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-string-slice": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-string-trim-start-end": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "throw-new-error": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"

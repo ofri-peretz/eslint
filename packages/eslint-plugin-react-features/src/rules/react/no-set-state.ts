@@ -18,10 +18,7 @@ type MessageIds = 'noSetState';
 export const noSetState = createRule<[], MessageIds>({
   name: 'no-set-state',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-set-state',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-set-state' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-set-state.md',

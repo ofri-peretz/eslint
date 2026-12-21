@@ -77,9 +77,17 @@ const tokenResponse = await oauth2Client.getToken(authCode);
 const accessToken = tokenResponse.tokens.access_token; // ✅ OAuth flow
 ```
 
-## ⚙️ Configuration
+## Options
 
-This rule has no configuration options.
+| Option | Type | Default | What it does |
+| ------ | ---- | ------- | ------------ |
+| `sessionWords` | `string[]` | `["session","token"]` | Variable-name substrings that mark a literal as a session credential. Replaces the default list, so include the defaults you still want. |
+
+If your code names these values differently, add your word:
+
+```js
+'secure-coding/no-hardcoded-session-tokens': ['error', { sessionWords: ['session', 'token', 'sesion'] }],
+```
 
 <WhenNotToUse />
 
@@ -122,6 +130,21 @@ const token = atob(encoded);
 
 **Mitigation**: Never store tokens in any encoded form in source code.
 
+## When Not To Use It
+
+- **Test files with fake tokens.** Tests often use a made-up JWT or session id to check parsing or middleware. Turn the rule off for the test folder only.
+- **Documentation and example code.** A sample that shows a sample token on purpose is not leaking one. Disable the rule on that line.
+- **A token that is public by design.** For example, a fixed token that identifies your app to a public analytics endpoint. Disable the rule on that line and say why.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-hardcoded-session-tokens -- fake token for the parser test
+const sessionToken = 'a1b2c3d4e5f6g7h8i9j0';
+```
+
+If the token grants access to anything real, do not disable the rule. Load it from the environment or get it from the server at run time, and revoke the one that was committed.
+
 ## 🔗 Related Rules
 
 - [`no-hardcoded-credentials`](./no-hardcoded-credentials) - Detect hardcoded passwords
@@ -132,9 +155,3 @@ const token = atob(encoded);
 - [CWE-798: Hard-coded Credentials](https://cwe.mitre.org/data/definitions/798.html)
 - [OWASP M1: Improper Credential Usage](https://owasp.org/www-project-mobile-top-10/)
 - [JWT Best Practices](https://tools.ietf.org/html/rfc8725)
-
-## ⚙️ Options
-
-| Option | Type | Default | Description |
-| ------ | ---- | ------- | ----------- |
-| `sessionWords` | `string[]` | `["session","token"]` | Variable-name substrings that mark a literal as a session credential. Replaces the default. |

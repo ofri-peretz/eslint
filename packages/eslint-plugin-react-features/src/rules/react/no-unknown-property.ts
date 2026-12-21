@@ -78,10 +78,7 @@ const docs = 'https://react.dev/learn/writing-markup-with-jsx#html-attributes';
 export const noUnknownProperty = createRule<Options, MessageIds>({
   name: 'no-unknown-property',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-unknown-property',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-unknown-property' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-unknown-property.md',

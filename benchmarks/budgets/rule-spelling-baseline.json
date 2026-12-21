@@ -66,6 +66,7 @@
     "packages/eslint-plugin-maintainability/src/rules/error-handling/no-unhandled-promise.ts::dotted-property-only::const methodName = node.callee.property.name;",
     "packages/eslint-plugin-maintainability/src/rules/error-handling/no-unhandled-promise.ts::dotted-property-only::const methodName = parent.property.name;",
     "packages/eslint-plugin-maintainability/src/rules/error-handling/no-unhandled-promise.ts::dotted-property-only::const methodName = parent.property.name;",
+    "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-boolean.ts::string-literal-only::node.type === AST_NODE_TYPES.Literal && typeof node.value === 'boolean';",
     "packages/eslint-plugin-mcp-sdk-security/src/rules/no-tool-description-injection/index.ts::bare-object-key-only::? prop.key.name",
     "packages/eslint-plugin-modernization/src/rules/no-new-array.ts::string-literal-only::arg.type === AST_NODE_TYPES.Literal && typeof arg.value === 'number';",
     "packages/eslint-plugin-modularity/src/rules/ddd-anemic-domain-model.ts::dotted-property-only::callee.property.type === 'Identifier' ? callee.property.name : '';",

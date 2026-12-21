@@ -20,9 +20,7 @@ const COMMENT_LIKE = /^\s*\/(\/|\*)/m;
 export const jsxNoCommentTextnodes = createRule<[], MessageIds>({
   name: 'jsx-no-comment-textnodes',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-    },
+    interop: { runtimes: ['eslint', 'oxlint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/jsx-no-comment-textnodes.md',

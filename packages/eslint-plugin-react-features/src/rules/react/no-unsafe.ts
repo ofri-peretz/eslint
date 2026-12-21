@@ -49,10 +49,7 @@ const LEGACY_METHODS: Record<string, { replacement: string }> = {
 export const noUnsafe = createRule<RuleOptions, MessageIds>({
   name: 'no-unsafe',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-unsafe',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-unsafe' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-unsafe.md',

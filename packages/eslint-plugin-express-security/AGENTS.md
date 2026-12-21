@@ -40,33 +40,10 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 27 rules:
 
-- `require-helmet` (error): Require helmet middleware for security headers in Express.js applications.
-- `no-permissive-cors` (error): Disallow overly permissive CORS configurations (wildcard origin, origin: true).
-- `require-csrf-protection` (warn): Require CSRF protection middleware for state-changing HTTP methods.
-- `no-insecure-cookie-options` (error): Require secure cookie flags (httpOnly, secure, sameSite) in Express.js.
-- `require-rate-limiting` (error): Require rate-limiting middleware in Express.js applications.
-- `no-graphql-introspection-production` (warn): Disallow GraphQL introspection in production environments.
-- `no-cors-credentials-wildcard` (error): Disallow credentials: true with wildcard CORS origin (CVE-2024-25124).
-- `require-express-body-parser-limits` (warn): Require size limits on Express.js body parsers to prevent DoS attacks.
-- `no-express-unsafe-regex-route` (error): Disallow ReDoS-vulnerable regular expressions in Express.js route patterns.
-- `no-exposed-debug-endpoints` (error): Detect debug endpoints without auth in Express applications.
-- `no-user-controlled-redirect` (error): Disallow res.redirect() with values directly from req.query / req.body / req.params.
-- `no-host-header-in-links` (error): Disallow building absolute URLs (reset/verification links) from the Host or X-Forwarded-Host request header.
-- `no-error-details-in-response` (error): Disallow sending caught error objects, stacks, or spreads of them in HTTP responses.
-- `no-sensitive-data-in-query` (warn): Disallow reading sensitive-named parameters (password, token, secret, ...) from req.query.
-- `no-user-controlled-render-locals` (error): Disallow res.render() with locals or view names sourced wholesale from req.body / req.query / req.params.
-- `no-static-root-exposure` (error): Disallow express.static() roots that expose the application directory and any serve-index usage.
-- `require-case-insensitive-path-guard` (warn): Require case-insensitive comparison when guarding protected paths via req.path / req.url / req.originalUrl.
-- `require-query-type-guard` (warn): Require a type guard or String() coercion before calling string methods on req.query values.
-- `no-disabled-helmet-protections` (error): Disallow disabling helmet security-header defaults: contentSecurityPolicy, frameguard/xFrameOptions, noSniff/xContentTypeOptions, referrerPolicy, hidePoweredBy/xPoweredBy, crossOriginResourcePolicy, crossOriginOpenerPolicy.
-- `require-strict-transport-security` (error): Require a Strict-Transport-Security header with a long max-age and includeSubDomains.
-- `no-unsafe-csp-directives` (error): Disallow Content-Security-Policy directives that permit 'unsafe-inline', 'unsafe-eval', wildcard sources, or unrestricted framing.
-- `no-permissive-trust-proxy` (error): Disallow unconditional 'trust proxy' — it makes req.ip client-controlled.
-- `require-route-authentication` (warn): Require authentication on routes that expose a critical function (account, credential, payment, configuration).
-- `no-client-controlled-authorization` (warn): Disallow authorization decisions taken on request-supplied role, permission or identity values.
-- `no-idor-resource-access` (warn): Disallow fetching a resource by a request-supplied key in a handler with no principal in scope.
-- `require-upload-size-limit` (warn): Require a per-file size cap on multer, express-fileupload, formidable and busboy upload parsers.
-- `no-x-powered-by-header` (warn): Disallow an Express app that still sends the X-Powered-By header.
+README.md describes each rule.
+
+- error: `require-helmet`, `no-permissive-cors`, `no-insecure-cookie-options`, `require-rate-limiting`, `no-cors-credentials-wildcard`, `no-express-unsafe-regex-route`, `no-exposed-debug-endpoints`, `no-user-controlled-redirect`, `no-host-header-in-links`, `no-error-details-in-response`, `no-user-controlled-render-locals`, `no-static-root-exposure`, `no-disabled-helmet-protections`, `require-strict-transport-security`, `no-unsafe-csp-directives`, `no-permissive-trust-proxy`
+- warn: `require-csrf-protection`, `no-graphql-introspection-production`, `require-express-body-parser-limits`, `no-sensitive-data-in-query`, `require-case-insensitive-path-guard`, `require-query-type-guard`, `require-route-authentication`, `no-client-controlled-authorization`, `no-idor-resource-access`, `require-upload-size-limit`, `no-x-powered-by-header`
 
 ### `strict`
 

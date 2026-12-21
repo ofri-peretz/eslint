@@ -187,6 +187,17 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- A command-line tool where the person running it supplies the pattern, such as a `--grep` flag read from `process.argv`. That person can already run anything on their own machine.
+- A feature that lets trusted operators type their own regex on purpose, such as an admin log search. Keep a time limit or a safe engine around it and disable the one line with a reason.
+- Test files that build regexes from fixture strings.
+
+```js
+// eslint-disable-next-line secure-coding/no-unsafe-regex-construction -- CLI flag typed by the person running the tool
+const filter = new RegExp(process.argv[2]);
+```
+
 ## Further Reading
 
 - [OWASP: Regular Expression Denial of Service](https://owasp.org/www-community/attacks/Regular_expression_Denial_of_Service_-_ReDoS)

@@ -207,6 +207,25 @@ purge();
 
 **Mitigation**: `return next(e);`.
 
+## When Not To Use It
+
+- **A check that is only advice, not a gate.** For example, a UI that tries `canEditProfile()` just to show or hide a button, and where the server checks again. Failing open there only hides nothing harmful.
+- **Best-effort background work.** A token refresh or audit call that is allowed to fail quietly and has no code after it that depends on the result.
+- **Test files.** Tests may wrap a check in a `try` and a catch that returns `true` on purpose. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere. Put the comment on the line the rule reports (the `catch`):
+
+```js
+try {
+  return verifyToken(token).valid;
+  // eslint-disable-next-line secure-coding/no-fail-open-auth -- UI hint only, the server checks again
+} catch (err) {
+  return true;
+}
+```
+
+If the check guards real data or actions, do not disable the rule. Deny on failure instead.
+
 ## Further Reading
 
 - **[CWE-636: Not Failing Securely ('Failing Open')](https://cwe.mitre.org/data/definitions/636.html)** - Official CWE entry

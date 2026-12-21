@@ -130,10 +130,7 @@ function isInstantiated(namespace: TSESTree.TSModuleDeclaration): boolean {
 export const exportRule = createRule<RuleOptions, MessageIds>({
   name: 'export',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/export',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/export' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/export.md',

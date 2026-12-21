@@ -204,6 +204,21 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- **Projects that do not use Electron.** The rule only matters where a `BrowserWindow` is created. If you have none, nothing is reported and nothing needs changing.
+- **A hidden helper window that loads only your own bundled files.** Some apps use such a window for background work that needs Node. If it never loads a remote URL, disabling the check on that one line can be reasonable.
+- **Test setups.** Test harnesses sometimes need `nodeIntegration` or `contextIsolation: false` to drive the app. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-electron-security-issues -- hidden worker window, loads only bundled files
+new BrowserWindow({ show: false, webPreferences: { nodeIntegration: true } });
+```
+
+If the window can load a remote page or show user content, do not disable the rule.
+
 ## Further Reading
 
 - **[Electron Security](https://electronjs.org/docs/tutorial/security)** - Official security guide

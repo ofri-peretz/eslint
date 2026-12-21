@@ -51,10 +51,7 @@ type RuleOptions = [Options?];
 export const noUnassignedImport = createRule<RuleOptions, MessageIds>({
   name: 'no-unassigned-import',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-unassigned-import',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-unassigned-import' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-unassigned-import.md',

@@ -32,10 +32,7 @@ type RuleOptions = [Options?];
 export const noNamedExport = createRule<RuleOptions, MessageIds>({
   name: 'no-named-export',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-named-export',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-named-export' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-named-export.md',

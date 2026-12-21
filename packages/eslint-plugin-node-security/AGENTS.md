@@ -38,63 +38,18 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 31 rules:
 
-- `detect-child-process` (error): Detects child_process usage that may allow command injection.
-- `detect-eval-with-expression` (error): Detects strings run as code: eval(variable), new Function, and vm / vm2.
-- `detect-non-literal-fs-filename` (warn): Detects a variable in an fs call's filename, which may let an attacker reach any file.
-- `no-unsafe-dynamic-require` (error): Prevent unsafe dynamic require() calls that could enable code injection.
-- `no-buffer-overread` (warn): Detects buffer access beyond bounds.
-- `no-deprecated-buffer` (error): Disallow the deprecated `new Buffer()` constructor and `Buffer()` factory call.
-- `no-unsafe-buffer-alloc` (warn): Disallow `Buffer.allocUnsafe()` and `Buffer.allocUnsafeSlow()`, which return uninitialized memory.
-- `no-toctou-vulnerability` (error): Detects Time-of-Check-Time-of-Use vulnerabilities.
-- `no-zip-slip` (error): Detects zip slip/archive extraction vulnerabilities.
-- `no-arbitrary-file-access` (error): Prevent file access from user input.
-- `no-data-in-temp-storage` (error): Prevent sensitive data in temp directories.
-- `no-ssrf` (warn): Flags HTTP calls whose URL is read off a request object (heuristic).
-- `no-shell-injection` (error): Disallow concatenated or templated shell command arguments.
-- `no-dynamic-command-string` (error): Disallow dynamic command strings passed to a shell or non-escaping runner.
-- `no-env-injection` (error): Disallow writing process.env under a caller-controlled key, which can overwrite PATH, NODE_OPTIONS or LD_PRELOAD.
-- `no-dynamic-algorithm-selection` (error): Disallow dynamic algorithm names in Node.js crypto functions (CWE-327).
-- `no-timing-unsafe-compare` (warn): Disallow timing-unsafe comparison of secrets.
-- `detect-suspicious-dependencies` (warn): Detect typosquatting in package names.
-- `require-dependency-integrity` (error): Require SRI for CDN resources.
-- `no-weak-hash-algorithm` (error): Disallow weak hash algorithms (MD5, SHA1, MD4).
-- `no-weak-cipher-algorithm` (error): Disallow weak cipher algorithms (DES, 3DES, RC4, Blowfish).
-- `no-weak-dh-parameters` (error): Disallow Diffie-Hellman and ECDH parameters below a safe strength.
-- `no-static-iv` (error): Disallow static or hardcoded initialization vectors (IVs).
-- `no-ecb-mode` (error): Disallow ECB encryption mode (use GCM or CBC instead).
-- `no-math-random-crypto` (error): Disallow Math.random() for cryptographic purposes.
-- `no-cryptojs` (error): Disallow deprecated crypto-js library (use native crypto instead).
-- `no-self-signed-certs` (error): Disallow rejectUnauthorized: false in TLS options.
-- `require-aead-tag-verification` (error): Require AEAD decryption to verify the authentication tag (setAuthTag + final).
-- `no-unbounded-decompression` (error): Require a maxOutputLength ceiling on zlib one-shot decompression.
-- `no-insecure-http-parser` (error): Disallow insecureHTTPParser: true on Node HTTP servers and clients.
-- `require-stream-error-handler` (error): Require an 'error' listener on streams passed to .pipe(), which does not forward errors.
+README.md describes each rule.
+
+- error: `detect-child-process`, `detect-eval-with-expression`, `no-unsafe-dynamic-require`, `no-deprecated-buffer`, `no-toctou-vulnerability`, `no-zip-slip`, `no-arbitrary-file-access`, `no-data-in-temp-storage`, `no-shell-injection`, `no-dynamic-command-string`, `no-env-injection`, `no-dynamic-algorithm-selection`, `require-dependency-integrity`, `no-weak-hash-algorithm`, `no-weak-cipher-algorithm`, `no-weak-dh-parameters`, `no-static-iv`, `no-ecb-mode`, `no-math-random-crypto`, `no-cryptojs`, `no-self-signed-certs`, `require-aead-tag-verification`, `no-unbounded-decompression`, `no-insecure-http-parser`, `require-stream-error-handler`
+- warn: `detect-non-literal-fs-filename`, `no-buffer-overread`, `no-unsafe-buffer-alloc`, `no-ssrf`, `no-timing-unsafe-compare`, `detect-suspicious-dependencies`
 
 ### `strict`
 
 Everything in `recommended` plus 21 more (some shared rules run at a different severity here):
 
-- `lock-file` (error): Require a package lock file.
-- `no-dynamic-dependency-loading` (error): Prevent runtime dependency injection with dynamic paths.
-- `require-secure-credential-storage` (error): Enforce secure storage patterns for credentials.
-- `require-secure-deletion` (error): Require secure data deletion patterns.
-- `require-storage-encryption` (error): Require encryption for persistent storage.
-- `no-dynamic-require` (error): Forbid `require()` calls with expressions.
-- `no-cryptojs-weak-random` (error): Disallow crypto-js WordArray.random() (CVE-2020-36732).
-- `no-deprecated-cipher-method` (error): Disallow deprecated crypto.createCipher/createDecipher (use createCipheriv/createDecipheriv).
-- `no-insecure-key-derivation` (error): Disallow PBKDF2 with insufficient iterations (< 100,000).
-- `no-insecure-rsa-padding` (error): Disallow RSA PKCS#1 v1.5 padding (CVE-2023-46809 Marvin Attack).
-- `no-modulo-biased-random` (error): Disallow reducing a random byte with % when the divisor does not divide its range.
-- `no-sha1-hash` (error): Disallow sha1() from crypto-hash package (use sha256 or sha512).
-- `prefer-native-crypto` (error): Prefer native crypto over third-party libraries.
-- `require-emitter-error-handler` (error): Require an 'error' listener on http(s) requests and spawned processes.
-- `require-ws-message-authorization` (error): Require ws message handlers to authorize message-chosen keys.
-- `no-unanchored-ws-origin-check` (error): Disallow unanchored WebSocket Origin regexes.
-- `no-permissive-file-mode` (error): Disallow a literal fs mode that makes a file or directory writable by its group or by everyone.
-- `no-path-resolved-command` (error): Disallow child_process commands that name a bare program, which PATH lookup resolves.
-- `no-short-key-size` (error): Disallow generating RSA or DSA key pairs with a modulusLength under 2048 bits.
-- `no-hardcoded-tmp-path` (error): Disallow fs calls that create a file or directory at a literal path under /tmp, /var/tmp or /dev/shm.
-- `no-legacy-tls-version` (error): Disallow tls, https and http2 options that allow or force SSLv3, TLS 1.0 or TLS 1.1.
+README.md describes each rule.
+
+- error: `lock-file`, `no-dynamic-dependency-loading`, `require-secure-credential-storage`, `require-secure-deletion`, `require-storage-encryption`, `no-dynamic-require`, `no-cryptojs-weak-random`, `no-deprecated-cipher-method`, `no-insecure-key-derivation`, `no-insecure-rsa-padding`, `no-modulo-biased-random`, `no-sha1-hash`, `prefer-native-crypto`, `require-emitter-error-handler`, `require-ws-message-authorization`, `no-unanchored-ws-origin-check`, `no-permissive-file-mode`, `no-path-resolved-command`, `no-short-key-size`, `no-hardcoded-tmp-path`, `no-legacy-tls-version`
 
 ## Other Interlace plugins by dependency
 
