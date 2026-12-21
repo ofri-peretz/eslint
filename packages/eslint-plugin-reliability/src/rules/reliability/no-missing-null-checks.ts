@@ -1555,8 +1555,16 @@ export const noMissingNullChecks = createRule<RuleOptions, MessageIds>({
     // DIRECTORIES as exempt, which would silence this rule on `.stories.ts`
     // and on every file under `__tests__/`. That is a far larger behaviour
     // change than the extension defect being fixed here.
+    //
+    // Two more spellings of the same thing: Jasmine and RSpec-style layouts
+    // keep tests in a `specs/` directory, and `utils_spec.js` is the
+    // underscore form of `utils.spec.js`. Both are matched as a whole path
+    // segment / filename tail, so `product-specs-view/` stays production code.
     const isTestFile =
-      ignoreInTests && /\.(test|spec)\.[cm]?[jt]sx?$/.test(filename);
+      ignoreInTests &&
+      /(?:\.(?:test|spec)|_spec)\.[cm]?[jt]sx?$|(?:^|[\\/])specs[\\/]/.test(
+        filename,
+      );
 
     if (isTestFile) {
       return {};
