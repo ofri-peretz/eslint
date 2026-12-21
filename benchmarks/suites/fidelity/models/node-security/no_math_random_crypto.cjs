@@ -3,7 +3,7 @@ const { tag, withTestFile } = require('../../lib.cjs');
 const base = {
   pkg: 'eslint-plugin-node-security',
   rule: 'no-math-random-crypto',
-  domain: 87, // 4 spellings x 7 names x 3 contexts, + 3 flows on one anchor
+  domain: 115, // 4 spellings x 7 names x 4 contexts, + 3 flows on one anchor
   traces: 1200,
   key: (s) =>
     `${tag(s.spelling)}|${tag(s.name)}|${tag(s.context)}|${tag(s.flow)}`,
@@ -41,6 +41,7 @@ const base = {
         VarDecl: `export const ${name} = ${expr};`,
         PropAssign: `export function fill(session: Record<string, string>) {\n  session.${name} = ${expr};\n}`,
         ReturnFrom: `export function generate${cap}() {\n  return ${expr};\n}`,
+        HmacKey: `import { createHmac } from 'node:crypto';\nexport const mac = createHmac('sha256', ${expr});`,
       }[tag(s.context)]
     );
   },
