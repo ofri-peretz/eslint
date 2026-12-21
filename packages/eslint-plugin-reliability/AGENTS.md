@@ -29,62 +29,16 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 50    | 16     | 34       |
+| `recommended` | 53    | 19     | 34       |
 
 ### `recommended`
 
-50 rules:
+53 rules:
 
-- `no-silent-errors` (error): Detects empty catch blocks.
-- `no-missing-null-checks` (warn): Detects potential null pointer dereferences.
-- `require-network-timeout` (error): Require timeout limits for network requests.
-- `no-await-in-promise-combinator` (error): Disallow awaiting an element of the array passed to Promise.all, allSettled, any or race.
-- `no-single-promise-combinator` (error): Disallow Promise.all, any or race over an array literal of one element.
-- `no-inline-listener-removal` (error): Disallow passing a freshly created function to removeEventListener.
-- `no-identical-operands` (error): Disallow the same operand on both sides of an operator, or twice in a logical chain.
-- `no-combined-case-values` (error): Disallow a comma or logical OR in a case test, which matches only one value.
-- `no-transposed-assignment-operator` (error): Disallow `=+`, `=-` and `=!`, transposed compound operators that assign instead of update.
-- `no-overwritten-increment` (error): Disallow `x = x++`, which assigns the old value back and discards the step.
-- `no-unthrown-error` (error): Disallow constructing an error without throwing it.
-- `no-all-identical-branches` (error): Disallow conditionals whose branches all do the same thing.
-- `no-duplicate-branch-body` (error): Disallow two branches of one if/else chain or switch with the same body.
-- `no-overwritten-element` (error): Disallow writing the same element or key twice in a row, which loses the first write.
-- `no-label-in-switch` (error): Disallow labels directly inside a switch case, usually a missing case keyword.
-- `no-then-property` (error): Disallow defining a then property, which makes a value look like a promise to await.
-- `no-write-only-collection` (warn): Disallow a local array, Map or Set that is filled but never read.
-- `no-empty-collection-read` (warn): Disallow reading or iterating a local array, Map or Set that is never filled.
-- `no-mismatched-loop-counter` (warn): Disallow a `for` loop whose update clause changes a variable its test never checks.
-- `no-xor-as-power` (warn): Disallow `^` between two decimal integer literals, where `**` was meant.
-- `no-negated-equality-operand` (warn): Disallow `!a === b`, which compares the negated `a` instead of negating the comparison.
-- `no-repeated-compound-target` (warn): Disallow `a += a + b`, where the compound assignment applies the target twice.
-- `no-always-zero-arithmetic` (warn): Disallow `x * 0`, `x & 0` and `0 / x`, which are always zero whatever `x` is.
-- `no-impossible-length-comparison` (warn): Disallow comparing `.length` or `.size` with a number in a way that is always true or always false.
-- `no-loop-counter-reassignment` (warn): Disallow assigning a `for` loop's counter inside the loop body.
-- `no-equality-loop-exit` (warn): Disallow `==` / `!=` as the exit test of a `for` loop that steps its counter.
-- `no-boolean-sort-comparator` (warn): Disallow a `sort` / `toSorted` comparator that returns a boolean instead of a number.
-- `no-shared-fill-reference` (warn): Disallow `Array#fill` with an object, array or instance, which shares one reference across every slot.
-- `no-duplicate-set-entry` (warn): Disallow the same entry twice in a `new Set([...])` literal.
-- `no-literal-call` (warn): Disallow calling a literal as if it were a function.
-- `no-void-result-use` (warn): Disallow using the result of a local function that returns nothing.
-- `no-extra-arguments` (warn): Disallow passing more arguments to a local function than it declares.
-- `no-impossible-char-comparison` (warn): Disallow comparing a single character of a string to a longer string.
-- `no-double-promise-settle` (warn): Disallow calling a promise resolver again after it was already called.
-- `no-accidental-bitwise-operator` (warn): Disallow a bitwise AND or OR where the operands show a logical operator was meant.
-- `no-array-push-result` (warn): Disallow using the result of `Array#push()` / `Array#unshift()`, which is the new length, not the array.
-- `no-async-finally-callback` (warn): Disallow an async function as a `Promise#finally()` callback, whose rejection replaces the original result.
-- `require-then-return` (warn): Require a `.then()` callback to return a value or throw on every path, so the next link of the chain gets one.
-- `no-nested-then` (warn): Disallow starting a `.then()` or `.catch()` inside the callback of another, which rebuilds the callback pyramid.
-- `no-callback-in-promise` (warn): Disallow calling a Node-style `callback`, `cb`, `next` or `done` from inside a promise chain.
-- `no-promise-in-callback` (warn): Disallow starting a promise chain inside a Node-style `(err, data)` callback, where nothing waits for it.
-- `no-finally-callback-return` (warn): Disallow returning a plain value from a `Promise#finally()` callback, since the value is discarded.
-- `no-new-promise-static` (error): Disallow calling `new` on a Promise static method, which throws a TypeError.
-- `promise-executor-param-names` (warn): Enforce `resolve` and `reject` as the parameter names, in that order, of a `new Promise()` executor.
-- `valid-promise-method-args` (warn): Require the number of arguments a Promise static or instance method accepts.
-- `require-join-separator` (warn): Require the separator argument of `Array#join()`, so the default comma is a visible choice.
-- `no-confusing-array-splice` (warn): Disallow `splice(-1, 0, v)`, which inserts before the last element, and one-element `splice` replacements.
-- `no-confusing-array-with` (warn): Disallow `Array#with()` at `.length` (a RangeError) or at a negative index.
-- `no-combinable-comparison` (warn): Disallow two comparisons of the same operands that one comparison operator expresses.
-- `require-to-fixed-digits` (warn): Require the digits argument of `Number#toFixed()`, so rounding to an integer is a visible choice.
+README.md describes each rule.
+
+- error: `no-silent-errors`, `require-network-timeout`, `no-await-in-promise-combinator`, `no-single-promise-combinator`, `no-inline-listener-removal`, `no-identical-operands`, `no-combined-case-values`, `no-transposed-assignment-operator`, `no-overwritten-increment`, `no-unthrown-error`, `no-all-identical-branches`, `no-duplicate-branch-body`, `no-overwritten-element`, `no-label-in-switch`, `no-then-property`, `no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`, `no-new-promise-static`
+- warn: `no-missing-null-checks`, `no-write-only-collection`, `no-empty-collection-read`, `no-mismatched-loop-counter`, `no-xor-as-power`, `no-negated-equality-operand`, `no-repeated-compound-target`, `no-always-zero-arithmetic`, `no-impossible-length-comparison`, `no-loop-counter-reassignment`, `no-equality-loop-exit`, `no-boolean-sort-comparator`, `no-shared-fill-reference`, `no-duplicate-set-entry`, `no-literal-call`, `no-void-result-use`, `no-extra-arguments`, `no-impossible-char-comparison`, `no-double-promise-settle`, `no-accidental-bitwise-operator`, `no-array-push-result`, `no-async-finally-callback`, `require-then-return`, `no-nested-then`, `no-callback-in-promise`, `no-promise-in-callback`, `no-finally-callback-return`, `promise-executor-param-names`, `valid-promise-method-args`, `require-join-separator`, `no-confusing-array-splice`, `no-confusing-array-with`, `no-combinable-comparison`, `require-to-fixed-digits`
 
 ### Rules in no preset
 

@@ -1,0 +1,55 @@
+---
+title: consistent-optional-chaining
+description: "Disallow a redundant `?.` after the same reference was already checked, and an unchecked access after an or-check."
+tags: ['conventions']
+category: quality
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Severity** | Low                                                                                                                                                  |
+| **Auto-Fix** | Suggestion                                                                                                                                           |
+| **Category** | Conventions                                                                                                                                          |
+| **Same as**  | [`unicorn/consistent-optional-chaining`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-optional-chaining.md) |
+
+## Examples
+
+### ❌ Incorrect
+
+```js
+a && a?.b;
+```
+
+### ✅ Correct
+
+```js
+a && a.b;
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Bases that are not a plain identifier or `this` member chain.
+- References checked in a separate statement.
+
+## When Not To Use It
+
+Turn it off if [`unicorn/consistent-optional-chaining`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/consistent-optional-chaining.md) already runs on the same files.

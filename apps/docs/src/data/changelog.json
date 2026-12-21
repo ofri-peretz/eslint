@@ -1,9 +1,384 @@
 {
-  "releaseCount": 1840,
+  "releaseCount": 1868,
   "packageCount": 68,
-  "entryCount": 3811,
+  "entryCount": 3842,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.0",
+      "date": "2026-12-21T05:43:26Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "three rules matching eslint-plugin-sonarjs (`no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`), and wider `no-unhandled-promise` (promise-returning functions, `.finally` chains) and `no-missing-null-checks` (reads after a test that proves the value nullish).",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.0",
+      "date": "2026-12-21T05:38:03Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "three rules matching eslint-plugin-sonarjs (`no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`), and wider `no-unhandled-promise` (promise-returning functions, `.finally` chains) and `no-missing-null-checks` (reads after a test that proves the value nullish).",
+          "pr": null
+        },
+        {
+          "kind": "fix",
+          "title": "`no-impossible-length-comparison` reports `.size` only on a Map or Set, and skips comparisons guarded by a `typeof x === 'number'` or `Number.isInteger` check",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.6.0",
+      "date": "2026-12-21T05:03:13Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "four maintainability rules close gaps against eslint-plugin-sonarjs and eslint-plugin-unicorn: `no-redundant-assignment`, `max-nested-calls`, `no-intermediate-array-in-for-of` and `no-outer-scope-in-isolated-function`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.6.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.6.0",
+      "date": "2026-12-21T04:58:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "four maintainability rules close gaps against eslint-plugin-sonarjs and eslint-plugin-unicorn: `no-redundant-assignment`, `max-nested-calls`, `no-intermediate-array-in-for-of` and `no-outer-scope-in-isolated-function`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.3.0",
+      "date": "2026-12-21T03:54:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.3.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.12.2",
+      "date": "2026-12-21T03:54:39Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.12.2`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.12.2",
+      "date": "2026-12-21T03:53:03Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-always-zero-arithmetic` no longer reports `x * 0 === 0` used as a finite-number check. `no-array-push-result` no longer reports a push returned from a forEach-style callback or compared against a length.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
+      "version": "4.3.0",
+      "date": "2026-12-21T03:52:43Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add 7 rules from the quality gap: `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`. `no-instanceof-array` now also reports `instanceof` on String, Number, Boolean, BigInt, Symbol and Function.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.2.0",
+      "date": "2026-12-21T03:05:38Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.2.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
+      "version": "4.2.0",
+      "date": "2026-12-21T03:03:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add nine rules from the unicorn gap: `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.6.0",
+      "date": "2026-12-21T02:26:47Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.6.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.6.0",
+      "date": "2026-12-21T02:24:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-math-random-crypto` also reports a `Math.random()` draw passed as the key, IV or salt of a `node:crypto` call (`createHmac`, `createCipheriv`, `pbkdf2`, `scrypt`, `hkdf`, …), whatever the value is named.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.5.0",
+      "date": "2026-12-20T22:58:34Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.5.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-react-features",
+      "short": "oxlint-plugin-react-features",
+      "version": "2.4.9",
+      "date": "2026-12-20T22:58:14Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-react-features@2.4.9`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.5.1",
+      "date": "2026-12-20T22:57:12Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.5.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-import-next",
+      "short": "oxlint-plugin-import-next",
+      "version": "4.2.5",
+      "date": "2026-12-20T22:57:04Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.12.1",
+      "date": "2026-12-20T22:56:42Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.12.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.1.1",
+      "date": "2026-12-20T22:56:40Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.1.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.5.1",
+      "date": "2026-12-20T22:55:37Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.5.0",
+      "date": "2026-12-20T22:55:34Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add eight sonarjs-parity rules, each in `recommended` at `warn`: `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals` and `no-redundant-boolean`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-import-next",
+      "short": "eslint-plugin-import-next",
+      "version": "4.2.5",
+      "date": "2026-12-20T22:55:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-react-features",
+      "short": "eslint-plugin-react-features",
+      "version": "2.4.9",
+      "date": "2026-12-20T22:55:26Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.12.1",
+      "date": "2026-12-20T22:55:01Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
+      "version": "4.1.1",
+      "date": "2026-12-20T22:54:50Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
@@ -36895,6 +37270,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.6.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `class-name`, `consistent-date-clone`, `consistent-empty-array-spread`, `consistent-json-file-read` and `consistent-optional-chaining`; widen `no-magic-numbers` (`flatDepth`), `require-module-attributes` (autofix) and `custom-error-definition` (`passMessage`).",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-grpc-security",
       "short": "eslint-plugin-grpc-security",
       "version": "0.5.0",
@@ -37280,6 +37670,21 @@
       ]
     },
     {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-missing-null-checks` skips `specs/` directories and `*_spec.*` files; `no-transposed-assignment-operator` no longer reports a declarator whose unary operand is glued to `=` (`=-(a)`, `=-z`, `=!ready`). The spaced `let total =- 5` is still reported.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -37295,6 +37700,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.6.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.6.0`",
           "pr": null
         }
       ]
@@ -37455,6 +37875,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.1",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.1`",
           "pr": null
         }
       ]

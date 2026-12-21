@@ -338,6 +338,12 @@ const REGISTERED: RegistryEntry[] = [
 
   // --- The spelling IS the specification. Not a heuristic. ---
   {
+    file: 'eslint-plugin-conventions/src/rules/conventions/consistent-json-file-read.ts',
+    direction: 'report',
+    reason:
+      'The regex tests the VALUE of an encoding string literal (`utf8`, `utf-8`, `UTF8`) passed to `readFile`, not an identifier name; the encoding spelling is the specification.',
+  },
+  {
     file: 'eslint-plugin-conventions/src/rules/conventions/custom-error-definition.ts',
     direction: 'report',
     reason:
@@ -444,6 +450,13 @@ const REGISTERED: RegistryEntry[] = [
     direction: 'report',
     reason:
       'startsWith(".") is a dotfile check on a DIRECTORY ENTRY, not an identifier spelling. Filesystem convention, not inference.',
+  },
+
+  {
+    file: 'eslint-plugin-reliability/src/rules/reliability/no-array-push-result.ts',
+    direction: 'suppress',
+    reason:
+      'Only withholds a report: a push inside a `forEach`/`xForEach(list, fn)` callback returns into an iterator that drops the value (`deepForEach(children, c => tabs.push(c))`, seen in an outside repo). A misnamed helper can only hide a finding, never raise one; resolving every helper to its definition is not possible across files.',
   },
 
   // --- Real debt: a name deciding a type. ---

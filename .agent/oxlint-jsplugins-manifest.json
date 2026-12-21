@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-16",
+  "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 619,
-  "oxlintCompatible": 619,
+  "totalRules": 665,
+  "oxlintCompatible": 665,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -388,7 +388,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 29,
+      "ruleCount": 34,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -397,7 +397,37 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/class-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-date-clone",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-empty-array-spread",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/consistent-existence-index-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-json-file-read",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-optional-chaining",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1459,7 +1489,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 20,
+      "ruleCount": 42,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1498,7 +1528,19 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/expression-complexity",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/identical-functions",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/max-nested-calls",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1510,7 +1552,25 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/max-switch-cases",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/nested-complexity-hotspots",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-duplicate-string",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-intermediate-array-in-for-of",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1534,7 +1594,55 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-nested-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-functions",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-switch",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-nested-template-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-nested-ternary",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-outer-scope-in-isolated-function",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-boolean",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-redundant-comparison",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1552,6 +1660,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-repeated-call-wrappers",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-same-line-if",
           "portability": "compatible",
           "blockers": [],
@@ -1559,6 +1673,54 @@
         },
         {
           "name": "maintainability/no-same-value-returns",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-array-flat-depth",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-array-flat-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-array-splice-count",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-await",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-boolean-comparison",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-default-arguments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-fetch-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-global-this",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1693,8 +1855,14 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 7,
+      "ruleCount": 23,
       "rules": [
+        {
+          "name": "new-for-builtins",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
         {
           "name": "no-global-this",
           "portability": "compatible",
@@ -1708,13 +1876,73 @@
           "isTypeAware": false
         },
         {
+          "name": "no-new-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-any",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-timeout",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-aggregate-error",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-find",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-at",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": true
         },
         {
+          "name": "prefer-bigint-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-date-now",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-event-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-math-trunc",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1726,13 +1954,43 @@
           "isTypeAware": false
         },
         {
+          "name": "prefer-reflect-apply",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-slice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-string-trim-start-end",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-template-literal",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "prefer-type-guard",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "prefer-while",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "throw-new-error",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3175,7 +3433,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 63,
+      "ruleCount": 66,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3197,6 +3455,12 @@
         },
         {
           "name": "error-handling/no-unhandled-promise",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/consistent-new-call",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3298,6 +3562,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-duplicate-type-constituent",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-empty-collection-read",
           "portability": "compatible",
           "blockers": [],
@@ -3317,6 +3587,12 @@
         },
         {
           "name": "reliability/no-finally-callback-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-future-reserved-word",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4087,7 +4363,12 @@
     ],
     "conventions": [
       "analytics-event-naming",
+      "class-name",
+      "consistent-date-clone",
+      "consistent-empty-array-spread",
       "consistent-existence-index-check",
+      "consistent-json-file-read",
+      "consistent-optional-chaining",
       "custom-error-definition",
       "enforced-rule-in-prose",
       "expiring-todo-comments",
@@ -4272,40 +4553,84 @@
       "cognitive-complexity",
       "consistent-function-scoping",
       "error-message",
+      "expression-complexity",
       "identical-functions",
       "maintainability/cognitive-complexity",
       "maintainability/consistent-function-scoping",
       "maintainability/error-message",
+      "maintainability/expression-complexity",
       "maintainability/identical-functions",
+      "maintainability/max-nested-calls",
       "maintainability/max-parameters",
+      "maintainability/max-switch-cases",
       "maintainability/nested-complexity-hotspots",
+      "maintainability/no-duplicate-string",
+      "maintainability/no-intermediate-array-in-for-of",
       "maintainability/no-lonely-if",
       "maintainability/no-misleading-unbraced-body",
       "maintainability/no-missing-error-context",
       "maintainability/no-negated-comparison",
+      "maintainability/no-nested-assignment",
+      "maintainability/no-nested-functions",
+      "maintainability/no-nested-switch",
+      "maintainability/no-nested-template-literals",
       "maintainability/no-nested-ternary",
+      "maintainability/no-outer-scope-in-isolated-function",
+      "maintainability/no-redundant-assignment",
+      "maintainability/no-redundant-boolean",
+      "maintainability/no-redundant-comparison",
       "maintainability/no-redundant-jump",
       "maintainability/no-redundant-promise-wrap",
+      "maintainability/no-repeated-call-wrappers",
       "maintainability/no-same-line-if",
       "maintainability/no-same-value-returns",
       "maintainability/no-silent-errors",
       "maintainability/no-unhandled-promise",
+      "maintainability/no-unnecessary-array-flat-depth",
+      "maintainability/no-unnecessary-array-flat-map",
+      "maintainability/no-unnecessary-array-splice-count",
+      "maintainability/no-unnecessary-await",
+      "maintainability/no-unnecessary-boolean-comparison",
+      "maintainability/no-unnecessary-default-arguments",
+      "maintainability/no-unnecessary-fetch-options",
+      "maintainability/no-unnecessary-global-this",
       "maintainability/no-unreadable-iife",
       "maintainability/prefer-direct-boolean-return",
       "maintainability/prefer-merged-if",
+      "max-nested-calls",
       "max-parameters",
+      "max-switch-cases",
       "nested-complexity-hotspots",
+      "no-duplicate-string",
+      "no-intermediate-array-in-for-of",
       "no-lonely-if",
       "no-misleading-unbraced-body",
       "no-missing-error-context",
       "no-negated-comparison",
+      "no-nested-assignment",
+      "no-nested-functions",
+      "no-nested-switch",
+      "no-nested-template-literals",
       "no-nested-ternary",
+      "no-outer-scope-in-isolated-function",
+      "no-redundant-assignment",
+      "no-redundant-boolean",
+      "no-redundant-comparison",
       "no-redundant-jump",
       "no-redundant-promise-wrap",
+      "no-repeated-call-wrappers",
       "no-same-line-if",
       "no-same-value-returns",
       "no-silent-errors",
       "no-unhandled-promise",
+      "no-unnecessary-array-flat-depth",
+      "no-unnecessary-array-flat-map",
+      "no-unnecessary-array-splice-count",
+      "no-unnecessary-await",
+      "no-unnecessary-boolean-comparison",
+      "no-unnecessary-default-arguments",
+      "no-unnecessary-fetch-options",
+      "no-unnecessary-global-this",
       "no-unreadable-iife",
       "prefer-direct-boolean-return",
       "prefer-merged-if"
@@ -4329,13 +4654,29 @@
       "require-tool-input-schema"
     ],
     "modernization": [
+      "new-for-builtins",
       "no-global-this",
       "no-instanceof-array",
+      "no-new-array",
+      "prefer-abort-signal-any",
+      "prefer-abort-signal-timeout",
+      "prefer-add-event-listener",
+      "prefer-add-event-listener-options",
+      "prefer-aggregate-error",
+      "prefer-array-find",
       "prefer-at",
+      "prefer-bigint-literals",
+      "prefer-date-now",
       "prefer-event-target",
+      "prefer-math-trunc",
       "prefer-promise-shorthand",
+      "prefer-reflect-apply",
+      "prefer-string-slice",
+      "prefer-string-trim-start-end",
       "prefer-template-literal",
-      "prefer-while"
+      "prefer-type-guard",
+      "prefer-while",
+      "throw-new-error"
     ],
     "modularity": [
       "ddd-anemic-domain-model",
@@ -4656,6 +4997,7 @@
       "void-dom-elements-no-children"
     ],
     "reliability": [
+      "consistent-new-call",
       "error-handling/error-message",
       "error-handling/no-missing-error-context",
       "error-handling/no-silent-errors",
@@ -4677,10 +5019,12 @@
       "no-double-promise-settle",
       "no-duplicate-branch-body",
       "no-duplicate-set-entry",
+      "no-duplicate-type-constituent",
       "no-empty-collection-read",
       "no-equality-loop-exit",
       "no-extra-arguments",
       "no-finally-callback-return",
+      "no-future-reserved-word",
       "no-identical-operands",
       "no-impossible-char-comparison",
       "no-impossible-length-comparison",
@@ -4718,6 +5062,7 @@
       "prefer-await-to-then",
       "prefer-catch",
       "promise-executor-param-names",
+      "reliability/consistent-new-call",
       "reliability/no-accidental-bitwise-operator",
       "reliability/no-all-identical-branches",
       "reliability/no-always-zero-arithmetic",
@@ -4734,10 +5079,12 @@
       "reliability/no-double-promise-settle",
       "reliability/no-duplicate-branch-body",
       "reliability/no-duplicate-set-entry",
+      "reliability/no-duplicate-type-constituent",
       "reliability/no-empty-collection-read",
       "reliability/no-equality-loop-exit",
       "reliability/no-extra-arguments",
       "reliability/no-finally-callback-return",
+      "reliability/no-future-reserved-word",
       "reliability/no-identical-operands",
       "reliability/no-impossible-char-comparison",
       "reliability/no-impossible-length-comparison",

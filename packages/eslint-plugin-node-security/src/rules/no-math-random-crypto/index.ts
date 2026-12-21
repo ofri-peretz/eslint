@@ -50,6 +50,26 @@ const CSPRNG_CALLS = new Set([
   'subtle',
 ]);
 
+/**
+ * `node:crypto` functions whose listed arguments are key, IV or salt material.
+ *
+ * @protocol-constant
+ */
+const CRYPTO_KEY_MATERIAL_ARGUMENTS: Readonly<
+  Record<string, readonly number[]>
+> = {
+  createHmac: [1],
+  createCipheriv: [1, 2],
+  createDecipheriv: [1, 2],
+  createSecretKey: [0],
+  pbkdf2: [0, 1],
+  pbkdf2Sync: [0, 1],
+  scrypt: [0, 1],
+  scryptSync: [0, 1],
+  hkdf: [1, 2],
+  hkdfSync: [1, 2],
+};
+
 export interface Options {
   /** Allow Math.random() in test files. Default: true */
   allowInTests?: boolean;
@@ -1212,6 +1232,32 @@ export const noMathRandomCrypto = createRule<RuleOptions, MessageIds>({
       );
     }
 
+    /**
+     * Is `child` the key-material argument of a `node:crypto` call?
+     *
+     * Decided by what the callee RESOLVES to, not by what the value is called:
+     * `createHmac('sha256', String(Math.random()))` hands a predictable key to
+     * the one API whose whole purpose is secrecy, whatever the variable is named.
+     * Closed set of platform functions and the argument positions that take
+     * key, IV or salt bytes.
+     */
+    function isCryptoKeyMaterialArgument(
+      call: TSESTree.CallExpression,
+      child: TSESTree.Node,
+    ): boolean {
+      const position = call.arguments.indexOf(
+        child as TSESTree.CallExpressionArgument,
+      );
+      if (position === -1) return false;
+      const bound = resolveModuleBinding(
+        call.callee,
+        sourceCode.getScope(call),
+      );
+      if (bound?.module !== 'crypto' || bound.path.length !== 1) return false;
+      const positions = CRYPTO_KEY_MATERIAL_ARGUMENTS[bound.path[0]];
+      return positions !== undefined && positions.includes(position);
+    }
+
     function isCryptoContext(
       node: TSESTree.Node,
       followed: Set<TSESLint.Scope.Variable> = new Set(),
@@ -1344,6 +1390,14 @@ export const noMathRandomCrypto = createRule<RuleOptions, MessageIds>({
           namesThisValue &&
           current.type === AST_NODE_TYPES.CallExpression &&
           isSecuritySlot(current, child)
+        ) {
+          return true;
+        }
+
+        // `createHmac('sha256', String(draw))`: the slot is a crypto API's key.
+        if (
+          current.type === AST_NODE_TYPES.CallExpression &&
+          isCryptoKeyMaterialArgument(current, child)
         ) {
           return true;
         }

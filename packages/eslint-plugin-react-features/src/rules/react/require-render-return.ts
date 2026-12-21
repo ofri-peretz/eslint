@@ -18,10 +18,7 @@ type MessageIds = 'requireRenderReturn';
 export const requireRenderReturn = createRule<[], MessageIds>({
   name: 'require-render-return',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/require-render-return',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/require-render-return' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/require-render-return.md',

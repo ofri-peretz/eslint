@@ -77,6 +77,21 @@ if (result.score >= 3) {
 }
 ```
 
+## Options
+
+| Option | Type | Default | What it does |
+| ------ | ---- | ------- | ------------ |
+| `passwordWords` | `string[]` | `["password","passphrase","passwd","pwd","pass"]` | Words that mark a value as a credential. Replaces the default list, so include the defaults you still want. |
+
+If your code calls the field something else, add that word:
+
+```js
+'secure-coding/detect-weak-password-validation': [
+  'error',
+  { passwordWords: ['password', 'passphrase', 'passwd', 'pwd', 'pass', 'secret'] },
+],
+```
+
 ## Error Message Format
 
 The rule provides **LLM-optimized error messages** (Compact 2-line format) with actionable security guidance:
@@ -160,9 +175,3 @@ if (secretInput.length >= 4) {
 **Category:** Security  
 **Type:** Problem  
 **Recommended:** Yes
-
-## ⚙️ Options
-
-| Option | Type | Default | Description |
-| ------ | ---- | ------- | ----------- |
-| `passwordWords` | `string[]` | `["password","passphrase","passwd","pwd","pass"]` | Words that mark a value as a credential. Replaces the default. |

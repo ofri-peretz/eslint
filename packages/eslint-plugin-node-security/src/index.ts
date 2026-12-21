@@ -142,7 +142,7 @@ withCanonicalDocsUrls('plugin-node-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-node-security',
-    version: '6.5.1',
+    version: '6.6.0',
   },
   rules,
 };

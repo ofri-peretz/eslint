@@ -29,23 +29,16 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 11    | 0      | 11       |
+| `recommended` | 33    | 1      | 32       |
 
 ### `recommended`
 
-11 rules:
+33 rules:
 
-- `cognitive-complexity` (warn): Enforces a maximum cognitive complexity threshold with refactoring guidance.
-- `identical-functions` (warn): Detects duplicate function implementations with DRY refactoring suggestions.
-- `max-parameters` (warn): Detects functions with too many parameters.
-- `no-redundant-promise-wrap` (warn): Disallow return Promise.resolve/reject in async functions and then/catch.
-- `prefer-merged-if` (warn): Prefer one if with && over an if whose only statement is another if, neither with an else.
-- `prefer-direct-boolean-return` (warn): Prefer returning a condition over an if that returns true in one branch and false in the other.
-- `no-redundant-jump` (warn): Disallow a bare return or continue that is the last thing its function or loop does.
-- `no-negated-comparison` (warn): Disallow negating an equality comparison.
-- `no-same-line-if` (warn): Disallow an if on the line where the previous multi-line if ends.
-- `no-misleading-unbraced-body` (warn): Disallow a statement indented as if inside the unbraced body above it.
-- `no-same-value-returns` (warn): Disallow a function whose every return gives the same value.
+README.md describes each rule.
+
+- error: `no-outer-scope-in-isolated-function`
+- warn: `cognitive-complexity`, `identical-functions`, `max-parameters`, `no-redundant-promise-wrap`, `prefer-merged-if`, `prefer-direct-boolean-return`, `no-redundant-jump`, `max-nested-calls`, `no-intermediate-array-in-for-of`, `no-redundant-assignment`, `no-negated-comparison`, `no-same-line-if`, `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals`, `no-redundant-boolean`, `no-misleading-unbraced-body`, `no-same-value-returns`, `no-redundant-comparison`, `no-repeated-call-wrappers`, `no-unnecessary-array-flat-depth`, `no-unnecessary-array-flat-map`, `no-unnecessary-array-splice-count`, `no-unnecessary-await`, `no-unnecessary-boolean-comparison`, `no-unnecessary-default-arguments`, `no-unnecessary-fetch-options`, `no-unnecessary-global-this`
 
 ### Rules in no preset
 

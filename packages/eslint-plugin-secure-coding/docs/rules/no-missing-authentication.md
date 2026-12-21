@@ -164,6 +164,17 @@ app.get('/data', (req, res) => {
 
 **Mitigation**: Always prefer middleware for authentication to ensure it runs before any business logic and is easily audited.
 
+## When Not To Use It
+
+- The route is public on purpose, such as a marketing page or a public status feed whose path is not already in the default `ignorePatterns` list. Add its path to `ignorePatterns` (this replaces the built-in list, so copy over the defaults you still want) or disable the rule for that one route.
+- Test files that build a throwaway server. Set `allowInTests: true` instead of turning the rule off.
+- Authentication runs somewhere the rule cannot see, such as an API gateway in front of the service or a global `app.use(...)` call. Disable it for that file with a reason.
+
+```js
+// eslint-disable-next-line secure-coding/no-missing-authentication -- gateway verifies the token before this service
+app.get('/internal/report', (req, res) => res.json(buildReport()));
+```
+
 ## References
 
 - [CWE-287: Improper Authentication](https://cwe.mitre.org/data/definitions/287.html)

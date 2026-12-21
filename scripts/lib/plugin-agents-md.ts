@@ -137,6 +137,9 @@ const cap = (s: string) => (s.endsWith('.') ? s : `${s}.`);
 
 const stripQuery = (u?: string) => (u ? u.replace(/\?.*$/, '') : undefined);
 
+/** A preset listing more rules than this names them without descriptions. */
+const NAMES_ONLY_ABOVE = 11;
+
 export async function renderAgentsMd(
   f: PluginFacts,
   stack: { plugins: StackRow[] },
@@ -235,8 +238,20 @@ export async function renderAgentsMd(
         : `${ids.length} rule${ids.length === 1 ? '' : 's'}:`,
       '',
     );
-    for (const r of shown)
-      out.push(`- \`${r}\` (${p[r]}): ${cap(f.rules[r] || 'no description')}`);
+    if (shown.length > NAMES_ONLY_ABOVE) {
+      // Names only, like "Rules in no preset": a description per rule in a long preset grew
+      // eslint-plugin-maintainability's AGENTS.md past its guidance budget (2026-12-20).
+      out.push('README.md describes each rule.', '');
+      for (const sev of ['error', 'warn', 'off'] as const) {
+        const named = shown.filter((r) => p[r] === sev);
+        if (named.length)
+          out.push(`- ${sev}: ${named.map((r) => `\`${r}\``).join(', ')}`);
+      }
+    } else
+      for (const r of shown)
+        out.push(
+          `- \`${r}\` (${p[r]}): ${cap(f.rules[r] || 'no description')}`,
+        );
     out.push('');
     if (f.markdownPresets?.includes(n)) out.push(...markdownSetup(f, n));
   }

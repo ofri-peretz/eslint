@@ -36,6 +36,7 @@ ruleTester.run('require-module-attributes', requireModuleAttributes, {
     {
       name: 'import',
       code: "import a from 'x' with {};",
+      output: "import a from 'x';",
       errors: [
         { messageId: 'emptyAttributes', data: { type: 'import statement' } },
       ],
@@ -43,6 +44,7 @@ ruleTester.run('require-module-attributes', requireModuleAttributes, {
     {
       name: 'export all',
       code: "export * from 'x' with {};",
+      output: "export * from 'x';",
       errors: [
         { messageId: 'emptyAttributes', data: { type: 'export statement' } },
       ],
@@ -50,16 +52,19 @@ ruleTester.run('require-module-attributes', requireModuleAttributes, {
     {
       name: 'export named',
       code: "export { a } from 'x' with {};",
+      output: "export { a } from 'x';",
       errors: [{ messageId: 'emptyAttributes' }],
     },
     {
       name: 'comment inside the braces',
       code: "import a from 'x' with { /* none */ };",
+      output: null,
       errors: [{ messageId: 'emptyAttributes' }],
     },
     {
       name: 'dynamic import',
       code: "import('x', { with: {} });",
+      output: null,
       errors: [
         { messageId: 'emptyAttributes', data: { type: 'import expression' } },
       ],

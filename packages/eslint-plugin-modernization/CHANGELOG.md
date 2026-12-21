@@ -5,6 +5,24 @@ All notable changes to `eslint-plugin-modernization` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.3.0
+
+### Minor Changes
+
+- **✨ Feature** — Add 7 rules from the quality gap: `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`. `no-instanceof-array` now also reports `instanceof` on String, Number, Boolean, BigInt, Symbol and Function.
+
+## 4.2.0
+
+### Minor Changes
+
+- **✨ Feature** — Add nine rules from the unicorn gap: `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`.
+
+## 4.1.1
+
+### Patch Changes
+
+- **🐛 Fix** — Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.
+
 ## 4.1.0
 
 ### Minor Changes

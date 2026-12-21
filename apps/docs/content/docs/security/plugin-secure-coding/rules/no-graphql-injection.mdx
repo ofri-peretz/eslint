@@ -231,6 +231,21 @@ executeTemplate('query.sql', { userId });
 
 **Mitigation**: Validate all template variables.
 
+## When Not To Use It
+
+- **Schema and codegen tooling.** Scripts that fetch your schema with an introspection query (`{ __schema { types { name } } }`) on purpose, against your own server in development, are not a risk. Disable the rule on that line.
+- **Queries built only from constants.** If every interpolated piece is a fixed value or another GraphQL fragment you defined, no user value reaches the query.
+- **Test files.** Tests often build a query string by hand to check a server. Turn the rule off for the test folder only.
+
+Prefer a single-line disable with a reason over turning the rule off everywhere:
+
+```js
+// eslint-disable-next-line secure-coding/no-graphql-injection -- dev-only schema download for codegen
+const introspect = `{ __schema { types { name } } }`;
+```
+
+If a user's value can reach the query, do not disable the rule. Use GraphQL variables instead.
+
 ## Further Reading
 
 - **[GraphQL Security](https://graphql.org/learn/authorization/)** - Official security guide

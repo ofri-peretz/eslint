@@ -37,10 +37,49 @@ const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
 // competitor's requiresTypeChecking flag, then `missing`.
 const MAP: Record<string, string> = {
   // ── unicorn ──
+  'unicorn/no-redundant-comparison':
+    'covered:maintainability/no-redundant-comparison',
+  'unicorn/no-repeated-call-wrappers':
+    'covered:maintainability/no-repeated-call-wrappers',
+  'unicorn/no-unnecessary-array-flat-depth':
+    'covered:maintainability/no-unnecessary-array-flat-depth',
+  'unicorn/no-unnecessary-array-flat-map':
+    'covered:maintainability/no-unnecessary-array-flat-map',
+  'unicorn/no-unnecessary-array-splice-count':
+    'covered:maintainability/no-unnecessary-array-splice-count',
+  'unicorn/no-unnecessary-await':
+    'covered:maintainability/no-unnecessary-await',
+  'unicorn/no-unnecessary-boolean-comparison':
+    'covered:maintainability/no-unnecessary-boolean-comparison',
+  'unicorn/no-unnecessary-default-arguments':
+    'covered:maintainability/no-unnecessary-default-arguments',
+  'unicorn/no-unnecessary-fetch-options':
+    'covered:maintainability/no-unnecessary-fetch-options',
+  'unicorn/no-unnecessary-global-this':
+    'covered:maintainability/no-unnecessary-global-this',
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
+  'unicorn/prefer-string-trim-start-end':
+    'covered:modernization/prefer-string-trim-start-end',
+  'unicorn/prefer-date-now': 'covered:modernization/prefer-date-now',
+  'unicorn/prefer-string-slice': 'covered:modernization/prefer-string-slice',
+  'unicorn/throw-new-error': 'covered:modernization/throw-new-error',
+  'unicorn/prefer-bigint-literals':
+    'covered:modernization/prefer-bigint-literals',
+  'unicorn/prefer-reflect-apply': 'covered:modernization/prefer-reflect-apply',
+  'unicorn/new-for-builtins': 'covered:modernization/new-for-builtins',
+  'unicorn/no-new-array': 'covered:modernization/no-new-array',
+  'unicorn/prefer-math-trunc': 'covered:modernization/prefer-math-trunc',
   'unicorn/no-barrel-files': 'covered:import-next/no-barrel-file',
   'unicorn/prefer-module': 'partial:import-next/no-commonjs',
-  'unicorn/no-magic-array-flat-depth': 'partial:conventions/no-magic-numbers',
+  'unicorn/no-magic-array-flat-depth': 'covered:conventions/no-magic-numbers',
+  'unicorn/consistent-date-clone': 'covered:conventions/consistent-date-clone',
+  'unicorn/consistent-empty-array-spread':
+    'covered:conventions/consistent-empty-array-spread',
+  'unicorn/consistent-json-file-read':
+    'covered:conventions/consistent-json-file-read',
+  'unicorn/consistent-optional-chaining':
+    'covered:conventions/consistent-optional-chaining',
+
   'unicorn/no-document-cookie': 'covered:browser-security/no-document-cookie',
   'unicorn/no-javascript-url': 'covered:browser-security/no-javascript-url',
   'unicorn/no-unsafe-dom-html': 'covered:browser-security/no-innerhtml',
@@ -111,6 +150,13 @@ const MAP: Record<string, string> = {
     'partial:maintainability/nested-complexity-hotspots',
   'sonarjs/nested-control-flow':
     'partial:maintainability/nested-complexity-hotspots',
+  'sonarjs/no-redundant-assignments':
+    'covered:maintainability/no-redundant-assignment',
+  'unicorn/isolated-functions':
+    'covered:maintainability/no-outer-scope-in-isolated-function',
+  'unicorn/max-nested-calls': 'covered:maintainability/max-nested-calls',
+  'unicorn/no-duplicate-loops':
+    'covered:maintainability/no-intermediate-array-in-for-of',
   'sonarjs/todo-tag': 'covered:conventions/no-todo-tag',
   'sonarjs/fixme-tag': 'covered:conventions/no-fixme-tag',
   'sonarjs/prefer-while': 'covered:modernization/prefer-while',
@@ -132,7 +178,7 @@ const MAP: Record<string, string> = {
     'covered:express-security/no-insecure-cookie-options',
   'sonarjs/cookie-no-httponly':
     'covered:browser-security/require-cookie-secure-attrs',
-  'sonarjs/pseudo-random': 'partial:node-security/no-math-random-crypto',
+  'sonarjs/pseudo-random': 'covered:node-security/no-math-random-crypto',
   'sonarjs/file-uploads': 'covered:express-security/require-upload-size-limit',
   'sonarjs/xml-parser-xxe': 'covered:secure-coding/no-xxe-injection',
   'sonarjs/post-message':
@@ -200,6 +246,12 @@ const MAP: Record<string, string> = {
   'sonarjs/no-useless-increment':
     'covered:reliability/no-overwritten-increment',
   'sonarjs/no-unthrown-error': 'covered:reliability/no-unthrown-error',
+  'sonarjs/future-reserved-words':
+    'covered:reliability/no-future-reserved-word',
+  'sonarjs/inconsistent-function-call':
+    'covered:reliability/consistent-new-call',
+  'sonarjs/no-duplicate-in-composite':
+    'covered:reliability/no-duplicate-type-constituent',
   'unicorn/no-await-in-promise-methods':
     'covered:reliability/no-await-in-promise-combinator',
   'unicorn/no-single-promise-in-promise-methods':
@@ -227,6 +279,18 @@ const MAP: Record<string, string> = {
     'covered:maintainability/prefer-direct-boolean-return',
   'sonarjs/no-redundant-jump': 'covered:maintainability/no-redundant-jump',
   'sonarjs/no-same-line-conditional': 'covered:maintainability/no-same-line-if',
+  'sonarjs/expression-complexity':
+    'covered:maintainability/expression-complexity',
+  'sonarjs/max-switch-cases': 'covered:maintainability/max-switch-cases',
+  'sonarjs/no-duplicate-string': 'covered:maintainability/no-duplicate-string',
+  'sonarjs/no-nested-assignment':
+    'covered:maintainability/no-nested-assignment',
+  'sonarjs/no-nested-functions': 'covered:maintainability/no-nested-functions',
+  'sonarjs/no-nested-switch': 'covered:maintainability/no-nested-switch',
+  'sonarjs/no-nested-template-literals':
+    'covered:maintainability/no-nested-template-literals',
+  'sonarjs/no-redundant-boolean':
+    'covered:maintainability/no-redundant-boolean',
   'sonarjs/no-unenclosed-multiline-block':
     'covered:maintainability/no-misleading-unbraced-body',
   'sonarjs/no-invariant-returns':
@@ -241,7 +305,7 @@ const MAP: Record<string, string> = {
   'unicorn/require-module-specifiers':
     'covered:conventions/require-module-specifiers',
   'unicorn/require-module-attributes':
-    'partial:conventions/require-module-attributes',
+    'covered:conventions/require-module-attributes',
   'unicorn/prefer-export-from': 'partial:conventions/prefer-export-from',
   'unicorn/custom-error-definition':
     'partial:conventions/custom-error-definition',
@@ -261,7 +325,7 @@ const MAP: Record<string, string> = {
   'sonarjs/max-lines': 'core:max-lines',
   'sonarjs/max-lines-per-function': 'core:max-lines-per-function',
   'sonarjs/function-name': 'core:id-match',
-  'sonarjs/class-name': 'core:id-match',
+  'sonarjs/class-name': 'covered:conventions/class-name',
   'sonarjs/variable-name': 'core:id-match',
   'sonarjs/no-unused-vars': 'core:no-unused-vars',
   'sonarjs/no-unused-function-argument': 'core:no-unused-vars args',
@@ -417,7 +481,7 @@ const MAP: Record<string, string> = {
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
   // ── promise ──
   'promise/catch-or-return': 'partial:reliability/no-unhandled-promise',
-  'promise/no-return-wrap': 'partial:maintainability/no-redundant-promise-wrap',
+  'promise/no-return-wrap': 'covered:maintainability/no-redundant-promise-wrap',
   'promise/no-multiple-resolved':
     'partial:reliability/no-double-promise-settle',
   'promise/always-return': 'covered:reliability/require-then-return',

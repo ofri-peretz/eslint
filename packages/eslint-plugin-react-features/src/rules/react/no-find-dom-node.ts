@@ -22,10 +22,7 @@ type RuleOptions = [];
 export const noFindDomNode = createRule<RuleOptions, MessageIds>({
   name: 'no-find-dom-node',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'react/no-find-dom-node',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'react/no-find-dom-node' },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-react-features/docs/rules/no-find-dom-node.md',

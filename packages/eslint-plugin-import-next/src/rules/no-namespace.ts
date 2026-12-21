@@ -29,10 +29,7 @@ type RuleOptions = [Options?];
 export const noNamespace = createRule<RuleOptions, MessageIds>({
   name: 'no-namespace',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'import/no-namespace',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'import/no-namespace' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-namespace.md',

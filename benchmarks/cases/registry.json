@@ -8211,6 +8211,1110 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0303",
+      "added": "2026-12-16",
+      "title": "One expression with five chained conditional operators",
+      "rationale": "`ok = a && b && c && d && e;` makes the reader hold five operands at once and a wrong `&&` or `||` hides in the middle. sonarjs/expression-complexity catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a, b, c, d, e) {\n  return a && b && c && d && e;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/expression-complexity",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/expression-complexity.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0304",
+      "added": "2026-12-16",
+      "title": "A switch with more than thirty cases",
+      "rationale": "A switch of 31 cases is a lookup table written as control flow: each new case grows a function nobody can read whole. sonarjs/max-switch-cases catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a) {\n  switch (a) {\n    case 0:\n      return 0;\n    case 1:\n      return 1;\n    case 2:\n      return 2;\n    case 3:\n      return 3;\n    case 4:\n      return 4;\n    case 5:\n      return 5;\n    case 6:\n      return 6;\n    case 7:\n      return 7;\n    case 8:\n      return 8;\n    case 9:\n      return 9;\n    case 10:\n      return 10;\n    case 11:\n      return 11;\n    case 12:\n      return 12;\n    case 13:\n      return 13;\n    case 14:\n      return 14;\n    case 15:\n      return 15;\n    case 16:\n      return 16;\n    case 17:\n      return 17;\n    case 18:\n      return 18;\n    case 19:\n      return 19;\n    case 20:\n      return 20;\n    case 21:\n      return 21;\n    case 22:\n      return 22;\n    case 23:\n      return 23;\n    case 24:\n      return 24;\n    case 25:\n      return 25;\n    case 26:\n      return 26;\n    case 27:\n      return 27;\n    case 28:\n      return 28;\n    case 29:\n      return 29;\n    case 30:\n      return 30;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-switch-cases",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-switch-cases.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0305",
+      "added": "2026-12-16",
+      "title": "The same long string literal written three times",
+      "rationale": "`\"Something went wrong, try again\"` pasted three times drifts: one copy is fixed, two are not. sonarjs/no-duplicate-string catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = \"Something went wrong, try again\";\nconst b = \"Something went wrong, try again\";\nconst c = \"Something went wrong, try again\";\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-duplicate-string",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-duplicate-string.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0306",
+      "added": "2026-12-16",
+      "title": "An assignment hidden inside another expression",
+      "rationale": "`if ((user = find(id))) { ... }` reads like a comparison, and a missing paren turns it into a bug. sonarjs/no-nested-assignment catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(id) {\n  if ((user = find(id))) {\n    return user;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0307",
+      "added": "2026-12-16",
+      "title": "Functions nested six deep",
+      "rationale": "Six levels of function inside function put the variable in scope three screens away from the code using it. sonarjs/no-nested-functions catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function a() {\n  function b() {\n    function c() {\n      function d() {\n        function e() {\n          function f() {}\n        }\n      }\n    }\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-functions",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-functions.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0308",
+      "added": "2026-12-16",
+      "title": "A switch inside a switch",
+      "rationale": "Two switches nested multiply the cases a reader must track and the inner `break` only leaves the inner one. sonarjs/no-nested-switch catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a, b) {\n  switch (a) {\n    case 1:\n      switch (b) {\n        case 1:\n          return 1;\n      }\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-switch",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-switch.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0309",
+      "added": "2026-12-16",
+      "title": "A template literal nested inside another template literal",
+      "rationale": "`${a ? `x ${b}` : c}` makes the reader count backticks to find where one string ends. sonarjs/no-nested-template-literals catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = `a ${`b ${c}`}`;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-nested-template-literals",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-nested-template-literals.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0310",
+      "added": "2026-12-16",
+      "title": "A comparison against a boolean literal",
+      "rationale": "`if (done == true)` says in four tokens what `if (done)` says in one, and the loose `==` coerces. sonarjs/no-redundant-boolean catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(done) {\n  if (done == true) {\n    return 1;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-boolean",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-boolean.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0311",
+      "added": "2026-12-20",
+      "title": "`Set` called without `new`",
+      "rationale": "`Set([1])` throws a TypeError at runtime; builtins that are constructors need `new`. unicorn/new-for-builtins catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const seen = Set([1]);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/new-for-builtins",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/new-for-builtins.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0312",
+      "added": "2026-12-20",
+      "title": "`new Array(n)` with one numeric argument",
+      "rationale": "`new Array(3)` makes three holes, not `[3]`; the one-argument form means two different things. unicorn/no-new-array catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const slots = new Array(3);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/no-new-array",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/no-new-array.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0313",
+      "added": "2026-12-20",
+      "title": "`BigInt()` called on a literal",
+      "rationale": "`BigInt(123)` is the literal `123n` spelled as a call. unicorn/prefer-bigint-literals catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const limit = BigInt(123);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-bigint-literals",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-bigint-literals.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0314",
+      "added": "2026-12-20",
+      "title": "A `Date` built only to read the time",
+      "rationale": "`new Date().getTime()` allocates a Date to get `Date.now()`. unicorn/prefer-date-now catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const stamp = () => new Date().getTime();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-date-now",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-date-now.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0315",
+      "added": "2026-12-20",
+      "title": "Bitwise truncation of a number",
+      "rationale": "`x | 0` truncates through int32 and wraps above 2^31; `Math.trunc` does not. unicorn/prefer-math-trunc catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const whole = (x) => x | 0;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-math-trunc",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-math-trunc.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0316",
+      "added": "2026-12-20",
+      "title": "`Function#apply` called through the function",
+      "rationale": "`fn.apply(null, args)` breaks when `fn` has its own `apply`; `Reflect.apply` does not. unicorn/prefer-reflect-apply catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const call = (fn, args) => fn.apply(null, args);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-reflect-apply",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-reflect-apply.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0317",
+      "added": "2026-12-20",
+      "title": "Deprecated `String#substr`",
+      "rationale": "`substr` is a legacy Annex B method with argument rules unlike `slice`. unicorn/prefer-string-slice catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const tail = (str) => str.substr(1);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-string-slice",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-string-slice.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0318",
+      "added": "2026-12-20",
+      "title": "Legacy `trimLeft` alias",
+      "rationale": "`trimLeft`/`trimRight` are legacy aliases of `trimStart`/`trimEnd`. unicorn/prefer-string-trim-start-end catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const clean = (str) => str.trimLeft();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-string-trim-start-end",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-string-trim-start-end.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0319",
+      "added": "2026-12-20",
+      "title": "An error thrown without `new`",
+      "rationale": "`throw Error('x')` relies on Error being callable and reads unlike every other constructor. unicorn/throw-new-error catches it; nothing in this repo did. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const fail = () => {\n  throw Error('x');\n};\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/throw-new-error",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/throw-new-error.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0320",
+      "added": "2026-12-20",
+      "title": "Two abort sources wired by hand",
+      "rationale": "Forwarding two signals into one AbortController by hand leaks listeners and misses already-aborted sources. AbortSignal.any does it natively. unicorn-gap rule; constructed from docs/intents/quality-rule-gap, not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new AbortController();\na.addEventListener(\"abort\", () => c.abort());\nb.addEventListener(\"abort\", () => c.abort());\nuse(c.signal);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-abort-signal-any",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-abort-signal-any.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0321",
+      "added": "2026-12-20",
+      "title": "A timeout wired to an AbortController by hand",
+      "rationale": "setTimeout(() => c.abort()) never clears its timer when the request finishes first. AbortSignal.timeout owns the timer. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new AbortController();\nsetTimeout(() => c.abort(), 5000);\nfetch(u, { signal: c.signal });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-abort-signal-timeout",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-abort-signal-timeout.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0322",
+      "added": "2026-12-20",
+      "title": "An event handler assigned to an on* property",
+      "rationale": "`el.onclick = f` silently replaces any earlier handler; addEventListener composes. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "button.onclick = () => go();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-add-event-listener",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-add-event-listener.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0323",
+      "added": "2026-12-20",
+      "title": "A bare boolean passed as the capture argument",
+      "rationale": "`addEventListener(t, f, true)` hides what the flag means; an options object names it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "el.addEventListener(\"click\", f, true);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-add-event-listener-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-add-event-listener-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0324",
+      "added": "2026-12-20",
+      "title": "Several collected errors thrown as one plain Error",
+      "rationale": "Throwing `new Error(msg)` after collecting an errors array drops every error but the message. AggregateError keeps them. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const errors: Error[] = [];\nif (errors.length > 0) {\n  throw new Error(\"Validation failed.\");\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-aggregate-error",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-aggregate-error.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0325",
+      "added": "2026-12-20",
+      "title": "filter(...)[0] to get the first match",
+      "rationale": "`items.filter(fn)[0]` scans and allocates the whole array to read one element; find stops at the first match. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const item = items.filter((x) => x.ok)[0];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-find",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-find.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0326",
+      "added": "2026-12-20",
+      "title": "A boolean function that is really a type guard",
+      "rationale": "`function isStr(x: unknown): boolean` makes callers re-assert the type; `x is string` narrows it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function isStr(x: unknown): boolean {\n  return typeof x === 'string';\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-type-guard",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-type-guard.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0327",
+      "added": "2026-12-20",
+      "title": "calls nested four deep",
+      "rationale": "`a(b(c(d())))` forces the reader to unwind four calls inside out; unicorn/max-nested-calls flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const v = a(b(c(d())));\ndeclare function a(x: unknown): unknown;\ndeclare function b(x: unknown): unknown;\ndeclare function c(x: unknown): unknown;\ndeclare function d(): unknown;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-nested-calls",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-nested-calls.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0328",
+      "added": "2026-12-20",
+      "title": "for-of over a mapped array",
+      "rationale": "`for (const x of xs.map(f))` allocates an array only to walk it once; unicorn/no-duplicate-loops style fusion is the fix. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function run(xs: number[], f: (n: number) => number, g: (n: number) => void) {\n  for (const x of xs.map(f)) g(x);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-intermediate-array-in-for-of",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-intermediate-array-in-for-of.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0329",
+      "added": "2026-12-20",
+      "title": "assigning the value a variable already holds",
+      "rationale": "`let a = 1; a = 1;` writes a value that is already there; sonarjs/no-redundant-assignments flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f() {\n  let a = 1;\n  a = 1;\n  return a;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0330",
+      "added": "2026-12-20",
+      "title": "isolated function reading an outer variable",
+      "rationale": "A function marked `@isolated` is serialised and runs elsewhere, so an outer variable is undefined there; unicorn/isolated-functions flags it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const x = 1;\n/** @isolated */\nexport function f() {\n  return x;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-outer-scope-in-isolated-function",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-outer-scope-in-isolated-function.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0331",
+      "added": "2026-12-21",
+      "title": "A local function called both with and without `new`",
+      "rationale": "`F()` and `new F()` on the same local function: one of the two calls is wrong, since `this` and the return value differ. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function F() {}\nF();\nnew F();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/consistent-new-call",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/consistent-new-call.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0332",
+      "added": "2026-12-21",
+      "title": "A type union that lists the same member twice",
+      "rationale": "`type T = string | number | string` carries a redundant constituent that hides a missing one. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "type T = string | number | string;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-duplicate-type-constituent",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-duplicate-type-constituent.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0333",
+      "added": "2026-12-21",
+      "title": "A strict-mode reserved word used as an identifier",
+      "rationale": "`var package = 1` parses in sloppy scripts and throws once the file becomes a module or gains `'use strict'`. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "var package = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-future-reserved-word",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-future-reserved-word.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0340",
+      "added": "2026-12-21",
+      "title": "A class whose name is not PascalCase",
+      "rationale": "`class foo {}` reads as a function or a variable at every use site, and `Foo_Bar` mixes two conventions. unicorn/filename-case style naming for classes is the norm; nothing in this repo checked it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class foo {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/class-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/class-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0341",
+      "added": "2026-12-21",
+      "title": "Cloning a Date through getTime()",
+      "rationale": "`new Date(d.getTime())` takes a detour through a number to do what `new Date(d)` does directly, and the detour loses nothing only by accident of the Date constructor. unicorn/consistent-date-clone catches it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "new Date(d.getTime());\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-date-clone",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-date-clone.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0342",
+      "added": "2026-12-21",
+      "title": "A spread whose empty branch is not an array",
+      "rationale": "`[...(x ? [1] : \"\")]` spreads a string in one branch and an array in the other; the empty case should be `[]` so both branches have the same type. unicorn/consistent-empty-array-spread catches it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [...(x ? [1] : \"\")];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-empty-array-spread",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-empty-array-spread.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0343",
+      "added": "2026-12-21",
+      "title": "JSON.parse of a file read without an encoding",
+      "rationale": "`JSON.parse(fs.readFileSync(f))` parses a Buffer, which JSON.parse coerces with toString(); naming the encoding states the intent. unicorn/prefer-json-parse-buffer catches the opposite taste; this rule is configurable both ways. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import fs from \"node:fs\";\nJSON.parse(fs.readFileSync(f));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-json-file-read",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-json-file-read.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0344",
+      "added": "2026-12-21",
+      "title": "A chain that mixes ?. and . on the same object",
+      "rationale": "`a.b && a?.c` guards `a` once and then re-guards it, so the reader cannot tell which access is the safe one. unicorn has no equivalent; sonarjs/no-unnecessary-optional-chain is the closest. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "a.b && a?.c;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-optional-chaining",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-optional-chaining.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0345",
+      "added": "2026-12-20",
+      "title": "equality repeated in an && chain",
+      "rationale": "`a === b && a === 1 && b === 1` repeats a comparison the other operands already imply; unicorn/no-redundant-comparison flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(a: number, b: number) {\n  if (a === b && a === 1 && b === 1) return true;\n  return false;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-comparison.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0346",
+      "added": "2026-12-20",
+      "title": "every call of a function wrapped in the same conversion",
+      "rationale": "`String(getId())` repeated at every call site belongs inside the function; unicorn/no-repeated-call-wrappers flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function getId() {\n  return 1;\n}\nexport const a = String(getId());\nexport const b = String(getId());\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-repeated-call-wrappers",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-repeated-call-wrappers.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0347",
+      "added": "2026-12-20",
+      "title": "flat called with the default depth",
+      "rationale": "`rows.flat(1)` repeats the default depth of flat(); unicorn/no-unnecessary-array-flat-depth flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const rows: number[][];\nexport const values = rows.flat(1);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-array-flat-depth",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-array-flat-depth.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0348",
+      "added": "2026-12-20",
+      "title": "flatMap whose callback returns a one-item array",
+      "rationale": "`rows.flatMap((row) => [row.id])` wraps each result only to unwrap it; unicorn/no-unnecessary-array-flat-map flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const rows: { id: number }[];\nexport const ids = rows.flatMap((row) => [row.id]);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-array-flat-map",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-array-flat-map.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0349",
+      "added": "2026-12-20",
+      "title": "splice given the array length as its count",
+      "rationale": "`items.splice(1, items.length)` removes everything from index 1 on; omitting the count does the same. unicorn/no-unnecessary-array-splice-count flags it. Constructed from the rule's documented shape; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const items: number[];\nexport const removed = items.splice(1, items.length);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-array-splice-count",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-array-splice-count.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0350",
+      "added": "2026-12-20",
+      "title": "awaiting a literal",
+      "rationale": "`await 1` waits on a value that is never a promise. Unicorn flags it; the value is used at once with no microtask needed. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "async function load() {\n  await 1;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-await",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-await.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0351",
+      "added": "2026-12-20",
+      "title": "negation compared with true",
+      "rationale": "`!a === true` compares a boolean expression against a boolean literal, which repeats the value. Unicorn flags the same shape. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const a: boolean;\nexport const x = !a === true;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-boolean-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-boolean-comparison.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0352",
+      "added": "2026-12-20",
+      "title": "trailing argument equals its default",
+      "rationale": "`f(2, 'x')` passes `'x'` again although `b` already defaults to it. Unicorn flags the trailing default argument. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a = 1, b = 'x') {}\nexport const v = f(2, 'x');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-default-arguments",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-default-arguments.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0353",
+      "added": "2026-12-20",
+      "title": "fetch with default method",
+      "rationale": "`fetch(url, { method: 'GET' })` repeats the method fetch already uses. Unicorn flags the same options object. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const r = fetch('/api/users', { method: 'GET' });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-fetch-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-fetch-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0354",
+      "added": "2026-12-20",
+      "title": "read of a built-in through globalThis",
+      "rationale": "`globalThis.JSON.parse(s)` reads the same global as `JSON.parse(s)`. Unicorn flags the globalThis prefix on a known global. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const s: string;\nexport const v = globalThis.JSON.parse(s);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-global-this",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-global-this.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

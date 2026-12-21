@@ -21,6 +21,7 @@ export const requireModuleAttributes = createRule<RuleOptions, MessageIds>({
   meta: {
     interop: { runtimes: ['eslint'] },
     type: 'suggestion',
+    fixable: 'code',
     docs: {
       url: DOCS,
       description: 'Disallow an empty import attributes clause (`with {}`)',
@@ -52,8 +53,21 @@ export const requireModuleAttributes = createRule<RuleOptions, MessageIds>({
       const after = context.sourceCode
         .getText()
         .slice(node.source.range[1], node.range[1]);
-      if (EMPTY_CLAUSE.test(after))
-        context.report({ node, messageId: 'emptyAttributes', data: { type } });
+      const clause = EMPTY_CLAUSE.exec(after);
+      if (clause)
+        context.report({
+          node,
+          messageId: 'emptyAttributes',
+          data: { type },
+          // a comment inside the clause would be left pointing at nothing
+          fix: clause[0].includes('/*')
+            ? null
+            : (fixer) =>
+                fixer.removeRange([
+                  node.source!.range[1],
+                  node.source!.range[1] + clause[0].length,
+                ]),
+        });
     };
     return {
       ImportDeclaration: (node: TSESTree.ImportDeclaration) =>

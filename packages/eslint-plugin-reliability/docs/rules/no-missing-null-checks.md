@@ -96,6 +96,20 @@ falls through to the evidence gate above, and `any` / `unknown` carry no
 information, so types never add a finding. Without type information the rule
 behaves identically to the syntax-only description.
 
+### Proven null at the read
+
+A test that decides whether the code runs at all can PROVE the value is null or undefined where it is read. That is a certain TypeError, so the rule reports it **without** needing evidence from the file:
+
+```ts
+x == null && x.prop;               // right of && after a nullish test
+null != x || x.prop;               // right of || after a non-null test
+if (x === undefined) { x.call(); } // consequent of a nullish test
+if (typeof x === 'undefined') { x.call(); }
+if (x != null) {} else { x.foo; }  // alternate of a non-null test
+```
+
+`==`, `===`, `!=`, `!==` against `null` / `undefined` (either side) and `typeof x === 'undefined'` count as the test. A write to the value inside the guarded code cancels the proof, and a nested function is its own scope. `for (const i of v)` is read like destructuring: it throws on a null or undefined `v`, so it is reported when the file carries evidence for `v`.
+
 ## Configuration
 
 | Option          | Type      | Default | Description                         |

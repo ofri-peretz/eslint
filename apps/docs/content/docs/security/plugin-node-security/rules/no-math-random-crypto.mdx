@@ -27,6 +27,7 @@ The rule flags `Math.random()` only when the value flows into a cryptographic co
 
 - assigned to a variable or property whose name matches `token`, `key`, `secret`, `password`, `salt`, `iv`, `nonce`, `seed`, `session`, `csrf`, `otp`, `pin`, `auth`, `verify`, etc.; or
 - returned from a function whose name suggests credential/token generation.
+- passed as the key, IV or salt argument of a `node:crypto` call (`createHmac`, `createCipheriv`, `createDecipheriv`, `createSecretKey`, `pbkdf2(Sync)`, `scrypt(Sync)`, `hkdf(Sync)`). This arm decides by what the callee resolves to, not by any name, so `createHmac('sha256', String(Math.random()))` is reported whatever the value is called.
 
 The value is followed through every local it is relayed into (`const raw = Math.random()…; const padded = raw.padEnd(…); const apiKey = padded;`), however many there are. `Math.random` is recognised in every static spelling — `Math['random']`, ``Math[`random`]``, `globalThis.Math.random`, `const { random } = Math` and `const { ['random']: r } = Math`.
 

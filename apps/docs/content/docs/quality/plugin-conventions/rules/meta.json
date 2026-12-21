@@ -4,7 +4,12 @@
   "defaultOpen": false,
   "pages": [
     "analytics-event-naming",
+    "class-name",
+    "consistent-date-clone",
+    "consistent-empty-array-spread",
     "consistent-existence-index-check",
+    "consistent-json-file-read",
+    "consistent-optional-chaining",
     "custom-error-definition",
     "enforced-rule-in-prose",
     "expiring-todo-comments",

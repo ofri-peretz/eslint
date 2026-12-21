@@ -5,6 +5,18 @@ All notable changes to `eslint-plugin-conventions` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 7.6.0
+
+### Minor Changes
+
+- **✨ Feature** — Add `class-name`, `consistent-date-clone`, `consistent-empty-array-spread`, `consistent-json-file-read` and `consistent-optional-chaining`; widen `no-magic-numbers` (`flatDepth`), `require-module-attributes` (autofix) and `custom-error-definition` (`passMessage`).
+
+## 7.5.1
+
+### Patch Changes
+
+- **🐛 Fix** — Reflow each rule's `meta.interop` to the repository's formatting. No behavior change.
+
 ## 7.5.0
 
 ### Minor Changes

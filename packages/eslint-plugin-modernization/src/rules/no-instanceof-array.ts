@@ -6,7 +6,8 @@
 
 /**
  * ESLint Rule: no-instanceof-array
- * Prefer Array.isArray() over instanceof Array
+ * Prefer Array.isArray() over instanceof Array, and typeof over instanceof on
+ * the primitive wrappers and Function (also covers unicorn/no-instanceof-builtins).
  */
 import type { TSESTree, TSESLint } from '@interlace/eslint-devkit';
 import {
@@ -16,7 +17,23 @@ import {
 } from '@interlace/eslint-devkit';
 import { formatLLMMessage, MessageIcons } from '@interlace/eslint-devkit';
 
-type MessageIds = 'noInstanceofArray';
+type MessageIds = 'noInstanceofArray' | 'noInstanceofBuiltin';
+
+/**
+ * Builtins whose `instanceof` is wrong for a reason the language answers
+ * better (unicorn/no-instanceof-builtins, loose strategy): the primitive
+ * wrappers are never an instance of their own wrapper, and a function from
+ * another realm is not an instance of this realm's `Function`.
+ * `Object`, `Error`, `Map`... are left alone: `instanceof` is the usual test.
+ */
+const BUILTIN_REPLACEMENT: Record<string, string> = {
+  String: "typeof value === 'string'",
+  Number: "typeof value === 'number'",
+  Boolean: "typeof value === 'boolean'",
+  BigInt: "typeof value === 'bigint'",
+  Symbol: "typeof value === 'symbol'",
+  Function: "typeof value === 'function'",
+};
 
 export interface Options {
   /** Allow instanceof Array in specific contexts */
@@ -28,15 +45,12 @@ type RuleOptions = [Options?];
 export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
   name: 'no-instanceof-array',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'unicorn/no-instanceof-array',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/no-instanceof-array' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-modernization/docs/rules/no-instanceof-array.md',
       description:
-        'Prefer Array.isArray() over instanceof Array for better cross-realm compatibility',
+        'Prefer Array.isArray() over instanceof Array, and typeof over instanceof String/Number/Boolean/BigInt/Symbol/Function',
     },
     hasSuggestions: false,
     messages: {
@@ -49,6 +63,16 @@ export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
         fix: 'Replace "value instanceof Array" with "Array.isArray(value)" for cross-realm compatibility',
         documentationLink:
           'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-instanceof-array.md',
+      }),
+      noInstanceofBuiltin: formatLLMMessage({
+        icon: MessageIcons.WARNING,
+        issueName: 'Instanceof on a primitive wrapper or Function',
+        description:
+          '`instanceof` is false for a primitive (`"a" instanceof String`) and for a function from another realm',
+        severity: 'MEDIUM',
+        fix: 'Use `typeof value === "string"` (or number, boolean, bigint, symbol, function)',
+        documentationLink:
+          'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-instanceof-builtins.md',
       }),
     },
     schema: [
@@ -76,23 +100,32 @@ export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
      * parameter, a local class) is not the global, and testing against it says
      * nothing about realms. `globalThis.Array` is the same global, spelled out.
      */
-    function isBuiltinArray(node: TSESTree.Node): boolean {
+    function builtinName(node: TSESTree.Node): string | undefined {
       if (node.type === 'Identifier') {
-        return (
-          node.name === 'Array' && isGlobalReference(node, context.sourceCode)
-        );
+        return isGlobalReference(node, context.sourceCode)
+          ? node.name
+          : undefined;
       }
-      return (
+      if (
         node.type === 'MemberExpression' &&
         node.object.type === 'Identifier' &&
         node.object.name === 'globalThis' &&
-        isGlobalReference(node.object, context.sourceCode) &&
-        propertyName(node) === 'Array'
-      );
+        isGlobalReference(node.object, context.sourceCode)
+      ) {
+        return propertyName(node) ?? undefined;
+      }
+      return undefined;
     }
 
-    function isInstanceofArray(node: TSESTree.BinaryExpression): boolean {
-      return node.operator === 'instanceof' && isBuiltinArray(node.right);
+    function messageFor(
+      node: TSESTree.BinaryExpression,
+    ): MessageIds | undefined {
+      if (node.operator !== 'instanceof') return undefined;
+      const name = builtinName(node.right);
+      if (name === 'Array') return 'noInstanceofArray';
+      if (name && Object.hasOwn(BUILTIN_REPLACEMENT, name))
+        return 'noInstanceofBuiltin';
+      return undefined;
     }
 
     function isInAllowedContext(): boolean {
@@ -116,11 +149,9 @@ export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
         allowedContexts = new Set(allow);
       },
       BinaryExpression(node: TSESTree.BinaryExpression) {
-        if (isInstanceofArray(node) && !isInAllowedContext()) {
-          context.report({
-            node,
-            messageId: 'noInstanceofArray',
-          });
+        const messageId = messageFor(node);
+        if (messageId && !isInAllowedContext()) {
+          context.report({ node, messageId });
         }
       },
     };

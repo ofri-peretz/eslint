@@ -8,6 +8,16 @@ import type { TSESLint } from '@interlace/eslint-devkit';
 import { withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 
 // Maintainability rules
+import { noRedundantComparison } from './rules/maintainability/no-redundant-comparison';
+import { noRepeatedCallWrappers } from './rules/maintainability/no-repeated-call-wrappers';
+import { noUnnecessaryArrayFlatDepth } from './rules/maintainability/no-unnecessary-array-flat-depth';
+import { noUnnecessaryArrayFlatMap } from './rules/maintainability/no-unnecessary-array-flat-map';
+import { noUnnecessaryArraySpliceCount } from './rules/maintainability/no-unnecessary-array-splice-count';
+import { noUnnecessaryAwait } from './rules/maintainability/no-unnecessary-await';
+import { noUnnecessaryBooleanComparison } from './rules/maintainability/no-unnecessary-boolean-comparison';
+import { noUnnecessaryDefaultArguments } from './rules/maintainability/no-unnecessary-default-arguments';
+import { noUnnecessaryFetchOptions } from './rules/maintainability/no-unnecessary-fetch-options';
+import { noUnnecessaryGlobalThis } from './rules/maintainability/no-unnecessary-global-this';
 import { cognitiveComplexity } from './rules/maintainability/cognitive-complexity';
 import { nestedComplexityHotspots } from './rules/maintainability/nested-complexity-hotspots';
 import { identicalFunctions } from './rules/maintainability/identical-functions';
@@ -22,6 +32,14 @@ import { preferDirectBooleanReturn } from './rules/maintainability/prefer-direct
 import { noRedundantJump } from './rules/maintainability/no-redundant-jump';
 import { noNegatedComparison } from './rules/maintainability/no-negated-comparison';
 import { noSameLineIf } from './rules/maintainability/no-same-line-if';
+import { expressionComplexity } from './rules/maintainability/expression-complexity';
+import { maxSwitchCases } from './rules/maintainability/max-switch-cases';
+import { noDuplicateString } from './rules/maintainability/no-duplicate-string';
+import { noNestedAssignment } from './rules/maintainability/no-nested-assignment';
+import { noNestedFunctions } from './rules/maintainability/no-nested-functions';
+import { noNestedSwitch } from './rules/maintainability/no-nested-switch';
+import { noNestedTemplateLiterals } from './rules/maintainability/no-nested-template-literals';
+import { noRedundantBoolean } from './rules/maintainability/no-redundant-boolean';
 import { noMisleadingUnbracedBody } from './rules/maintainability/no-misleading-unbraced-body';
 import { noSameValueReturns } from './rules/maintainability/no-same-value-returns';
 
@@ -34,6 +52,10 @@ import { errorMessage } from './rules/error-handling/error-message';
 import { noMissingErrorContext } from './rules/error-handling/no-missing-error-context';
 import { noSilentErrors } from './rules/error-handling/no-silent-errors';
 import { noUnhandledPromise } from './rules/error-handling/no-unhandled-promise';
+import { maxNestedCalls } from './rules/maintainability/max-nested-calls';
+import { noIntermediateArrayInForOf } from './rules/maintainability/no-intermediate-array-in-for-of';
+import { noRedundantAssignment } from './rules/maintainability/no-redundant-assignment';
+import { noOuterScopeInIsolatedFunction } from './rules/maintainability/no-outer-scope-in-isolated-function';
 
 export const rules = {
   'cognitive-complexity': cognitiveComplexity,
@@ -50,12 +72,34 @@ export const rules = {
   'no-redundant-jump': noRedundantJump,
   'no-negated-comparison': noNegatedComparison,
   'no-same-line-if': noSameLineIf,
+  'expression-complexity': expressionComplexity,
+  'max-switch-cases': maxSwitchCases,
+  'no-duplicate-string': noDuplicateString,
+  'no-nested-assignment': noNestedAssignment,
+  'no-nested-functions': noNestedFunctions,
+  'no-nested-switch': noNestedSwitch,
+  'no-nested-template-literals': noNestedTemplateLiterals,
+  'no-redundant-boolean': noRedundantBoolean,
   'no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'no-same-value-returns': noSameValueReturns,
+  'no-redundant-comparison': noRedundantComparison,
+  'no-repeated-call-wrappers': noRepeatedCallWrappers,
+  'no-unnecessary-array-flat-depth': noUnnecessaryArrayFlatDepth,
+  'no-unnecessary-array-flat-map': noUnnecessaryArrayFlatMap,
+  'no-unnecessary-array-splice-count': noUnnecessaryArraySpliceCount,
+  'no-unnecessary-await': noUnnecessaryAwait,
+  'no-unnecessary-boolean-comparison': noUnnecessaryBooleanComparison,
+  'no-unnecessary-default-arguments': noUnnecessaryDefaultArguments,
+  'no-unnecessary-fetch-options': noUnnecessaryFetchOptions,
+  'no-unnecessary-global-this': noUnnecessaryGlobalThis,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
   'no-unhandled-promise': noUnhandledPromise,
+  'max-nested-calls': maxNestedCalls,
+  'no-intermediate-array-in-for-of': noIntermediateArrayInForOf,
+  'no-redundant-assignment': noRedundantAssignment,
+  'no-outer-scope-in-isolated-function': noOuterScopeInIsolatedFunction,
 
   // Categorized names
   'maintainability/cognitive-complexity': cognitiveComplexity,
@@ -70,10 +114,37 @@ export const rules = {
   'maintainability/prefer-merged-if': preferMergedIf,
   'maintainability/prefer-direct-boolean-return': preferDirectBooleanReturn,
   'maintainability/no-redundant-jump': noRedundantJump,
+  'maintainability/max-nested-calls': maxNestedCalls,
+  'maintainability/no-intermediate-array-in-for-of': noIntermediateArrayInForOf,
+  'maintainability/no-redundant-assignment': noRedundantAssignment,
+  'maintainability/no-outer-scope-in-isolated-function':
+    noOuterScopeInIsolatedFunction,
   'maintainability/no-negated-comparison': noNegatedComparison,
   'maintainability/no-same-line-if': noSameLineIf,
+  'maintainability/expression-complexity': expressionComplexity,
+  'maintainability/max-switch-cases': maxSwitchCases,
+  'maintainability/no-duplicate-string': noDuplicateString,
+  'maintainability/no-nested-assignment': noNestedAssignment,
+  'maintainability/no-nested-functions': noNestedFunctions,
+  'maintainability/no-nested-switch': noNestedSwitch,
+  'maintainability/no-nested-template-literals': noNestedTemplateLiterals,
+  'maintainability/no-redundant-boolean': noRedundantBoolean,
   'maintainability/no-misleading-unbraced-body': noMisleadingUnbracedBody,
   'maintainability/no-same-value-returns': noSameValueReturns,
+  'maintainability/no-redundant-comparison': noRedundantComparison,
+  'maintainability/no-repeated-call-wrappers': noRepeatedCallWrappers,
+  'maintainability/no-unnecessary-array-flat-depth':
+    noUnnecessaryArrayFlatDepth,
+  'maintainability/no-unnecessary-array-flat-map': noUnnecessaryArrayFlatMap,
+  'maintainability/no-unnecessary-array-splice-count':
+    noUnnecessaryArraySpliceCount,
+  'maintainability/no-unnecessary-await': noUnnecessaryAwait,
+  'maintainability/no-unnecessary-boolean-comparison':
+    noUnnecessaryBooleanComparison,
+  'maintainability/no-unnecessary-default-arguments':
+    noUnnecessaryDefaultArguments,
+  'maintainability/no-unnecessary-fetch-options': noUnnecessaryFetchOptions,
+  'maintainability/no-unnecessary-global-this': noUnnecessaryGlobalThis,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -97,7 +168,7 @@ export const plugin = {
     // `@interlace` scope; a scoped name here drifts from how consumers install
     // and reference the plugin. Locked in index.test.ts.
     name: 'eslint-plugin-maintainability',
-    version: '4.4.0',
+    version: '4.7.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -115,10 +186,32 @@ export const configs = {
       'maintainability/prefer-merged-if': 'warn',
       'maintainability/prefer-direct-boolean-return': 'warn',
       'maintainability/no-redundant-jump': 'warn',
+      'maintainability/max-nested-calls': 'warn',
+      'maintainability/no-intermediate-array-in-for-of': 'warn',
+      'maintainability/no-redundant-assignment': 'warn',
+      'maintainability/no-outer-scope-in-isolated-function': 'error',
       'maintainability/no-negated-comparison': 'warn',
       'maintainability/no-same-line-if': 'warn',
+      'maintainability/expression-complexity': 'warn',
+      'maintainability/max-switch-cases': 'warn',
+      'maintainability/no-duplicate-string': 'warn',
+      'maintainability/no-nested-assignment': 'warn',
+      'maintainability/no-nested-functions': 'warn',
+      'maintainability/no-nested-switch': 'warn',
+      'maintainability/no-nested-template-literals': 'warn',
+      'maintainability/no-redundant-boolean': 'warn',
       'maintainability/no-misleading-unbraced-body': 'warn',
       'maintainability/no-same-value-returns': 'warn',
+      'maintainability/no-redundant-comparison': 'warn',
+      'maintainability/no-repeated-call-wrappers': 'warn',
+      'maintainability/no-unnecessary-array-flat-depth': 'warn',
+      'maintainability/no-unnecessary-array-flat-map': 'warn',
+      'maintainability/no-unnecessary-array-splice-count': 'warn',
+      'maintainability/no-unnecessary-await': 'warn',
+      'maintainability/no-unnecessary-boolean-comparison': 'warn',
+      'maintainability/no-unnecessary-default-arguments': 'warn',
+      'maintainability/no-unnecessary-fetch-options': 'warn',
+      'maintainability/no-unnecessary-global-this': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

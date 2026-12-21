@@ -202,6 +202,17 @@ obj[method](userInput);
 
 **Mitigation**: Avoid dynamic method invocation.
 
+## When Not To Use It
+
+- Test files that set roles on fake users on purpose. Set `allowInTests: true` so the rule skips them.
+- Admin-only code where a separate guard already checks the caller's role before the write. The rule looks for role checks it recognizes, so a custom guard it does not know may still be reported. Disable that line with a reason.
+- Scripts that seed or migrate data from a trusted file, not from a request.
+
+```js
+// eslint-disable-next-line secure-coding/no-privilege-escalation -- route is behind requireSuperAdmin()
+user.role = req.body.role;
+```
+
 ## Related Rules
 
 - [`no-missing-authentication`](./no-missing-authentication) - Detects missing authentication checks

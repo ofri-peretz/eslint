@@ -32,6 +32,11 @@ import { preferExportFrom } from './rules/conventions/prefer-export-from';
 import { noTodoTag } from './rules/conventions/no-todo-tag';
 import { noFixmeTag } from './rules/conventions/no-fixme-tag';
 import { customErrorDefinition } from './rules/conventions/custom-error-definition';
+import { consistentDateClone } from './rules/conventions/consistent-date-clone';
+import { consistentEmptyArraySpread } from './rules/conventions/consistent-empty-array-spread';
+import { consistentJsonFileRead } from './rules/conventions/consistent-json-file-read';
+import { consistentOptionalChaining } from './rules/conventions/consistent-optional-chaining';
+import { className } from './rules/conventions/class-name';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -63,6 +68,11 @@ export const rules = {
   'no-todo-tag': noTodoTag,
   'no-fixme-tag': noFixmeTag,
   'custom-error-definition': customErrorDefinition,
+  'consistent-date-clone': consistentDateClone,
+  'consistent-empty-array-spread': consistentEmptyArraySpread,
+  'consistent-json-file-read': consistentJsonFileRead,
+  'consistent-optional-chaining': consistentOptionalChaining,
+  'class-name': className,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,
@@ -84,7 +94,7 @@ withCanonicalDocsUrls('plugin-conventions', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-conventions',
-    version: '7.5.0',
+    version: '7.6.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;

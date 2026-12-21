@@ -213,7 +213,6 @@
     "readUIntLE"
   ],
   "packages/eslint-plugin-node-security/src/rules/no-math-random-crypto/index.ts#CRYPTO_WORDS": [
-    "cipher",
     "jwt",
     "mnemonic",
     "passphrase",

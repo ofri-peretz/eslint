@@ -169,7 +169,7 @@ jobs:
       # The action drops CodeRabbit's comments from the prompt by default (eslint#1574).
       - name: Claude Code Review
         if: steps.token.outputs.present == 'true'
-        uses: ofri-peretz/burgee/.github/actions/triggerlist-review@f21142dce54c234f2922f1dfdd2e204d511a0b77 # burgee main after #1861
+        uses: ofri-peretz/burgee/.github/actions/triggerlist-review@dcae288a3bca442dc388e990f113accf8d65a3cb # burgee main after #1861
         with:
           claude-code-oauth-token: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           triggerlist: npx --yes triggerlist@1

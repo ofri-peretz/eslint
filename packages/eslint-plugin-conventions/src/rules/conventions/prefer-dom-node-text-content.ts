@@ -23,10 +23,7 @@ type RuleOptions = [];
 export const preferDomNodeTextContent = createRule<RuleOptions, MessageIds>({
   name: 'prefer-dom-node-text-content',
   meta: {
-    interop: {
-      runtimes: ['eslint', 'oxlint'],
-      nativeEquivalent: 'unicorn/prefer-dom-node-text-content',
-    },
+    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/prefer-dom-node-text-content' },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-conventions/docs/rules/prefer-dom-node-text-content.md',

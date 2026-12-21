@@ -38,20 +38,10 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 14 rules:
 
-- `no-hardcoded-credentials-sdk` (error): Detects hardcoded AWS credentials in SDK client configurations.
-- `no-permissive-cors-response` (error): Detects permissive CORS (Access-Control-Allow-Origin: *) in Lambda response headers.
-- `no-permissive-cors-middy` (error): Detects @middy/http-cors middleware with permissive origin (*).
-- `no-secrets-in-env` (error): Detects secrets directly assigned to environment variables.
-- `no-user-controlled-requests` (error): Detects HTTP requests with user-controlled URLs (SSRF vulnerability).
-- `no-overly-permissive-iam-policy` (error): Detects IAM policies with overly broad permissions (wildcards).
-- `no-unvalidated-event-body` (warn): Detects Lambda handlers using event body/params without validation.
-- `no-missing-authorization-check` (warn): Detects Lambda handlers without authorization checks.
-- `no-exposed-error-details` (warn): Detects Lambda handlers exposing internal error details in responses.
-- `no-exposed-debug-endpoints` (error): Detect debug endpoints without auth in AWS Lambda handlers.
-- `no-env-logging` (warn): Detects logging of process.env which may expose secrets.
-- `no-error-swallowing` (warn): Detects empty catch blocks and missing error logging in Lambda handlers.
-- `require-timeout-handling` (warn): Warns when Lambda handlers with external calls lack timeout handling.
-- `no-unbounded-batch-processing` (warn): Detects processing batch records without size validation.
+README.md describes each rule.
+
+- error: `no-hardcoded-credentials-sdk`, `no-permissive-cors-response`, `no-permissive-cors-middy`, `no-secrets-in-env`, `no-user-controlled-requests`, `no-overly-permissive-iam-policy`, `no-exposed-debug-endpoints`
+- warn: `no-unvalidated-event-body`, `no-missing-authorization-check`, `no-exposed-error-details`, `no-env-logging`, `no-error-swallowing`, `require-timeout-handling`, `no-unbounded-batch-processing`
 
 ### `strict`
 
