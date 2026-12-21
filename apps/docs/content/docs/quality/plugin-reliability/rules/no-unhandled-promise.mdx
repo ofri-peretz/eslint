@@ -79,6 +79,8 @@ A call to an `async` function declared in the same file is not reported when tha
 - `p["catch"](h)` handles a rejection exactly like `p.catch(h)`.
 - A call chain rooted at the global `cy` (Cypress) is not a promise and is never reported.
 - An empty function as the `.then` rejection handler (`p.then(ok, function () {})`) swallows the rejection and is reported.
+- A non-`async` function counts as promise-producing when a `return` in its own body (not in a nested function) returns `Promise.<static>(...)`, `new Promise(...)` or a `.then` chain, or when an arrow's expression body is one. `function load() { return Promise.reject(); } load();` is reported, in a `try` as well.
+- `x().finally(fn)` on any call's result is a promise chain whatever `x` is, so it is reported unless a `.catch` handler follows.
 
 ## Configuration
 

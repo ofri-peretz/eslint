@@ -11,6 +11,8 @@ const PRODUCER = {
   AnnotatedParam: 'store()',
   UnknownCall: 'loadUser(id)',
   SyncLocal: 'compute(id)',
+  ReturnsPromise: 'wrapped(id)',
+  FinallyOnCall: 'loadUser(id).finally(done)',
 };
 
 const HANDLING = {
@@ -43,8 +45,8 @@ const HANDLING = {
 module.exports = withTestFile(
   {
     rule: 'no-unhandled-promise',
-    // Producers 9 x 2; Handlings 18 x 2; VoidOpt 2; EvidenceOpts 2 x 2.
-    domain: 18 + 36 + 2 + 4,
+    // Producers 11 x 2; Handlings 18 x 2; VoidOpt 2; EvidenceOpts 2 x 2.
+    domain: 22 + 36 + 2 + 4,
     traces: 1200,
     key: keyOf(
       'focus',
@@ -75,6 +77,9 @@ module.exports = withTestFile(
         '  return id;',
         '}',
         'const persist = async (id: number) => id;',
+        'function wrapped(id: number) {',
+        '  return Promise.resolve(id);',
+        '}',
         'function compute(id: number) {',
         '  return id * 2;',
         '}',

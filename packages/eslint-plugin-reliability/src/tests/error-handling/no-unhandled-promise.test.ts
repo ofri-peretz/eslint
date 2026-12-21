@@ -163,8 +163,6 @@ describe('no-unhandled-promise', () => {
   describe('Chain Detection Edge Cases', () => {
     ruleTester.run('promise-chain walk-up variants', noUnhandledPromise, {
       valid: [
-        // .finally directly on a call result handles it
-        { code: 'doWork().finally(cleanup);' },
         // Inner call skipped when wrapped by a sync-namespace outer call
         { code: 'String(fetchData());' },
         {
@@ -186,6 +184,13 @@ describe('no-unhandled-promise', () => {
         },
       ],
       invalid: [
+        {
+          // `.finally` exists only on promises and does not handle a
+          // rejection, so a bare `.finally` chain is an unhandled promise.
+          name: 'a .finally directly on a call result does not handle it',
+          code: 'doWork().finally(cleanup);',
+          errors: [{ messageId: 'unhandledPromise' }],
+        },
         {
           /**
            * Walks PAST a `.finally` onto a member call that is not a chain

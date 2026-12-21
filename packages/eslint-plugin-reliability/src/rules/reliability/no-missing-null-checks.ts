@@ -1243,6 +1243,136 @@ function andOperands(expr: TSESTree.Expression): TSESTree.Expression[] {
     : [expr];
 }
 
+/** `a || b || c` as `[a, b, c]`. */
+function orOperands(expr: TSESTree.Expression): TSESTree.Expression[] {
+  return expr.type === 'LogicalExpression' && expr.operator === '||'
+    ? [...orOperands(expr.left), ...orOperands(expr.right)]
+    : [expr];
+}
+
+/**
+ * Reads `test` as a comparison of one value against null/undefined and says
+ * what it tests, or null when it is anything else.
+ *
+ *   x == null   x === undefined   null == x   typeof x === 'undefined'
+ *       -> { text: 'x', nullishWhenTrue: true }
+ *   x != null   x !== null        typeof x !== 'undefined'
+ *       -> { text: 'x', nullishWhenTrue: false }
+ */
+function nullishComparison(
+  test: TSESTree.Node,
+  sourceCode: TSESLint.SourceCode,
+): { text: string; nullishWhenTrue: boolean } | null {
+  if (test.type !== 'BinaryExpression') return null;
+  const { left, right, operator } = test;
+  if (!['==', '===', '!=', '!=='].includes(operator)) return null;
+  const nullishWhenTrue = operator === '==' || operator === '===';
+  const isNullish = (e: TSESTree.Node): boolean =>
+    (e.type === 'Literal' && e.value === null && e.raw === 'null') ||
+    (e.type === 'Identifier' && e.name === 'undefined');
+  const isTypeofUndefined = (e: TSESTree.Node): boolean =>
+    e.type === 'Literal' && e.value === 'undefined';
+  const typeofOperand = (e: TSESTree.Node): TSESTree.Node | null =>
+    e.type === 'UnaryExpression' && e.operator === 'typeof' ? e.argument : null;
+  for (const [a, b] of [
+    [left, right],
+    [right, left],
+  ] as const) {
+    if (isNullish(b) && !isNullish(a)) {
+      return { text: sourceCode.getText(a), nullishWhenTrue };
+    }
+    const inner = typeofOperand(a);
+    if (inner && isTypeofUndefined(b)) {
+      return { text: sourceCode.getText(inner), nullishWhenTrue };
+    }
+  }
+  return null;
+}
+
+/** Does anything inside `region` write to `rootName` (or one of its members)? */
+function writesTo(
+  region: TSESTree.Node,
+  rootName: string,
+  sourceCode: TSESLint.SourceCode,
+): boolean {
+  const visit = (node: unknown): boolean => {
+    if (!node || typeof node !== 'object') return false;
+    if (Array.isArray(node)) return node.some(visit);
+    const cur = node as TSESTree.Node;
+    if (typeof cur.type !== 'string') return false;
+    if (cur.type === 'AssignmentExpression') {
+      const target = sourceCode.getText(cur.left);
+      if (target === rootName || target.startsWith(`${rootName}.`)) return true;
+    }
+    if (cur.type === 'UpdateExpression') {
+      const target = sourceCode.getText(cur.argument);
+      if (target === rootName || target.startsWith(`${rootName}.`)) return true;
+    }
+    return Object.keys(cur).some(
+      (key) =>
+        key !== 'parent' &&
+        visit((cur as unknown as Record<string, unknown>)[key]),
+    );
+  };
+  return visit(region);
+}
+
+/**
+ * Is `object` PROVEN null/undefined where it is read, by a test that decides
+ * whether this code runs at all?
+ *
+ *   x == null && x.prop            right of `&&`, left says x is nullish
+ *   x != null || x.prop            right of `||`, left says x is NOT non-null
+ *   if (x === undefined) { x.f() } consequent of a nullish test
+ *   if (x != null) {} else { x.f() }, and the `? :` forms
+ *
+ * Unlike a missing guard, this is a certain TypeError, so it needs no other
+ * evidence that the value may be null. Only the `&&` tree of an `if` test
+ * proves its consequent and only the `||` tree its alternate; a write to the
+ * value inside the guarded code cancels the proof.
+ */
+function isProvenNullishHere(
+  read: TSESTree.Node,
+  object: TSESTree.Expression,
+  sourceCode: TSESLint.SourceCode,
+): boolean {
+  const key = sourceCode.getText(object);
+  const rootName = key.split(/[.[]/)[0];
+  const says = (test: TSESTree.Expression, nullish: boolean): boolean => {
+    const c = nullishComparison(test, sourceCode);
+    return c !== null && c.text === key && c.nullishWhenTrue === nullish;
+  };
+  let child: TSESTree.Node = read;
+  for (let node = read.parent; node; child = node, node = node.parent) {
+    if (
+      node.type === 'FunctionDeclaration' ||
+      node.type === 'FunctionExpression' ||
+      node.type === 'ArrowFunctionExpression'
+    ) {
+      return false;
+    }
+    let proves = false;
+    if (node.type === 'LogicalExpression' && node.right === child) {
+      proves =
+        node.operator === '&&'
+          ? andOperands(node.left).some((o) => says(o, true))
+          : node.operator === '||'
+            ? orOperands(node.left).some((o) => says(o, false))
+            : false;
+    } else if (
+      (node.type === 'IfStatement' || node.type === 'ConditionalExpression') &&
+      (child === node.consequent || child === node.alternate)
+    ) {
+      proves =
+        child === node.consequent
+          ? andOperands(node.test).some((o) => says(o, true))
+          : orOperands(node.test).some((o) => says(o, false));
+    }
+    if (proves) return !writesTo(child, rootName, sourceCode);
+  }
+  return false;
+}
+
 /**
  * Does this test prove `object` non-nullish when it passes? Read through the
  * `&&` tree: any operand that is a guard on the object counts (`m && s.length
@@ -1509,11 +1639,13 @@ export const noMissingNullChecks = createRule<RuleOptions, MessageIds>({
       // Evidence-based: see nullabilityEvidence. A chain is judged by its BASE
       // — `a.b.c` carries no information about `a.b`, so asking about the
       // intermediate link would be guessing.
+      const proven = isProvenNullishHere(node, objectNode, sourceCode);
       shouldCheck =
-        baseHasNullabilityEvidence(objectNode, sourceCode.getScope(node)) &&
-        !typeSaysNonNullable(objectNode);
+        proven ||
+        (baseHasNullabilityEvidence(objectNode, sourceCode.getScope(node)) &&
+          !typeSaysNonNullable(objectNode));
 
-      if (shouldCheck && !hasNullCheck(node, sourceCode)) {
+      if (shouldCheck && (proven || !hasNullCheck(node, sourceCode))) {
         const nodeKey = getMemberExpressionKey(node);
         if (reportedMemberExpressions.has(nodeKey)) {
           return; // Already reported
@@ -1585,13 +1717,16 @@ export const noMissingNullChecks = createRule<RuleOptions, MessageIds>({
         // Evidence-based: see nullabilityEvidence. Only the BASE of a chain is
         // asked, because that is the only link this file can say anything about
         // — `a.b.c` says nothing about `a.b`.
+        const proven = isProvenNullishHere(memberExpr, objectNode, sourceCode);
         shouldCheck =
-          baseHasNullabilityEvidence(
+          proven ||
+          (baseHasNullabilityEvidence(
             objectNode,
             sourceCode.getScope(memberExpr),
-          ) && !typeSaysNonNullable(objectNode);
+          ) &&
+            !typeSaysNonNullable(objectNode));
 
-        if (shouldCheck && !hasNullCheck(memberExpr, sourceCode)) {
+        if (shouldCheck && (proven || !hasNullCheck(memberExpr, sourceCode))) {
           const nodeKey = getMemberExpressionKey(memberExpr);
           if (reportedMemberExpressions.has(nodeKey)) {
             return; // Already reported by checkMemberExpression
@@ -1672,6 +1807,15 @@ export const noMissingNullChecks = createRule<RuleOptions, MessageIds>({
     }
 
     return {
+      // `for (const i of v)` reads through `v` as destructuring does: iterating
+      // null or undefined throws the same TypeError.
+      ForOfStatement(node: TSESTree.ForOfStatement) {
+        checkDestructuring(
+          { type: 'ArrayPattern' } as TSESTree.ArrayPattern,
+          node.right,
+          node,
+        );
+      },
       MemberExpression: checkMemberExpression,
       CallExpression: checkCallExpression,
       VariableDeclarator(node: TSESTree.VariableDeclarator) {

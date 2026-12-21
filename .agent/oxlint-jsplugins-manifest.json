@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-17",
+  "generatedAt": "2026-12-20",
   "totalPlugins": 33,
-  "totalRules": 627,
-  "oxlintCompatible": 627,
+  "totalRules": 630,
+  "oxlintCompatible": 630,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3223,7 +3223,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 63,
+      "ruleCount": 66,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3245,6 +3245,12 @@
         },
         {
           "name": "error-handling/no-unhandled-promise",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/consistent-new-call",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3346,6 +3352,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-duplicate-type-constituent",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-empty-collection-read",
           "portability": "compatible",
           "blockers": [],
@@ -3365,6 +3377,12 @@
         },
         {
           "name": "reliability/no-finally-callback-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-future-reserved-word",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
