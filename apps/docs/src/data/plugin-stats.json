@@ -189,7 +189,7 @@
       "rules": 59,
       "description": "ESLint import rules — eslint-plugin-import replacement for ESLint 10 (and 8, 9): same import/* rule names and settings (node, typescript and custom-alias resolvers), passes 95% of its own test cases",
       "category": "architecture",
-      "version": "4.2.4",
+      "version": "4.2.5",
       "published": true
     },
     {
@@ -197,7 +197,7 @@
       "rules": 63,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.12.0",
+      "version": "5.12.1",
       "published": true
     },
     {
@@ -205,7 +205,7 @@
       "rules": 29,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
-      "version": "7.5.0",
+      "version": "7.5.1",
       "published": true
     },
     {
@@ -213,7 +213,7 @@
       "rules": 28,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
-      "version": "4.4.0",
+      "version": "4.5.0",
       "published": true
     },
     {
@@ -221,7 +221,7 @@
       "rules": 7,
       "description": "ESLint modernization rules for JavaScript — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)",
       "category": "quality",
-      "version": "4.1.0",
+      "version": "4.1.1",
       "published": true
     },
     {
@@ -253,7 +253,7 @@
       "rules": 68,
       "description": "ESLint React hooks and JSX rules — prop-types, JSX correctness, render performance, and class-to-hooks migration for modern React codebases",
       "category": "react",
-      "version": "2.4.8",
+      "version": "2.4.9",
       "published": true
     },
     {
@@ -268,5 +268,5 @@
   "totalRules": 623,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-12-17"
+  "generatedAt": "2026-12-20"
 }
