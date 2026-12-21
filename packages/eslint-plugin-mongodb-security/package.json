@@ -95,7 +95,7 @@
   "devDependencies": {
     "@typescript-eslint/parser": "^8.68.0",
     "@typescript-eslint/rule-tester": "^8.68.0",
-    "mongodb": "^7.10.0",
+    "mongodb": "^7.10.1",
     "mongoose": "^9.13.4"
   },
   "scripts": {

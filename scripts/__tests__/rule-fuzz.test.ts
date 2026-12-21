@@ -34,7 +34,7 @@
  */
 
 import { Linter } from 'eslint';
-import fc from 'fast-check';
+import * as fc from 'fast-check';
 import * as fs from 'node:fs';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
