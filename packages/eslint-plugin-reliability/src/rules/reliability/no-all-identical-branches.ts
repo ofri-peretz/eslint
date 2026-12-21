@@ -14,8 +14,9 @@
  *
  * Not reported: a chain without a final `else` or a switch without
  * `default` (some values do nothing, so the condition matters), and branches
- * that are all empty. A comment inside any branch counts as the author saying
- * why the branches match (`// same for now`), so the conditional is skipped.
+ * that are all empty. In an if/else chain or a switch, a comment inside any
+ * branch counts as the author saying why the branches match (`// same for
+ * now`), so the conditional is skipped. Ternaries get no such exemption.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
