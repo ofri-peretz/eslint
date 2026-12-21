@@ -29,6 +29,12 @@ ruleTester.run(
       { name: 'an initialiser with a space', code: `let x = +y;` },
       { name: 'a typeof right side', code: `x =typeof y;` },
       { name: 'a comparison', code: `if (x == -1) {}` },
+      {
+        name: 'a declarator cannot be a typo for -=: unary on a parenthesised operand',
+        code: `var x =-(a);`,
+      },
+      { name: 'a declarator with a tight unary operand', code: `let y =-z;` },
+      { name: 'a tight negated declarator', code: `const n =!ready;` },
     ],
     invalid: [
       {

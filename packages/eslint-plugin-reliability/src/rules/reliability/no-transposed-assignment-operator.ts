@@ -65,6 +65,7 @@ export const noTransposedAssignmentOperator = createRule<
       equalsBefore: TSESTree.Node,
       value: TSESTree.Expression | null,
       compoundAllowed: boolean,
+      isDeclarator = false,
     ) {
       if (
         value?.type !== AST_NODE_TYPES.UnaryExpression ||
@@ -78,6 +79,15 @@ export const noTransposedAssignmentOperator = createRule<
       if (!eq || !opToken || eq.range[1] !== opToken.range[0]) return;
       const before = sourceCode.getTokenBefore(eq);
       if (!before || before.range[1] === eq.range[0]) return;
+      // `var x =-(a)`: a declarator has no compound form, so the only way this
+      // is a typo is a spaced operand (`let total =- 5`, a mistyped `-=`). With
+      // the operand glued to the operator the unary is deliberate.
+      if (isDeclarator) {
+        const operand = sourceCode.getTokenAfter(opToken, {
+          includeComments: true,
+        });
+        if (operand && operand.range[0] === opToken.range[1]) return;
+      }
       const op = value.operator;
       const suggest: TSESLint.ReportSuggestionArray<MessageIds> = [
         {
@@ -106,7 +116,7 @@ export const noTransposedAssignmentOperator = createRule<
         if (node.operator === '=') check(node.left, node.right, true);
       },
       VariableDeclarator(node: TSESTree.VariableDeclarator) {
-        check(node.id, node.init, false);
+        check(node.id, node.init, false, true);
       },
     };
   },
