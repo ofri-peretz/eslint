@@ -33,6 +33,7 @@ describe('no-math-random-crypto', () => {
         filename: 'src/domain/auth/testUtils/userTestUtil.ts',
       },
       {
+        name: 'a token drawn from Math.random in a test-utils file is fixture scaffolding',
         code: 'const token = Math.random().toString(36);',
         filename: 'src/test-utils/build-user.ts',
       },
