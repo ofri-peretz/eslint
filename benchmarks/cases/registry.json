@@ -9315,6 +9315,54 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0355",
+      "added": "2026-12-21",
+      "title": "a session id that survives sign-in",
+      "rationale": "`req.session.userId = user.id` in a login handler without `req.session.regenerate()` keeps the id an attacker may have planted before sign-in, so the attacker shares the signed-in session (CWE-384). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-384",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import express from 'express';\nconst app = express();\napp.post('/login', async (req, res) => {\n  req.session.userId = req.body.id;\n  res.sendStatus(204);\n});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "express-security/session-regeneration",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-express-security/src/rules/session-regeneration/session-regeneration.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0356",
+      "added": "2026-12-21",
+      "title": "a session cookie set on every static asset",
+      "rationale": "`app.use(session(...))` mounted before `express.static` makes every image and script request create a session and send a Set-Cookie header, which defeats caching (CWE-524). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-524",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import express from 'express';\nimport session from 'express-session';\nconst app = express();\napp.use(session({ secret: 's', resave: false, saveUninitialized: false }));\napp.use(express.static('public'));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "express-security/no-session-cookies-on-static-assets",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-express-security/src/rules/no-session-cookies-on-static-assets/no-session-cookies-on-static-assets.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

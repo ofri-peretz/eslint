@@ -31,14 +31,14 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 27    | 16     | 11       |
-| `strict`      | 30    | 30     | 0        |
+| `recommended` | 29    | 16     | 13       |
+| `strict`      | 32    | 32     | 0        |
 | `api`         | 9     | 9      | 0        |
 | `graphql`     | 1     | 1      | 0        |
 
 ### `recommended`
 
-27 rules:
+29 rules:
 
 README.md describes each rule.
 

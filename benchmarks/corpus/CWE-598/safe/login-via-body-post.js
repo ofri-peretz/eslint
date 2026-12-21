@@ -22,6 +22,7 @@ app.post('/login', csrfProtection, async (req, res) => {
   const user = await authenticate(username, password);
   if (!user) return res.status(401).json({ error: 'Invalid credentials' });
 
+  await new Promise((done) => req.session.regenerate(done));
   req.session.userId = user.id;
   res.json({ ok: true });
 });

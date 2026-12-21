@@ -73,11 +73,9 @@ app.post('/login', (req, res) => {
 
 ## Options
 
-```ts
-{
-  identityKeys?: string[]; // default: user, userId, uid, account, accountId, isAuthenticated, authenticated, isLoggedIn, loggedIn
-}
-```
+| Option         | Type       | Default                                                                                                   | Description                                                         |
+| -------------- | ---------- | --------------------------------------------------------------------------------------------------------- | ------------------------------------------------------------------- |
+| `identityKeys` | `string[]` | `["user","userId","uid","account","accountId","isAuthenticated","authenticated","isLoggedIn","loggedIn"]` | The `req.session` keys that mean "signed in". Replaces the default. |
 
 `express-session` stores any key, so the keys that mean "signed in" are the app's choice. Set `identityKeys` to the ones yours uses.
 

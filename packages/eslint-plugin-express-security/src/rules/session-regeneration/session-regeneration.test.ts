@@ -80,6 +80,34 @@ function h(req) { req.session.user = 1; }`,
     ],
     invalid: [
       {
+        name: 'default identity key uid',
+        code: xp(`app.post('/login', (req, res) => {
+  req.session.uid = 1;
+});`),
+        errors: ERR,
+      },
+      {
+        name: 'default identity key account',
+        code: xp(`app.post('/login', (req, res) => {
+  req.session.account = 1;
+});`),
+        errors: ERR,
+      },
+      {
+        name: 'default identity key accountId',
+        code: xp(`app.post('/login', (req, res) => {
+  req.session.accountId = 1;
+});`),
+        errors: ERR,
+      },
+      {
+        name: 'default identity key isLoggedIn',
+        code: xp(`app.post('/login', (req, res) => {
+  req.session.isLoggedIn = 1;
+});`),
+        errors: ERR,
+      },
+      {
         name: 'identity stored with no regeneration',
         code: xp(`app.post('/login', (req, res) => {
   req.session.userId = user.id;
