@@ -629,3 +629,12 @@ reliability	promise-executor-param-names	unaware
 reliability	no-nonstandard-promise-method	unaware	
 reliability	valid-promise-method-args	unaware	
 reliability	prefer-catch	unaware	
+modernization	prefer-string-trim-start-end	unaware	
+modernization	prefer-date-now	unaware	
+modernization	prefer-string-slice	unaware	
+modernization	throw-new-error	unaware	
+modernization	prefer-bigint-literals	unaware	
+modernization	prefer-reflect-apply	unaware	
+modernization	new-for-builtins	unaware	
+modernization	no-new-array	unaware	
+modernization	prefer-math-trunc	unaware	
