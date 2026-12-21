@@ -107,8 +107,6 @@ let updated = 0;
 let alreadyOk = 0;
 let parseErrors = 0;
 
-let unknownBenchDirs = 0;
-
 // Recurse into nested subdirs (`ilb-ai/backups/*.json`) — old result
 // files sometimes live in non-canonical paths.
 function listJsonFiles(dir: string): string[] {
@@ -131,7 +129,6 @@ for (const benchDir of fs.readdirSync(RESULTS_DIR)) {
   if (!fs.statSync(dir).isDirectory()) continue;
   const benchName = deriveBenchName(benchDir);
   if (!benchName) {
-    unknownBenchDirs++;
     console.log(`  ⚠️  unknown bench dir (no enum mapping): ${benchDir}`);
     continue;
   }
