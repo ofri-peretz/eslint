@@ -1355,6 +1355,41 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "prefer-type-guard": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-abort-signal-any": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-abort-signal-timeout": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-add-event-listener": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-add-event-listener-options": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-aggregate-error": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-find": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-modularity": {

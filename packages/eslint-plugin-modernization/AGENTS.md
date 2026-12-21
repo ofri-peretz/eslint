@@ -29,17 +29,17 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 16    | 1      | 15       |
-| `strict`      | 16    | 16     | 0        |
+| `recommended` | 23    | 1      | 22       |
+| `strict`      | 23    | 23     | 0        |
 
 ### `recommended`
 
-16 rules:
+23 rules:
 
 README.md describes each rule.
 
 - error: `no-instanceof-array`
-- warn: `prefer-at`, `prefer-event-target`, `prefer-template-literal`, `no-global-this`, `prefer-promise-shorthand`, `prefer-while`, `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`
+- warn: `prefer-at`, `prefer-event-target`, `prefer-template-literal`, `no-global-this`, `prefer-promise-shorthand`, `prefer-while`, `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`, `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`
 
 ### `strict`
 

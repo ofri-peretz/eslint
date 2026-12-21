@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-20",
+  "generatedAt": "2026-12-21",
   "totalPlugins": 33,
-  "totalRules": 636,
-  "oxlintCompatible": 636,
+  "totalRules": 643,
+  "oxlintCompatible": 643,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1741,7 +1741,7 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 16,
+      "ruleCount": 23,
       "rules": [
         {
           "name": "new-for-builtins",
@@ -1763,6 +1763,42 @@
         },
         {
           "name": "no-new-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-any",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-abort-signal-timeout",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-add-event-listener",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-aggregate-error",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-find",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1823,6 +1859,12 @@
         },
         {
           "name": "prefer-template-literal",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-type-guard",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4451,6 +4493,12 @@
       "no-global-this",
       "no-instanceof-array",
       "no-new-array",
+      "prefer-abort-signal-any",
+      "prefer-abort-signal-timeout",
+      "prefer-add-event-listener",
+      "prefer-add-event-listener-options",
+      "prefer-aggregate-error",
+      "prefer-array-find",
       "prefer-at",
       "prefer-bigint-literals",
       "prefer-date-now",
@@ -4461,6 +4509,7 @@
       "prefer-string-slice",
       "prefer-string-trim-start-end",
       "prefer-template-literal",
+      "prefer-type-guard",
       "prefer-while",
       "throw-new-error"
     ],

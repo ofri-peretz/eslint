@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: b85ce7120f75
-    head: 75bb708200aa
+    base: 75bb708200aa
+    head: 769b111fc337
     reason: >-
-      modernization/prefer-string-slice is new and reports `location.hash.substring(1)` in
-      CWE-079/vulnerable/document-write-dynamic.js:6, a true positive (`slice(1)` is the same
-      call). The existing browser-security/no-innerhtml finding on line 7 did not move.
+      modernization/prefer-add-event-listener is new and reports the `ws.onmessage = ...`
+      assignment at browser-security/no-eval/safe/case-01.js:9, which is the pattern it exists
+      for. That fixture is safe for no-eval only.

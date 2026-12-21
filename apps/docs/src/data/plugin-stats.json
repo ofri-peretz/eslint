@@ -218,7 +218,7 @@
     },
     {
       "name": "eslint-plugin-modernization",
-      "rules": 16,
+      "rules": 23,
       "description": "ESLint modernization rules for JavaScript — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)",
       "category": "quality",
       "version": "4.2.0",
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 632,
+  "totalRules": 639,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-21"
