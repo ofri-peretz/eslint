@@ -42,7 +42,12 @@ export interface Options {
    */
   promiseReturning?: readonly string[];
 
-  /** Ignore promises in void expressions. Default: false */
+  /**
+   * Ignore promises in void expressions. Default: true.
+   *
+   * `void work()` is the explicit way to say the promise is dropped on purpose.
+   * Set `false` to report it too.
+   */
   ignoreVoidExpressions?: boolean;
 }
 
@@ -659,7 +664,7 @@ function isPromiseCombinatorCall(node: TSESTree.CallExpression): boolean {
  * chain, a TS wrapper — and stops at the first parent that either discards it
  * (an expression statement, a non-final comma operand) or uses it (everything
  * else). `void x` is a discard: `ignoreVoidExpressions` is the option for that,
- * and it is off by default.
+ * and it is on by default.
  */
 function isValueConsumed(node: TSESTree.Node): boolean {
   let current: TSESTree.Node = node;
@@ -1040,7 +1045,7 @@ export const noUnhandledPromise = createRule<RuleOptions, MessageIds>({
           },
           ignoreVoidExpressions: {
             type: 'boolean',
-            default: false,
+            default: true,
             description: 'Ignore promises in void expressions',
           },
         },
@@ -1051,7 +1056,7 @@ export const noUnhandledPromise = createRule<RuleOptions, MessageIds>({
   defaultOptions: [
     {
       ignoreInTests: true,
-      ignoreVoidExpressions: false,
+      ignoreVoidExpressions: true,
     },
   ],
   createOnce(
@@ -1430,7 +1435,7 @@ export const noUnhandledPromise = createRule<RuleOptions, MessageIds>({
         const [options = {}] = currentOptions();
         ({
           ignoreInTests = true,
-          ignoreVoidExpressions = false,
+          ignoreVoidExpressions = true,
           requirePromiseEvidence = true,
           promiseReturning = ['fetch'],
         } = options || {});

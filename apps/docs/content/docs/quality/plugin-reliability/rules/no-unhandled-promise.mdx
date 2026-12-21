@@ -87,7 +87,7 @@ A call to an `async` function declared in the same file is not reported when tha
 | Option                   | Type       | Default     | Description                                                      |
 | ------------------------ | ---------- | ----------- | ---------------------------------------------------------------- |
 | `ignoreInTests`          | `boolean`  | `true`      | Skip promise checks in test files                                |
-| `ignoreVoidExpressions`  | `boolean`  | `false`     | Skip promises in void expressions                                |
+| `ignoreVoidExpressions`  | `boolean`  | `true`      | Skip promises in void expressions (`void work()` is a deliberate discard) |
 | `requirePromiseEvidence` | `boolean`  | `true`      | Report only calls the file shows return a Promise                |
 | `promiseReturning`       | `string[]` | `['fetch']` | Names that return a Promise and cannot be resolved from the file |
 

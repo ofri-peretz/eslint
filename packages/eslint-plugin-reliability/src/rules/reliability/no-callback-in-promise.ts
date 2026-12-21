@@ -13,6 +13,11 @@
  * a call to one of those names inside a `.then()` / `.catch()` callback.
  * Calls deferred through `setTimeout`, `setImmediate`, `requestAnimationFrame`
  * or `nextTick` are left alone, since they run outside the chain.
+ *
+ * Also left alone: `next` in a `.catch()` handler when `next` is a parameter of
+ * an enclosing function — the Express middleware idiom `.catch(next)` /
+ * `.catch((err) => next(err))`, where forwarding the error is the contract.
+ * `.then()` handlers and every other callback name still report.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -46,6 +51,20 @@ const calleeName = (call: TSESTree.Node | undefined): string | null => {
   return callee.type === AST_NODE_TYPES.MemberExpression
     ? propertyName(callee)
     : null;
+};
+
+/** `name` is a plain parameter of a function enclosing `node` (a middleware's `next`). */
+const isEnclosingParam = (node: TSESTree.Node, name: string): boolean => {
+  for (let n: TSESTree.Node | undefined = node.parent; n; n = n.parent) {
+    if (
+      (isFn(n) || n.type === AST_NODE_TYPES.FunctionDeclaration) &&
+      (n as TSESTree.FunctionExpression).params.some(
+        (p) => p.type === AST_NODE_TYPES.Identifier && p.name === name,
+      )
+    )
+      return true;
+  }
+  return false;
 };
 
 export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
@@ -84,7 +103,12 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
           if (
             node.callee.type === AST_NODE_TYPES.MemberExpression &&
             first?.type === AST_NODE_TYPES.Identifier &&
-            CALLBACK_NAMES.has(first.name)
+            CALLBACK_NAMES.has(first.name) &&
+            !(
+              name === 'catch' &&
+              first.name === 'next' &&
+              isEnclosingParam(first, 'next')
+            )
           )
             context.report({ node: first, messageId: 'callbackInPromise' });
           return;
@@ -94,6 +118,8 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
           !CALLBACK_NAMES.has(node.callee.name)
         )
           return;
+        const isMiddlewareNext =
+          node.callee.name === 'next' && isEnclosingParam(node, 'next');
         let inChain = false;
         for (let n: TSESTree.Node | undefined = node.parent; n; n = n.parent) {
           if (!isFn(n)) continue;
@@ -102,7 +128,8 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
           if (
             (through === 'then' || through === 'catch') &&
             (n.parent as TSESTree.CallExpression).callee.type ===
-              AST_NODE_TYPES.MemberExpression
+              AST_NODE_TYPES.MemberExpression &&
+            !(through === 'catch' && isMiddlewareNext)
           )
             inChain = true;
         }
