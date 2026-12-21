@@ -53,6 +53,8 @@ function add(list, item) {
 - A discarded result: a statement or `void list.push(x)`.
 - A result whose member is read, as in `router.push('/a').catch(f)`.
 - `stream.push`, `router.push`, `this.push`, `this.$router.push` and `process.stdout.push`, which are not `Array#push`, unless the receiver is a literal array.
+- A result an iterator drops: an arrow body or `return` in a `.forEach` callback, a `deepForEach`-style helper, or a two-argument lodash `forEach(list, fn)`.
+- A result compared with a number literal, such as `scans.push(scan) === 1`: the length is what the code wants.
 - A receiver the source proves is not an array, such as an object literal or `new Set()`.
 
 ## Options
