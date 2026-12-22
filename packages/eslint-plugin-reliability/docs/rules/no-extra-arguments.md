@@ -47,6 +47,7 @@ add(1, 2, 3);
 ## What is not reported
 
 - Functions with a rest parameter, or that read `arguments` (an arrow has none of its own).
+- Empty functions with no parameters, a deliberate stub such as `const DEBUG = () => {}`.
 - Calls with a spread argument, whose count is unknown, and optional calls.
 - `let` bindings and functions that are reassigned.
 

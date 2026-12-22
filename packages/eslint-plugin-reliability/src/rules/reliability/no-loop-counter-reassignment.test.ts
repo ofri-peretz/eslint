@@ -70,8 +70,39 @@ ruleTester.run('no-loop-counter-reassignment', noLoopCounterReassignment, {
       name: 'no update clause',
       code: 'for (let i = 0; i < 3;) { for (let j = 0; j < 3;) {} }',
     },
+    {
+      name: 'inner loop declares its own counter of the same name',
+      code: 'for (let i = 0; i < a.length; i++) { for (let i = 0; i < b.length; i++) {} }',
+    },
+    {
+      name: 'assignment to a block variable shadowing the counter',
+      code: 'for (let i = 0; i < 3; i++) { let i = 0; i = 2; }',
+    },
   ],
   invalid: [
+    {
+      name: 'inner loop reuses the outer counter',
+      code: 'for (let i = 0; i < a.length; i++) { for (i = 0; i < b.length; i++) {} }',
+      errors: [
+        { messageId: 'counterReassigned' },
+        { messageId: 'counterReassigned' },
+      ],
+    },
+    {
+      name: 'var redeclared by the inner loop is the same variable',
+      code: 'for (var i = 0; i < a.length; i++) { for (var i = 0; i < b.length; i++) {} }',
+      errors: [{ messageId: 'counterReassigned' }],
+    },
+    {
+      name: 'shadowing inner loop assigning its own counter reports once',
+      code: 'for (let i = 0; i < 9; i++) { for (let i = 0; i < 3; i++) { i = 9; } }',
+      errors: [{ messageId: 'counterReassigned' }],
+    },
+    {
+      name: 'undeclared counter',
+      code: 'for (i = 0; i < 9; i++) { i = 0; }',
+      errors: [{ messageId: 'counterReassigned' }],
+    },
     {
       name: 'assigned in the body',
       code: 'for (let i = 0; i < n; i++) { if (!a[i]) i = n; }',

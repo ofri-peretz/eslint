@@ -45,8 +45,27 @@ ruleTester.run('no-extra-arguments', noExtraArguments, {
       code: 'function f() { return () => arguments; } f(1);',
     },
     { name: 'parameter', code: 'function h(f) { f(1, 2); }' },
+    {
+      name: 'empty arrow stub',
+      code: "const DEBUG = () => {}; DEBUG('a', 1);",
+    },
+    { name: 'empty declaration stub', code: 'function noop() {} noop(1);' },
+    {
+      name: 'empty function expression stub, comment only',
+      code: 'const noop = function () { /* off */ }; noop(1);',
+    },
   ],
   invalid: [
+    {
+      name: 'empty body with a parameter is not a stub',
+      code: 'const f = (a) => {}; f(1, 2);',
+      errors: [{ messageId: 'extraArguments' }],
+    },
+    {
+      name: 'arrow returning an empty object is not empty',
+      code: 'const f = () => ({}); f(1);',
+      errors: [{ messageId: 'extraArguments' }],
+    },
     {
       name: 'declaration',
       code: 'function f(a) {} f(1, 2);',
@@ -59,7 +78,7 @@ ruleTester.run('no-extra-arguments', noExtraArguments, {
     },
     {
       name: 'const function expression, no params',
-      code: 'const f = function () {}; f(1);',
+      code: 'const f = function () { return 1; }; f(1);',
       errors: [{ messageId: 'extraArguments' }],
     },
     {
