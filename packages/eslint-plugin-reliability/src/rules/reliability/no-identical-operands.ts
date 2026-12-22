@@ -29,6 +29,7 @@
  *   NaN test (and its negation);
  * - the same four on `+x` with `x` a plain identifier (`+a !== +a`), the NaN
  *   test of the number `x` converts to;
+ * - either of those under a type cast (`(a as unknown) !== (a as unknown)`);
  * - `v - v` on a plain identifier when it is compared with `0` (`v - v !== 0`):
  *   the Infinity/NaN test, `v - v` is `NaN` for both. Any other `v - v`,
  *   and a member operand (`a.b - a.b`), is still reported;
@@ -41,6 +42,7 @@ import {
   createRule,
   formatLLMMessage,
   MessageIcons,
+  unwrapTypeSyntax,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'identicalOperands' | 'duplicateOperand';
@@ -104,12 +106,13 @@ function isPure(node: TSESTree.Node): boolean {
   return true;
 }
 
-/** A plain identifier, or `+` applied to one: the operand of a NaN test. */
+/** A plain identifier, or `+` applied to one, under any type cast: a NaN test operand. */
 function isNanTestOperand(node: TSESTree.Expression): boolean {
+  const bare = unwrapTypeSyntax(node);
   const value =
-    node.type === AST_NODE_TYPES.UnaryExpression && node.operator === '+'
-      ? node.argument
-      : node;
+    bare.type === AST_NODE_TYPES.UnaryExpression && bare.operator === '+'
+      ? unwrapTypeSyntax(bare.argument)
+      : bare;
   return value.type === AST_NODE_TYPES.Identifier;
 }
 

@@ -20,6 +20,18 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-all-identical-branches', noAllIdenticalBranches, {
   valid: [
     {
+      name: 'overload forwarding behind a type guard',
+      code: 'function f(s: string, r: string | (() => string)) { return isString(r) ? s.replace(p, r) : s.replace(p, r); }',
+    },
+    {
+      name: 'overload forwarding behind typeof',
+      code: "function f(r: string | (() => string)) { return typeof r === 'string' ? s.replace(p, r) : s.replace(p, r); }",
+    },
+    {
+      name: 'overload forwarding with loose typeof equality',
+      code: "function f(r: string | (() => string)) { return typeof r == 'string' ? go(r) : go(r); }",
+    },
+    {
       name: 'comments inside a branch record why it matches',
       code: 'if (a) { // fast path\n save(); } else { // slow path, same call for now\n save(); }',
     },
@@ -49,6 +61,66 @@ ruleTester.run('no-all-identical-branches', noAllIdenticalBranches, {
     },
   ],
   invalid: [
+    {
+      name: 'a negation compared, not a typeof',
+      code: 'function f(r: string | boolean) { return !r === true ? go(r) : go(r); }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a guard on a parameter without a union type',
+      code: 'function f(r: User) { return isAdmin(r) ? save(r) : save(r); }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a guard on an untyped parameter',
+      code: 'function f(r) { return isString(r) ? s.replace(p, r) : s.replace(p, r); }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a guard on a value that is not a parameter',
+      code: 'declare const r: string | number; const v = isString(r) ? go(r) : go(r);',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a guard on an undeclared name',
+      code: 'const v = isString(r) ? go(r) : go(r);',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a destructured union parameter',
+      code: 'function f({ r }: { r: string | number }) { return isString(r) ? go(r) : go(r); }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'branches that do not pass the narrowed value',
+      code: 'function f(r: string | (() => string)) { return isString(r) ? go(s) : go(s); }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'branches that are not calls',
+      code: 'function f(r: string | (() => string)) { return isString(r) ? r : r; }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a two-argument condition',
+      code: 'function f(r: string | (() => string)) { return same(r, s) ? go(r) : go(r); }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a condition on a member of the value',
+      code: 'function f(r: string | (() => string)) { return isString(r.x) ? go(r) : go(r); }',
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a condition that compares the value',
+      code: "function f(r: string | (() => string)) { return r === 'a' ? go(r) : go(r); }",
+      errors: [{ messageId: 'allIdentical' }],
+    },
+    {
+      name: 'a typeof inequality',
+      code: "function f(r: string | (() => string)) { return typeof r !== 'string' ? go(r) : go(r); }",
+      errors: [{ messageId: 'allIdentical' }],
+    },
     {
       name: 'if/else with the same body',
       code: 'if (a) { save(); } else { save(); }',

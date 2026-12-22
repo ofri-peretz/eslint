@@ -16,7 +16,8 @@
  * `default` (some values do nothing, so the condition matters), and branches
  * that are all empty. In an if/else chain or a switch, a comment inside any
  * branch counts as the author saying why the branches match (`// same for
- * now`), so the conditional is skipped. Ternaries get no such exemption.
+ * now`), so the conditional is skipped. Ternaries get no comment exemption.
+ * One ternary is skipped: TypeScript overload forwarding (`forwardsOverload`).
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -24,10 +25,23 @@ import {
   createRule,
   formatLLMMessage,
   MessageIcons,
+  variableOf,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'allIdentical';
 type RuleOptions = [];
+
+/** `x` in `isString(x)` or `typeof x === 'string'`. */
+function narrowedName(test: TSESTree.Expression): TSESTree.Node | undefined {
+  if (test.type === AST_NODE_TYPES.CallExpression)
+    return test.arguments.length === 1 ? test.arguments[0] : undefined;
+  return test.type === AST_NODE_TYPES.BinaryExpression &&
+    (test.operator === '===' || test.operator === '==') &&
+    test.left.type === AST_NODE_TYPES.UnaryExpression &&
+    test.left.operator === 'typeof'
+    ? test.left.argument
+    : undefined;
+}
 
 export const noAllIdenticalBranches = createRule<RuleOptions, MessageIds>({
   name: 'no-all-identical-branches',
@@ -80,6 +94,34 @@ export const noAllIdenticalBranches = createRule<RuleOptions, MessageIds>({
     const allSame = (keys: string[]) =>
       keys.length > 1 && keys[0] !== '' && keys.every((k) => k === keys[0]);
 
+    /**
+     * `isString(r) ? s.replace(p, r) : s.replace(p, r)`, where `r` is a
+     * parameter typed as a union: TypeScript rejects the union against an
+     * overloaded signature, so the condition only picks the overload.
+     */
+    const forwardsOverload = ({
+      test,
+      consequent,
+    }: TSESTree.ConditionalExpression): boolean => {
+      const subject = narrowedName(test);
+      if (
+        subject?.type !== AST_NODE_TYPES.Identifier ||
+        consequent.type !== AST_NODE_TYPES.CallExpression ||
+        !consequent.arguments.some(
+          (a) =>
+            a.type === AST_NODE_TYPES.Identifier && a.name === subject.name,
+        )
+      )
+        return false;
+      const def = variableOf(subject, context.sourceCode)?.defs[0];
+      return (
+        def?.type === 'Parameter' &&
+        def.name.type === AST_NODE_TYPES.Identifier &&
+        def.name.typeAnnotation?.typeAnnotation.type ===
+          AST_NODE_TYPES.TSUnionType
+      );
+    };
+
     return {
       IfStatement(node: TSESTree.IfStatement) {
         if (
@@ -122,7 +164,10 @@ export const noAllIdenticalBranches = createRule<RuleOptions, MessageIds>({
         }
       },
       ConditionalExpression(node: TSESTree.ConditionalExpression) {
-        if (text([node.consequent]) === text([node.alternate])) {
+        if (
+          text([node.consequent]) === text([node.alternate]) &&
+          !forwardsOverload(node)
+        ) {
           context.report({
             node,
             messageId: 'allIdentical',

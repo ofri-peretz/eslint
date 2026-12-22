@@ -12,7 +12,8 @@
  * `const` holding one of those. Receivers typed or built as something other
  * than an array (`Uint8Array`, `Buffer.alloc()`, `new Set()`, a canvas context,
  * an object literal) are skipped, and so is an array passed to the `fill` of an
- * imported value: `builders.fill(parts)` is the module's own method.
+ * imported value: `builders.fill(parts)` is the module's own method. An object
+ * passed to a value built from an svg.js import is that element's paint setter.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -47,6 +48,9 @@ const TYPED_ARRAYS = new Set([
   'BigInt64Array',
   'BigUint64Array',
 ]);
+
+// @vocabulary the npm names of svg.js, whose elements have `fill({ color })`
+const SVG_JS = new Set(['@svgdotjs/svg.js', 'svg.js']);
 
 // @vocabulary Node's `Buffer` factories
 const BUFFER_FACTORIES = new Set([
@@ -241,6 +245,19 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
       return false;
     }
 
+    /** `SVG().rect(1, 1)`, or a `const` holding it: an svg.js value. */
+    function fromSvgJs(node: TSESTree.Node): boolean {
+      const e = unwrapTypeSyntax(node);
+      if (e.type === AST_NODE_TYPES.CallExpression) return fromSvgJs(e.callee);
+      if (e.type === AST_NODE_TYPES.MemberExpression)
+        return fromSvgJs(e.object);
+      if (e.type !== AST_NODE_TYPES.Identifier) return false;
+      const binding = resolveModuleBinding(e, context.sourceCode.getScope(e));
+      if (binding && SVG_JS.has(binding.module)) return true;
+      const init = constDeclarator(e)?.init;
+      return !!init && fromSvgJs(init);
+    }
+
     return {
       CallExpression(node: TSESTree.CallExpression) {
         const callee = node.callee;
@@ -262,6 +279,8 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
           resolveModuleBinding(callee.object, context.sourceCode.getScope(node))
         )
           return;
+        // `draw.rect(10, 10).fill({ color })` paints an element.
+        if (kind === 'object' && fromSvgJs(callee.object)) return;
         context.report({
           node: arg,
           messageId: 'sharedReference',

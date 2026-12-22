@@ -46,6 +46,7 @@ for (let node = head; node !== null; node = node.next) {}
 ## What is not reported
 
 - A counter stepped by exactly 1 (`i++`, `i--`, `i += 1`, `i -= 1`) from a literal number start toward a literal number bound in the right direction, and never referenced in the body.
+- A step picked from the two ends of the range: `const step = a < b ? 1 : -1; for (let i = a; i !== b; i += step)`. `a` and `b` are identifiers or literals, neither they nor `i` is written in the body, and the sign must point at `b`.
 - Loops whose test does not compare the stepped counter, such as `node !== null` stepped by `node = node.next`.
 - Loops with no test or no update clause, and updates that are not `++`, `--`, `+=` or `-=`.
 
@@ -56,6 +57,7 @@ This rule has no options.
 ## Known False Negatives
 
 - A bound held in a variable (`i !== n`) is reported even when the loop could only ever land on it; rewrite it with `<` to make that obvious.
+- With a step picked from the range ends, ends that are not a whole number apart (`a = 0`, `b = 2.5`) do skip past `b`, and are not reported.
 
 ## When Not To Use It
 

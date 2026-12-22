@@ -10,7 +10,8 @@
  * Reported: a `for` whose test is `==`, `!=`, `===` or `!==` on a counter its
  * update clause steps with `++`, `--`, `+=` or `-=`. Not reported: a counter
  * stepped by exactly 1 toward a literal bound, from a literal start, and never
- * touched in the body, which cannot skip the bound.
+ * touched in the body, which cannot skip the bound; and a step of 1 or -1
+ * picked by comparing the start with the bound (`stepsTowardBound`).
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -51,6 +52,18 @@ const numberLiteral = (
   n?.type === AST_NODE_TYPES.Literal && typeof n.value === 'number'
     ? n.value
     : undefined;
+
+const ORDER = new Set(['<', '<=', '>', '>=']);
+
+/** `1` or `-1` as written. */
+const unit = (n: TSESTree.Expression): number | undefined =>
+  numberLiteral(n) === 1
+    ? 1
+    : n.type === AST_NODE_TYPES.UnaryExpression &&
+        n.operator === '-' &&
+        numberLiteral(n.argument) === 1
+      ? -1
+      : undefined;
 
 export const noEqualityLoopExit = createRule<RuleOptions, MessageIds>({
   name: 'no-equality-loop-exit',
@@ -112,6 +125,62 @@ export const noEqualityLoopExit = createRule<RuleOptions, MessageIds>({
       return Math.sign(end - begin) === (up ? 1 : -1);
     }
 
+    /**
+     * `const step = a < b ? 1 : -1; for (i = a; i !== b; i += step)`: the step
+     * always points at the bound. The body may not write the counter or either
+     * end of the range.
+     */
+    function stepsTowardBound(
+      loop: TSESTree.ForStatement,
+      bound: TSESTree.Node,
+      step: Step,
+    ): boolean {
+      if (
+        step.type !== AST_NODE_TYPES.AssignmentExpression ||
+        step.right.type !== AST_NODE_TYPES.Identifier
+      )
+        return false;
+      const def = variableOf(step.right, context.sourceCode)?.defs[0];
+      if (def?.type !== 'Variable' || def.parent.kind !== 'const') return false;
+      const pick = def.node.init;
+      if (
+        pick?.type !== AST_NODE_TYPES.ConditionalExpression ||
+        pick.test.type !== AST_NODE_TYPES.BinaryExpression ||
+        !ORDER.has(pick.test.operator)
+      )
+        return false;
+      const init = loop.init;
+      const start =
+        init?.type === AST_NODE_TYPES.VariableDeclaration
+          ? init.declarations.length === 1
+            ? init.declarations[0].init
+            : undefined
+          : init?.type === AST_NODE_TYPES.AssignmentExpression
+            ? init.right
+            : undefined;
+      if (!start) return false;
+      const text = (n: TSESTree.Node) => context.sourceCode.getText(n);
+      const [a, b] = [text(pick.test.left), text(pick.test.right)];
+      const forward = a === text(start) && b === text(bound);
+      if (!forward && !(a === text(bound) && b === text(start))) return false;
+      const up = pick.test.operator.startsWith('<') === forward ? 1 : -1;
+      const sign = step.operator === '+=' ? up : -up;
+      if (unit(pick.consequent) !== sign || unit(pick.alternate) !== -sign)
+        return false;
+      const [lo, hi] = loop.body.range;
+      return [stepTarget(step), start, bound].every(
+        (n) =>
+          n.type === AST_NODE_TYPES.Literal ||
+          (n.type === AST_NODE_TYPES.Identifier &&
+            !variableOf(n, context.sourceCode)?.references.some(
+              (r) =>
+                r.isWrite() &&
+                r.identifier.range[0] >= lo &&
+                r.identifier.range[1] <= hi,
+            )),
+      );
+    }
+
     return {
       ForStatement(node: TSESTree.ForStatement) {
         const { test, update } = node;
@@ -136,7 +205,13 @@ export const noEqualityLoopExit = createRule<RuleOptions, MessageIds>({
             ? test.left
             : undefined;
         if (!bound) return;
-        if (list.length === 1 && cannotSkip(node, test, bound, list[0])) return;
+        if (
+          list.length === 1 &&
+          (cannotSkip(node, test, bound, list[0]) ||
+            (test.operator.startsWith('!') &&
+              stepsTowardBound(node, bound, list[0])))
+        )
+          return;
         context.report({
           node: test,
           messageId: 'equalityExit',
