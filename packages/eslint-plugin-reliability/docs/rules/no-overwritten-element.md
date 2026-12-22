@@ -52,6 +52,14 @@ counts[key] = counts[key] + 1; // reads the first write
 - Targets whose key holds a call or an expression (`a[next()]`, `a[i + 1]`), which can differ between the two writes.
 - A first write whose value changes state (`a[i] = i++`).
 - A second write whose value reads the same object.
+- Writes of two different values where the setter acts on each one:
+  - `el.style.display = 'none'; el.style.display = 'block';` (forces a reflow)
+  - `location.hash = '-'; location.hash = 'x';` (forces `hashchange`)
+  - `ctx.fillStyle = '#000'; ctx.fillStyle = css;` (canvas ignores an invalid `css` and keeps `#000`; also `strokeStyle`, and only when the second value is not a literal)
+
+## Known False Negatives
+
+A real lost write to a plain data object is missed when its path looks like one of the setters above (`theme.style.color`, `location.hash`, or any `fillStyle` / `strokeStyle`).
 
 ## When Not To Use It
 
