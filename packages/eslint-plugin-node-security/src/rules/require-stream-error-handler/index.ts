@@ -345,7 +345,6 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
         const call = member.parent as TSESTree.Node;
         if (
           member.type !== AST_NODE_TYPES.MemberExpression ||
-          member.object !== reference.identifier ||
           call.type !== AST_NODE_TYPES.CallExpression ||
           call.callee !== member
         ) {

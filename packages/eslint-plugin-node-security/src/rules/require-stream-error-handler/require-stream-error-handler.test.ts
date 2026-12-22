@@ -328,6 +328,31 @@ ruleTester.run('in-memory PassThrough source', requireStreamErrorHandler, {
       errors: [{ messageId: 'unhandledStreamError' }],
     },
     {
+      name: 'a same-named stream assigned after its declaration',
+      code: "const fs = require('fs'); function a() { const s = fs.createReadStream(p); s.on('error', log); s.pipe(z); } function b() { let s; s = fs.createReadStream(q); s.pipe(res); }",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a same-named stream chosen by a conditional',
+      code: "const fs = require('fs'); function a() { const s = fs.createReadStream(p); s.on('error', log); s.pipe(z); } function b() { const s = c ? fs.createReadStream(q) : fs.createReadStream(r); s.pipe(res); }",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a same-named stream built by an unknown class',
+      code: "const fs = require('fs'); function a() { const s = fs.createReadStream(p); s.on('error', log); s.pipe(z); } function b() { const s = new UploadStream(); s.end(buf); s.pipe(res); }",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough handed out by an arrow function',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.end(buf); (() => s)(); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough whose method is read but not called',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.end(buf); keep(s.end); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
       name: 'an ended Transform can still fail in its transform',
       code: "import { Transform } from 'node:stream'; const s = new Transform(); s.end(buf); s.pipe(res);",
       errors: [{ messageId: 'unhandledStreamError' }],
