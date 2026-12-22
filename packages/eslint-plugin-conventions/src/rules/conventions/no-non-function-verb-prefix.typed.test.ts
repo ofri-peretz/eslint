@@ -50,6 +50,13 @@ typed.run(
         filename,
         code: `${prelude}const getUser = maybe;`,
       },
+      {
+        // A destructuring pattern is not an object literal: no check runs, even
+        // though the value it binds is a string.
+        name: 'accepts: a string destructured from an object pattern',
+        filename,
+        code: `${prelude}declare const api: { getUser: string };\nconst { getUser } = api;`,
+      },
     ],
     invalid: [
       {
