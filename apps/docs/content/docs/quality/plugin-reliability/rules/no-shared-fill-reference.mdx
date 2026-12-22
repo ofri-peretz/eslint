@@ -50,6 +50,7 @@ const buffer = new Uint8Array(8).fill(255);
 - Optional calls (`arr?.fill({})`, `arr.fill?.({})`) and computed method names held in a variable.
 - Receivers typed or built as something other than an array: `Uint8Array`, `Set`, a canvas context, an object literal, `new X()` held in a `const`, a typed array built in place, `Buffer.alloc()`/`allocUnsafe()`/`from()`, `Uint8Array.from()`/`of()`, or a call to a local function whose return type is not an array.
 - An array passed to the `fill` of an imported or required value, which is that module's own method: prettier's `builders.fill(parts)`.
+- An object passed to a value built from an `@svgdotjs/svg.js` (or `svg.js`) import, which sets the element's paint: `SVG().rect(10, 10).fill({ color })`, also through `const`s.
 
 ## Options
 
@@ -63,7 +64,8 @@ This rule has no options.
 
 - A shared value reached through a function call (`fill(makeShared())`) is not followed.
 - An array filled with a shared array, when it is imported: `import { rows } from './state'; rows.fill([])`. Objects and instances are still reported there.
-- A `Buffer` or typed array received as an untyped parameter cannot be told from an array, so it is still reported.
+- A `Buffer` or typed array received as an untyped parameter cannot be told from an array, so it is still reported. So is svg.js `fill({ … })` on a parameter or a class field, whose origin is unknown.
+- A real array reached through an svg.js value is not reported when filled with an object: `draw.children().fill({})`.
 
 ## When Not To Use It
 

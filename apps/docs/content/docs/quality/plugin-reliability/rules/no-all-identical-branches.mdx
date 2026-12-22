@@ -63,6 +63,15 @@ const label = done ? 'Saved' : 'Saving';
 
 - An `if`/`else if` chain with no final `else`, or a `switch` with no `default`: some values do nothing, so the condition still matters.
 - Branches that are all empty.
+- A ternary that forwards a union-typed parameter to an overloaded call: `typeof r === 'string' ? s.replace(p, r) : s.replace(p, r)`, or the same behind a one-argument guard such as `isString(r)`. The condition only picks the TypeScript overload.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- A forwarding-shaped ternary where one branch was meant to differ is not reported: with `id: string | number`, `typeof id === 'string' ? find(id) : find(id)` stays silent, as does any one-argument condition on the parameter, such as `isReady(id)`.
 
 ## When Not To Use It
 

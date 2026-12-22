@@ -20,6 +20,18 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-identical-operands', noIdenticalOperands, {
   valid: [
     {
+      name: 'the NaN test through a cast',
+      code: '(a as unknown) !== (a as unknown);',
+    },
+    {
+      name: 'the NaN test through a non-null assertion',
+      code: 'a! === a!;',
+    },
+    {
+      name: 'the NaN test of a cast operand under +',
+      code: '+(a as any) !== +(a as any);',
+    },
+    {
       name: 'an abort check repeated across an await',
       code: `async function f(signal) { if (!signal.aborted && (await step()) && !signal.aborted) {} }`,
     },
@@ -84,6 +96,21 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
     { name: 'object literals are distinct', code: `if ({} === {}) {}` },
   ],
   invalid: [
+    {
+      name: 'a sum compared with itself',
+      code: 'if (a + b !== a + b) {}',
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a cast member compared with itself',
+      code: '(a.b as unknown) !== (a.b as unknown);',
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a cast identifier subtracted from itself',
+      code: 'const d = (a as number) - (a as number);',
+      errors: [{ messageId: 'identicalOperands' }],
+    },
     {
       name: 'identical template literals',
       code: 'if (`${a}` === `${a}`) {}',

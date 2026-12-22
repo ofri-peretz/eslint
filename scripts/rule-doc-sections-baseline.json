@@ -1442,8 +1442,7 @@
     "Known False Negatives"
   ],
   "packages/eslint-plugin-reliability/docs/rules/no-all-identical-branches.md": [
-    "Options",
-    "Known False Negatives"
+    "Options"
   ],
   "packages/eslint-plugin-reliability/docs/rules/no-await-in-promise-combinator.md": [
     "Options",

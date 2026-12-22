@@ -20,6 +20,18 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('no-shared-fill-reference', noSharedFillReference, {
   valid: [
+    {
+      name: 'svg.js paint on a chain from the import',
+      code: "import { SVG } from '@svgdotjs/svg.js';\nSVG().rect(10, 10).fill({ color: 'red' });",
+    },
+    {
+      name: 'svg.js paint through consts',
+      code: "import { SVG } from '@svgdotjs/svg.js';\nconst draw = SVG().addTo('body'); const dot = draw.circle(10); dot.fill({ color: 'red' });",
+    },
+    {
+      name: 'svg.js paint under the legacy package name',
+      code: "const SVG = require('svg.js'); SVG('d').rect(1, 1).fill({ opacity: 0 });",
+    },
     { name: 'primitive', code: 'new Array(3).fill(0);' },
     { name: 'function', code: 'new Array(3).fill(() => {});' },
     { name: 'regex literal', code: 'new Array(3).fill(/a/);' },
@@ -77,6 +89,26 @@ ruleTester.run('no-shared-fill-reference', noSharedFillReference, {
     { name: 'global identifier argument', code: 'new Array(3).fill(shared);' },
   ],
   invalid: [
+    {
+      name: 'a plain array in a file that imports svg.js',
+      code: "import { SVG } from '@svgdotjs/svg.js';\nconst a = new Array(3); a.fill({});",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'an unknown receiver in a file that imports svg.js',
+      code: "import { SVG } from '@svgdotjs/svg.js';\nexport function g(el) { el.fill({ color: 'red' }); }",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'an array filled with an array through svg.js',
+      code: "import { SVG } from '@svgdotjs/svg.js';\nSVG().children().fill([]);",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'a fill on a value from another module',
+      code: "import { make } from 'grid'; make().fill({});",
+      errors: [{ messageId: 'sharedReference' }],
+    },
     {
       name: 'empty array',
       code: 'const grid = new Array(3).fill([]);',
