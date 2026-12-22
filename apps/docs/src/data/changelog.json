@@ -5,6 +5,66 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.6.1",
+      "date": "2026-12-22T11:59:33Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.6.1`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.7",
+      "date": "2026-12-22T11:59:26Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.7",
+      "date": "2026-12-22T11:56:38Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Fix false positives. `no-identical-operands` no longer reports the NaN test `+a !== +a`. `no-mismatched-loop-counter` no longer reports `j = i++` and `i = ++j` updates. `no-shared-fill-reference` no longer reports `fill` on a `Buffer`, a typed array built in place or an object literal, or an array passed to an imported `fill` such as prettier's `builders.fill(parts)`. `require-stream-error-handler` no longer reports a `new PassThrough()` that is ended once and only piped.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.6.1",
+      "date": "2026-12-22T11:56:35Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Fix false positives. `no-identical-operands` no longer reports the NaN test `+a !== +a`. `no-mismatched-loop-counter` no longer reports `j = i++` and `i = ++j` updates. `no-shared-fill-reference` no longer reports `fill` on a `Buffer`, a typed array built in place or an object literal, or an array passed to an imported `fill` such as prettier's `builders.fill(parts)`. `require-stream-error-handler` no longer reports a `new PassThrough()` that is ended once and only piped.",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
       "version": "5.13.6",
@@ -38015,21 +38075,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-node-security",
-      "short": "eslint-plugin-node-security",
-      "version": "6.6.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Fix false positives. `no-identical-operands` no longer reports the NaN test `+a !== +a`. `no-mismatched-loop-counter` no longer reports `j = i++` and `i = ++j` updates. `no-shared-fill-reference` no longer reports `fill` on a `Buffer`, a typed array built in place or an object literal, or an array passed to an imported `fill` such as prettier's `builders.fill(parts)`. `require-stream-error-handler` no longer reports a `new PassThrough()` that is ended once and only piped.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-operability",
       "short": "eslint-plugin-operability",
       "version": "5.0.3",
@@ -38160,21 +38205,6 @@
         {
           "kind": "other",
           "title": "fix changelog header format across all packages",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.13.7",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Fix false positives. `no-identical-operands` no longer reports the NaN test `+a !== +a`. `no-mismatched-loop-counter` no longer reports `j = i++` and `i = ++j` updates. `no-shared-fill-reference` no longer reports `fill` on a `Buffer`, a typed array built in place or an object literal, or an array passed to an imported `fill` such as prettier's `builders.fill(parts)`. `require-stream-error-handler` no longer reports a `new PassThrough()` that is ended once and only piped.",
           "pr": null
         }
       ]
@@ -38345,21 +38375,6 @@
       ]
     },
     {
-      "package": "oxlint-plugin-node-security",
-      "short": "oxlint-plugin-node-security",
-      "version": "6.6.1",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.6.1`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "oxlint-plugin-operability",
       "short": "oxlint-plugin-operability",
       "version": "5.0.3",
@@ -38370,21 +38385,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.13.7",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.7`",
           "pr": null
         }
       ]
