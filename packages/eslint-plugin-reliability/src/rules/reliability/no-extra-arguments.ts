@@ -11,7 +11,8 @@
  * another function. Reported: a call to a function declared in the same file
  * (a function declaration, or a `const` function / arrow) with more arguments
  * than parameters. Not reported: functions that read `arguments`, have a rest
- * parameter, are reassigned, or calls that spread arguments.
+ * parameter, are reassigned, or are empty with no parameters (a stub such as
+ * `const DEBUG = () => {}`), and calls that spread arguments.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -69,6 +70,15 @@ export const noExtraArguments = createRule<RuleOptions, MessageIds>({
       );
     }
 
+    /** `() => {}`: a stub that takes anything, as `sonarjs` also reads it. */
+    function isEmptyStub(fn: Fn): boolean {
+      return (
+        fn.params.length === 0 &&
+        fn.body.type === AST_NODE_TYPES.BlockStatement &&
+        fn.body.body.length === 0
+      );
+    }
+
     /** The function a callee identifier is bound to, once and for good. */
     function functionOf(callee: TSESTree.Identifier): Fn | undefined {
       const variable = variableOf(callee, context.sourceCode);
@@ -107,6 +117,7 @@ export const noExtraArguments = createRule<RuleOptions, MessageIds>({
           !fn ||
           fn.params.some((p) => p.type === AST_NODE_TYPES.RestElement) ||
           node.arguments.length <= fn.params.length ||
+          isEmptyStub(fn) ||
           readsArguments(fn)
         )
           return;

@@ -63,6 +63,7 @@ for (let i = 0; i < items.length; i++) {
 - `i = …` as the statement right after a `.splice(…)` call in the same block, which re-checks the shifted index.
 - `for…of` and `for…in` variables, which the iterator drives.
 - Writes inside a function nested in the loop, and writes after the loop ends.
+- Writes to a different variable with the counter's name, such as a nested `for (let i = …)`.
 - Other variables declared in the header but not stepped by its update clause.
 
 ## Options

@@ -21,6 +21,7 @@ import {
   formatLLMMessage,
   MessageIcons,
   propertyName,
+  variableOf,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'counterReassigned';
@@ -150,14 +151,20 @@ export const noLoopCounterReassignment = createRule<RuleOptions, MessageIds>({
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     const report = (
       node: TSESTree.Node,
-      name: string,
+      id: TSESTree.Identifier,
       at: TSESTree.Node,
       value?: TSESTree.Node,
     ) => {
+      const { name } = id;
+      const variable = variableOf(id, context.sourceCode);
       const scope = value ? context.sourceCode.getScope(at) : null;
       for (const loop of enclosingLoops(at))
         if (
-          counterWrites(loop.update).some((c) => c.name === name) &&
+          // Same variable, not just same name: an inner `let i` shadows.
+          counterWrites(loop.update).some(
+            (c) =>
+              c.name === name && variableOf(c, context.sourceCode) === variable,
+          ) &&
           !(value && declaredInBody(scope, value, loop))
         )
           context.report({
@@ -174,11 +181,11 @@ export const noLoopCounterReassignment = createRule<RuleOptions, MessageIds>({
           !inUpdateClause(node) && // ForStatement below reports those
           !compensatesSplice(node, node.left.name)
         )
-          report(node, node.left.name, node, node.right);
+          report(node, node.left, node, node.right);
       },
       ForStatement(node: TSESTree.ForStatement) {
         // A nested loop's update clause that steps an outer counter.
-        for (const id of counterWrites(node.update)) report(id, id.name, node);
+        for (const id of counterWrites(node.update)) report(id, id, node);
       },
     };
   },
