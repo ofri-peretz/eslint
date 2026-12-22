@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.13.8
+
+### Patch Changes
+
+- **🐛 Fix** — stop four rules reporting correct code found in repo scans
+
+  `no-identical-operands` no longer reports the NaN test through a type cast. `no-all-identical-branches` no longer reports a ternary that forwards a union-typed parameter to an overloaded call. `no-shared-fill-reference` no longer reports svg.js `fill({ color })`. `no-equality-loop-exit` no longer reports a step of 1 or -1 picked by comparing the loop's start with its bound. Now missed: a forwarding-shaped ternary whose branches were meant to differ, an object filled into an array reached through an svg.js value, and such a loop whose ends are not a whole number apart.
+
 ## 5.13.7
 
 ### Patch Changes
