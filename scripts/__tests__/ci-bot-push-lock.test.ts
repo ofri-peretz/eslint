@@ -47,10 +47,14 @@ describe('automated pushes from CI', () => {
     const wf = read('.github/workflows/docs-data.yml');
 
     // The lease value has to be read from the remote, not inferred.
-    expect(wf).toMatch(/LEASE=\$\(git ls-remote origin "refs\/heads\/\$BRANCH"/);
+    expect(wf).toMatch(
+      /LEASE=\$\(git ls-remote origin "refs\/heads\/\$BRANCH"/,
+    );
 
     // ...and the push has to actually use it.
-    expect(wf).toMatch(/git push --force-with-lease="\$BRANCH:\$LEASE" origin "\$BRANCH"/);
+    expect(wf).toMatch(
+      /git push --force-with-lease="\$BRANCH:\$LEASE" origin "\$BRANCH"/,
+    );
 
     // Bare `--force-with-lease` is the broken shape; `--force` throws the
     // protection away entirely. Neither may come back.
@@ -79,5 +83,24 @@ describe('automated pushes from CI', () => {
     expect(wf).toMatch(/gh pr create --base main --head "\$BRANCH"/);
     expect(wf).not.toMatch(/git push origin main/);
     expect(wf).not.toMatch(/git push\s*$/m);
+  });
+
+  it('syncs docs data once per push to main, after the release tags exist', () => {
+    const triggers =
+      read('.github/workflows/docs-data.yml').match(
+        /^on:\n(?:[ #\n].*\n|\n)*/m,
+      )?.[0] ?? '';
+
+    // A sync on the push itself runs before publish tags the release, so it
+    // opens a PR of undated versions and a second PR has to date them.
+    expect(triggers).toContain('workflows: ["Release Affected Packages"]');
+    expect(triggers).not.toMatch(/^  push:/m);
+
+    // The release workflow must then see every push to main, or data goes stale.
+    const release = read('.github/workflows/release.yml');
+    expect(release).toMatch(/^name: Release Affected Packages$/m);
+    expect(release).toMatch(
+      /^on:\n  push:\n    branches: \[main\]\n  workflow_dispatch:/m,
+    );
   });
 });
