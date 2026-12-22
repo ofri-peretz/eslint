@@ -59,7 +59,7 @@ counts[key] = counts[key] + 1; // reads the first write
 
 ## Known False Negatives
 
-A real lost write to a plain data object is missed when its path looks like one of the setters above (`theme.style.color`, `location.hash`, or any `fillStyle` / `strokeStyle`).
+Two different values written to any `el.style.*` property are skipped, not only the ones that force a reflow, so `el.style.color = 'red'; el.style.color = 'blue';` is missed. A real lost write to a plain data object is missed when its path looks like one of the setters above (`theme.style.color`, `location.hash`, or any `fillStyle` / `strokeStyle`).
 
 ## When Not To Use It
 
