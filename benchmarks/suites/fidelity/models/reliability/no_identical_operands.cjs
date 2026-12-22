@@ -5,6 +5,8 @@ const EXPR = {
   SameMemberEq: 'a.x === a.x',
   DifferentMemberEq: 'a.x === b.x',
   NanTest: 'n !== n',
+  ConvertedNanTest: '+n !== +n',
+  ConvertedMemberEq: '+a.x !== +a.x',
   CallSides: 'next() === next()',
   SameLogical: 'a.ok && a.ok',
   SameMinus: 'a.n - a.n',
@@ -13,7 +15,7 @@ const EXPR = {
 
 module.exports = {
   rule: 'no-identical-operands',
-  domain: 7 * 2,
+  domain: 9 * 2,
   traces: 200,
   key: keyOf('shape', 'host'),
   code: (s) => {

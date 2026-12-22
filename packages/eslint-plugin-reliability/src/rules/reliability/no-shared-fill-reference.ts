@@ -10,7 +10,9 @@
  * one slot writes to all of them. Reported: `.fill(x)` where `x` is an object,
  * array or class literal, a `new` expression other than `new RegExp`, or a
  * `const` holding one of those. Receivers typed or built as something other
- * than an array (`Uint8Array`, `new Set()`, a canvas context) are skipped.
+ * than an array (`Uint8Array`, `Buffer.alloc()`, `new Set()`, a canvas context,
+ * an object literal) are skipped, and so is an array passed to the `fill` of an
+ * imported value: `builders.fill(parts)` is the module's own method.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -20,6 +22,7 @@ import {
   isGlobalReference,
   MessageIcons,
   propertyName,
+  resolveModuleBinding,
   unwrapTypeSyntax,
   variableOf,
 } from '@interlace/eslint-devkit';
@@ -28,6 +31,30 @@ type MessageIds = 'sharedReference';
 type RuleOptions = [];
 
 const ARRAY_TYPES = new Set(['Array', 'ReadonlyArray']);
+
+// @vocabulary ECMAScript typed array constructors, whose `fill` copies values
+const TYPED_ARRAYS = new Set([
+  'Int8Array',
+  'Uint8Array',
+  'Uint8ClampedArray',
+  'Int16Array',
+  'Uint16Array',
+  'Int32Array',
+  'Uint32Array',
+  'Float16Array',
+  'Float32Array',
+  'Float64Array',
+  'BigInt64Array',
+  'BigUint64Array',
+]);
+
+// @vocabulary Node's `Buffer` factories
+const BUFFER_FACTORIES = new Set([
+  'alloc',
+  'allocUnsafe',
+  'allocUnsafeSlow',
+  'from',
+]);
 
 export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
   name: 'no-shared-fill-reference',
@@ -140,6 +167,30 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
       return init ? referenceKind(init) : undefined;
     }
 
+    const isGlobalTypedArray = (node: TSESTree.Node) =>
+      node.type === AST_NODE_TYPES.Identifier &&
+      TYPED_ARRAYS.has(node.name) &&
+      isGlobalReference(node, context.sourceCode);
+
+    /** `Buffer.alloc(n)`, `Uint8Array.from(x)`: bytes, not an array. */
+    function buildsBytes(call: TSESTree.CallExpression): boolean {
+      const { callee } = call;
+      if (callee.type !== AST_NODE_TYPES.MemberExpression) return false;
+      const method = propertyName(callee) ?? '';
+      if (isGlobalTypedArray(callee.object))
+        return method === 'from' || method === 'of';
+      return (
+        BUFFER_FACTORIES.has(method) &&
+        callee.object.type === AST_NODE_TYPES.Identifier &&
+        callee.object.name === 'Buffer' &&
+        (isGlobalReference(callee.object, context.sourceCode) ||
+          resolveModuleBinding(
+            callee.object,
+            context.sourceCode.getScope(callee),
+          )?.module === 'buffer')
+      );
+    }
+
     /** Receivers known to be something other than an array. */
     function notArray(receiver: TSESTree.Node): boolean {
       const r = unwrapTypeSyntax(receiver);
@@ -152,6 +203,7 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
         if (t) return !isArrayType(t);
         const init = constDeclarator(r)?.init;
         if (init?.type === AST_NODE_TYPES.CallExpression) return notArray(init);
+        if (init?.type === AST_NODE_TYPES.ObjectExpression) return true;
         return (
           init?.type === AST_NODE_TYPES.NewExpression &&
           !(
@@ -160,6 +212,10 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
           )
         );
       }
+      if (r.type === AST_NODE_TYPES.NewExpression)
+        return isGlobalTypedArray(r.callee);
+      if (r.type === AST_NODE_TYPES.CallExpression && buildsBytes(r))
+        return true;
       if (
         r.type === AST_NODE_TYPES.CallExpression &&
         r.callee.type === AST_NODE_TYPES.Identifier
@@ -199,6 +255,13 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
         if (!arg || arg.type === AST_NODE_TYPES.SpreadElement) return;
         const kind = argumentKind(arg);
         if (!kind || notArray(callee.object)) return;
+        // Filling an imported value with an array is its own `fill` method
+        // (prettier's `builders.fill(parts)`), not `Array#fill`.
+        if (
+          kind === 'array' &&
+          resolveModuleBinding(callee.object, context.sourceCode.getScope(node))
+        )
+          return;
         context.report({
           node: arg,
           messageId: 'sharedReference',

@@ -3,8 +3,8 @@ const { tag, withTestFile } = require('../../lib.cjs');
 const base = {
   pkg: 'eslint-plugin-node-security',
   rule: 'require-stream-error-handler',
-  domain: 40, // 10 shapes x 4 constructors
-  traces: 700,
+  domain: 44, // 11 shapes x 4 constructors
+  traces: 800,
   key: (s) => `${tag(s.shape)}|${tag(s.ctor)}`,
   config: () => ({}),
   code: (s) => {
@@ -32,6 +32,7 @@ const base = {
       NamedErrorAfterPipe: `const stream = ${src};\n  stream.pipe(res);\n  stream.on('error', () => res.end());`,
       NamedAddListener: `const stream = ${src};\n  stream.addListener('error', () => res.end());\n  stream.pipe(res);`,
       NamedOnClose: `const stream = ${src};\n  stream.on('close', () => res.end());\n  stream.pipe(res);`,
+      NamedEnded: `const stream = ${src};\n  stream.end(filePath);\n  stream.pipe(res);`,
       Pipeline: `await pipeline(${src}, res);`,
       BothParams: `file.pipe(res); // ${c}`,
     }[tag(s.shape)];

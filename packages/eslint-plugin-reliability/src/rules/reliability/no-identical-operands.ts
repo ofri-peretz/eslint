@@ -27,6 +27,8 @@
  *   can have changed;
  * - `x !== x`, `x != x`, `x === x` and `x == x` on a plain identifier, the
  *   NaN test (and its negation);
+ * - the same four on `+x` with `x` a plain identifier (`+a !== +a`), the NaN
+ *   test of the number `x` converts to;
  * - `v - v` on a plain identifier when it is compared with `0` (`v - v !== 0`):
  *   the Infinity/NaN test, `v - v` is `NaN` for both. Any other `v - v`,
  *   and a member operand (`a.b - a.b`), is still reported;
@@ -100,6 +102,15 @@ function isPure(node: TSESTree.Node): boolean {
     }
   }
   return true;
+}
+
+/** A plain identifier, or `+` applied to one: the operand of a NaN test. */
+function isNanTestOperand(node: TSESTree.Expression): boolean {
+  const value =
+    node.type === AST_NODE_TYPES.UnaryExpression && node.operator === '+'
+      ? node.argument
+      : node;
+  return value.type === AST_NODE_TYPES.Identifier;
 }
 
 /**
@@ -187,11 +198,8 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
       BinaryExpression(node: TSESTree.BinaryExpression) {
         if (!CHECKED.has(node.operator)) return;
         if (node.left.type === AST_NODE_TYPES.PrivateIdentifier) return;
-        if (
-          EQUALITY.has(node.operator) &&
-          node.left.type === AST_NODE_TYPES.Identifier
-        ) {
-          return; // `x !== x` / `x === x`: the NaN idiom
+        if (EQUALITY.has(node.operator) && isNanTestOperand(node.left)) {
+          return; // `x !== x` / `+x === +x`: the NaN idiom
         }
         if (isNonFiniteTest(node)) return;
         const text = key(node.left);

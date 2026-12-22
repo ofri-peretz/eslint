@@ -131,19 +131,34 @@ ruleTester.run('require-stream-error-handler', requireStreamErrorHandler, {
       code: 'this.request.pipe(res);',
     },
     // Not a pipe at all.
-    'fs.createReadStream(p).setEncoding("utf8");',
+    {
+      name: 'a stream method other than pipe is not judged',
+      code: 'fs.createReadStream(p).setEncoding("utf8");',
+    },
     // A computed or non-member callee is not `.pipe`.
-    'pipe(fs.createReadStream(p));',
-    'obj[fn](fs.createReadStream(p));',
+    {
+      name: 'a bare pipe() function is not the stream method',
+      code: 'pipe(fs.createReadStream(p));',
+    },
+    {
+      name: 'a computed method call is not provably .pipe()',
+      code: 'obj[fn](fs.createReadStream(p));',
+    },
     // `.pipe()` with no destination argument, and with a spread.
-    'const s = getStream(); s.pipe();',
+    {
+      name: 'a pipe call with no destination has nothing to judge',
+      code: 'const s = getStream(); s.pipe();',
+    },
     {
       name: 'a spread pipe argument names no single destination to judge',
       code: 'const s = getStream(); s.pipe(...targets);',
     },
     // An 'error' listener on a non-identifier receiver is not attributable to a
     // name, and must not throw.
-    "getStream().on('error', log);",
+    {
+      name: 'an error listener on an unnamed receiver is attributed to no stream',
+      code: "getStream().on('error', log);",
+    },
     // A listener call with no arguments at all.
     {
       name: 'an on() call with no arguments registers no listener and is not judged',
@@ -252,6 +267,94 @@ ruleTester.run('mutation-guided edges', requireStreamErrorHandler, {
     {
       name: 'a destructured stream factory constructs the same unhandled stream',
       code: "import { createReadStream } from 'node:fs'; createReadStream(p).pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+  ],
+});
+
+ruleTester.run('in-memory PassThrough source', requireStreamErrorHandler, {
+  valid: [
+    {
+      name: 'an ended PassThrough is an in-memory source that cannot fail',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.end(buf); s.pipe(res);",
+    },
+    {
+      name: 'an ended PassThrough whose pipe is returned',
+      code: "import { PassThrough } from 'node:stream'; function f(buf) { const s = new PassThrough(); s.end(buf); return s.pipe(z); }",
+    },
+  ],
+  invalid: [
+    {
+      name: 'a PassThrough never ended is fed by something else',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough written to and ended can fail on a late write',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.write(a); s.end(b); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough ended twice',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.end(a); s.end(b); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough ended later by a callback',
+      code: 'import { PassThrough } from \'node:stream\'; const s = new PassThrough(); db.on("row", (r) => s.end(r)); s.pipe(res);',
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough ended only on one branch',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); if (buf) s.end(buf); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough that another source pipes into',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.end(a); req.pipe(s); s.pipe(res);",
+      errors: [
+        { messageId: 'unhandledStreamError' },
+        { messageId: 'unhandledStreamError' },
+      ],
+    },
+    {
+      name: 'a PassThrough with options',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough({ signal }); s.end(buf); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough also read by a data listener',
+      code: 'import { PassThrough } from \'node:stream\'; const s = new PassThrough(); s.on("data", log); s.end(buf); s.pipe(res);',
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a same-named stream assigned after its declaration',
+      code: "const fs = require('fs'); function a() { const s = fs.createReadStream(p); s.on('error', log); s.pipe(z); } function b() { let s; s = fs.createReadStream(q); s.pipe(res); }",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a same-named stream chosen by a conditional',
+      code: "const fs = require('fs'); function a() { const s = fs.createReadStream(p); s.on('error', log); s.pipe(z); } function b() { const s = c ? fs.createReadStream(q) : fs.createReadStream(r); s.pipe(res); }",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a same-named stream built by an unknown class',
+      code: "const fs = require('fs'); function a() { const s = fs.createReadStream(p); s.on('error', log); s.pipe(z); } function b() { const s = new UploadStream(); s.end(buf); s.pipe(res); }",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough handed out by an arrow function',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.end(buf); (() => s)(); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'a PassThrough whose method is read but not called',
+      code: "import { PassThrough } from 'node:stream'; const s = new PassThrough(); s.end(buf); keep(s.end); s.pipe(res);",
+      errors: [{ messageId: 'unhandledStreamError' }],
+    },
+    {
+      name: 'an ended Transform can still fail in its transform',
+      code: "import { Transform } from 'node:stream'; const s = new Transform(); s.end(buf); s.pipe(res);",
       errors: [{ messageId: 'unhandledStreamError' }],
     },
   ],

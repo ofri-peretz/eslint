@@ -24,16 +24,22 @@ const RECEIVER = {
   TypedArrayConst: 'bytes',
   ShapeParam: 'shape',
   MapReturn: 'table()',
+  BufferAlloc: 'Buffer.alloc(3)',
+  InlineTyped: 'new Uint8Array(3)',
+  OwnObject: 'own',
+  Imported: 'builders',
 };
 
 module.exports = {
   rule: 'no-shared-fill-reference',
-  domain: 12 * 8 * 2,
+  domain: 12 * 12 * 2,
   traces: 6000,
   key: keyOf('value', 'receiver', 'call'),
   code: (s) =>
     [
+      "import { builders } from './doc';",
       'declare const holder: { value: object };',
+      'const own = { fill(v: unknown) { return v; } };',
       'declare function make(): any;',
       'declare function table(): Map<string, number>;',
       'const shared = {};',

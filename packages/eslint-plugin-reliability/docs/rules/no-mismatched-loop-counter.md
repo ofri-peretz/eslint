@@ -38,12 +38,14 @@ for (let i = 0; check(); i++) {}
 ```js
 for (let i = 0; i < 10; i++) {}
 for (let i = 0; i < 10; j++, i++) {}
+for (i = 0, j = n - 1; i < n; j = i++) {} // walks the edges of a ring
 ```
 
 ## What is not reported
 
 - A loop with no test or no update.
 - A test and an update that share a name, including the root of a member chain (`x.a` and `x.b`) and call arguments (`check(i)`).
+- A `++`/`--` assigned in the update, `j = i++` or `i = ++j`: it steps both names.
 - A bare call update such as `step()`, which names nothing to compare.
 
 ## Options

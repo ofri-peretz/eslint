@@ -44,6 +44,30 @@ ruleTester.run('no-shared-fill-reference', noSharedFillReference, {
       code: 'type T = { fill(v: object): void }; declare const t: T; t.fill({});',
     },
     { name: 'const from new Set', code: 'const s = new Set(); s.fill({});' },
+    {
+      name: 'a Buffer filled with bytes',
+      code: 'const b = Buffer.alloc(8); b.fill(new Uint8Array(v)); Buffer.from(x).fill(new Uint8Array(v));',
+    },
+    {
+      name: 'a Buffer imported from node:buffer',
+      code: "import { Buffer } from 'node:buffer'; Buffer.allocUnsafe(8).fill(new Uint8Array(v));",
+    },
+    {
+      name: 'a typed array built in place',
+      code: 'new Uint8Array(8).fill(new Uint8Array(v)); Uint8Array.from(x).fill(new Uint8Array(v)); Uint8Array.of(1, 2).fill(new Uint8Array(v));',
+    },
+    {
+      name: 'the fill method of an object literal',
+      code: 'const builders = { fill(p) { return p; } }; builders.fill([a, b]);',
+    },
+    {
+      name: "prettier's builders.fill through require",
+      code: "const { builders } = require('prettier').doc; builders.fill([a, b]);",
+    },
+    {
+      name: "prettier's doc.builders.fill with a const array of parts",
+      code: "import { doc } from 'prettier'; const parts = []; doc.builders.fill(parts);",
+    },
     { name: 'no argument', code: 'new Array(3).fill();' },
     { name: 'spread argument', code: 'new Array(3).fill(...xs);' },
     {
@@ -116,6 +140,36 @@ ruleTester.run('no-shared-fill-reference', noSharedFillReference, {
     {
       name: 'const from a call',
       code: 'const a = make(); a.fill({});',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'an object filled into an imported value',
+      code: "import { rows } from './state'; rows.fill({});",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'a typed array shared by every slot of an array',
+      code: 'new Array(3).fill(new Uint8Array(4));',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'Array.from builds an array, not bytes',
+      code: 'Array.from({ length: 3 }).fill([]);',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'a local Buffer is not the Node one',
+      code: 'const Buffer = { alloc: (n) => new Array(n) }; Buffer.alloc(3).fill([]);',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'a computed Buffer method is unknown',
+      code: 'Buffer[method](3).fill([]);',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'a parameter may be an array',
+      code: 'function f(buf) { buf.fill(new Uint8Array(4)); }',
       errors: [{ messageId: 'sharedReference' }],
     },
     {

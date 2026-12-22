@@ -48,7 +48,8 @@ const buffer = new Uint8Array(8).fill(255);
 - Primitives, functions, regex literals and `new RegExp(…)`.
 - Values whose origin is unknown: `obj.value`, `this.value`, a parameter, a `var`, a reassigned `let`.
 - Optional calls (`arr?.fill({})`, `arr.fill?.({})`) and computed method names held in a variable.
-- Receivers typed or built as something other than an array: `Uint8Array`, `Set`, a canvas context, `new X()`, or a call to a local function whose return type is not an array.
+- Receivers typed or built as something other than an array: `Uint8Array`, `Set`, a canvas context, an object literal, `new X()` held in a `const`, a typed array built in place, `Buffer.alloc()`/`allocUnsafe()`/`from()`, `Uint8Array.from()`/`of()`, or a call to a local function whose return type is not an array.
+- An array passed to the `fill` of an imported or required value, which is that module's own method: prettier's `builders.fill(parts)`.
 
 ## Options
 
@@ -61,6 +62,8 @@ This rule has no options.
 ## Known False Negatives
 
 - A shared value reached through a function call (`fill(makeShared())`) is not followed.
+- An array filled with a shared array, when it is imported: `import { rows } from './state'; rows.fill([])`. Objects and instances are still reported there.
+- A `Buffer` or typed array received as an untyped parameter cannot be told from an array, so it is still reported.
 
 ## When Not To Use It
 

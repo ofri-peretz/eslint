@@ -10,6 +10,9 @@
  * loop runs forever (or never ends early), the classic copy-paste slip when two
  * loops share a shape.
  *
+ * A `++`/`--` that is the value of an update assignment counts too:
+ * `j = i++` (walking a ring of vertices) and `i = ++j` both step two names.
+ *
  * Reported: a `for` with a test and an update where the update changes names,
  * none of which the test mentions, and the body does not change a tested name either. A name is the variable (`i`), the object a
  * member chain starts at (`x` in `x.y.z`), or `this.p`. Calls count on both
@@ -123,6 +126,9 @@ function collectUpdated(node: TSESTree.Node, out: Set<string>): void {
       break;
     case AST_NODE_TYPES.AssignmentExpression:
       collectTarget(node.left, out);
+      // `j = i++` steps `i` as well as writing `j`.
+      if (node.right.type === AST_NODE_TYPES.UpdateExpression)
+        collectTarget(node.right.argument, out);
       break;
     case AST_NODE_TYPES.CallExpression:
       if (node.callee.type === AST_NODE_TYPES.MemberExpression)

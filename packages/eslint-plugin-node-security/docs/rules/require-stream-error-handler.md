@@ -128,6 +128,18 @@ async function downloadSafely(req, res) {
 
 ## Not a finding
 
+An in-memory source that cannot fail: a `new PassThrough()` with no options, ended once in the same
+block, and otherwise only piped from.
+
+```ts
+const source = new PassThrough();
+source.end(buffer);
+source.pipe(res);
+```
+
+Writing to it, listening on it, passing it to a call, piping into it or ending it conditionally
+brings the report back.
+
 `.pipe()` returns its destination. When a function returns that value, the destination is the
 caller's to listen to, and the caller attaches the error handler:
 
