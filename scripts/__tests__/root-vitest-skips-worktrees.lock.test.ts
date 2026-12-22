@@ -2,6 +2,8 @@
  * A test run by file name at the repo root must not collect the copies of that file in the
  * agent worktrees under `.claude/worktrees/`. Before the root config existed, one name ran
  * 11 files, 10 of them stale, and their failures read as failures of the change under test.
+ *
+ * @provenBy {"file":"vitest.config.mts","find":", '.claude/worktrees/**'","replace":""}
  */
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { execFileSync } from 'node:child_process';
