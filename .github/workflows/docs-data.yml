@@ -10,18 +10,15 @@ name: Docs Data Sync
 # orchestrates them in one job, commits the result once, and exits.
 #
 # Triggers:
-#   - push to main on packages/** → auto-sync after every plugin change.
+#   - the release workflow finishing → it runs on every push to main, so this
+#     covers every plugin change, after any release tags exist.
 #   - workflow_dispatch with `targets` input → run a subset on demand.
 # ─────────────────────────────────────────────────────────────────────────────
 
 on:
-  push:
-    branches: [main]
-    paths:
-      - "packages/**"
-  # The Version Packages push above runs before publish creates the release
-  # tags, so the changelog it writes has no dates for the new versions. Run
-  # again once the release workflow has finished and the tags exist.
+  # No `push` trigger: it ran before publish created the release tags, so every
+  # release opened one sync PR with undated versions and a second one to date
+  # them (20 of 43 sync PRs in a week), each running the full PR checks.
   workflow_run:
     workflows: ["Release Affected Packages"]
     types: [completed]
