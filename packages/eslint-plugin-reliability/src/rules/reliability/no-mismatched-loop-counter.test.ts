@@ -47,6 +47,14 @@ ruleTester.run('no-mismatched-loop-counter', noMismatchedLoopCounter, {
       },
     },
     { name: 'the usual loop', code: `for (i = 0; i < 3; i++) {}` },
+    {
+      name: 'a ring walk steps the tested name inside the assignment',
+      code: `for (i = 0, j = n - 1; i < n; j = i++) {}`,
+    },
+    {
+      name: 'a compiled loop steps the tested name by a pre-increment',
+      code: `for (j = 0; j < n; i = ++j) {}`,
+    },
     { name: 'compound step', code: `for (i = 0; i < 3; i += 1) {}` },
     {
       name: 'tested name is one of several updated',
@@ -117,6 +125,21 @@ ruleTester.run('no-mismatched-loop-counter', noMismatchedLoopCounter, {
     },
   ],
   invalid: [
+    {
+      name: 'a nested increment of a name the test never checks',
+      code: `for (i = 0; i < n; j = k++) {}`,
+      errors: [
+        {
+          messageId: 'mismatchedLoopCounter',
+          data: { tested: 'i, n', updated: 'j, k' },
+        },
+      ],
+    },
+    {
+      name: 'reading the tested name does not step it',
+      code: `for (i = 0; i < 3; j = i + 1) {}`,
+      errors: [{ messageId: 'mismatchedLoopCounter' }],
+    },
     {
       name: 'the body changes only names the test never checks',
       code: `for (let i = 0; i < n; j++) { k++; }`,

@@ -42,6 +42,10 @@
  * the handler may be attached in another module, and "I could not prove this is
  * handled" is not a finding.
  *
+ * An in-memory source that cannot fail: `const s = new PassThrough()` that is
+ * ended once, in the same block, and otherwise only piped from. Nothing else
+ * holds it, so nothing can make it emit `'error'`.
+ *
  * @see https://cwe.mitre.org/data/definitions/248.html
  * @see https://nodejs.org/api/stream.html#readablepipedestination-options
  */
@@ -313,6 +317,56 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
     let pending: { node: TSESTree.CallExpression; offender: TSESTree.Node }[];
 
     /**
+     * `const s = new PassThrough(); s.end(buf); s.pipe(res)`: the data is
+     * already in memory, and no other code holds `s` to destroy it or to write
+     * after the end. Any other use of the binding gives that up.
+     */
+    function isEndedPassThrough(
+      variable: TSESLint.Scope.Variable | undefined,
+    ): boolean {
+      const def = variable?.defs.length === 1 ? variable.defs[0] : undefined;
+      if (def?.type !== 'Variable') return false;
+      const init = def.node.init;
+      // Options can bring a failure with them (`signal`, `transform`).
+      if (
+        init?.type !== AST_NODE_TYPES.NewExpression ||
+        init.arguments.length > 0 ||
+        resolveModuleBinding(
+          init.callee,
+          context.sourceCode.getScope(init),
+        )?.path.at(-1) !== 'PassThrough'
+      ) {
+        return false;
+      }
+      let ends = 0;
+      for (const reference of variable!.references) {
+        if (reference.init) continue;
+        const member = reference.identifier.parent as TSESTree.Node;
+        const call = member.parent as TSESTree.Node;
+        if (
+          member.type !== AST_NODE_TYPES.MemberExpression ||
+          member.object !== reference.identifier ||
+          call.type !== AST_NODE_TYPES.CallExpression ||
+          call.callee !== member
+        ) {
+          return false;
+        }
+        const method = propertyName(member);
+        if (method === 'pipe') continue;
+        // A conditional or repeated `end` is not proof the data is in.
+        if (
+          method !== 'end' ||
+          call.parent.type !== AST_NODE_TYPES.ExpressionStatement ||
+          call.parent.parent !== def.parent.parent
+        ) {
+          return false;
+        }
+        ends += 1;
+      }
+      return ends === 1;
+    }
+
+    /**
      * Is this expression a stream with no reachable `'error'` listener?
      *
      * Returns the node to blame, or null when there is nothing to say. A bare
@@ -338,7 +392,7 @@ export const requireStreamErrorHandler = createRule<RuleOptions, MessageIds>({
       // function is a different variable and is still judged on its own.
       // An unbound name (`bound` undefined) was never returned as a binding.
       if (returned.has(bound as TSESLint.Scope.Variable)) return null;
-      return node;
+      return isEndedPassThrough(bound) ? null : node;
     }
 
     /**

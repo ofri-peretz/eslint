@@ -3,7 +3,7 @@ const { keyOf } = require('../../reliability.cjs');
 
 module.exports = {
   rule: 'no-mismatched-loop-counter',
-  domain: 2 * 3 * 2,
+  domain: 2 * 3 * 3,
   traces: 300,
   key: keyOf('tested', 'update', 'step_kind'),
   code: (s) => {
@@ -13,9 +13,11 @@ module.exports = {
     const upd =
       u === 'NoUpdate'
         ? ''
-        : tag(s.step_kind) === 'Increment'
-          ? `${target}++`
-          : `${target} += 1`;
+        : {
+            Increment: `${target}++`,
+            AddAssign: `${target} += 1`,
+            NestedInJ: `j = ${target}++`,
+          }[tag(s.step_kind)];
     return [
       'declare let i: number, j: number;',
       'export function f() {',

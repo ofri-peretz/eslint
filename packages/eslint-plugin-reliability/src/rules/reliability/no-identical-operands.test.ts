@@ -59,6 +59,10 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
       code: `if (x != x || y == y) {}`,
     },
     {
+      name: 'the NaN test on a converted identifier',
+      code: `if (+a !== +a || +b === +b || +c != +c) {}`,
+    },
+    {
       name: 'the Infinity/NaN test v - v !== 0 (officeparser, ata-validator)',
       code: `if (v - v !== 0) {}`,
     },
@@ -115,6 +119,21 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
     {
       name: 'a member is not the NaN idiom, === included',
       code: `if (a.b === a.b) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a converted member is not the NaN idiom',
+      code: `if (+a.b !== +a.b) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a converted identifier is still reported for <',
+      code: `if (+x < +x) {}`,
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'a negated identifier is not the unary plus idiom',
+      code: `if (-x !== -x) {}`,
       errors: [{ messageId: 'identicalOperands' }],
     },
     {

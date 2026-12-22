@@ -55,6 +55,7 @@ if (Math.random() === Math.random()) {
 
 - `+`, `*`, `**`, `<<`, `>>` and `>>>`: `x + x`, `x * x` and `1 << 1` are meaningful.
 - `x !== x` and `x != x` on a plain identifier, the NaN test.
+- The same test on the number an identifier converts to: `+a !== +a` and `+a === +a`. A member (`+a.b !== +a.b`) is still reported.
 - `v - v` on a plain identifier compared with `0` (`v - v !== 0`), the Infinity/NaN test.
 - Operands that contain a call, `new`, `++`/`--`, an assignment, `await`, `yield`, or a function, object or array literal: two evaluations can differ.
 

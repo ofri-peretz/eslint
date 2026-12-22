@@ -3,20 +3,22 @@
 // answer (`a.x === a.x` is true, `a - a` is 0), so the line almost always meant a
 // different operand. Reported: a comparison, `-`, `/`, `%`, `^`, `&`, `|`,
 // `instanceof` or `in` with identical pure sides, and a logical chain that repeats
-// an operand. Not reported: `x !== x` (the NaN test), sides with a call (each call
+// an operand. Not reported: `x !== x` (and `+x !== +x`, the NaN tests), sides with a call (each call
 // may return something new), `+` (string doubling is legitimate), different sides.
 module no_identical_operands {
-  type Shape = SameMemberEq | DifferentMemberEq | NanTest | CallSides | SameLogical | SameMinus | SamePlus
+  type Shape = SameMemberEq | DifferentMemberEq | NanTest | CallSides | SameLogical | SameMinus | SamePlus |
+    ConvertedNanTest | ConvertedMemberEq
   type Host = IfTest | Returned
 
-  pure def reports(s: Shape): bool = Set(SameMemberEq, SameLogical, SameMinus).contains(s)
+  pure def reports(s: Shape): bool = Set(SameMemberEq, SameLogical, SameMinus, ConvertedMemberEq).contains(s)
 
   var shape: Shape
   var host: Host
   var verdict: bool
 
   action step = {
-    nondet s = Set(SameMemberEq, DifferentMemberEq, NanTest, CallSides, SameLogical, SameMinus, SamePlus).oneOf()
+    nondet s = Set(SameMemberEq, DifferentMemberEq, NanTest, CallSides, SameLogical, SameMinus, SamePlus,
+      ConvertedNanTest, ConvertedMemberEq).oneOf()
     nondet h = Set(IfTest, Returned).oneOf()
     all { shape' = s, host' = h, verdict' = reports(s) }
   }
