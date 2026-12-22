@@ -5,6 +5,13 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.13.6
+
+### Patch Changes
+
+- **🐛 Fix** — Fix two false positives. `no-overwritten-element` no longer reports two different values written to a setter that acts on each (`el.style.display`, `location.hash`, and a canvas `fillStyle`/`strokeStyle` fallback). `no-always-zero-arithmetic` no longer reports `0 * k` when the same block also has `n * k`.
+- **🐛 Fix** — Fix two false positives. `no-extra-arguments` no longer reports calls to an empty function with no parameters (`const DEBUG = () => {}`), matching `sonarjs/no-extra-arguments`. `no-loop-counter-reassignment` resolves counters through scope, so an inner loop that declares its own `i` no longer counts as writing the outer one.
+
 ## 5.13.5
 
 ### Patch Changes
