@@ -17,7 +17,8 @@
  * Not reported: a first write of an empty value (`a.list = []; a.list = load()`,
  * a reset before a refill), a write straight onto `this` (`this.x = a; this.x = b`, a
  * setter may react), writes with other statements between them, targets whose path
- * holds a call or an update (`a[i++]`, `next().x`), and `a[i] = a[i] + 1`.
+ * holds a call or an update (`a[i++]`, `next().x`), `a[i] = a[i] + 1`, and two
+ * different values written to a host setter that acts on each (`setterActsOnEach`).
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -35,6 +36,29 @@ interface Write {
   target: string;
   root: string;
   value: TSESTree.Node[];
+  left?: TSESTree.MemberExpression;
+}
+
+/**
+ * Host setters where the first of two different writes is not lost: CSS
+ * (`el.style.display` twice forces a reflow), `location.hash` (forces
+ * `hashchange`), and canvas styles, which ignore an invalid value and so keep the
+ * first one. A literal second colour cannot be a runtime fallback.
+ */
+function setterActsOnEach(
+  { object, property, computed }: TSESTree.MemberExpression,
+  second: TSESTree.Node,
+): boolean {
+  if (computed || property.type !== AST_NODE_TYPES.Identifier) return false;
+  if (property.name === 'fillStyle' || property.name === 'strokeStyle')
+    return second.type !== AST_NODE_TYPES.Literal;
+  const owner =
+    object.type === AST_NODE_TYPES.MemberExpression
+      ? propertyName(object)
+      : object.type === AST_NODE_TYPES.Identifier && object.name;
+  return (
+    owner === 'style' || (owner === 'location' && property.name === 'hash')
+  );
 }
 
 const mentions = (node: TSESTree.Node, name: string) =>
@@ -152,7 +176,12 @@ export const noOverwrittenElement = createRule<RuleOptions, MessageIds>({
           return null;
         const root = plainRoot(expr.left);
         return root
-          ? { target: text([expr.left]), root, value: [expr.right] }
+          ? {
+              target: text([expr.left]),
+              root,
+              value: [expr.right],
+              left: expr.left,
+            }
           : null;
       }
       // map.set(key, value)
@@ -193,7 +222,12 @@ export const noOverwrittenElement = createRule<RuleOptions, MessageIds>({
         if (
           after &&
           after.target === before.target &&
-          !after.value.some((v) => mentions(v, after.root))
+          !after.value.some((v) => mentions(v, after.root)) &&
+          !(
+            after.left &&
+            text(after.value) !== text(before.value) &&
+            setterActsOnEach(after.left, after.value[0])
+          )
         ) {
           context.report({
             node: statements[i],

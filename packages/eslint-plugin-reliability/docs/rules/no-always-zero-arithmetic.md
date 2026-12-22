@@ -48,6 +48,7 @@ const tax = 0;
 - `x + 0`, `x | 0` and `x - 0`, which are common number coercions.
 - A string `'0'` operand.
 - `x * 0 === 0` (and `!==`, `==`, `!=`, either side), the finite-number test: `NaN * 0` and `Infinity * 0` are `NaN`, so the product equals `0` only for a finite `x`.
+- `0 * k` when the same block also has `n * k`, with `k` the same name or number and `n` a non-zero number: the first row of a written-out series, as in `buf[pos + 0 * 3]` beside `buf[pos + 1 * 3]`, or `0 * T1` beside `64 * T1` in a timer table.
 
 ## Options
 
@@ -56,6 +57,7 @@ This rule has no options.
 ## Known False Negatives
 
 - A zero held in a constant (`const RATE = 0; price * RATE`) is not followed.
+- An accidental `0 * k` in a block that also multiplies `n * k`.
 - `x % 1` on integers and other always-zero forms are out of scope.
 
 ## When Not To Use It

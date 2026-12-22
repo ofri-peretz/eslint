@@ -1480,8 +1480,7 @@
     "When Not To Use It"
   ],
   "packages/eslint-plugin-reliability/docs/rules/no-overwritten-element.md": [
-    "Options",
-    "Known False Negatives"
+    "Options"
   ],
   "packages/eslint-plugin-reliability/docs/rules/no-overwritten-increment.md": [
     "Options",

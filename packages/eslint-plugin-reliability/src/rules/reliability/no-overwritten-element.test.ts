@@ -75,8 +75,58 @@ ruleTester.run('no-overwritten-element', noOverwrittenElement, {
       code: "m.set('a', 1); m.set('a', m.get('a') + 1);",
     },
     { name: 'a plain variable', code: 'let x; x = 1; x = 2;' },
+    {
+      name: 'canvas style fallback: an invalid value keeps the first write',
+      code: "ctx.fillStyle = '#000'; ctx.fillStyle = css;",
+    },
+    {
+      name: 'canvas stroke style fallback',
+      code: "this.ctx.strokeStyle = '#000'; this.ctx.strokeStyle = css;",
+    },
+    {
+      name: 'a style toggled to force a reflow',
+      code: "el.style.display = 'none'; el.style.display = 'block';",
+    },
+    {
+      name: 'a hash written twice to force hashchange',
+      code: "location.hash = '-'; location.hash = 'x';",
+    },
+    {
+      name: 'the same through window.location',
+      code: "window.location.hash = '-'; window.location.hash = 'x';",
+    },
   ],
   invalid: [
+    {
+      name: 'the raw value is replaced by its decoded form',
+      code: 'item.referrer = a; item.referrer = decode(a);',
+      errors: [{ messageId: 'overwritten' }],
+    },
+    {
+      name: 'the same style value twice',
+      code: "el.style.display = 'none'; el.style.display = 'none';",
+      errors: [{ messageId: 'overwritten' }],
+    },
+    {
+      name: 'the same hash twice',
+      code: "location.hash = 'x'; location.hash = 'x';",
+      errors: [{ messageId: 'overwritten' }],
+    },
+    {
+      name: 'two literal canvas colors: neither can be rejected',
+      code: "ctx.fillStyle = 'red'; ctx.fillStyle = 'blue';",
+      errors: [{ messageId: 'overwritten' }],
+    },
+    {
+      name: 'hash on something other than location',
+      code: "file.hash = 'a'; file.hash = 'b';",
+      errors: [{ messageId: 'overwritten' }],
+    },
+    {
+      name: 'the style object itself replaced',
+      code: 'el.style = a; el.style = b;',
+      errors: [{ messageId: 'overwritten' }],
+    },
     {
       name: 'in a static block',
       code: 'class C { static { C.a = 1; C.a = 2; } }',
