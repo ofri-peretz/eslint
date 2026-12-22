@@ -7,6 +7,41 @@
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
+      "version": "5.13.6",
+      "date": "2026-12-22T09:41:55Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.6",
+      "date": "2026-12-22T09:36:22Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Fix two false positives. `no-overwritten-element` no longer reports two different values written to a setter that acts on each (`el.style.display`, `location.hash`, and a canvas `fillStyle`/`strokeStyle` fallback). `no-always-zero-arithmetic` no longer reports `0 * k` when the same block also has `n * k`.",
+          "pr": null
+        },
+        {
+          "kind": "fix",
+          "title": "Fix two false positives. `no-extra-arguments` no longer reports calls to an empty function with no parameters (`const DEBUG = () => {}`), matching `sonarjs/no-extra-arguments`. `no-loop-counter-reassignment` resolves counters through scope, so an inner loop that declares its own `i` no longer counts as writing the outer one.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
       "version": "5.13.5",
       "date": "2026-12-21T22:34:25Z",
       "isApp": false,
@@ -38115,26 +38150,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-reliability",
-      "short": "eslint-plugin-reliability",
-      "version": "5.13.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "fix",
-          "title": "Fix two false positives. `no-overwritten-element` no longer reports two different values written to a setter that acts on each (`el.style.display`, `location.hash`, and a canvas `fillStyle`/`strokeStyle` fallback). `no-always-zero-arithmetic` no longer reports `0 * k` when the same block also has `n * k`.",
-          "pr": null
-        },
-        {
-          "kind": "fix",
-          "title": "Fix two false positives. `no-extra-arguments` no longer reports calls to an empty function with no parameters (`const DEBUG = () => {}`), matching `sonarjs/no-extra-arguments`. `no-loop-counter-reassignment` resolves counters through scope, so an inner loop that declares its own `i` no longer counts as writing the outer one.",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-supabase-security",
       "short": "eslint-plugin-supabase-security",
       "version": "1.0.0",
@@ -38310,21 +38325,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-operability@5.0.3`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-reliability",
-      "short": "oxlint-plugin-reliability",
-      "version": "5.13.6",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.6`",
           "pr": null
         }
       ]
