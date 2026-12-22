@@ -28,10 +28,12 @@ import {
   readFileSync,
   realpathSync,
   rmSync,
+  statSync,
+  utimesSync,
   writeFileSync,
 } from "node:fs";
 import { tmpdir } from "node:os";
-import { basename, dirname, join, relative, resolve } from "node:path";
+import { basename, dirname, join, resolve } from "node:path";
 
 import { commands, globToRegExp } from "./guard-bash.mjs";
 import { isTestCommand } from "./stop-after-3.mjs";
@@ -81,14 +83,16 @@ function rootOf(dir) {
 /** One hash over the uncommitted code paths this session owns, or null when there is none. */
 export function fingerprint(cwd, ignore = [], owned = null) {
   const dir = rootOf(cwd);
+  const changed = changedPaths(dir).filter((p) => counts(p, ignore));
+  if (changed.length === 0) return null;
   const mine = owned && new Set(owned);
-  const paths = changedPaths(dir)
-    .filter((p) => counts(p, ignore) && (!mine || mine.has(p)))
-    .toSorted();
+  const root = realpathSync.native(dir);
+  const paths = changed.filter((p) => !mine || mine.has(join(root, p))).toSorted();
   if (paths.length === 0) return null;
   const hash = createHash("sha256");
   for (const p of paths) {
     const file = join(dir, p);
+    if (existsSync(file) && !statSync(file).isFile()) continue;
     hash.update(p).update("\0");
     hash
       .update(existsSync(file) ? readFileSync(file) : "<deleted>")
@@ -118,9 +122,11 @@ function writeState(session, state) {
   writeFileSync(stateFile(session), JSON.stringify(state));
 }
 
-/** Marks paths (absolute, or relative to `dir`) as changed by this session. */
+/**
+ * Marks paths (absolute, or relative to `dir`) as changed by this session. Kept absolute: the
+ * same relative path in another worktree is another file.
+ */
 export function own(session, dir, paths) {
-  const root = rootOf(dir);
   const state = readState(session);
   const owned = new Set(state.owned ?? []);
   for (const p of paths) {
@@ -133,7 +139,7 @@ export function own(session, dir, paths) {
     } catch {
       // ponytail: the directory is gone; the path as given is the best we have.
     }
-    owned.add(relative(realpathSync.native(root), real).replaceAll("\\", "/"));
+    owned.add(real);
   }
   writeState(session, { ...state, owned: [...owned] });
 }
@@ -144,6 +150,8 @@ function contents(dir, ignore) {
   const out = {};
   for (const p of changedPaths(root).filter((path) => counts(path, ignore))) {
     const file = join(root, p);
+    // An untracked nested repo shows up as `dir/`; reading it threw EISDIR and lost the pass.
+    if (existsSync(file) && !statSync(file).isFile()) continue;
     out[p] = existsSync(file)
       ? createHash("sha256").update(readFileSync(file)).digest("hex")
       : "<deleted>";
@@ -151,26 +159,34 @@ function contents(dir, ignore) {
   return out;
 }
 
+// One file per call: overlapping Bash calls must not overwrite or delete each other's snapshot.
+const snapshotFile = (session, call) => stateFile(`${session || "default"}.before.${call}`);
+
 /** PreToolUse (Bash): remember the uncommitted code before the command runs. */
-export function snapshot(session, dir, ignore = []) {
-  writeState(session, { ...readState(session), before: contents(dir, ignore) });
+export function snapshot(session, dir, ignore = [], call = "") {
+  const at = Date.now();
+  const before = { at, root: rootOf(dir), files: contents(dir, ignore) };
+  writeFileSync(snapshotFile(session, call), JSON.stringify(before));
 }
 
 /**
- * PostToolUse (Bash): every path whose content the command changed is this session's.
+ * PostToolUse (Bash): every path whose content the command changed is this session's. Compared in
+ * the checkout the command started in. If it ended in another one, there is no earlier content to
+ * compare there, so only files written since the command started count. No snapshot, no claim.
  * ponytail: another writer touching a file during this same call is counted too; per-pid
  * tracing would close that, and the window is one command long.
  */
-export function ownChanged(session, dir, ignore = []) {
-  const { before = {} } = readState(session);
-  const after = contents(dir, ignore);
-  own(
-    session,
-    rootOf(dir),
-    Object.keys(after).filter((p) => after[p] !== before[p]),
-  );
-  const { before: _, ...rest } = readState(session);
-  writeState(session, rest);
+export function ownChanged(session, dir, ignore = [], call = "") {
+  const saved = snapshotFile(session, call);
+  if (!existsSync(saved)) return;
+  const { at, root, files } = JSON.parse(readFileSync(saved, "utf8"));
+  rmSync(saved, { force: true });
+  const after = contents(root, ignore);
+  own(session, root, Object.keys(after).filter((p) => after[p] !== files[p]));
+  const now = rootOf(dir);
+  if (now === root) return;
+  const written = (p) => existsSync(join(now, p)) && statSync(join(now, p)).mtimeMs >= at;
+  own(session, now, Object.keys(contents(now, ignore)).filter(written));
 }
 
 /**
@@ -278,6 +294,20 @@ function selfTest() {
 
   if (decideStop(session, dir, false))
     bad.push("a clean tree should end the turn");
+  mkdirSync(join(dir, "nested"), { recursive: true });
+  spawnSync("git", ["init", "-q"], { cwd: join(dir, "nested"), env });
+  try {
+    edit("nested/x.txt", "x");
+  } catch {
+    bad.push("an untracked nested repo should not crash the hook");
+  }
+  try {
+    decideStop(session, dir, false);
+    fingerprint(dir);
+  } catch {
+    bad.push("an untracked nested repo should not crash the stop decision");
+  }
+  rmSync(join(dir, "nested"), { recursive: true, force: true });
   writeFileSync(join(dir, "other.ts"), "export const o = 1;\n");
   if (decideStop(session, dir, false))
     bad.push("code another writer changed should not send the turn back");
@@ -343,10 +373,42 @@ function selfTest() {
   if (!decideStop(session, dir, false))
     bad.push("renaming code to a doc removes code and should send the turn back");
 
+  // A second checkout holding someone else's uncommitted code, last written an hour ago.
+  const other = `${dir}-other`;
+  rmSync(other, { recursive: true, force: true });
+  mkdirSync(other, { recursive: true });
+  spawnSync("git", ["init", "-q"], { cwd: other, env });
+  const hourAgo = Date.now() / 1000 - 3600;
+  for (const f of ["old.ts", "same.ts"]) {
+    writeFileSync(join(other, f), "export {};\n");
+    utimesSync(join(other, f), hourAgo, hourAgo);
+  }
+  rmSync(stateFile(session), { force: true });
+  snapshot(session, dir);
+  ownChanged(session, other);
+  if (decideStop(session, other, false))
+    bad.push("moving to another checkout should not claim what was uncommitted there");
+  edit("same.ts", "export const s = 1;\n");
+  if (decideStop(session, other, false))
+    bad.push("a file owned in one checkout should not count in another");
+  snapshot(session, dir);
+  writeFileSync(join(other, "new.ts"), "export const n = 1;\n");
+  ownChanged(session, other);
+  if (!decideStop(session, other, false)?.reason.includes("(new.ts)"))
+    bad.push("code written in the checkout the command moved to should count, alone");
+  rmSync(stateFile(session), { force: true });
+  snapshot(session, other, [], "call-1");
+  snapshot(session, other, [], "call-2");
+  ownChanged(session, other, [], "call-1");
+  ownChanged(session, other, [], "call-2");
+  if (decideStop(session, other, false))
+    bad.push("two overlapping commands that edit nothing should own nothing");
+  rmSync(other, { recursive: true, force: true });
+
   rmSync(stateFile(session), { force: true });
   rmSync(dir, { recursive: true, force: true });
   process.stdout.write(
-    bad.length ? `${bad.join("\n")}\n${bad.length} failing\n` : "ok: 20 cases\n",
+    bad.length ? `${bad.join("\n")}\n${bad.length} failing\n` : "ok: 24 cases\n",
   );
   process.exit(bad.length ? 1 : 0);
 }
@@ -379,7 +441,7 @@ else if (isMain) {
     }
     const command = payload.tool_input?.command;
     if (payload.hook_event_name === "PreToolUse") {
-      if (typeof command === "string") snapshot(payload.session_id, dir, ignore);
+      if (typeof command === "string") snapshot(payload.session_id, dir, ignore, payload.tool_use_id);
       return;
     }
     const file = payload.tool_input?.file_path ?? payload.tool_input?.notebook_path;
@@ -387,7 +449,7 @@ else if (isMain) {
       own(payload.session_id, dir, [file]);
       return;
     }
-    if (typeof command === "string") ownChanged(payload.session_id, dir, ignore);
+    if (typeof command === "string") ownChanged(payload.session_id, dir, ignore, payload.tool_use_id);
     if (typeof command === "string")
       recordPass(
         payload.session_id,
