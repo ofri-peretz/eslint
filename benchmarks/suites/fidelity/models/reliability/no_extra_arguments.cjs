@@ -2,7 +2,8 @@ const { tag } = require('../../lib.cjs');
 const { keyOf } = require('../../reliability.cjs');
 
 const PARAMS = {
-  Zero: { list: '', n: 0, body: '' },
+  EmptyStub: { list: '', n: 0, body: '' },
+  Zero: { list: '', n: 0, body: 'return 0;' },
   Two: { list: 'a, b', n: 2, body: '' },
   RestAfterOne: { list: 'a, ...r', n: 1, body: '' },
   ReadsArguments: { list: 'a', n: 1, body: 'return arguments.length;' },
@@ -25,7 +26,7 @@ const define = (kind, list, body) => {
 
 module.exports = {
   rule: 'no-extra-arguments',
-  domain: 5 * 4 * 3 * 2,
+  domain: 5 * 5 * 3 * 2,
   traces: 6000,
   key: keyOf('kind', 'params', 'args', 'call'),
   code: (s) => {
