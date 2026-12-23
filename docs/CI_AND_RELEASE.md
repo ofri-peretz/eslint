@@ -4,9 +4,10 @@
 
 ## Docs deploy: no Vercel git integration
 
-**Correction, 2026-11-23:** this section predates `auto-deploy.yml`. Every push to `main` now
-dispatches `deploy-docs.yml` for turbo-affected apps; the points below still hold for the
-manual path and for previews.
+**Updated 2026-12-23:** merging to `main` does not deploy. `scheduled-release.yml` runs at 07:00
+and 19:00 Eastern, and on demand (`gh workflow run scheduled-release.yml`). It dispatches
+`deploy-docs.yml` only when the docs app changed since the live commit. The points below still
+hold for the manual path and for previews.
 
 `apps/docs` is a Next.js app deployed to Vercel. **It does not auto-deploy via Vercel's git integration.**
 

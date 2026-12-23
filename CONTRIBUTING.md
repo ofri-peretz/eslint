@@ -234,11 +234,11 @@ npm run release:status             # combined view: pending + last 3 tags / pack
 npm run release:notes <pkg> <ver>  # preview the GH Release body for a version
 ```
 
-### Docs deploys (`apps/docs`) — manual only
+### Docs deploys (`apps/docs`) — twice a day
 
-The Next.js docs site under `apps/docs` is **not** auto-deployed. Vercel's
-git integration is disabled in `vercel.json`. The only path to ship docs is
-the manual workflow:
+Merging does not deploy the Next.js docs site under `apps/docs`. `scheduled-release.yml`
+ships it at 07:00 and 19:00 Eastern when it changed (`gh workflow run scheduled-release.yml`
+to release now). Vercel's git integration is disabled in `vercel.json`. To deploy by hand:
 
 ```bash
 gh workflow run deploy-docs.yml -f environment=preview

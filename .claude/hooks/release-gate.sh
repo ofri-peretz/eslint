@@ -32,7 +32,7 @@ cmd=$(printf '%s' "$payload" | jq -r '.tool_input.command // empty')
 
 reason=""
 
-# A production deployment fired by hand. `auto-deploy.yml` on merge to main is the
+# A production deployment fired by hand. `scheduled-release.yml` (07:00/19:00 ET) is the
 # normal path and never comes through Bash, so this only catches the manual override.
 if printf '%s' "$cmd" | grep -qE 'gh +workflow +run' \
   && printf '%s' "$cmd" | grep -qE 'deploy' \
