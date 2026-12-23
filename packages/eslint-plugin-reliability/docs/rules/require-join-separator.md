@@ -44,6 +44,8 @@ const text = Array.prototype.join.call(arrayLike, ', ');
 
 - A receiver the source proves is not an array, such as an object literal.
 - `join.call` with a spread argument.
+- A comma split that is trimmed and joined back: `s.split(',').map((t) => t.trim()).join()`.
+- A result that only a regex literal with `\b` reads (`/\bfoo\b/.test(words.join())`, also through a `const`): the comma separates the words.
 
 ## Options
 

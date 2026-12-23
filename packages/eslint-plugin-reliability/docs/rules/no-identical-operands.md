@@ -58,6 +58,7 @@ if (Math.random() === Math.random()) {
 - The same test on the number an identifier converts to: `+a !== +a` and `+a === +a`. A member (`+a.b !== +a.b`) is still reported.
 - Either NaN test under a type cast or `!`: `(a as unknown) !== (a as unknown)`.
 - `v - v` on a plain identifier compared with `0` (`v - v !== 0`), the Infinity/NaN test.
+- The last operand of a guard chain whose value is used: `it && it.Math === Math && it` evaluates to `it`. It is still reported as a test (`if`, `!`, a ternary condition).
 - Operands that contain a call, `new`, `++`/`--`, an assignment, `await`, `yield`, or a function, object or array literal: two evaluations can differ.
 
 ## When Not To Use It

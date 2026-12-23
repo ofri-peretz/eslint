@@ -21,6 +21,36 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-shared-fill-reference', noSharedFillReference, {
   valid: [
     {
+      name: 'path filled on the result of a call',
+      code: 'makeContext().fill(new Path2D());',
+    },
+    {
+      // @found real-source scan (adoption-campaign l783)
+      name: 'FP: canvas context fills a path',
+      code: "const path = new Path2D(); const ctx = canvas.getContext('2d'); ctx.fill(path);",
+    },
+    {
+      name: 'asserted canvas context',
+      code: "const ctx = canvas.getContext('2d')!; ctx.fill({});",
+    },
+    {
+      name: 'chained canvas context',
+      code: "canvas.getContext('2d').fill({});",
+    },
+    {
+      name: 'path painted by an untyped context',
+      code: 'function draw(ctx) { const path = new Path2D(); ctx.fill(path); }',
+    },
+    {
+      name: 'path painted by a context field',
+      code: 'this.ctx.fill(new Path2D());',
+    },
+    {
+      // @found real-source scan (adoption-campaign l783)
+      name: 'FP: static fill of a class in this file',
+      code: 'class Arrays { static fill(a, v) {} } const arr = []; Arrays.fill(arr, 0);',
+    },
+    {
       name: 'svg.js paint on a chain from the import',
       code: "import { SVG } from '@svgdotjs/svg.js';\nSVG().rect(10, 10).fill({ color: 'red' });",
     },
@@ -89,6 +119,66 @@ ruleTester.run('no-shared-fill-reference', noSharedFillReference, {
     { name: 'global identifier argument', code: 'new Array(3).fill(shared);' },
   ],
   invalid: [
+    {
+      name: 'object filled after a call that is not getContext',
+      code: "surface.other('2d').fill({});",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'object filled after a plain function call',
+      code: "const a = make('2d'); a.fill({});",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'object filled into a webgl context',
+      code: "surface.getContext('webgl').fill({});",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'object filled after getContext with a variable',
+      code: 'surface.getContext(kind).fill({});',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'object filled after getContext with no argument',
+      code: 'surface.getContext().fill({});',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'paths shared by a new array',
+      code: 'new Array(3).fill(new Path2D());',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'paths shared by Array.from',
+      code: 'Array.from({ length: 3 }).fill(new Path2D());',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'paths shared by an array const',
+      code: 'const slots = Array(3); slots.fill(new Path2D());',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'paths shared by a literal',
+      code: '[1, 2].fill(new Path2D());',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'a local class named Path2D',
+      code: 'class Path2D {} grid.fill(new Path2D());',
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'a webgl context lookalike',
+      code: "const c = registry.getContext('grid'); c.fill({});",
+      errors: [{ messageId: 'sharedReference' }],
+    },
+    {
+      name: 'static-looking call on an undeclared name',
+      code: 'const arr = []; Arrays.fill(arr, 0);',
+      errors: [{ messageId: 'sharedReference' }],
+    },
     {
       name: 'a plain array in a file that imports svg.js',
       code: "import { SVG } from '@svgdotjs/svg.js';\nconst a = new Array(3); a.fill({});",

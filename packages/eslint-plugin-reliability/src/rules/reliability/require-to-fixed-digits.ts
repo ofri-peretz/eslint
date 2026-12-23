@@ -9,7 +9,9 @@
  * `n.toFixed()` with no argument rounds to zero decimal places. That reads like
  * "format the number as it is", so a missing `2` in money or percentage code
  * goes unnoticed. Reported: a `.toFixed()` call with no arguments. The fix
- * writes the default out, `.toFixed(0)`, so the intent is explicit.
+ * writes the default out, `.toFixed(0)`, so the intent is explicit. Skipped: a
+ * value built by `new`, or one the imports prove is a big.js, bignumber.js or
+ * decimal.js number, where no argument means "every decimal place".
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -18,10 +20,21 @@ import {
   formatLLMMessage,
   MessageIcons,
   propertyName,
+  resolveModuleBinding,
+  unwrapTypeSyntax,
+  variableOf,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'missingDigits';
 type RuleOptions = [];
+
+// @vocabulary npm decimal libraries whose `toFixed()` keeps every decimal place
+const DECIMAL_MODULES = new Set([
+  'big.js',
+  'bignumber.js',
+  'decimal.js',
+  'decimal.js-light',
+]);
 
 export const requireToFixedDigits = createRule<RuleOptions, MessageIds>({
   name: 'require-to-fixed-digits',
@@ -51,6 +64,42 @@ export const requireToFixedDigits = createRule<RuleOptions, MessageIds>({
   defaultOptions: [],
 
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    const fromDecimalLibrary = (node: TSESTree.Node): boolean =>
+      DECIMAL_MODULES.has(
+        resolveModuleBinding(node, context.sourceCode.getScope(node))?.module ??
+          '',
+      );
+
+    /** `BigNumber(x)`, a `const` holding one or `new`, or a `: Big` annotation. */
+    function isDecimal(node: TSESTree.Node): boolean {
+      const e = unwrapTypeSyntax(node);
+      if (
+        e.type === AST_NODE_TYPES.CallExpression ||
+        e.type === AST_NODE_TYPES.NewExpression
+      )
+        // `resolveModuleBinding` does not follow `BigNumber(x).toNumber()`.
+        return fromDecimalLibrary(e.callee);
+      if (e.type !== AST_NODE_TYPES.Identifier) return false;
+      const def = variableOf(e, context.sourceCode)?.defs[0];
+      const name = def?.name;
+      const type =
+        name?.type === AST_NODE_TYPES.Identifier
+          ? name.typeAnnotation?.typeAnnotation
+          : undefined;
+      if (type)
+        return (
+          type.type === AST_NODE_TYPES.TSTypeReference &&
+          fromDecimalLibrary(type.typeName)
+        );
+      return (
+        def?.type === 'Variable' &&
+        def.parent.kind === 'const' &&
+        !!def.node.init &&
+        def.node.id.type === AST_NODE_TYPES.Identifier &&
+        isDecimal(def.node.init)
+      );
+    }
+
     return {
       CallExpression(node: TSESTree.CallExpression) {
         const callee = node.callee;
@@ -60,7 +109,8 @@ export const requireToFixedDigits = createRule<RuleOptions, MessageIds>({
           callee.type !== AST_NODE_TYPES.MemberExpression ||
           propertyName(callee) !== 'toFixed' ||
           // `new Big(x).toFixed()` is a decimal library whose default differs.
-          callee.object.type === AST_NODE_TYPES.NewExpression
+          callee.object.type === AST_NODE_TYPES.NewExpression ||
+          isDecimal(callee.object)
         )
           return;
         const closing = context.sourceCode.getLastToken(node)!;

@@ -48,6 +48,8 @@ const buffer = new Uint8Array(8).fill(255);
 - Values whose origin is unknown: `obj.value`, `this.value`, a parameter, a `var`, a reassigned `let`.
 - Optional calls (`arr?.fill({})`, `arr.fill?.({})`) and computed method names held in a variable.
 - Receivers typed or built as something other than an array: `Uint8Array`, `Set`, a canvas context, an object literal, `new X()` held in a `const`, a typed array built in place, `Buffer.alloc()`/`allocUnsafe()`/`from()`, `Uint8Array.from()`/`of()`, or a call to a local function whose return type is not an array.
+- A class declared in the file (`Arrays.fill(arr, 0)` on your own static method) and a `getContext('2d')` result.
+- A `new Path2D()` passed to a receiver that is not built as an array (`ctx.fill(path)`).
 - An array passed to the `fill` of an imported or required value, which is that module's own method: prettier's `builders.fill(parts)`.
 - An object passed to a value built from an `@svgdotjs/svg.js` (or `svg.js`) import, which sets the element's paint: `SVG().rect(10, 10).fill({ color })`, also through `const`s.
 

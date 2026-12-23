@@ -160,7 +160,8 @@ export const noOverwrittenElement = createRule<RuleOptions, MessageIds>({
     const text = (nodes: TSESTree.Node[]) =>
       nodes
         .flatMap((n) => context.sourceCode.getTokens(n))
-        .map((t) => t.value)
+        // A private name's token value drops the `#`: `this.#q` is not `this.q`.
+        .map((t) => (t.type === 'PrivateIdentifier' ? `#${t.value}` : t.value))
         .join('');
 
     function writeOf(statement: TSESTree.Node): Write | null {

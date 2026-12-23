@@ -18,8 +18,9 @@
  * a `typeof x.length === 'number'` or `Number.isX(x.length)` check in the same
  * `&&` chain proves to be a plain number is skipped as well. Not reported: a `this` or `super`
  * receiver (a class may define its own `size`), an optional chain, an object
- * literal binding (its `length` is whatever it says), and a `width`/`height`/
- * `depth` check beside it (`length` is a dimension there).
+ * literal binding (its `length` is whatever it says), a `width`/`height`/
+ * `depth` check beside it (`length` is a dimension there), and a `length: number`
+ * field of a data record type declared in the file (other properties, no methods).
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -321,6 +322,58 @@ function isShapeCheck(
   });
 }
 
+/**
+ * `seg: { start: number; length: number }`, inline or as a type declared in this
+ * file: `length` is a field of a data record, which may hold a sentinel. A type
+ * with `length` alone, methods, an index signature or a base type may describe a
+ * real string or array, so it stays reported.
+ */
+function isRecordLength(
+  object: TSESTree.Node,
+  scope: TSESLint.Scope.Scope,
+): boolean {
+  if (object.type !== AST_NODE_TYPES.Identifier) return false;
+  const name = findVariable(object.name, scope)?.defs[0]?.name;
+  let type: TSESTree.Node | undefined =
+    name?.type === AST_NODE_TYPES.Identifier
+      ? name.typeAnnotation?.typeAnnotation
+      : undefined;
+  if (
+    type?.type === AST_NODE_TYPES.TSTypeReference &&
+    type.typeName.type === AST_NODE_TYPES.Identifier
+  ) {
+    const defs = findVariable(type.typeName.name, scope)?.defs;
+    const declaration = defs?.length === 1 ? defs[0]!.node : undefined;
+    if (declaration?.type === AST_NODE_TYPES.TSTypeAliasDeclaration) {
+      type = declaration.typeAnnotation;
+    } else if (
+      declaration?.type === AST_NODE_TYPES.TSInterfaceDeclaration &&
+      declaration.extends.length === 0
+    ) {
+      type = declaration.body;
+    }
+  }
+  const members =
+    type?.type === AST_NODE_TYPES.TSTypeLiteral
+      ? type.members
+      : type?.type === AST_NODE_TYPES.TSInterfaceBody
+        ? type.body
+        : [];
+  return (
+    members.length > 1 &&
+    members.every((m) => m.type === AST_NODE_TYPES.TSPropertySignature) &&
+    members.some(
+      (m) =>
+        (m as TSESTree.TSPropertySignature).key.type ===
+          AST_NODE_TYPES.Identifier &&
+        ((m as TSESTree.TSPropertySignature).key as TSESTree.Identifier)
+          .name === 'length' &&
+        (m as TSESTree.TSPropertySignature).typeAnnotation?.typeAnnotation
+          .type === AST_NODE_TYPES.TSNumberKeyword,
+    )
+  );
+}
+
 const DOC =
   'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-impossible-length-comparison.md';
 
@@ -377,6 +430,7 @@ export const noImpossibleLengthComparison = createRule<RuleOptions, MessageIds>(
             hasNumberGuard(node, sourceCode.getText(receiver), prop, (n) =>
               sourceCode.getText(n),
             ) ||
+            isRecordLength(receiver, scope) ||
             hasUnknownReceiver(receiver) ||
             isObjectLiteralBinding(receiver, scope) ||
             isShapeCheck(node, sourceCode.getText(receiver), (n) =>
