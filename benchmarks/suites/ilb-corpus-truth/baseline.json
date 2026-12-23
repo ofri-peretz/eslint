@@ -9,7 +9,8 @@
     "2026-11-03: off-SDK ceiling raise, no corpus change (ILB-Corpus-Truth run 41677813913, issue #1358). Two ceilings raised to the counts that run measured against the pinned, undrifted 106-repo corpus (filesScanned 106002, matching this baseline exactly); both are traced to already-merged, already-tested detection fixes, not to a new false positive. Per-rule evidence in CORPUS_CHANGES.md.",
     "2026-11-15: reactpress (fecommunity/reactpress@39ea6e0) removed, upstream repository deleted (the whole fecommunity account returns 404). Its off-SDK contribution under current rules was 2 for express-security/no-missing-security-headers (22 -> 20) and 0 for every other rule; corpusHash re-derived for the 105 remaining pins and filesScanned 106002 - 836 = 105166. See CORPUS_CHANGES.md.",
     "2026-11-25: off-SDK regression triage, no corpus change (ILB-Corpus-Truth run 45474907652, issue #1728). Wrong verdicts fixed at the root: the Express gate no longer takes route shape as evidence in a file that imports Fastify/Koa/Hono (25 CSRF + 1 security-headers findings in activepieces), and require-lean-queries skips a native-driver collection held in a variable (5 findings in the-mirror). Two ceilings raised for the-mirror migrate-mongo scripts that use the native driver through an injected db handle the import probe cannot see: mongodb-security/no-unbounded-find 5 -> 10, mongodb-security/require-projection 7 -> 11. Per-rule evidence in CORPUS_CHANGES.md.",
-    "2026-12-01: nhost (nhost/nhost@b711a09) removed by choice: it tracks ClamAV's EICAR test file (services/storage/clamd/testdata/eicarcom2.zip), which endpoint antivirus flags on every clone. Its own contribution, measured on a sparse checkout of the pin that excludes that path: 3,751 files and 2 off-SDK findings, both jwt-security/no-decode-without-verify (22 -> 20). filesScanned 105,166 -> 101,415; corpusHash re-derived for the 104 remaining pins."
+    "2026-12-01: nhost (nhost/nhost@b711a09) removed by choice: it tracks ClamAV's EICAR test file (services/storage/clamd/testdata/eicarcom2.zip), which endpoint antivirus flags on every clone. Its own contribution, measured on a sparse checkout of the pin that excludes that path: 3,751 files and 2 off-SDK findings, both jwt-security/no-decode-without-verify (22 -> 20). filesScanned 105,166 -> 101,415; corpusHash re-derived for the 104 remaining pins.",
+    "2026-12-22: first ceilings for six rules added since the last recording, no corpus change (ILB-Corpus-Truth run 51108865993, issue #2319). express-security/require-upload-size-limit at 3: all three findings were read in nestia (samchon/nestia@b5565f6) and are correct, multer created with no fileSize cap in NestJS controllers that never import express. The other five are recorded at their measured 0. No existing ceiling changed. Per-file evidence in CORPUS_CHANGES.md."
   ],
   "rules": {
     "express-security/require-helmet": 0,
@@ -40,6 +41,10 @@
     "express-security/require-route-authentication": 0,
     "express-security/no-client-controlled-authorization": 1,
     "express-security/no-idor-resource-access": 1,
+    "express-security/no-x-powered-by-header": 0,
+    "express-security/no-session-cookies-on-static-assets": 0,
+    "express-security/session-regeneration": 0,
+    "express-security/require-upload-size-limit": 3,
     "nestjs-security/require-guards": 0,
     "nestjs-security/no-missing-validation-pipe": 0,
     "nestjs-security/require-throttler": 0,
@@ -50,6 +55,7 @@
     "nestjs-security/no-unguarded-swagger": 0,
     "nestjs-security/no-hybrid-app-config-loss": 0,
     "nestjs-security/no-unsafe-multer-filename": 3,
+    "nestjs-security/require-upload-size-limit": 0,
     "jwt-security/no-algorithm-none": 5,
     "jwt-security/no-algorithm-confusion": 0,
     "jwt-security/require-algorithm-whitelist": 0,
@@ -173,6 +179,7 @@
     "mcp-sdk-security/no-ssrf-in-tool": 0,
     "mcp-sdk-security/no-untrusted-stdio-command": 0,
     "mcp-sdk-security/no-untrusted-tool-metadata-in-prompt": 0,
-    "mcp-sdk-security/require-http-transport-hardening": 0
+    "mcp-sdk-security/require-http-transport-hardening": 0,
+    "mcp-sdk-security/no-unchecked-authorization-url": 0
   }
 }

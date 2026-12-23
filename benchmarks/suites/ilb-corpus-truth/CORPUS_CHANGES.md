@@ -302,3 +302,56 @@ Baseline arithmetic:
 Unlike the two earlier removals, nhost is also dropped from
 `benchmarks/corpus-index.json` (131 → 130 repos). The local `oos/nhost` clone
 it indexed has been deleted, and keeping the entry would invite re-cloning it.
+
+## 2026-12-22 — first ceilings for six new rules (no corpus change)
+
+Not a `repos.json` change: run
+[51108865993](https://github.com/ofri-peretz/eslint/actions/runs/51108865993)
+(`main` at `5be17f059`, scheduled, issue #2319) scanned 101,415 files with all
+104 roots at their pins, which matches this baseline. It failed on one rule,
+`express-security/require-upload-size-limit`: 8 findings, 3 of them off-SDK,
+and no ceiling.
+
+The run does not print files, so the findings were located by linting every
+corpus source file that names `multer`, `express-fileupload`, `busboy` or
+`formidable` (41 of 101,415) at the pinned commits with this rule and the
+`sdk-map.ts` probe. That gives the same 8 and 3. All three are in nestia
+(`samchon/nestia@b5565f6`), and each was read in its source:
+
+| File                                                                                 | Line | Verdict |
+| ------------------------------------------------------------------------------------ | ---: | ------- |
+| `tests/test-migrate/fixture/src/controllers/UploadsController.ts`                    |   18 | correct |
+| `tests/test-sdk/features/clone-native/src/controllers/MultipartController.ts`        |    9 | correct |
+| `tests/test-sdk/features/multipart-form-data/src/controllers/MultipartController.ts` |   12 | correct |
+
+- **Why they are correct**: each file has `import Multer from "multer"` and
+  passes `() => Multer()` to `TypedFormData.Body`. nestia's decorator
+  (`packages/core/src/decorators/TypedFormData.ts`) calls that factory and runs
+  the instance on the incoming request. It adds only a `maxCount` for
+  single-file fields, never a file size. With no options multer keeps files in
+  memory and `limits.fileSize` is unset, so the size of one file is unbounded.
+- **Why they are off-SDK**: these are NestJS controllers. They import
+  `@nestjs/common`, `@nestia/core` and `multer`, but neither `express` nor
+  `express-serve-static-core`, the only two packages the `express-security`
+  probe accepts. The rule takes its evidence from the parser's own import by
+  design.
+- **What they are not**: production code. All three sit in nestia's own test
+  projects. The rule has no test-file exemption, so the path does not change the
+  verdict.
+
+`SDK_PACKAGES['express-security']` is unchanged. Adding the upload packages
+would change `sdkFiles` and `yield` for every Express rule and hide off-SDK
+findings of the others.
+
+Ceilings recorded, all taken from that run:
+
+| Rule                                                   | Ceiling |
+| ------------------------------------------------------ | ------: |
+| `express-security/require-upload-size-limit`           |       3 |
+| `express-security/no-x-powered-by-header`              |       0 |
+| `express-security/no-session-cookies-on-static-assets` |       0 |
+| `express-security/session-regeneration`                |       0 |
+| `nestjs-security/require-upload-size-limit`            |       0 |
+| `mcp-sdk-security/no-unchecked-authorization-url`      |       0 |
+
+No existing ceiling changed.
