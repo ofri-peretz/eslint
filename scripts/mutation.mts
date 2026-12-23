@@ -24,6 +24,7 @@
  *   --update-baseline    bank this run's per-rule scores (never lowers one)
  *   --allow-regression   with --update-baseline: lower a banked score anyway
  *   --grade-only         skip oxmutate; grade benchmark-results/mutation/<plugin>/mutation.json
+ *   --plan               print the full run's CI jobs as a JSON matrix and exit
  *   --force              ignore the incremental cache and re-test every mutant
  *
  * `--update-baseline` always implies `--force`. Incremental mode reuses a
@@ -62,6 +63,7 @@ import {
   bank,
   failing,
   grade,
+  planShards,
   ruleOf,
   scoreReport,
   selectRules,
@@ -69,6 +71,7 @@ import {
   type Baseline,
   type MutationReport,
   type RuleScore,
+  type Shard,
   type Verdict,
 } from './lib/mutation-score.js';
 
@@ -89,6 +92,7 @@ const concurrency = readFlag(argv, '--concurrency');
 const UPDATE = has('--update-baseline');
 const ALLOW_REGRESSION = has('--allow-regression');
 const GRADE_ONLY = has('--grade-only');
+const PLAN = has('--plan');
 const FORCE = has('--force') || UPDATE;
 
 function usage(msg: string): never {
@@ -185,6 +189,7 @@ const ICON: Record<Verdict['kind'], string> = {
   unbaselined: 'UNBASELINED',
 };
 
+const plan: Shard[] = [];
 const md: string[] = ['## Mutation testing (oxmutate)', ''];
 let failed = false;
 let next = baseline;
@@ -207,6 +212,10 @@ for (const plugin of plugins) {
     selected = selectRules(shipped, baseline.plugins[plugin], explicitRules);
   } catch (e) {
     usage(`${plugin}: ${(e as Error).message}`);
+  }
+  if (PLAN) {
+    plan.push(...planShards(plugin, selected, baseline.plugins[plugin]));
+    continue;
   }
   // A plugin with every rule still pending has nothing graded yet: skip it
   // rather than hand oxmutate a glob of exclusions only.
@@ -333,6 +342,10 @@ for (const plugin of plugins) {
   }
 }
 
+if (PLAN) {
+  console.log(JSON.stringify(plan));
+  process.exit(0);
+}
 if (UPDATE) {
   fs.writeFileSync(BASELINE, `${JSON.stringify(next, null, 2)}\n`);
   console.log(`\n  banked → ${path.relative(ROOT, BASELINE)}`);

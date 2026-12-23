@@ -14,7 +14,8 @@ name: Mutation Testing
 #
 # PRs mutate only the rule files the PR changed (`--since` the base branch),
 # so the cost scales with the change, not the plugin. The weekly run mutates
-# every opted-in plugin in full and uploads the HTML report.
+# every opted-in plugin in full, as a matrix planned from the baseline, and
+# uploads the HTML reports.
 #
 # The baseline is a RATCHET: a rule whose score drops fails the run, and so
 # does a rule with no banked score. Raising or (deliberately) lowering a score
@@ -41,8 +42,10 @@ on:
         default: ''
 
 concurrency:
-  group: mutation-${{ github.ref }}
-  cancel-in-progress: true
+  group: mutation-${{ github.event_name }}-${{ github.ref }}
+  # Only a pull request run is ever superseded. Grouped by event so a dispatch
+  # cannot cancel a weekly run, running or queued.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 permissions:
   contents: read
@@ -52,17 +55,11 @@ jobs:
     name: Mutate rule sources
     # Draft PRs are WIP; the promote model in docs/CI_AND_RELEASE.md runs heavy gates when a
     # PR is ready for review.
-    if: github.event_name != 'pull_request' || !github.event.pull_request.draft
+    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
     runs-on: ubuntu-latest
-    # Full pilot run (postgresql-security + jwt-security) measured ~30 min
-    # locally at concurrency 3 (5,197 + 1,617 mutants); a PR touching one rule
-    # is a few minutes. 90 leaves headroom for a 4-core runner and one more
-    # opted-in plugin without letting a wedged run burn hours.
+    # Changed rule files only: usually a few minutes. The largest secure-coding
+    # rules take close to an hour each (1,790 mutants measured at 52 min).
     timeout-minutes: 90
-    permissions:
-      contents: read
-      # Required so the failure step can open / update the tracking issue.
-      issues: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -76,21 +73,9 @@ jobs:
           turbo-cache: 'false'
 
       - name: Mutate changed rule files of opted-in plugins
-        if: github.event_name == 'pull_request'
         env:
           BASE_REF: ${{ github.base_ref }}
         run: npm run mutation -- --all --since "origin/$BASE_REF" --concurrency 4
-
-      - name: Mutate opted-in plugins in full
-        if: github.event_name != 'pull_request'
-        env:
-          PLUGIN: ${{ inputs.plugin }}
-        run: |
-          if [ -n "$PLUGIN" ]; then
-            npm run mutation -- --plugin "$PLUGIN" --concurrency 4
-          else
-            npm run mutation -- --all --concurrency 4
-          fi
 
       - name: Summary
         if: always()
@@ -111,11 +96,110 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-      # A red cron notifies nobody by default. See .github/actions/report-failure.
+  plan:
+    name: Plan the full run
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    outputs:
+      shards: ${{ steps.plan.outputs.shards }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          deps: lean
+          turbo-cache: 'false'
+
+      # The plugins and the size of each shard both come from
+      # .agent/mutation-baseline.json (`planShards`, scripts/lib/mutation-score.ts).
+      - id: plan
+        env:
+          PLUGIN: ${{ inputs.plugin }}
+        run: |
+          if [ -n "$PLUGIN" ]; then
+            shards=$(npm run --silent mutation -- --plugin "$PLUGIN" --plan)
+          else
+            shards=$(npm run --silent mutation -- --all --plan)
+          fi
+          echo "shards=$shards" >> "$GITHUB_OUTPUT"
+
+  full:
+    name: Mutate (${{ matrix.id }})
+    needs: plan
+    if: needs.plan.outputs.shards != '[]'
+    runs-on: ubuntu-latest
+    # A shard holds up to SHARD_MUTANTS (2,000) banked mutants, or one larger
+    # rule. The slowest measured rate, secure-coding at 1.7 s per mutant, makes
+    # that about an hour and its largest rule (2,726) about 80 minutes.
+    timeout-minutes: 180
+    strategy:
+      # One shard's score drop must not cancel the grading of the others.
+      fail-fast: false
+      # The account has 20 concurrent jobs; leave most of them to pull requests.
+      max-parallel: 8
+      matrix:
+        include: ${{ fromJSON(needs.plan.outputs.shards) }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - uses: ./.github/actions/setup
+        with:
+          deps: lean
+          turbo-cache: 'false'
+
+      - name: Mutate the shard in full
+        env:
+          PLUGIN: ${{ matrix.plugin }}
+          RULES: ${{ matrix.rules }}
+        run: npm run mutation -- --plugin "$PLUGIN" ${RULES:+--rules "$RULES"} --concurrency 4
+
+      - name: Summary
+        if: always()
+        run: |
+          if [ -f benchmark-results/mutation/summary.md ]; then
+            cat benchmark-results/mutation/summary.md >> "$GITHUB_STEP_SUMMARY"
+          fi
+
+      - name: Upload HTML report
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
+        with:
+          name: mutation-report-${{ matrix.id }}
+          path: |
+            benchmark-results/mutation/**/index.html
+            benchmark-results/mutation/**/mutation.json
+            benchmark-results/mutation/summary.md
+          if-no-files-found: ignore
+          retention-days: 14
+
+  # A red cron notifies nobody by default. See .github/actions/report-failure.
+  # A shard that hits its timeout ends `cancelled`, for which `failure()` is false.
+  report:
+    name: Report a scheduled failure
+    # `mutate` is skipped on a schedule; listed so every job here has a reporter.
+    needs: [mutate, plan, full]
+    if: >-
+      always() && github.event_name == 'schedule' &&
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      # Required to open / update the tracking issue.
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
       - name: 🚨 Report a scheduled failure
-        if: failure() && github.event_name == 'schedule'
         uses: ./.github/actions/report-failure
         with:
           title: 'Weekly mutation testing is failing'
-          body: 'The weekly mutation run failed: a rule in an opted-in plugin lost mutation score (a fixture stopped noticing a change to the rule), or oxmutate itself broke. The step summary names the rule.'
+          body: 'The weekly mutation run did not pass: a rule in an opted-in plugin lost mutation score (a fixture stopped noticing a change to the rule), oxmutate itself broke, or a shard hit its timeout. The red job names the plugin and its summary names the rule.'
           token: ${{ github.token }}
