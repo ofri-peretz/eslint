@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1902,
+  "releaseCount": 1904,
   "packageCount": 68,
-  "entryCount": 3879,
+  "entryCount": 3881,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.13.9",
+      "date": "2026-12-23T17:43:36Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.13.9`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.13.9",
+      "date": "2026-12-23T17:39:03Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "Six rules stop reporting code that was correct:",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
