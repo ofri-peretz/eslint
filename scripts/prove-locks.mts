@@ -67,6 +67,8 @@ const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const LOCK_DIR = path.join(ROOT, 'scripts', '__tests__');
 const BASELINE = path.join(ROOT, '.agent', 'lock-proof-baseline.json');
+const CONFIG = path.join(LOCK_DIR, 'vitest.config.mts');
+const VITEST = path.join(ROOT, 'node_modules', 'vitest', 'vitest.mjs');
 
 const UPDATE = process.argv.includes('--update');
 const ONLY = readFlag(process.argv, '--file');
@@ -106,14 +108,27 @@ function locks(): Lock[] {
   return out;
 }
 
-/** Run one lock file. True when it PASSES. */
+/**
+ * Run one lock file. True when it PASSES.
+ *
+ * With the config `npm run test:scripts` uses, so a lock that is green there is
+ * red here only because its subject broke. Without it, a lock that imports a
+ * plugin gets its dist, missing or stale here: red before anything broke, so "proven".
+ *
+ * Vitest is started directly, not through npx, and stops at the first red test, since one
+ * is all a proof needs: this runs once per proof, in a job every PR waits for.
+ */
 function lockPasses(rel: string): boolean {
   try {
-    execFileSync('npx', ['vitest', 'run', '--root', '.', rel], {
-      cwd: ROOT,
-      stdio: 'ignore',
-      env: { ...process.env, CI: '1' },
-    });
+    execFileSync(
+      process.execPath,
+      [VITEST, 'run', '--bail', '1', '--config', CONFIG, rel],
+      {
+        cwd: ROOT,
+        stdio: 'ignore',
+        env: { ...process.env, CI: '1' },
+      },
+    );
     return true;
   } catch {
     return false;
