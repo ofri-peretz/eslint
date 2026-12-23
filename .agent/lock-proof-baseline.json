@@ -39,7 +39,6 @@
     "scripts/__tests__/release-liveness-race-lock.test.ts",
     "scripts/__tests__/release-tag-push-lock.test.ts",
     "scripts/__tests__/release-workflow-lock.test.ts",
-    "scripts/__tests__/review-scope-lock.test.ts",
     "scripts/__tests__/rule-docs-url-lock.test.ts",
     "scripts/__tests__/run-evals-credentials.lock.test.ts",
     "scripts/__tests__/security-policy-filename-lock.test.ts",

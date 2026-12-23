@@ -5,6 +5,11 @@
  */
 
 /**
+ * @provenBy {"file":".github/workflows/claude-code-review.yml","find":"  review:\n","replace":"  review:\n    needs: scope\n"}
+ * @provenBy {"file":".github/workflows/claude-code-review.yml","find":"      - *decide_scope\n","replace":""}
+ */
+
+/**
  * The scope gate on `claude-code-review.yml`, executed rather than read.
  *
  * `review` is the critical path of PR CI: measured 2026-09-03 across the last
@@ -25,6 +30,7 @@ import { describe, it, expect } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { parse } from 'yaml';
 
 const ROOT = resolve(__dirname, '..', '..');
 const WORKFLOW = readFileSync(
@@ -107,6 +113,39 @@ describe('the gate fails open', () => {
 
   it('does not let a gh failure abort into a skip', () => {
     expect(scope).toContain('|| files=""');
+  });
+});
+
+describe('review does not queue for a runner twice', () => {
+  type Job = {
+    needs?: unknown;
+    if?: string;
+    steps: { id?: string; name?: string; if?: string }[];
+  };
+  const { scope, review } = (parse(WORKFLOW) as { jobs: Record<string, Job> })
+    .jobs;
+
+  it('waits for no other job', () => {
+    // `needs: scope` cost a second runner wait, median 53 s over 22 runs.
+    expect(review.needs).toBeUndefined();
+  });
+
+  it('decides the scope itself, by the same step', () => {
+    expect(review.steps[0]).toEqual(scope.steps[0]);
+    expect(review.steps[0].id).toBe('decide');
+  });
+
+  it('runs nothing else on a documentation-only diff', () => {
+    const [, token, ...rest] = review.steps;
+    expect(token.id).toBe('token');
+    expect(token.if).toBe("steps.decide.outputs.run == 'true'");
+    expect(rest.length).toBeGreaterThan(0);
+    for (const step of rest)
+      expect(step.if, step.name).toBe("steps.token.outputs.present == 'true'");
+  });
+
+  it('skips a merge queue entry, which has no pull request to read', () => {
+    expect(review.if).toContain("github.event_name == 'pull_request'");
   });
 });
 
