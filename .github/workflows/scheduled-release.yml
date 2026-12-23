@@ -33,9 +33,11 @@ name: Scheduled Release
 
 on:
   schedule:
-    - cron: '0 7 * * *'
+    # Minute 2, not 0: moved away from `comparison-refresh` (07:00) and
+    # `weekly-benchmark` (Monday 11:00 UTC, which is 07:00 Eastern in summer).
+    - cron: '2 7 * * *'
       timezone: America/New_York
-    - cron: '0 19 * * *'
+    - cron: '2 19 * * *'
       timezone: America/New_York
   workflow_dispatch:
     inputs:

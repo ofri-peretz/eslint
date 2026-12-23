@@ -12,7 +12,7 @@ const workflow = readFileSync(
 );
 
 describe('scheduled-release.yml', () => {
-  it('runs at 07:00 and 19:00 Eastern and by hand, never on push', () => {
+  it('runs just after 07:00 and 19:00 Eastern and by hand, never on push', () => {
     const triggers = workflow.slice(
       workflow.indexOf('\non:'),
       workflow.indexOf('\nconcurrency:'),
@@ -24,8 +24,8 @@ describe('scheduled-release.yml', () => {
         (m) => [m[1], m[2]],
       ),
     ).toEqual([
-      ['0 7 * * *', 'America/New_York'],
-      ['0 19 * * *', 'America/New_York'],
+      ['2 7 * * *', 'America/New_York'],
+      ['2 19 * * *', 'America/New_York'],
     ]);
   });
 
