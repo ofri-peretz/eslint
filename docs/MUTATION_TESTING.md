@@ -122,9 +122,19 @@ that every rule an opted-in plugin ships has a banked score.
 - **Pull requests** (non-draft) that touch `packages/eslint-plugin-*/src/rules/**`
   mutate only the changed rule files of opted-in plugins
   (`--all --since origin/<base>`), so cost scales with the change.
-- **Weekly** (Sat 02:47 UTC) and on dispatch: every opted-in plugin in full.
-- Both upload the HTML report as the `mutation-report` artifact and write the
-  per-rule table to the job summary. A scheduled failure files a tracking issue.
+- **Weekly** (Sat 02:47 UTC) and on dispatch: every opted-in plugin in full, as
+  a matrix. The `plan` job runs `npm run mutation -- --all --plan`, which reads
+  the plugins from the baseline and splits a plugin with more than
+  `SHARD_MUTANTS` (2,000) banked mutants into several `--rules` jobs. At most 8
+  run at once. A plugin joins the run, and is split when it grows, with no edit
+  to the workflow. Dispatch with a `plugin` input plans that plugin alone.
+- Each job writes its per-rule table to the job summary and uploads its HTML
+  report: `mutation-report` on a pull request, `mutation-report-<shard>` in a
+  full run.
+- A scheduled job that fails **or hits its timeout** opens or updates the issue
+  "Weekly mutation testing is failing". A separate `report` job does it, because
+  a timed-out job ends `cancelled` and its own `failure()` steps never run.
+  `scripts/__tests__/mutation-full-run.lock.test.ts` locks this shape.
 
 ## Opting a plugin in
 

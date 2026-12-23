@@ -266,3 +266,48 @@ export function shippedRules(pluginDir: string): string[] {
     .filter((r): r is string => r !== undefined)
     .toSorted();
 }
+
+/**
+ * Banked mutants per CI job of the full run. A mutant costs 0.2 to 2 seconds
+ * on a 4-core runner depending on the plugin's suite, so this is about an hour
+ * at worst.
+ */
+export const SHARD_MUTANTS = 2000;
+
+/** One matrix job of the full run. `rules` is a `--rules` value; '' = no flag. */
+export interface Shard {
+  id: string;
+  plugin: string;
+  rules: string;
+}
+
+/**
+ * Split a plugin's selected rules into CI jobs, first-fit from the largest,
+ * by the mutant counts the baseline already holds. A rule is never split, so
+ * one rule over the budget gets a job to itself.
+ */
+export function planShards(
+  plugin: string,
+  rules: readonly string[],
+  entry: PluginBaseline | undefined,
+): Shard[] {
+  const sizeOf = (rule: string) => {
+    const s = entry?.rules[rule];
+    return s ? s.killed + s.survived + s.noCoverage + s.timeout : 0;
+  };
+  const bins: { size: number; rules: string[] }[] = [];
+  for (const rule of rules.toSorted((a, b) => sizeOf(b) - sizeOf(a))) {
+    const size = sizeOf(rule);
+    const bin = bins.find((bin) => bin.size + size <= SHARD_MUTANTS);
+    if (bin) {
+      bin.size += size;
+      bin.rules.push(rule);
+    } else bins.push({ size, rules: [rule] });
+  }
+  if (bins.length === 1) return [{ id: plugin, plugin, rules: '' }];
+  return bins.map((bin, i) => ({
+    id: `${plugin}-${i + 1}`,
+    plugin,
+    rules: bin.rules.join(','),
+  }));
+}
