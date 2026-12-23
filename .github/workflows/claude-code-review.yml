@@ -64,10 +64,11 @@ jobs:
     name: Review scope
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    outputs:
-      run: ${{ steps.decide.outputs.run }}
     steps:
-      - id: decide
+      # `review` runs this same step itself (the alias below) instead of waiting for this job.
+      # This job stays because "Review scope" is a required check.
+      - &decide_scope
+        id: decide
         env:
           GH_TOKEN: ${{ github.token }}
           PR: ${{ github.event.pull_request.number }}
@@ -77,8 +78,8 @@ jobs:
 
           # No PR number means `merge_group`: the review already ran on the PR,
           # and re-reviewing the queue's synthetic merge commit would buy
-          # nothing. The job below skips, and a skipped required check
-          # satisfies the queue.
+          # nothing. `review` skips on its own `if:`, and a skipped required
+          # check satisfies the queue.
           if [ -z "${PR:-}" ]; then
             echo "merge_group — review already ran on the PR"
             echo "run=false" >> "$GITHUB_OUTPUT"
@@ -108,8 +109,9 @@ jobs:
           fi
           printf '%s\n' "$files" | head -20
 
+  # No `needs: scope`: that made every review queue for a runner twice, the second time for a
+  # median of 53 s (22 runs, 2026-12-22 and 23).
   review:
-    needs: scope
     # Skip draft PRs -- review once a PR is opened or marked ready for review.
     #
     # Also skip PRs opened by a bot. `claude-code-action` refuses non-human
@@ -124,15 +126,22 @@ jobs:
     # the PR that introduced them. There is nothing there for a reviewer to find,
     # and paying for the review would be spending the monthly credit to read a
     # diff of version numbers.
+    #
+    # The event is named because `merge_group` has no pull_request, and in an expression
+    # `null == false` is true.
     if: >-
-      needs.scope.outputs.run == 'true'
+      github.event_name == 'pull_request'
       && github.event.pull_request.draft == false
       && github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - *decide_scope
+
+      # Every later step needs `present`, so a documentation-only diff ends the job here, green.
       - name: Check for Claude token
         id: token
+        if: steps.decide.outputs.run == 'true'
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
         run: |
