@@ -20,6 +20,33 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-identical-operands', noIdenticalOperands, {
   valid: [
     {
+      // @found reasoned from the private-name case found in no-overwritten-element
+      name: 'FP: private and public names compared',
+      code: 'class C { m() { return this.#q === this.q; } }',
+    },
+    {
+      // @found reasoned from the private-name case found in no-overwritten-element
+      name: 'FP: private and public names chained',
+      code: 'class C { m() { return this.#q && this.q; } }',
+    },
+    {
+      // @found real-source scan (adoption-campaign l784)
+      name: 'FP: core-js global guard returns its first operand',
+      code: 'var check = function (it) { return it && it.Math === Math && it; };',
+    },
+    {
+      name: 'guard chain assigned',
+      code: 'const u = user && user.active && user;',
+    },
+    {
+      name: 'guard chain over a nested property',
+      code: 'const u = o.user && o.user.profile.ok && o.user;',
+    },
+    {
+      name: 'guard chain inside a fallback',
+      code: 'const u = (user && user.ok && user) || guest;',
+    },
+    {
       name: 'the NaN test through a cast',
       code: '(a as unknown) !== (a as unknown);',
     },
@@ -96,6 +123,51 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
     { name: 'object literals are distinct', code: `if ({} === {}) {}` },
   ],
   invalid: [
+    {
+      name: 'the same private field compared',
+      code: 'class C { m() { return this.#q === this.#q; } }',
+      errors: [{ messageId: 'identicalOperands' }],
+    },
+    {
+      name: 'guard chain used as an if test',
+      code: 'if (it && it.Math === Math && it) {}',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'guard chain used as a ternary test',
+      code: 'const x = it && it.ok && it ? 1 : 2;',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'guard chain negated',
+      code: 'const x = !(it && it.ok && it);',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'guard chain in a while test through a fallback',
+      code: 'while ((it && it.ok && it) || more) {}',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'middle operand reads something else',
+      code: 'const x = a && b.ok && a;',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'two operands only',
+      code: 'const x = a && a;',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'or chain is not a guard',
+      code: 'const x = a || a.ok || a;',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'repeat in the middle of a guard chain',
+      code: 'const x = a && a && a.ok;',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
     {
       name: 'a sum compared with itself',
       code: 'if (a + b !== a + b) {}',

@@ -48,6 +48,7 @@ The number may be a literal (`-1`), a `Number`/`Math` constant (`-Number.EPSILON
 
 ## What is not reported
 
+- A `length: number` field of a record type written inline or declared in the same file (`{ start: number; length: number }`). A type with `length` alone, a method, an index signature or a base type is still reported.
 - `this.size` and `super.size`: a class may define its own `size`.
 - Optional chains (`a?.length < 0`, `(a?.items).length < 0`), where the value may be `undefined`.
 - An object literal binding (`const o = { length: -1 }; o.length < 0`): its `length` is whatever it says.

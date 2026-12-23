@@ -24,6 +24,20 @@ ruleTester.run(
   {
     valid: [
       {
+        // @found real-source scan (adoption-campaign l782)
+        name: 'FP: length field of an inline record type',
+        code: 'function f(seg: { start: number; length: number }) { return seg.length === -1; }',
+      },
+      {
+        // @found real-source scan (adoption-campaign l782)
+        name: 'FP: length field of an interface',
+        code: 'interface Seg { start: number; length: number } function f(seg: Seg) { if (seg.length < 0) {} }',
+      },
+      {
+        name: 'length field of a type alias',
+        code: 'type Seg = { start: number; length: number }; declare const s: Seg; if (s.length < 0) {}',
+      },
+      {
         name: 'size on a binding with no init',
         code: 'let m; if (m.size < 0) {}',
       },
@@ -157,6 +171,71 @@ ruleTester.run(
       { name: 'loose not equal positive', code: 'if (a.length != 1) {}' },
     ],
     invalid: [
+      {
+        name: 'record without a length field',
+        code: 'function f(s: { a: number; b: number }) { if (s.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'record whose length is a string',
+        code: 'function f(s: { a: number; length: string }) { if (s.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'interface declared twice',
+        code: 'interface S { a: number; length: number } interface S { f(): void } function g(s: S) { if (s.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'parameter of a type that is not declared here',
+        code: 'function f(s: Missing) { if (s.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'array-like with length alone',
+        code: 'function f(a: { length: number }) { if (a.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'type with an index signature',
+        code: 'function f(a: { length: number; [n: number]: string }) { if (a.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'type with a method',
+        code: 'interface Q { length: number; push(x: number): void } function f(q: Q) { if (q.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'interface with a base type',
+        code: 'interface Q extends Array<number> { length: number; tag: string } function f(q: Q) { if (q.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'merged interface declarations',
+        code: 'interface Q { length: number; a: 1 } interface Q { b: 1 } function f(q: Q) { if (q.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'length that is not typed number',
+        code: 'function f(q: { length: Count; tag: string }) { if (q.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'imported record type',
+        code: "import type { Seg } from './seg'; function f(s: Seg) { if (s.length < 0) {} }",
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'array annotation',
+        code: 'function f(a: string[]) { if (a.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'record length that is not a plain identifier',
+        code: 'function f(a: { s: string; length: number }) { if (a.s.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
       {
         name: 'negated typeof guard proves nothing',
         code: "function f(x) { return typeof x.length !== 'number' && x.length >= 0; }",

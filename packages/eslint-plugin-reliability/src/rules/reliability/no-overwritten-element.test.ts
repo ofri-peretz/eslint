@@ -20,6 +20,25 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-overwritten-element', noOverwrittenElement, {
   valid: [
     {
+      // @found real-source scan (adoption-campaign l781)
+      name: 'FP: private and public names are two fields',
+      code: 'class C { m() { this.#q.a = 1; this.q.a = 2; } }',
+    },
+    {
+      // @found real-source scan (adoption-campaign l781)
+      name: 'FP: private and public names under an index',
+      code: 'class C { m() { this.#q[0] = 1; this.q[0] = 2; } }',
+    },
+    {
+      // @found reasoned from the private-name case above
+      name: 'FP: set on a private and a public map',
+      code: 'class C { m(k, v) { this.#q.set(k, v); this.q.set(k, v); } }',
+    },
+    {
+      name: 'private and public property of another object',
+      code: 'class C { m(o) { o.#q = 1; o.q = 2; } }',
+    },
+    {
       name: 'reset to an empty value, then refilled from a getter',
       code: 'scope.commandPage = []; scope.commandPage = getCommands(page);',
     },
@@ -97,6 +116,16 @@ ruleTester.run('no-overwritten-element', noOverwrittenElement, {
     },
   ],
   invalid: [
+    {
+      name: 'the same private field written twice',
+      code: 'class C { m() { this.#q.a = 1; this.#q.a = 2; } }',
+      errors: [{ messageId: 'overwritten' }],
+    },
+    {
+      name: 'set on the same private map twice',
+      code: 'class C { m(k, v) { this.#q.set(k, v); this.#q.set(k, v); } }',
+      errors: [{ messageId: 'overwritten' }],
+    },
     {
       name: 'the raw value is replaced by its decoded form',
       code: 'item.referrer = a; item.referrer = decode(a);',

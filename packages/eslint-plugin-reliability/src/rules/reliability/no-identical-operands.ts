@@ -33,6 +33,8 @@
  * - `v - v` on a plain identifier when it is compared with `0` (`v - v !== 0`):
  *   the Infinity/NaN test, `v - v` is `NaN` for both. Any other `v - v`,
  *   and a member operand (`a.b - a.b`), is still reported;
+ * - the last operand of `x && x.ok && x`, where every operand between reads a
+ *   property of `x` and the value is used: the chain evaluates to `x`;
  * - operands containing a call, `new`, `++`/`--`, an assignment, `await` or
  *   `yield`: two evaluations can differ (`Math.random() === Math.random()`).
  */
@@ -138,6 +140,31 @@ function isNonFiniteTest(node: TSESTree.BinaryExpression): boolean {
   return other.type === AST_NODE_TYPES.Literal && other.value === 0;
 }
 
+/** `n` reads a property of the operand spelled `name`: `it.Math === Math` reads `it`. */
+function readsFrom(
+  n: TSESTree.Node,
+  name: string,
+  key: (n: TSESTree.Node) => string,
+): boolean {
+  if (n.type === AST_NODE_TYPES.MemberExpression) {
+    return key(n.object) === name || readsFrom(n.object, name, key);
+  }
+  return (
+    n.type === AST_NODE_TYPES.BinaryExpression &&
+    (readsFrom(n.left, name, key) || readsFrom(n.right, name, key))
+  );
+}
+
+/** Whether only the truthiness of `node` is read: an `if` test, `!x` and the like. */
+function isTest(node: TSESTree.Node): boolean {
+  const parent = node.parent!;
+  if (parent.type === AST_NODE_TYPES.LogicalExpression) return isTest(parent);
+  if (parent.type === AST_NODE_TYPES.UnaryExpression) {
+    return parent.operator === '!';
+  }
+  return 'test' in parent && parent.test === node;
+}
+
 export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
   name: 'no-identical-operands',
   meta: {
@@ -178,7 +205,8 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
     const key = (node: TSESTree.Node) =>
       context.sourceCode
         .getTokens(node)
-        .map((t) => t.value)
+        // A private name's token value drops the `#`: `this.#q` is not `this.q`.
+        .map((t) => (t.type === 'PrivateIdentifier' ? `#${t.value}` : t.value))
         .join(' ');
 
     function flatten(
@@ -223,6 +251,16 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
         }
         const operands: TSESTree.Expression[] = [];
         flatten(node, node.operator, operands);
+        // `it && it.Math === Math && it` evaluates to `it`, not to a boolean: the
+        // last operand is the result of a guard, when the value is read.
+        const first = key(operands[0]!);
+        const guarded =
+          node.operator === '&&' &&
+          operands.length > 2 &&
+          operands.slice(1, -1).every((o) => readsFrom(o, first, key)) &&
+          !isTest(node)
+            ? operands[operands.length - 1]
+            : undefined;
         const seen = new Set<string>();
         for (const operand of operands) {
           if (!isPure(operand)) {
@@ -231,7 +269,7 @@ export const noIdenticalOperands = createRule<RuleOptions, MessageIds>({
             continue;
           }
           const text = key(operand);
-          if (seen.has(text)) {
+          if (seen.has(text) && !(operand === guarded && text === first)) {
             context.report({
               node: operand,
               messageId: 'duplicateOperand',

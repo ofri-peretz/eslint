@@ -11,7 +11,8 @@
  * array or class literal, a `new` expression other than `new RegExp`, or a
  * `const` holding one of those. Receivers typed or built as something other
  * than an array (`Uint8Array`, `Buffer.alloc()`, `new Set()`, a canvas context,
- * an object literal) are skipped, and so is an array passed to the `fill` of an
+ * a class declared in the file, an object literal) are skipped, a `Path2D` passed
+ * to a receiver not built as an array, and so is an array passed to the `fill` of an
  * imported value: `builders.fill(parts)` is the module's own method. An object
  * passed to a value built from an svg.js import is that element's paint setter.
  */
@@ -195,17 +196,64 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
       );
     }
 
+    /** What `node` holds: itself, or the initializer of the `const` it names. */
+    function valueOf(node: TSESTree.Node): TSESTree.Node {
+      const e = unwrapTypeSyntax(node);
+      if (e.type !== AST_NODE_TYPES.Identifier) return e;
+      const init = constDeclarator(e)?.init;
+      return init ? unwrapTypeSyntax(init) : e;
+    }
+
+    const isPath2D = (node: TSESTree.Node) => {
+      const e = valueOf(node);
+      return (
+        e.type === AST_NODE_TYPES.NewExpression &&
+        e.callee.type === AST_NODE_TYPES.Identifier &&
+        e.callee.name === 'Path2D' &&
+        isGlobalReference(e.callee, context.sourceCode)
+      );
+    };
+
+    /** `[]`, `Array(n)`, `new Array(n)`, `Array.from(x)`: an array on sight. */
+    function buildsArray(node: TSESTree.Node): boolean {
+      const e = valueOf(node);
+      if (e.type === AST_NODE_TYPES.ArrayExpression) return true;
+      if (
+        e.type !== AST_NODE_TYPES.CallExpression &&
+        e.type !== AST_NODE_TYPES.NewExpression
+      )
+        return false;
+      const callee =
+        e.callee.type === AST_NODE_TYPES.MemberExpression
+          ? e.callee.object
+          : e.callee;
+      return (
+        callee.type === AST_NODE_TYPES.Identifier && callee.name === 'Array'
+      );
+    }
+
+    /** `canvas.getContext('2d')`: a canvas context, whose `fill` paints. */
+    const isCanvasContext = (call: TSESTree.CallExpression) =>
+      call.callee.type === AST_NODE_TYPES.MemberExpression &&
+      propertyName(call.callee) === 'getContext' &&
+      call.arguments[0]?.type === AST_NODE_TYPES.Literal &&
+      call.arguments[0].value === '2d';
+
     /** Receivers known to be something other than an array. */
     function notArray(receiver: TSESTree.Node): boolean {
       const r = unwrapTypeSyntax(receiver);
       if (r.type === AST_NODE_TYPES.Identifier) {
-        const name = variableOf(r, context.sourceCode)?.defs[0]?.name;
+        const def = variableOf(r, context.sourceCode)?.defs[0];
+        // `Arrays.fill(arr, 0)` on a class declared here is its static method.
+        if (def?.type === 'ClassName') return true;
+        const name = def?.name;
         const t =
           name?.type === AST_NODE_TYPES.Identifier
             ? name.typeAnnotation?.typeAnnotation
             : undefined;
         if (t) return !isArrayType(t);
-        const init = constDeclarator(r)?.init;
+        const declared = constDeclarator(r)?.init;
+        const init = declared && unwrapTypeSyntax(declared);
         if (init?.type === AST_NODE_TYPES.CallExpression) return notArray(init);
         if (init?.type === AST_NODE_TYPES.ObjectExpression) return true;
         return (
@@ -218,7 +266,10 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
       }
       if (r.type === AST_NODE_TYPES.NewExpression)
         return isGlobalTypedArray(r.callee);
-      if (r.type === AST_NODE_TYPES.CallExpression && buildsBytes(r))
+      if (
+        r.type === AST_NODE_TYPES.CallExpression &&
+        (buildsBytes(r) || isCanvasContext(r))
+      )
         return true;
       if (
         r.type === AST_NODE_TYPES.CallExpression &&
@@ -281,6 +332,8 @@ export const noSharedFillReference = createRule<RuleOptions, MessageIds>({
           return;
         // `draw.rect(10, 10).fill({ color })` paints an element.
         if (kind === 'object' && fromSvgJs(callee.object)) return;
+        // `ctx.fill(path)` paints a canvas path, unless the receiver is an array.
+        if (isPath2D(arg) && !buildsArray(callee.object)) return;
         context.report({
           node: arg,
           messageId: 'sharedReference',

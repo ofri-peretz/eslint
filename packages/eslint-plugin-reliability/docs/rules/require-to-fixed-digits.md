@@ -42,6 +42,7 @@ const cents = price.toFixed(2);
 ## What is not reported
 
 - `new Big(x).toFixed()`: a decimal library's `toFixed` may have another default.
+- A big.js, bignumber.js or decimal.js value the imports prove: `BigNumber(x).toFixed()`, a `const` holding one, or a parameter typed `Big`. There, no argument means every decimal place.
 - An optional call `n.toFixed?.()`.
 
 ## Options
@@ -50,7 +51,7 @@ This rule has no options.
 
 ## Known False Negatives
 
-- None known.
+- A receiver merely named like a decimal (`amount.toFixed()` with no `new`, import or type to show what it is) is still reported, and so is a method chain (`big.plus(1).toFixed()`).
 
 ## When Not To Use It
 
