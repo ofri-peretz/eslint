@@ -44,13 +44,12 @@ non-success check (stricter than branch protection, deliberately), refuses `BEHI
 and uses `--admin` only for a fully green branch held up by a review. Its error names the fix.
 `scripts/__tests__/merge-procedure.test.ts` runs it against a fake `gh`.
 
-**Branch protection requires exactly three contexts.** `scripts/setup-branch-protection.sh`
+**Branch protection requires exactly two contexts.** `scripts/setup-branch-protection.sh`
 declares them and `scripts/__tests__/claude-md-contract.test.ts` holds this list to it:
 
 ```text
 oxlint (fast pass)     — the cheap loop, every push
 Quality (Full) Gate    — the heavy gate, and the one that actually blocks
-review                 — the automated reviewer (claude-code-review.yml)
 ```
 
 `Quality (Full) Gate` runs on `ready_for_review`, `labeled` and `synchronize`: a draft without the

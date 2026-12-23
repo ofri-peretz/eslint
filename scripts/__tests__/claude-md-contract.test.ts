@@ -102,8 +102,8 @@ describe('CLAUDE.md describes checks that exist', () => {
   });
 
   it('lists exactly the checks setup-branch-protection.sh declares', () => {
-    // The skill said "exactly two contexts" for months after `review` became the
-    // third. The script is the declaration that is re-checked against GitHub, so
+    // The skill once said "exactly two contexts" for months after a third was
+    // added. The script is the declaration that is re-checked against GitHub, so
     // the prose is held to it rather than to anyone's memory.
     const script = readFileSync(
       join(ROOT, 'scripts', 'setup-branch-protection.sh'),

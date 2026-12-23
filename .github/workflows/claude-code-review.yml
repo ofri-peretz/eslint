@@ -16,9 +16,9 @@ name: Claude Code Review
 on:
   pull_request:
     types: [opened, synchronize, reopened, ready_for_review]
-  # `review` is a REQUIRED check. A merge queue waits for every required check
-  # to report on the `merge_group` event, so without this trigger the job never
-  # runs, the context never arrives, and every queued merge blocks forever with
+  # `review` was a REQUIRED check until 2026-12-23. The trigger stays so it can be
+  # required again: a merge queue waits for every required check to report on
+  # the `merge_group` event, so without this trigger the job never runs, the context never arrives, and every queued merge blocks forever with
   # no error message. The job's own `if:` reads `github.event.pull_request`,
   # which does not exist on `merge_group`, so it skips — and a skipped required
   # check satisfies the queue. That is the intended behaviour, not an accident:
@@ -78,8 +78,8 @@ jobs:
 
           # No PR number means `merge_group`: the review already ran on the PR,
           # and re-reviewing the queue's synthetic merge commit would buy
-          # nothing. `review` skips on its own `if:`, and a skipped required
-          # check satisfies the queue.
+          # nothing. `review` skips on its own `if:`, and a skipped check
+          # satisfies the queue even if `review` is required again.
           if [ -z "${PR:-}" ]; then
             echo "merge_group — review already ran on the PR"
             echo "run=false" >> "$GITHUB_OUTPUT"
