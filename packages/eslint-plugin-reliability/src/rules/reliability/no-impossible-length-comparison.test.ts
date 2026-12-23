@@ -172,6 +172,16 @@ ruleTester.run(
     ],
     invalid: [
       {
+        name: 'length of arguments',
+        code: 'function f() { if (arguments.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
+        name: 'record whose length has no type',
+        code: 'function f(s: { a: number; length }) { if (s.length < 0) {} }',
+        errors: [{ messageId: 'impossible' }],
+      },
+      {
         name: 'record without a length field',
         code: 'function f(s: { a: number; b: number }) { if (s.length < 0) {} }',
         errors: [{ messageId: 'impossible' }],

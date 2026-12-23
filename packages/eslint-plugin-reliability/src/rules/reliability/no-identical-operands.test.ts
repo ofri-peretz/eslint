@@ -35,6 +35,14 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
       code: 'var check = function (it) { return it && it.Math === Math && it; };',
     },
     {
+      name: 'guard chain in a ternary branch',
+      code: 'const x = c ? it && it.ok && it : null;',
+    },
+    {
+      name: 'guard chain under typeof',
+      code: 'const x = typeof (it && it.ok && it);',
+    },
+    {
       name: 'guard chain assigned',
       code: 'const u = user && user.active && user;',
     },
@@ -146,6 +154,21 @@ ruleTester.run('no-identical-operands', noIdenticalOperands, {
     {
       name: 'guard chain in a while test through a fallback',
       code: 'while ((it && it.ok && it) || more) {}',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'one of two middle operands reads something else',
+      code: 'const x = a && a.ok && b && a;',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'middle comparison reads neither side from the first operand',
+      code: 'const x = a && b.ok === c && a;',
+      errors: [{ messageId: 'duplicateOperand' }],
+    },
+    {
+      name: 'last operand repeats a middle one',
+      code: 'const x = a && a.b && a.c && a.b;',
       errors: [{ messageId: 'duplicateOperand' }],
     },
     {
