@@ -35,7 +35,7 @@ const LEFTHOOK = resolve(__dirname, '..', '..', 'lefthook.yml');
  * Block scalars have to be expanded, not skipped. `run: |` puts nothing on the
  * `run:` line itself; the command lives in the indented block beneath it. An
  * earlier version of this parser captured the literal `"|"` for those, so
- * `tests-affected` — which is a block scalar containing `turbo run test` —
+ * a command written as a block scalar containing `turbo run test`
  * was invisible to every assertion below. A lock that cannot see half the
  * commands it guards is the vacuous-lock failure this file exists to prevent.
  */
@@ -123,6 +123,13 @@ describe('lefthook: no two turbo processes share one cache', () => {
     expect(prePush).toMatch(/turbo\s+run\s+[^\n]*\btest\b/);
   });
 
+  // Commits stay fast because the branch's suites run once, at push. Drop them from the push and
+  // nothing local runs them; add them back to the commit and every commit waits for all of them.
+  it('tests the affected packages at push, not again on every commit', () => {
+    expect(turboInvocations(hooks['pre-commit'] ?? [])).toEqual([]);
+    expect(hooks['pre-push']!.join('\n')).toMatch(/--filter=\.\.\.\[origin\/main\][^\n]*turbo run test \$FILTER/);
+  });
+
   /**
    * The same race one layer down.
    *
@@ -187,7 +194,7 @@ describe('the lock itself', () => {
 
   // Regression: `run: |` puts nothing on the `run:` line. Capturing the literal
   // `"|"` made every command written as a block scalar invisible to the
-  // assertions above — including `tests-affected`, which invokes turbo.
+  // assertions above, turbo ones included.
   it('expands block scalars instead of capturing the pipe', () => {
     const hooks = parseHookCommands(
       [
