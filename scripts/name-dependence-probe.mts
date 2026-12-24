@@ -166,7 +166,11 @@ function reports(rule: unknown, name: string, code: string): number | null {
  *   string literals     `require('crypto')` — the value is the module's.
  *   globals             `req`, `process`, `crypto` when never declared here,
  *                       because renaming a free identifier changes what the
- *                       code MEANS rather than what it is called.
+ *                       code MEANS rather than what it is called. A name an
+ *                       ambient `declare` introduces is such a global.
+ *
+ * A renamed binding keeps the case of its first letter: `<Card />` renders a
+ * component and `<card />` a DOM tag, so lowercasing it changes the program.
  *
  * What is left is exactly the set a consumer is free to rename in their own
  * codebase without changing behaviour — which is the population the litmus is
@@ -187,11 +191,24 @@ function renameBindings(code: string): string | null {
   }
 
   const declared = new Set<string>();
+  const ambient = new Set<string>();
   const edits: { range: [number, number]; text: string }[] = [];
   const fresh = new Map<string, string>();
 
   // Pass 1: which names does this snippet DECLARE?
   const collect = (node: TSESTree.Node): void => {
+    // `declare const require: …` describes a global; it does not bind one.
+    if ('declare' in node && node.declare === true) {
+      if (node.type === 'VariableDeclaration') {
+        for (const d of node.declarations)
+          if (d.id.type === 'Identifier') ambient.add(d.id.name);
+        return;
+      }
+      if ('id' in node && node.id?.type === 'Identifier') {
+        ambient.add(node.id.name);
+        return;
+      }
+    }
     if (node.type === 'VariableDeclarator' && node.id.type === 'Identifier') {
       declared.add(node.id.name);
     }
@@ -223,16 +240,34 @@ function renameBindings(code: string): string | null {
     }
   };
   collect(ast);
+  for (const name of ambient) declared.delete(name);
+  // `function f(this: T)`: a TypeScript receiver annotation, not a parameter.
+  declared.delete('this');
   if (declared.size === 0) return null;
 
   // Pass 2: rewrite every reference to a declared name, skipping the positions
   // where a name belongs to somebody else.
+  // Where a `{ padding }` starts: key and value over one range. The key is an
+  // API's, so the rename writes it out: `{ padding: foo1 }`.
+  const shorthand = new Set<number>();
   const walk = (
     node: TSESTree.Node,
     parentKey: string,
     parent: TSESTree.Node | null,
   ): void => {
-    if (node.type === 'Identifier' && declared.has(node.name)) {
+    if (node.type === 'Property' && node.shorthand)
+      shorthand.add(node.range[0]);
+    // `<Card />` refers to the binding `Card`; `<card />` is a DOM tag.
+    const isJsxReference =
+      node.type === 'JSXIdentifier' &&
+      ((parent?.type === 'JSXMemberExpression' && parentKey === 'object') ||
+        ((parent?.type === 'JSXOpeningElement' ||
+          parent?.type === 'JSXClosingElement') &&
+          /^[A-Z]/.test(node.name)));
+    if (
+      (node.type === 'Identifier' || isJsxReference) &&
+      declared.has(node.name)
+    ) {
       const isMemberProperty =
         parent?.type === 'MemberExpression' &&
         parentKey === 'property' &&
@@ -255,7 +290,10 @@ function renameBindings(code: string): string | null {
       const isExportedName =
         parent?.type === 'ExportSpecifier' && parentKey === 'exported';
       if (!isMemberProperty && !isObjectKey && !isImported && !isExportedName) {
-        if (!fresh.has(node.name)) fresh.set(node.name, `foo${fresh.size + 1}`);
+        if (!fresh.has(node.name)) {
+          const stem = /^[A-Z]/.test(node.name) ? 'Foo' : 'foo';
+          fresh.set(node.name, `${stem}${fresh.size + 1}`);
+        }
         /*
          * An Identifier's RANGE covers its type annotation and its optional
          * marker: `d: 'asc' | 'desc'` and `stream: EventSource` are one node
@@ -273,7 +311,7 @@ function renameBindings(code: string): string | null {
          */
         edits.push({
           range: [node.range[0], node.range[0] + node.name.length],
-          text: fresh.get(node.name) as string,
+          text: `${shorthand.has(node.range[0]) ? `${node.name}: ` : ''}${fresh.get(node.name) as string}`,
         });
       }
     }

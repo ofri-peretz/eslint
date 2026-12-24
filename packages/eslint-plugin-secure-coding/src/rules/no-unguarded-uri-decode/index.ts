@@ -22,7 +22,8 @@
  *   in the same function surrounds it. Sources, by structure:
  *   - `req` / `request` / `ctx` and its `.url`, `.originalUrl`, `.path`,
  *     `.baseUrl`, `.params`, `.query`, `.headers`, `.cookies` (and
- *     `ctx.request.*`); exact names, not substrings.
+ *     `ctx.request.*`); exact names, not substrings, and `requestNames`
+ *     replaces them.
  *   - the global `location` (also `window.location`, `document.location`),
  *     `document.URL`, `document.cookie`, `document.referrer`.
  *   - a variable in scope whose initializer (or destructuring source) is one
@@ -54,7 +55,15 @@ import {
 
 type MessageIds = 'unguardedDecode' | 'malformedLiteral';
 
-type RuleOptions = [];
+export interface Options {
+  /**
+   * Names of the inbound request object, matched exactly. REPLACES the default
+   * `['req', 'request', 'ctx']`.
+   */
+  requestNames?: string[];
+}
+
+type RuleOptions = [Options?];
 
 /**
  * @protocol-constant The two ECMAScript globals that throw URIError on a malformed escape; a fixed language surface
@@ -66,11 +75,11 @@ const DECODERS: ReadonlySet<string> = new Set([
 
 /**
  * The conventional names of an inbound request object in Node HTTP handlers
- * (Express, Fastify, Koa's `ctx`). Exact membership, never a substring.
- *
- * @protocol-constant Request parameter names fixed by the frameworks' documented handler signatures
+ * (Express, Fastify, Koa's `ctx`). Exact membership, never a substring. The
+ * frameworks pass it by position, so its name is the project's: `requestNames`
+ * replaces this list.
  */
-const REQUEST_ROOTS: ReadonlySet<string> = new Set(['req', 'request', 'ctx']);
+const DEFAULT_REQUEST_NAMES = ['req', 'request', 'ctx'];
 
 /**
  * Request properties that carry raw, client-sent text.
@@ -211,10 +220,26 @@ export const noUnguardedUriDecode = createRule<RuleOptions, MessageIds>({
         documentationLink: 'https://cwe.mitre.org/data/definitions/248.html',
       }),
     },
-    schema: [],
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          requestNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_REQUEST_NAMES,
+            description:
+              'Names of the inbound request object, matched exactly. Replaces the default.',
+          },
+        },
+        additionalProperties: false,
+      },
+    ],
   },
-  defaultOptions: [],
+  defaultOptions: [{}],
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let requestRoots: ReadonlySet<string>;
+
     /** The variable an identifier resolves to, or null for an undeclared global. */
     function resolve(
       node: TSESTree.Identifier,
@@ -262,9 +287,14 @@ export const noUnguardedUriDecode = createRule<RuleOptions, MessageIds>({
       if (root.name === 'document' && isGlobal(root)) {
         return first !== null && DOCUMENT_INPUTS.has(first);
       }
-      if (!REQUEST_ROOTS.has(root.name) || isGlobal(root)) return false;
-      // Koa: `ctx.request.url`, `ctx.req.url`
-      if (root.name === 'ctx' && (first === 'request' || first === 'req')) {
+      if (!requestRoots.has(root.name) || isGlobal(root)) return false;
+      // Koa: `ctx.request.url`, `ctx.req.url`, whatever the context is called.
+      // A request itself has neither property.
+      if (
+        root.name !== 'req' &&
+        root.name !== 'request' &&
+        (first === 'request' || first === 'req')
+      ) {
         return REQUEST_INPUTS.has(second ?? '');
       }
       return REQUEST_INPUTS.has(first ?? '');
@@ -296,7 +326,7 @@ export const noUnguardedUriDecode = createRule<RuleOptions, MessageIds>({
           if (
             REQUEST_GETTERS.has(method) &&
             receiver.type === AST_NODE_TYPES.Identifier &&
-            REQUEST_ROOTS.has(receiver.name) &&
+            requestRoots.has(receiver.name) &&
             !isGlobal(receiver)
           ) {
             return true;
@@ -373,6 +403,11 @@ export const noUnguardedUriDecode = createRule<RuleOptions, MessageIds>({
     }
 
     return {
+      before() {
+        requestRoots = new Set(
+          context.options[0]?.requestNames ?? DEFAULT_REQUEST_NAMES,
+        );
+      },
       CallExpression(node: TSESTree.CallExpression) {
         const callee = node.callee;
         if (

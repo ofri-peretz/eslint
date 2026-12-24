@@ -34,8 +34,17 @@ const PRINCIPAL_RECEIVER = /^(req|request|res|response|ctx|locals)$/i;
 /** Request containers a client fully controls. */
 const CLIENT_CONTAINERS = new Set(['body', 'query', 'params']);
 
-/** Receivers that are an Express request. */
-const REQUEST_RECEIVER = /^(req|request)$/i;
+/**
+ * What a handler calls its request. Express passes it by position and the
+ * parameter's name is the project's, so the rules let a config replace these.
+ */
+export const DEFAULT_REQUEST_NAMES: string[] = ['req', 'request'];
+
+/** Is `name` one of `names`, ignoring case? */
+export function isNamed(name: string, names: readonly string[]): boolean {
+  const lower = name.toLowerCase();
+  return names.some((candidate) => candidate.toLowerCase() === lower);
+}
 
 /**
  * Walk an AST subtree, visiting every node. `parent` links are skipped so the
@@ -64,8 +73,17 @@ export function walk(
   }
 }
 
-/** Does this subtree read an authenticated principal off the request? */
-export function readsPrincipal(node: TSESTree.Node): boolean {
+/**
+ * Does this subtree read an authenticated principal off the request?
+ * `requestNames` are the project's own names for the request, on top of the
+ * usual receivers.
+ */
+export function readsPrincipal(
+  node: TSESTree.Node,
+  requestNames: readonly string[] = [],
+): boolean {
+  const isReceiver = (name: string): boolean =>
+    PRINCIPAL_RECEIVER.test(name) || isNamed(name, requestNames);
   let found = false;
   walk(node, (child) => {
     if (found) return;
@@ -76,11 +94,11 @@ export function readsPrincipal(node: TSESTree.Node): boolean {
 
     const { object } = child;
     if (object.type === AST_NODE_TYPES.Identifier) {
-      found = PRINCIPAL_RECEIVER.test(object.name);
+      found = isReceiver(object.name);
       return;
     }
     if (object.type === AST_NODE_TYPES.MemberExpression) {
-      found = PRINCIPAL_RECEIVER.test(propertyName(object) as string);
+      found = isReceiver(propertyName(object) as string);
     }
   });
   return found;
@@ -90,7 +108,10 @@ export function readsPrincipal(node: TSESTree.Node): boolean {
  * Is this expression a read off `req.params` / `req.query` / `req.body`
  * (`req.params.id`, `request.query.userId`, `ctx.req.body.id`)?
  */
-export function isClientRequestMember(node: TSESTree.Node): boolean {
+export function isClientRequestMember(
+  node: TSESTree.Node,
+  requestNames: readonly string[] = DEFAULT_REQUEST_NAMES,
+): boolean {
   if (node.type !== AST_NODE_TYPES.MemberExpression) return false;
 
   const { object } = node;
@@ -101,13 +122,10 @@ export function isClientRequestMember(node: TSESTree.Node): boolean {
 
   const root = object.object;
   if (root.type === AST_NODE_TYPES.Identifier) {
-    return REQUEST_RECEIVER.test(root.name);
+    return isNamed(root.name, requestNames);
   }
-  if (
-    root.type === AST_NODE_TYPES.MemberExpression &&
-    root.property.type === AST_NODE_TYPES.Identifier
-  ) {
-    return REQUEST_RECEIVER.test(root.property.name);
+  if (root.type === AST_NODE_TYPES.MemberExpression) {
+    return isNamed(propertyName(root) ?? '', requestNames);
   }
   return false;
 }

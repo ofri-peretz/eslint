@@ -44,7 +44,13 @@ import {
   formatLLMMessage,
   MessageIcons,
 } from '@interlace/eslint-devkit';
-import { isClientRequestMember, readsPrincipal, walk } from '../../utils';
+import {
+  DEFAULT_REQUEST_NAMES,
+  isClientRequestMember,
+  isNamed,
+  readsPrincipal,
+  walk,
+} from '../../utils';
 import { fileUsesExpress } from '../../utils/express-evidence';
 
 type MessageIds = 'unscopedResourceLookup';
@@ -52,6 +58,12 @@ type MessageIds = 'unscopedResourceLookup';
 export interface Options {
   /** Lookup methods considered a single-resource fetch by key. */
   lookupMethods?: string[];
+
+  /**
+   * Names of the request parameter, ignoring case. REPLACES the default
+   * `['req', 'request']`.
+   */
+  requestNames?: string[];
 }
 
 type RuleOptions = [Options?];
@@ -72,11 +84,10 @@ const DEFAULT_LOOKUP_METHODS = [
   'replaceOne',
 ];
 
-/** Parameter names that make a function an Express handler. */
-const REQUEST_PARAM = /^(req|request)$/i;
-
+/** A function with a request parameter is an Express handler. */
 function isHandlerFunction(
   node: TSESTree.Node,
+  requestNames: readonly string[],
 ): node is
   | TSESTree.FunctionDeclaration
   | TSESTree.FunctionExpression
@@ -91,19 +102,22 @@ function isHandlerFunction(
   return node.params.some(
     (param) =>
       param.type === AST_NODE_TYPES.Identifier &&
-      REQUEST_PARAM.test(param.name),
+      isNamed(param.name, requestNames),
   );
 }
 
 /** Does this argument carry a request-supplied key? */
-function isRequestKeyArgument(arg: TSESTree.Node): boolean {
-  if (isClientRequestMember(arg)) return true;
+function isRequestKeyArgument(
+  arg: TSESTree.Node,
+  requestNames: readonly string[],
+): boolean {
+  if (isClientRequestMember(arg, requestNames)) return true;
   // { _id: req.params.id } / { where: { id: req.params.id } }
   if (arg.type === AST_NODE_TYPES.ObjectExpression) {
     let found = false;
     walk(arg, (child) => {
       if (found) return;
-      if (isClientRequestMember(child)) found = true;
+      if (isClientRequestMember(child, requestNames)) found = true;
     });
     return found;
   }
@@ -145,6 +159,13 @@ export const noIdorResourceAccess = createRule<RuleOptions, MessageIds>({
             items: { type: 'string' },
             description: 'Lookup methods treated as a fetch-by-key',
           },
+          requestNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: [...DEFAULT_REQUEST_NAMES],
+            description:
+              'Names of the request parameter, ignoring case. Replaces the default.',
+          },
         },
         additionalProperties: false,
       },
@@ -156,12 +177,13 @@ export const noIdorResourceAccess = createRule<RuleOptions, MessageIds>({
     currentOptions,
   ) {
     let lookups: Set<string>;
+    let requestNames: string[];
 
     /** Nearest enclosing handler function, if any. */
     function enclosingHandler(node: TSESTree.Node): TSESTree.Node | null {
       let current: TSESTree.Node | undefined = node.parent;
       while (current) {
-        if (isHandlerFunction(current)) return current;
+        if (isHandlerFunction(current, requestNames)) return current;
         current = current.parent;
       }
       return null;
@@ -177,6 +199,8 @@ export const noIdorResourceAccess = createRule<RuleOptions, MessageIds>({
         if (!fileUsesExpress(context.sourceCode.ast)) return false;
 
         const { lookupMethods } = options as Options;
+        requestNames =
+          (options as Options).requestNames ?? DEFAULT_REQUEST_NAMES;
         lookups = new Set(lookupMethods ?? DEFAULT_LOOKUP_METHODS);
         return true;
       },
@@ -188,12 +212,14 @@ export const noIdorResourceAccess = createRule<RuleOptions, MessageIds>({
         const method = callee.property.name;
         if (!lookups.has(method)) return;
 
-        const keyArg = node.arguments.find((arg) => isRequestKeyArgument(arg));
+        const keyArg = node.arguments.find((arg) =>
+          isRequestKeyArgument(arg, requestNames),
+        );
         if (!keyArg) return;
 
         const handler = enclosingHandler(node);
         if (!handler) return;
-        if (readsPrincipal(handler)) return;
+        if (readsPrincipal(handler, requestNames)) return;
 
         context.report({
           node,

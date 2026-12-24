@@ -17,10 +17,10 @@
  *
  * ## Detection method: structural-api
  *
- * This rule passes the litmus test: it fires on the AST shape of
- * `res.redirect(req.query.*)` — not on variable names. Rename `res` to `r`
- * and `req` to `q` in the source; the rule still fires because it checks the
- * member-access chain `<ident>.redirect(<ident>.<userSourceProp>.*)`.
+ * It fires on the AST shape of `res.redirect(req.query.*)`. Rename `res` to `r`
+ * and `req` to `q` in the source, and list them in `responseNames` and
+ * `requestNames`: the rule checks the member-access chain
+ * `<ident>.redirect(<ident>.<userSourceProp>.*)` for the listed identifiers.
  *
  * The rule only fires when the redirect argument is DIRECTLY a request
  * property access — it does NOT attempt data-flow or taint analysis.
@@ -33,6 +33,7 @@
  */
 
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
+import { isNamed } from '../../utils';
 import { fileUsesExpress } from '../../utils/express-evidence';
 import {
   AST_NODE_TYPES,
@@ -46,13 +47,26 @@ import {
 type MessageIds = 'openRedirect';
 
 export interface Options {
-  /** Additional response object names beyond the default set. Default: [] */
+  /**
+   * Names of the response object, ignoring case. REPLACES the default
+   * `['res', 'response', 'reply']`.
+   */
+  responseNames?: string[];
+  /**
+   * Names of the request object, ignoring case. REPLACES the default
+   * `['req', 'request', 'ctx']`.
+   */
+  requestNames?: string[];
+  /** Additional response object names beyond `responseNames`. Default: [] */
   responseObjects?: string[];
-  /** Additional request object names beyond the default set. Default: [] */
+  /** Additional request object names beyond `requestNames`. Default: [] */
   requestObjects?: string[];
 }
 
 type RuleOptions = [Options?];
+
+const DEFAULT_RESPONSE_NAMES = ['res', 'response', 'reply'];
+const DEFAULT_REQUEST_NAMES = ['req', 'request', 'ctx'];
 
 /** Property names on the request object that carry user-controlled values. */
 const USER_SOURCE_PROPS = new Set([
@@ -102,6 +116,20 @@ export const noUserControlledRedirect = createRule<RuleOptions, MessageIds>({
       {
         type: 'object',
         properties: {
+          responseNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_RESPONSE_NAMES,
+            description:
+              'Names of the response object, ignoring case. Replaces the default.',
+          },
+          requestNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_REQUEST_NAMES,
+            description:
+              'Names of the request object, ignoring case. Replaces the default.',
+          },
           responseObjects: {
             type: 'array',
             items: { type: 'string' },
@@ -123,6 +151,8 @@ export const noUserControlledRedirect = createRule<RuleOptions, MessageIds>({
     context: TSESLint.RuleContext<MessageIds, RuleOptions>,
     currentOptions,
   ) {
+    let responseNames: string[];
+    let requestNames: string[];
     let extraResNames: Set<string>;
     let extraReqNames: Set<string>;
 
@@ -140,13 +170,7 @@ export const noUserControlledRedirect = createRule<RuleOptions, MessageIds>({
       const obj = callee.object;
       if (obj.type !== AST_NODE_TYPES.Identifier) return false;
 
-      const name = obj.name.toLowerCase();
-      return (
-        name === 'res' ||
-        name === 'response' ||
-        name === 'reply' ||
-        extraResNames.has(obj.name)
-      );
+      return isNamed(obj.name, responseNames) || extraResNames.has(obj.name);
     }
 
     /**
@@ -370,13 +394,7 @@ export const noUserControlledRedirect = createRule<RuleOptions, MessageIds>({
     }
 
     function isRequestIdent(name: string): boolean {
-      const lower = name.toLowerCase();
-      return (
-        lower === 'req' ||
-        lower === 'request' ||
-        lower === 'ctx' ||
-        extraReqNames.has(name)
-      );
+      return isNamed(name, requestNames) || extraReqNames.has(name);
     }
 
     return {
@@ -389,6 +407,10 @@ export const noUserControlledRedirect = createRule<RuleOptions, MessageIds>({
         if (!fileUsesExpress(context.sourceCode.ast)) return false;
 
         const { responseObjects, requestObjects } = options as Options;
+        responseNames =
+          (options as Options).responseNames ?? DEFAULT_RESPONSE_NAMES;
+        requestNames =
+          (options as Options).requestNames ?? DEFAULT_REQUEST_NAMES;
         extraResNames = new Set(responseObjects ?? []);
         extraReqNames = new Set(requestObjects ?? []);
         return true;
