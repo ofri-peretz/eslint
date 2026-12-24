@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-24",
   "totalPlugins": 33,
-  "totalRules": 677,
-  "oxlintCompatible": 677,
+  "totalRules": 680,
+  "oxlintCompatible": 680,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -40,7 +40,7 @@
       "short": "browser-security",
       "shim": "tools/oxlint-plugins/interlace-browser-security.cjs",
       "subpath": "eslint-plugin-browser-security/oxlint",
-      "ruleCount": 51,
+      "ruleCount": 54,
       "rules": [
         {
           "name": "detect-mixed-content",
@@ -50,6 +50,12 @@
         },
         {
           "name": "no-allow-arbitrary-loads",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-angular-bypass-sanitization",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -259,6 +265,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-unsafe-dompurify-config",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-unsafe-eval-csp",
           "portability": "compatible",
           "blockers": [],
@@ -332,6 +344,12 @@
         },
         {
           "name": "require-postmessage-origin-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-subresource-integrity",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

@@ -684,3 +684,6 @@ conventions	call-argument-line	unaware
 conventions	comment-regex	unaware	
 conventions	declarations-in-global-scope	unaware	
 conventions	elseif-without-else	unaware	
+browser-security	no-angular-bypass-sanitization	unaware	
+browser-security	no-unsafe-dompurify-config	unaware	
+browser-security	require-subresource-integrity	unaware	
