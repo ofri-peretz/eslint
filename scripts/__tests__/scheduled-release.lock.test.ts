@@ -1,6 +1,8 @@
 /**
  * Merging must not deploy: each Vercel upload bills build minutes, and deploying
  * on every push cost more than the sites changed. The docs ship at 07:00/19:00 Eastern.
+ *
+ * @provenBy {"file":".github/workflows/scheduled-release.yml","find":"cron: '2 19 * * *'","replace":"cron: '2 20 * * *'"}
  */
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
