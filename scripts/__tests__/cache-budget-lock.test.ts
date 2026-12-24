@@ -26,7 +26,7 @@ const SETUP = readFileSync(
   join(ROOT, '.github/actions/setup/action.yml'),
   'utf8',
 );
-const TURBO_WORKFLOWS = ['quality.yml', 'quality-full.yml', 'a11y.yml'];
+const TURBO_WORKFLOWS = ['quality.yml', 'quality-full.yml'];
 
 describe('every composite action is parseable YAML', () => {
   // `lint-workflows.ts` covers `.github/workflows/`, not `.github/actions/`,

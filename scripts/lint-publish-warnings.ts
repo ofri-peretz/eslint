@@ -27,11 +27,13 @@
  * Wired as `npm run lint:publish` and gated in CI.
  */
 
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import url from 'node:url';
+import os from 'node:os';
 import process from 'node:process';
+import { promisify } from 'node:util';
 
 const __dirname = path.dirname(url.fileURLToPath(import.meta.url));
 const REPO_ROOT = path.resolve(__dirname, '..');
@@ -76,20 +78,41 @@ function isPublishable(pkgDir: string): boolean {
   return pkg.private !== true;
 }
 
-function dryRun(pkgDir: string): string {
+const execFileAsync = promisify(execFile);
+
+async function dryRun(pkgDir: string): Promise<string> {
   try {
-    return execFileSync('npm', ['publish', '--dry-run'], {
+    const { stdout, stderr } = await execFileAsync('npm', ['publish', '--dry-run'], {
       cwd: pkgDir,
       encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
     });
+    // npm writes warnings to stderr, on a successful exit too.
+    return `${stdout}\n${stderr}`;
   } catch (error) {
     const err = error as { stdout?: string; stderr?: string };
     return `${err.stdout ?? ''}\n${err.stderr ?? ''}`;
   }
 }
 
-function main(): void {
+/** `fn` over `items`, at most `limit` at once; results keep the input order. */
+export async function mapConcurrent<T, R>(
+  items: readonly T[],
+  limit: number,
+  fn: (item: T) => Promise<R>,
+): Promise<R[]> {
+  const results: R[] = Array.from({ length: items.length });
+  let next = 0;
+  const worker = async (): Promise<void> => {
+    while (next < items.length) {
+      const i = next++;
+      results[i] = await fn(items[i]);
+    }
+  };
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return results;
+}
+
+async function main(): Promise<void> {
   const quiet = process.argv.includes('--quiet');
   const dirs = fs
     .readdirSync(PACKAGES_DIR)
@@ -97,16 +120,13 @@ function main(): void {
     .filter((dir) => fs.statSync(dir).isDirectory())
     .filter(isPublishable);
 
-  const findings: PackageWarnings[] = [];
-
-  for (const dir of dirs) {
-    // npm writes warnings to stderr; execFileSync merges what we asked for.
-    const output = dryRun(dir);
-    const warnings = filterWarnings(output);
-    if (warnings.length > 0) {
-      findings.push({ pkg: path.basename(dir), warnings });
-    }
-  }
+  // Each dry-run is its own npm process packing its own directory, and they
+  // were 80s end to end one after another.
+  const results = await mapConcurrent(dirs, os.availableParallelism(), async (dir) => ({
+    pkg: path.basename(dir),
+    warnings: filterWarnings(await dryRun(dir)),
+  }));
+  const findings: PackageWarnings[] = results.filter((r) => r.warnings.length > 0);
 
   if (findings.length === 0) {
     if (!quiet) {
@@ -128,5 +148,5 @@ function main(): void {
 }
 
 if (import.meta.url === url.pathToFileURL(process.argv[1] ?? '').href) {
-  main();
+  await main();
 }

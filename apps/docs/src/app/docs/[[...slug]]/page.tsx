@@ -1,4 +1,5 @@
 import { getPageImage, source } from '@/lib/source';
+import { prerenderDocsPages } from '@/lib/prerender';
 import { TocNav } from '@/components/docs/toc-nav';
 import { TOCProvider, TOCPopover } from 'fumadocs-ui/layouts/docs/page/slots/toc';
 import { canonicalDocsUrl } from '@/lib/site-config';
@@ -108,7 +109,7 @@ export default async function Page(props: PageProps<'/docs/[[...slug]]'>) {
 }
 
 export async function generateStaticParams() {
-  return source.generateParams();
+  return prerenderDocsPages() ? source.generateParams() : [];
 }
 
 export async function generateMetadata(props: PageProps<'/docs/[[...slug]]'>) {

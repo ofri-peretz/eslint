@@ -633,6 +633,9 @@ jobs:
           CI_TEST_SHARD_BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
           CI_BUILD_SHARD: ${{ matrix.shard }}
           CI_BUILD_SHARD_TOTAL: '4'
+          # Next.js prerenders with one worker fewer than the runner has cores.
+          # The fourth takes the docs static generation from 82s to 63s.
+          DOCS_BUILD_CPUS: '4'
         run: node scripts/ci-build.mts
       # Runs here because the artifacts already exist — no extra runner, no
       # second build, ~5s. Reads the emitted JS for module-scope requires of

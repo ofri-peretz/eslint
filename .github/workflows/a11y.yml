@@ -40,22 +40,8 @@ concurrency:
   group: a11y-${{ github.ref }}
   cancel-in-progress: true
 
-env:
-  # Turborepo Remote Cache (Vercel). Free on every plan, and off the 10 GB
-  # Actions cache allowance that node_modules and Next.js compete for.
-  # Absent -> empty -> the setup action falls back to the Actions-backed cache,
-  # which is also what a fork PR gets, since forks receive no secrets.
-  TURBO_TOKEN: ${{ secrets.TURBO_TOKEN }}
-  TURBO_TEAM: ${{ vars.TURBO_TEAM }}
-
 permissions:
   contents: read
-  # For the Turborepo Remote Cache OIDC exchange in ./.github/actions/setup.
-  # The minted token grants Remote Cache access on the Vercel team and nothing
-  # else. Deliberately NOT added to release.yml or supply-chain-attestation.yml
-  # — `infra-metrics-lock` asserts those never enable the remote cache at all,
-  # because a cache write is a path into what we publish.
-  id-token: write
 
 jobs:
   gate:
@@ -94,40 +80,30 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           playwright-cache: "true"
-          # The docs production build below was 78s of a 202s run — the single
-          # largest step here — rebuilt from scratch every time. Task-hash
-          # addressing lets a run that did not change docs replay it instead.
-          # Not a publishing workflow, so the supply-chain rule holds.
-          turbo-cache: "false"
-          turbo-remote-cache: "true"
           next-cache: "true"
+          # No Turbo cache. This workflow runs only when apps/docs, packages/ui
+          # or this file change, so the docs build was a miss on the runs that
+          # matter, and saving its 1.3 GB of output cost time for no replay.
+          turbo-cache: "false"
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
         working-directory: apps/docs
 
       # Playwright's webServer runs `npm run start` in CI (next start), which
-      # requires `.next/` from a production build. Build the docs app once
-      # before invoking the spec so playwright doesn't crash with
-      # "Could not find a production build in the '.next' directory".
+      # needs a production build.
       #
-      # Go through turbo rather than two raw `npm run build --workspace=` calls
-      # so the output lands in the shared Turbo cache and can replay the
-      # `docs#build` that quality-full already produced for the same SHA
-      # instead of rebuilding the site a second time. (Lighthouse used to be a
-      # third producer here; it is weekly-cron-only now, so it never warms the
-      # cache for a PR.)
-      #
-      # `--only` is load-bearing. Without it, `--filter=docs` expands via
-      # `dependsOn: ["^build"]` to all 21 workspaces docs depends on, and a
-      # cold cache measured 189s vs the ~120s the two npm calls took (a11y job
-      # 3.0m -> 4.6m on this PR's first run). `--only` restricts execution to
-      # exactly the two builds the old commands ran, so the cold path matches
-      # the previous behaviour and the warm path replays from cache.
-      - name: Build docs (production, via Turbo)
-        run: npx turbo run build --filter=docs --filter=@interlace/ui --only
+      # The scan opens four routes, so the ~2400 per-page docs routes are not
+      # prerendered here: `next start` renders them on first request, to the
+      # same HTML (apps/docs/src/lib/prerender.ts). The full prerender of the
+      # same commit is still checked by quality-full.yml's Build shard.
+      - name: Build docs (production, per-page routes on demand)
+        run: |
+          npm run build --workspace=@interlace/ui
+          npm run build --workspace=docs
         env:
           NEXT_TELEMETRY_DISABLED: "1"
+          DOCS_PRERENDER: on-demand
 
       - name: Run strict a11y scan (Playwright + axe)
         run: npm run test:a11y

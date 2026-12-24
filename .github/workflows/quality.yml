@@ -87,9 +87,13 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      # The builds below were cold on every run (12 of 12 missed, 98-142s).
+      # Turbo keys each on its inputs, so a plugin this PR did not touch now
+      # replays what main or an earlier run stored.
       - uses: ./.github/actions/setup
         with:
           turbo-cache: 'false'
+          turbo-remote-cache: 'true'
       # The config imports the workspace plugins by name; build them (and, via
       # `...`, eslint-devkit they depend on) so they load from dist/.
       - run: >-

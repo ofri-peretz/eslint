@@ -55,7 +55,9 @@ for (const scheme of SCHEMES) {
 
     for (const route of ROUTES) {
       test(`${route.name} → no violations`, async ({ page }) => {
-        await page.goto(route.path);
+        const response = await page.goto(route.path);
+        // An error page can be perfectly accessible: scan the route, not its 404.
+        expect(response?.status(), route.path).toBe(200);
         if (route.ready) {
           await page.waitForSelector(route.ready, { timeout: 30000 });
         }
