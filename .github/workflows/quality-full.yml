@@ -523,44 +523,6 @@ jobs:
       - name: Pre-commit gate locks
         run: npm run --silent test:precommit-locks
 
-      # Runs LAST, and that placement is the whole mechanism: post steps (the
-      # cache save among them) execute after every main step, so whatever this
-      # deletes is what the lean archive contains. Path exclusions cannot do
-      # this — actions/cache tars a matched directory whole and the negations
-      # never apply, measured three times at ~451 MB before it was believed.
-      #
-      # `always()` so a failing shard still banks a correctly-trimmed archive;
-      # the tests have already run by this point, so nothing here can mask a
-      # failure. The size is printed rather than assumed, because "the lean
-      # archive is smaller" was wrong three times while nothing went red.
-      - name: Trim the web tree before the cache saves it
-        if: always()
-        run: |
-          set -euo pipefail
-          present=0
-          before=$(du -sk node_modules | cut -f1)
-          while read -r pkg; do
-            case "$pkg" in ''|'#'*) continue ;; esac
-            [ -e "node_modules/${pkg:?}" ] && present=$((present + 1))
-            rm -rf "node_modules/${pkg:?}"
-          done < .github/lean-node-modules.txt
-          after=$(du -sk node_modules | cut -f1)
-
-          # Presence, not size, decides whether this run had anything to do.
-          # On a cache HIT the restored tree is already trimmed, so before ==
-          # after is the correct outcome and must not fail — the first version
-          # of this guard asserted a size drop unconditionally and red-flagged
-          # exactly the runs where the mechanism was working.
-          if [ "$present" -eq 0 ]; then
-            echo "::notice::node_modules was already lean ($((after / 1024)) MB) — restored from the lean cache, nothing to trim."
-            exit 0
-          fi
-          echo "::notice::Lean node_modules: $((before / 1024)) MB -> $((after / 1024)) MB (${present} package(s) removed) before cache save."
-          if [ "$after" -ge "$before" ]; then
-            echo "::error::${present} package(s) were present and removed, yet the tree did not shrink (${before} kB -> ${after} kB). The lean archive would be a no-op sold as a saving — see .github/lean-node-modules.txt."
-            exit 1
-          fi
-
   # The web lane. Separate from `test` so the node lane can restore a lean
   # `node_modules`: as long as any shard might be handed `docs`, every shard
   # has to carry the Next.js tree, which is what made all ten pay a 451 MB

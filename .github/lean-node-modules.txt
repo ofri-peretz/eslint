@@ -1,7 +1,7 @@
 # Packages removed from `node_modules` before the LEAN cache archive is saved.
 #
 # Read by two places, so the list lives here rather than in either of them:
-#   - the trim step in quality-full.yml's node-lane job (what actually deletes)
+#   - the install step in .github/actions/setup (what actually deletes)
 #   - scripts/__tests__/lane-deps-lock.test.ts (what proves it is safe)
 #
 # Why a trim step and not `!node_modules/<pkg>/**` on actions/cache: when a

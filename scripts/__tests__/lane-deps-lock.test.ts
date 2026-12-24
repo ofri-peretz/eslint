@@ -27,7 +27,6 @@ import { fileURLToPath } from 'node:url';
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const LEAN_LIST = join(ROOT, '.github', 'lean-node-modules.txt');
 const SCRIPT = join(ROOT, 'scripts', 'ci-test-shard.mts');
-const WORKFLOW = join(ROOT, '.github', 'workflows', 'quality-full.yml');
 
 /** Packages the trim step deletes before the lean archive is saved. */
 function trimmedPackages(): string[] {
@@ -173,30 +172,39 @@ describe('lane membership is derived from dependency evidence', () => {
 });
 
 describe('the lean archive is actually produced', () => {
-  const wf = readFileSync(WORKFLOW, 'utf8');
+  const setup = readFileSync(
+    join(ROOT, '.github', 'actions', 'setup', 'action.yml'),
+    'utf8',
+  );
 
   // A list nothing reads is not a mechanism. Three archives were measured at
   // ~451 MB while a twelve-entry exclusion list sat in the setup action doing
   // nothing, so "the list exists" is not evidence.
-  it('is read by the trim step, which must be the last step of the node lane', () => {
-    expect(wf).toContain('.github/lean-node-modules.txt');
-    expect(wf).toContain('rm -rf "node_modules/${pkg:?}"');
-    const job = wf.slice(
-      wf.indexOf('\n  test:\n'),
-      wf.indexOf('\n  test-web:\n'),
+  // Any lean job may be the first to save the archive, so the trim belongs to
+  // the install every one of them shares. While only the node lane trimmed, a
+  // job that did not trim saved first and "lean" measured the same 865 MB as full.
+  it('is trimmed by the install step, so whichever job saves first saves it lean', () => {
+    const install = setup.slice(
+      setup.indexOf('- name: Install dependencies'),
+      setup.indexOf('# Turbo cache —'),
     );
-    const steps = [...job.matchAll(/^ {6}- (?:name: (.*)|uses: (.*))$/gm)];
-    expect(steps.at(-1)?.[1] ?? '').toContain('Trim the web tree');
+    expect(install).toContain('DEPS: ${{ inputs.deps }}');
+    expect(install).toMatch(
+      /npm ci [^\n]+\n[\s\S]*if \[ "\$DEPS" = lean \]; then\n[^\n]*lean-node-modules\.txt[^\n]*xargs rm -rf/,
+    );
+  });
+
+  // 2 x ~300 MB of Claude Code and every musl build, in every job's restore.
+  it('drops the binaries no runner here loads, in the full archive too', () => {
+    expect(setup).toMatch(
+      /npm ci [^\n]+\n\s+rm -rf node_modules\/@anthropic-ai\/claude-agent-sdk-\*\n\s+find \. [^\n]*'\*linux\*musl\*'/,
+    );
   });
 
   // Rewriting the lean cache step once spliced out the `npm ci` steps that sat
   // between it and the Turbo block: a missed key restored nothing, installed
   // nothing, and the shard died with `vitest: not found`.
   it('still installs when neither node_modules cache hits', () => {
-    const setup = readFileSync(
-      join(ROOT, '.github', 'actions', 'setup', 'action.yml'),
-      'utf8',
-    );
     expect(setup).toContain('npm ci --prefer-offline');
     const install = /- name: Install dependencies\n\s+if: ([^\n]+)/.exec(setup);
     expect(
