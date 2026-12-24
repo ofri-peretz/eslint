@@ -30,12 +30,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v6
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - run: npm ci
+          turbo-cache: 'false'
 
       # The harness loads plugins by package name, which resolves through
       # `exports` to dist/. npm ci links workspaces; it does not compile them.
