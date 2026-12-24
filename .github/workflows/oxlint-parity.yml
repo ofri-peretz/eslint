@@ -50,6 +50,8 @@ on:
       - '.oxlintrc*.json'
       - '.github/workflows/oxlint-parity.yml'
       - 'package.json'
+      # Rule docs change no lint result, and neither job reads them.
+      - '!packages/eslint-plugin-*/docs/**'
   workflow_dispatch:
   schedule:
     # Sun 10:00 UTC — inside the 3-7am ET maintenance window year-round.
