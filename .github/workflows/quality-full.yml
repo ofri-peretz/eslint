@@ -327,12 +327,12 @@ jobs:
     needs: gate
     if: needs.gate.outputs.run == 'true'
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20 # a timeout reads as cancelled, which alerts nobody
     steps:
-      # Shallow: vitest only, no turbo and no git range.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          fetch-depth: 2 # HEAD^1 of a pull request's merge commit is its base
       - uses: ./.github/actions/setup
       - name: Run scripts/__tests__
         run: npm run --silent test:scripts
@@ -346,11 +346,18 @@ jobs:
       # matched the wrong thing.
       #
       # This breaks each lock's declared subject and requires the lock to go
-      # red. Cheap: only locks that DECLARE a proof are executed, and the
-      # remainder are a shrink-only baseline, so this adds seconds rather than
-      # a full re-run of the suite.
+      # red. Only locks that DECLARE a proof are executed; the remainder are a
+      # shrink-only baseline. A pull request breaks the locks its diff can
+      # affect, `main` breaks all of them (72 locks took 138s).
       - name: Locks fail when their subject breaks
-        run: npm run --silent check:lock-proofs
+        run: npm run --silent check:lock-proofs ${{ github.event_name == 'pull_request' && '-- --since=HEAD^1' || '' }}
+
+      # quality.yml checks only the files a change touched. This is the run that
+      # scans everything (~3 min), so it is the one that can notice a file
+      # leaving the baseline, and the final gate opens an issue when it fails.
+      - name: Format drift, every file
+        if: github.event_name != 'pull_request'
+        run: npm run --silent check:format-drift
 
   # Executes every benchmark ESLint config on a built tree. A config that
   # throws is scored as "found nothing" by four suites, so this is the gate
