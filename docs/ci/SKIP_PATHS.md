@@ -52,6 +52,12 @@ These deliberately fail instead of quietly doing nothing:
 
 *Verified:* all four paths are asserted in `scripts/__tests__/ci-test-shard.test.ts` and the gate's own guard step.
 
+### `a11y.yml` — the axe scan
+
+| Skip | Condition | Legitimate because | Proof |
+|---|---|---|---|
+| Prerender of the per-page docs routes (page, OG image, markdown twin) | `DOCS_PRERENDER=on-demand`, set only by this workflow | The scan opens four routes; `next start` renders them on first request to the same HTML. The full prerender runs in `quality-full.yml`'s Build shard. | Verified 2026-12-24: the served HTML of a guide, a rule page and its markdown twin matched a full build's (scripts and asset paths aside), and 37 of 37 tests passed. The spec requires a 200. Locked by `three-minute-jobs-lock.test.ts`. |
+
 ---
 
 ## 2. The turbo task cache — the one that was actually broken

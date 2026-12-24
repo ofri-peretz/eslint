@@ -233,6 +233,10 @@ const config = {
   },
 
   experimental: {
+    // Set by CI's build shard only; unset, Next.js picks its own worker count.
+    ...(process.env.DOCS_BUILD_CPUS
+      ? { cpus: Number(process.env.DOCS_BUILD_CPUS) }
+      : {}),
     optimizePackageImports: [
       'lucide-react',
       'motion',

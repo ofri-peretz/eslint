@@ -15,6 +15,7 @@
     "build": {
       "dependsOn": ["^build"],
       "env": ["SUPABASE_URL", "SUPABASE_ANON_KEY"],
+      "passThroughEnv": ["DOCS_BUILD_CPUS"],
       "inputs": [
         "src/**",
         "tsconfig.json",

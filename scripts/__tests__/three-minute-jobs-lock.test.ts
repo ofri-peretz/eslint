@@ -1,0 +1,130 @@
+/**
+ * Lock: no pull request job redoes work it can skip, so each stays near 150s.
+ *
+ * Measured 2026-12-23 before this: Dogfood rebuilt 12 packages from nothing on
+ * every run (98-142s of a 163-212s job), the axe scan prerendered 2461 pages to
+ * open four of them (195s), the docs build shard prerendered on 3 of 4 cores
+ * (162s), and Publish Metadata ran its npm dry-runs one at a time (110-124s).
+ *
+ *   npx vitest run --config scripts/__tests__/vitest.config.mts scripts/__tests__/three-minute-jobs-lock.test.ts
+ *
+ * @provenBy {"file":".github/workflows/quality.yml","find":"          turbo-cache: 'false'\n          turbo-remote-cache: 'true'\n      # The config imports","replace":"          turbo-cache: 'false'\n      # The config imports"}
+ * @provenBy {"file":".github/workflows/a11y.yml","find":"          DOCS_PRERENDER: on-demand\n","replace":""}
+ * @provenBy {"file":"apps/docs/src/app/og/docs/[...slug]/route.tsx","find":"  if (!prerenderDocsPages()) return [];\n","replace":""}
+ * @provenBy {"file":"apps/docs/e2e/a11y.spec.ts","find":".toBe(200)","replace":".toBeDefined()"}
+ * @provenBy {"file":".github/workflows/quality-full.yml","find":"          DOCS_BUILD_CPUS: '4'\n","replace":""}
+ * @provenBy {"file":"scripts/lint-publish-warnings.ts","find":"Math.min(limit, items.length)","replace":"1"}
+ */
+
+import { describe, it, expect, vi } from 'vitest';
+import { readFileSync, readdirSync } from 'node:fs';
+import { join, resolve, dirname } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { parse } from 'yaml';
+
+import { mapConcurrent } from '../lint-publish-warnings.js';
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
+const read = (path: string): string => readFileSync(join(ROOT, path), 'utf8');
+
+type Step = {
+  uses?: string;
+  run?: string;
+  with?: Record<string, string>;
+  env?: Record<string, string>;
+};
+const stepsOf = (file: string, job: string): Step[] =>
+  parse(read(`.github/workflows/${file}`)).jobs[job].steps;
+
+describe('Dogfood replays the builds it did not change', () => {
+  it('sets up the Turbo remote cache', () => {
+    const setup = stepsOf('quality.yml', 'dogfood').find(
+      (s) => s.uses === './.github/actions/setup',
+    );
+    expect(setup?.with?.['turbo-remote-cache']).toBe('true');
+  });
+});
+
+describe('the axe scan builds only what it opens', () => {
+  const build = stepsOf('a11y.yml', 'axe').find((s) =>
+    s.run?.includes('--workspace=docs'),
+  );
+
+  it('builds the docs site with per-page routes on demand', () => {
+    expect(build?.env?.DOCS_PRERENDER).toBe('on-demand');
+  });
+
+  it('is the only workflow that does: every other build prerenders all', () => {
+    const others = readdirSync(join(ROOT, '.github/workflows')).filter(
+      (f) => f.endsWith('.yml') && f !== 'a11y.yml',
+    );
+    expect(
+      others.filter((f) =>
+        /DOCS_PRERENDER/.test(read(`.github/workflows/${f}`)),
+      ),
+    ).toEqual([]);
+  });
+
+  it.each([
+    'apps/docs/src/app/docs/[[...slug]]/page.tsx',
+    'apps/docs/src/app/og/docs/[...slug]/route.tsx',
+    'apps/docs/src/app/llms.mdx/docs/[[...slug]]/route.ts',
+  ])('%s honours the switch', (route) => {
+    expect(read(route)).toMatch(
+      /generateStaticParams\(\) \{\s*(if \(!prerenderDocsPages\(\)\) return \[\];|return prerenderDocsPages\(\) \?)/,
+    );
+  });
+
+  it('prerenders unless told otherwise', () => {
+    expect(read('apps/docs/src/lib/prerender.ts')).toContain(
+      "process.env.DOCS_PRERENDER !== 'on-demand'",
+    );
+  });
+
+  it('fails on a route that no longer answers 200', () => {
+    expect(read('apps/docs/e2e/a11y.spec.ts')).toContain(
+      'expect(response?.status(), route.path).toBe(200)',
+    );
+  });
+});
+
+describe('the build shard prerenders on every core', () => {
+  it('passes the worker count through Turbo to next.config', () => {
+    const build = stepsOf('quality-full.yml', 'build').find(
+      (s) => s.run === 'node scripts/ci-build.mts',
+    );
+    expect(build?.env?.DOCS_BUILD_CPUS).toBe('4');
+    expect(JSON.parse(read('turbo.json')).tasks.build.passThroughEnv).toContain(
+      'DOCS_BUILD_CPUS',
+    );
+    expect(read('apps/docs/next.config.mjs')).toContain(
+      'cpus: Number(process.env.DOCS_BUILD_CPUS)',
+    );
+  });
+});
+
+describe('Publish Metadata runs its dry-runs side by side', () => {
+  it('overlaps up to the limit and keeps the input order', async () => {
+    const release: Array<() => void> = [];
+    const done = mapConcurrent([1, 2, 3, 4, 5], 3, async (n) => {
+      await new Promise<void>((r) => release.push(r));
+      return n;
+    });
+    expect(release).toHaveLength(3);
+    // Newest first, so completion order differs from input order.
+    await vi.waitFor(() => {
+      release.pop()?.();
+      expect(release).toHaveLength(0);
+    });
+    await expect(done).resolves.toEqual([1, 2, 3, 4, 5]);
+  });
+
+  it('rejects when one item does, so a failed package is not a pass', async () => {
+    await expect(
+      mapConcurrent([1, 2], 2, async (n) => {
+        if (n === 2) throw new Error('boom');
+        return n;
+      }),
+    ).rejects.toThrow('boom');
+  });
+});
