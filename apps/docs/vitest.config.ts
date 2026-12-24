@@ -17,6 +17,10 @@ export default defineConfig({
     alias: {
       '@': resolve(__dirname, './src'),
       '#interlace': resolve(__dirname, './.interlace'),
+      '@interlace/eslint-devkit': resolve(
+        __dirname,
+        '../../packages/eslint-devkit/src/index.ts',
+      ),
     },
   },
   test: {

@@ -34,11 +34,14 @@
         "!.next/cache/**"
       ]
     },
+    "transit": {
+      "dependsOn": ["^transit"]
+    },
     "docs#test": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["@interlace/ui#build", "^transit"]
     },
     "docs#test:coverage": {
-      "dependsOn": ["^build"]
+      "dependsOn": ["@interlace/ui#build", "^transit"]
     },
     "eslint-plugin-conventions#test": {
       "dependsOn": ["^build"]
