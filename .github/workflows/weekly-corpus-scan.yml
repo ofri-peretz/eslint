@@ -65,13 +65,9 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v4
 
-      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+      - uses: ./.github/actions/setup
         with:
-          node-version-file: .nvmrc
-          cache: npm
-
-      - name: Install workspace
-        run: npm ci
+          turbo-cache: 'false'
 
       # The scan installs the plugins from THIS checkout, not from npm, so it
       # measures the code in the branch rather than the last published release.

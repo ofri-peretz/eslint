@@ -14,6 +14,7 @@
  * @provenBy {"file":"apps/docs/e2e/a11y.spec.ts","find":".toBe(200)","replace":".toBeDefined()"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"          DOCS_BUILD_CPUS: '4'\n","replace":""}
  * @provenBy {"file":"scripts/lint-publish-warnings.ts","find":"Math.min(limit, items.length)","replace":"1"}
+ * @provenBy {"file":".github/workflows/evals.yml","find":"      - uses: ./.github/actions/setup\n        with:\n          turbo-cache: 'false'\n","replace":"      - run: npm ci\n"}
  */
 
 import { describe, it, expect, vi } from 'vitest';
@@ -126,5 +127,32 @@ describe('Publish Metadata runs its dry-runs side by side', () => {
         return n;
       }),
     ).rejects.toThrow('boom');
+  });
+});
+
+describe('no pull request job installs from nothing', () => {
+  // 2026-12-24: six jobs ran a plain `npm ci`, 40-58s of setup against 20-24s
+  // in the jobs that restore node_modules through the setup action.
+  type Job = { if?: string; steps?: Step[] };
+
+  it('installs through ./.github/actions/setup', () => {
+    const offenders = readdirSync(join(ROOT, '.github/workflows'))
+      .filter((f) => f.endsWith('.yml'))
+      .flatMap((f) => {
+        const workflow = parse(read(`.github/workflows/${f}`));
+        if (!Object.hasOwn(Object(workflow.on), 'pull_request')) return [];
+        return Object.entries(workflow.jobs as Record<string, Job>)
+          .filter(
+            ([, job]) =>
+              !/event_name (!= 'pull_request'|== '(schedule|workflow_dispatch)')/.test(
+                job.if ?? '',
+              ),
+          )
+          .filter(([, job]) =>
+            job.steps?.some((s) => /^\s*npm ci\b/m.test(s.run ?? '')),
+          )
+          .map(([name]) => `${f}:${name}`);
+      });
+    expect(offenders).toEqual([]);
   });
 });
