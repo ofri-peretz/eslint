@@ -46,7 +46,6 @@
     "scripts/__tests__/setup-inputs-on-setup-lock.test.ts",
     "scripts/__tests__/shard-weight-lock.test.ts",
     "scripts/__tests__/suggestions-meta-lock.test.ts",
-    "scripts/__tests__/test-cache-sees-upstream-lock.test.ts",
     "scripts/__tests__/ts7-solution-graph-lock.test.ts",
     "scripts/__tests__/tsbuildinfo-cache-pairing-lock.test.ts",
     "scripts/__tests__/turbo-cache-inputs-lock.test.ts",
