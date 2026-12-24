@@ -109,7 +109,7 @@ jobs:
           --filter='eslint-plugin-import-next...'
           --filter='eslint-plugin-react-a11y...'
           --filter='eslint-plugin-react-features...'
-      - run: npm run lint:dogfood
+      - run: npm run lint:dogfood -- --concurrency 4
       # The guidance preset over CLAUDE.md, AGENTS.md, skills and subagents, at
       # `warn`; `--max-warnings` in the script is the ratchet — it may only go down.
       - run: npm run lint:guidance
