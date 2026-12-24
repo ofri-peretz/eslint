@@ -52,9 +52,11 @@ p.then((data) => {
 
 ## Options
 
-| Option            | Type      | Default | Description                                                                                  |
-| ----------------- | --------- | ------- | -------------------------------------------------------------------------------------------- |
-| `ignoreTestFiles` | `boolean` | `true`  | Skip test files, where `.then(() => done()).catch(done)` is how Mocha and tape tests finish. |
+| Option                | Type       | Default                           | Description                                                                                                     |
+| --------------------- | ---------- | --------------------------------- | --------------------------------------------------------------------------------------------------------------- |
+| `ignoreTestFiles`     | `boolean`  | `true`                            | Skip test files, where `.then(() => done()).catch(done)` is how Mocha and tape tests finish.                    |
+| `callbackNames`       | `string[]` | `["callback","cb","next","done"]` | Names of a Node-style callback, matched exactly. Replaces the default.                                          |
+| `middlewareNextNames` | `string[]` | `["next"]`                        | Callback names a middleware may forward an error to with `.catch(next)`, matched exactly. Replaces the default. |
 
 The `exceptions` and `timeoutsErr` options are not supported; the defaults apply.
 
@@ -64,7 +66,7 @@ The `exceptions` and `timeoutsErr` options are not supported; the defaults apply
 
 ## Known False Negatives
 
-- Names other than `callback`, `cb`, `next` and `done` are not recognised.
+- Names other than `callback`, `cb`, `next` and `done` are not recognised unless `callbackNames` lists them.
 
 ## When Not To Use It
 

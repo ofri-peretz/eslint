@@ -98,9 +98,10 @@ app.get('/invoices', (req, res) =>
 
 ## Options
 
-| Option | Type | Default | Description |
-| ------ | ---- | ------- | ----------- |
-| `lookupMethods` | `string[]` | — | Lookup methods treated as a fetch-by-key |
+| Option          | Type       | Default             | Description                                                         |
+| --------------- | ---------- | ------------------- | ------------------------------------------------------------------- |
+| `lookupMethods` | `string[]` | —                   | Lookup methods treated as a fetch-by-key                            |
+| `requestNames`  | `string[]` | `["req","request"]` | Names of the request parameter, ignoring case. Replaces the default |
 
 ```json
 {
