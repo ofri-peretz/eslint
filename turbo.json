@@ -4,6 +4,7 @@
   "globalDependencies": [
     "packages/eslint-devkit/src/**",
     "packages/ui/src/**",
+    "packages/ui/scripts/**",
     "tools/cwe-analytics-engine/src/**",
     ".markdownlint.json",
     ".oxlintrc.json",

@@ -93,9 +93,12 @@ jobs:
             echo "::error::Production deploys only commits on main; $(git rev-parse --short HEAD) is not. Dispatch environment=preview for any other ref."
             exit 1
           }
+      # Reuses the library builds main already made. The docs build itself never comes from a cache:
+      # it bakes in live stats, git dates and the PostHog key, so vercel.json runs it with every cache off.
+      # `next-cache` stays off: .next/cache can hold fetched data from an earlier build.
       - uses: ./.github/actions/setup
         with:
-          turbo-cache: 'false'
+          playwright-cache: 'true'
 
       - name: Pull Vercel environment metadata
         run: |
