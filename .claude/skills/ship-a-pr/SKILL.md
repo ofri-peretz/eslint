@@ -6,7 +6,7 @@ description: Use when opening, checking or merging a PR here, or confirming its 
 # Shipping a change
 
 `git push origin main` is blocked by branch protection. The loop is
-**branch → commit → push → PR → checks → merge → auto-deploy → confirm production**.
+**branch → commit → push → PR → checks → merge → scheduled release → confirm production**.
 
 ## 1. Branch from main
 
@@ -63,17 +63,18 @@ PR-scoped, so a broken merge would sit red until the weekly cron). If you see th
 
 ## 5. Confirm the deploy actually landed
 
-Merging fires `auto-deploy.yml`, which computes turbo-affected workspaces and dispatches the
-per-app deploy. **Don't claim "live"** until all three hold:
+Merging does not deploy. `scheduled-release.yml` runs at 07:00 and 19:00 Eastern, or now with
+`gh workflow run scheduled-release.yml`, and dispatches the deploy if docs changed since the
+live commit. **Don't claim "live"** until all three hold:
 
-1. `gh run list --workflow=auto-deploy.yml --limit=1` → `completed success` for the merge commit
+1. `gh run list --workflow=scheduled-release.yml --limit=1` → `completed success` on or after the merge commit
 2. the dispatched per-app workflow also `completed success`
 3. the production URL HEADs 2xx
 
 `docs` → `deploy-docs.yml` → eslint.interlace.tools, the only app this repo deploys
 (storybook and ds deploy from ofri-peretz/interlace).
 
-If `auto-deploy.yml` ran but no per-app workflow did, nothing was turbo-affected (e.g. a
+If `scheduled-release.yml` ran but no per-app workflow did, nothing was turbo-affected (e.g. a
 workflow-only or root-docs change). That is the expected silent path — confirm in the `affected`
 job summary.
 

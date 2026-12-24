@@ -1,0 +1,164 @@
+name: Scheduled Release
+
+# Merging to `main` does not deploy. At 07:00 and 19:00 Eastern (and on a manual
+# run) this compares `main` with the commit that is live on eslint.interlace.tools
+# and dispatches `deploy-docs.yml` only when the docs app changed in between.
+# Every upload bills Vercel build minutes, so a run with nothing to ship stops
+# before Vercel is involved. npm packages do not wait for this: `release.yml`.
+#
+# Release now:        gh workflow run scheduled-release.yml
+# See what it'd do:   gh workflow run scheduled-release.yml -f dry_run=true
+# Deploy regardless:  gh workflow run deploy-docs.yml -f environment=production
+#
+# Why turbo-affected and not path filters: changes to `packages/ui/**` or
+# `packages/eslint-plugin-*/**` cascade into `apps/docs` via the workspace
+# dependency graph. A path filter would miss those; turbo's `...[<sha>]`
+# selector walks the graph and reports every transitive dependent.
+#
+# Canonical Vercel project mapping (also lives in `.github/vercel-apps.json`):
+#
+#   - docs → `eslint` → https://eslint.interlace.tools
+#
+# This repo deploys that one app. `storybook.interlace.tools` and
+# `ds.interlace.tools` are git-linked to ofri-peretz/interlace and deploy
+# from there; dispatching CLI deploys into them from here raced the git
+# integration and served a stale build on a public domain. See
+# interlace/docs/adr/0001-consolidate-duplicated-design-system.md (D2/D4).
+#
+# What is NOT in scope here:
+#
+#   - Per-branch preview deploys remain forbidden per CLAUDE.md. Previews
+#     still require an explicit `target=preview` dispatch.
+#   - Package publishes — `release.yml` owns those, fires on changesets/tags.
+
+on:
+  schedule:
+    # Minute 2, not 0: moved away from `comparison-refresh` (07:00) and
+    # `weekly-benchmark` (Monday 11:00 UTC, which is 07:00 Eastern in summer).
+    - cron: '2 7 * * *'
+      timezone: America/New_York
+    - cron: '2 19 * * *'
+      timezone: America/New_York
+  workflow_dispatch:
+    inputs:
+      dry_run:
+        description: 'Report whether the docs would deploy, without deploying.'
+        type: boolean
+        default: false
+
+concurrency:
+  group: scheduled-release
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  affected:
+    name: Compute turbo-affected apps
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      deployments: read # find the commit that is live
+    outputs:
+      docs: ${{ steps.compute.outputs.docs }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Need history reaching the live commit so turbo can
+          # diff against it. `0` = full clone; for very large repos we'd
+          # tune this, but the eslint monorepo is small enough.
+          fetch-depth: 0
+
+      - uses: ./.github/actions/setup
+
+      - id: compute
+        name: Compute affected workspaces vs the live commit
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+
+          # The newest docs-production deployment that succeeded. A failed deploy
+          # is skipped, so its changes stay pending for the next run.
+          LIVE_SHA=""
+          while read -r id sha; do
+            if [[ "$(gh api "repos/$GITHUB_REPOSITORY/deployments/$id/statuses" --jq 'any(.[]; .state == "success")')" == "true" ]]; then
+              LIVE_SHA="$sha"
+              break
+            fi
+          done < <(gh api "repos/$GITHUB_REPOSITORY/deployments?environment=docs-production&per_page=30" --jq '.[] | "\(.id) \(.sha)"')
+
+          # No usable base: deploy, rather than silently never shipping.
+          if [[ -z "$LIVE_SHA" ]] || ! git cat-file -e "$LIVE_SHA^{commit}" 2>/dev/null; then
+            echo "::notice::No usable live commit (LIVE_SHA=$LIVE_SHA) — deploying docs."
+            echo "docs=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          echo "Live: $LIVE_SHA"
+
+          # Ask turbo which workspaces are affected. `--dry-run=json` emits
+          # one entry per (workspace × task); we collapse to unique workspace
+          # names. `...[<sha>]` selects the workspace AND every dependent.
+          AFFECTED=$(npx --no turbo run build --filter="...[$LIVE_SHA]" --dry-run=json \
+            | jq -r '.tasks[]?.package' \
+            | sort -u)
+
+          echo "Affected workspaces:"
+          echo "$AFFECTED" | sed 's/^/  /'
+          echo
+
+          # Map workspace name → vercel-apps.json key.
+          # Keep this table in lockstep with `.github/vercel-apps.json`.
+          docs=false
+          while IFS= read -r ws; do
+            case "$ws" in
+              docs) docs=true ;;
+            esac
+          done <<< "$AFFECTED"
+
+          echo "docs=$docs" >> "$GITHUB_OUTPUT"
+
+          echo "Dispatch decisions: docs=$docs"
+
+  deploy-docs:
+    name: Dispatch deploy-docs.yml
+    needs: affected
+    if: needs.affected.outputs.docs == 'true' && !inputs.dry_run && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    permissions:
+      actions: write   # dispatch deploy*.yml via `gh workflow run`
+    steps:
+      - name: Fire deploy-docs.yml (production)
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh workflow run deploy-docs.yml \
+            --repo ofri-peretz/eslint \
+            --ref main \
+            -f environment=production \
+            -f ref=${{ github.sha }}
+
+  # A red cron notifies nobody by default. See .github/actions/report-failure.
+  report:
+    name: 🚨 Report a scheduled failure
+    needs: [affected, deploy-docs]
+    if: >-
+      always() && github.event_name == 'schedule' &&
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/report-failure
+        with:
+          title: 'Scheduled docs release is failing'
+          body: 'The twice-daily release did not finish, so merged docs changes are not live. Release by hand with `gh workflow run scheduled-release.yml`.'
+          token: ${{ github.token }}

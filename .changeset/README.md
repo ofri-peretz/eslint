@@ -84,7 +84,7 @@ changelog, a tag, or an analytics annotation. Private workspaces are versioned b
    Each package gets its own tag and GitHub Release (there is no cross-package rollup release —
    [ADR 0009](../docs/adr/0009-github-releases-are-per-package-only.md)), and the run annotates the
    release in PostHog.
-4. **App deploys** — `auto-deploy.yml` / `deploy-docs.yml` ship affected apps, tag the deployed
+4. **App deploys** — `scheduled-release.yml` / `deploy-docs.yml` ship affected apps twice a day, tag the deployed
    version (`docs@1.2.0`), and annotate the deploy in PostHog.
 
 ## What a reader gets
