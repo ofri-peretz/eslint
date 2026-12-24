@@ -9,13 +9,14 @@ set -euo pipefail
 # A declaration that disagrees with GitHub is worse than none, so change
 # this file in the same PR as the setting.
 #
-#   - Required checks: "oxlint (fast pass)" (quality.yml), "Quality (Full)
-#     Gate" (quality-full.yml) and "review" (claude-code-review.yml).
+#   - Required checks: "oxlint (fast pass)" (quality.yml) and "Quality (Full)
+#     Gate" (quality-full.yml). "review" (claude-code-review.yml) was dropped on
+#     2026-12-23: its Claude credential was removed from CI, so it only skips.
 #   - `strict: false`: a PR need not be up to date with main. The push-to-main
 #     run of Quality (Full) is the backstop that turns a semantically broken
 #     merge red (ADR 0012). No merge queue.
-#   - No required human approval (0 reviews). The `review` check is the
-#     automated reviewer; conversations must be resolved before merge.
+#   - No required human approval (0 reviews). Conversations must be resolved
+#     before merge.
 #   - Enforce admins, linear history, no force-push, no deletion.
 #
 # Run: ./scripts/setup-branch-protection.sh
@@ -28,7 +29,7 @@ BRANCH="main"
 
 # Match each job's displayed `name:` exactly — the required-checks API
 # matches on the displayed name.
-REQUIRED_CHECKS='["oxlint (fast pass)","Quality (Full) Gate","review"]'
+REQUIRED_CHECKS='["oxlint (fast pass)","Quality (Full) Gate"]'
 
 echo "🔒 Setting up branch protection for '$BRANCH'"
 echo "   Repo:            $REPO_OWNER/$REPO_NAME"

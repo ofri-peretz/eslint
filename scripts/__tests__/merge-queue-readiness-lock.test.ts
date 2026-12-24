@@ -51,12 +51,8 @@ const REQUIRED_CHECKS: readonly { name: string; source: 'workflow' | 'app' }[] =
   [
     { name: 'oxlint (fast pass)', source: 'workflow' },
     { name: 'Quality (Full) Gate', source: 'workflow' },
-    // Provided by the `review:` job in `claude-code-review.yml`, which declares
-    // no `name:` — so the check takes the job id. Recorded as CodeRabbit until
-    // 2026-09-02; the live check run's `app.slug` is `github-actions`. CodeRabbit
-    // posts a separate status context named `CodeRabbit`, and branch protection
-    // does not require it.
-    { name: 'review', source: 'workflow' },
+    // `review` (claude-code-review.yml) was required until 2026-12-23, when its
+    // Claude credential was removed from CI.
   ];
 
 const WORKFLOW_CHECKS = REQUIRED_CHECKS.filter((c) => c.source === 'workflow');
