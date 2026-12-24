@@ -109,7 +109,7 @@ jobs:
           --filter='eslint-plugin-import-next...'
           --filter='eslint-plugin-react-a11y...'
           --filter='eslint-plugin-react-features...'
-      - run: npm run lint:dogfood
+      - run: npm run lint:dogfood -- --concurrency 4
       # The guidance preset over CLAUDE.md, AGENTS.md, skills and subagents, at
       # `warn`; `--max-warnings` in the script is the ratchet — it may only go down.
       - run: npm run lint:guidance
@@ -475,18 +475,18 @@ jobs:
   format-drift:
     name: Format drift
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10 # a prettier bump still reads every file, about 3 min
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
+        with:
+          fetch-depth: 2 # HEAD^1 is what this change was merged onto
       - uses: ./.github/actions/setup
         with:
           deps: 'lean'
           turbo-cache: 'false'
-      # Its own job because a full prettier pass is ~76s — too slow to bolt onto
-      # a static-read job, and the pre-commit hook only ever sees staged files.
-      # This is the only run that scans everything, so it is the only one that
-      # can notice a file leaving the baseline.
-      - run: npm run --silent check:format-drift
+      # Only the files this change touched. quality-full.yml scans everything on
+      # `main` and weekly, and opens an issue when that goes red.
+      - run: npm run --silent check:format-drift -- --since=HEAD^1
 
   # Heavy gates (test/build/typecheck/portability) live in quality-full.yml.
   quality-gate:

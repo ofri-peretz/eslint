@@ -44,8 +44,12 @@
  *
  * ## Two modes, because a full pass costs 76s
  *
- * With no file arguments it scans the repository — that is the CI job, and it
- * is the only run that can notice a file leaving the baseline.
+ * With no file arguments it scans the repository — that is the CI job on `main`,
+ * and it is the only run that can notice a file leaving the baseline.
+ *
+ * With `--since=<ref>` it checks the files that differ from <ref>, which is what
+ * a pull request runs: a file the diff does not touch cannot become unformatted.
+ * A change to prettier, its config, or the baseline still scans everything.
  *
  * With file arguments it checks only those, which is what the pre-commit hook
  * passes. 76 seconds on every commit would get the hook disabled within a
@@ -54,6 +58,7 @@
  *
  *   npx tsx scripts/check-format-drift.ts               # whole repo (CI)
  *   npx tsx scripts/check-format-drift.ts a.ts b.ts     # just these (hook)
+ *   npx tsx scripts/check-format-drift.ts --since=HEAD^1   # what a PR changed
  *   npx tsx scripts/check-format-drift.ts --update      # after formatting some
  */
 
@@ -61,16 +66,44 @@ import { execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
+import {
+  changedSince,
+  formatScope,
+  lockedVersionChanged,
+  prettierKeyChanged,
+  report,
+} from './lib/changed-since.js';
+import { readFlag } from './lib/prover-args.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
 const BASELINE = path.join(ROOT, '.agent', 'format-drift-baseline.json');
 const UPDATE = process.argv.includes('--update');
-/** Explicit paths to check, or none for a full-repository scan. */
-const ONLY = process.argv
+if (process.argv.includes('--since')) {
+  // The ref would be read as a file name, and the check would look at nothing.
+  console.error('\n  ⛔ write --since=<ref>, with the equals sign.\n');
+  process.exit(1);
+}
+const SINCE = readFlag(
+  process.argv.filter((a) => a.startsWith('--since=')),
+  '--since',
+);
+const named = process.argv
   .slice(2)
   .filter((a) => !a.startsWith('--'))
   .map((a) => path.relative(ROOT, path.resolve(a)));
+const changed = SINCE === undefined ? [] : changedSince(SINCE, ROOT);
+/** Paths to check, or null for a full-repository scan. */
+const ONLY: string[] | null =
+  SINCE !== undefined
+    ? formatScope(
+        changed,
+        lockedVersionChanged('prettier', SINCE, ROOT) ||
+          prettierKeyChanged(changed, SINCE, ROOT),
+      )
+    : named.length > 0
+      ? named
+      : null;
 
 /** Source we own. Everything else is vendored, generated, or scratch. */
 const EXCLUDED =
@@ -102,8 +135,10 @@ const tracked = new Set(
 );
 
 /** Paths prettier reports as differing, minus the ones we do not own. */
-export function uncleanFiles(only: string[] = []): string[] {
-  if (only.length === 0 && ONLY.length > 0) only = ONLY;
+export function uncleanFiles(only: string[] | null = ONLY): string[] {
+  // A deleted file has no formatting, and prettier fails on a missing path.
+  only = only?.filter((f) => fs.existsSync(path.join(ROOT, f))) ?? null;
+  if (only?.length === 0) return [];
   let out = '';
   try {
     out = execFileSync(
@@ -111,9 +146,7 @@ export function uncleanFiles(only: string[] = []): string[] {
       [
         'prettier',
         '--list-different',
-        ...(only.length > 0
-          ? only
-          : ['**/*.{ts,tsx,mts,cts,js,mjs,cjs,json,md}']),
+        ...(only ?? ['**/*.{ts,tsx,mts,cts,js,mjs,cjs,json,md}']),
       ],
       { cwd: ROOT, encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 },
     );
@@ -150,7 +183,7 @@ const current = uncleanFiles();
 const baseline = readBaselineList();
 
 if (UPDATE) {
-  if (ONLY.length > 0) {
+  if (ONLY !== null) {
     console.error(
       '\n  ⛔ --update needs a full scan. Updating from a scoped run would' +
         '\n  drop every baselined file it did not look at, which empties the' +
@@ -195,10 +228,11 @@ if (UPDATE) {
 }
 
 const added = current.filter((f) => !baseline.includes(f));
-const scoped = ONLY.length > 0;
 
-if (scoped) {
-  console.log(`\n  checked ${ONLY.length} file(s).`);
+if (ONLY !== null) {
+  report(
+    `Formatting: checked ${ONLY.length} changed file(s); the rest are unchanged.`,
+  );
 } else {
   console.log(`\n  ${current.length} owned source file(s) not prettier-clean.`);
   /*

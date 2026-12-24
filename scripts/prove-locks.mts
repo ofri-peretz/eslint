@@ -60,6 +60,12 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import {
+  changedSince,
+  proofAffected,
+  report,
+  sourceWithImports,
+} from './lib/changed-since.js';
 import { readFlag, scopedUpdate } from './lib/prover-args.js';
 import { createTextFileExclusive, openTextFile } from './lib/text-file.js';
 
@@ -72,6 +78,13 @@ const VITEST = path.join(ROOT, 'node_modules', 'vitest', 'vitest.mjs');
 
 const UPDATE = process.argv.includes('--update');
 const ONLY = readFlag(process.argv, '--file');
+/**
+ * `--since=<ref>`: break only the locks the diff can affect (a pull request).
+ * Every declaration is still checked against its subject. Null: break them all.
+ */
+const SINCE = readFlag(process.argv, '--since');
+const CHANGED = SINCE === undefined ? null : changedSince(SINCE, ROOT);
+let reused = 0;
 
 if (scopedUpdate(process.argv)) {
   console.error(
@@ -82,7 +95,7 @@ if (scopedUpdate(process.argv)) {
 }
 
 type Proof = { file: string; find: string; replace: string };
-type Lock = { rel: string; proofs: Proof[] };
+type Lock = { rel: string; src: string; proofs: Proof[] };
 
 /** Every lock test under scripts/__tests__, with whatever proofs it declares. */
 function locks(): Lock[] {
@@ -103,7 +116,7 @@ function locks(): Lock[] {
         proofs.push({ file: '', find: m[1], replace: '' });
       }
     }
-    out.push({ rel, proofs });
+    out.push({ rel, src, proofs });
   }
   return out;
 }
@@ -148,6 +161,17 @@ for (const lock of locks()) {
   }
 
   let verdict: (typeof results)[number] = { rel: lock.rel, status: 'proven' };
+  const affected =
+    CHANGED === null ||
+    proofAffected(
+      {
+        ...lock,
+        imports: sourceWithImports(lock.rel, ROOT),
+        subjects: lock.proofs.map((p) => p.file),
+      },
+      CHANGED,
+    );
+  if (!affected) reused += 1;
 
   for (const proof of lock.proofs) {
     // One descriptor for the read, the break and the restore: the file that is
@@ -174,6 +198,11 @@ for (const lock of locks()) {
         detail: `\`find\` matches ${hits}x in ${proof.file} (must be exactly 1)`,
       };
       break;
+    }
+
+    if (!affected) {
+      subject.close();
+      continue;
     }
 
     let stillPassing: boolean;
@@ -206,6 +235,13 @@ const unproven = by('unproven');
 const proven = by('proven');
 
 console.log(`\n  ${results.length} lock(s) under scripts/__tests__\n`);
+if (CHANGED !== null) {
+  const declared = results.filter((r) => r.status !== 'unproven').length;
+  report(
+    `Lock proofs: broke ${declared - reused} lock(s) this change can affect; ` +
+      `${reused} unchanged since their proof on main.`,
+  );
+}
 console.log(
   `    proven to fail when broken   ${String(proven.length).padStart(4)}`,
 );
