@@ -1,0 +1,21 @@
+name: Release setup
+description: >-
+  Node from .nvmrc and a fresh `npm ci`, for the jobs that decide, build and check what gets
+  published. No node_modules cache and no action from another repository.
+
+runs:
+  using: composite
+  steps:
+    - name: Disable lefthook git hooks for this job
+      shell: bash
+      run: echo "LEFTHOOK=0" >> "$GITHUB_ENV"
+
+    - name: Setup Node (from .nvmrc)
+      uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
+      with:
+        node-version-file: .nvmrc
+        package-manager-cache: false
+
+    - name: Install dependencies
+      shell: bash
+      run: npm ci --no-audit --fund=false

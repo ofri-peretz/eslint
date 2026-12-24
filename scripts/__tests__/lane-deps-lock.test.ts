@@ -183,42 +183,44 @@ describe('the lean archive is actually produced', () => {
   // Any lean job may be the first to save the archive, so the trim belongs to
   // the install every one of them shares. While only the node lane trimmed, a
   // job that did not trim saved first and "lean" measured the same 865 MB as full.
-  it('is trimmed by the install step, so whichever job saves first saves it lean', () => {
-    const install = setup.slice(
-      setup.indexOf('- name: Install dependencies'),
-      setup.indexOf('# Turbo cache —'),
+  const step = (name: string) => {
+    const start = setup.indexOf(`- name: ${name}`);
+    expect(start, `no \`${name}\` step in the setup action`).toBeGreaterThan(
+      -1,
     );
-    expect(install).toContain('DEPS: ${{ inputs.deps }}');
-    expect(install).toMatch(
-      /npm ci [^\n]+\n[\s\S]*if \[ "\$DEPS" = lean \]; then\n[^\n]*lean-node-modules\.txt[^\n]*xargs rm -rf/,
+    const end = setup.indexOf('\n    - name:', start + 1);
+    return setup.slice(start, end === -1 ? undefined : end);
+  };
+
+  it('is trimmed by the install step, so whichever job saves first saves it lean', () => {
+    const list = step('List the packages this job never loads');
+    expect(list).toContain('DEPS: ${{ inputs.deps }}');
+    expect(list).toMatch(
+      /if \[ "\$DEPS" = lean \]; then\n[\s\S]*lean-node-modules\.txt[^\n]*\n\s+fi/,
+    );
+    expect(step('Install dependencies')).toContain(
+      'leave-out: ${{ steps.leave-out.outputs.paths }}',
     );
   });
 
-  // 2 x ~300 MB of Claude Code and every musl build, in every job's restore.
+  // 2 x ~300 MB of Claude Code in every job's restore. The shared setup drops musl builds itself.
   it('drops the binaries no runner here loads, in the full archive too', () => {
-    expect(setup).toMatch(
-      /npm ci [^\n]+\n\s+rm -rf node_modules\/@anthropic-ai\/claude-agent-sdk-\*\n\s+find \. [^\n]*'\*linux\*musl\*'/,
-    );
+    const list = step('List the packages this job never loads');
+    const always = list.slice(0, list.indexOf('if [ "$DEPS" = lean ]'));
+    expect(always).toContain('node_modules/@anthropic-ai/claude-agent-sdk-*');
   });
 
   // Rewriting the lean cache step once spliced out the `npm ci` steps that sat
   // between it and the Turbo block: a missed key restored nothing, installed
-  // nothing, and the shard died with `vitest: not found`.
-  it('still installs when neither node_modules cache hits', () => {
-    expect(setup).toContain('npm ci --prefer-offline');
-    const install = /- name: Install dependencies\n\s+if: ([^\n]+)/.exec(setup);
-    expect(
-      install,
-      'no `Install dependencies` step in the setup action',
-    ).not.toBeNull();
-    const condition = (install as RegExpExecArray)[1];
-    for (const id of [...setup.matchAll(/id: (node-modules-cache-\w+)/g)].map(
-      (m) => m[1],
-    ))
-      expect(
-        condition,
-        `\`Install dependencies\` does not consult ${id}, so a miss on that cache ` +
-          'would skip `npm ci` and leave the job with no node_modules.',
-      ).toContain(id);
+  // nothing, and the shard died with `vitest: not found`. The shared setup runs
+  // `npm ci` on a miss, so the one condition here may only be "installs at all".
+  it('installs in every job that asks for an install, whatever the cache did', () => {
+    const install = step('Install dependencies');
+    expect(/\n\s+if: ([^\n]+)/.exec(install)?.[1]).toBe(
+      "inputs.install == 'true'",
+    );
+    expect(install).toMatch(
+      /uses: ofri-peretz\/ts-monorepo-ci\/setup@[0-9a-f]{40}\b/,
+    );
   });
 });
