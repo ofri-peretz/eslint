@@ -26,7 +26,7 @@ const require_ = createRequire(import.meta.url);
 const MONOREPO_ROOT = resolve(__dirname, '..', '..', '..', '..');
 const WORKSPACE = join(MONOREPO_ROOT, 'benchmarks/suites/ilb-flagship/workspace');
 
-/** Rule names a plugin exports, or null when it isn't built/installed. */
+/** Rule names a plugin exports, or null when it isn't installed. */
 function rulesOf(spec: string): Set<string> | null {
   let m: any;
   try { m = require_(spec); } catch { return null; }
@@ -36,18 +36,17 @@ function rulesOf(spec: string): Set<string> | null {
   return mod?.rules ? new Set(Object.keys(mod.rules)) : null;
 }
 
-const ourPlugin = (name: string) =>
-  rulesOf(join(MONOREPO_ROOT, `packages/eslint-plugin-${name}/dist/src/index.js`));
+// Ours load from source: with no dist to be missing, this check cannot skip itself.
+const ALLOWED = ['secure-coding', 'node-security', 'browser-security', 'import-next'];
+const OURS = new Map<string, Set<string>>();
+for (const name of ALLOWED) {
+  const src = join(MONOREPO_ROOT, `packages/eslint-plugin-${name}/src/index.ts`);
+  OURS.set(name, new Set(Object.keys((await import(src)).rules)));
+}
 const theirPlugin = (pkg: string) => rulesOf(join(WORKSPACE, 'node_modules', pkg));
 
-// dist/ only exists after a build. Skip rather than fail on a clean checkout —
-// the weekly workflow builds first and re-checks there, so this stays a fast
-// PR signal without becoming a false alarm for anyone who hasn't built.
-const OURS_BUILT = ourPlugin('secure-coding') !== null;
-const describeOurs = OURS_BUILT ? describe : describe.skip;
-
 describe('benchmark integrity', () => {
-  describeOurs('every OUR rule cited in the matchup table exists', () => {
+  describe('every OUR rule cited in the matchup table exists', () => {
     const cited = [
       ...MATCHUPS.flatMap((m) => m.ours),
       ...UNCONTESTED.flatMap((u) => u.ours),
@@ -59,9 +58,7 @@ describe('benchmark integrity', () => {
 
     it.each(cited)('%s exists', (id) => {
       const [plugin, ...rest] = id.split('/');
-      const rules = ourPlugin(plugin);
-      expect(rules, `eslint-plugin-${plugin} not built`).not.toBeNull();
-      expect(rules!.has(rest.join('/'))).toBe(true);
+      expect(OURS.get(plugin)?.has(rest.join('/'))).toBe(true);
     });
   });
 
@@ -115,12 +112,9 @@ describe('benchmark integrity', () => {
     it('only benchmarks SDK-agnostic plugins', () => {
       // Framework-bound plugins have no comparable competitor; benchmarking
       // them would be an uncontested "win" worth nothing to a reader.
-      const ALLOWED = new Set([
-        'secure-coding', 'node-security', 'browser-security', 'import-next',
-      ]);
       const offenders = MATCHUPS.flatMap((m) => m.ours)
         .map((id) => id.split('/')[0])
-        .filter((p) => !ALLOWED.has(p));
+        .filter((p) => !ALLOWED.includes(p));
       expect([...new Set(offenders)]).toEqual([]);
     });
 

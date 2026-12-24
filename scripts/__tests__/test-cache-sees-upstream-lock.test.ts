@@ -22,6 +22,8 @@
  *
  * Run from the repo root:
  *   npx vitest run scripts/__tests__/test-cache-sees-upstream-lock.test.ts
+ *
+ * @provenBy {"file":"turbo.json","find":"\"docs#test\": {\n      \"dependsOn\": [\"@interlace/ui#build\", \"^transit\"]","replace":"\"docs#test\": {\n      \"dependsOn\": [\"@interlace/ui#build\"]"}
  */
 
 import { describe, it, expect, afterAll } from 'vitest';
@@ -36,21 +38,46 @@ const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 const DEPENDENT = 'eslint-plugin-jwt-security';
 const UPSTREAM = join(ROOT, 'packages', 'eslint-devkit', 'src', 'index.ts');
 
-/** The hash turbo would use for `<pkg>#test`, without running anything. */
-function testHash(pkg: string): string {
+interface Task {
+  taskId: string;
+  hash: string;
+}
+
+/** The tasks `turbo run test` plans for `pkg`, without running anything. */
+function plan(pkg: string): Task[] {
   const out = execFileSync(
     'npx',
     ['turbo', 'run', 'test', `--filter=${pkg}`, '--dry=json'],
-    { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] },
+    {
+      cwd: ROOT,
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+      // The docs plan lists every upstream package: over node's 1 MB default.
+      maxBuffer: 64 * 1024 * 1024,
+    },
   );
-  const plan = JSON.parse(out) as { tasks: { taskId: string; hash: string }[] };
-  const task = plan.tasks.find((t) => t.taskId === `${pkg}#test`);
-  expect(task, `no \`${pkg}#test\` task in the turbo plan`).toBeDefined();
-  return (task as { hash: string }).hash;
+  return (JSON.parse(out) as { tasks: Task[] }).tasks;
 }
 
+/** The hash turbo would use for `<pkg>#test`. */
+function testHash(pkg: string, tasks = plan(pkg)): string {
+  const task = tasks.find((t) => t.taskId === `${pkg}#test`);
+  expect(task, `no \`${pkg}#test\` task in the turbo plan`).toBeDefined();
+  return (task as Task).hash;
+}
+
+/** Read by docs' tests, and not a turbo global dependency as the devkit is. */
+const DOCS_UPSTREAM = join(
+  ROOT,
+  'packages/eslint-plugin-secure-coding/src/index.ts',
+);
+
 const original = readFileSync(UPSTREAM, 'utf8');
-afterAll(() => writeFileSync(UPSTREAM, original));
+const docsOriginal = readFileSync(DOCS_UPSTREAM, 'utf8');
+afterAll(() => {
+  writeFileSync(UPSTREAM, original);
+  writeFileSync(DOCS_UPSTREAM, docsOriginal);
+});
 
 describe('the test cache sees upstream changes', () => {
   it('moves a dependent plugin’s test hash when the devkit source changes', () => {
@@ -65,6 +92,18 @@ describe('the test cache sees upstream changes', () => {
         `at ${before}. Its tests would replay from cache and report success ` +
         'without running. Check `test.dependsOn` in turbo.json.',
     ).not.toBe(before);
+  });
+
+  it('moves the docs test hash when a plugin it reads changes, without building it', () => {
+    const tasks = plan('docs');
+    expect(
+      tasks.filter((t) => /^eslint-plugin-.*#build$/.test(t.taskId)),
+    ).toEqual([]);
+    const before = testHash('docs', tasks);
+    writeFileSync(DOCS_UPSTREAM, `${docsOriginal}\n// probe\n`);
+    const after = testHash('docs');
+    writeFileSync(DOCS_UPSTREAM, docsOriginal);
+    expect(after, 'docs#test needs `^transit` in turbo.json').not.toBe(before);
   });
 
   it('the probe is real — an unchanged tree gives a stable hash', () => {
