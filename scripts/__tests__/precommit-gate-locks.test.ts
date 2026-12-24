@@ -3,7 +3,7 @@
  *
  * Both bugs locked here are the same shape: a test whose real cost is
  * filesystem/module I/O, sitting behind a fixed timeout that was sized off the
- * *warm* case, inside the lefthook `tests-affected` pre-commit hook. On a cold
+ * *warm* case, inside a lefthook hook that runs the branch's suites. On a cold
  * cache the work overruns, the file fails, and a commit that touched none of it
  * is blocked. The rule this file enforces: size ceilings off cold observation,
  * and keep third-party-surface tests out of the commit path entirely.
@@ -16,7 +16,7 @@
  * 82s for express and 209s for @nestjs/common. The hook blew its timeout,
  * vitest reported every test in the file as skipped, the package's `npm test`
  * failed — and because these suites are in the default include, that failure
- * reached the lefthook `tests-affected` pre-commit hook and blocked unrelated
+ * reached the commit hook that ran every suite then, and blocked unrelated
  * commits (twice on a markdown-only docs change).
  *
  * THE FIX, IN THREE PARTS — each asserted below:

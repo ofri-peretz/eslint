@@ -134,13 +134,9 @@ pre-commit:
       # itself can change a verdict.
       glob: '{packages/eslint-plugin-*/src/**/*.ts,benchmarks/cases/registry.json}'
       run: npm run --silent check:case-registry
-    tests-affected:
-      run: |
-        if git rev-parse --verify --quiet origin/main >/dev/null; then
-          npx --no turbo run test --filter="...[origin/main]" --output-logs=errors-only
-        else
-          npx --no turbo run test --output-logs=errors-only
-        fi
+    # No whole-branch test run here: `build-and-test` below runs the same `--filter=...[origin/main]`
+    # suites once per push, and CI runs them again. On every commit it cost 118s median, 331s p90
+    # (141 runs, 2026-12-17 to 12-23), docs suite included. `lefthook-turbo-cache-race` locks both halves.
 
 # Pre-push: mirrors CI's "promote" gate locally. Runs the full battery in
 # parallel so a developer can `git push` knowing every check CI will run on a
