@@ -5,6 +5,16 @@ All notable changes to `eslint-plugin-express-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.7.0
+
+### Minor Changes
+
+- **✨ Feature** — four rules let you replace the local names they read
+
+  A project that calls its request `r` or its app `web` got no report and could not change that. Each list is now an option that replaces the default, and the defaults are unchanged: `appReceiverNames` on `no-exposed-debug-endpoints`, `requestNames` on `no-idor-resource-access`, `responseNames` on `no-missing-security-headers`, and both `requestNames` and `responseNames` on `no-user-controlled-redirect`.
+
+  `no-idor-resource-access` also follows a request reached through a quoted key, such as `ctx['req'].params.id`.
+
 ## 4.6.0
 
 ### Minor Changes

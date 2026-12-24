@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.14.0
+
+### Minor Changes
+
+- **✨ Feature** — replaceable callback names
+
+  `no-callback-in-promise` and `prefer-await-to-callbacks` take `callbackNames`, and `prefer-await-to-callbacks` also takes `errorNames`. `no-callback-in-promise` takes `middlewareNextNames` for the names allowed in `.catch(next)`. Each replaces the default list; the defaults are unchanged.
+
 ## 5.13.9
 
 ### Patch Changes
