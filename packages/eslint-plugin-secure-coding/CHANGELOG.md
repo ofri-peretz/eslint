@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-secure-coding` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.7.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-unguarded-uri-decode` takes `requestNames`, which replaces the default `req`, `request` and `ctx`
+
 ## 6.6.0
 
 ### Minor Changes
