@@ -1,6 +1,6 @@
 ---
 title: no-user-controlled-redirect
-description: "Disallow res.redirect() with values directly from req.query / req.body / req.params"
+description: 'Disallow res.redirect() with values directly from req.query / req.body / req.params'
 tags: ['security', 'express']
 category: security
 severity: high
@@ -51,7 +51,8 @@ app.get('/go', (req, res) => {
 ```js
 // Validating one key and redirecting another is NOT validation.
 app.get('/go', (req, res) => {
-  if (new URL(req.query['a']).host !== 'example.com') return res.sendStatus(400);
+  if (new URL(req.query['a']).host !== 'example.com')
+    return res.sendStatus(400);
   res.redirect(req.query['b']);
 });
 ```
@@ -65,7 +66,10 @@ res.redirect(301, '/login');
 
 ```js
 // Allowlist the target, then redirect a value you constructed.
-const ALLOWED = new Map([['docs', '/docs'], ['home', '/']]);
+const ALLOWED = new Map([
+  ['docs', '/docs'],
+  ['home', '/'],
+]);
 app.get('/go', (req, res) => {
   res.redirect(ALLOWED.get(req.query.to) ?? '/');
 });
@@ -86,10 +90,12 @@ app.get('/go', (req, res) => {
 
 ## Options
 
-| Option | Type | Default | Description |
-| ------ | ---- | ------- | ----------- |
-| `responseObjects` | `string[]` | — | Additional response object names (e.g. ["reply"] for Fastify) |
-| `requestObjects` | `string[]` | — | Additional request object names |
+| Option            | Type       | Default                      | Description                                                       |
+| ----------------- | ---------- | ---------------------------- | ----------------------------------------------------------------- |
+| `responseNames`   | `string[]` | `["res","response","reply"]` | Names of the response object, ignoring case. Replaces the default |
+| `requestNames`    | `string[]` | `["req","request","ctx"]`    | Names of the request object, ignoring case. Replaces the default  |
+| `responseObjects` | `string[]` | —                            | Additional response object names (e.g. ["reply"] for Fastify)     |
+| `requestObjects`  | `string[]` | —                            | Additional request object names                                   |
 
 ## When Not To Use It
 

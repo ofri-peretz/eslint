@@ -25,7 +25,11 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'preferAwait';
-type RuleOptions = [];
+type RuleOptions = [{ callbackNames?: string[]; errorNames?: string[] }?];
+
+/** These names are the project's: the options replace each list. */
+const DEFAULT_CALLBACK_NAMES = ['callback', 'cb'];
+const DEFAULT_ERROR_NAMES = ['err', 'error'];
 
 const ARRAY_METHODS = new Set([
   'map',
@@ -36,9 +40,6 @@ const ARRAY_METHODS = new Set([
   'filter',
 ]);
 const NOT_CALLBACK_HOSTS = new Set(['on', 'once', 'then', 'catch', 'finally']);
-
-const isCallbackName = (name: string | undefined): boolean =>
-  name === 'callback' || name === 'cb';
 
 /** `a.map(fn)`, `_.map(xs, fn)` or `map(xs, fn)`: iteration, not a callback API. */
 function isArrayHelper(call: TSESTree.CallExpression): boolean {
@@ -78,11 +79,34 @@ export const preferAwaitToCallbacks = createRule<RuleOptions, MessageIds>({
           'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/prefer-await-to-callbacks.md',
       }),
     },
-    schema: [],
+    schema: [
+      {
+        type: 'object',
+        properties: {
+          callbackNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_CALLBACK_NAMES,
+            description:
+              'Names of a Node-style callback, matched exactly. Replaces the default.',
+          },
+          errorNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_ERROR_NAMES,
+            description:
+              'Names of the first parameter of a Node-style callback, matched exactly. Replaces the default.',
+          },
+        },
+        additionalProperties: false,
+      },
+    ],
   },
-  defaultOptions: [],
+  defaultOptions: [{}],
 
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let callbackNames: string[];
+    let errorNames: string[];
     const checkLastParam = (
       fn:
         | TSESTree.FunctionDeclaration
@@ -90,14 +114,22 @@ export const preferAwaitToCallbacks = createRule<RuleOptions, MessageIds>({
         | TSESTree.ArrowFunctionExpression,
     ) => {
       const last = fn.params[fn.params.length - 1];
-      if (last?.type === AST_NODE_TYPES.Identifier && isCallbackName(last.name))
+      if (
+        last?.type === AST_NODE_TYPES.Identifier &&
+        callbackNames.includes(last.name)
+      )
         context.report({ node: last, messageId: 'preferAwait' });
     };
     return {
+      before() {
+        const options = context.options[0];
+        callbackNames = options?.callbackNames ?? DEFAULT_CALLBACK_NAMES;
+        errorNames = options?.errorNames ?? DEFAULT_ERROR_NAMES;
+      },
       CallExpression(node: TSESTree.CallExpression) {
         if (
           node.callee.type === AST_NODE_TYPES.Identifier &&
-          isCallbackName(node.callee.name)
+          callbackNames.includes(node.callee.name)
         ) {
           context.report({ node, messageId: 'preferAwait' });
           return;
@@ -114,7 +146,7 @@ export const preferAwaitToCallbacks = createRule<RuleOptions, MessageIds>({
         const first = arg.params[0];
         if (
           first?.type !== AST_NODE_TYPES.Identifier ||
-          (first.name !== 'err' && first.name !== 'error')
+          !errorNames.includes(first.name)
         )
           return;
         for (let n: TSESTree.Node | undefined = node.parent; n; n = n.parent)

@@ -26,10 +26,18 @@ type MessageIds = 'violationDetected';
 
 export interface Options {
   endpoints?: string[];
+  /**
+   * Identifiers that hold the Express app or a router, matched exactly.
+   * REPLACES the default `['app', 'router', 'express']`.
+   */
+  appReceiverNames?: string[];
   ignoreFiles?: string[];
 }
 
 type RuleOptions = [Options?];
+
+/** What a project calls its app or router is its own choice: see `appReceiverNames`. */
+const DEFAULT_APP_NAMES = ['app', 'router', 'express'];
 
 const DEFAULT_DEBUG_PATHS = [
   '/debug',
@@ -331,6 +339,13 @@ export const noExposedDebugEndpoints = createRule<RuleOptions, MessageIds>({
             items: { type: 'string' },
             description: 'Custom list of debug/admin endpoints to flag',
           },
+          appReceiverNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: [...DEFAULT_APP_NAMES],
+            description:
+              'Identifiers that hold the Express app or a router, matched exactly. Replaces the default.',
+          },
           ignoreFiles: {
             type: 'array',
             items: { type: 'string' },
@@ -344,14 +359,14 @@ export const noExposedDebugEndpoints = createRule<RuleOptions, MessageIds>({
   defaultOptions: [{}],
   createOnce(context) {
     let debugPaths: string[];
+    let appNames: string[];
     let usingDefaultPaths: boolean;
 
-    // oxlint-disable-next-line consistent-function-scoping
     const isExpressRouteCall = (node: TSESTree.CallExpression) => {
       return (
         node.callee.type === 'MemberExpression' &&
         node.callee.object.type === 'Identifier' &&
-        ['app', 'router', 'express'].includes(node.callee.object.name) &&
+        appNames.includes(node.callee.object.name) &&
         namesOneOf(propertyName(node.callee), HTTP_METHODS)
       );
     };
@@ -459,6 +474,7 @@ export const noExposedDebugEndpoints = createRule<RuleOptions, MessageIds>({
 
         const options = context.options[0] || {};
         debugPaths = options.endpoints || DEFAULT_DEBUG_PATHS;
+        appNames = options.appReceiverNames ?? DEFAULT_APP_NAMES;
         usingDefaultPaths = options.endpoints === undefined;
         const ignoreFiles = options.ignoreFiles || [];
         const filename = context.filename;

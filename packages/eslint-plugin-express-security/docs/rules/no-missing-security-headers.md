@@ -1,6 +1,6 @@
 ---
 title: no-missing-security-headers
-description: "Detects missing security headers in HTTP responses"
+description: 'Detects missing security headers in HTTP responses'
 tags: ['security', 'express', 'deprecated']
 category: security
 severity: high
@@ -46,10 +46,11 @@ No source changes are needed — only the rule id in your config.
 
 ## Options
 
-| Option | Type | Default | Description |
-| ------ | ---- | ------- | ----------- |
-| `requiredHeaders` | `string[]` | `["Content-Security-Policy","X-Frame-Options","X-Content-Type-Options"]` | Security headers every response must set |
-| `ignoreInTests` | `boolean` | `true` | Skip this rule in `*.test.*` / `*.spec.*` files |
+| Option            | Type       | Default                                                                  | Description                                                       |
+| ----------------- | ---------- | ------------------------------------------------------------------------ | ----------------------------------------------------------------- |
+| `requiredHeaders` | `string[]` | `["Content-Security-Policy","X-Frame-Options","X-Content-Type-Options"]` | Security headers every response must set                          |
+| `responseNames`   | `string[]` | `["res","resp","response","reply"]`                                      | Names of the response object, ignoring case. Replaces the default |
+| `ignoreInTests`   | `boolean`  | `true`                                                                   | Skip this rule in `*.test.*` / `*.spec.*` files                   |
 
 ## Related Rules
 

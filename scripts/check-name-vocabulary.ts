@@ -33,7 +33,7 @@
  *
  * `makeNameTest` and `identifierWords` are how a rule in this suite reads an
  * identifier's name. Any rule importing either must expose an option whose name
- * says it carries a vocabulary — `*Words`, `*Names`, `*Patterns`, `*Terms` —
+ * says it carries a vocabulary — `*Words`, `*Names`, `*Patterns`, `*Verbs` … —
  * and that option must not be additive-only.
  *
  * Shrink-only baseline, like the other ratchets here.
@@ -120,8 +120,12 @@ const CITATION = '@vocabulary';
  * file, not the specific list it sits above.
  */
 
-/** An option name that carries a vocabulary rather than a flag or a number. */
-const VOCABULARY = /(words|names|patterns|terms|properties|vocabulary)$/i;
+/**
+ * An option name that carries a vocabulary rather than a flag or a number.
+ * `format` is the whole pattern a naming-convention rule tests a name against.
+ */
+const VOCABULARY =
+  /(words|names|patterns|terms|properties|vocabulary|verbs|taintSources)$|^format$/i;
 
 /** Additive-only: can grow the list, cannot remove what we guessed wrong. */
 const ADDITIVE = /^(additional|extra|custom|more)/i;

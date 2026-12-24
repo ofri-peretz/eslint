@@ -33,9 +33,18 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'callbackInPromise';
-type RuleOptions = [{ ignoreTestFiles?: boolean }?];
+type RuleOptions = [
+  {
+    ignoreTestFiles?: boolean;
+    callbackNames?: string[];
+    middlewareNextNames?: string[];
+  }?,
+];
 
-const CALLBACK_NAMES = new Set(['callback', 'cb', 'next', 'done']);
+/** A callback is named by the project: `callbackNames` replaces this list. */
+const DEFAULT_CALLBACK_NAMES = ['callback', 'cb', 'next', 'done'];
+/** The ones a middleware may forward an error to: `middlewareNextNames` replaces it. */
+const DEFAULT_NEXT_NAMES = ['next'];
 const DEFERRED = new Set([
   'setImmediate',
   'setTimeout',
@@ -102,6 +111,20 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
             default: true,
             description: 'Skip test files.',
           },
+          middlewareNextNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_NEXT_NAMES,
+            description:
+              'Callback names a middleware may forward an error to with `.catch(next)`, matched exactly. Replaces the default.',
+          },
+          callbackNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_CALLBACK_NAMES,
+            description:
+              'Names of a Node-style callback, matched exactly. Replaces the default.',
+          },
         },
         additionalProperties: false,
       },
@@ -110,6 +133,8 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
   defaultOptions: [{ ignoreTestFiles: true }],
 
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let callbackNames: string[];
+    let nextNames: string[];
     const report = (node: TSESTree.Node) => {
       // Read per report, not in createOnce: options and filename are per file.
       if (
@@ -121,6 +146,12 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
     };
 
     return {
+      before() {
+        callbackNames =
+          context.options[0]?.callbackNames ?? DEFAULT_CALLBACK_NAMES;
+        nextNames =
+          context.options[0]?.middlewareNextNames ?? DEFAULT_NEXT_NAMES;
+      },
       CallExpression(node: TSESTree.CallExpression) {
         const name = calleeName(node);
         if (name === 'then' || name === 'catch') {
@@ -129,11 +160,11 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
           if (
             node.callee.type === AST_NODE_TYPES.MemberExpression &&
             first?.type === AST_NODE_TYPES.Identifier &&
-            CALLBACK_NAMES.has(first.name) &&
+            callbackNames.includes(first.name) &&
             !(
               name === 'catch' &&
-              first.name === 'next' &&
-              isEnclosingParam(first, 'next')
+              nextNames.includes(first.name) &&
+              isEnclosingParam(first, first.name)
             )
           )
             report(first);
@@ -141,11 +172,12 @@ export const noCallbackInPromise = createRule<RuleOptions, MessageIds>({
         }
         if (
           node.callee.type !== AST_NODE_TYPES.Identifier ||
-          !CALLBACK_NAMES.has(node.callee.name)
+          !callbackNames.includes(node.callee.name)
         )
           return;
         const isMiddlewareNext =
-          node.callee.name === 'next' && isEnclosingParam(node, 'next');
+          nextNames.includes(node.callee.name) &&
+          isEnclosingParam(node, node.callee.name);
         let inChain = false;
         for (let n: TSESTree.Node | undefined = node.parent; n; n = n.parent) {
           if (!isFn(n)) continue;

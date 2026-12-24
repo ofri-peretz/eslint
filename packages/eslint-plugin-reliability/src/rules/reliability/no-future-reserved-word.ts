@@ -23,7 +23,11 @@ import {
 type MessageIds = 'reservedWord';
 type RuleOptions = [];
 
-/** The ECMAScript future reserved words (strict mode, modules) and keywords. */
+/**
+ * The ECMAScript future reserved words (strict mode, modules) and keywords.
+ *
+ * @vocabulary ECMAScript `ReservedWord` — https://tc39.es/ecma262/#sec-keywords-and-reserved-words
+ */
 const RESERVED = new Set([
   'implements',
   'interface',

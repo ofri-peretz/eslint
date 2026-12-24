@@ -54,11 +54,16 @@ p.catch((err) => log(err));
 
 ## Options
 
-This rule has no options. Promise handlers (`.then()`, `.catch()`, `.finally()`) are never reported; the upstream rule reports `p.catch((err) => ...)` outside an `await`.
+| Option          | Type       | Default             | Description                                                                                   |
+| --------------- | ---------- | ------------------- | --------------------------------------------------------------------------------------------- |
+| `callbackNames` | `string[]` | `["callback","cb"]` | Names of a Node-style callback, matched exactly. Replaces the default.                        |
+| `errorNames`    | `string[]` | `["err","error"]`   | Names of the first parameter of a Node-style callback, matched exactly. Replaces the default. |
+
+Promise handlers (`.then()`, `.catch()`, `.finally()`) are never reported; the upstream rule reports `p.catch((err) => ...)` outside an `await`.
 
 ## Known False Negatives
 
-- Only the names `callback`, `cb`, `err` and `error` are recognised.
+- Only the names `callback`, `cb`, `err` and `error` are recognised unless the options list others.
 
 ## When Not To Use It
 

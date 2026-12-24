@@ -31,7 +31,10 @@ type RuleOptions = [Options?];
 export const preferEventTarget = createRule<RuleOptions, MessageIds>({
   name: 'prefer-event-target',
   meta: {
-    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/prefer-event-target' },
+    interop: {
+      runtimes: ['eslint', 'oxlint'],
+      nativeEquivalent: 'unicorn/prefer-event-target',
+    },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-modernization/docs/rules/prefer-event-target.md',
@@ -105,13 +108,13 @@ export const preferEventTarget = createRule<RuleOptions, MessageIds>({
     }
 
     /**
-     * Is this `require` Node's module loader: the global, or one made by
-     * `createRequire` from `module`? A `require` the code declares otherwise
-     * (a parameter, a local function) can return anything.
+     * Is this Node's module loader: the global `require`, or a binding of any
+     * name made by `createRequire` from `module`? A `require` the code declares
+     * otherwise (a parameter, a local function) can return anything.
      */
     function isLoader(id: TSESTree.Identifier): boolean {
       const def = variableOf(id, context.sourceCode)?.defs[0];
-      if (def === undefined) return true;
+      if (def === undefined) return id.name === 'require';
       if (def.type !== 'Variable' || def.node.init?.type !== 'CallExpression')
         return false;
       const made = resolveModuleBinding(
@@ -239,11 +242,7 @@ export const preferEventTarget = createRule<RuleOptions, MessageIds>({
 
       // Check require() calls for EventEmitter destructuring
       CallExpression(node: TSESTree.CallExpression) {
-        if (
-          node.callee.type === 'Identifier' &&
-          node.callee.name === 'require' &&
-          isLoader(node.callee)
-        ) {
+        if (node.callee.type === 'Identifier' && isLoader(node.callee)) {
           const arg = node.arguments[0];
           if (
             arg?.type === 'Literal' &&
@@ -291,7 +290,6 @@ export const preferEventTarget = createRule<RuleOptions, MessageIds>({
           if (
             node.object.type === 'CallExpression' &&
             node.object.callee.type === 'Identifier' &&
-            node.object.callee.name === 'require' &&
             isLoader(node.object.callee) &&
             node.object.arguments.length === 1 &&
             node.object.arguments[0].type === 'Literal' &&

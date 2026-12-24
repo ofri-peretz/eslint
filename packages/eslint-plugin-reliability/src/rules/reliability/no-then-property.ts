@@ -13,6 +13,9 @@
  *
  * Reported: an object-literal `then` key, a class `then` member, an exported
  * `then` binding (including `export * as then`), and `Object.defineProperty(x, 'then', ...)`.
+ *
+ * @vocabulary `then` is the property ECMAScript's promise resolve functions
+ * look up — https://tc39.es/ecma262/#sec-promise-resolve-functions
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {

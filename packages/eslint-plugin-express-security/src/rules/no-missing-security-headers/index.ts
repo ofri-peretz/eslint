@@ -20,6 +20,7 @@ import {
   objectKeyName,
 } from '@interlace/eslint-devkit';
 import { createRule } from '@interlace/eslint-devkit';
+import { isNamed } from '../../utils';
 import { fileUsesExpress } from '../../utils/express-evidence';
 
 type MessageIds = 'missingSecurityHeader';
@@ -27,6 +28,12 @@ type MessageIds = 'missingSecurityHeader';
 export interface Options {
   /** Required security headers. Default: ['Content-Security-Policy', 'X-Frame-Options', 'X-Content-Type-Options'] */
   requiredHeaders?: string[];
+
+  /**
+   * Names of the response object, ignoring case. REPLACES the default
+   * `['res', 'resp', 'response', 'reply']`.
+   */
+  responseNames?: string[];
 
   /** Ignore in test files. Default: true */
   ignoreInTests?: boolean;
@@ -46,15 +53,19 @@ const HEADER_METHODS = new Set(['setHeader', 'header', 'set']);
 /**
  * Receivers that actually are an HTTP response. `set` and `header` are far too
  * common to match on the method name alone — `url.searchParams.set(…)` and
- * `app.set('view engine', …)` are not header calls.
+ * `app.set('view engine', …)` are not header calls. The parameter's name is the
+ * project's choice, so `responseNames` replaces this list.
  */
-const RESPONSE_RECEIVER = /^(res|resp|response|reply)$/i;
+const DEFAULT_RESPONSE_NAMES = ['res', 'resp', 'response', 'reply'];
 
 /**
  * Is this call a response header setter (res.setHeader / res.header / res.set,
  * including `ctx.res.set(…)` and `this.response.header(…)`)?
  */
-function isResponseHeaderCall(node: TSESTree.CallExpression): boolean {
+function isResponseHeaderCall(
+  node: TSESTree.CallExpression,
+  responseNames: readonly string[],
+): boolean {
   const { callee } = node;
   if (
     callee.type !== 'MemberExpression' ||
@@ -66,13 +77,14 @@ function isResponseHeaderCall(node: TSESTree.CallExpression): boolean {
 
   const { object } = callee;
   if (object.type === 'Identifier') {
-    return RESPONSE_RECEIVER.test(object.name);
+    return isNamed(object.name, responseNames);
   }
+  // Dotted access only, on purpose: `ctx['res']` is pinned as untracked.
   if (
     object.type === 'MemberExpression' &&
     object.property.type === 'Identifier'
   ) {
-    return RESPONSE_RECEIVER.test(object.property.name);
+    return isNamed(object.property.name, responseNames);
   }
   // ponytail: anything else (call results, computed access) is not tracked —
   // a rule that guesses at aliases trades this false positive for a worse one.
@@ -104,6 +116,7 @@ function extractHeaderNames(node: TSESTree.CallExpression): string[] {
 function checkFunctionForSecurityHeaders(
   node: TSESTree.CallExpression,
   requiredHeaders: string[],
+  responseNames: readonly string[],
   context: TSESLint.RuleContext<MessageIds, RuleOptions>,
 ): string[] {
   const setHeaders = new Set<string>();
@@ -132,7 +145,10 @@ function checkFunctionForSecurityHeaders(
 
   // Collect all setHeader calls in this scope
   function collectHeaders(astNode: TSESTree.Node): void {
-    if (astNode.type === 'CallExpression' && isResponseHeaderCall(astNode)) {
+    if (
+      astNode.type === 'CallExpression' &&
+      isResponseHeaderCall(astNode, responseNames)
+    ) {
       for (const name of extractHeaderNames(astNode)) setHeaders.add(name);
     }
 
@@ -195,6 +211,13 @@ export const noMissingSecurityHeaders = createRule<RuleOptions, MessageIds>({
             items: { type: 'string' },
             default: DEFAULT_REQUIRED_HEADERS,
           },
+          responseNames: {
+            type: 'array',
+            items: { type: 'string' },
+            default: DEFAULT_RESPONSE_NAMES,
+            description:
+              'Names of the response object, ignoring case. Replaces the default.',
+          },
           ignoreInTests: {
             type: 'boolean',
             default: true,
@@ -215,6 +238,7 @@ export const noMissingSecurityHeaders = createRule<RuleOptions, MessageIds>({
     currentOptions,
   ) {
     let requiredHeaders: string[];
+    let responseNames: string[];
     let ignoreInTests: boolean;
     let reportedScopes: Set<string>;
 
@@ -245,7 +269,7 @@ export const noMissingSecurityHeaders = createRule<RuleOptions, MessageIds>({
      */
     function checkCallExpression(node: TSESTree.CallExpression) {
       // Check for res.setHeader, res.header, res.set
-      if (!isResponseHeaderCall(node)) {
+      if (!isResponseHeaderCall(node, responseNames)) {
         return;
       }
 
@@ -259,6 +283,7 @@ export const noMissingSecurityHeaders = createRule<RuleOptions, MessageIds>({
       const missing = checkFunctionForSecurityHeaders(
         node,
         requiredHeaders,
+        responseNames,
         context,
       );
 
@@ -285,8 +310,11 @@ export const noMissingSecurityHeaders = createRule<RuleOptions, MessageIds>({
         // path — a file with no Express in it does no work.
         if (!fileUsesExpress(context.sourceCode.ast)) return false;
 
-        ({ requiredHeaders = DEFAULT_REQUIRED_HEADERS, ignoreInTests = true } =
-          options as Options);
+        ({
+          requiredHeaders = DEFAULT_REQUIRED_HEADERS,
+          responseNames = DEFAULT_RESPONSE_NAMES,
+          ignoreInTests = true,
+        } = options as Options);
 
         const filename = context.filename;
         const isTestFile = ignoreInTests && isTestFilePath(filename);

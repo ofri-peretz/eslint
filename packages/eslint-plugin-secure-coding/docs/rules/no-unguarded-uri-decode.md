@@ -85,7 +85,9 @@ const q = new URL(req.url, base).searchParams.get('q');
 
 ## Options
 
-This rule has no options.
+| Option         | Type       | Default                   | Description                                                                |
+| -------------- | ---------- | ------------------------- | -------------------------------------------------------------------------- |
+| `requestNames` | `string[]` | `["req","request","ctx"]` | Names of the inbound request object, matched exactly. Replaces the default |
 
 ## Not a finding
 

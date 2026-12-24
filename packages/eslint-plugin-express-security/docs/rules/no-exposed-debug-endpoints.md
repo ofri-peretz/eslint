@@ -86,10 +86,11 @@ The rule provides **LLM-optimized error messages** with actionable security guid
 
 ## Configuration
 
-| Option        | Type       | Default           | Description                                                |
-| :------------ | :--------- | :---------------- | :--------------------------------------------------------- |
-| `endpoints`   | `string[]` | `['/debug', ...]` | Custom list of debug/admin endpoints to flag               |
-| `ignoreFiles` | `string[]` | `[]`              | Globs (`**/test/**`) or path substrings of files to ignore |
+| Option             | Type       | Default                        | Description                                                                              |
+| :----------------- | :--------- | :----------------------------- | :--------------------------------------------------------------------------------------- |
+| `endpoints`        | `string[]` | `['/debug', ...]`              | Custom list of debug/admin endpoints to flag                                             |
+| `appReceiverNames` | `string[]` | `['app', 'router', 'express']` | Identifiers that hold the Express app or a router, matched exactly. Replaces the default |
+| `ignoreFiles`      | `string[]` | `[]`                           | Globs (`**/test/**`) or path substrings of files to ignore                               |
 
 ### Example Configuration
 
@@ -299,7 +300,8 @@ The spelling is excused only when nothing shows the handler reporting on the hos
 
 ## ⚙️ Options
 
-| Option        | Type       | Default | Description                                  |
-| ------------- | ---------- | ------- | -------------------------------------------- |
-| `endpoints`   | `string[]` | —       | Custom list of debug/admin endpoints to flag |
-| `ignoreFiles` | `string[]` | —       | List of files or patterns to ignore          |
+| Option             | Type       | Default                      | Description                                                                              |
+| ------------------ | ---------- | ---------------------------- | ---------------------------------------------------------------------------------------- |
+| `endpoints`        | `string[]` | —                            | Custom list of debug/admin endpoints to flag                                             |
+| `appReceiverNames` | `string[]` | `["app","router","express"]` | Identifiers that hold the Express app or a router, matched exactly. Replaces the default |
+| `ignoreFiles`      | `string[]` | —                            | List of files or patterns to ignore                                                      |
