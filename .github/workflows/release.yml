@@ -95,9 +95,7 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: ./.github/actions/setup
-        with:
-          turbo-cache: 'false'
+      - uses: ./.github/actions/release-setup
 
       - name: Diff local versions vs npm
         id: detect
@@ -165,7 +163,16 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: ./.github/actions/setup
+      - uses: ./.github/actions/release-setup
+
+      - name: Restore main's Turbo cache
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: .turbo/cache
+          key: turbo-${{ runner.os }}-shared-${{ github.sha }}
+          restore-keys: |
+            turbo-${{ runner.os }}-shared-
+            turbo-${{ runner.os }}-build-
 
       - name: Build packages
         # `--affected` is wrong here: on a workflow_dispatch from main there's
@@ -212,9 +219,7 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
-      - uses: ./.github/actions/setup
-        with:
-          turbo-cache: 'false'
+      - uses: ./.github/actions/release-setup
 
       - name: Restore dist artifact
         uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8
@@ -527,9 +532,7 @@ jobs:
         with:
           fetch-depth: 0
           fetch-tags: true
-      - uses: ./.github/actions/setup
-        with:
-          turbo-cache: 'false'
+      - uses: ./.github/actions/release-setup
 
       - name: Write run summary
         env:

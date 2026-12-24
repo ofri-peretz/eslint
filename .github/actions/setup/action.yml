@@ -6,13 +6,12 @@
 # affected detection, others don't).
 #
 # Layered caching, fastest-first:
-#   1. node_modules cache keyed on package-lock.json — skips `npm ci` on hit.
-#   2. ~/.npm cache (via setup-node) — falls back to a warm registry on miss.
-#   3. .turbo/cache — Turborepo's task cache, one shared per-OS lineage across
+#   1. node_modules, from ofri-peretz/ts-monorepo-ci/setup — skips `npm ci` on hit.
+#   2. .turbo/cache — Turborepo's task cache, one shared per-OS lineage across
 #      every job and workflow. Written only by pushes to main; branch builds
 #      restore from it read-only so PR traffic can't churn the 10 GB quota.
-#   4. (opt-in) ~/.cache/ms-playwright — Playwright browser binaries.
-#   5. (opt-in) apps/docs/.next/cache — Next.js incremental build cache.
+#   3. (opt-in) ~/.cache/ms-playwright — Playwright browser binaries.
+#   4. (opt-in) apps/docs/.next/cache — Next.js incremental build cache.
 #
 # Node version comes from .nvmrc (single source of truth). Override via the
 # `node-version` input only when intentionally testing a different version
@@ -76,9 +75,8 @@ inputs:
       package it did not change — which the tarball cannot do (measured on run
       33324089803: cache restored, all 32 tasks still missed).
 
-      DEFAULT OFF, DELIBERATELY. This runs a third-party action, and
-      `release.yml` uses this same composite four times. Enabling it by default
-      would put that action into the supply chain of every published package.
+      DEFAULT OFF, DELIBERATELY. This runs a third-party action. release.yml
+      uses `.github/actions/release-setup` instead of this composite.
       Turn it on per job, in PR-CI jobs only — never in a job that publishes,
       signs, or attests.
 
@@ -105,134 +103,51 @@ runs:
       shell: bash
       run: echo "LEFTHOOK=0" >> "$GITHUB_ENV"
 
-    # No `cache: npm` here. ~/.npm is read by `npm ci` and nothing else, and
-    # `npm ci` is skipped whenever the node_modules cache hits — which is the
-    # common case, since its key is the lockfile hash. Every job was therefore
-    # paying a cache lookup + download + post-job save check for an archive it
-    # never opened. Proven in the logs: the "Install dependencies" step starts
-    # and ends in the same millisecond on a hit.
-    #
-    # The miss path stays fast: the ~/.npm restore below is conditional on the
-    # node_modules cache having missed, so a lockfile change still gets a warm
-    # registry cache instead of a cold network install.
-    - name: Setup Node (from .nvmrc)
-      if: inputs.node-version == ''
-      uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
-      with:
-        node-version-file: .nvmrc
-        # Explicit false. Omitting `cache` does NOT disable this: setup-node
-        # v6 defaults `package-manager-cache: true` and auto-detects npm from
-        # package.json#packageManager, so ~/.npm was still being restored on
-        # every job — verified in the run logs ("Auto caching...", "Cache hit
-        # for: node-cache-Linux-x64-npm-..."). The restore below replaces it,
-        # gated on actually needing it.
-        package-manager-cache: false
-
-    - name: Setup Node (override)
-      if: inputs.node-version != ''
+    # Only for a job that installs nothing; the shared setup below brings its own Node.
+    - name: Setup Node (no install)
+      if: inputs.install != 'true'
       uses: actions/setup-node@48b55a011bda9f5d6aeb4c2d9c7362e8dae4041e # v6
       with:
         node-version: ${{ inputs.node-version }}
+        node-version-file: ${{ inputs.node-version == '' && '.nvmrc' || '' }}
         package-manager-cache: false
 
-    - name: Restore node_modules cache (full)
-      if: inputs.install == 'true' && inputs.deps != 'lean'
-      id: node-modules-cache-full
-      uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+    # Deleted after `npm ci`, before the tree is cached. The Claude Code binaries are 2 x ~300 MB
+    # that no job runs. The shared setup drops the musl builds itself, and its cache key includes
+    # this list, so full and lean never share an archive and an edited list starts a new one.
+    - name: List the packages this job never loads
+      id: leave-out
+      if: inputs.install == 'true'
+      shell: bash
+      env:
+        DEPS: ${{ inputs.deps }}
+      run: |
+        {
+          echo 'paths<<END'
+          echo 'node_modules/@anthropic-ai/claude-agent-sdk-*'
+          if [ "$DEPS" = lean ]; then
+            echo 'apps/*/node_modules/*'
+            grep -vE '^(#|$)' .github/lean-node-modules.txt | sed 's#^#node_modules/#'
+          fi
+          echo END
+        } >> "$GITHUB_OUTPUT"
+
+    # Restores node_modules on an exact key, or runs `npm ci`. No ~/.npm cache on a miss: this
+    # repository's caches are close to GitHub's 10 GB limit, and that one evicted the ones jobs use.
+    - name: Install dependencies
+      if: inputs.install == 'true'
+      uses: ofri-peretz/ts-monorepo-ci/setup@c6a502788f5d17d42d974fc43a6375d9ff97e3fb # main, 2026-12-24
       with:
-        path: |
+        node-version: ${{ inputs.node-version }}
+        leave-out: ${{ steps.leave-out.outputs.paths }}
+        # A cache hit has never run them here, and no job needs what they write.
+        scripts-on-hit: "false"
+        node-modules-paths: |
           node_modules
           packages/*/node_modules
           apps/*/node_modules
           tools/*/node_modules
           benchmarks/node_modules
-          # Recursive, and after the positive paths: workspace node_modules are
-          # cached too, so root-relative exclusions missed theirs.
-          # `/**` matters: @actions/glob matches FILES, so `!dir` excludes only
-          # the directory entry and keeps everything inside it. Without the
-          # suffix these two exclusions did nothing.
-          !**/node_modules/.vite/**
-          !**/node_modules/.vite-temp/**
-        key: node-modules-v2-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-
-    # Same tree minus the web dependency closure. A SEPARATE KEY, not a
-    # variant of the one above — sharing a key would let whichever job saved
-    # first decide what every other job restores, and a lean save would then
-    # silently strip Next.js out from under the docs build.
-    #
-    # The exclusions are the ones measured as both large and web-only. The
-    # list is deliberately short: it is a deny-list over a hoisted tree, so
-    # each entry is a claim that nothing in the node lane resolves that module,
-    # and a wrong claim costs a MODULE_NOT_FOUND. `date-fns` is the standing
-    # counter-example — root-declared and web-looking, but imported by
-    # eslint-plugin-import-next, -modularity, -secure-coding and
-    # cwe-analytics-engine, so it stays.
-    # Same paths as the full archive; only the KEY differs. The lean tree is
-    # produced by the install step below, from .github/lean-node-modules.txt,
-    # not by path exclusions — when a positive
-    # pattern matches a directory, actions/cache tars it whole and negations
-    # never apply. Measured three times before that was believed.
-    #
-    # A SEPARATE KEY, not a variant of the full one: sharing a key would let
-    # whichever job saved first decide what every other job restores, and a
-    # lean save would silently strip Next.js out from under the docs build.
-    #
-    # `-v5-` is a manual cache-buster, bumped whenever the trim changes (the
-    # full key's `-v2-` too).
-    # The key is otherwise a function of the lockfile alone, so an edited list
-    # would keep restoring the archive built under the old one.
-    - name: Restore node_modules cache (lean — web tree trimmed)
-      if: inputs.install == 'true' && inputs.deps == 'lean'
-      id: node-modules-cache-lean
-      uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
-      with:
-        path: |
-          node_modules
-          packages/*/node_modules
-          tools/*/node_modules
-          benchmarks/node_modules
-          !**/node_modules/.vite/**
-          !**/node_modules/.vite-temp/**
-        key: node-modules-lean-v5-${{ runner.os }}-${{ hashFiles('package-lock.json') }}
-
-    # Only on a node_modules miss — see the setup-node note above.
-    # `npm config get cache` rather than a hardcoded ~/.npm — an .npmrc or a
-    # non-Linux runner can move it.
-    #
-    # Both cache steps are named because only one of them runs: the other is
-    # skipped and reports an empty `cache-hit`, which is correctly "not a hit".
-    # The npm registry cache was removed on 2026-09-02. It only ever restored on
-    # the path where the node_modules cache had already missed — a lockfile
-    # change — and it held 2.36 GB across four entries.
-    #
-    # Actions cache is capped at 10 GB PER REPOSITORY on every plan, and this
-    # repo measured 9.73 GB across 685 entries: 97% full, so GitHub was evicting
-    # LRU on every write. Under eviction a cache is not free storage, it is a
-    # bidder against every other cache. 2.36 GB held for the rare path was
-    # outbidding node_modules (3.74 GB) and Next.js (2.68 GB) on the common one.
-    #
-    # `npm ci` still runs on that path; it fetches from the registry instead.
-
-    - name: Install dependencies
-      if: inputs.install == 'true' && steps.node-modules-cache-full.outputs.cache-hit != 'true' && steps.node-modules-cache-lean.outputs.cache-hit != 'true'
-      shell: bash
-      env:
-        DEPS: ${{ inputs.deps }}
-      # What this step leaves in node_modules is what the cache saves, whichever
-      # job saves first. Trimming here, not at the end of one job, is what keeps
-      # a job that never trimmed from banking a full tree under the lean key:
-      # both archives had grown to 865 MB, a 14-23 s restore in every job.
-      #
-      # The Claude Code binaries (2 x ~300 MB) come with the agent SDK, and
-      # nothing in this repo starts them. npm also installs the musl builds next to
-      # the glibc ones, and no runner here uses musl.
-      run: |
-        npm ci --prefer-offline --no-audit --fund=false
-        rm -rf node_modules/@anthropic-ai/claude-agent-sdk-*
-        find . -type d -path '*/node_modules/*' -name '*linux*musl*' -prune -exec rm -rf {} +
-        if [ "$DEPS" = lean ]; then
-          grep -vE '^(#|$)' .github/lean-node-modules.txt | sed 's#^#node_modules/#' | xargs rm -rf
-        fi
 
     # Turbo cache — restore-only on branches, restore+save on main.
     #

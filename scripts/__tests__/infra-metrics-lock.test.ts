@@ -294,8 +294,8 @@ describe('turbo remote cache is kept out of the publish path', () => {
   const PUBLISHING = ['release.yml', 'supply-chain-attestation.yml'];
 
   it('defaults to off in the shared composite', () => {
-    // `release.yml` uses this composite four times. The default is what
-    // decides whether it inherits the action.
+    // Dozens of jobs use this composite. The default is what decides
+    // whether they inherit the action.
     const block = setup.slice(setup.indexOf('turbo-remote-cache:'));
     const dflt = block
       .slice(0, block.indexOf('runs:'))
