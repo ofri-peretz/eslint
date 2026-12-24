@@ -21,7 +21,7 @@
       "rules": 36,
       "description": "ESLint security rules for secure coding — detects LDAP, XPath, XXE, GraphQL and template injection, unsafe deserialization, ReDoS, missing authentication, and PII in logs",
       "category": "security",
-      "version": "6.6.0",
+      "version": "6.7.0",
       "published": true
     },
     {
@@ -165,7 +165,7 @@
       "rules": 32,
       "description": "ESLint Express security rules — detects permissive CORS, missing CSRF protection, missing helmet headers, insecure cookies, and GraphQL introspection in production",
       "category": "framework",
-      "version": "4.6.0",
+      "version": "4.7.0",
       "published": true
     },
     {
@@ -197,7 +197,7 @@
       "rules": 66,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.13.9",
+      "version": "5.14.0",
       "published": true
     },
     {
@@ -221,7 +221,7 @@
       "rules": 23,
       "description": "ESLint modernization rules for JavaScript — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)",
       "category": "quality",
-      "version": "4.3.0",
+      "version": "4.3.1",
       "published": true
     },
     {
@@ -268,5 +268,5 @@
   "totalRules": 673,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-12-23"
+  "generatedAt": "2026-12-24"
 }
