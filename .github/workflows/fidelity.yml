@@ -20,6 +20,8 @@ on:
       - 'packages/eslint-devkit/**'
       - 'benchmarks/suites/fidelity/**'
       - '.github/workflows/fidelity.yml'
+      # Rule docs change no lint result, and neither job reads them.
+      - '!packages/eslint-plugin-*/docs/**'
   schedule:
     - cron: '41 4 * * 0' # 04:41 UTC Sunday
   workflow_dispatch:
@@ -59,7 +61,7 @@ jobs:
                grep -qE '^(packages/eslint-devkit/|benchmarks/suites/fidelity/[^/]+\.cjs$|\.github/workflows/fidelity\.yml)'; then
             picked=$all
           else
-            changed=$(git diff --name-only "origin/$BASE_REF"...HEAD)
+            changed=$(git diff --name-only "origin/$BASE_REF"...HEAD -- ':!packages/eslint-plugin-*/docs/*')
             picked=$(for p in $all; do
               echo "$changed" | grep -qE "^(packages/eslint-plugin-$p/|benchmarks/suites/fidelity/models/$p/)" && echo "$p"
             done; true)
