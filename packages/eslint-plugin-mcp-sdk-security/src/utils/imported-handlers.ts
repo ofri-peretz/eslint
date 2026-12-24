@@ -99,37 +99,43 @@ function* callsIn(node: TSESTree.Node): Generator<TSESTree.CallExpression> {
 /** Export name → the root its first-or-k-th parameter receives. */
 type ExportRoots = Map<string, HandlerRoot>;
 
-/** The roots one importer gives the exports of `target`. */
-function rootsFromImporter(
-  importer: string,
-  target: string,
-  parser: unknown,
-  into: ExportRoots,
-): void {
-  const parsed = parseModule(importer, parser);
-  if (parsed === undefined) return;
-  const body = parsed.ast.body;
-  if (
-    !body.some(
-      (s) => s.type === 'ImportDeclaration' && isMcpModule(s.source.value),
-    )
-  )
-    return;
-  // Local name → the name `target` exports it under.
-  const imported = new Map<string, string>();
-  for (const s of body)
-    if (
-      s.type === 'ImportDeclaration' &&
-      resolveRelative(importer, s.source.value) === target
-    )
-      for (const spec of s.specifiers)
-        if (spec.type === 'ImportSpecifier')
-          imported.set(spec.local.name, specName(spec.imported));
-        else if (spec.type === 'ImportDefaultSpecifier')
-          imported.set(spec.local.name, 'default');
-  if (imported.size === 0) return;
+/** One import that a module registers as a tool handler. */
+interface RegisteredImport {
+  /** The specifier it is imported from, as written. */
+  readonly from: string;
+  /** The name that module exports it under. */
+  readonly name: string;
+  readonly root: HandlerRoot;
+}
 
-  for (const call of callsIn(parsed.ast)) {
+// One walk per parsed importer, however many of its handler files are linted.
+// Keyed by specifier, not by resolved file: a handler file created after the
+// walk still resolves.
+const registeredByAst = new WeakMap<
+  TSESTree.Program,
+  readonly RegisteredImport[]
+>();
+
+/** The imports `ast` registers as tool handlers, in source order. */
+function registeredImports(ast: TSESTree.Program): readonly RegisteredImport[] {
+  const cached = registeredByAst.get(ast);
+  if (cached) return cached;
+  const found: RegisteredImport[] = [];
+  registeredByAst.set(ast, found);
+  const imports = ast.body.filter((s) => s.type === 'ImportDeclaration');
+  if (!imports.some((s) => isMcpModule(s.source.value))) return found;
+  // Local name → where it comes from and the name it is exported under there.
+  const imported = new Map<string, { from: string; name: string }>();
+  for (const s of imports) {
+    const from = s.source.value;
+    for (const spec of s.specifiers)
+      if (spec.type === 'ImportSpecifier')
+        imported.set(spec.local.name, { from, name: specName(spec.imported) });
+      else if (spec.type === 'ImportDefaultSpecifier')
+        imported.set(spec.local.name, { from, name: 'default' });
+  }
+
+  for (const call of callsIn(ast)) {
     const reg = readRegistration(call);
     if (reg?.handler === undefined) continue;
     const { handler, schema } = reg;
@@ -139,8 +145,8 @@ function rootsFromImporter(
         if (isClosedSetSchema(value)) closed.add(key);
 
     if (handler.type === 'Identifier') {
-      const name = imported.get(handler.name);
-      if (name !== undefined) into.set(name, { toArgs: [], closed });
+      const source = imported.get(handler.name);
+      if (source) found.push({ ...source, root: { toArgs: [], closed } });
       continue;
     }
     const first = isFunctionNode(handler) ? handler.params[0] : undefined;
@@ -148,16 +154,35 @@ function rootsFromImporter(
     // ponytail: matched by name inside the handler; a nested function that
     // shadows the parameter is not told apart.
     for (const inner of callsIn(handler)) {
-      const name =
+      const source =
         inner.callee.type === 'Identifier'
           ? imported.get(inner.callee.name)
           : undefined;
       const param = inner.arguments.findIndex(
         (a) => a.type === 'Identifier' && a.name === first.name,
       );
-      if (name !== undefined && param >= 0)
-        into.set(name, { toArgs: [], closed, param });
+      if (source && param >= 0)
+        found.push({ ...source, root: { toArgs: [], closed, param } });
     }
+  }
+  return found;
+}
+
+/** The roots one importer gives the exports of `target`. */
+function rootsFromImporter(
+  importer: string,
+  target: string,
+  parser: unknown,
+  into: ExportRoots,
+): void {
+  const parsed = parseModule(importer, parser);
+  if (parsed === undefined) return;
+  const hits = new Map<string, boolean>();
+  for (const { from, name, root } of registeredImports(parsed.ast)) {
+    let hit = hits.get(from);
+    if (hit === undefined)
+      hits.set(from, (hit = resolveRelative(importer, from) === target));
+    if (hit) into.set(name, root);
   }
 }
 
@@ -228,13 +253,15 @@ function computeRoots(
   const result = new Map<TSESTree.Node, HandlerRoot>();
   const file = context.filename;
   if (!path.isAbsolute(file) || !SOURCE.test(file)) return result;
+  // Before any neighbour is read: reading them is most of what this costs, and
+  // a file that exports no function cannot hold a handler.
+  const exported = exportedFunctions(context.sourceCode.ast);
+  if (exported.size === 0) return result;
   const parser = activeParser(context);
   const dir = path.dirname(file);
   const byExport: ExportRoots = new Map();
   for (const importer of [...mcpFilesIn(dir), ...mcpFilesIn(path.dirname(dir))])
     if (importer !== file) rootsFromImporter(importer, file, parser, byExport);
-  if (byExport.size === 0) return result;
-  const exported = exportedFunctions(context.sourceCode.ast);
   for (const [name, root] of byExport) {
     const fn = exported.get(name);
     if (fn) result.set(fn, root);

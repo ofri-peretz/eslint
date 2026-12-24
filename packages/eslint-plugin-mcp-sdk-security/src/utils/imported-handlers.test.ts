@@ -171,6 +171,7 @@ server.tool("h", { h: z.string() }, other);
 server.tool("i", { i: z.string() }, "not a function");
 server.tool("j", { j: z.string() });
 server.tool("k", { k: z.string() }, async (z2) => notFn(z2));
+server.tool("l", { l: z.string() }, declaredHere);
 `,
     });
     const lines = lint(
@@ -274,5 +275,86 @@ server.tool("c", "desc", { foreground_path: z.string() }, async (params) => crea
         'espree',
       ).map((m) => m.line),
     ).toEqual([3]);
+  });
+
+  it('walks an importer once, however many of its handler files are linted', () => {
+    const names = Array.from({ length: 20 }, (_, i) => `tool${i}`);
+    const dir = project({
+      ...Object.fromEntries(
+        names.map((n) => [
+          `${n}.js`,
+          `import fs from "fs/promises";
+export function ${n}(args) { return fs.readFile(args.path); }
+`,
+        ]),
+      ),
+      'server.js': `import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+${names.map((n) => `import { ${n} } from "./${n}.js";`).join('\n')}
+const server = new McpServer({ name: "x", version: "1" });
+${names.map((n) => `server.tool("${n}", "Read", { path: z.string() }, ${n});`).join('\n')}
+`,
+    });
+    // Only a walk of the whole tree reads the last statement's expression.
+    let walks = 0;
+    const counting = {
+      parseForESLint(code: string, options: Record<string, unknown>) {
+        const result = parser.parseForESLint(code, options);
+        if (options['filePath'] === path.join(dir, 'server.js')) {
+          const last = result.ast.body[result.ast.body.length - 1] as object;
+          const expression = Reflect.get(last, 'expression') as unknown;
+          Object.defineProperty(last, 'expression', {
+            enumerable: true,
+            get: () => (walks++, expression),
+          });
+        }
+        return result;
+      },
+    };
+    const linter = new Linter({ configType: 'flat', cwd: root });
+    const found = names.map((n) => {
+      const file = path.join(dir, `${n}.js`);
+      return linter
+        .verify(
+          fs.readFileSync(file, 'utf8'),
+          {
+            files: ['**/*.js'],
+            languageOptions: { parser: counting as unknown as Linter.Parser },
+            plugins: { m: plugin as unknown as Linter.Plugin },
+            rules: { 'm/no-path-traversal-in-tool': 'error' },
+          },
+          file,
+        )
+        .map((m) => m.line);
+    });
+    expect(found).toEqual(names.map(() => [2]));
+    expect(walks).toBe(1);
+  });
+
+  it('reads no neighbour of a file that exports no function', () => {
+    const dir = project({
+      'limits.js': `export const MAX = 10;\n`,
+      'server.js': `import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { MAX } from "./limits.js";
+server.tool("a", { a: z.string() }, MAX);
+`,
+    });
+    const parsed: unknown[] = [];
+    const recording = {
+      parseForESLint(code: string, options: Record<string, unknown>) {
+        parsed.push(path.basename(String(options['filePath'])));
+        return parser.parseForESLint(code, options);
+      },
+    };
+    new Linter({ configType: 'flat', cwd: root }).verify(
+      `export const MAX = 10;\n`,
+      {
+        files: ['**/*.js'],
+        languageOptions: { parser: recording as unknown as Linter.Parser },
+        plugins: { m: plugin as unknown as Linter.Plugin },
+        rules: { 'm/no-path-traversal-in-tool': 'error' },
+      },
+      path.join(dir, 'limits.js'),
+    );
+    expect(parsed).toEqual(['limits.js']);
   });
 });
