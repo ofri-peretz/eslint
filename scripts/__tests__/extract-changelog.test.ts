@@ -65,10 +65,21 @@ function pkg(
 }
 
 function run(dir: string, version: string, ...flags: string[]): string {
-  return execFileSync('npx', ['tsx', SCRIPT, dir, version, ...flags], {
-    encoding: 'utf8',
-    cwd: resolve(__dirname, '..', '..'),
-  });
+  return execFileSync(
+    process.execPath,
+    [
+      '--import',
+      './node_modules/tsx/dist/loader.mjs',
+      SCRIPT,
+      dir,
+      version,
+      ...flags,
+    ],
+    {
+      encoding: 'utf8',
+      cwd: resolve(__dirname, '..', '..'),
+    },
+  );
 }
 
 const SAFE_CHANGELOG = `# pkg
