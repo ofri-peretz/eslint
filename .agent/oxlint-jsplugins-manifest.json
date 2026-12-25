@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-25",
   "totalPlugins": 33,
-  "totalRules": 677,
-  "oxlintCompatible": 677,
+  "totalRules": 682,
+  "oxlintCompatible": 682,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3505,7 +3505,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 66,
+      "ruleCount": 71,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3538,6 +3538,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-accessor-recursion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-accidental-bitwise-operator",
           "portability": "compatible",
           "blockers": [],
@@ -3551,6 +3557,18 @@
         },
         {
           "name": "reliability/no-always-zero-arithmetic",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-array-callback-extra-params",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-array-concat-in-loop",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3676,6 +3694,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-ignored-array-this-argument",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-impossible-char-comparison",
           "portability": "compatible",
           "blockers": [],
@@ -3779,6 +3803,12 @@
         },
         {
           "name": "reliability/no-repeated-compound-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-shared-array-mutation",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

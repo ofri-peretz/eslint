@@ -2979,6 +2979,31 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "no-accessor-recursion": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-array-concat-in-loop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-ignored-array-this-argument": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-array-callback-extra-params": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-shared-array-mutation": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
     "no-combinable-comparison": {
       "environment": "universal",
       "detection": "structural-pattern",

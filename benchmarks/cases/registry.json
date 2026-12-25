@@ -9608,6 +9608,126 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0391",
+      "added": "2026-12-24",
+      "title": "A getter that returns its own property",
+      "rationale": "`get value() { return this.value; }` calls itself until the stack overflows; unicorn/no-accessor-recursion. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class Box {\n  get value() {\n    return this.value;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-accessor-recursion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-accessor-recursion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0392",
+      "added": "2026-12-24",
+      "title": "An array grown by concat inside a loop",
+      "rationale": "`all = all.concat(part)` copies the whole accumulator on every pass, so the loop is quadratic; unicorn/no-array-concat-in-loop. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let all = [];\nfor (const part of parts) {\n  all = all.concat(part);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-array-concat-in-loop",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-array-concat-in-loop.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0393",
+      "added": "2026-12-24",
+      "title": "A thisArg given to an arrow callback",
+      "rationale": "An arrow function has no own `this`, so the `this` passed to `forEach` is ignored; unicorn/no-array-method-this-argument. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const items = [1, 2];\nitems.forEach((item) => {\n  this.add(item);\n}, this);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-ignored-array-this-argument",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-ignored-array-this-argument.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0394",
+      "added": "2026-12-24",
+      "title": "parseInt passed straight to map",
+      "rationale": "`['1', '2', '3'].map(parseInt)` hands the index to parseInt as the radix and returns [1, NaN, NaN]; unicorn/no-array-callback-reference. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const nums = ['1', '2', '3'].map(parseInt);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-array-callback-extra-params",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-array-callback-extra-params.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0395",
+      "added": "2026-12-24",
+      "title": "The sorted result of a caller's array",
+      "rationale": "`items.sort()` reorders the caller's array in place and returns it; unicorn/no-array-sort. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function top(items: number[]) {\n  return items.sort((a, b) => b - a)[0];\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-shared-array-mutation",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-shared-array-mutation.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
