@@ -120,7 +120,7 @@ hash.
 |---|---|---|
 | `build` | `dependsOn: ["^build"]`, `inputs: src/**, tsconfig*, package.json, README, LICENSE, .npmignore` | Read, not experimentally verified. |
 | `test` / `test:coverage` | `dependsOn: ["^build"]`, `inputs: $TURBO_DEFAULT$` | **Verified** by the lock above. |
-| `globalDependencies` | `.oxlintrc.json`, `.markdownlint.json`, `scripts/build-package.ts`, `scripts/lib/**`, `tsconfig.base.json` | Read, not verified. A change to any other root-level input does not invalidate anything. |
+| `globalDependencies` | `.oxlintrc.json`, `.markdownlint.json`, `scripts/build-package.ts` and the three `scripts/lib` files it imports, `tsconfig.base.json` | **Verified** for the build script by the lock above. A change to any other root-level input does not invalidate anything. |
 
 ---
 
