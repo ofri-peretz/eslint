@@ -46,7 +46,9 @@ on:
     - cron: '0 4 * * 0'
 
 concurrency:
-  group: quality-full-${{ github.ref }}
+  # The weekly run has its own group: a merge must not cancel it, and a job of
+  # it that ends `cancelled` then means a timeout, which its alarm reports.
+  group: quality-full-${{ github.event_name == 'schedule' && 'weekly-' || '' }}${{ github.ref }}
   cancel-in-progress: true
 
 permissions:
@@ -166,14 +168,14 @@ jobs:
       # The web lane: `docs` and `@interlace/ui`, the only two workspaces whose
       # tests need the Next.js/React tree. Kept to a separate, small matrix so
       # the node lane can restore a lean `node_modules` — see the `deps` input
-      # on .github/actions/setup. Three shards because `docs` is split three
-      # ways; `@interlace/ui` rides along in the first.
+      # on .github/actions/setup. One shard: its tests take about 40s, less than
+      # setting up a second runner and waiting for it would save.
       - id: web_matrix
         if: steps.decide.outputs.run == 'true'
         env:
           CI_TEST_SHARD_ALL: ${{ github.event_name == 'pull_request' && '0' || '1' }}
           CI_TEST_SHARD_BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
-        run: node scripts/ci-test-shard.mts --matrix 3 --lane web
+        run: node scripts/ci-test-shard.mts --matrix 1 --lane web
 
       # Same treatment for the build matrix. It was static [1,2,3,4], so on a
       # PR touching one plugin all four shards acquired a runner, paid ~24s of
@@ -291,7 +293,7 @@ jobs:
         run: |
           set -euo pipefail
           if [ "$ANY" = "true" ] || [ "$WEB_ANY" = "true" ]; then
-            headline="Unit tests ran: ${COUNT} of 4 node-lane shards and ${WEB_COUNT} of 3 web-lane shards held affected packages."
+            headline="Unit tests ran: ${COUNT} of 4 node-lane shards and ${WEB_COUNT} of 1 web-lane shards held affected packages."
           else
             headline="Unit tests skipped: no package source changed vs the base commit, so no shard in either lane had anything to run."
           fi
@@ -324,8 +326,9 @@ jobs:
   # drift; this runs the directory.
   scripts-tests:
     name: Script & Repo-Config Locks
-    needs: gate
-    if: needs.gate.outputs.run == 'true'
+    # No `needs: gate`: this job reads none of its outputs, and waiting for it
+    # queued the longest job here twice. Same draft rule as the gate's `decide`.
+    if: github.event.pull_request.draft != true || contains(github.event.pull_request.labels.*.name, 'run-full-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 20 # a timeout reads as cancelled, which alerts nobody
     steps:
@@ -531,7 +534,7 @@ jobs:
   # This job keeps the FULL archive and the Next.js build cache, because these
   # two workspaces are the reason both exist.
   test-web:
-    name: Unit Tests — web lane (${{ matrix.shard }}/3)
+    name: Unit Tests — web lane (${{ matrix.shard }}/1)
     needs: gate
     if: needs.gate.outputs.run == 'true' && needs.gate.outputs.web_any == 'true'
     runs-on: ubuntu-latest
@@ -550,11 +553,11 @@ jobs:
           turbo-cache: 'false'
           turbo-remote-cache: 'true'
           next-cache: 'true'
-      - name: Run web shard ${{ matrix.shard }} of 3
+      - name: Run web shard ${{ matrix.shard }} of 1
         env:
           CI_TEST_SHARD_ALL: ${{ github.event_name == 'pull_request' && '0' || '1' }}
           CI_TEST_SHARD_BASE: ${{ github.event.pull_request.base.sha || 'origin/main' }}
-        run: node scripts/ci-test-shard.mts ${{ matrix.shard }} 3 --lane web
+        run: node scripts/ci-test-shard.mts ${{ matrix.shard }} 1 --lane web
 
   build:
     name: Build (${{ matrix.shard }}/4)
@@ -804,7 +807,7 @@ jobs:
             echo "|---|---|---|"
             echo "| Gate                | $(icon "$R_GATE") $R_GATE               | draft/label decision |"
             echo "| Unit tests (node)   | $(icon "$R_TEST") $R_TEST               | plugins/devkit/tools — 4 shards, lean deps, affected-filtered |"
-          echo "| Unit tests (web)    | $(icon "$R_TEST_WEB") $R_TEST_WEB       | \`docs\` + \`@interlace/ui\` — 3 shards, full deps |"
+          echo "| Unit tests (web)    | $(icon "$R_TEST_WEB") $R_TEST_WEB       | \`docs\` + \`@interlace/ui\` — 1 shard, full deps |"
             echo "| Script/config locks | $(icon "$R_SCRIPTS") $R_SCRIPTS         | \`scripts/__tests__\` — outside every workspace |"
             echo "| Build               | $(icon "$R_BUILD") $R_BUILD             | \`turbo run build\`, 4 shards, affected-filtered |"
             echo "| Typecheck           | $(icon "$R_TYPECHECK") $R_TYPECHECK     | \`tsgo --build\` whole-graph (TS7 native) |"
@@ -824,7 +827,6 @@ jobs:
       - name: 🚨 Report a scheduled failure
         if: >-
           failure() && github.event_name == 'schedule'
-          && !contains(needs.*.result, 'cancelled')
         uses: ./.github/actions/report-failure
         with:
           title: 'Scheduled full quality gate is failing'
@@ -872,7 +874,7 @@ jobs:
     needs: [bench-configs, test-scope]
     if: >-
       always() && github.event_name == 'schedule' &&
-      contains(needs.*.result, 'failure')
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
