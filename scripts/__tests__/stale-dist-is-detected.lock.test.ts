@@ -27,7 +27,7 @@
  */
 
 import { describe, it, expect, beforeAll, afterAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import {
   mkdtempSync,
   mkdirSync,
@@ -37,9 +37,16 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { dirname, join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 
 const ROOT = resolve(__dirname, '..', '..');
 const SCRIPT = 'scripts/check-stale-build-artifacts.ts';
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  join(ROOT, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+).href;
+const run = promisify(execFile);
 
 let fixtures: string;
 
@@ -55,17 +62,16 @@ function tree(name: string, files: Record<string, string>): string {
 }
 
 /** Runs the real check against a fixture. Returns its exit code and stderr. */
-function check(packages: string): { code: number; err: string } {
+async function check(packages: string): Promise<{ code: number; err: string }> {
   try {
-    execFileSync('npx', ['tsx', SCRIPT, packages], {
+    await run(process.execPath, ['--import', TSX_LOADER, SCRIPT, packages], {
       cwd: ROOT,
       encoding: 'utf8',
-      stdio: ['ignore', 'ignore', 'pipe'],
     });
     return { code: 0, err: '' };
   } catch (e) {
-    const x = e as { status?: number; stderr?: string };
-    return { code: x.status ?? -1, err: x.stderr ?? '' };
+    const x = e as { code?: number; stderr?: string };
+    return { code: x.code ?? -1, err: x.stderr ?? '' };
   }
 }
 
@@ -76,8 +82,9 @@ afterAll(() => {
   rmSync(fixtures, { recursive: true, force: true });
 });
 
-describe('stale-build-artifacts', () => {
-  it('rejects a dist whose index requires a module dist does not contain', () => {
+// Every case has its own fixture tree, so they can run side by side.
+describe.concurrent('stale-build-artifacts', () => {
+  it('rejects a dist whose index requires a module dist does not contain', async () => {
     // The exact eslint-devkit shape: index emitted the import, the build
     // never emitted the target.
     const packages = tree('broken', {
@@ -86,7 +93,7 @@ describe('stale-build-artifacts', () => {
       'devkit/src/index.ts': 'export {};\n',
     });
 
-    const { code, err } = check(packages);
+    const { code, err } = await check(packages);
 
     expect(code, 'a dist that cannot resolve its own require() is stale').toBe(
       1,
@@ -94,7 +101,7 @@ describe('stale-build-artifacts', () => {
     expect(err).toContain('./types/meta-augmentation');
   });
 
-  it('accepts the same dist once the module is present', () => {
+  it('accepts the same dist once the module is present', async () => {
     // The positive control's negative half: without it, a check that failed
     // on every input would pass the test above.
     const packages = tree('healthy', {
@@ -103,10 +110,10 @@ describe('stale-build-artifacts', () => {
       'devkit/src/index.ts': 'export {};\n',
     });
 
-    expect(check(packages).code).toBe(0);
+    expect((await check(packages)).code).toBe(0);
   });
 
-  it('ignores require() text that is not a call', () => {
+  it('ignores require() text that is not a call', async () => {
     // The scan is a regex over emitted text, so a string literal or a comment
     // holding the same characters matches too. It resolves to nothing and is
     // nobody's bug — a pre-commit hook that fails on it is worse than one
@@ -119,18 +126,18 @@ describe('stale-build-artifacts', () => {
       'devkit/src/index.ts': 'export {};\n',
     });
 
-    const { code, err } = check(packages);
+    const { code, err } = await check(packages);
 
     expect(code, err).toBe(0);
   });
 
-  it('still rejects compiled output shadowing .ts in src/', () => {
+  it('still rejects compiled output shadowing .ts in src/', async () => {
     const packages = tree('shadowed', {
       'devkit/src/index.ts': 'export {};\n',
       'devkit/src/index.js': 'module.exports = {};\n',
     });
 
-    const { code, err } = check(packages);
+    const { code, err } = await check(packages);
 
     expect(code).toBe(1);
     expect(err).toContain('devkit/src/index.js');
@@ -138,21 +145,21 @@ describe('stale-build-artifacts', () => {
 
   // 2026-11-25: devkit's dist resolved every require() and still lacked `valueFollow`, which a
   // plugin's source already imported; `case-registry` crashed minutes into a commit.
-  it('rejects a dist that lacks a value its source index exports', () => {
+  it('rejects a dist that lacks a value its source index exports', async () => {
     const packages = tree('missing-export', {
       'devkit/src/index.ts':
         "export * as valueFollow from './value-follow';\nexport const createRule = 1;\n",
       'devkit/dist/src/index.js': 'exports.createRule=1;\n',
     });
 
-    const { code, err } = check(packages);
+    const { code, err } = await check(packages);
 
     expect(code).toBe(1);
     expect(err).toContain('lacks `valueFollow`');
     expect(err).toContain('npx turbo run build --filter=./packages/devkit');
   });
 
-  it('does not count type exports or code inside strings as exports', () => {
+  it('does not count type exports or code inside strings as exports', async () => {
     const packages = tree('types-and-strings', {
       'devkit/src/index.ts':
         "export type { Options } from './o';\nexport interface Shape { a: 1 }\n" +
@@ -161,7 +168,7 @@ describe('stale-build-artifacts', () => {
         'exports.sample="export const handler = () => 1";\n',
     });
 
-    const { code, err } = check(packages);
+    const { code, err } = await check(packages);
 
     expect(code, err).toBe(0);
   });
@@ -182,8 +189,8 @@ describe('stale-build-artifacts', () => {
       return packages;
     };
 
-    it('rejects a devkit source touched after the build, naming the rebuild', () => {
-      const { code, err } = check(devkit('devkit-touched', 60, 0));
+    it('rejects a devkit source touched after the build, naming the rebuild', async () => {
+      const { code, err } = await check(devkit('devkit-touched', 60, 0));
 
       expect(code, err).toBe(1);
       expect(err).toContain(
@@ -191,13 +198,13 @@ describe('stale-build-artifacts', () => {
       );
     });
 
-    it('accepts the build once it is newer than the source', () => {
-      const { code, err } = check(devkit('devkit-rebuilt', 0, 60));
+    it('accepts the build once it is newer than the source', async () => {
+      const { code, err } = await check(devkit('devkit-rebuilt', 0, 60));
 
       expect(code, err).toBe(0);
     });
 
-    it('leaves a plugin dist alone: the hooks load plugins from src', () => {
+    it('leaves a plugin dist alone: the hooks load plugins from src', async () => {
       const packages = tree('plugin-touched', {
         'eslint-plugin-x/src/index.ts': 'export const rules = 1;\n',
         'eslint-plugin-x/dist/src/index.js': 'exports.rules=1;\n',
@@ -209,7 +216,7 @@ describe('stale-build-artifacts', () => {
         now - 60,
       );
 
-      const { code, err } = check(packages);
+      const { code, err } = await check(packages);
 
       expect(code, err).toBe(0);
     });

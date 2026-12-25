@@ -23,14 +23,34 @@
  *     worse, so that a question it could not answer passes as healthy.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  beforeEach,
+  afterAll,
+  afterEach,
+} from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync, chmodSync } from 'node:fs';
+import {
+  mkdtempSync,
+  mkdirSync,
+  rmSync,
+  writeFileSync,
+  chmodSync,
+  cpSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const SCRIPT = resolve(__dirname, '..', 'check-release-liveness.ts');
 const REPO_ROOT = resolve(__dirname, '..', '..');
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+).href;
 
 let repo: string;
 let stubs: string;
@@ -55,19 +75,21 @@ function stub(name: string, body: string) {
   chmodSync(p, 0o755);
 }
 
-function run(extraEnv: Record<string, string> = {}): { out: string; status: number } {
+function run(extraEnv: Record<string, string> = {}): {
+  out: string;
+  status: number;
+} {
   const env = { ...process.env };
   delete env.GIT_DIR;
   delete env.GIT_WORK_TREE;
 
-  const result = spawnSync('tsx', [SCRIPT], {
+  const result = spawnSync(process.execPath, ['--import', TSX_LOADER, SCRIPT], {
     cwd: repo,
     encoding: 'utf8',
     env: {
       ...env,
-      // Stubs first, then the repo-local bin so `tsx` resolves to the pinned
-      // version rather than whatever npx would fetch.
-      PATH: `${stubs}:${join(REPO_ROOT, 'node_modules', '.bin')}:${env.PATH ?? ''}`,
+      // Stubs first, so the script's `npm` and `gh` are the stubbed ones.
+      PATH: `${stubs}:${env.PATH ?? ''}`,
       // Zero delay: these tests assert the RETRY COUNT and its findings, not
       // the wait between attempts. The production delay (15s) exists to ride
       // out real npm registry propagation lag -- see check-release-liveness.ts.
@@ -82,28 +104,48 @@ function run(extraEnv: Record<string, string> = {}): { out: string; status: numb
   };
 }
 
-beforeEach(() => {
-  repo = mkdtempSync(join(tmpdir(), 'liveness-'));
-  stubs = mkdtempSync(join(tmpdir(), 'liveness-bin-'));
+// The base repository is built once and copied per test.
+let template: string;
+
+beforeAll(() => {
+  template = repo = mkdtempSync(join(tmpdir(), 'liveness-base-'));
 
   git('init', '-q', '-b', 'main');
   git('config', 'user.email', 'test@example.com');
   git('config', 'user.name', 'Test');
   git('config', 'commit.gpgsign', 'false');
+  // A commit starts background maintenance, whose lock file can vanish mid-copy.
+  git('config', 'maintenance.auto', 'false');
 
   mkdirSync(join(repo, '.changeset'), { recursive: true });
   mkdirSync(join(repo, 'packages'), { recursive: true });
   // In sync with the registry, so version drift never confounds a changeset
   // assertion. `npm view <pkg>@latest version` -> 1.0.0.
-  write('packages/x/package.json', '{"name":"eslint-plugin-x","version":"1.0.0"}');
+  write(
+    'packages/x/package.json',
+    '{"name":"eslint-plugin-x","version":"1.0.0"}',
+  );
   // A second healthy package, so a test about ONE unreachable package is not
   // silently also a test about the "this run compared nothing" guard.
-  write('packages/y/package.json', '{"name":"eslint-plugin-y","version":"1.0.0"}');
-  stub('npm', 'echo 1.0.0');
-  stub('gh', 'echo 0'); // no open Version PR
+  write(
+    'packages/y/package.json',
+    '{"name":"eslint-plugin-y","version":"1.0.0"}',
+  );
 
   git('add', '-A');
   git('commit', '-q', '-m', 'base');
+});
+
+afterAll(() => {
+  rmSync(template, { recursive: true, force: true });
+});
+
+beforeEach(() => {
+  repo = mkdtempSync(join(tmpdir(), 'liveness-'));
+  cpSync(template, repo, { recursive: true });
+  stubs = mkdtempSync(join(tmpdir(), 'liveness-bin-'));
+  stub('npm', 'echo 1.0.0');
+  stub('gh', 'echo 0'); // no open Version PR
 });
 
 afterEach(() => {
@@ -218,7 +260,10 @@ describe('changesets are read from main, not the checkout', () => {
 
 describe('an unpublished bump is reported', () => {
   it('flags a package whose version on main is ahead of npm', () => {
-    write('packages/x/package.json', '{"name":"eslint-plugin-x","version":"1.1.0"}');
+    write(
+      'packages/x/package.json',
+      '{"name":"eslint-plugin-x","version":"1.1.0"}',
+    );
     git('add', '-A');
     git('commit', '-q', '-m', 'chore: version packages');
 
@@ -240,7 +285,10 @@ describe('an unpublished bump is reported', () => {
  */
 describe('registry propagation lag is retried before it becomes a finding', () => {
   it('does not flag a package that catches up to npm within the retry budget', () => {
-    write('packages/x/package.json', '{"name":"eslint-plugin-x","version":"1.1.0"}');
+    write(
+      'packages/x/package.json',
+      '{"name":"eslint-plugin-x","version":"1.1.0"}',
+    );
     git('add', '-A');
     git('commit', '-q', '-m', 'chore: version packages');
 
@@ -267,7 +315,10 @@ describe('registry propagation lag is retried before it becomes a finding', () =
   });
 
   it('still flags a package that stays ahead of npm through every retry', () => {
-    write('packages/x/package.json', '{"name":"eslint-plugin-x","version":"1.1.0"}');
+    write(
+      'packages/x/package.json',
+      '{"name":"eslint-plugin-x","version":"1.1.0"}',
+    );
     git('add', '-A');
     git('commit', '-q', '-m', 'chore: version packages');
     // Default stub (beforeEach) always answers 1.0.0 -- a genuine stall,
@@ -292,7 +343,10 @@ describe('registry propagation lag is retried before it becomes a finding', () =
  */
 describe('a release still running is not reported as a stall', () => {
   it('does not flag a package ahead of npm while release.yml has an in-progress run', () => {
-    write('packages/x/package.json', '{"name":"eslint-plugin-x","version":"1.1.0"}');
+    write(
+      'packages/x/package.json',
+      '{"name":"eslint-plugin-x","version":"1.1.0"}',
+    );
     git('add', '-A');
     git('commit', '-q', '-m', 'chore: version packages');
     // npm never catches up within the retry budget -- the publish job simply
@@ -313,7 +367,10 @@ describe('a release still running is not reported as a stall', () => {
   });
 
   it('still flags the same package once release.yml is no longer running', () => {
-    write('packages/x/package.json', '{"name":"eslint-plugin-x","version":"1.1.0"}');
+    write(
+      'packages/x/package.json',
+      '{"name":"eslint-plugin-x","version":"1.1.0"}',
+    );
     git('add', '-A');
     git('commit', '-q', '-m', 'chore: version packages');
     // Default stub (beforeEach) reports 0 in-progress runs for every `gh`
