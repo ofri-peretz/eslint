@@ -32,6 +32,10 @@ A structure's depth is itself plus every control structure enclosing it: `if`,
 `try`. The rule reports a conditional (`if`, `switch`) or a loop whose depth
 exceeds `maxDepth` (default 4).
 
+A function body starts a new nesting context: a callback is counted from its own
+body, not from the structures around the call. A `try` too is reported once it
+sits at depth `maxDepth` or deeper.
+
 An `else if` is a link of a flat chain, not a nested level: a long
 `if / else if / else` chain sits at depth one.
 
@@ -116,7 +120,8 @@ export default [
 
 ## Known False Negatives
 
-### A `try` block as the deepest structure
+### Nesting made of expressions
 
-**Why**: `try` adds a level to what it encloses but is neither a conditional nor
-a loop, so it is not reported itself.
+**Why**: Only statements count as a level: `if`, loops, `switch` and `try`. Nested
+ternaries and `&&`/`||` chains deepen the code without adding a level, so they are
+not reported here (use `no-unnecessary-nested-ternary` or `cognitive-complexity`).
