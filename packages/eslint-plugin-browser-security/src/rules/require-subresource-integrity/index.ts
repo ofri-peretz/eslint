@@ -205,11 +205,9 @@ export const requireSubresourceIntegrity = createRule<RuleOptions, MessageIds>({
         }
         const tag = staticString(init.arguments[0])?.toLowerCase();
         if (tag !== 'script' && tag !== 'link') return;
-        const variable = context.sourceCode
-          .getDeclaredVariables(node)
-          .find((v) => v.name === (node.id as TSESTree.Identifier).name);
-        if (variable === undefined) return;
-        elements.set(variable, {
+        // An identifier declarator declares exactly one variable.
+        const [variable] = context.sourceCode.getDeclaredVariables(node);
+        elements.set(variable!, {
           tag,
           load: null,
           url: null,

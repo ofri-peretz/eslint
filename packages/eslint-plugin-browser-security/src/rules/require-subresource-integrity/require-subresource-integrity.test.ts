@@ -25,6 +25,64 @@ const HASH =
 ruleTester.run('require-subresource-integrity', requireSubresourceIntegrity, {
   valid: [
     {
+      name: 'a member-expression tag',
+      code: `<Foo.script src="https://cdn.example.com/a.js" />`,
+    },
+    {
+      name: 'another method on a created element',
+      code: `const s = document.createElement('script');
+s.remove();`,
+    },
+    {
+      name: 'a link with no rel',
+      code: `<link href="https://cdn.example.com/a.css" />`,
+    },
+    {
+      name: 'a script with a valueless attribute and no src',
+      code: `<script async />`,
+    },
+    {
+      name: 'an empty expression container',
+      code: `<script src={/* later */} />`,
+    },
+    {
+      name: 'a createElement with a dynamic tag',
+      code: `const s = document.createElement(tag);
+s.src = 'https://cdn.example.com/a.js';`,
+    },
+    {
+      name: 'a compound assignment is not a load',
+      code: `const s = document.createElement('script');
+s.src += 'https://cdn.example.com/a.js';`,
+    },
+    {
+      name: 'a computed property that is not known',
+      code: `const s = document.createElement('script');
+s[key] = 'https://cdn.example.com/a.js';`,
+    },
+    {
+      name: 'setAttribute with a dynamic name',
+      code: `const s = document.createElement('script');
+s.setAttribute(name, 'https://cdn.example.com/a.js');`,
+    },
+    {
+      name: 'a rel that is not known',
+      code: `const l = document.createElement('link');
+l.rel = kind;
+l.href = 'https://cdn.example.com/a.css';`,
+    },
+    {
+      name: 'element handed to a computed method',
+      code: `const s = document.createElement('script');
+s.src = 'https://cdn.example.com/a.js';
+helpers[kind](s);`,
+    },
+    {
+      name: 'a plain assignment to a variable',
+      code: `let s;
+s = 'https://cdn.example.com/a.js';`,
+    },
+    {
       name: 'http script is left to the transport rules',
       code: '<script src="http://cdn.example.com/a.js" />',
     },
@@ -129,6 +187,11 @@ o.src = 'https://cdn.example.com/a.js';`,
     },
   ],
   invalid: [
+    {
+      name: 'a namespaced attribute does not hide the src',
+      code: '<script data:x="1" src="https://cdn.example.com/a.js" />',
+      errors: err,
+    },
     {
       name: 'cross-origin script',
       code: '<script src="https://cdn.example.com/a.js" />',
