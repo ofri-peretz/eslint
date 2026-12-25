@@ -127,7 +127,18 @@ describe('lefthook: no two turbo processes share one cache', () => {
   // nothing local runs them; add them back to the commit and every commit waits for all of them.
   it('tests the affected packages at push, not again on every commit', () => {
     expect(turboInvocations(hooks['pre-commit'] ?? [])).toEqual([]);
-    expect(hooks['pre-push']!.join('\n')).toMatch(/--filter=\.\.\.\[origin\/main\][^\n]*turbo run test \$FILTER/);
+    expect(hooks['pre-push']!.join('\n')).toMatch(
+      /--filter=\.\.\.\[origin\/main\][^\n]*turbo run test \$FILTER/,
+    );
+  });
+
+  // The alarm stops bash, not turbo: the push still waits for the suites, then fails although they
+  // passed (2026-12-24: every task passed after 1241 s, limit 420). So it must outlast a slow pass.
+  it('gives the affected suites time to finish on a loaded machine', () => {
+    const [push] = turboInvocations(hooks['pre-push']!);
+    expect(Number(/\balarm (\d+)/.exec(push!)?.[1])).toBeGreaterThanOrEqual(
+      1800,
+    );
   });
 
   /**
@@ -143,7 +154,9 @@ describe('lefthook: no two turbo processes share one cache', () => {
    */
   it('no parallel command reads dist/ while the build writes it', () => {
     const commands = hooks['pre-push'] ?? [];
-    const consumers = commands.filter((c) => DIST_CONSUMERS.some((s) => c.includes(s)));
+    const consumers = commands.filter((c) =>
+      DIST_CONSUMERS.some((s) => c.includes(s)),
+    );
     for (const cmd of consumers) {
       expect(
         /turbo\s+run\s+[^\n]*\bbuild\b[^\n]*&&/.test(cmd),
@@ -159,9 +172,9 @@ const DIST_CONSUMERS = ['oxlint:shims:verify', 'lint:severity-consistency'];
 
 describe('the lock itself', () => {
   it('flags two bare invocations', () => {
-    expect(
-      allCacheDirsDistinct(['turbo run build', 'turbo run test']),
-    ).toBe(false);
+    expect(allCacheDirsDistinct(['turbo run build', 'turbo run test'])).toBe(
+      false,
+    );
   });
 
   it('accepts distinct cache dirs', () => {
@@ -188,7 +201,9 @@ describe('the lock itself', () => {
   });
 
   it('ignores comments and blank lines when parsing', () => {
-    const hooks = parseHookCommands(['# comment', '', 'pre-push:', '  a:', '    run: echo hi'].join('\n'));
+    const hooks = parseHookCommands(
+      ['# comment', '', 'pre-push:', '  a:', '    run: echo hi'].join('\n'),
+    );
     expect(hooks['pre-push']).toEqual(['echo hi']);
   });
 
@@ -217,7 +232,14 @@ describe('the lock itself', () => {
 
   it('sees a turbo invocation hidden inside a block scalar', () => {
     const hooks = parseHookCommands(
-      ['pre-push:', '  a:', '    run: npx turbo run build', '  b:', '    run: |', '      npx turbo run test'].join('\n'),
+      [
+        'pre-push:',
+        '  a:',
+        '    run: npx turbo run build',
+        '  b:',
+        '    run: |',
+        '      npx turbo run test',
+      ].join('\n'),
     );
     // Two separate turbo processes — the very thing this file guards — and the
     // old parser reported only one.
@@ -226,7 +248,14 @@ describe('the lock itself', () => {
 
   it('stops the block at the next key rather than swallowing the file', () => {
     const hooks = parseHookCommands(
-      ['pre-push:', '  a:', '    run: |', '      echo one', '  b:', '    run: echo two'].join('\n'),
+      [
+        'pre-push:',
+        '  a:',
+        '    run: |',
+        '      echo one',
+        '  b:',
+        '    run: echo two',
+      ].join('\n'),
     );
     expect(hooks['pre-push']).toEqual(['echo one', 'echo two']);
   });
