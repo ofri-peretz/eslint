@@ -47,6 +47,8 @@
     "MD049": false
   },
   "ignores": [
+    // Written by `check:computed-keys`, which runs beside this check in CI.
+    "benchmarks/RULE_CASES.md",
     "node_modules",
     "**/node_modules",
     // Third-party source cloned by benchmarks/suites/ilb-real-source. Not ours to lint,

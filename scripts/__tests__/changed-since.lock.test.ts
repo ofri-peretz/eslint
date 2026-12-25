@@ -219,11 +219,11 @@ describe('the scope', () => {
       .split(/\n {2}[a-z][\w-]*:\n/)[0];
 
   it('checks the formatting of a change, and all of it on main', () => {
-    const scoped = job('quality.yml', 'format-drift');
-    // Two commits: HEAD^1 is what the change was merged onto.
-    expect(scoped).toMatch(/^ +fetch-depth: 2\b/m);
+    const scoped = job('quality.yml', 'oxlint');
+    // Every commit, so HEAD^1, what the change was merged onto, is there.
+    expect(scoped).toMatch(/^ +fetch-depth: 0\b/m);
     expect(scoped).toContain(
-      'run: npm run --silent check:format-drift -- --since=HEAD^1\n',
+      '\n          npm run --silent check:format-drift -- --since=HEAD^1\n',
     );
     // In quality-full.yml because its final gate reports a red main.
     expect(job('quality-full.yml', 'scripts-tests')).toContain(

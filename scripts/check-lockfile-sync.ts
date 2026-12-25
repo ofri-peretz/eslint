@@ -29,9 +29,11 @@ import process from 'node:process';
 
 const REPO_ROOT = join(fileURLToPath(import.meta.url), '..', '..');
 
+// Without `--ignore-scripts` even a dry run fires `preinstall` and `prepare`,
+// which judge this checkout's node_modules and git hooks, not the lock file.
 const result = spawnSync(
   'npm',
-  ['ci', '--dry-run', '--no-audit', '--no-fund'],
+  ['ci', '--dry-run', '--ignore-scripts', '--no-audit', '--no-fund'],
   {
     cwd: REPO_ROOT,
     encoding: 'utf8',

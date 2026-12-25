@@ -205,7 +205,7 @@
       "rules": 62,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
-      "version": "4.7.3",
+      "version": "4.7.4",
       "published": true
     },
     {

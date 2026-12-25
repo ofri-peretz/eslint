@@ -17,7 +17,7 @@
 import { afterAll, describe, it, expect } from 'vitest';
 import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
-import { spawnSync } from 'node:child_process';
+import { spawn, spawnSync } from 'node:child_process';
 import { resolve, join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
@@ -32,16 +32,24 @@ const HOOK = join(REPO_ROOT, '.claude/hooks/guard-bash.mjs');
 const BARE = mkdtempSync(join(tmpdir(), 'guard-bash-bare-'));
 afterAll(() => rmSync(BARE, { recursive: true, force: true }));
 
-function decision(
+async function decision(
   command: string,
   bash: Record<string, unknown> = { timeout: 600_000 },
   projectDir: string = BARE,
-): string | null {
-  const r = spawnSync(process.execPath, [HOOK], {
-    input: JSON.stringify({ tool_input: { command, ...bash } }),
-    encoding: 'utf8',
-    env: { ...process.env, CLAUDE_PROJECT_DIR: projectDir },
-  });
+): Promise<string | null> {
+  const r = await new Promise<{ status: number | null; stdout: string }>(
+    (done, fail) => {
+      const child = spawn(process.execPath, [HOOK], {
+        env: { ...process.env, CLAUDE_PROJECT_DIR: projectDir },
+        stdio: ['pipe', 'pipe', 'ignore'],
+      });
+      let stdout = '';
+      child.stdout.setEncoding('utf8').on('data', (d) => (stdout += d));
+      child.on('error', fail);
+      child.on('close', (status) => done({ status, stdout }));
+      child.stdin.end(JSON.stringify({ tool_input: { command, ...bash } }));
+    },
+  );
   expect(r.status).toBe(0);
   if (!r.stdout.trim()) return null;
   return (
@@ -51,7 +59,7 @@ function decision(
   ).hookSpecificOutput.permissionDecision;
 }
 
-describe('guard-bash hook', () => {
+describe.concurrent('guard-bash hook', () => {
   it.each([
     'git commit --no-verify -m x',
     'git push --no-verify origin main',
@@ -60,8 +68,8 @@ describe('guard-bash hook', () => {
     'cd repo && git commit --no-verify',
     'until gh pr view 5 --json state | grep MERGED; do sleep 30; done',
     'while true; do gh run list; sleep 10; done',
-  ])('denies %j', (command) => {
-    expect(decision(command)).toBe('deny');
+  ])('denies %j', async (command) => {
+    expect(await decision(command)).toBe('deny');
   });
 
   it.each([
@@ -72,12 +80,14 @@ describe('guard-bash hook', () => {
     'git log -n 3',
     'LEFTHOOK=0 npm ci',
     'sleep 5',
-  ])('has no opinion on %j', (command) => {
-    expect(decision(command)).toBeNull();
+  ])('has no opinion on %j', async (command) => {
+    expect(await decision(command)).toBeNull();
   });
 
-  it("denies, in this repo, a commit message this repo's commit-msg stations reject", () => {
-    expect(decision('git commit -m "x"', undefined, REPO_ROOT)).toBe('deny');
+  it("denies, in this repo, a commit message this repo's commit-msg stations reject", async () => {
+    expect(await decision('git commit -m "x"', undefined, REPO_ROOT)).toBe(
+      'deny',
+    );
   });
 
   it('has no opinion on a payload it cannot parse', () => {
@@ -109,20 +119,20 @@ const CASES = JSON.parse(
   hooked: [string, Record<string, unknown>, boolean][];
 };
 
-describe('guard-bash hook: its own self-test cases', () => {
-  it.each(CASES.deny)('denies %j', (command) => {
-    expect(decision(command)).toBe('deny');
+describe.concurrent('guard-bash hook: its own self-test cases', () => {
+  it.each(CASES.deny)('denies %j', async (command) => {
+    expect(await decision(command)).toBe('deny');
   });
-  it.each(CASES.allow)('allows %j', (command) => {
-    expect(decision(command)).toBeNull();
+  it.each(CASES.allow)('allows %j', async (command) => {
+    expect(await decision(command)).toBeNull();
   });
-  it.each(CASES.ask)('asks a person before %j', (command) => {
-    expect(decision(command)).toBe('ask');
+  it.each(CASES.ask)('asks a person before %j', async (command) => {
+    expect(await decision(command)).toBe('ask');
   });
   it.each(CASES.hooked)(
     'a hooked git call %j with %j is denied: %s',
-    (command, bash, denied) => {
-      expect(decision(command, bash)).toBe(denied ? 'deny' : null);
+    async (command, bash, denied) => {
+      expect(await decision(command, bash)).toBe(denied ? 'deny' : null);
     },
   );
 });

@@ -29,11 +29,11 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 33    | 1      | 32       |
+| `recommended` | 53    | 1      | 52       |
 
 ### `recommended`
 
-33 rules:
+53 rules:
 
 README.md describes each rule.
 
