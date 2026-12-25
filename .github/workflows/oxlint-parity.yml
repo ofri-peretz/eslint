@@ -71,35 +71,23 @@ permissions:
   contents: read
 
 jobs:
+  # A pull request decides from its own event, in each job's `if:`. A job that
+  # waits for this one queues for a runner twice. Skipped on pull requests, so
+  # it holds no runner there.
   gate:
     name: Gate
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 1
     outputs:
       run: ${{ steps.decide.outputs.run }}
     steps:
       - id: decide
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          IS_DRAFT: ${{ github.event.pull_request.draft }}
-          HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'run-full-ci') }}
-        run: |
-          set -euo pipefail
-          if [[ "$EVENT_NAME" != "pull_request" ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [[ "$IS_DRAFT" == "false" ]] || [[ "$HAS_LABEL" == "true" ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Draft PR without \`run-full-ci\` label — skipping oxlint parity gate."
-          fi
+        run: echo "run=true" >> "$GITHUB_OUTPUT"
 
   static-audit:
     name: Audit + shim drift (no build required)
-    needs: gate
-    if: needs.gate.outputs.run == 'true'
+    if: github.event.pull_request.draft != true || contains(github.event.pull_request.labels.*.name, 'run-full-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:

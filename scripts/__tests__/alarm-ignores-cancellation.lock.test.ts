@@ -42,22 +42,33 @@ function conditionOf(yaml: string, step: string): string {
   expect(at, `no step named "${step}" in quality-full.yml`).toBeGreaterThan(-1);
   const after = yaml.slice(at);
   const next = after.indexOf('\n      - ', 1);
-  return (next === -1 ? after : after.slice(0, next)).replace(/\s+/g, ' ');
+  // Comments above the next step belong to that step, not to this condition.
+  return (next === -1 ? after : after.slice(0, next))
+    .replace(/^\s*#.*$/gm, '')
+    .replace(/\s+/g, ' ');
 }
 
 describe('a superseded run is not a broken main', () => {
   const yaml = readFileSync(WORKFLOW, 'utf-8');
 
-  it.each(['🚨 Report a broken main', '🚨 Report a scheduled failure'])(
-    '%s does not fire when a job was cancelled',
-    (step) => {
-      expect(
-        conditionOf(yaml, step),
-        `${step} fires on failure() alone, so cancel-in-progress on a back-to-back ` +
-          `merge files a false alarm — see #993`,
-      ).toContain("!contains(needs.*.result, 'cancelled')");
-    },
-  );
+  it('the broken-main alarm does not fire when a job was cancelled', () => {
+    expect(
+      conditionOf(yaml, '🚨 Report a broken main'),
+      'it fires on failure() alone, so cancel-in-progress on a back-to-back ' +
+        'merge files a false alarm — see #993',
+    ).toContain("!contains(needs.*.result, 'cancelled')");
+  });
+
+  it('the weekly alarm does fire, because nothing but a timeout cancels that run', () => {
+    // A job that hits its time limit ends `cancelled` (#2336). That is only
+    // safe to report while a merge cannot cancel the weekly run.
+    expect(yaml).toContain(
+      "group: quality-full-${{ github.event_name == 'schedule' && 'weekly-' || '' }}${{ github.ref }}",
+    );
+    expect(conditionOf(yaml, '🚨 Report a scheduled failure')).not.toContain(
+      "'cancelled'",
+    );
+  });
 
   it('still fires on a real failure', () => {
     // The guard must narrow the alarm, not disable it: `failure()` has to stay.

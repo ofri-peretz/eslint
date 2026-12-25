@@ -122,26 +122,15 @@ function declaresTrimmed(manifest: {
 /**
  * Packages split across several CI shards with `vitest --shard`.
  *
- * LPT bucketing cannot produce a shard faster than the single largest item, so
- * while a package is one indivisible unit it is a floor on the whole gate. On
- * 2026-08-30 `docs` was that floor: 144s against 19-47s for every other shard,
- * and it alone was the critical path of the REQUIRED `Quality (Full) Gate`.
- * Rebalancing could not have helped — only splitting the item can.
+ * Empty on purpose. `docs` was split while it took 144s and held up the whole
+ * gate. Since its tests stopped rebuilding 20 plugins (#2349) all of it takes
+ * about 40s, and three slices spent three of the account's 20 runners, each
+ * with 20s of setup, to save half a minute. Add a package here only when its
+ * tests alone outlast the slowest other job.
  *
- * Slice count is chosen against the partition floor, not minimised. Total test
- * work is ~375s over 10 shards, so no bucketing can beat ~37s average however
- * finely anything is split — the goal is only to get the largest item BELOW
- * that floor so LPT can actually reach it. At 6 slices `docs` contributes ~24s
- * per slice, comfortably under. Splitting further buys nothing: each extra
- * shard pays ~12-16s to acquire a runner, and the gate is then bounded by
- * `Build` (45s) and `Benchmark configs load` (50s) regardless.
- *
- * The repo is public, so Actions minutes are free — the constraint here is the
- * concurrent-job cap and per-runner startup, not billing.
- *
- * NOT applied when collecting coverage — see `wantCoverage` below.
+ * NOT applied when collecting coverage, see `wantCoverage` below.
  */
-const SPLIT_ACROSS_SHARDS: Record<string, number> = { docs: 3 };
+const SPLIT_ACROSS_SHARDS: Record<string, number> = {};
 
 /**
  * Fallback weight when a package is not in the duration profile. See shardCost.
