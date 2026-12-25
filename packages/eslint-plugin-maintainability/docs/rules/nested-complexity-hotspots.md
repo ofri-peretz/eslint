@@ -30,6 +30,10 @@ A structure's depth is itself plus every control structure enclosing it: `if`,
 `try`. The rule reports a conditional (`if`, `switch`) or a loop whose depth
 exceeds `maxDepth` (default 4).
 
+A function body starts a new nesting context: a callback is counted from its own
+body, not from the structures around the call. A `try` too is reported once it
+sits at depth `maxDepth` or deeper.
+
 An `else if` is a link of a flat chain, not a nested level: a long
 `if / else if / else` chain sits at depth one.
 
@@ -107,10 +111,3 @@ export default [
 
 - **[ESLint max-depth](https://eslint.org/docs/latest/rules/max-depth)** - The core rule this one follows
 - **[Replace Nested Conditional with Guard Clauses](https://refactoring.guru/replace-nested-conditional-with-guard-clauses)** - The refactoring it suggests
-
-## Known False Negatives
-
-### A `try` block as the deepest structure
-
-**Why**: `try` adds a level to what it encloses but is neither a conditional nor
-a loop, so it is not reported itself.

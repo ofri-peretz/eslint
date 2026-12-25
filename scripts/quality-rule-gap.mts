@@ -146,10 +146,9 @@ const MAP: Record<string, string> = {
   'sonarjs/no-identical-functions':
     'covered:maintainability/identical-functions',
   'sonarjs/no-nested-conditional': 'covered:maintainability/no-nested-ternary',
-  'sonarjs/cyclomatic-complexity':
-    'partial:maintainability/nested-complexity-hotspots',
+  'sonarjs/cyclomatic-complexity': 'core:complexity',
   'sonarjs/nested-control-flow':
-    'partial:maintainability/nested-complexity-hotspots',
+    'covered:maintainability/nested-complexity-hotspots',
   'sonarjs/no-redundant-assignments':
     'covered:maintainability/no-redundant-assignment',
   'unicorn/isolated-functions':
