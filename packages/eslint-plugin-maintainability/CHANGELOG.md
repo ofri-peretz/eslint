@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-maintainability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.7.4
+
+### Patch Changes
+
+- **🐛 Fix** — `nested-complexity-hotspots`: a function body now starts a new nesting context (callbacks no longer inherit the depth of the code around the call), and a `try` nested too deep is reported.
+
 ## 4.7.3
 
 ### Patch Changes

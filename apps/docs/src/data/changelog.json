@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1912,
+  "releaseCount": 1914,
   "packageCount": 68,
-  "entryCount": 3889,
+  "entryCount": 3891,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.7.4",
+      "date": "2026-12-25T03:22:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.7.4`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.7.4",
+      "date": "2026-12-25T03:21:20Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`nested-complexity-hotspots`: a function body now starts a new nesting context (callbacks no longer inherit the depth of the code around the call), and a `try` nested too deep is reported.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-express-security",
       "short": "oxlint-plugin-express-security",

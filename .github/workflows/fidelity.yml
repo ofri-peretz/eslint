@@ -8,7 +8,8 @@ name: Model Fidelity
 #
 # Until this workflow nothing ran it, so a rule could drift from its model and
 # only a manual `npm run fidelity` would notice. A full local run is ~33 min,
-# so it is a matrix, one job per plugin, and PRs run only the plugins they touch.
+# so every night is a matrix, one job per plugin, and a PR runs one job: the
+# models of the rules it changed (benchmarks/suites/fidelity/pick.cjs).
 
 on:
   pull_request:
@@ -17,13 +18,12 @@ on:
     paths:
       # Not just src/: package.json and tsconfig shape the built dist/ too.
       - 'packages/eslint-plugin-*/**'
-      - 'packages/eslint-devkit/**'
       - 'benchmarks/suites/fidelity/**'
       - '.github/workflows/fidelity.yml'
       # Rule docs change no lint result, and neither job reads them.
       - '!packages/eslint-plugin-*/docs/**'
   schedule:
-    - cron: '41 4 * * 0' # 04:41 UTC Sunday
+    - cron: '41 4 * * *' # 04:41 UTC, every model
   workflow_dispatch:
 
 concurrency:
@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     outputs:
-      plugins: ${{ steps.pick.outputs.plugins }}
+      jobs: ${{ steps.pick.outputs.jobs }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -51,33 +51,27 @@ jobs:
           EVENT: ${{ github.event_name }}
           BASE_REF: ${{ github.base_ref }}
         run: |
-          # From run.cjs's PLUGINS, not models/: a plugin whose models were all
-          # deleted must still get a job, and fail as unmodelled.
-          all=$(node -e "const s=require('fs').readFileSync('benchmarks/suites/fidelity/run.cjs','utf8');console.log(s.match(/const PLUGINS = \[([^\]]*)\]/)[1].match(/'[^']+'/g).map((x)=>x.slice(1,-1)).join(' '))")
-          # A devkit, runner, shared suite helper or workflow change can move
-          # any rule: run them all.
-          if [ "$EVENT" != pull_request ] ||
-             git diff --name-only "origin/$BASE_REF"...HEAD |
-               grep -qE '^(packages/eslint-devkit/|benchmarks/suites/fidelity/[^/]+\.cjs$|\.github/workflows/fidelity\.yml)'; then
-            picked=$all
+          if [ "$EVENT" = pull_request ]; then
+            # One job with the models of the rules this PR changed.
+            jobs=$(node benchmarks/suites/fidelity/pick.cjs "origin/$BASE_REF" |
+              jq -Rnc '[inputs] | if length > 0 then [{name: "changed rules", models: join(" ")}] else [] end')
           else
-            changed=$(git diff --name-only "origin/$BASE_REF"...HEAD -- ':!packages/eslint-plugin-*/docs/*')
-            picked=$(for p in $all; do
-              echo "$changed" | grep -qE "^(packages/eslint-plugin-$p/|benchmarks/suites/fidelity/models/$p/)" && echo "$p"
-            done; true)
+            # From run.cjs's PLUGINS, not models/: a plugin whose models were all
+            # deleted must still get a job, and fail as unmodelled.
+            jobs=$(node -e "const s=require('fs').readFileSync('benchmarks/suites/fidelity/run.cjs','utf8');console.log(JSON.stringify([...s.match(/const PLUGINS = \[([^\]]+)\]/)[1].matchAll(/'([^']+)'/g)].map(([, name]) => ({ name, models: name }))))")
           fi
-          echo "plugins=$(printf '%s\n' $picked | jq -Rnc '[inputs | select(length > 0)]')" >> "$GITHUB_OUTPUT"
+          echo "jobs=$jobs" >> "$GITHUB_OUTPUT"
 
   fidelity:
-    name: Fidelity (${{ matrix.plugin }})
+    name: Fidelity (${{ matrix.name }})
     needs: plan
-    if: needs.plan.outputs.plugins != '[]'
+    if: needs.plan.outputs.jobs != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     strategy:
       fail-fast: false
       matrix:
-        plugin: ${{ fromJSON(needs.plan.outputs.plugins) }}
+        include: ${{ fromJSON(needs.plan.outputs.jobs) }}
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -104,19 +98,31 @@ jobs:
             -p 'quint_evaluator-x86_64-unknown-linux-gnu.tar.gz' -O - | tar -xz -C "$dir"
           test -x "$dir/quint_evaluator"
 
-      - run: npx turbo run build --filter="eslint-plugin-$PLUGIN"
+      - name: Build the plugins
         env:
-          PLUGIN: ${{ matrix.plugin }}
+          MODELS: ${{ matrix.models }}
+        run: |
+          filters=$(tr ' ' '\n' <<<"$MODELS" | cut -d/ -f1 | sort -u | sed 's/^/--filter=eslint-plugin-/')
+          # shellcheck disable=SC2086 # one word per filter
+          npx turbo run build $filters
 
-      - run: npm run fidelity -- "$PLUGIN"
+      # Four at a time on the runner's four cores. The first `npx` installs Quint
+      # alone, because parallel ones would write the same npx folder.
+      - name: Run the models
         env:
-          PLUGIN: ${{ matrix.plugin }}
+          MODELS: ${{ matrix.models }}
+        run: |
+          npx -y "$(grep -oE '@informalsystems/quint@[0-9.]+' benchmarks/suites/fidelity/run.cjs)" --version
+          tr ' ' '\n' <<<"$MODELS" | xargs -P 4 -n 4 npm run --silent fidelity --
 
   # A red cron notifies nobody by default. See .github/actions/report-failure.
   report:
     name: Report a scheduled failure
     needs: [plan, fidelity]
-    if: failure() && github.event_name == 'schedule'
+    # A job that hits its time limit ends as `cancelled`.
+    if: >-
+      always() && github.event_name == 'schedule' &&
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
