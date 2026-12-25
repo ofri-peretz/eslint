@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **752 of 859**
-rules (87.5%) run on both engines. The 107 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **752 of 869**
+rules (86.5%) run on both engines. The 117 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -41,7 +41,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | lambda-security     |         14 / 14 |    100% |     525 / 525 |    100% |
 | maintainability     |         84 / 84 |    100% |   2904 / 2904 |    100% |
 | mcp-sdk-security    |         11 / 16 |   68.7% |   1046 / 1052 |   99.4% |
-| modernization       |          4 / 23 |   17.3% |     187 / 187 |    100% |
+| modernization       |          4 / 33 |   12.1% |     187 / 187 |    100% |
 | modularity          |           4 / 6 |   66.6% |     193 / 209 |   92.3% |
 | mongodb-security    |         16 / 16 |    100% |     796 / 796 |    100% |
 | mysql-security      |           3 / 3 |    100% |       68 / 68 |    100% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       752 / 859 |   87.5% | 41341 / 41435 |   99.7% |
+| **all**             |       752 / 869 |   86.5% | 41341 / 41435 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,7 +70,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |    89 |
+| No RuleTester cases to measure        | `unmeasured`      |    99 |
 
 | Rule                                                   | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :----------------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -125,6 +125,16 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `modernization/prefer-add-event-listener-options`      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-aggregate-error`                 | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-array-find`                      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-flat`                      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-flat-map`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-from-async`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-from-map`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-from-range`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-index-of`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-iterable-methods`          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-last-methods`              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-slice`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-array-some`                      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-bigint-literals`                 | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-date-now`                        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-math-trunc`                      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |

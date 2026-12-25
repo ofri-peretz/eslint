@@ -684,3 +684,13 @@ conventions	call-argument-line	unaware
 conventions	comment-regex	unaware	
 conventions	declarations-in-global-scope	unaware	
 conventions	elseif-without-else	unaware	
+modernization	prefer-array-flat	unaware	
+modernization	prefer-array-flat-map	unaware	
+modernization	prefer-array-from-async	unaware	
+modernization	prefer-array-from-map	unaware	
+modernization	prefer-array-from-range	unaware	
+modernization	prefer-array-index-of	unaware	
+modernization	prefer-array-iterable-methods	unaware	
+modernization	prefer-array-last-methods	unaware	
+modernization	prefer-array-slice	unaware	
+modernization	prefer-array-some	unaware	

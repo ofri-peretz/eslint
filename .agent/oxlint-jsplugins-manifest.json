@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-21",
+  "generatedAt": "2026-12-25",
   "totalPlugins": 33,
-  "totalRules": 677,
-  "oxlintCompatible": 677,
+  "totalRules": 687,
+  "oxlintCompatible": 687,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1927,7 +1927,7 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 23,
+      "ruleCount": 33,
       "rules": [
         {
           "name": "new-for-builtins",
@@ -1985,6 +1985,66 @@
         },
         {
           "name": "prefer-array-find",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-flat-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-flat",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-async",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-range",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "prefer-array-index-of",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-iterable-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-last-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-slice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-some",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
