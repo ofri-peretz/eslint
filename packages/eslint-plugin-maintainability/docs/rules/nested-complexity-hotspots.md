@@ -111,3 +111,11 @@ export default [
 
 - **[ESLint max-depth](https://eslint.org/docs/latest/rules/max-depth)** - The core rule this one follows
 - **[Replace Nested Conditional with Guard Clauses](https://refactoring.guru/replace-nested-conditional-with-guard-clauses)** - The refactoring it suggests
+
+## Known False Negatives
+
+### Nesting made of expressions
+
+**Why**: Only statements count as a level: `if`, loops, `switch` and `try`. Nested
+ternaries and `&&`/`||` chains deepen the code without adding a level, so they are
+not reported here (use `no-unnecessary-nested-ternary` or `cognitive-complexity`).
