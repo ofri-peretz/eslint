@@ -18,6 +18,26 @@ import { noUnnecessaryBooleanComparison } from './rules/maintainability/no-unnec
 import { noUnnecessaryDefaultArguments } from './rules/maintainability/no-unnecessary-default-arguments';
 import { noUnnecessaryFetchOptions } from './rules/maintainability/no-unnecessary-fetch-options';
 import { noUnnecessaryGlobalThis } from './rules/maintainability/no-unnecessary-global-this';
+import { noUnnecessaryNestedTernary } from './rules/maintainability/no-unnecessary-nested-ternary';
+import { noUnnecessaryParameters } from './rules/maintainability/no-unnecessary-parameters';
+import { noUnnecessaryPolyfills } from './rules/maintainability/no-unnecessary-polyfills';
+import { noUnnecessarySliceEnd } from './rules/maintainability/no-unnecessary-slice-end';
+import { noUnnecessarySplice } from './rules/maintainability/no-unnecessary-splice';
+import { noUnnecessaryStringTrim } from './rules/maintainability/no-unnecessary-string-trim';
+import { noUnusedBuiltinMethodReturn } from './rules/maintainability/no-unused-builtin-method-return';
+import { noUnusedIteratorHelper } from './rules/maintainability/no-unused-iterator-helper';
+import { noUnusedProperties } from './rules/maintainability/no-unused-properties';
+import { noUselessBooleanCast } from './rules/maintainability/no-useless-boolean-cast';
+import { noUselessCoercion } from './rules/maintainability/no-useless-coercion';
+import { noUselessCollectionArgument } from './rules/maintainability/no-useless-collection-argument';
+import { noUselessCompoundAssignment } from './rules/maintainability/no-useless-compound-assignment';
+import { noUselessDeleteCheck } from './rules/maintainability/no-useless-delete-check';
+import { noUselessErrorCaptureStackTrace } from './rules/maintainability/no-useless-error-capture-stack-trace';
+import { noUselessFallbackInSpread } from './rules/maintainability/no-useless-fallback-in-spread';
+import { noUselessIteratorToArray } from './rules/maintainability/no-useless-iterator-to-array';
+import { noUselessLengthCheck } from './rules/maintainability/no-useless-length-check';
+import { noUselessLogicalOperand } from './rules/maintainability/no-useless-logical-operand';
+import { noUselessRecursion } from './rules/maintainability/no-useless-recursion';
 import { cognitiveComplexity } from './rules/maintainability/cognitive-complexity';
 import { nestedComplexityHotspots } from './rules/maintainability/nested-complexity-hotspots';
 import { identicalFunctions } from './rules/maintainability/identical-functions';
@@ -92,6 +112,26 @@ export const rules = {
   'no-unnecessary-default-arguments': noUnnecessaryDefaultArguments,
   'no-unnecessary-fetch-options': noUnnecessaryFetchOptions,
   'no-unnecessary-global-this': noUnnecessaryGlobalThis,
+  'no-unnecessary-nested-ternary': noUnnecessaryNestedTernary,
+  'no-unnecessary-parameters': noUnnecessaryParameters,
+  'no-unnecessary-polyfills': noUnnecessaryPolyfills,
+  'no-unnecessary-slice-end': noUnnecessarySliceEnd,
+  'no-unnecessary-splice': noUnnecessarySplice,
+  'no-unnecessary-string-trim': noUnnecessaryStringTrim,
+  'no-unused-builtin-method-return': noUnusedBuiltinMethodReturn,
+  'no-unused-iterator-helper': noUnusedIteratorHelper,
+  'no-unused-properties': noUnusedProperties,
+  'no-useless-boolean-cast': noUselessBooleanCast,
+  'no-useless-coercion': noUselessCoercion,
+  'no-useless-collection-argument': noUselessCollectionArgument,
+  'no-useless-compound-assignment': noUselessCompoundAssignment,
+  'no-useless-delete-check': noUselessDeleteCheck,
+  'no-useless-error-capture-stack-trace': noUselessErrorCaptureStackTrace,
+  'no-useless-fallback-in-spread': noUselessFallbackInSpread,
+  'no-useless-iterator-to-array': noUselessIteratorToArray,
+  'no-useless-length-check': noUselessLengthCheck,
+  'no-useless-logical-operand': noUselessLogicalOperand,
+  'no-useless-recursion': noUselessRecursion,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
@@ -145,6 +185,26 @@ export const rules = {
     noUnnecessaryDefaultArguments,
   'maintainability/no-unnecessary-fetch-options': noUnnecessaryFetchOptions,
   'maintainability/no-unnecessary-global-this': noUnnecessaryGlobalThis,
+  'maintainability/no-unnecessary-nested-ternary': noUnnecessaryNestedTernary,
+  'maintainability/no-unnecessary-parameters': noUnnecessaryParameters,
+  'maintainability/no-unnecessary-polyfills': noUnnecessaryPolyfills,
+  'maintainability/no-unnecessary-slice-end': noUnnecessarySliceEnd,
+  'maintainability/no-unnecessary-splice': noUnnecessarySplice,
+  'maintainability/no-unnecessary-string-trim': noUnnecessaryStringTrim,
+  'maintainability/no-unused-builtin-method-return': noUnusedBuiltinMethodReturn,
+  'maintainability/no-unused-iterator-helper': noUnusedIteratorHelper,
+  'maintainability/no-unused-properties': noUnusedProperties,
+  'maintainability/no-useless-boolean-cast': noUselessBooleanCast,
+  'maintainability/no-useless-coercion': noUselessCoercion,
+  'maintainability/no-useless-collection-argument': noUselessCollectionArgument,
+  'maintainability/no-useless-compound-assignment': noUselessCompoundAssignment,
+  'maintainability/no-useless-delete-check': noUselessDeleteCheck,
+  'maintainability/no-useless-error-capture-stack-trace': noUselessErrorCaptureStackTrace,
+  'maintainability/no-useless-fallback-in-spread': noUselessFallbackInSpread,
+  'maintainability/no-useless-iterator-to-array': noUselessIteratorToArray,
+  'maintainability/no-useless-length-check': noUselessLengthCheck,
+  'maintainability/no-useless-logical-operand': noUselessLogicalOperand,
+  'maintainability/no-useless-recursion': noUselessRecursion,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -212,6 +272,26 @@ export const configs = {
       'maintainability/no-unnecessary-default-arguments': 'warn',
       'maintainability/no-unnecessary-fetch-options': 'warn',
       'maintainability/no-unnecessary-global-this': 'warn',
+      'maintainability/no-unnecessary-nested-ternary': 'warn',
+      'maintainability/no-unnecessary-parameters': 'warn',
+      'maintainability/no-unnecessary-polyfills': 'warn',
+      'maintainability/no-unnecessary-slice-end': 'warn',
+      'maintainability/no-unnecessary-splice': 'warn',
+      'maintainability/no-unnecessary-string-trim': 'warn',
+      'maintainability/no-unused-builtin-method-return': 'warn',
+      'maintainability/no-unused-iterator-helper': 'warn',
+      'maintainability/no-unused-properties': 'warn',
+      'maintainability/no-useless-boolean-cast': 'warn',
+      'maintainability/no-useless-coercion': 'warn',
+      'maintainability/no-useless-collection-argument': 'warn',
+      'maintainability/no-useless-compound-assignment': 'warn',
+      'maintainability/no-useless-delete-check': 'warn',
+      'maintainability/no-useless-error-capture-stack-trace': 'warn',
+      'maintainability/no-useless-fallback-in-spread': 'warn',
+      'maintainability/no-useless-iterator-to-array': 'warn',
+      'maintainability/no-useless-length-check': 'warn',
+      'maintainability/no-useless-logical-operand': 'warn',
+      'maintainability/no-useless-recursion': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

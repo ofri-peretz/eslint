@@ -1332,6 +1332,106 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-unnecessary-nested-ternary": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-parameters": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-polyfills": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-slice-end": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-splice": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-string-trim": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unused-builtin-method-return": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unused-iterator-helper": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unused-properties": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-boolean-cast": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-coercion": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-collection-argument": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-compound-assignment": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-delete-check": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-error-capture-stack-trace": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-fallback-in-spread": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-useless-iterator-to-array": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-length-check": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-logical-operand": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-recursion": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-mcp-sdk-security": {

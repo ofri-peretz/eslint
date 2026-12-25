@@ -2117,6 +2117,146 @@
           "survived": 12,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "maintainability/no-unnecessary-nested-ternary": {
+          "score": 96,
+          "killed": 24,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-parameters": {
+          "score": 91.4,
+          "killed": 160,
+          "survived": 15,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unnecessary-polyfills": {
+          "score": 90.5,
+          "killed": 133,
+          "survived": 14,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "maintainability/no-unnecessary-slice-end": {
+          "score": 86.8,
+          "killed": 168,
+          "survived": 26,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "maintainability/no-unnecessary-splice": {
+          "score": 86.5,
+          "killed": 247,
+          "survived": 39,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "maintainability/no-unnecessary-string-trim": {
+          "score": 83.9,
+          "killed": 143,
+          "survived": 28,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "maintainability/no-unused-builtin-method-return": {
+          "score": 81.8,
+          "killed": 105,
+          "survived": 24,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "maintainability/no-unused-iterator-helper": {
+          "score": 84.7,
+          "killed": 141,
+          "survived": 26,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "maintainability/no-unused-properties": {
+          "score": 87.7,
+          "killed": 86,
+          "survived": 12,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-boolean-cast": {
+          "score": 84.9,
+          "killed": 195,
+          "survived": 35,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "maintainability/no-useless-coercion": {
+          "score": 93.1,
+          "killed": 150,
+          "survived": 11,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-collection-argument": {
+          "score": 92.3,
+          "killed": 60,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-compound-assignment": {
+          "score": 93.5,
+          "killed": 73,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-delete-check": {
+          "score": 88,
+          "killed": 184,
+          "survived": 25,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-error-capture-stack-trace": {
+          "score": 94.1,
+          "killed": 81,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-fallback-in-spread": {
+          "score": 96.2,
+          "killed": 26,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-iterator-to-array": {
+          "score": 92.6,
+          "killed": 88,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-length-check": {
+          "score": 91,
+          "killed": 174,
+          "survived": 17,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-logical-operand": {
+          "score": 84.7,
+          "killed": 61,
+          "survived": 11,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-recursion": {
+          "score": 92.6,
+          "killed": 88,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
         }
       },
       "pending": [

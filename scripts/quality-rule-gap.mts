@@ -57,6 +57,45 @@ const MAP: Record<string, string> = {
     'covered:maintainability/no-unnecessary-fetch-options',
   'unicorn/no-unnecessary-global-this':
     'covered:maintainability/no-unnecessary-global-this',
+  'unicorn/no-unnecessary-nested-ternary':
+    'covered:maintainability/no-unnecessary-nested-ternary',
+  'unicorn/no-unnecessary-parameters':
+    'covered:maintainability/no-unnecessary-parameters',
+  'unicorn/no-unnecessary-polyfills':
+    'covered:maintainability/no-unnecessary-polyfills',
+  'unicorn/no-unnecessary-slice-end':
+    'covered:maintainability/no-unnecessary-slice-end',
+  'unicorn/no-unnecessary-splice':
+    'covered:maintainability/no-unnecessary-splice',
+  'unicorn/no-unnecessary-string-trim':
+    'covered:maintainability/no-unnecessary-string-trim',
+  'unicorn/no-unused-builtin-method-return':
+    'covered:maintainability/no-unused-builtin-method-return',
+  'unicorn/no-unused-iterator-helper':
+    'covered:maintainability/no-unused-iterator-helper',
+  'unicorn/no-unused-properties':
+    'covered:maintainability/no-unused-properties',
+  'unicorn/no-useless-boolean-cast':
+    'covered:maintainability/no-useless-boolean-cast',
+  'unicorn/no-useless-coercion': 'covered:maintainability/no-useless-coercion',
+  'unicorn/no-useless-collection-argument':
+    'covered:maintainability/no-useless-collection-argument',
+  'unicorn/no-useless-compound-assignment':
+    'covered:maintainability/no-useless-compound-assignment',
+  'unicorn/no-useless-delete-check':
+    'covered:maintainability/no-useless-delete-check',
+  'unicorn/no-useless-error-capture-stack-trace':
+    'covered:maintainability/no-useless-error-capture-stack-trace',
+  'unicorn/no-useless-fallback-in-spread':
+    'covered:maintainability/no-useless-fallback-in-spread',
+  'unicorn/no-useless-iterator-to-array':
+    'covered:maintainability/no-useless-iterator-to-array',
+  'unicorn/no-useless-length-check':
+    'covered:maintainability/no-useless-length-check',
+  'unicorn/no-useless-logical-operand':
+    'covered:maintainability/no-useless-logical-operand',
+  'unicorn/no-useless-recursion':
+    'covered:maintainability/no-useless-recursion',
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
   'unicorn/prefer-string-trim-start-end':
     'covered:modernization/prefer-string-trim-start-end',
