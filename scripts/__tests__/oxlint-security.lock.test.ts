@@ -92,8 +92,13 @@ describe('oxlint-plugin-security', () => {
 
   it('regenerating the derived files keeps the version changesets set', () => {
     const check = spawnSync(
-      'npx',
-      ['tsx', 'scripts/generate-oxlint-security.mts', '--check'],
+      process.execPath,
+      [
+        '--import',
+        './node_modules/tsx/dist/loader.mjs',
+        'scripts/generate-oxlint-security.mts',
+        '--check',
+      ],
       { cwd: ROOT, encoding: 'utf8' },
     );
     expect(check.status, `${check.stdout}${check.stderr}`).toBe(0);
