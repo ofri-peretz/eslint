@@ -6,6 +6,8 @@ import { describe, expect, it } from 'vitest';
  * In lefthook's default matcher a single star crosses folders, and a double star followed by a
  * slash demands one more folder. The rule audits were globbed that second way, so they skipped
  * the 128 rule files directly under a plugin's `src/rules` (found 2026-12-25).
+ *
+ * @provenBy {"file":"lefthook.yml","find":"      glob: 'apps/docs/src/data/*.json'\n","replace":"      glob: 'apps/docs/src/**\/*.json'\n"}
  */
 const globs = readFileSync(
   path.resolve(import.meta.dirname, '../../lefthook.yml'),
