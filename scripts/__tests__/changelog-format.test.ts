@@ -31,6 +31,7 @@
 import { describe, it, expect } from 'vitest';
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { spawnSync } from 'node:child_process';
 import { createRequire } from 'node:module';
 
 import { canonical, normalize } from '../normalize-changelogs';
@@ -96,21 +97,22 @@ describe('CHANGELOG.md shape', () => {
     expect(headings).toEqual(sorted);
   });
 
-  it('is already canonical — `changelog:normalize` would be a no-op', async () => {
-    // Equivalent to the `--check` CI gate, run here so a local `vitest` catches
-    // drift before it reaches a Version PR. Uses `canonical`, not `normalize`,
-    // so this covers the Prettier layer too — markdown style in these files is
-    // otherwise consistent only by luck, since no CI job formats them.
-    for (const dir of dirs) {
-      const pkgName = JSON.parse(
-        readFileSync(join(dir, 'package.json'), 'utf8'),
-      ).name as string;
-      const content = readFileSync(join(dir, 'CHANGELOG.md'), 'utf8');
-      await expect(
-        canonical(content, pkgName),
-        `${dir}/CHANGELOG.md is not canonical`,
-      ).resolves.toBe(content);
-    }
+  it('is already canonical — `changelog:normalize` would be a no-op', () => {
+    // The `--check` CI gate itself, run here so a local `vitest` catches drift
+    // before it reaches a Version PR. It compares against `canonical`, so this
+    // covers the Prettier layer too. One plain Node process: Prettier over every
+    // changelog is much slower inside this suite's VM context.
+    const r = spawnSync(
+      process.execPath,
+      ['--import', 'tsx', 'scripts/normalize-changelogs.ts', '--check'],
+      { cwd: REPO_ROOT, encoding: 'utf8' },
+    );
+
+    expect(r.status, `${r.stdout}${r.stderr}`).toBe(0);
+    // Every changelog found above was checked, none skipped.
+    expect(r.stdout).toContain(
+      `${dirs.length} CHANGELOG.md file(s) already canonical`,
+    );
   }, 60_000);
 });
 
