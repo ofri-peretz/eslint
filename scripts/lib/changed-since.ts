@@ -101,26 +101,44 @@ export function sourceWithImports(rel: string, root: string): string {
   return [...seen.values()].join('\n');
 }
 
+/** File names that say nothing on their own: their folder is the name. */
+const GENERIC = /^(action|index|package|README|SKILL|CHANGELOG)$/;
+
+/** What a lock would call this file: its name, or its folder's when generic. */
+function nameOf(file: string): string {
+  const { name, dir } = path.posix.parse(file);
+  return GENERIC.test(name) && dir !== '' ? path.posix.basename(dir) : name;
+}
+
 /**
  * Whether a lock's proof must run again: the lock, a file it breaks, a file it
  * names, the installed packages or the prover itself changed. A lock that lists
- * a directory reads files it never names, so any change reaches it.
- * ponytail: a listing inside an imported script is not seen, because counting
- * those reruns 108 of 147 proofs. `main` runs every proof on each push.
+ * a directory reads files it never names, so a change beside a file it breaks,
+ * or in a folder it names, reaches it too.
+ * ponytail: a listing that reaches further, or inside an imported script, is not
+ * seen: counting those reran 48 of 81 proofs on the median pull request, not 27.
+ * The lock tests themselves run on every pull request, and `main` runs every
+ * proof on each push.
  */
 export function proofAffected(
   lock: { rel: string; src: string; imports: string; subjects: string[] },
   changed: string[],
 ): boolean {
   const lists = /readdir|globSync|ls-files|ls-tree/.test(lock.src);
+  const listed = (file: string): boolean => {
+    const dir = path.posix.dirname(file);
+    return (
+      lock.subjects.some((s) => path.posix.dirname(s) === dir) ||
+      (dir !== '.' && lock.src.includes(path.posix.basename(dir)))
+    );
+  };
   return changed.some(
     (f) =>
-      lists ||
       f === lock.rel ||
       lock.subjects.includes(f) ||
+      (lists && listed(f)) ||
       // By name, not path: a lock may import `../name.js` or join the segments.
-      // ponytail: a common name (`index`) matches too, which only costs time.
-      lock.imports.includes(path.basename(f, path.extname(f))) ||
+      lock.imports.includes(nameOf(f)) ||
       /^package-lock\.json$|^scripts\/(prove-locks\.mts$|lib\/|__tests__\/vitest\.config)/.test(
         f,
       ),
