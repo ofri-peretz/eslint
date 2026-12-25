@@ -47,6 +47,16 @@ import { callArgumentLine } from './rules/conventions/call-argument-line';
 import { commentRegex } from './rules/conventions/comment-regex';
 import { declarationsInGlobalScope } from './rules/conventions/declarations-in-global-scope';
 import { elseifWithoutElse } from './rules/conventions/elseif-without-else';
+import { fileHeader } from './rules/conventions/file-header';
+import { fileNameDifferFromClass } from './rules/conventions/file-name-differ-from-class';
+import { maxUnionSize } from './rules/conventions/max-union-size';
+import { noNestedIncdec } from './rules/conventions/no-nested-incdec';
+import { noSonarComments } from './rules/conventions/no-sonar-comments';
+import { noUndefinedAssignment } from './rules/conventions/no-undefined-assignment';
+import { preferObjectLiteral } from './rules/conventions/prefer-object-literal';
+import { publicStaticReadonly } from './rules/conventions/public-static-readonly';
+import { shorthandPropertyGrouping } from './rules/conventions/shorthand-property-grouping';
+import { tooManyBreakOrContinueInLoop } from './rules/conventions/too-many-break-or-continue-in-loop';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -93,6 +103,16 @@ export const rules = {
   'comment-regex': commentRegex,
   'declarations-in-global-scope': declarationsInGlobalScope,
   'elseif-without-else': elseifWithoutElse,
+  'file-header': fileHeader,
+  'file-name-differ-from-class': fileNameDifferFromClass,
+  'max-union-size': maxUnionSize,
+  'no-nested-incdec': noNestedIncdec,
+  'no-sonar-comments': noSonarComments,
+  'no-undefined-assignment': noUndefinedAssignment,
+  'prefer-object-literal': preferObjectLiteral,
+  'public-static-readonly': publicStaticReadonly,
+  'shorthand-property-grouping': shorthandPropertyGrouping,
+  'too-many-break-or-continue-in-loop': tooManyBreakOrContinueInLoop,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,

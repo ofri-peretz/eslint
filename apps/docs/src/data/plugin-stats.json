@@ -202,7 +202,7 @@
     },
     {
       "name": "eslint-plugin-conventions",
-      "rules": 44,
+      "rules": 54,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
       "version": "7.7.1",
@@ -265,8 +265,8 @@
       "published": true
     }
   ],
-  "totalRules": 673,
+  "totalRules": 683,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-12-24"
+  "generatedAt": "2026-12-25"
 }

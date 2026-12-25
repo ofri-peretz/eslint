@@ -1,0 +1,58 @@
+---
+title: public-static-readonly
+description: "A public static class field is `readonly`."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                          |
+| ------------ | -------------------------------- |
+| **Severity** | Low                              |
+| **Auto-Fix** | None                             |
+| **Category** | Conventions                      |
+| **Same as**  | `sonarjs/public-static-readonly` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+class Config {
+  static url = 'x';
+}
+```
+
+### ✅ Correct
+
+```ts
+class Config {
+  static readonly url = 'x';
+}
+```
+
+## Options
+
+No options. `private`, `protected`, `#private` and `declare` fields are exempt.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Static accessors and methods are not checked.
+
+## When Not To Use It
+
+Turn it off for classes that hold deliberately mutable shared state.
