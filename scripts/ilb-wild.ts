@@ -35,7 +35,7 @@
  *         └── report.md
  */
 
-import { execSync, spawnSync } from 'child_process';
+import { spawnSync } from 'child_process';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath, pathToFileURL } from 'url';
@@ -548,18 +548,14 @@ function findFiles(repoDir, repo) {
   return matches;
 }
 
-function countLoc(files) {
-  // Cheap LoC proxy: total lines in resolved files (minus blank lines).
+export function countLoc(files: string[]) {
+  // Cheap LoC proxy: total newlines in resolved files. Read in-process: the
+  // names come from cloned third-party repos and must never reach a shell.
   // For a sharper metric, swap in `cloc` if installed.
   let total = 0;
-  // Process in batches to avoid ARG_MAX.
-  const batchSize = 200;
-  for (let i = 0; i < files.length; i += batchSize) {
-    const batch = files.slice(i, i + batchSize).map((f) => `"${f}"`).join(' ');
+  for (const file of files) {
     try {
-      const out = execSync(`wc -l ${batch} | tail -1`, { encoding: 'utf-8' });
-      const n = parseInt(out.trim().split(/\s+/)[0], 10);
-      if (Number.isFinite(n)) total += n;
+      total += fs.readFileSync(file, 'utf-8').split('\n').length - 1;
     } catch {
       // ignore — partial count
     }
