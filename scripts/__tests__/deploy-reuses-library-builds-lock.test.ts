@@ -6,6 +6,7 @@
 
 /**
  * @provenBy {"file":"vercel.json","find":" --cache=local:rw","replace":""}
+ * @provenBy {"file":".github/workflows/deploy-docs.yml","find":"          turbo-cache-scope: docs-deploy\n","replace":""}
  * @provenBy {"file":"turbo.json","find":"    \"packages/ui/scripts/**\",\n","replace":""}
  *
  * `vercel pull` writes TURBO_REMOTE_ONLY=true and TURBO_CACHE=remote:rw into the build environment.
@@ -17,7 +18,7 @@
  * Turbo keeps filtering which environment variables the build can see.
  */
 
-import { readFileSync } from 'node:fs';
+import { readdirSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -52,6 +53,16 @@ describe('the docs deploy reuses library builds and nothing else', () => {
         'scripts/lib/**',
       ]),
     );
+  });
+
+  // GitHub never overwrites a cache entry, so a name shared with other jobs belongs to whichever ends first.
+  it('saves its library builds under a cache name no other job writes', () => {
+    const scope = 'turbo-cache-scope: docs-deploy';
+    const dir = resolve(ROOT, '.github/workflows');
+    const users = readdirSync(dir).filter((file) =>
+      read(`.github/workflows/${file}`).includes(scope),
+    );
+    expect(users).toEqual(['deploy-docs.yml']);
   });
 
   it('restores the Turbo cache but never the Next.js one', () => {

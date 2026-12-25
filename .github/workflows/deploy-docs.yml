@@ -99,6 +99,9 @@ jobs:
       - uses: ./.github/actions/setup
         with:
           playwright-cache: 'true'
+          # Its own cache name. Under the shared one the first job to finish on a commit saves the entry,
+          # usually a small job (1 MB), and the 21 libraries built here were thrown away after every deploy.
+          turbo-cache-scope: docs-deploy
 
       - name: Pull Vercel environment metadata
         run: |

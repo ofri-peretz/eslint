@@ -61,6 +61,31 @@ describe('nested-complexity-hotspots', () => {
           `,
         },
         {
+          name: 'a callback body starts a new nesting context',
+          code: `
+            if (a) {
+              if (b) {
+                for (const x of xs) {
+                  while (x) {
+                    items.forEach((i) => {
+                      if (i) { use(i); }
+                    });
+                  }
+                }
+              }
+            }
+          `,
+        },
+        {
+          name: 'a nested function declaration and expression each reset nesting',
+          code: `
+            if (a) { if (b) { if (c) { if (d) {
+              function f() { if (e) { g(); } }
+              const h = function () { if (e) { g(); } };
+            } } } }
+          `,
+        },
+        {
           name: 'a top-level guard chain of returns is not nesting',
           code: `
             function classify(x) {
@@ -209,6 +234,24 @@ describe('nested-complexity-hotspots', () => {
           name: 'countConditionals: false still reports nested loops',
           code: loops5,
           options: [{ countConditionals: false }],
+          errors: [{ messageId: 'nestedComplexity' }],
+        },
+        {
+          name: 'a try five levels deep is reported',
+          code: `
+            if (a) { if (b) { if (c) { if (d) {
+              try { run(); } catch (e) { fail(e); }
+            } } } }
+          `,
+          errors: [{ messageId: 'nestedComplexity' }],
+        },
+        {
+          name: 'nesting inside a callback still counts within that callback',
+          code: `
+            run(() => {
+              if (a) { if (b) { if (c) { if (d) { if (e) { go(); } } } } }
+            });
+          `,
           errors: [{ messageId: 'nestedComplexity' }],
         },
         {
