@@ -20,6 +20,8 @@
         // added an untagged FN case, and main went red with a green gate.
         "$TURBO_ROOT$/packages/*/src/**",
         "$TURBO_ROOT$/scripts/rule-case-ledger.ts",
+        "$TURBO_ROOT$/scripts/build-corpus-index.ts",
+        "$TURBO_ROOT$/scripts/lib/**",
         "$TURBO_ROOT$/eslint.real-source.config.mjs"
       ],
       "outputs": []
