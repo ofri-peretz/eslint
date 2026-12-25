@@ -1222,7 +1222,9 @@
         "f1": 0.9565217391304348,
         "fixtures": 23,
         "vulnerable": 12,
-        "missed": ["vulnerable/11-consent-shaped-but-unrelated.js"],
+        "missed": [
+          "vulnerable/11-consent-shaped-but-unrelated.js"
+        ],
         "falsePositives": [],
         "competitors": []
       }
@@ -8461,7 +8463,9 @@
         "fixtures": 25,
         "vulnerable": 15,
         "missed": [],
-        "falsePositives": ["safe/10-reactn-real-package.js"],
+        "falsePositives": [
+          "safe/10-reactn-real-package.js"
+        ],
         "competitors": []
       }
     },
@@ -8559,7 +8563,9 @@
         "f1": 0.9565217391304348,
         "fixtures": 26,
         "vulnerable": 12,
-        "missed": ["vulnerable/12-helper-parameter-from-wire.js"],
+        "missed": [
+          "vulnerable/12-helper-parameter-from-wire.js"
+        ],
         "falsePositives": [],
         "competitors": []
       }
@@ -8836,7 +8842,9 @@
         "fixtures": 21,
         "vulnerable": 11,
         "missed": [],
-        "falsePositives": ["safe/08-allowlist-lookup.js"],
+        "falsePositives": [
+          "safe/08-allowlist-lookup.js"
+        ],
         "competitors": []
       }
     },
@@ -9270,7 +9278,9 @@
         "f1": 0.9655172413793104,
         "fixtures": 30,
         "vulnerable": 15,
-        "missed": ["vulnerable/10-derived-from-key.js"],
+        "missed": [
+          "vulnerable/10-derived-from-key.js"
+        ],
         "falsePositives": [],
         "competitors": []
       }
@@ -9309,7 +9319,9 @@
         "f1": 0.9795918367346939,
         "fixtures": 43,
         "vulnerable": 25,
-        "missed": ["vulnerable/32-unrevealing-both-sides.js"],
+        "missed": [
+          "vulnerable/32-unrevealing-both-sides.js"
+        ],
         "falsePositives": [],
         "competitors": []
       }
@@ -14445,7 +14457,9 @@
         "f1": 0.9473684210526316,
         "fixtures": 18,
         "vulnerable": 10,
-        "missed": ["vulnerable/07-zod-schema-minimum.ts"],
+        "missed": [
+          "vulnerable/07-zod-schema-minimum.ts"
+        ],
         "falsePositives": [],
         "competitors": []
       }
@@ -14565,7 +14579,9 @@
         "f1": 0.9523809523809523,
         "fixtures": 20,
         "vulnerable": 11,
-        "missed": ["vulnerable/09-shell-open-external.js"],
+        "missed": [
+          "vulnerable/09-shell-open-external.js"
+        ],
         "falsePositives": [],
         "competitors": []
       }
@@ -14978,7 +14994,9 @@
         "fixtures": 15,
         "vulnerable": 8,
         "missed": [],
-        "falsePositives": ["safe/07-tokenizer-metrics.js"],
+        "falsePositives": [
+          "safe/07-tokenizer-metrics.js"
+        ],
         "competitors": []
       }
     },
@@ -15021,7 +15039,9 @@
           "vulnerable/09-fail-open-guard.js",
           "vulnerable/11-mass-assignment.js"
         ],
-        "falsePositives": ["safe/09-lookup-table.js"],
+        "falsePositives": [
+          "safe/09-lookup-table.js"
+        ],
         "competitors": []
       }
     },
@@ -15113,7 +15133,9 @@
         "f1": 0.962962962962963,
         "fixtures": 27,
         "vulnerable": 14,
-        "missed": ["vulnerable/13-innocuous-column-names.js"],
+        "missed": [
+          "vulnerable/13-innocuous-column-names.js"
+        ],
         "falsePositives": [],
         "competitors": []
       }
@@ -15507,7 +15529,9 @@
         "f1": 0.9411764705882353,
         "fixtures": 17,
         "vulnerable": 9,
-        "missed": ["vulnerable/08-renamed-property.jsx"],
+        "missed": [
+          "vulnerable/08-renamed-property.jsx"
+        ],
         "falsePositives": [],
         "competitors": []
       }
