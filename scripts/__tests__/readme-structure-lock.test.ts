@@ -38,8 +38,12 @@ describe('README structure gate', () => {
 
     try {
       stdout = execFileSync(
-        'npx',
-        ['tsx', 'tools/scripts/check-readme-structure.ts'],
+        process.execPath,
+        [
+          '--import',
+          './node_modules/tsx/dist/loader.mjs',
+          'tools/scripts/check-readme-structure.ts',
+        ],
         { cwd: REPO_ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] },
       );
     } catch (error) {

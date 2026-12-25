@@ -46,8 +46,8 @@ interface Task {
 /** The tasks `turbo run test` plans for `pkg`, without running anything. */
 function plan(pkg: string): Task[] {
   const out = execFileSync(
-    'npx',
-    ['turbo', 'run', 'test', `--filter=${pkg}`, '--dry=json'],
+    join(ROOT, 'node_modules', '.bin', 'turbo'),
+    ['run', 'test', `--filter=${pkg}`, '--dry=json'],
     {
       cwd: ROOT,
       encoding: 'utf8',
