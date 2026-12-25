@@ -24,8 +24,13 @@ const ROOT = resolve(__dirname, '..', '..');
 describe('vendored estree types', () => {
   it('match the pinned @typescript-eslint packages byte for byte', () => {
     const check = spawnSync(
-      'npx',
-      ['tsx', 'scripts/vendor-estree-types.ts', '--check'],
+      process.execPath,
+      [
+        '--import',
+        './node_modules/tsx/dist/loader.mjs',
+        'scripts/vendor-estree-types.ts',
+        '--check',
+      ],
       { cwd: ROOT, encoding: 'utf8' },
     );
     expect(check.status, `${check.stdout}${check.stderr}`).toBe(0);

@@ -21,14 +21,27 @@
  *     twenty, which is how eighteen plugins nearly shipped unversioned.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  beforeEach,
+  afterAll,
+  afterEach,
+} from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdtempSync, mkdirSync, rmSync, writeFileSync, cpSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const SCRIPT = resolve(__dirname, '..', 'check-changeset-coverage.ts');
 const REPO_ROOT = resolve(__dirname, '..', '..');
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+).href;
 
 let repo: string;
 
@@ -57,18 +70,19 @@ function run(...args: string[]): { out: string; status: number } {
   delete env.GIT_DIR;
   delete env.GIT_WORK_TREE;
 
-  // The repo-local `tsx`, invoked directly. The throwaway repo has no
+  // The repo-local `tsx`, loaded by path. The throwaway repo has no
   // manifest, and NODE_PATH does not steer `npx` executable resolution — so
   // `npx tsx` there could pick a global, cached, or freshly-fetched version
   // and the test would silently be exercising a different toolchain.
-  const result = spawnSync('tsx', [SCRIPT, ...args], {
-    cwd: repo,
-    encoding: 'utf8',
-    env: {
-      ...env,
-      PATH: `${join(REPO_ROOT, 'node_modules', '.bin')}:${env.PATH ?? ''}`,
+  const result = spawnSync(
+    process.execPath,
+    ['--import', TSX_LOADER, SCRIPT, ...args],
+    {
+      cwd: repo,
+      encoding: 'utf8',
+      env,
     },
-  });
+  );
 
   return {
     out: `${result.stdout ?? ''}${result.stderr ?? ''}`,
@@ -76,12 +90,17 @@ function run(...args: string[]): { out: string; status: number } {
   };
 }
 
-beforeEach(() => {
-  repo = mkdtempSync(join(tmpdir(), 'coverage-gate-'));
+// The base repository is built once and copied per test.
+let template: string;
+
+beforeAll(() => {
+  template = repo = mkdtempSync(join(tmpdir(), 'coverage-gate-base-'));
   git('init', '-q', '-b', 'main');
   git('config', 'user.email', 'test@example.com');
   git('config', 'user.name', 'Test');
   git('config', 'commit.gpgsign', 'false');
+  // A commit starts background maintenance, whose lock file can vanish mid-copy.
+  git('config', 'maintenance.auto', 'false');
 
   mkdirSync(join(repo, '.changeset'), { recursive: true });
   write(
@@ -92,6 +111,15 @@ beforeEach(() => {
   git('add', '-A');
   git('commit', '-q', '-m', 'base');
   git('branch', 'base-ref');
+});
+
+afterAll(() => {
+  rmSync(template, { recursive: true, force: true });
+});
+
+beforeEach(() => {
+  repo = mkdtempSync(join(tmpdir(), 'coverage-gate-'));
+  cpSync(template, repo, { recursive: true });
 });
 
 afterEach(() => {
@@ -391,7 +419,10 @@ describe('package.json changes are judged per field', () => {
   });
 
   it('treats a brand-new package as shippable', () => {
-    write('packages/y/package.json', '{"name":"eslint-plugin-y","version":"1.0.0"}');
+    write(
+      'packages/y/package.json',
+      '{"name":"eslint-plugin-y","version":"1.0.0"}',
+    );
     git('add', '-A');
     git('commit', '-q', '-m', 'feat: new package');
 
