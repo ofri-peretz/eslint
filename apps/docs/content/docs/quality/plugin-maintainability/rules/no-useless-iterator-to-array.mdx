@@ -18,11 +18,11 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ## Quick Summary
 
-| Aspect       | Details |
-| ------------ | ------- |
-| **Severity** | Low |
-| **Auto-Fix** | None |
-| **Category** | Maintainability |
+| Aspect       | Details                                                                                                                                              |
+| ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Severity** | Low                                                                                                                                                  |
+| **Auto-Fix** | None                                                                                                                                                 |
+| **Category** | Maintainability                                                                                                                                      |
 | **Same as**  | [`unicorn/no-useless-iterator-to-array`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-useless-iterator-to-array.md) |
 
 ## Examples
@@ -31,7 +31,8 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ```js
 new Set([1, 2].values().toArray());
-for (const x of Iterator.from(src).map(f).toArray()) {}
+for (const x of Iterator.from(src).map(f).toArray()) {
+}
 const all = [...new Map().keys().toArray()];
 ```
 
@@ -39,7 +40,8 @@ const all = [...new Map().keys().toArray()];
 
 ```js
 new Set([1, 2].values());
-for (const x of Iterator.from(src).map(f)) {}
+for (const x of Iterator.from(src).map(f)) {
+}
 const all = [...new Map().keys()];
 ```
 

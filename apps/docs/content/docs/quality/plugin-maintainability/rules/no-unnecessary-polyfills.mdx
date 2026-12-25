@@ -18,11 +18,11 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ## Quick Summary
 
-| Aspect       | Details                                                                                                                                                         |
-| ------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Severity** | Low                                                                                                                                                             |
-| **Auto-Fix** | None                                                                                                                                                            |
-| **Category** | Maintainability                                                                                                                                                 |
+| Aspect       | Details                                                                                                                                                                 |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Severity** | Low                                                                                                                                                                     |
+| **Auto-Fix** | None                                                                                                                                                                    |
+| **Category** | Maintainability                                                                                                                                                         |
 | **Same as**  | [`unicorn/no-unnecessary-polyfills`](https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-unnecessary-polyfills.md) (much narrower, see below) |
 
 ## Examples
@@ -48,7 +48,9 @@ globalThis.setTimeout(tick);
 ## Options
 
 ```json
-{ "targets": { "chrome": "120", "firefox": "115", "safari": "17", "node": "20" } }
+{
+  "targets": { "chrome": "120", "firefox": "115", "safari": "17", "node": "20" }
+}
 ```
 
 `targets` maps an engine (`chrome`, `edge`, `firefox`, `safari`, `node`) to its lowest supported version, as a dotted number (`'17.4'`) or a number. A polyfill is reported only when every target is known for that package and at or above the version that shipped the feature.
