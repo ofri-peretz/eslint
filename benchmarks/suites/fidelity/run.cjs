@@ -281,9 +281,12 @@ for (const [short, model] of selected) {
 
 // Completeness: for every plugin run whole (no filter, or named bare), so a
 // single-model run stays usable and each CI matrix job still checks its plugin.
+// `<plugin>/` asks for this check alone (pick.cjs).
 const missing = [];
 const whole = filters.length
-  ? PLUGINS.filter((short) => filters.includes(short))
+  ? PLUGINS.filter(
+      (short) => filters.includes(short) || filters.includes(`${short}/`),
+    )
   : PLUGINS;
 if (whole.length) {
   // Only the plugins checked here, so one broken model elsewhere cannot

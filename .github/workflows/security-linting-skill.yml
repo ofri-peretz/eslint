@@ -12,7 +12,10 @@ on:
       - 'skills/**'
       - 'evals/security-linting-skill/**'
       - '.claude-plugin/**'
-      - 'packages/eslint-plugin-*/src/**'
+  # A plugin's own change is checked every night: this harness failed on none of
+  # 200 pull requests, and builds every plugin to say so.
+  schedule:
+    - cron: '23 5 * * *'
   workflow_dispatch:
 
 concurrency:
@@ -41,3 +44,23 @@ jobs:
 
       - name: Run the harness
         run: npm run eval:security-linting-skill
+
+  # A red cron notifies nobody by default. See .github/actions/report-failure.
+  report:
+    name: Report a scheduled failure
+    needs: harness
+    if: always() && github.event_name == 'schedule' && needs.harness.result != 'success'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write # open the failure issue
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/report-failure
+        with:
+          title: 'Security linting skill config is failing'
+          body: 'The config the skill renders fails to load on ESLint 9 or 10, or misses a planted issue, with the plugins on main.'
+          token: ${{ github.token }}
