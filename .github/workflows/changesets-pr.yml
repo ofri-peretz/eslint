@@ -399,8 +399,8 @@ jobs:
       # Stage 2 of AI_SDLC.md. A NEW rule arrives with the case that states
       # the defect it exists to catch. Ratchet, not retrofit: 27 of 470 rules
       # carry a registry case and this gate says nothing about the other 443 —
-      # it guards rule 471. Lives in THIS job rather than Plugin Taxonomy
-      # because it needs a merge base, and that job checks out shallow.
+      # it guards rule 471. Lives in THIS job because it
+      # needs the PR's base commit.
       - name: Check new rules carry a case
         env:
           BASE_SHA: ${{ github.event.pull_request.base.sha }}
