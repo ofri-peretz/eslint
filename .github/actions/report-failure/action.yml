@@ -25,20 +25,9 @@ inputs:
 runs:
   using: composite
   steps:
-    - shell: bash
-      env:
-        GH_TOKEN: ${{ inputs.token }}
-        TITLE: ${{ inputs.title }}
-        BODY: ${{ inputs.body }}
-        RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-      run: |
-        set -euo pipefail
-        EXISTING=$(gh issue list --state open --search "$TITLE in:title" \
-          --json number,title --jq '[.[] | select(.title == env.TITLE)][0].number // empty')
-        FULL=$(printf '%s\n\n[Run](%s)\n' "$BODY" "$RUN_URL")
-        if [ -n "$EXISTING" ]; then
-          gh issue comment "$EXISTING" --body "$FULL"
-          echo "Commented on #$EXISTING"
-        else
-          gh issue create --title "$TITLE" --body "$FULL"
-        fi
+    # The shared action lists the failed jobs too, when the caller grants `actions: read`.
+    - uses: ofri-peretz/ts-monorepo-ci/report-failure@375b0712c456e0759867e04213ae990ba90d679a # main, 2026-12-24
+      with:
+        title: ${{ inputs.title }}
+        body: ${{ inputs.body }}
+        token: ${{ inputs.token }}
