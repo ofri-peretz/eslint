@@ -42,7 +42,7 @@ function getMarkdownFiles(rootDir = '.'): string[] {
   let result: string;
   try {
     result = execSync(
-      `find ${rootDir} -name "*.md" -type f ! -path "*/node_modules/*" ! -path "*/.turbo/*" ! -path "*/dist/*" ! -path "*/.git/*" ! -path "*/coverage/*" ! -path "*/.next/*" ! -path "*/.source/*" ! -path "*/test-results/*" ! -path "*/playwright-report/*" ! -path "*/build/*" ! -path "*/.gemini/*" ! -path "*/.cursor/*" ! -path "*/.real-source-cache/*"`,
+      `find ${rootDir} -name "*.md" -type f ! -path "*/node_modules/*" ! -path "*/.turbo/*" ! -path "*/dist/*" ! -path "*/.git/*" ! -path "*/coverage/*" ! -path "*/.next/*" ! -path "*/.source/*" ! -path "*/test-results/*" ! -path "*/playwright-report/*" ! -path "*/build/*" ! -path "*/.gemini/*" ! -path "*/.cursor/*" ! -path "*/.real-source-cache/*" ! -path "*/benchmarks/RULE_CASES.md"`,
       { encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 },
     );
   } catch (error) {

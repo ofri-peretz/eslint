@@ -61,7 +61,6 @@ This rule has no options.
 ## Known False Negatives
 
 - A shared array reached through a field or an untyped value is not reported.
-- An instance of a class that extends `Array` is not proven an array, even with types, and is not reported.
 - A local that only ever holds the result of a call (`const v: number[] = load()`) is treated as owned, because a call result carries no evidence of being shared.
 
 ## When Not To Use It

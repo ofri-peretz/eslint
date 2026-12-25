@@ -57,9 +57,11 @@
  */
 
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { copyCheckout, type Copy } from './lib/checkout-copy.js';
 import {
   changedSince,
   proofAffected,
@@ -71,7 +73,8 @@ import { createTextFileExclusive, openTextFile } from './lib/text-file.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
-const LOCK_DIR = path.join(ROOT, 'scripts', '__tests__');
+// Relative, so it names the same place in the checkout and in every copy of it.
+const LOCK_DIR = path.join('scripts', '__tests__');
 const BASELINE = path.join(ROOT, '.agent', 'lock-proof-baseline.json');
 const CONFIG = path.join(LOCK_DIR, 'vitest.config.mts');
 const VITEST = path.join(ROOT, 'node_modules', 'vitest', 'vitest.mjs');
@@ -100,12 +103,12 @@ type Lock = { rel: string; src: string; proofs: Proof[] };
 /** Every lock test under scripts/__tests__, with whatever proofs it declares. */
 function locks(): Lock[] {
   const out: Lock[] = [];
-  for (const name of fs.readdirSync(LOCK_DIR).sort()) {
+  for (const name of fs.readdirSync(path.join(ROOT, LOCK_DIR)).sort()) {
     if (!/lock.*\.test\.ts$/.test(name)) continue;
     const rel = path.posix.join('scripts/__tests__', name);
     if (ONLY !== undefined && !rel.endsWith(ONLY.replace(/^\.\//, '')))
       continue;
-    const src = fs.readFileSync(path.join(LOCK_DIR, name), 'utf8');
+    const src = fs.readFileSync(path.join(ROOT, LOCK_DIR, name), 'utf8');
     const proofs: Proof[] = [];
     for (const m of src.matchAll(/@provenBy\s+(\{.*\})\s*$/gm)) {
       try {
@@ -122,7 +125,7 @@ function locks(): Lock[] {
 }
 
 /**
- * Run one lock file. True when it PASSES.
+ * Run lock files in one checkout. Null when they all PASS, else what vitest printed.
  *
  * With the config `npm run test:scripts` uses, so a lock that is green there is
  * red here only because its subject broke. Without it, a lock that imports a
@@ -131,36 +134,78 @@ function locks(): Lock[] {
  * Vitest is started directly, not through npx, and stops at the first red test, since one
  * is all a proof needs: this runs once per proof, in a job every PR waits for.
  */
-function lockPasses(rel: string): boolean {
-  try {
-    execFileSync(
+function locksFailure(root: string, rels: string[]): Promise<string | null> {
+  return new Promise((resolve) => {
+    execFile(
       process.execPath,
-      [VITEST, 'run', '--bail', '1', '--config', CONFIG, rel],
+      [VITEST, 'run', '--bail', '1', '--config', CONFIG, ...rels],
       {
-        cwd: ROOT,
-        stdio: 'ignore',
+        cwd: root,
         env: { ...process.env, CI: '1' },
+        maxBuffer: Number.POSITIVE_INFINITY,
       },
+      (error, stdout, stderr) =>
+        resolve(error === null ? null : `${stdout}\n${stderr}`),
     );
-    return true;
-  } catch {
-    return false;
-  }
+  });
 }
 
-const results: {
+type Result = {
   rel: string;
   status: 'proven' | 'VACUOUS' | 'broken' | 'unproven';
   detail?: string;
-}[] = [];
+};
+
+/** Why a declaration cannot be applied, or null when it can. */
+function unapplicable(proof: Proof): string | null {
+  const subject =
+    proof.file === ''
+      ? null
+      : openTextFile(path.join(ROOT, proof.file), 'read');
+  const text = subject?.text ?? null;
+  subject?.close();
+  if (text === null)
+    return `subject not found: ${proof.file || '(unparseable @provenBy)'}`;
+  const hits = text.split(proof.find).length - 1;
+  return hits === 1
+    ? null
+    : `\`find\` matches ${hits}x in ${proof.file} (must be exactly 1)`;
+}
+
+/** Break each subject of one lock in `root`; the lock must fail every time. */
+async function prove(root: string, lock: Lock): Promise<Result> {
+  for (const proof of lock.proofs) {
+    // One descriptor for the read, the break and the restore: the file that is
+    // put back is the file that was read, even if the path moves meanwhile.
+    const subject = openTextFile(path.join(root, proof.file), 'edit');
+    const original = subject.text ?? '';
+    let stillPassing: boolean;
+    try {
+      subject.replace(original.replace(proof.find, proof.replace));
+      stillPassing = (await locksFailure(root, [lock.rel])) === null;
+    } finally {
+      // ALWAYS put the file back: the next lock runs in this checkout too.
+      subject.replace(original);
+      subject.close();
+    }
+    if (stillPassing)
+      return {
+        rel: lock.rel,
+        status: 'VACUOUS',
+        detail: `broke ${proof.file} and the lock still passed`,
+      };
+  }
+  return { rel: lock.rel, status: 'proven' };
+}
+
+const results: Result[] = [];
+const toProve: Lock[] = [];
 
 for (const lock of locks()) {
   if (lock.proofs.length === 0) {
     results.push({ rel: lock.rel, status: 'unproven' });
     continue;
   }
-
-  let verdict: (typeof results)[number] = { rel: lock.rel, status: 'proven' };
   const affected =
     CHANGED === null ||
     proofAffected(
@@ -173,60 +218,54 @@ for (const lock of locks()) {
     );
   if (!affected) reused += 1;
 
-  for (const proof of lock.proofs) {
-    // One descriptor for the read, the break and the restore: the file that is
-    // put back is the file that was read, even if the path moves meanwhile.
-    const subject =
-      proof.file === ''
-        ? null
-        : openTextFile(path.join(ROOT, proof.file), 'edit');
-    const original = subject?.text ?? null;
-    if (subject === null || original === null) {
-      verdict = {
-        rel: lock.rel,
-        status: 'broken',
-        detail: `subject not found: ${proof.file || '(unparseable @provenBy)'}`,
-      };
-      break;
-    }
-    const hits = original.split(proof.find).length - 1;
-    if (hits !== 1) {
-      subject.close();
-      verdict = {
-        rel: lock.rel,
-        status: 'broken',
-        detail: `\`find\` matches ${hits}x in ${proof.file} (must be exactly 1)`,
-      };
-      break;
-    }
-
-    if (!affected) {
-      subject.close();
-      continue;
-    }
-
-    let stillPassing: boolean;
-    try {
-      subject.replace(original.replace(proof.find, proof.replace));
-      stillPassing = lockPasses(lock.rel);
-    } finally {
-      // ALWAYS put the file back, including on Ctrl-C mid-run — a prover that
-      // leaves the tree mutated is worse than no prover.
-      subject.replace(original);
-      subject.close();
-    }
-
-    if (stillPassing) {
-      verdict = {
-        rel: lock.rel,
-        status: 'VACUOUS',
-        detail: `broke ${proof.file} and the lock still passed`,
-      };
-      break;
-    }
-  }
-  results.push(verdict);
+  const detail = lock.proofs.map(unapplicable).find((d) => d !== null);
+  if (detail !== undefined)
+    results.push({ rel: lock.rel, status: 'broken', detail: detail ?? '' });
+  else if (affected) toProve.push(lock);
+  else results.push({ rel: lock.rel, status: 'proven' });
 }
+
+/*
+ * Proofs run side by side, each worker in its own copy of the checkout: a lock
+ * that reads a file another proof has just broken goes red for the wrong reason
+ * and counts as proven. One worker uses the checkout itself, as `--file` does.
+ *
+ * Only in CI: on a Mac, making and removing the copies takes longer than the
+ * proofs they speed up (every new file is scanned).
+ */
+const workers = process.env.CI
+  ? Math.min(os.availableParallelism(), Math.ceil(toProve.length / 4))
+  : 1;
+const copies: Copy[] = [];
+try {
+  if (workers > 1)
+    for (let i = 0; i < workers; i += 1) copies.push(copyCheckout(ROOT));
+  const roots = copies.length > 0 ? copies.map((c) => c.root) : [ROOT];
+  // A lock that is red in a copy with nothing broken would "prove" anything.
+  // The copies are identical, so one of them answers for all.
+  const failure =
+    copies.length > 0
+      ? await locksFailure(
+          roots[0],
+          toProve.map((l) => l.rel),
+        )
+      : null;
+  if (failure !== null)
+    throw new Error(
+      `a lock fails in a copy of the checkout with nothing broken:\n${failure}\n` +
+        'Run `npm run test:scripts`, and make the lock independent of where it runs.',
+    );
+  const queue = [...toProve];
+  await Promise.all(
+    roots.map(async (root) => {
+      for (let lock = queue.shift(); lock; lock = queue.shift())
+        results.push(await prove(root, lock));
+    }),
+  );
+} finally {
+  for (const copy of copies) copy.remove();
+}
+results.sort((a, b) => (a.rel < b.rel ? -1 : 1));
 
 const by = (s: string) => results.filter((r) => r.status === s);
 const vacuous = by('VACUOUS');
