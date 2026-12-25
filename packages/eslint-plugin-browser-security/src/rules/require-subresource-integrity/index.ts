@@ -15,7 +15,7 @@
  *
  * ## Detection method: structural-api
  *
- * Two shapes, both with a statically known cross-origin URL (`http(s)://host`
+ * Two shapes, both with a statically known cross-origin URL (`https://host`
  * or `//host`, host not loopback):
  *
  * - JSX `<script src>` and `<link rel="stylesheet" href>` with no `integrity`
@@ -43,10 +43,14 @@ import {
 type MessageIds = 'missingIntegrity';
 type RuleOptions = [];
 
-/** `http(s)://host` or `//host`, with a host that is not this machine. */
+/**
+ * `https://host` or `//host`, with a host that is not this machine. A cleartext
+ * `http://` URL is the transport rules' finding; once it is `https`, this one
+ * applies.
+ */
 function isCrossOriginUrl(value: string | null): boolean {
   if (value === null) return false;
-  const match = /^(?:https?:)?\/\/([^/?#:]+)/i.exec(value.trim());
+  const match = /^(?:https:)?\/\/([^/?#:]+)/i.exec(value.trim());
   if (match === null) return false;
   const host = (match[1] as string).toLowerCase();
   return host !== 'localhost' && host !== '127.0.0.1' && host !== '[::1]';

@@ -38,12 +38,12 @@ Reports a `<script src>` or stylesheet `<link href>` that points at another orig
 
 ## Rule Details
 
-A URL is cross-origin when it starts with `http://`, `https://` or `//` and the host is not `localhost`, `127.0.0.1` or `[::1]`. Reported:
+A URL is cross-origin when it starts with `https://` or `//` and the host is not `localhost`, `127.0.0.1` or `[::1]`. Reported:
 
 - JSX `<script src>` and `<link rel="stylesheet" href>` with a static cross-origin URL and no `integrity`.
 - `const el = document.createElement('script' | 'link')` where `el.src`, `el.href` or `setAttribute('src' | 'href', …)` gets a static cross-origin URL, `el` is a script or stylesheet, and `integrity` is never set.
 
-Not reported: a spread attribute (it may carry `integrity`), a dynamic URL, a `<link>` that is not a stylesheet, and an element passed to a function other than a DOM insertion call, which may set `integrity` itself.
+Not reported: an `http://` URL (the cleartext-transport rules report it, and this rule applies once it is `https`), a spread attribute (it may carry `integrity`), a dynamic URL, a `<link>` that is not a stylesheet, and an element passed to a function other than a DOM insertion call, which may set `integrity` itself.
 
 `no-invalid-sri-integrity` judges an `integrity` value that is there; this rule judges one that is missing.
 
@@ -90,6 +90,7 @@ When every third-party file is already served through a build step that pins and
 
 ## Known False Negatives
 
+- **Cleartext URLs:** an `http://` script is not reported here; enable `require-https-only` or `no-http-urls` with this rule.
 - **Dynamic URLs:** `src={url}` is skipped because the origin is not known.
 - **Markup in strings:** `innerHTML = '<script src="https://…">'` and server-rendered templates are not parsed.
 - **Elements that escape:** an element handed to any call other than a DOM insertion method is assumed to be configured there.

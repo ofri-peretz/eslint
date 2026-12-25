@@ -25,6 +25,10 @@ const HASH =
 ruleTester.run('require-subresource-integrity', requireSubresourceIntegrity, {
   valid: [
     {
+      name: 'http script is left to the transport rules',
+      code: '<script src="http://cdn.example.com/a.js" />',
+    },
+    {
       name: 'script with integrity',
       code: `<script src="https://cdn.example.com/a.js" integrity="${HASH}" crossOrigin="anonymous" />`,
     },
@@ -42,11 +46,11 @@ ruleTester.run('require-subresource-integrity', requireSubresourceIntegrity, {
     },
     {
       name: 'loopback host',
-      code: '<script src="http://localhost:3000/a.js" />',
+      code: '<script src="https://localhost:3000/a.js" />',
     },
     {
       name: 'ipv4 loopback',
-      code: '<script src="http://127.0.0.1/a.js" />',
+      code: '<script src="https://127.0.0.1/a.js" />',
     },
     {
       name: 'a link that is not a stylesheet',
@@ -133,11 +137,6 @@ o.src = 'https://cdn.example.com/a.js';`,
     {
       name: 'protocol-relative script',
       code: '<script src="//cdn.example.com/a.js" />',
-      errors: err,
-    },
-    {
-      name: 'http script',
-      code: '<script src="http://cdn.example.com/a.js" />',
       errors: err,
     },
     {

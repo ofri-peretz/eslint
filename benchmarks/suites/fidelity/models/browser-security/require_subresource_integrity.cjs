@@ -1,7 +1,7 @@
 const { tag } = require('../../lib.cjs');
 
 module.exports = {
-  domain: 32, // 4 positions x 4 URLs x 2 integrity states
+  domain: 40, // 4 positions x 5 URLs x 2 integrity states
   traces: 600,
   pkg: 'eslint-plugin-browser-security',
   rule: 'require-subresource-integrity',
@@ -12,7 +12,8 @@ module.exports = {
       CrossOrigin: 'https://cdn.example.com/a',
       ProtoRel: '//cdn.example.com/a',
       SameOrigin: '/static/a',
-      Loopback: 'http://localhost:3000/a',
+      Loopback: 'https://localhost:3000/a',
+      Cleartext: 'http://cdn.example.com/a',
     }[tag(s.url)];
     const hash =
       'sha384-oqVuAfXRKap7fdgcCY5uykM6+R9GqQ8K/uxy9rx7HNQlGYl1kPzQho1wx4JwY8wC';
