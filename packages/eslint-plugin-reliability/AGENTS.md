@@ -29,20 +29,20 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 53    | 19     | 34       |
+| `recommended` | 58    | 20     | 38       |
 
 ### `recommended`
 
-53 rules:
+58 rules:
 
 README.md describes each rule.
 
-- error: `no-silent-errors`, `require-network-timeout`, `no-await-in-promise-combinator`, `no-single-promise-combinator`, `no-inline-listener-removal`, `no-identical-operands`, `no-combined-case-values`, `no-transposed-assignment-operator`, `no-overwritten-increment`, `no-unthrown-error`, `no-all-identical-branches`, `no-duplicate-branch-body`, `no-overwritten-element`, `no-label-in-switch`, `no-then-property`, `no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`, `no-new-promise-static`
-- warn: `no-missing-null-checks`, `no-write-only-collection`, `no-empty-collection-read`, `no-mismatched-loop-counter`, `no-xor-as-power`, `no-negated-equality-operand`, `no-repeated-compound-target`, `no-always-zero-arithmetic`, `no-impossible-length-comparison`, `no-loop-counter-reassignment`, `no-equality-loop-exit`, `no-boolean-sort-comparator`, `no-shared-fill-reference`, `no-duplicate-set-entry`, `no-literal-call`, `no-void-result-use`, `no-extra-arguments`, `no-impossible-char-comparison`, `no-double-promise-settle`, `no-accidental-bitwise-operator`, `no-array-push-result`, `no-async-finally-callback`, `require-then-return`, `no-nested-then`, `no-callback-in-promise`, `no-promise-in-callback`, `no-finally-callback-return`, `promise-executor-param-names`, `valid-promise-method-args`, `require-join-separator`, `no-confusing-array-splice`, `no-confusing-array-with`, `no-combinable-comparison`, `require-to-fixed-digits`
+- error: `no-silent-errors`, `require-network-timeout`, `no-await-in-promise-combinator`, `no-single-promise-combinator`, `no-inline-listener-removal`, `no-identical-operands`, `no-combined-case-values`, `no-transposed-assignment-operator`, `no-overwritten-increment`, `no-unthrown-error`, `no-all-identical-branches`, `no-duplicate-branch-body`, `no-overwritten-element`, `no-label-in-switch`, `no-then-property`, `no-future-reserved-word`, `consistent-new-call`, `no-duplicate-type-constituent`, `no-node-modules-path-import`, `no-new-promise-static`
+- warn: `no-missing-null-checks`, `no-float-equality`, `no-hardcoded-ip-address`, `no-redundant-truthiness-check`, `no-stateful-global-regex`, `no-write-only-collection`, `no-empty-collection-read`, `no-mismatched-loop-counter`, `no-xor-as-power`, `no-negated-equality-operand`, `no-repeated-compound-target`, `no-always-zero-arithmetic`, `no-impossible-length-comparison`, `no-loop-counter-reassignment`, `no-equality-loop-exit`, `no-boolean-sort-comparator`, `no-shared-fill-reference`, `no-duplicate-set-entry`, `no-literal-call`, `no-void-result-use`, `no-extra-arguments`, `no-impossible-char-comparison`, `no-double-promise-settle`, `no-accidental-bitwise-operator`, `no-array-push-result`, `no-async-finally-callback`, `require-then-return`, `no-nested-then`, `no-callback-in-promise`, `no-promise-in-callback`, `no-finally-callback-return`, `promise-executor-param-names`, `valid-promise-method-args`, `require-join-separator`, `no-confusing-array-splice`, `no-confusing-array-with`, `no-combinable-comparison`, `require-to-fixed-digits`
 
 ### Rules in no preset
 
-Enable these by name (`'reliability/<rule>': 'error'`); README.md describes each: `no-unhandled-promise`, `no-missing-error-context`, `error-message`, `no-unsafe-type-narrowing`, `no-await-in-loop`, `no-unbounded-cause-recursion`, `prefer-await-to-callbacks`, `prefer-await-to-then`, `no-new-promise`, `no-nonstandard-promise-method`, `prefer-catch`, `no-unclosed-spawn-log-fd`.
+Enable these by name (`'reliability/<rule>': 'error'`); README.md describes each: `no-unhandled-promise`, `no-missing-error-context`, `error-message`, `no-unsafe-type-narrowing`, `no-await-in-loop`, `no-unbounded-cause-recursion`, `prefer-await-to-callbacks`, `prefer-await-to-then`, `no-new-promise`, `no-nonstandard-promise-method`, `prefer-catch`, `no-redundant-type-alias`, `no-unclosed-spawn-log-fd`.
 
 ## More
 

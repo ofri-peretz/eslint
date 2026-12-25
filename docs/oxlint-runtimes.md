@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **752 of 859**
-rules (87.5%) run on both engines. The 107 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **752 of 871**
+rules (86.3%) run on both engines. The 119 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -53,14 +53,14 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | prisma-security     |           4 / 4 |    100% |       71 / 71 |    100% |
 | react-a11y          |         37 / 40 |   92.5% |   1238 / 1238 |    100% |
 | react-features      |       132 / 136 |     97% |   4908 / 4908 |    100% |
-| reliability         |       100 / 132 |   75.7% |   3638 / 3638 |    100% |
+| reliability         |       100 / 144 |   69.4% |   3638 / 3638 |    100% |
 | secure-coding       |         35 / 36 |   97.2% |   5995 / 5995 |    100% |
 | sequelize-security  |           4 / 4 |    100% |       70 / 70 |    100% |
 | sqlite-security     |           1 / 1 |    100% |       30 / 30 |    100% |
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       752 / 859 |   87.5% | 41341 / 41435 |   99.7% |
+| **all**             |       752 / 871 |   86.3% | 41341 / 41435 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,7 +70,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |    89 |
+| No RuleTester cases to measure        | `unmeasured`      |   101 |
 
 | Rule                                                   | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :----------------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -151,16 +151,28 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `reliability/no-callback-in-promise`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-duplicate-type-constituent`            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-finally-callback-return`               | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/no-float-equality`                        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-future-reserved-word`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/no-hardcoded-ip-address`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-nested-then`                           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-new-promise`                           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-new-promise-static`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/no-node-modules-path-import`              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-nonstandard-promise-method`            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/no-promise-in-callback`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/no-redundant-truthiness-check`            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/no-redundant-type-alias`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/no-stateful-global-regex`                 | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/prefer-await-to-callbacks`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/prefer-await-to-then`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/prefer-catch`                             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/promise-executor-param-names`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/reliability`                              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |

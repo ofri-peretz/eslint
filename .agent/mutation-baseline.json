@@ -2476,10 +2476,52 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "reliability/no-float-equality": {
+          "score": 86.1,
+          "killed": 499,
+          "survived": 82,
+          "noCoverage": 0,
+          "timeout": 10
+        },
         "reliability/no-future-reserved-word": {
           "score": 94.7,
           "killed": 18,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-hardcoded-ip-address": {
+          "score": 81.9,
+          "killed": 200,
+          "survived": 44,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-node-modules-path-import": {
+          "score": 91.1,
+          "killed": 61,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "reliability/no-redundant-truthiness-check": {
+          "score": 89.2,
+          "killed": 157,
+          "survived": 19,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-redundant-type-alias": {
+          "score": 91.1,
+          "killed": 31,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-stateful-global-regex": {
+          "score": 88.4,
+          "killed": 169,
+          "survived": 22,
           "noCoverage": 0,
           "timeout": 0
         }

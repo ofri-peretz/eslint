@@ -9608,6 +9608,150 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0367",
+      "added": "2026-12-24",
+      "title": "A computed float compared with a literal",
+      "rationale": "`total === 0.3` compares a value that is rarely exactly 0.3 in binary; sonarjs/no-floating-point-equality (S1244). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (total === 0.3) {\n  publish(total);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-float-equality",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-float-equality.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0368",
+      "added": "2026-12-24",
+      "title": "A variable tested again inside the branch that tested it",
+      "rationale": "`if (x) { if (x) {} }`: the inner test is always true; sonarjs/no-gratuitous-expressions (S2589). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function bar(x) {\n  if (x) {\n    if (x) {\n      run();\n    }\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-redundant-truthiness-check",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-redundant-truthiness-check.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0369",
+      "added": "2026-12-24",
+      "title": "A private IP address written into a string",
+      "rationale": "A string that is a deployment address ties the code to one network; sonarjs/no-hardcoded-ip (S1313). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const gateway = '192.168.1.1';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-hardcoded-ip-address",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-hardcoded-ip-address.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0370",
+      "added": "2026-12-24",
+      "title": "An import by path into node_modules",
+      "rationale": "A relative path into node_modules breaks under hoisting and other layouts; sonarjs/no-internal-api-use (S6627). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import fp from '../node_modules/lodash/fp';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-node-modules-path-import",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-node-modules-path-import.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0371",
+      "added": "2026-12-24",
+      "title": "A global regex exec in a loop condition",
+      "rationale": "`while (/foo/g.exec(s))` builds a new regex each iteration so lastIndex stays 0; sonarjs/stateful-regex (S6351). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "while (/foo/g.exec(input)) {\n  work();\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-stateful-global-regex",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-stateful-global-regex.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0372",
+      "added": "2026-12-24",
+      "title": "A type alias that only renames a primitive",
+      "rationale": "`type Renamed = string` adds a second name for a primitive; sonarjs/redundant-type-aliases (S6564). Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "type Renamed = string;\nexport const x: Renamed = \"a\";\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-redundant-type-alias",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-redundant-type-alias.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
