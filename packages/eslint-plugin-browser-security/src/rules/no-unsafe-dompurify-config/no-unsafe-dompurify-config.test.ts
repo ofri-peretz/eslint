@@ -18,6 +18,46 @@ const head = `import DOMPurify from 'dompurify';\n`;
 
 ruleTester.run('no-unsafe-dompurify-config', noUnsafeDompurifyConfig, {
   valid: [
+    {
+      name: 'a name with no declaration of its own',
+      code: `${head}function f() { arguments.sanitize(html, { SANITIZE_DOM: false }); }`,
+    },
+    {
+      name: 'a tag list holding a name that is not known',
+      code: `${head}DOMPurify.sanitize(html, { ADD_TAGS: [tag] });`,
+    },
+    {
+      name: 'a member of a named export is not the purifier',
+      code: `${head}import { hooks } from 'dompurify'; hooks.sanitize(html, { SANITIZE_DOM: false });`,
+    },
+    {
+      name: 'a purifier held on an object nothing proves',
+      code: `${head}this.purify.sanitize(html, { SANITIZE_DOM: false });`,
+    },
+    {
+      name: 'a config name nothing declares',
+      code: `${head}DOMPurify.sanitize(html, undeclared);`,
+    },
+    {
+      name: 'a URI option that is not a regex literal',
+      code: `${head}DOMPurify.sanitize(html, { ALLOWED_URI_REGEXP: pattern });`,
+    },
+    {
+      name: 'an option that is not one of the protections',
+      code: `${head}DOMPurify.sanitize(html, { RETURN_DOM: true });`,
+    },
+    {
+      name: 'a spread and a computed option key',
+      code: `${head}DOMPurify.sanitize(html, { ...base, [key]: true });`,
+    },
+    {
+      name: 'a computed method that is not known',
+      code: `${head}DOMPurify[method](html, { SANITIZE_DOM: false });`,
+    },
+    {
+      name: 'a named import that takes no config',
+      code: `${head}import { isValidAttribute } from 'dompurify'; isValidAttribute(a, b);`,
+    },
     { name: 'defaults', code: `${head}DOMPurify.sanitize(html);` },
     {
       name: 'an allow-list of safe tags',

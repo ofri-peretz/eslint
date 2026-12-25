@@ -19,6 +19,26 @@ const head = `import { DomSanitizer } from '@angular/platform-browser';\n`;
 ruleTester.run('no-angular-bypass-sanitization', noAngularBypassSanitization, {
   valid: [
     {
+      name: 'inject reached through a call, not a name',
+      code: `${head}const s = injector()(DomSanitizer); s.bypassSecurityTrustHtml(x);`,
+    },
+    {
+      name: 'a computed bypass method that is not known',
+      code: `${head}const s: DomSanitizer = x; s[method](y);`,
+    },
+    {
+      name: 'a sanitizer on an object that is not this',
+      code: `${head}class A { constructor(private s: DomSanitizer) {} f(x) { return other.s.bypassSecurityTrustHtml(x); } }`,
+    },
+    {
+      name: 'a destructured parameter and variable',
+      code: `${head}function f({ a }: DomSanitizer) { const { b } = inject(DomSanitizer); }`,
+    },
+    {
+      name: 'a computed field name',
+      code: `${head}class A { [key]: DomSanitizer; }`,
+    },
+    {
       name: 'a constant string cannot carry attacker input',
       code: `${head}class A { constructor(private s: DomSanitizer) {} f() { return this.s.bypassSecurityTrustHtml('<b>hi</b>'); } }`,
     },
@@ -57,6 +77,11 @@ class A { constructor(private s: DomSanitizer) {} f(x) { return this.s.bypassSec
     },
   ],
   invalid: [
+    {
+      name: 'a variable from TestBed.inject()',
+      code: `${head}const s = TestBed.inject(DomSanitizer); s.bypassSecurityTrustHtml(x);`,
+      errors: err,
+    },
     {
       name: 'constructor parameter property',
       code: `${head}class A { constructor(private sanitizer: DomSanitizer) {} f(x: string) { return this.sanitizer.bypassSecurityTrustHtml(x); } }`,

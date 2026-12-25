@@ -85,22 +85,17 @@ function problemWith(option: string, value: TSESTree.Node): string | null {
       return attr === undefined ? null : `${option} with ${attr}`;
     }
     case 'ALLOWED_URI_REGEXP': {
+      // `value` is a RegExp only for a regex literal this engine can compile.
       if (
         value.type !== AST_NODE_TYPES.Literal ||
-        !('regex' in value) ||
-        !value.regex
+        !(value.value instanceof RegExp)
       ) {
         return null;
       }
-      try {
-        const pattern = new RegExp(value.regex.pattern, value.regex.flags);
-        pattern.lastIndex = 0;
-        return pattern.test('javascript:alert(1)')
-          ? 'ALLOWED_URI_REGEXP accepts javascript:'
-          : null;
-      } catch {
-        return null;
-      }
+      // A copy, so a `g` flag leaves no `lastIndex` behind on the AST.
+      return new RegExp(value.value).test('javascript:alert(1)')
+        ? 'ALLOWED_URI_REGEXP accepts javascript:'
+        : null;
     }
     default:
       return null;

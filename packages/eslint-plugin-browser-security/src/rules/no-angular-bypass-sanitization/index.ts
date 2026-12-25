@@ -151,20 +151,6 @@ export const noAngularBypassSanitization = createRule<RuleOptions, MessageIds>({
       return current;
     }
 
-    function parameterName(node: TSESTree.Node): string | null {
-      const bare = bareParameter(node);
-      return bare.type === AST_NODE_TYPES.Identifier ? bare.name : null;
-    }
-
-    function annotationOf(
-      node: TSESTree.Node,
-    ): TSESTree.TSTypeAnnotation | undefined {
-      const bare = bareParameter(node);
-      return bare.type === AST_NODE_TYPES.Identifier
-        ? bare.typeAnnotation
-        : undefined;
-    }
-
     const noteParameters = (
       node:
         | TSESTree.FunctionDeclaration
@@ -173,12 +159,12 @@ export const noAngularBypassSanitization = createRule<RuleOptions, MessageIds>({
     ): void => {
       const scope = context.sourceCode.getScope(node);
       for (const parameter of node.params) {
-        const name = parameterName(parameter);
+        const bare = bareParameter(parameter);
         if (
-          name !== null &&
-          annotatedAsSanitizer(annotationOf(parameter), scope)
+          bare.type === AST_NODE_TYPES.Identifier &&
+          annotatedAsSanitizer(bare.typeAnnotation, scope)
         ) {
-          sanitizers.add(name);
+          sanitizers.add(bare.name);
         }
       }
     };
