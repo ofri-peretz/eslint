@@ -338,6 +338,12 @@ const REGISTERED: RegistryEntry[] = [
 
   // --- The spelling IS the specification. Not a heuristic. ---
   {
+    file: 'eslint-plugin-conventions/src/rules/conventions/catch-error-name.ts',
+    direction: 'report',
+    reason:
+      'This is a naming rule: the spelling of a caught parameter is the thing it judges. The suffix tests only ACCEPT names ending in the expected one (`readError`, `read_error`) and unused `_x` parameters; no type or identity is inferred from a name.',
+  },
+  {
     file: 'eslint-plugin-conventions/src/rules/conventions/consistent-json-file-read.ts',
     direction: 'report',
     reason:

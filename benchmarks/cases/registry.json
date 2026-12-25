@@ -9853,6 +9853,222 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0377",
+      "added": "2026-12-24",
+      "title": "A union or intersection type written repeatedly gets a type alias: violation",
+      "rationale": "sonarjs/use-type-alias covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let a: A | B | C; let b: A | B | C; let c: A | B | C;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/use-type-alias",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/use-type-alias.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0378",
+      "added": "2026-12-24",
+      "title": "Caught errors and rejection handlers use one parameter name: violation",
+      "rationale": "unicorn/catch-error-name covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "try {} catch (e) { log(e); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/catch-error-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/catch-error-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0379",
+      "added": "2026-12-24",
+      "title": "Static methods refer to their own class and superclass in one way: violation",
+      "rationale": "unicorn/class-reference-in-static-methods covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { static m() { return A.x; } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/class-reference-in-static-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/class-reference-in-static-methods.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0380",
+      "added": "2026-12-24",
+      "title": "A comma has no space before it and one space after it: violation",
+      "rationale": "unicorn/comma-spacing covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "f(a , b);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/comma-spacing",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/comma-spacing.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0381",
+      "added": "2026-12-24",
+      "title": "Comments spell technical names the way their owners do: violation",
+      "rationale": "unicorn/comment-content covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "// reads the json\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/comment-content",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/comment-content.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0382",
+      "added": "2026-12-24",
+      "title": "A multiline arrow body uses a block, and a one-line return does not: violation",
+      "rationale": "unicorn/consistent-arrow-return-style covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const f = () => a\n  .b();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-arrow-return-style",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-arrow-return-style.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0383",
+      "added": "2026-12-24",
+      "title": "Names that hold or return a boolean read as a question: violation",
+      "rationale": "unicorn/consistent-boolean-name covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const open = true;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-boolean-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-boolean-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0384",
+      "added": "2026-12-24",
+      "title": "Class members are declared in one group order: violation",
+      "rationale": "unicorn/consistent-class-member-order covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { f() {} d; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-class-member-order",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-class-member-order.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0385",
+      "added": "2026-12-24",
+      "title": "Compound words are written as one word in identifiers: violation",
+      "rationale": "unicorn/consistent-compound-words covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const callBack = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-compound-words",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-compound-words.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

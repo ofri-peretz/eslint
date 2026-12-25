@@ -27,6 +27,7 @@
     "packages/eslint-plugin-browser-security/src/utils/transport-ownership.ts::string-literal-only::value?.type === AST_NODE_TYPES.Literal && typeof value.value === 'string'",
     "packages/eslint-plugin-browser-security/src/utils/url-taint.ts::dotted-property-only::node.property.name === 'location' &&",
     "packages/eslint-plugin-browser-security/src/utils/url-taint.ts::dotted-property-only::return node.property.type === 'Identifier' ? node.property.name : null;",
+    "packages/eslint-plugin-conventions/src/rules/conventions/consistent-class-member-order.ts::bare-object-key-only::? `#${member.key.name}`",
     "packages/eslint-plugin-conventions/src/rules/conventions/require-data-testid.ts::dotted-property-only::? name.property.name",
     "packages/eslint-plugin-express-security/src/rules/no-client-controlled-authorization/index.ts::dotted-property-only::return node.property.name;",
     "packages/eslint-plugin-express-security/src/rules/no-disabled-helmet-protections/index.ts::bare-object-key-only::if (prop.key.type === AST_NODE_TYPES.Identifier) return prop.key.name;",
