@@ -295,7 +295,7 @@ jobs:
     needs: [reconcile]
     if: >-
       always() && github.event_name == 'schedule' &&
-      contains(needs.*.result, 'failure')
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:
