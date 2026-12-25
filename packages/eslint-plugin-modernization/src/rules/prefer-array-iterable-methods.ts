@@ -65,10 +65,10 @@ export const preferArrayIterableMethods = createRule<RuleOptions, MessageIds>({
 
         const used = (el: TSESTree.Node | null | undefined): boolean => {
           if (!el) return false;
-          const variable = context.sourceCode
+          return context.sourceCode
             .getDeclaredVariables(declarator)
-            .find((v) => v.name === (el as TSESTree.Identifier).name);
-          return (variable?.references ?? []).some((r) => !r.init);
+            .filter((v) => v.name === (el as TSESTree.Identifier).name)
+            .some((v) => v.references.some((r) => !r.init));
         };
         const indexUsed = used(indexEl);
         const valueUsed = used(valueEl);
@@ -86,7 +86,7 @@ export const preferArrayIterableMethods = createRule<RuleOptions, MessageIds>({
             : (fixer) => [
                 fixer.replaceText(
                   declarator.id,
-                  kept?.type === 'Identifier' ? kept.name : '',
+                  (kept as TSESTree.Identifier).name,
                 ),
                 fixer.replaceText(
                   node.right,

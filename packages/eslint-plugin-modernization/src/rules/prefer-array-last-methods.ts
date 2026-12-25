@@ -82,8 +82,6 @@ export const preferArrayLastMethods = createRule<RuleOptions, MessageIds>({
         if (!rev || rev.args.length > 0) return;
         if (!mayBeArray(context, rev.object)) return;
         if (rev.name === 'reverse' && !isFresh(rev.object)) return;
-        if (rev.name === 'toReversed' && !mayBeArray(context, rev.object))
-          return;
 
         let target = 'findLast';
         if (outer.name === 'reduce') {

@@ -19,6 +19,19 @@ const ruleTester = new RuleTester({
 ruleTester.run('prefer-array-flat', preferArrayFlat, {
   valid: [
     {
+      name: 'reducer with one parameter',
+      code: 'xs.reduce((a) => a.concat(), []);',
+    },
+    {
+      name: 'reducer with a destructured item',
+      code: 'xs.reduce((a, [b]) => a.concat(b), []);',
+    },
+    {
+      name: 'reducer with a destructured accumulator',
+      code: 'xs.reduce(([a], b) => a.concat(b), []);',
+    },
+    { name: 'apply of another method', code: '[].push.apply([], [1]);' },
+    {
       name: 'optional receiver is left alone',
       code: 'const a = xs?.flatMap((x) => x);',
     },

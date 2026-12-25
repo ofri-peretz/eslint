@@ -18,6 +18,22 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('prefer-array-slice', preferArraySlice, {
   valid: [
+    { name: 'slice element deleted', code: 'delete xs.splice(1)[0];' },
+    { name: 'slice element incremented', code: 'xs.splice(1)[0]++;' },
+    { name: 'slice element assigned', code: 'xs.splice(2)[0] = 1;' },
+    {
+      name: 'slice element is a for-of target',
+      code: 'for (xs.splice(3)[0] of ys) log();',
+    },
+    {
+      name: 'slice element is a for-in target',
+      code: 'for (xs.splice(4)[0] in ys) log();',
+    },
+    { name: 'slice element in array pattern', code: '[xs.splice(5)[0]] = ys;' },
+    {
+      name: 'slice element in object pattern',
+      code: '({ a: xs.splice(6)[0] } = ys);',
+    },
     { name: 'slice already', code: 'const a = xs.slice(1)[0];' },
     { name: 'splice result stored', code: 'const removed = xs.splice(1);' },
     {
@@ -42,6 +58,42 @@ ruleTester.run('prefer-array-slice', preferArraySlice, {
     { name: 'at with two arguments', code: 'const a = xs.splice(1).at(0, 1);' },
   ],
   invalid: [
+    {
+      name: 'assignment right side',
+      code: 'b = xs.splice(7)[0];',
+      output: null,
+      errors: [{ messageId: 'preferSlice' }],
+    },
+    {
+      name: 'typeof read',
+      code: 'typeof xs.splice(8)[0];',
+      output: null,
+      errors: [{ messageId: 'preferSlice' }],
+    },
+    {
+      name: 'for of right side',
+      code: 'for (const q of xs.splice(9)[0]) log(q);',
+      output: null,
+      errors: [{ messageId: 'preferSlice' }],
+    },
+    {
+      name: 'for in right side',
+      code: 'for (const q in xs.splice(10)[0]) log(q);',
+      output: null,
+      errors: [{ messageId: 'preferSlice' }],
+    },
+    {
+      name: 'object value read',
+      code: '({ a: xs.splice(11)[0] });',
+      output: null,
+      errors: [{ messageId: 'preferSlice' }],
+    },
+    {
+      name: 'array literal read',
+      code: '[xs.splice(12)[0]];',
+      output: null,
+      errors: [{ messageId: 'preferSlice' }],
+    },
     {
       name: 'index read',
       code: 'const a = xs.splice(1)[0];',

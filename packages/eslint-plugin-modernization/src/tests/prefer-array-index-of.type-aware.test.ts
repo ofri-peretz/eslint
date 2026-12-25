@@ -25,8 +25,29 @@ const ruleTester = new RuleTester({
 });
 
 ruleTester.run('prefer-array-index-of (type-aware)', preferArrayIndexOf, {
-  valid: [],
+  valid: [
+    {
+      name: 'typed non-array with findIndex',
+      code: 'export {};\ndeclare const o: { findIndex(f: (x: string) => boolean): number };\nconst i = o.findIndex((x) => x === "a");',
+      filename: 'src/typed-2.ts',
+    },
+  ],
   invalid: [
+    {
+      name: 'typed union of arrays',
+      code: 'export {};\ndeclare const xs: string[] | number[];\nconst i = (xs as any[]).length ? xs.findIndex((x) => x === 1) : 0;',
+      filename: 'src/typed-3.ts',
+      output:
+        'export {};\ndeclare const xs: string[] | number[];\nconst i = (xs as any[]).length ? xs.indexOf(1) : 0;',
+      errors: [{ messageId: 'preferIndexOf' }],
+    },
+    {
+      name: 'typed any',
+      code: 'export {};\ndeclare const xs: any;\nconst i = xs.findIndex((x) => x === 1);',
+      filename: 'src/typed-4.ts',
+      output: 'export {};\ndeclare const xs: any;\nconst i = xs.indexOf(1);',
+      errors: [{ messageId: 'preferIndexOf' }],
+    },
     {
       name: 'typed array',
       code: 'export {};\ndeclare const xs: string[];\nconst i = xs.findIndex((x) => x === "a");',

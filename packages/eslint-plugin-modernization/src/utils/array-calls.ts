@@ -222,9 +222,3 @@ function structurallyArray(
   }
   return false;
 }
-
-/** Remove a trailing member chain from the fixer's point of view: text of `node`. */
-export const textOf = (
-  context: Readonly<TSESLint.RuleContext<string, readonly unknown[]>>,
-  node: TSESTree.Node,
-): string => context.sourceCode.getText(node);

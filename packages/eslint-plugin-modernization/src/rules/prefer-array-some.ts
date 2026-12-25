@@ -86,7 +86,7 @@ export const preferArraySome = createRule<RuleOptions, MessageIds>({
         if (constant === 0 && ['===', '=='].includes(o)) return 'none';
         if (constant === 1 && o === '>=') return 'some';
         if (constant === 1 && o === '<') return 'none';
-      } else if (kind === 'index') {
+      } else {
         if (constant === -1 && ['!==', '!=', '>'].includes(o)) return 'some';
         if (constant === -1 && ['===', '=='].includes(o)) return 'none';
         if (constant === 0 && o === '>=') return 'some';

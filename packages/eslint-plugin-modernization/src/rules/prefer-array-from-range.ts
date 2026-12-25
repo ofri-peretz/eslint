@@ -54,10 +54,10 @@ export const preferArrayFromRange = createRule<RuleOptions, MessageIds>({
     const isNumberType = (node: TSESTree.Node): boolean => {
       if (!hasParserServices(context)) return false;
       const services = getParserServices(context);
-      const checker = services.program?.getTypeChecker();
-      const tsNode = services.esTreeNodeToTSNodeMap.get(node);
-      if (!checker || !tsNode) return false;
-      const type = checker.getTypeAtLocation(tsNode);
+      const checker = services.program!.getTypeChecker();
+      const type = checker.getTypeAtLocation(
+        services.esTreeNodeToTSNodeMap.get(node),
+      );
       return /^(number|-?\d[\d.e+-]*)$/.test(checker.typeToString(type));
     };
 

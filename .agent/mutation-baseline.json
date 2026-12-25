@@ -2222,6 +2222,76 @@
           "noCoverage": 0,
           "timeout": 1
         },
+        "prefer-array-flat": {
+          "score": 76.2,
+          "killed": 119,
+          "survived": 37,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-flat-map": {
+          "score": 92.5,
+          "killed": 62,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-from-async": {
+          "score": 89.3,
+          "killed": 84,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-from-map": {
+          "score": 92.1,
+          "killed": 59,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-from-range": {
+          "score": 79.5,
+          "killed": 101,
+          "survived": 26,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-index-of": {
+          "score": 88.8,
+          "killed": 80,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-iterable-methods": {
+          "score": 93.6,
+          "killed": 74,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-last-methods": {
+          "score": 88.7,
+          "killed": 79,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-slice": {
+          "score": 87,
+          "killed": 101,
+          "survived": 15,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-array-some": {
+          "score": 80.6,
+          "killed": 188,
+          "survived": 45,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "prefer-bigint-literals": {
           "score": 80.5,
           "killed": 54,

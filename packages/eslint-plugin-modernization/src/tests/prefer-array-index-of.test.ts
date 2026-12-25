@@ -66,6 +66,18 @@ ruleTester.run('prefer-array-index-of', preferArrayIndexOf, {
   ],
   invalid: [
     {
+      name: 'value deletes a property',
+      code: 'const i = xs.findIndex((x) => x === delete o.a);',
+      output: null,
+      errors: [{ messageId: 'preferIndexOf' }],
+    },
+    {
+      name: 'value hides a call in a literal',
+      code: 'const i = xs.findIndex((x) => x === [g()][0]);',
+      output: null,
+      errors: [{ messageId: 'preferIndexOf' }],
+    },
+    {
       name: 'value on the right',
       code: 'const i = xs.findIndex((x) => x === v);',
       output: 'const i = xs.indexOf(v);',

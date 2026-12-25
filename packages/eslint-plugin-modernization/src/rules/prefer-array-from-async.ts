@@ -75,11 +75,7 @@ export const preferArrayFromAsync = createRule<RuleOptions, MessageIds>({
         const target = push.object.name;
 
         const parent = node.parent;
-        if (
-          parent.type !== 'Program' &&
-          parent.type !== 'BlockStatement' &&
-          parent.type !== 'StaticBlock'
-        )
+        if (parent.type !== 'Program' && parent.type !== 'BlockStatement')
           return;
         const prev = parent.body[parent.body.indexOf(node as never) - 1] as
           TSESTree.Node | undefined;

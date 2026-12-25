@@ -19,6 +19,10 @@ const ruleTester = new RuleTester({
 ruleTester.run('prefer-array-from-async', preferArrayFromAsync, {
   valid: [
     {
+      name: 'for await as an unbraced child',
+      code: 'const out = [];\nasync function f() { if (a) for await (const x of it) out.push(x); }',
+    },
+    {
       name: 'already fromAsync',
       code: 'const out = await Array.fromAsync(it);',
     },

@@ -18,6 +18,15 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('prefer-array-last-methods', preferArrayLastMethods, {
   valid: [
+    {
+      name: 'toReversed with an argument',
+      code: '[1, 2].toReversed(a).find(f);',
+    },
+    { name: 'reverse of a non-fresh array', code: 'foo().reverse().find(f);' },
+    {
+      name: 'find with extra arguments',
+      code: '[1, 2].toReversed().find(f, a, b);',
+    },
     { name: 'findLast already', code: 'const a = xs.findLast(f);' },
     { name: 'reduceRight already', code: 'const a = xs.reduceRight(f, 0);' },
     {

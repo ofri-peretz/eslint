@@ -61,14 +61,13 @@ export const preferArrayFlat = createRule<RuleOptions, MessageIds>({
     /** `(a, b) => a.concat(b)` */
     const isConcatReducer = (node: TSESTree.Node | undefined): boolean => {
       const fn = inlineFunction(node);
-      const [acc, item] = fn?.params ?? [];
       if (
         !fn ||
         fn.params.length !== 2 ||
-        acc.type !== 'Identifier' ||
-        item.type !== 'Identifier'
+        fn.params.some((p) => p.type !== 'Identifier')
       )
         return false;
+      const [acc, item] = fn.params as TSESTree.Identifier[];
       const concat = methodCall(returnedExpression(fn), ['concat']);
       const [arg] = concat?.args ?? [];
       return (

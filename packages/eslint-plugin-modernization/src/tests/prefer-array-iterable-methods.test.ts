@@ -19,6 +19,14 @@ const ruleTester = new RuleTester({
 ruleTester.run('prefer-array-iterable-methods', preferArrayIterableMethods, {
   valid: [
     {
+      name: 'alias chain too deep',
+      code: 'const a = [1];\nconst b = a;\nconst c = b;\nconst d = c;\nconst e = d;\nfor (const [i, v] of e.entries()) log(v);',
+    },
+    {
+      name: 'entries with three elements',
+      code: 'const xs = [1];\nfor (const [i, v, w] of xs.entries()) log(v);',
+    },
+    {
       name: 'both bindings used',
       code: 'const xs = [1];\nfor (const [i, v] of xs.entries()) log(i, v);',
     },
@@ -68,6 +76,30 @@ ruleTester.run('prefer-array-iterable-methods', preferArrayIterableMethods, {
     },
   ],
   invalid: [
+    {
+      name: 'Array.from source',
+      code: 'for (const [i, v] of Array.from(s).entries()) log(v);',
+      output: 'for (const v of Array.from(s)) log(v);',
+      errors: [{ messageId: 'preferIterable' }],
+    },
+    {
+      name: 'as-cast array literal',
+      code: 'for (const [i, v] of ([1] as number[]).entries()) log(v);',
+      output: 'for (const v of [1] as number[]) log(v);',
+      errors: [{ messageId: 'preferIterable' }],
+    },
+    {
+      name: 'non-null array',
+      code: 'for (const [i, v] of ([1]!).entries()) log(i);',
+      output: 'for (const i of [1]!.keys()) log(i);',
+      errors: [{ messageId: 'preferIterable' }],
+    },
+    {
+      name: 'comment inside suppresses the fix',
+      code: 'const xs = [1];\nfor (const [i, v] of xs./* c */ entries()) log(v);',
+      output: null,
+      errors: [{ messageId: 'preferIterable' }],
+    },
     {
       name: 'index unused',
       code: 'const xs = [1];\nfor (const [, v] of xs.entries()) log(v);',

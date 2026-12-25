@@ -18,6 +18,7 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('prefer-array-from-range', preferArrayFromRange, {
   valid: [
+    { name: 'single non-spread element', code: 'const a = [Array(5).keys()];' },
     {
       name: 'already a range',
       code: 'const a = Array.from({ length: 5 }, (_, i) => i);',
@@ -63,6 +64,12 @@ ruleTester.run('prefer-array-from-range', preferArrayFromRange, {
     },
   ],
   invalid: [
+    {
+      name: 'comment inside suppresses the fix',
+      code: 'const a = [.../* c */ Array(5).keys()];',
+      output: null,
+      errors: [{ messageId: 'preferFromRange' }],
+    },
     {
       name: 'literal length',
       code: 'const a = [...Array(5).keys()];',

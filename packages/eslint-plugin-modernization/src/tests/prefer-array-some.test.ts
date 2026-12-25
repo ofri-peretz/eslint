@@ -18,6 +18,18 @@ const ruleTester = new RuleTester({
 
 ruleTester.run('prefer-array-some', preferArraySome, {
   valid: [
+    {
+      name: 'find compared with a non-undefined value',
+      code: 'const a = xs.find(f) !== 1;',
+    },
+    {
+      name: 'find ordered against undefined',
+      code: 'const a = xs.find(f) < undefined;',
+    },
+    {
+      name: 'filter length compared to a large number',
+      code: 'const a = xs.filter(f).length > 5;',
+    },
     { name: 'some already', code: 'const a = xs.some(f);' },
     {
       name: 'truthiness of find (falsy elements)',
@@ -63,6 +75,42 @@ ruleTester.run('prefer-array-some', preferArraySome, {
     },
   ],
   invalid: [
+    {
+      name: 'findIndex less than zero',
+      code: 'const a = xs.findIndex((x) => x > 1) < 0;',
+      output: 'const a = !xs.some((x) => x > 1);',
+      errors: [{ messageId: 'preferSome' }],
+    },
+    {
+      name: 'minus one on the left',
+      code: 'const a = -1 === xs.findIndex((x) => x > 1);',
+      output: 'const a = !xs.some((x) => x > 1);',
+      errors: [{ messageId: 'preferSome' }],
+    },
+    {
+      name: 'find against void 0',
+      code: 'const a = xs.find((x) => x > 1) === void 0;',
+      output: 'const a = !xs.some((x) => x > 1);',
+      errors: [{ messageId: 'preferSome' }],
+    },
+    {
+      name: 'for test',
+      code: 'for (; xs.filter((x) => x > 1).length; ) go();',
+      output: 'for (; xs.some((x) => x > 1); ) go();',
+      errors: [{ messageId: 'preferSome' }],
+    },
+    {
+      name: 'while test',
+      code: 'while (xs.filter((x) => x > 1).length) go();',
+      output: 'while (xs.some((x) => x > 1)) go();',
+      errors: [{ messageId: 'preferSome' }],
+    },
+    {
+      name: 'do while test',
+      code: 'do go(); while (xs.filter((x) => x > 1).length);',
+      output: 'do go(); while (xs.some((x) => x > 1));',
+      errors: [{ messageId: 'preferSome' }],
+    },
     {
       name: 'filter length greater than zero',
       code: 'const a = xs.filter((x) => x > 1).length > 0;',
