@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 705,
-  "oxlintCompatible": 705,
+  "totalRules": 711,
+  "oxlintCompatible": 711,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3643,7 +3643,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 71,
+      "ruleCount": 77,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3820,7 +3820,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-float-equality",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-future-reserved-word",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-hardcoded-ip-address",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3916,6 +3928,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-node-modules-path-import",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-nonstandard-promise-method",
           "portability": "compatible",
           "blockers": [],
@@ -3940,6 +3958,18 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-redundant-truthiness-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-redundant-type-alias",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-repeated-compound-target",
           "portability": "compatible",
           "blockers": [],
@@ -3959,6 +3989,12 @@
         },
         {
           "name": "reliability/no-single-promise-combinator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-stateful-global-regex",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -5302,7 +5338,9 @@
       "no-equality-loop-exit",
       "no-extra-arguments",
       "no-finally-callback-return",
+      "no-float-equality",
       "no-future-reserved-word",
+      "no-hardcoded-ip-address",
       "no-identical-operands",
       "no-ignored-array-this-argument",
       "no-impossible-char-comparison",
@@ -5319,15 +5357,19 @@
       "no-nested-then",
       "no-new-promise",
       "no-new-promise-static",
+      "no-node-modules-path-import",
       "no-nonstandard-promise-method",
       "no-overwritten-element",
       "no-overwritten-increment",
       "no-promise-in-callback",
+      "no-redundant-truthiness-check",
+      "no-redundant-type-alias",
       "no-repeated-compound-target",
       "no-shared-array-mutation",
       "no-shared-fill-reference",
       "no-silent-errors",
       "no-single-promise-combinator",
+      "no-stateful-global-regex",
       "no-then-property",
       "no-transposed-assignment-operator",
       "no-unbounded-cause-recursion",
@@ -5367,7 +5409,9 @@
       "reliability/no-equality-loop-exit",
       "reliability/no-extra-arguments",
       "reliability/no-finally-callback-return",
+      "reliability/no-float-equality",
       "reliability/no-future-reserved-word",
+      "reliability/no-hardcoded-ip-address",
       "reliability/no-identical-operands",
       "reliability/no-ignored-array-this-argument",
       "reliability/no-impossible-char-comparison",
@@ -5383,14 +5427,18 @@
       "reliability/no-nested-then",
       "reliability/no-new-promise",
       "reliability/no-new-promise-static",
+      "reliability/no-node-modules-path-import",
       "reliability/no-nonstandard-promise-method",
       "reliability/no-overwritten-element",
       "reliability/no-overwritten-increment",
       "reliability/no-promise-in-callback",
+      "reliability/no-redundant-truthiness-check",
+      "reliability/no-redundant-type-alias",
       "reliability/no-repeated-compound-target",
       "reliability/no-shared-array-mutation",
       "reliability/no-shared-fill-reference",
       "reliability/no-single-promise-combinator",
+      "reliability/no-stateful-global-regex",
       "reliability/no-then-property",
       "reliability/no-transposed-assignment-operator",
       "reliability/no-unbounded-cause-recursion",
