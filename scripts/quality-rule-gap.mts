@@ -251,6 +251,15 @@ const MAP: Record<string, string> = {
     'covered:reliability/consistent-new-call',
   'sonarjs/no-duplicate-in-composite':
     'covered:reliability/no-duplicate-type-constituent',
+  'sonarjs/no-floating-point-equality': 'covered:reliability/no-float-equality',
+  'sonarjs/no-gratuitous-expressions':
+    'covered:reliability/no-redundant-truthiness-check',
+  'sonarjs/no-hardcoded-ip': 'covered:reliability/no-hardcoded-ip-address',
+  'sonarjs/no-internal-api-use':
+    'covered:reliability/no-node-modules-path-import',
+  'sonarjs/redundant-type-aliases':
+    'covered:reliability/no-redundant-type-alias',
+  'sonarjs/stateful-regex': 'covered:reliability/no-stateful-global-regex',
   'unicorn/no-await-in-promise-methods':
     'covered:reliability/no-await-in-promise-combinator',
   'unicorn/no-single-promise-in-promise-methods':
@@ -412,6 +421,21 @@ const MAP: Record<string, string> = {
     'covered:reliability/no-confusing-array-splice',
   'unicorn/no-confusing-array-with':
     'covered:reliability/no-confusing-array-with',
+  'unicorn/no-accessor-recursion': 'covered:reliability/no-accessor-recursion',
+  'unicorn/no-array-concat-in-loop':
+    'covered:reliability/no-array-concat-in-loop',
+  'unicorn/no-array-method-this-argument':
+    'partial:reliability/no-ignored-array-this-argument',
+  'unicorn/no-array-callback-reference':
+    'partial:reliability/no-array-callback-extra-params',
+  'unicorn/no-array-sort': 'partial:reliability/no-shared-array-mutation',
+  'unicorn/no-array-reverse': 'partial:reliability/no-shared-array-mutation',
+  'unicorn/no-array-from-fill':
+    'style:a performance preference; the shared-reference case is reliability/no-shared-fill-reference',
+  'unicorn/no-array-front-mutation':
+    'style:shift and unshift are correct, and amortised cheap on the engines we target',
+  'unicorn/better-dom-traversing':
+    'style:suggests equivalents that differ on text nodes; not a defect',
   'unicorn/no-double-comparison':
     'covered:reliability/no-combinable-comparison',
   'unicorn/require-number-to-fixed-digits-argument':
