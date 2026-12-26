@@ -651,8 +651,9 @@ jobs:
 
   typecheck:
     name: Typecheck (whole-graph tsgo)
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && needs.gate.outputs.heavy == 'true'
+    # No `needs: gate`: it starts with the push. It also runs where the gate would
+    # have skipped it as not heavy; with the cache below that costs about 30s.
+    if: github.event.pull_request.draft != true || contains(github.event.pull_request.labels.*.name, 'run-full-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -667,12 +668,34 @@ jobs:
         with:
           turbo-cache: 'false'
           turbo-remote-cache: 'true'
+      # The last main commit's build info AND the declarations it describes, so
+      # tsgo checks only the projects a pull request changes (ADR 0003: both or
+      # neither). Main never restores: every push there checks from nothing, so a
+      # stale declaration that hid an error on a pull request turns main red.
+      - name: Restore main's typecheck outputs (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            packages/*/.tsbuildinfo
+            packages/*/dist/src
+          key: tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
+          restore-keys: |
+            tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-
       - name: Typecheck (whole-graph tsgo / TS7 native)
         # One `tsgo --build tsconfig.solution.json` over the full plugin graph
         # (+ @interlace/ui). A single whole-graph build is what makes TS7 faster
         # here; per-package tsgo pays Go startup 21× and loses to TS6.
         # typescript-eslint stays on typescript@6.0.3. See TS7_MIGRATION_PLAN.md.
         run: npm run typecheck
+      - name: Save typecheck outputs for pull requests (main)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            packages/*/.tsbuildinfo
+            packages/*/dist/src
+          key: tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
 
   portability:
     name: Portability Audit
