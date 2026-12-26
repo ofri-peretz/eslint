@@ -182,14 +182,16 @@ export function isBrowserModule(
   if (directives.has('use server')) return false;
   if (directives.has('use client')) return true;
   if (COMPONENT_EXTENSION.test(filename)) return true;
-  if (holdsServerCode(program, filename)) return false;
-  if (JSX_EXTENSION.test(filename) && rendersJsx(program)) return true;
-  return program.body.some(
+  const importsUi = program.body.some(
     (statement) =>
       statement.type === AST_NODE_TYPES.ImportDeclaration &&
       importsCode(statement) &&
       BROWSER_FRAMEWORKS.has(packageName(statement.source.value)),
   );
+  // The checks below walk the whole file, so a file that shows no UI stops here.
+  if (!importsUi && !JSX_EXTENSION.test(filename)) return false;
+  if (holdsServerCode(program, filename)) return false;
+  return importsUi || rendersJsx(program);
 }
 
 /**

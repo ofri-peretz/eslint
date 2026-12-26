@@ -245,4 +245,22 @@ describe('isBrowserModule', () => {
     expect(isBrowserModule(parse(''), 'a.svelte')).toBe(true);
     expect(isBrowserModule(parse(''), 'a.ts')).toBe(false);
   });
+
+  it('walks the whole file only when it could be browser code', () => {
+    // Every file is asked, so a walk of each server file is time lost.
+    const walks = (code: string, filename: string) => {
+      let count = 0;
+      const program = Object.defineProperty(parse(code), 'tokens', {
+        enumerable: true,
+        get: () => {
+          count += 1;
+          return [];
+        },
+      });
+      isBrowserModule(program, filename);
+      return count;
+    };
+    expect(walks('export const a = 1;', 'src/server.ts')).toBe(0);
+    expect(walks(`import { a } from 'react';`, 'src/hook.ts')).toBe(1);
+  });
 });

@@ -110,7 +110,10 @@ if ((pick())(presented, storedToken) === 0) { ok(); }`,
           code: `if (token === undefined) return;`,
         },
         `if (hash === null) throw new Error('missing');`,
-        `if (signature.length === 0) return false;`,
+        {
+          name: 'checking that a signature is not empty compares its length, not its content',
+          code: `if (signature.length === 0) return false;`,
+        },
         `if (apiKey !== null) init(apiKey);`,
         // A bare `key` is not a secret name. Substring-matched it hit every AST
         // walker in the repo — `key === 'text'`, `key === 'parts'` — 88 findings,
