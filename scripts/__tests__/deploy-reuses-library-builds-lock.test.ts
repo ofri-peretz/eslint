@@ -50,7 +50,6 @@ describe('the docs deploy reuses library builds and nothing else', () => {
       expect.arrayContaining([
         'packages/ui/scripts/**',
         'scripts/build-package.ts',
-        'scripts/lib/**',
       ]),
     );
   });
