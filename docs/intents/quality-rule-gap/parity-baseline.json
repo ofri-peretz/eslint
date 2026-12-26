@@ -99,9 +99,9 @@
       }
     },
     "unicorn/consistent-date-clone": {
-      "ours": "conventions/consistent-date-clone",
+      "ours": "",
       "total": 26,
-      "passed": 26,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/consistent-destructuring": {
@@ -111,9 +111,9 @@
       "skipped": {}
     },
     "unicorn/consistent-empty-array-spread": {
-      "ours": "conventions/consistent-empty-array-spread",
+      "ours": "",
       "total": 36,
-      "passed": 34,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/consistent-existence-index-check": {
@@ -147,17 +147,17 @@
       }
     },
     "unicorn/consistent-json-file-read": {
-      "ours": "conventions/consistent-json-file-read",
+      "ours": "",
       "total": 84,
-      "passed": 60,
+      "passed": 0,
       "skipped": {
         "competitor options": 66
       }
     },
     "unicorn/consistent-optional-chaining": {
-      "ours": "conventions/consistent-optional-chaining",
+      "ours": "",
       "total": 38,
-      "passed": 33,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/consistent-template-literal-escape": {
@@ -175,7 +175,7 @@
     "unicorn/custom-error-definition": {
       "ours": "conventions/custom-error-definition",
       "total": 313,
-      "passed": 177,
+      "passed": 153,
       "skipped": {
         "parse error": 2
       }
@@ -278,9 +278,9 @@
       }
     },
     "unicorn/isolated-functions": {
-      "ours": "maintainability/no-outer-scope-in-isolated-function",
+      "ours": "",
       "total": 67,
-      "passed": 44,
+      "passed": 0,
       "skipped": {
         "competitor options": 11
       }
@@ -310,9 +310,9 @@
       }
     },
     "unicorn/max-nested-calls": {
-      "ours": "maintainability/max-nested-calls",
+      "ours": "",
       "total": 24,
-      "passed": 24,
+      "passed": 0,
       "skipped": {
         "competitor options": 2
       }
@@ -594,9 +594,9 @@
       }
     },
     "unicorn/no-duplicate-loops": {
-      "ours": "maintainability/no-intermediate-array-in-for-of",
+      "ours": "",
       "total": 58,
-      "passed": 38,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/no-duplicate-set-values": {
@@ -702,7 +702,7 @@
     "unicorn/no-instanceof-builtins": {
       "ours": "modernization/no-instanceof-array",
       "total": 111,
-      "passed": 107,
+      "passed": 67,
       "skipped": {
         "competitor options": 64,
         "vue parser": 20
@@ -907,7 +907,7 @@
     "unicorn/no-multiple-promise-resolver-calls": {
       "ours": "reliability/no-double-promise-settle",
       "total": 292,
-      "passed": 157,
+      "passed": 130,
       "skipped": {
         "parse error": 1
       }
@@ -972,13 +972,12 @@
       "skipped": {}
     },
     "unicorn/no-non-function-verb-prefix": {
-      "ours": "conventions/no-non-function-verb-prefix",
-      "total": 116,
-      "passed": 66,
+      "ours": "",
+      "total": 119,
+      "passed": 0,
       "skipped": {
         "competitor options": 6,
-        "vue parser": 4,
-        "parse error": 3
+        "vue parser": 4
       }
     },
     "unicorn/no-nonstandard-builtin-properties": {
@@ -1026,18 +1025,16 @@
       "skipped": {}
     },
     "unicorn/no-redundant-comparison": {
-      "ours": "maintainability/no-redundant-comparison",
+      "ours": "",
       "total": 87,
-      "passed": 43,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/no-repeated-call-wrappers": {
-      "ours": "maintainability/no-repeated-call-wrappers",
-      "total": 108,
-      "passed": 64,
-      "skipped": {
-        "parse error": 4
-      }
+      "ours": "",
+      "total": 112,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/no-return-array-push": {
       "ours": "reliability/no-array-push-result",
@@ -1146,67 +1143,57 @@
       "skipped": {}
     },
     "unicorn/no-unnecessary-array-flat-depth": {
-      "ours": "maintainability/no-unnecessary-array-flat-depth",
-      "total": 20,
-      "passed": 18,
-      "skipped": {
-        "parse error": 1
-      }
+      "ours": "",
+      "total": 21,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/no-unnecessary-array-flat-map": {
-      "ours": "maintainability/no-unnecessary-array-flat-map",
-      "total": 180,
-      "passed": 94,
+      "ours": "",
+      "total": 181,
+      "passed": 0,
       "skipped": {
-        "vue parser": 10,
-        "parse error": 1
+        "vue parser": 10
       }
     },
     "unicorn/no-unnecessary-array-splice-count": {
-      "ours": "maintainability/no-unnecessary-array-splice-count",
+      "ours": "",
       "total": 98,
-      "passed": 80,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/no-unnecessary-await": {
-      "ours": "maintainability/no-unnecessary-await",
+      "ours": "",
       "total": 66,
-      "passed": 66,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/no-unnecessary-boolean-comparison": {
-      "ours": "maintainability/no-unnecessary-boolean-comparison",
-      "total": 432,
-      "passed": 230,
-      "skipped": {
-        "parse error": 6
-      }
+      "ours": "",
+      "total": 438,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/no-unnecessary-default-arguments": {
-      "ours": "maintainability/no-unnecessary-default-arguments",
-      "total": 265,
-      "passed": 168,
+      "ours": "",
+      "total": 302,
+      "passed": 0,
       "skipped": {
-        "parse error": 37,
         "vue parser": 2,
         "svelte parser": 2
       }
     },
     "unicorn/no-unnecessary-fetch-options": {
-      "ours": "maintainability/no-unnecessary-fetch-options",
-      "total": 168,
-      "passed": 112,
-      "skipped": {
-        "parse error": 3
-      }
+      "ours": "",
+      "total": 171,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/no-unnecessary-global-this": {
-      "ours": "maintainability/no-unnecessary-global-this",
-      "total": 77,
-      "passed": 60,
-      "skipped": {
-        "parse error": 3
-      }
+      "ours": "",
+      "total": 80,
+      "passed": 0,
+      "skipped": {}
     },
     "unicorn/no-unnecessary-nested-ternary": {
       "ours": "",
@@ -1439,7 +1426,7 @@
     "unicorn/no-useless-promise-resolve-reject": {
       "ours": "maintainability/no-redundant-promise-wrap",
       "total": 121,
-      "passed": 75,
+      "passed": 62,
       "skipped": {}
     },
     "unicorn/no-useless-re-export": {
@@ -1535,41 +1522,41 @@
       }
     },
     "unicorn/prefer-abort-signal-any": {
-      "ours": "modernization/prefer-abort-signal-any",
+      "ours": "",
       "total": 170,
-      "passed": 89,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/prefer-abort-signal-timeout": {
-      "ours": "modernization/prefer-abort-signal-timeout",
+      "ours": "",
       "total": 83,
-      "passed": 56,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/prefer-add-event-listener": {
-      "ours": "modernization/prefer-add-event-listener",
+      "ours": "",
       "total": 91,
-      "passed": 75,
+      "passed": 0,
       "skipped": {
         "competitor options": 6
       }
     },
     "unicorn/prefer-add-event-listener-options": {
-      "ours": "modernization/prefer-add-event-listener-options",
+      "ours": "",
       "total": 26,
-      "passed": 24,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/prefer-aggregate-error": {
-      "ours": "modernization/prefer-aggregate-error",
+      "ours": "",
       "total": 125,
-      "passed": 91,
+      "passed": 0,
       "skipped": {}
     },
     "unicorn/prefer-array-find": {
-      "ours": "modernization/prefer-array-find",
+      "ours": "",
       "total": 406,
-      "passed": 292,
+      "passed": 0,
       "skipped": {
         "competitor options": 5
       }
@@ -1719,7 +1706,7 @@
     "unicorn/prefer-date-now": {
       "ours": "modernization/prefer-date-now",
       "total": 61,
-      "passed": 43,
+      "passed": 44,
       "skipped": {}
     },
     "unicorn/prefer-default-parameters": {
@@ -2166,7 +2153,7 @@
     "unicorn/prefer-reflect-apply": {
       "ours": "modernization/prefer-reflect-apply",
       "total": 79,
-      "passed": 64,
+      "passed": 58,
       "skipped": {
         "parse error": 1
       }
@@ -2361,7 +2348,7 @@
     "unicorn/prefer-string-trim-start-end": {
       "ours": "modernization/prefer-string-trim-start-end",
       "total": 23,
-      "passed": 21,
+      "passed": 22,
       "skipped": {}
     },
     "unicorn/prefer-structured-clone": {
@@ -2646,9 +2633,9 @@
       }
     },
     "sonarjs/class-name": {
-      "ours": "conventions/class-name",
+      "ours": "",
       "total": 3,
-      "passed": 1,
+      "passed": 0,
       "skipped": {
         "competitor options": 6
       }
@@ -2680,7 +2667,7 @@
     "sonarjs/no-commented-code": {
       "ours": "conventions/no-commented-code",
       "total": 32,
-      "passed": 26,
+      "passed": 25,
       "skipped": {}
     },
     "sonarjs/elseif-without-else": {
@@ -2768,7 +2755,7 @@
     "sonarjs/no-nested-assignment": {
       "ours": "maintainability/no-nested-assignment",
       "total": 60,
-      "passed": 57,
+      "passed": 60,
       "skipped": {}
     },
     "sonarjs/no-redundant-boolean": {
@@ -2932,12 +2919,10 @@
       "skipped": {}
     },
     "sonarjs/future-reserved-words": {
-      "ours": "reliability/no-future-reserved-word",
-      "total": 1,
-      "passed": 1,
-      "skipped": {
-        "parse error": 1
-      }
+      "ours": "",
+      "total": 2,
+      "passed": 0,
+      "skipped": {}
     },
     "sonarjs/array-constructor": {
       "ours": "",
@@ -2990,7 +2975,7 @@
     "sonarjs/no-identical-expressions": {
       "ours": "reliability/no-identical-operands",
       "total": 35,
-      "passed": 27,
+      "passed": 28,
       "skipped": {}
     },
     "sonarjs/no-nested-switch": {
@@ -3445,9 +3430,9 @@
       "skipped": {}
     },
     "sonarjs/inconsistent-function-call": {
-      "ours": "reliability/consistent-new-call",
+      "ours": "",
       "total": 7,
-      "passed": 7,
+      "passed": 0,
       "skipped": {}
     },
     "sonarjs/no-use-of-empty-return-value": {
@@ -3625,15 +3610,15 @@
       "skipped": {}
     },
     "sonarjs/no-redundant-assignments": {
-      "ours": "maintainability/no-redundant-assignment",
+      "ours": "",
       "total": 44,
-      "passed": 36,
+      "passed": 0,
       "skipped": {}
     },
     "sonarjs/prefer-type-guard": {
-      "ours": "modernization/prefer-type-guard",
+      "ours": "",
       "total": 25,
-      "passed": 13,
+      "passed": 0,
       "skipped": {}
     },
     "sonarjs/use-type-alias": {
@@ -3706,9 +3691,9 @@
       }
     },
     "sonarjs/no-duplicate-in-composite": {
-      "ours": "reliability/no-duplicate-type-constituent",
+      "ours": "",
       "total": 17,
-      "passed": 17,
+      "passed": 0,
       "skipped": {}
     },
     "sonarjs/max-union-size": {
@@ -3991,9 +3976,9 @@
       "skipped": {}
     },
     "sonarjs/session-regeneration": {
-      "ours": "express-security/session-regeneration",
+      "ours": "",
       "total": 7,
-      "passed": 4,
+      "passed": 0,
       "skipped": {}
     },
     "sonarjs/prefer-specific-assertions": {
@@ -4391,7 +4376,7 @@
       }
     },
     "sonarjs/no-session-cookies-on-static-assets": {
-      "ours": "express-security/no-session-cookies-on-static-assets",
+      "ours": "",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -4475,6 +4460,120 @@
       "total": 11,
       "passed": 7,
       "skipped": {}
+    },
+    "promise/param-names": {
+      "ours": "reliability/promise-executor-param-names",
+      "total": 14,
+      "passed": 14,
+      "skipped": {
+        "competitor options": 2
+      }
+    },
+    "promise/no-return-wrap": {
+      "ours": "maintainability/no-redundant-promise-wrap",
+      "total": 51,
+      "passed": 29,
+      "skipped": {
+        "competitor options": 2
+      }
+    },
+    "promise/always-return": {
+      "ours": "reliability/require-then-return",
+      "total": 52,
+      "passed": 52,
+      "skipped": {
+        "competitor options": 21
+      }
+    },
+    "promise/catch-or-return": {
+      "ours": "reliability/no-unhandled-promise",
+      "total": 43,
+      "passed": 26,
+      "skipped": {
+        "competitor options": 37
+      }
+    },
+    "promise/prefer-await-to-callbacks": {
+      "ours": "reliability/prefer-await-to-callbacks",
+      "total": 31,
+      "passed": 31,
+      "skipped": {}
+    },
+    "promise/prefer-await-to-then": {
+      "ours": "reliability/prefer-await-to-then",
+      "total": 20,
+      "passed": 20,
+      "skipped": {
+        "competitor options": 5
+      }
+    },
+    "promise/prefer-catch": {
+      "ours": "reliability/prefer-catch",
+      "total": 14,
+      "passed": 14,
+      "skipped": {}
+    },
+    "promise/no-callback-in-promise": {
+      "ours": "reliability/no-callback-in-promise",
+      "total": 24,
+      "passed": 24,
+      "skipped": {
+        "competitor options": 12
+      }
+    },
+    "promise/no-promise-in-callback": {
+      "ours": "reliability/no-promise-in-callback",
+      "total": 29,
+      "passed": 29,
+      "skipped": {
+        "competitor options": 1
+      }
+    },
+    "promise/no-nesting": {
+      "ours": "reliability/no-nested-then",
+      "total": 36,
+      "passed": 36,
+      "skipped": {}
+    },
+    "promise/avoid-new": {
+      "ours": "reliability/no-new-promise",
+      "total": 9,
+      "passed": 9,
+      "skipped": {}
+    },
+    "promise/no-new-statics": {
+      "ours": "reliability/no-new-promise-static",
+      "total": 17,
+      "passed": 17,
+      "skipped": {}
+    },
+    "promise/no-return-in-finally": {
+      "ours": "reliability/no-finally-callback-return",
+      "total": 9,
+      "passed": 9,
+      "skipped": {}
+    },
+    "promise/valid-params": {
+      "ours": "reliability/valid-promise-method-args",
+      "total": 58,
+      "passed": 58,
+      "skipped": {
+        "competitor options": 1
+      }
+    },
+    "promise/no-multiple-resolved": {
+      "ours": "reliability/no-double-promise-settle",
+      "total": 31,
+      "passed": 19,
+      "skipped": {}
+    },
+    "promise/spec-only": {
+      "ours": "reliability/no-nonstandard-promise-method",
+      "total": 21,
+      "passed": 21,
+      "skipped": {
+        "competitor options": 2
+      }
     },
     "sonarjs/memoize-cache-key": {
       "ours": "",
@@ -4621,120 +4720,6 @@
       "total": 27,
       "passed": 0,
       "skipped": {}
-    },
-    "promise/param-names": {
-      "ours": "reliability/promise-executor-param-names",
-      "total": 14,
-      "passed": 14,
-      "skipped": {
-        "competitor options": 2
-      }
-    },
-    "promise/no-return-wrap": {
-      "ours": "maintainability/no-redundant-promise-wrap",
-      "total": 51,
-      "passed": 51,
-      "skipped": {
-        "competitor options": 2
-      }
-    },
-    "promise/always-return": {
-      "ours": "reliability/require-then-return",
-      "total": 52,
-      "passed": 52,
-      "skipped": {
-        "competitor options": 21
-      }
-    },
-    "promise/catch-or-return": {
-      "ours": "reliability/no-unhandled-promise",
-      "total": 43,
-      "passed": 32,
-      "skipped": {
-        "competitor options": 37
-      }
-    },
-    "promise/prefer-await-to-callbacks": {
-      "ours": "reliability/prefer-await-to-callbacks",
-      "total": 31,
-      "passed": 31,
-      "skipped": {}
-    },
-    "promise/prefer-await-to-then": {
-      "ours": "reliability/prefer-await-to-then",
-      "total": 20,
-      "passed": 20,
-      "skipped": {
-        "competitor options": 5
-      }
-    },
-    "promise/prefer-catch": {
-      "ours": "reliability/prefer-catch",
-      "total": 14,
-      "passed": 14,
-      "skipped": {}
-    },
-    "promise/no-callback-in-promise": {
-      "ours": "reliability/no-callback-in-promise",
-      "total": 24,
-      "passed": 24,
-      "skipped": {
-        "competitor options": 12
-      }
-    },
-    "promise/no-promise-in-callback": {
-      "ours": "reliability/no-promise-in-callback",
-      "total": 29,
-      "passed": 29,
-      "skipped": {
-        "competitor options": 1
-      }
-    },
-    "promise/no-nesting": {
-      "ours": "reliability/no-nested-then",
-      "total": 36,
-      "passed": 36,
-      "skipped": {}
-    },
-    "promise/avoid-new": {
-      "ours": "reliability/no-new-promise",
-      "total": 9,
-      "passed": 9,
-      "skipped": {}
-    },
-    "promise/no-new-statics": {
-      "ours": "reliability/no-new-promise-static",
-      "total": 17,
-      "passed": 17,
-      "skipped": {}
-    },
-    "promise/no-return-in-finally": {
-      "ours": "reliability/no-finally-callback-return",
-      "total": 9,
-      "passed": 9,
-      "skipped": {}
-    },
-    "promise/valid-params": {
-      "ours": "reliability/valid-promise-method-args",
-      "total": 58,
-      "passed": 58,
-      "skipped": {
-        "competitor options": 1
-      }
-    },
-    "promise/no-multiple-resolved": {
-      "ours": "reliability/no-double-promise-settle",
-      "total": 31,
-      "passed": 31,
-      "skipped": {}
-    },
-    "promise/spec-only": {
-      "ours": "reliability/no-nonstandard-promise-method",
-      "total": 21,
-      "passed": 21,
-      "skipped": {
-        "competitor options": 2
-      }
     }
   }
 }

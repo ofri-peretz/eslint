@@ -1,9 +1,69 @@
 {
-  "releaseCount": 1912,
+  "releaseCount": 1916,
   "packageCount": 68,
-  "entryCount": 3889,
+  "entryCount": 3893,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.8.0",
+      "date": "2026-12-25T13:33:52Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.8.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.8.0",
+      "date": "2026-12-25T13:32:13Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "add `file-header`, `file-name-differ-from-class`, `max-union-size`, `no-nested-incdec`, `no-sonar-comments`, `no-undefined-assignment`, `prefer-object-literal`, `public-static-readonly`, `shorthand-property-grouping`, `too-many-break-or-continue-in-loop`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.7.4",
+      "date": "2026-12-25T03:22:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.7.4`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.7.4",
+      "date": "2026-12-25T03:21:20Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`nested-complexity-hotspots`: a function body now starts a new nesting context (callbacks no longer inherit the depth of the code around the call), and a `try` nested too deep is reported.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-express-security",
       "short": "oxlint-plugin-express-security",

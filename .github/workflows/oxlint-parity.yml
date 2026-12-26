@@ -8,7 +8,7 @@ name: Oxlint Parity Gate
 #     2. Static portability audit (unguarded type-aware/TS-bridge usage = fail).
 #     3. Shim drift check (generator output matches on-disk).
 #
-#   Weekly + workflow_dispatch:
+#   Nightly + workflow_dispatch:
 #     4. Runtime smoke test — actually require()s every shim, asserts the
 #        rule-name set matches the snapshot baked into the manifest.
 #     5. Finding-level parity bench over benchmarks/corpus, UNCACHED (`--ci`).
@@ -54,14 +54,14 @@ on:
       - '!packages/eslint-plugin-*/docs/**'
   workflow_dispatch:
   schedule:
-    # Sun 10:00 UTC — inside the 3-7am ET maintenance window year-round.
+    # Nightly, 10:00 UTC — inside the 3-7am ET maintenance window year-round.
     # GitHub cron is UTC and does not observe DST, so the slot must be valid at
     # BOTH offsets: 08:00-11:00 UTC maps to 4-7am EDT and 3-6am EST. Anything
     # earlier (07:00 UTC) drifts to 2am EST; anything later (12:00 UTC) drifts
     # to 8am EDT and lands in working hours.
     # Also moved off the 04:00-05:00 UTC cluster where several other crons
     # already stack and compete for the 20 concurrent job slots.
-    - cron: "0 10 * * 0"
+    - cron: "0 10 * * *"
 
 concurrency:
   group: oxlint-parity-${{ github.ref }}
@@ -71,35 +71,23 @@ permissions:
   contents: read
 
 jobs:
+  # A pull request decides from its own event, in each job's `if:`. A job that
+  # waits for this one queues for a runner twice. Skipped on pull requests, so
+  # it holds no runner there.
   gate:
     name: Gate
+    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 1
     outputs:
       run: ${{ steps.decide.outputs.run }}
     steps:
       - id: decide
-        env:
-          EVENT_NAME: ${{ github.event_name }}
-          IS_DRAFT: ${{ github.event.pull_request.draft }}
-          HAS_LABEL: ${{ contains(github.event.pull_request.labels.*.name, 'run-full-ci') }}
-        run: |
-          set -euo pipefail
-          if [[ "$EVENT_NAME" != "pull_request" ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          if [[ "$IS_DRAFT" == "false" ]] || [[ "$HAS_LABEL" == "true" ]]; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::Draft PR without \`run-full-ci\` label — skipping oxlint parity gate."
-          fi
+        run: echo "run=true" >> "$GITHUB_OUTPUT"
 
   static-audit:
     name: Audit + shim drift (no build required)
-    needs: gate
-    if: needs.gate.outputs.run == 'true'
+    if: github.event.pull_request.draft != true || contains(github.event.pull_request.labels.*.name, 'run-full-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
@@ -123,16 +111,17 @@ jobs:
   # Cron / dispatch only. The cheap `static-audit` job above is the per-change
   # correctness check — it catches shim drift and portability regressions, which
   # is what a PR needs. This job is a ~3.3m runtime smoke that costs a scarce
-  # runner slot (20 concurrent, account-wide) for signal the weekly cron and the
+  # runner slot (20 concurrent, account-wide) for signal the nightly cron and the
   # static audit already cover between them.
   security-drop-in:
     # oxlint-plugin-security's ship gate (docs/intents/oxlint-plugin-security-drop-in,
     # R7–R9). The control run proves the harness and always gates. The façade's
     # own result gates only once `private` is flipped: while private, a red
     # gate is the expected state of work in progress and is reported, not fatal.
+    # Nightly: on 200 pull requests it never failed for its own reason.
     name: Security drop-in gate
     needs: gate
-    if: needs.gate.outputs.run == 'true'
+    if: needs.gate.outputs.run == 'true' && github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -213,7 +202,7 @@ jobs:
   deep-parity:
     name: Deep parity (re-harvest + full bench)
     needs: gate
-    # Only runs on the weekly schedule and on-demand via workflow_dispatch.
+    # Only runs on the nightly schedule and on-demand via workflow_dispatch.
     # Skipped on PRs entirely. `runtime-and-parity` covers benchmarks/corpus;
     # this job covers fixtures re-harvested from the upstream RuleTester
     # suites, which that corpus does not.
@@ -272,7 +261,7 @@ jobs:
     needs: [gate, static-audit, security-drop-in, runtime-and-parity, deep-parity]
     if: >-
       always() && github.event_name == 'schedule' &&
-      contains(needs.*.result, 'failure')
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

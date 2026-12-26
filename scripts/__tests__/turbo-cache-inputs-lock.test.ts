@@ -1,6 +1,10 @@
+/**
+ * @provenBy {"file":"turbo.json","find":"    \"scripts/lib/overlay-js.ts\",\n","replace":""}
+ */
+
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'fs';
-import { dirname, resolve } from 'path';
+import { dirname, posix, resolve } from 'path';
 import { fileURLToPath } from 'url';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
@@ -77,7 +81,25 @@ describe('turbo.json cache inputs', () => {
   // them. The same hole silently covers the comment-strip pass, the .d.ts
   // prune, and the lazy rule-barrel transform — every artifact optimisation in
   // that file can be skipped by a stale cache hit, in CI as well as locally.
-  const BUILD_PROGRAM_DEPS = ['scripts/build-package.ts', 'scripts/lib/**'];
+  //
+  // Only the helpers it imports, not all of scripts/lib: an edit to any other
+  // helper used to rebuild every package in every job.
+  const localImports = (file: string): string[] =>
+    [
+      ...readFileSync(resolve(ROOT, file), 'utf-8').matchAll(
+        /^(?:import|export)\b[^;]*?from\s+'(\.{1,2}\/[^']+)'/gm,
+      ),
+    ].map(([, path]) => `${posix.join(posix.dirname(file), path)}.ts`);
+  const BUILD_PROGRAM_DEPS = ['scripts/build-package.ts'];
+  for (const file of BUILD_PROGRAM_DEPS) {
+    BUILD_PROGRAM_DEPS.push(
+      ...localImports(file).filter((dep) => !BUILD_PROGRAM_DEPS.includes(dep)),
+    );
+  }
+
+  it('finds the helpers build-package.ts imports', () => {
+    expect(BUILD_PROGRAM_DEPS).toContain('scripts/lib/overlay-js.ts');
+  });
 
   it('build-package.ts and its helpers are global dependencies', () => {
     const globals = (

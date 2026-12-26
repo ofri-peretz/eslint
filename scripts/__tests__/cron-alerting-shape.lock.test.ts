@@ -72,6 +72,15 @@ const needsOf = (j: Job) =>
 const survivesFailure = (cond: string) =>
   /always\(\)|failure\(\)|needs\.\*\.result/.test(cond);
 
+/**
+ * Does it also evaluate when an upstream job hit its time limit? GitHub ends
+ * that job as `cancelled`, for which `failure()` and a check for 'failure' are
+ * both false: the 2026-11-17 benchmark timeout opened no issue (#2336).
+ */
+const survivesTimeout = (cond: string) =>
+  /(?<!!)contains\(needs\.\*\.result, 'cancelled'\)/.test(cond) ||
+  (/always\(\)/.test(cond) && !/needs\.\*\.result/.test(cond));
+
 describe('a scheduled workflow can reach a human when it fails', () => {
   const files = readdirSync(WORKFLOWS).filter((f) => f.endsWith('.yml'));
 
@@ -114,7 +123,9 @@ describe('a scheduled workflow can reach a human when it fails', () => {
         ([id]) =>
           !reporters.some(
             ([, r]) =>
-              needsOf(r).includes(id) && survivesFailure(String(r.if ?? '')),
+              needsOf(r).includes(id) &&
+              survivesFailure(String(r.if ?? '')) &&
+              survivesTimeout(String(r.if ?? '')),
           ),
       )
       .map(([id]) => id);
@@ -124,7 +135,9 @@ describe('a scheduled workflow can reach a human when it fails', () => {
       added,
       `${file}: job(s) ${added.join(', ')} can fail with nobody reporting it. ` +
         `A reporter must list the job in \`needs\` and run on failure ` +
-        `(always() / failure() / contains(needs.*.result, 'failure')) — a ` +
+        `and on a timeout, which ends as cancelled ` +
+        `(always() && (contains(needs.*.result, 'failure') || ` +
+        `contains(needs.*.result, 'cancelled'))) — a ` +
         `reporter inside another job, or one that omits this job, does not ` +
         `see it. If the silence is deliberate, say so with ` +
         `"# alerting: none — <reason>".`,

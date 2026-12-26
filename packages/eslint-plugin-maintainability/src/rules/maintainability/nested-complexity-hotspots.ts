@@ -172,7 +172,8 @@ export const nestedComplexityHotspots = createRule<RuleOptions, MessageIds>({
         | TSESTree.ForOfStatement
         | TSESTree.WhileStatement
         | TSESTree.DoWhileStatement
-        | TSESTree.SwitchStatement,
+        | TSESTree.SwitchStatement
+        | TSESTree.TryStatement,
     ) {
       // Count how many control structures are nested above this node
       let depth = 0;
@@ -185,6 +186,17 @@ export const nestedComplexityHotspots = createRule<RuleOptions, MessageIds>({
           .parent;
 
         if (!parent) break;
+
+        // A function body starts a new nesting context: a callback is its own
+        // unit, so the `if`s around the call do not make its inner `if`s deeper
+        // (sonarjs `nested-control-flow` resets here too).
+        if (
+          current.type === 'FunctionDeclaration' ||
+          current.type === 'FunctionExpression' ||
+          current.type === 'ArrowFunctionExpression'
+        ) {
+          break;
+        }
 
         // `else if` is a chain link, not a level: ESTree models it as an
         // IfStatement in the parent's `alternate`, so counting it made a flat
@@ -251,6 +263,7 @@ export const nestedComplexityHotspots = createRule<RuleOptions, MessageIds>({
       ...(countConditionals && {
         IfStatement: checkControlStructure,
         SwitchStatement: checkControlStructure,
+        TryStatement: checkControlStructure,
       }),
       ...(countLoops && {
         ForStatement: checkControlStructure,

@@ -67,7 +67,7 @@ concurrency:
   # SAST gap this workflow's push trigger exists to close. Superseding a PR
   # push is fine; superseding a commit already on main is not.
   group: codeql-${{ github.event_name == 'push' && github.sha || github.ref }}
-  cancel-in-progress: ${{ github.event_name != 'push' }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -155,7 +155,7 @@ jobs:
     needs: [gate]
     if: >-
       always() && github.event_name == 'schedule' &&
-      contains(needs.*.result, 'failure')
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

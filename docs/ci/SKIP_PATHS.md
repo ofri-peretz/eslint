@@ -17,10 +17,9 @@ Last verified 2026-08-31.
 
 ### `quality.yml` — the fast loop
 
-**No skips.** All eleven jobs are unconditional (`oxlint`, `markdown`,
-`changelog`, `workflows`, `docs-integrity`, `publish-metadata`, `taxonomy`,
-`recall`, `lockfile`, `supply-chain`, `bench-size`), and `quality-gate`
-aggregates them with `always()`.
+**No skips.** All four jobs are unconditional (`oxlint`, `dogfood`, `recall`,
+`supply-chain`), and `quality-gate` aggregates them with `always()`. The short
+checks run side by side in `oxlint`; `ci-runner-minutes-lock.test.ts` lists them.
 
 *Verified:* parsed the workflow and listed every job's `if:` — all absent.
 
@@ -121,7 +120,7 @@ hash.
 |---|---|---|
 | `build` | `dependsOn: ["^build"]`, `inputs: src/**, tsconfig*, package.json, README, LICENSE, .npmignore` | Read, not experimentally verified. |
 | `test` / `test:coverage` | `dependsOn: ["^build"]`, `inputs: $TURBO_DEFAULT$` | **Verified** by the lock above. |
-| `globalDependencies` | `.oxlintrc.json`, `.markdownlint.json`, `scripts/build-package.ts`, `scripts/lib/**`, `tsconfig.base.json` | Read, not verified. A change to any other root-level input does not invalidate anything. |
+| `globalDependencies` | `.oxlintrc.json`, `.markdownlint.json`, `scripts/build-package.ts` and the three `scripts/lib` files it imports, `tsconfig.base.json` | **Verified** for the build script by the lock above. A change to any other root-level input does not invalidate anything. |
 
 ---
 

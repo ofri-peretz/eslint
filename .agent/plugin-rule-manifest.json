@@ -366,6 +366,16 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "file-header": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "file-name-differ-from-class": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "filename-case": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -383,6 +393,11 @@
       "notes": "Markdown (@eslint/markdown), guidance preset. Bytes and lines of CLAUDE.md/AGENTS.md/GEMINI.md, body lines of SKILL.md and subagents, skill description length, against defaults or a per-repo ratchet file that may only go down."
     },
     "id-match": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "max-union-size": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -433,6 +448,11 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "no-nested-incdec": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-non-function-verb-prefix": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -443,10 +463,20 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-sonar-comments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-todo-tag": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-undefined-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "no-useless-re-export": {
       "environment": "universal",
@@ -473,11 +503,21 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "prefer-object-literal": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "procedure-in-memory": {
       "environment": "universal",
       "detection": "source-text",
       "confidence": "opt-in",
       "notes": "Markdown, guidance preset. A run of more than maxSteps numbered items in an always-loaded file, outside code fences."
+    },
+    "public-static-readonly": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "require-data-testid": {
       "environment": "universal",
@@ -494,11 +534,21 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "shorthand-property-grouping": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "subagent-declares-model": {
       "environment": "universal",
       "detection": "source-text",
       "confidence": "opt-in",
       "notes": "Markdown, guidance preset. `.claude/agents/*.md` frontmatter without a non-empty `model:` or `tools:`."
+    },
+    "too-many-break-or-continue-in-loop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "utm-taxonomy": {
       "environment": "universal",

@@ -11,7 +11,8 @@
  *
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"if (prettierChanged || changed.some((f) => everyFile.test(f))) return null;","replace":""}
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"lock.subjects.includes(f) ||","replace":""}
- * @provenBy {"file":"scripts/lib/changed-since.ts","find":"      lists ||\n","replace":""}
+ * @provenBy {"file":"scripts/lib/changed-since.ts","find":"(lists && listed(f)) ||","replace":""}
+ * @provenBy {"file":"scripts/lib/changed-since.ts","find":"GENERIC.test(name) &&","replace":"false &&"}
  * @provenBy {"file":".github/workflows/quality.yml","find":"check:format-drift -- --since=HEAD^1","replace":"check:format-drift"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"        if: github.event_name != 'pull_request'\n        run: npm run --silent check:format-drift","replace":"        if: false\n        run: npm run --silent check:format-drift"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"check:lock-proofs ${{ github.event_name == 'pull_request' && '-- --since=HEAD^1' || '' }}","replace":"check:lock-proofs -- --since=HEAD^1"}
@@ -95,13 +96,33 @@ describe('proofAffected', () => {
 
 describe('what a lock does not name itself', () => {
   it.each(['readdirSync(DIR)', "globSync('**')", "git('ls-files')"])(
-    'proves a lock that calls %s again on any change',
-    (src) => {
-      const lock = { rel: 'x.lock.test.ts', src, imports: '', subjects: [] };
-      expect(proofAffected(lock, ['packages/a/src/new.ts'])).toBe(true);
+    'proves a lock that calls %s again on a change where it looks',
+    (call) => {
+      const lock = {
+        rel: 'x.lock.test.ts',
+        src: `join(ROOT, 'docs', 'rules'); ${call}`,
+        imports: '',
+        subjects: ['.github/workflows/subject.yml'],
+      };
+      expect(proofAffected(lock, ['.github/workflows/new.yml'])).toBe(true);
+      expect(proofAffected(lock, ['docs/rules/new.md'])).toBe(true);
+      expect(proofAffected(lock, ['packages/a/src/new.ts'])).toBe(false);
       expect(proofAffected(lock, [])).toBe(false);
     },
   );
+
+  it('knows a file with a generic name by its folder', () => {
+    const lock = {
+      rel: 'x.lock.test.ts',
+      src: '',
+      imports: "the action in 'report-failure' reads an index",
+      subjects: [],
+    };
+    const action = (name: string) => `.github/actions/${name}/action.yml`;
+    expect(proofAffected(lock, [action('report-failure')])).toBe(true);
+    expect(proofAffected(lock, [action('setup')])).toBe(false);
+    expect(proofAffected(lock, ['packages/a/src/index.ts'])).toBe(false);
+  });
 
   it('follows imports: the lock names ilb-wild, which imports clone-repo', () => {
     const rel = 'scripts/__tests__/ilb-wild-measures-typescript.lock.test.ts';
@@ -219,11 +240,11 @@ describe('the scope', () => {
       .split(/\n {2}[a-z][\w-]*:\n/)[0];
 
   it('checks the formatting of a change, and all of it on main', () => {
-    const scoped = job('quality.yml', 'format-drift');
-    // Two commits: HEAD^1 is what the change was merged onto.
-    expect(scoped).toMatch(/^ +fetch-depth: 2\b/m);
+    const scoped = job('quality.yml', 'oxlint');
+    // Every commit, so HEAD^1, what the change was merged onto, is there.
+    expect(scoped).toMatch(/^ +fetch-depth: 0\b/m);
     expect(scoped).toContain(
-      'run: npm run --silent check:format-drift -- --since=HEAD^1\n',
+      '\n          npm run --silent check:format-drift -- --since=HEAD^1\n',
     );
     // In quality-full.yml because its final gate reports a red main.
     expect(job('quality-full.yml', 'scripts-tests')).toContain(

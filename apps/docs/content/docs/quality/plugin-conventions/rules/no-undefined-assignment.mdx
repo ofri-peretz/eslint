@@ -1,0 +1,56 @@
+---
+title: no-undefined-assignment
+description: "`undefined` is not assigned as a value."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                           |
+| ------------ | --------------------------------- |
+| **Severity** | Low                               |
+| **Auto-Fix** | None                              |
+| **Category** | Conventions                       |
+| **Same as**  | `sonarjs/no-undefined-assignment` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+let user = undefined;
+cache.entry = undefined;
+```
+
+### ✅ Correct
+
+```ts
+let user;
+delete cache.entry;
+```
+
+## Options
+
+No options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- `return undefined` and passing `undefined` as an argument are not assignments.
+
+## When Not To Use It
+
+Turn it off if you reset variables with `undefined` on purpose.

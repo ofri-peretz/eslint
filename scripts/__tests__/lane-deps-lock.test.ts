@@ -143,7 +143,7 @@ describe('lane membership is derived from dependency evidence', () => {
   });
 
   it('the script puts exactly the evidence-derived workspaces in the web lane', () => {
-    const actual = scriptLane('web', 3);
+    const actual = scriptLane('web', 1);
     expect([...actual].sort()).toEqual(
       [...expectedWeb].filter((n) => all.some((w) => w.name === n)).sort(),
     );

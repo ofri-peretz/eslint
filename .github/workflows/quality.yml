@@ -12,19 +12,17 @@ run-name: >-
 # labelled `run-full-ci`, plus weekly Sunday cron. Run them locally with
 # `npm run ci:local` before promoting a PR.
 #
-# What stays auto here, as 8 work jobs + the aggregate (was 13 + 1; every job
-# is a slot on the runner pool eslint, interlace, burgee and serverless share,
-# and on 2026-12-07 the queue, not the work, was 80%+ of wall time):
-#   - oxlint (fast pass)  (a required context: keep its name)
-#   - Dogfood
-#   - Markdown, Docs + Workflow Locks  (markdown, CHANGELOGs, docs integrity,
-#                                       results size, lint-workflows)
-#   - Plugin Taxonomy, Publish Metadata, Detection Recall, Format drift
+# What stays auto here, as 4 work jobs + the aggregate (13 + 1 before 2026-12-07,
+# 8 + 1 before 2026-12-24; every job is a slot on the runner pool eslint,
+# interlace, burgee and serverless share, and the queue was most of the wait):
+#   - oxlint (fast pass)  (a required context: keep its name). Every check of a
+#     few seconds, side by side on one runner: oxlint, markdown, CHANGELOGs, docs
+#     integrity, workflow locks, plugin taxonomy, publish metadata, formatting.
+#   - Dogfood, Detection Recall  (each builds the plugins)
 #   - Supply-chain floor + Lockfile Sync (OSV + Scorecard offline checks)
 #
-# All of the above run in PARALLEL, so wall-clock is the slowest single job.
-# Fold a new check into one of them; `ci-runner-minutes-lock.test.ts` caps
-# the job count.
+# Fold a new check into the first one, a line in its list;
+# `ci-runner-minutes-lock.test.ts` caps the job count.
 #
 # Caching: `./.github/actions/setup` hydrates node_modules and (where used)
 # the `.turbo` task cache. See docs/CI_AND_RELEASE.md "Promotion gate" for the full model.
@@ -65,18 +63,138 @@ env:
   TURBO_TEAM: ${{ vars.TURBO_TEAM }}
 
 jobs:
-  # Its own job, cheap as it is: `oxlint (fast pass)` is a REQUIRED context in
-  # branch protection (scripts/setup-branch-protection.sh). Do not rename or fold.
+  # One runner for every check that needs seconds of work and no build of the
+  # plugins. It keeps the name `oxlint (fast pass)`, a REQUIRED context in branch
+  # protection (scripts/setup-branch-protection.sh): do not rename it.
   oxlint:
     name: oxlint (fast pass)
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 10 # a prettier bump still reads every file, about 3 min
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # Every commit: check-changeset-coverage.ts compares with the merge
+          # base, and check:format-drift with HEAD^1, what this was merged onto.
+          fetch-depth: 0
       - uses: ./.github/actions/setup
         with:
           turbo-cache: 'false'
-      - run: npm run oxlint
+      # check:case-registry and check:computed-keys load each plugin from src/,
+      # which imports the devkit's dist/. Only the devkit is built, and before the
+      # rest: lint:publish packs that folder and must not see it half written.
+      - run: npm run build --workspace=@interlace/eslint-devkit
+      # Every line runs even when another fails. Slowest first. A check here may
+      # not write a file another one reads. Why some of them are here:
+      #   - rule-audit:gate is every rule and every check; the pre-commit hook
+      #     only sees rules whose own files changed.
+      #   - spellings, key-vocabulary and case-registry are AI_SDLC.md's gates
+      #     for Build and Design, and a hook is absent in a fresh worktree.
+      #   - lint:detection-list-coverage: #659 added twelve credential spellings
+      #     and three reached the PR with no test.
+      #   - lint:triage-sampling: a triage verdict says how much was looked at.
+      #   - audit:claims:selftest is the auditor's own fixtures: a pattern that
+      #     stopped matching would let audit:claims pass on everything.
+      #   - run-evals --config: links in agent-facing documents. Free, no key.
+      #   - check:format-drift: only what this change touched. quality-full.yml
+      #     reads every file on `main` and weekly.
+      - name: Fast checks, side by side
+        run: |
+          node scripts/side-by-side.ts <<'CHECKS'
+          npm run lint:publish
+          npm run check:computed-keys
+          npm run lint:md
+          npm run audit:claims:selftest && npm run audit:claims
+          npm run check:case-registry
+          npm run check:rule-cases
+          npm run check:name-vocabulary
+          npm run rule-audit:gate
+          npm run lint:workflows
+          npx tsx scripts/run-evals.ts --config
+          npm run --silent check:format-drift -- --since=HEAD^1
+          npm run oxlint
+          npm run lint:taxonomy
+          npm run lint:name-inference
+          npm run lint:detection-list-coverage
+          npm run lint:triage-sampling
+          npm run check:spellings
+          npm run check:key-vocabulary
+          npm run sync:root-readme:check
+          npm run audit:changelogs
+          npm run check:benchmark-results-size
+          npm run check-links
+          npm run check:utm-links
+          npm run intent:check
+          CHECKS
+
+      # Why this is a merge gate and not only a pre-commit hook:
+      #
+      # A package source change that lands without a changeset never gets a
+      # version bump. release.yml's `detect` then compares local package.json
+      # against npm, sees them equal, and publishes nothing -- no failure, no
+      # signal. That is exactly how six packages sat versioned-but-unpublished
+      # on 2026-08-31.
+      #
+      # lefthook runs this same script on pre-commit, but a local hook is
+      # advisory by construction: --no-verify and LEFTHOOK_EXCLUDE both skip
+      # it, and agents committing in sandboxes skip it routinely. Enforcing it
+      # here is what makes "merging a package change releases that package"
+      # true rather than aspirational.
+      #
+      # `skip-changeset` on the PR opts out for genuinely internal-only work.
+      # The Version PR is exempt, and it is the one exemption that is not a
+      # judgement call. `changeset-release/main` is generated by the changesets
+      # action: it CONSUMES changesets -- deleting them -- and bumps `version`
+      # across every affected package. So it presents the exact shape this gate
+      # rejects (consumer-visible change, no added changeset) while being the
+      # only PR whose purpose is to publish.
+      #
+      # Without this, the gate blocks the release mechanism itself: #787 failed
+      # on 2026-09-01 naming 21 packages, and no version could ever ship. A
+      # gate that guarantees "merging a package change publishes it" must not
+      # be the reason nothing publishes.
+      - name: Changeset covers released code
+        if: >-
+          !cancelled() &&
+          github.event_name == 'pull_request' &&
+          github.head_ref != 'changeset-release/main' &&
+          !contains(github.event.pull_request.labels.*.name, 'skip-changeset')
+        run: npx tsx scripts/check-changeset-coverage.ts --since=origin/main --strict
+
+      # A `fix` PR that changes code must change a test too: the CLAUDE.md rule "lock everything
+      # you fix", made a gate. Whether that test bites is check:lock-proofs' question.
+      - name: A fix carries a test
+        if: ${{ !cancelled() && github.event_name == 'pull_request' }}
+        env:
+          PR_TITLE: ${{ github.event.pull_request.title }}
+        run: npx tsx scripts/check-fix-carries-test.ts --base origin/main
+
+      # The git hooks match the hookset presets lefthook.yml pins, and every commit carries a
+      # `Verified-by` receipt. Two jobs of their own until 2026-12-25: 10-22s of work, two runners.
+      - name: Git hook gates
+        if: ${{ !cancelled() }}
+        uses: ofri-peretz/ts-monorepo-ci/git-hook-gates@b24b6386fd453ff65ffbd6861558dd937a9eb849 # main, 2026-12-24
+
+  # Required names of the two checks above. Skipped, which GitHub counts as passed and which takes
+  # no runner, unless the job that runs them did not succeed.
+  hookset-check:
+    name: hookset / hookset check
+    needs: [oxlint]
+    if: ${{ always() && needs.oxlint.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions: {}
+    steps:
+      - run: exit 1
+
+  hookset-receipts:
+    name: hookset / provedone receipts
+    needs: [oxlint]
+    if: ${{ always() && needs.oxlint.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions: {}
+    steps:
+      - run: exit 1
 
   dogfood:
     # Our security and quality plugins, built from this PR, over our own plugin
@@ -123,198 +241,6 @@ jobs:
   # Check, Workflow Locks, Docs integrity and Results size guard were five jobs
   # of 28-44s each, mostly checkout + setup; the shared runner pool made each
   # one a 10-20 min queue wait (ci-runner-minutes-lock.test.ts).
-  markdown:
-    name: Markdown, Docs + Workflow Locks
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
-      - uses: ./.github/actions/setup
-        with:
-          deps: 'lean'
-          turbo-cache: 'false'
-      - run: npm run lint:md
-      # The root README's numbers and package table are generated; a stale
-      # count used to reach the README unnoticed (#1373).
-      - run: npm run sync:root-readme:check
-      - run: npm run audit:changelogs
-      - run: npm run check:benchmark-results-size
-      - run: npm run lint:workflows
-      # `npm run test:scripts` ran here AND in quality-full.yml's
-      # `Script & Repo-Config Locks`; it runs there only now.
-      # Three checks that existed and ran only when somebody typed them. Each is
-      # deterministic and repo-only, so per docs/DOCS_QUALITY.md it belongs on the
-      # PR gate — the cheapest place to fix what it catches.
-      #
-      # `check-links` was red when it was first run in anger: fourteen dead relative
-      # links, including six philosophy documents that moved to the interlace repo in
-      # the split and were never repointed.
-      - run: npm run check-links
-      - run: npm run check:utm-links
-      # The auditor's own fixtures, first: if a pattern stops matching the claims it
-      # was written for, `audit:claims` would pass on everything and look green.
-      - run: npm run audit:claims:selftest
-      - run: npm run audit:claims
-      # Layer 1 of the agent evals: every relative link in an agent-facing document
-      # resolves. Free, no key. Layer 2 lives in evals.yml, gated on config changes.
-      - run: npx tsx scripts/run-evals.ts --config
-      # Stage 1's shape check from burgee's provedone, the same one burgee runs on
-      # .sdlc/intents: status, sections and the design.md an approved intent owes.
-      # It reported 0 problems over 52 intents when it was wired (provedone 1.1.0).
-      - run: npm run intent:check
-
-  publish-metadata:
-    name: Publish Metadata
-    runs-on: ubuntu-latest
-    timeout-minutes: 6
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
-        with:
-          # check-changeset-coverage.ts takes a merge-base diff against main,
-          # so it needs real history. It aborts rather than guessing when the
-          # base is unreachable -- a shallow checkout would fail this job
-          # loudly rather than pass it vacuously -- but full history is what
-          # lets it actually answer.
-          fetch-depth: 0
-      - uses: ./.github/actions/setup
-        with:
-          turbo-cache: 'false'
-      - run: npm run lint:publish
-
-      # Why this is a merge gate and not only a pre-commit hook:
-      #
-      # A package source change that lands without a changeset never gets a
-      # version bump. release.yml's `detect` then compares local package.json
-      # against npm, sees them equal, and publishes nothing -- no failure, no
-      # signal. That is exactly how six packages sat versioned-but-unpublished
-      # on 2026-08-31.
-      #
-      # lefthook runs this same script on pre-commit, but a local hook is
-      # advisory by construction: --no-verify and LEFTHOOK_EXCLUDE both skip
-      # it, and agents committing in sandboxes skip it routinely. Enforcing it
-      # here is what makes "merging a package change releases that package"
-      # true rather than aspirational.
-      #
-      # `skip-changeset` on the PR opts out for genuinely internal-only work.
-      # The Version PR is exempt, and it is the one exemption that is not a
-      # judgement call. `changeset-release/main` is generated by the changesets
-      # action: it CONSUMES changesets -- deleting them -- and bumps `version`
-      # across every affected package. So it presents the exact shape this gate
-      # rejects (consumer-visible change, no added changeset) while being the
-      # only PR whose purpose is to publish.
-      #
-      # Without this, the gate blocks the release mechanism itself: #787 failed
-      # on 2026-09-01 naming 21 packages, and no version could ever ship. A
-      # gate that guarantees "merging a package change publishes it" must not
-      # be the reason nothing publishes.
-      - name: Changeset covers released code
-        if: >-
-          github.event_name == 'pull_request' &&
-          github.head_ref != 'changeset-release/main' &&
-          !contains(github.event.pull_request.labels.*.name, 'skip-changeset')
-        run: npx tsx scripts/check-changeset-coverage.ts --since=origin/main --strict
-
-      # A `fix` PR that changes code must change a test too: the CLAUDE.md rule "lock everything
-      # you fix", made a gate. Whether that test bites is check:lock-proofs' question.
-      - name: A fix carries a test
-        if: github.event_name == 'pull_request'
-        env:
-          PR_TITLE: ${{ github.event.pull_request.title }}
-        run: npx tsx scripts/check-fix-carries-test.ts --base origin/main
-
-  taxonomy:
-    name: Plugin Taxonomy
-    runs-on: ubuntu-latest
-    timeout-minutes: 3
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
-      - uses: ./.github/actions/setup
-        with:
-          deps: 'lean'
-          turbo-cache: 'false'
-      - run: npm run lint:taxonomy
-      # Same job rather than its own: both gates answer "is this rule allowed
-      # to claim what it claims", both are pure static reads of the same rule
-      # sources, and each runs in well under a second. A separate job would
-      # spend more time on checkout and setup than on the check.
-      - run: npm run lint:name-inference
-      # Third gate on the same question, one layer down: a rule's DETECTION
-      # TABLE is a list of claims, and this asks whether anything exercises
-      # each one. #659 added twelve credential spellings and three reached the
-      # PR with no test — removing them from the rule left the suite green.
-      - run: npm run lint:detection-list-coverage
-      # Three gates that ran ONLY in the pre-commit hook until 2026-08-30.
-      #
-      # AI_SDLC.md names all three as the enforcement for a stage — spellings
-      # and key-vocabulary for Build, case-registry for Design — and none of
-      # them ran in CI. A hook is a convenience, not a gate: it is absent in a
-      # fresh worktree, absent for a commit made through the GitHub UI, and
-      # absent for anyone who has not run `lefthook install`. The stage was
-      # enforced on the machines that happened to be configured for it.
-      #
-      # 0.9s + 0.7s + 7.0s locally, and no network, so they belong in the
-      # cheap job rather than behind the heavy gate.
-      - run: npm run check:spellings
-      - run: npm run check:key-vocabulary
-      # `check:case-registry` DOES need a build, unlike the two above, and the
-      # comment here used to claim otherwise. It loads each plugin from
-      # `src/index.ts` under tsx, but those sources import
-      # `@interlace/eslint-devkit`, which resolves through that package's
-      # `main` to `dist/src/index.js`. It passed locally only because a working
-      # tree already has `dist/`; a fresh checkout does not, and the gate died
-      # with "Cannot find module .../eslint-devkit/dist/src/index.js".
-      #
-      # Only the devkit is built. Building every plugin would put a full
-      # workspace build in the job whose whole point is being cheap.
-      - run: npm run build --workspace=@interlace/eslint-devkit
-      - run: npm run check:case-registry
-      # And the same question one layer out, on the LEDGER rather than the
-      # rule: a triage verdict above a handful of findings has to say how
-      # much of it was actually looked at. no-cycle carried "the DETECTION
-      # is right" until the first sample read 66.7% wrong (#702, #705).
-      - run: npm run lint:triage-sampling
-      # The FULL rule-audit ratchet. The pre-commit hook runs a scoped version
-      # that only sees rules whose own files changed; a shared-util edit can
-      # move a rule's findings without touching it, so this run — every rule,
-      # every check — is the one that actually holds the line.
-      #
-      # ~340ms of analysis over 121 rules, so it belongs in this job rather
-      # than paying for its own checkout.
-      - run: npm run rule-audit:gate
-
-      # Every rule must say, in its own tests, what it means to catch and what
-      # it means to leave alone — one described `invalid` case and one described
-      # `valid` case. A rule that has neither still passes its suite while
-      # nobody can tell what position it takes.
-      #
-      # A static read of the test sources, so no build: it belongs here rather
-      # than in the corpus job. Shrink-only baseline, 342 rules when added.
-      - run: npm run check:rule-cases
-
-      # A rule that reports `o.k` and stays silent on `o["k"]` is not covering
-      # a narrower case — it is blind to the SAME program written the way
-      # bundlers and minifiers write it. This rewrites every firing TP case the
-      # ledger holds into the subscripted spelling and re-runs the rule: any
-      # rule that goes quiet fails here, with the case that proves it.
-      #
-      # The count was 150 rules before 2026-09-02 and is 0 now. Nothing else
-      # holds that line — a rule can regress with every one of its own tests
-      # green, because a test asserting the dotted form still passes. ~5s over
-      # 2,019 cases, and it regenerates the ledger it reads, so it does not
-      # depend on the step above having run.
-      - run: npm run check:computed-keys
-
-      # A rule that decides from an identifier NAME must let the consumer
-      # replace the vocabulary. The space of names a project might use is
-      # endless — `isAuthorized`, `hasAccess`, `canEdit`, `gate` — so a fixed
-      # list is wrong in both directions and the project cannot fix it.
-      # An `additional*` option does not count: it grows the list but cannot
-      # remove the word we guessed wrong about.
-      #
-      # A standard SDK API name is exempt and stays hardcoded:
-      # `dangerouslyAllowBrowser` is Anthropic's, not the consumer's.
-      - run: npm run check:name-vocabulary
-
   recall:
     name: Detection Recall (CWE corpus)
     runs-on: ubuntu-latest
@@ -472,50 +398,20 @@ jobs:
           node scripts/check-scorecard-floor.mjs scorecard.json | tee -a "$GITHUB_STEP_SUMMARY"
 
   # Aggregate gate so branch protection has a single required check to gate on.
-  format-drift:
-    name: Format drift
-    runs-on: ubuntu-latest
-    timeout-minutes: 10 # a prettier bump still reads every file, about 3 min
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
-        with:
-          fetch-depth: 2 # HEAD^1 is what this change was merged onto
-      - uses: ./.github/actions/setup
-        with:
-          deps: 'lean'
-          turbo-cache: 'false'
-      # Only the files this change touched. quality-full.yml scans everything on
-      # `main` and weekly, and opens an issue when that goes red.
-      - run: npm run --silent check:format-drift -- --since=HEAD^1
-
   # Heavy gates (test/build/typecheck/portability) live in quality-full.yml.
   quality-gate:
     name: Quality Gate
     runs-on: ubuntu-latest
     timeout-minutes: 2
-    needs:
-      [
-        oxlint,
-        dogfood,
-        markdown,
-        taxonomy,
-        publish-metadata,
-        supply-chain,
-        recall,
-        format-drift,
-      ]
+    needs: [oxlint, dogfood, supply-chain, recall]
     if: always()
     steps:
       - name: Render gate report
         env:
           R_OXLINT: ${{ needs.oxlint.result }}
           R_DOGFOOD: ${{ needs.dogfood.result }}
-          R_MARKDOWN: ${{ needs.markdown.result }}
-          R_TAXONOMY: ${{ needs.taxonomy.result }}
-          R_PUBLISH: ${{ needs.publish-metadata.result }}
           R_SUPPLY: ${{ needs.supply-chain.result }}
           R_RECALL: ${{ needs.recall.result }}
-          R_FORMAT: ${{ needs.format-drift.result }}
         run: |
           set -euo pipefail
           icon() {
@@ -529,7 +425,7 @@ jobs:
           }
 
           all_pass=true
-          for r in "$R_OXLINT" "$R_DOGFOOD" "$R_MARKDOWN" "$R_TAXONOMY" "$R_PUBLISH" "$R_SUPPLY" "$R_RECALL" "$R_FORMAT"; do
+          for r in "$R_OXLINT" "$R_DOGFOOD" "$R_SUPPLY" "$R_RECALL"; do
             [ "$r" = "success" ] || all_pass=false
           done
           if $all_pass; then
@@ -543,14 +439,10 @@ jobs:
             echo ""
             echo "| Gate | Result | Notes |"
             echo "|---|---|---|"
-            echo "| oxlint              | $(icon "$R_OXLINT") $R_OXLINT           | fast lint pass (Rust-native) |"
+            echo "| oxlint              | $(icon "$R_OXLINT") $R_OXLINT           | oxlint, docs, taxonomy, publish metadata, format: a table per check in that job |"
             echo "| dogfood             | $(icon "$R_DOGFOOD") $R_DOGFOOD          | our plugins on our source |"
-            echo "| Markdown, docs + workflow locks | $(icon "$R_MARKDOWN") $R_MARKDOWN | markdownlint, CHANGELOGs, docs integrity, results size, \`lint-workflows.ts\` |"
-            echo "| Plugin taxonomy     | $(icon "$R_TAXONOMY") $R_TAXONOMY       | code-agnostic plugins carry no SDK gates |"
-            echo "| Publish metadata    | $(icon "$R_PUBLISH") $R_PUBLISH         | no package publishes with an npm warning |"
             echo "| Supply-chain floor  | $(icon "$R_SUPPLY") $R_SUPPLY          | OSV clean + Scorecard floors + lockfile in sync |"
             echo "| Detection recall    | $(icon "$R_RECALL") $R_RECALL          | no CWE detects less than it used to |"
-            echo "| Format drift        | $(icon "$R_FORMAT") $R_FORMAT          | no file became prettier-unclean |"
             echo ""
             echo "_Heavy gates (build/tests/typecheck/portability) run via \`quality-full.yml\` when this PR is promoted (ready-for-review or \`run-full-ci\` label)._"
             if ! $all_pass; then
