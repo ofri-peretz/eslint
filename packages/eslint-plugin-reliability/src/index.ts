@@ -70,6 +70,12 @@ import { preferCatch } from './rules/reliability/prefer-catch';
 import { noFutureReservedWord } from './rules/reliability/no-future-reserved-word';
 import { consistentNewCall } from './rules/reliability/consistent-new-call';
 import { noDuplicateTypeConstituent } from './rules/reliability/no-duplicate-type-constituent';
+import { noFloatEquality } from './rules/reliability/no-float-equality';
+import { noHardcodedIpAddress } from './rules/reliability/no-hardcoded-ip-address';
+import { noNodeModulesPathImport } from './rules/reliability/no-node-modules-path-import';
+import { noRedundantTruthinessCheck } from './rules/reliability/no-redundant-truthiness-check';
+import { noRedundantTypeAlias } from './rules/reliability/no-redundant-type-alias';
+import { noStatefulGlobalRegex } from './rules/reliability/no-stateful-global-regex';
 import { requireJoinSeparator } from './rules/reliability/require-join-separator';
 import { noConfusingArraySplice } from './rules/reliability/no-confusing-array-splice';
 import { noConfusingArrayWith } from './rules/reliability/no-confusing-array-with';
@@ -143,6 +149,12 @@ export const rules = {
   'no-future-reserved-word': noFutureReservedWord,
   'consistent-new-call': consistentNewCall,
   'no-duplicate-type-constituent': noDuplicateTypeConstituent,
+  'no-float-equality': noFloatEquality,
+  'no-hardcoded-ip-address': noHardcodedIpAddress,
+  'no-node-modules-path-import': noNodeModulesPathImport,
+  'no-redundant-truthiness-check': noRedundantTruthinessCheck,
+  'no-redundant-type-alias': noRedundantTypeAlias,
+  'no-stateful-global-regex': noStatefulGlobalRegex,
   'require-join-separator': requireJoinSeparator,
   'no-confusing-array-splice': noConfusingArraySplice,
   'no-confusing-array-with': noConfusingArrayWith,
@@ -217,6 +229,12 @@ export const rules = {
   'reliability/no-future-reserved-word': noFutureReservedWord,
   'reliability/consistent-new-call': consistentNewCall,
   'reliability/no-duplicate-type-constituent': noDuplicateTypeConstituent,
+  'reliability/no-float-equality': noFloatEquality,
+  'reliability/no-hardcoded-ip-address': noHardcodedIpAddress,
+  'reliability/no-node-modules-path-import': noNodeModulesPathImport,
+  'reliability/no-redundant-truthiness-check': noRedundantTruthinessCheck,
+  'reliability/no-redundant-type-alias': noRedundantTypeAlias,
+  'reliability/no-stateful-global-regex': noStatefulGlobalRegex,
   'reliability/require-join-separator': requireJoinSeparator,
   'reliability/no-confusing-array-splice': noConfusingArraySplice,
   'reliability/no-confusing-array-with': noConfusingArrayWith,
@@ -243,7 +261,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.14.0',
+    version: '5.15.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -273,6 +291,11 @@ export const configs = {
       'reliability/no-future-reserved-word': 'error',
       'reliability/consistent-new-call': 'error',
       'reliability/no-duplicate-type-constituent': 'error',
+      'reliability/no-float-equality': 'warn',
+      'reliability/no-hardcoded-ip-address': 'warn',
+      'reliability/no-node-modules-path-import': 'error',
+      'reliability/no-redundant-truthiness-check': 'warn',
+      'reliability/no-stateful-global-regex': 'warn',
       'reliability/no-write-only-collection': 'warn',
       'reliability/no-empty-collection-read': 'warn',
       'reliability/no-mismatched-loop-counter': 'warn',
