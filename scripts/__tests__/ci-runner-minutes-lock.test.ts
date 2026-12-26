@@ -52,7 +52,7 @@ type Job = {
 const jobsOf = (file: string): Record<string, Job> =>
   parse(readFileSync(join(WF_DIR, file), 'utf8')).jobs;
 
-const STAND_INS = ['hookset-check', 'hookset-receipts'];
+const STAND_INS = ['hookset-check', 'hookset-receipts', 'triggerlist-protect'];
 const everyJob = jobsOf('quality.yml');
 const quality = Object.fromEntries(
   Object.entries(everyJob).filter(([id]) => !STAND_INS.includes(id)),
@@ -142,6 +142,7 @@ describe('quality.yml spends few runner slots', () => {
     expect(STAND_INS.map((id) => everyJob[id]?.name)).toEqual([
       'hookset / hookset check',
       'hookset / provedone receipts',
+      'triggerlist protect',
     ]);
     for (const id of STAND_INS) {
       expect(everyJob[id].needs).toEqual(['oxlint']);

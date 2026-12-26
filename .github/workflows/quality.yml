@@ -174,7 +174,12 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ofri-peretz/ts-monorepo-ci/git-hook-gates@b24b6386fd453ff65ffbd6861558dd937a9eb849 # main, 2026-12-24
 
-  # Required names of the two checks above. Skipped, which GitHub counts as passed and which takes
+      # Observe mode: a pull request that changes a gate and the code it judges gets a warning.
+      - name: Gate protection
+        if: ${{ !cancelled() }}
+        uses: ofri-peretz/ts-monorepo-ci/triggerlist-protect@ce71e3ee3d701e626bc904fa4dfd5a3db8187952 # main, 2026-12-25
+
+  # Required names of the three checks above. Skipped, which GitHub counts as passed and which takes
   # no runner, unless the job that runs them did not succeed.
   hookset-check:
     name: hookset / hookset check
@@ -188,6 +193,16 @@ jobs:
 
   hookset-receipts:
     name: hookset / provedone receipts
+    needs: [oxlint]
+    if: ${{ always() && needs.oxlint.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions: {}
+    steps:
+      - run: exit 1
+
+  triggerlist-protect:
+    name: triggerlist protect
     needs: [oxlint]
     if: ${{ always() && needs.oxlint.result != 'success' }}
     runs-on: ubuntu-latest
