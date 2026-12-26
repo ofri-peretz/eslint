@@ -90,7 +90,7 @@ ruleTester.run('prefer-array-some', preferArraySome, {
     {
       name: 'find against void 0',
       code: 'const a = xs.find((x) => x > 1) === void 0;',
-      output: 'const a = !xs.some((x) => x > 1);',
+      output: null,
       errors: [{ messageId: 'preferSome' }],
     },
     {
@@ -174,13 +174,13 @@ ruleTester.run('prefer-array-some', preferArraySome, {
     {
       name: 'find not undefined',
       code: 'const a = xs.find((x) => x > 1) !== undefined;',
-      output: 'const a = xs.some((x) => x > 1);',
+      output: null,
       errors: [{ messageId: 'preferSome' }],
     },
     {
       name: 'find equals undefined',
       code: 'const a = xs.find((x) => x > 1) === undefined;',
-      output: 'const a = !xs.some((x) => x > 1);',
+      output: null,
       errors: [{ messageId: 'preferSome' }],
     },
     {

@@ -118,7 +118,9 @@ export const preferArraySome = createRule<RuleOptions, MessageIds>({
     ) => {
       const { m } = found;
       if (m.args.length !== 1 || !mayBeArray(context, m.object)) return;
+      // `find` returns the element, which may itself be `undefined`: report, never fix
       const fixable =
+        found.kind !== 'value' &&
         isPureInlineCallback(m.args[0]) &&
         !m.member.computed &&
         context.sourceCode.getCommentsInside(reportNode).length === 0;

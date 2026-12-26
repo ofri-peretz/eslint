@@ -2377,8 +2377,8 @@
           "timeout": 0
         },
         "prefer-array-some": {
-          "score": 80.6,
-          "killed": 188,
+          "score": 81,
+          "killed": 192,
           "survived": 45,
           "noCoverage": 0,
           "timeout": 0
@@ -2438,6 +2438,13 @@
           "survived": 2,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "utils/array-calls": {
+          "score": 86.9,
+          "killed": 208,
+          "survived": 32,
+          "noCoverage": 0,
+          "timeout": 6
         }
       },
       "pending": [
