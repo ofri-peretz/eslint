@@ -23,6 +23,14 @@ const err = [{ messageId: 'ignoredThisArgument' as const }];
 ruleTester.run('no-ignored-array-this-argument', noIgnoredArrayThisArgument, {
   valid: [
     {
+      name: 'another Array static does not prove an array',
+      code: 'Array.fromAsync(s).map((x) => x, ctx);',
+    },
+    {
+      name: 'a property receiver is not proven without types',
+      code: 'a.b.map((x) => x, ctx);',
+    },
+    {
       name: 'a computed method name',
       code: 'const xs = [1]; xs[m]((x) => x, thisArg);',
     },
@@ -108,6 +116,16 @@ ruleTester.run('no-ignored-array-this-argument', noIgnoredArrayThisArgument, {
     },
   ],
   invalid: [
+    {
+      name: 'the result of Array.from is an array',
+      code: 'Array.from(s).map((x) => x, ctx);',
+      errors: err,
+    },
+    {
+      name: 'the result of Array.of is an array',
+      code: 'Array.of(1).forEach((x) => x, ctx);',
+      errors: err,
+    },
     {
       name: 'map on an array literal',
       code: '[1, 2].map((x) => x * 2, ctx);',

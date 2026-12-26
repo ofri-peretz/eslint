@@ -23,6 +23,10 @@ const err = [{ messageId: 'sharedMutation' as const }];
 ruleTester.run('no-shared-array-mutation', noSharedArrayMutation, {
   valid: [
     {
+      name: 'a computed call result proves no array',
+      code: 'function f(o, k) { return o[k]().sort(); }',
+    },
+    {
       name: 'a discarded result behind a type assertion',
       code: 'function f(items: number[]) { items.sort() as number[]; }',
     },
