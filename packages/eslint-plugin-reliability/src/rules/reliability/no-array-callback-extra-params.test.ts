@@ -31,10 +31,6 @@ ruleTester.run('no-array-callback-extra-params', noArrayCallbackExtraParams, {
       code: 'const xs = [1]; xs.map(...fns);',
     },
     {
-      name: 'a destructured second parameter is not an index',
-      code: 'const xs = [1]; xs.map((a, { b } = {}) => a);',
-    },
-    {
       name: 'a computed method name is not a method',
       code: 'const xs = [1]; xs[m](parseInt);',
     },
@@ -165,6 +161,11 @@ ruleTester.run('no-array-callback-extra-params', noArrayCallbackExtraParams, {
     },
   ],
   invalid: [
+    {
+      name: 'a destructured second parameter with an object default is no index',
+      code: 'const xs = [1]; xs.map((a, { b } = {}) => a);',
+      errors: err,
+    },
     {
       name: 'the classic: parseInt reads the index as its radix',
       code: "['1', '2', '3'].map(parseInt);",

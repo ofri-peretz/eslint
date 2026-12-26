@@ -2470,9 +2470,9 @@
           "timeout": 0
         },
         "reliability/no-accessor-recursion": {
-          "score": 91.4,
-          "killed": 160,
-          "survived": 15,
+          "score": 91.5,
+          "killed": 151,
+          "survived": 14,
           "noCoverage": 0,
           "timeout": 0
         },

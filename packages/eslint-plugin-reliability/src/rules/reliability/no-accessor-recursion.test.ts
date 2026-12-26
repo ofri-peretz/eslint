@@ -23,6 +23,14 @@ const err = [{ messageId: 'recursion' as const }];
 ruleTester.run('no-accessor-recursion', noAccessorRecursion, {
   valid: [
     {
+      name: 'a dynamic computed key in a pattern is not the accessor key',
+      code: 'class A { get x() { const { [k]: a } = this; return a; } }',
+    },
+    {
+      name: 'a setter that only reads its own name is not recursion',
+      code: 'class A { set x(v) { const y = this.x; } }',
+    },
+    {
       name: 'a private getter reading the public key of the same name',
       code: 'class A { get #x() { return this.x; } }',
     },
@@ -37,10 +45,6 @@ ruleTester.run('no-accessor-recursion', noAccessorRecursion, {
     {
       name: 'a computed accessor key is not a name',
       code: 'class A { get [k]() { return this.k; } }',
-    },
-    {
-      name: 'a string-literal accessor key is not tracked',
-      code: "class A { get 'x'() { return this.x; } }",
     },
     {
       name: 'this at module level has no accessor',
@@ -127,10 +131,6 @@ ruleTester.run('no-accessor-recursion', noAccessorRecursion, {
       code: 'class A { get [k]() { return this[k]; } }',
     },
     {
-      name: 'a string-literal accessor key is not compared',
-      code: "class A { get 'x'() { return this.x; } }",
-    },
-    {
       name: 'a computed access with a dynamic key is unknown',
       code: 'class A { get x() { return this[key]; } }',
     },
@@ -192,6 +192,21 @@ ruleTester.run('no-accessor-recursion', noAccessorRecursion, {
     },
   ],
   invalid: [
+    {
+      name: 'a string-literal accessor key names the same property',
+      code: "class A { get 'x'() { return this.x; } }",
+      errors: err,
+    },
+    {
+      name: 'a statically computed accessor key names the same property',
+      code: "class A { get ['x']() { return this.x; } }",
+      errors: err,
+    },
+    {
+      name: 'a string-literal key in a pattern reads the property',
+      code: "class A { get x() { const { 'x': a } = this; return a; } }",
+      errors: err,
+    },
     {
       name: 'the report names the getter, the read and the key',
       code: 'class A { get x() { return this.x; } }',

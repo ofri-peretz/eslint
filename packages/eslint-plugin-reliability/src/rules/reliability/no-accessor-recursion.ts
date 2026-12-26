@@ -38,12 +38,10 @@ interface Key {
 
 function keyOfAccessor(a: Accessor): Key | null {
   const k = a.key;
-  if (a.computed) return null;
-  if (k.type === AST_NODE_TYPES.Identifier)
-    return { isPrivate: false, name: k.name };
   if (k.type === AST_NODE_TYPES.PrivateIdentifier)
     return { isPrivate: true, name: k.name };
-  return null;
+  const name = objectKeyName(a);
+  return name === null ? null : { isPrivate: false, name };
 }
 
 /** The key `this.<key>` or `this['key']` reads, or null for anything dynamic. */
@@ -96,11 +94,11 @@ function destructuresKey(this_: TSESTree.ThisExpression, key: Key): boolean {
     p.type === AST_NODE_TYPES.VariableDeclarator &&
     p.init === this_ &&
     p.id.type === AST_NODE_TYPES.ObjectPattern &&
-    p.id.properties.some((prop) => {
-      if (prop.type !== AST_NODE_TYPES.Property) return false;
-      const name = objectKeyName(prop);
-      return name !== null && sameKey({ isPrivate: false, name }, key);
-    })
+    p.id.properties.some(
+      (prop) =>
+        prop.type === AST_NODE_TYPES.Property &&
+        sameKey(keyOfAccessor(prop) ?? NO_KEY, key),
+    )
   );
 }
 
