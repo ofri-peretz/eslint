@@ -305,12 +305,52 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "catch-error-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "class-name": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "class-reference-in-static-methods": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "comma-spacing": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "comment-content": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "comment-regex": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-arrow-return-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-boolean-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-class-member-order": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-compound-words": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -546,6 +586,11 @@
       "notes": "Markdown, guidance preset. `.claude/agents/*.md` frontmatter without a non-empty `model:` or `tools:`."
     },
     "too-many-break-or-continue-in-loop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "use-type-alias": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"

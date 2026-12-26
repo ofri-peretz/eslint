@@ -1765,6 +1765,13 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/catch-error-name": {
+          "score": 90.5,
+          "killed": 77,
+          "survived": 8,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/class-name": {
           "score": 94.7,
           "killed": 18,
@@ -1772,10 +1779,59 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/class-reference-in-static-methods": {
+          "score": 93.9,
+          "killed": 124,
+          "survived": 8,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/comma-spacing": {
+          "score": 90.5,
+          "killed": 48,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/comment-content": {
+          "score": 80.3,
+          "killed": 41,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/comment-regex": {
           "score": 94.1,
           "killed": 16,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-arrow-return-style": {
+          "score": 95.4,
+          "killed": 42,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-boolean-name": {
+          "score": 93.1,
+          "killed": 204,
+          "survived": 15,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-class-member-order": {
+          "score": 88.1,
+          "killed": 67,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-compound-words": {
+          "score": 94.7,
+          "killed": 91,
+          "survived": 5,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -1909,6 +1965,13 @@
           "score": 87.5,
           "killed": 49,
           "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/use-type-alias": {
+          "score": 88.6,
+          "killed": 39,
+          "survived": 5,
           "noCoverage": 0,
           "timeout": 0
         },

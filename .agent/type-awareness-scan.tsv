@@ -694,3 +694,12 @@ conventions	prefer-object-literal	unaware
 conventions	public-static-readonly	unaware	
 conventions	shorthand-property-grouping	unaware	
 conventions	too-many-break-or-continue-in-loop	unaware	
+conventions	use-type-alias	unaware	
+conventions	catch-error-name	unaware	
+conventions	class-reference-in-static-methods	unaware	
+conventions	comma-spacing	unaware	
+conventions	comment-content	unaware	
+conventions	consistent-arrow-return-style	unaware	
+conventions	consistent-boolean-name	unaware	
+conventions	consistent-class-member-order	unaware	
+conventions	consistent-compound-words	unaware	

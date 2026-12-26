@@ -57,6 +57,15 @@ import { preferObjectLiteral } from './rules/conventions/prefer-object-literal';
 import { publicStaticReadonly } from './rules/conventions/public-static-readonly';
 import { shorthandPropertyGrouping } from './rules/conventions/shorthand-property-grouping';
 import { tooManyBreakOrContinueInLoop } from './rules/conventions/too-many-break-or-continue-in-loop';
+import { useTypeAlias } from './rules/conventions/use-type-alias';
+import { catchErrorName } from './rules/conventions/catch-error-name';
+import { classReferenceInStaticMethods } from './rules/conventions/class-reference-in-static-methods';
+import { commaSpacing } from './rules/conventions/comma-spacing';
+import { commentContent } from './rules/conventions/comment-content';
+import { consistentArrowReturnStyle } from './rules/conventions/consistent-arrow-return-style';
+import { consistentBooleanName } from './rules/conventions/consistent-boolean-name';
+import { consistentClassMemberOrder } from './rules/conventions/consistent-class-member-order';
+import { consistentCompoundWords } from './rules/conventions/consistent-compound-words';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -113,6 +122,15 @@ export const rules = {
   'public-static-readonly': publicStaticReadonly,
   'shorthand-property-grouping': shorthandPropertyGrouping,
   'too-many-break-or-continue-in-loop': tooManyBreakOrContinueInLoop,
+  'use-type-alias': useTypeAlias,
+  'catch-error-name': catchErrorName,
+  'class-reference-in-static-methods': classReferenceInStaticMethods,
+  'comma-spacing': commaSpacing,
+  'comment-content': commentContent,
+  'consistent-arrow-return-style': consistentArrowReturnStyle,
+  'consistent-boolean-name': consistentBooleanName,
+  'consistent-class-member-order': consistentClassMemberOrder,
+  'consistent-compound-words': consistentCompoundWords,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,
