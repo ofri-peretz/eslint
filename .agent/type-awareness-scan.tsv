@@ -717,3 +717,9 @@ conventions	prefer-object-literal	unaware
 conventions	public-static-readonly	unaware	
 conventions	shorthand-property-grouping	unaware	
 conventions	too-many-break-or-continue-in-loop	unaware	
+reliability	no-float-equality	unaware
+reliability	no-hardcoded-ip-address	unaware
+reliability	no-node-modules-path-import	unaware
+reliability	no-redundant-truthiness-check	unaware
+reliability	no-stateful-global-regex	unaware
+reliability	no-redundant-type-alias	unaware
