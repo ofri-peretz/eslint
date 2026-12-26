@@ -764,6 +764,13 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "no-angular-bypass-sanitization": {
+          "score": 99.2,
+          "killed": 127,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "no-clickjacking": {
           "score": 92.5,
           "killed": 583,
@@ -974,6 +981,13 @@
           "noCoverage": 0,
           "timeout": 8
         },
+        "no-unsafe-dompurify-config": {
+          "score": 89.3,
+          "killed": 177,
+          "survived": 21,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "no-unsafe-eval-csp": {
           "score": 100,
           "killed": 31,
@@ -1055,6 +1069,13 @@
           "score": 95.3,
           "killed": 248,
           "survived": 12,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-subresource-integrity": {
+          "score": 96.4,
+          "killed": 220,
+          "survived": 8,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2539,6 +2560,27 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "reliability/no-accessor-recursion": {
+          "score": 91.5,
+          "killed": 151,
+          "survived": 14,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-array-callback-extra-params": {
+          "score": 93.8,
+          "killed": 137,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-array-concat-in-loop": {
+          "score": 94.4,
+          "killed": 118,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "reliability/no-duplicate-type-constituent": {
           "score": 93.3,
           "killed": 14,
@@ -2550,6 +2592,62 @@
           "score": 94.7,
           "killed": 18,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-ignored-array-this-argument": {
+          "score": 95.6,
+          "killed": 44,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-shared-array-mutation": {
+          "score": 83.9,
+          "killed": 116,
+          "survived": 22,
+          "noCoverage": 1,
+          "timeout": 4
+        },
+        "reliability/no-float-equality": {
+          "score": 86.1,
+          "killed": 499,
+          "survived": 82,
+          "noCoverage": 0,
+          "timeout": 10
+        },
+        "reliability/no-hardcoded-ip-address": {
+          "score": 81.9,
+          "killed": 200,
+          "survived": 44,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-node-modules-path-import": {
+          "score": 91.1,
+          "killed": 61,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "reliability/no-redundant-truthiness-check": {
+          "score": 89.2,
+          "killed": 157,
+          "survived": 19,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-redundant-type-alias": {
+          "score": 91.1,
+          "killed": 31,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-stateful-global-regex": {
+          "score": 88.4,
+          "killed": 169,
+          "survived": 22,
           "noCoverage": 0,
           "timeout": 0
         }

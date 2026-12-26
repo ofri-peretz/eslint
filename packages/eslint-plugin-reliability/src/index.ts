@@ -70,9 +70,20 @@ import { preferCatch } from './rules/reliability/prefer-catch';
 import { noFutureReservedWord } from './rules/reliability/no-future-reserved-word';
 import { consistentNewCall } from './rules/reliability/consistent-new-call';
 import { noDuplicateTypeConstituent } from './rules/reliability/no-duplicate-type-constituent';
+import { noFloatEquality } from './rules/reliability/no-float-equality';
+import { noHardcodedIpAddress } from './rules/reliability/no-hardcoded-ip-address';
+import { noNodeModulesPathImport } from './rules/reliability/no-node-modules-path-import';
+import { noRedundantTruthinessCheck } from './rules/reliability/no-redundant-truthiness-check';
+import { noRedundantTypeAlias } from './rules/reliability/no-redundant-type-alias';
+import { noStatefulGlobalRegex } from './rules/reliability/no-stateful-global-regex';
 import { requireJoinSeparator } from './rules/reliability/require-join-separator';
 import { noConfusingArraySplice } from './rules/reliability/no-confusing-array-splice';
 import { noConfusingArrayWith } from './rules/reliability/no-confusing-array-with';
+import { noAccessorRecursion } from './rules/reliability/no-accessor-recursion';
+import { noArrayConcatInLoop } from './rules/reliability/no-array-concat-in-loop';
+import { noIgnoredArrayThisArgument } from './rules/reliability/no-ignored-array-this-argument';
+import { noArrayCallbackExtraParams } from './rules/reliability/no-array-callback-extra-params';
+import { noSharedArrayMutation } from './rules/reliability/no-shared-array-mutation';
 import { noCombinableComparison } from './rules/reliability/no-combinable-comparison';
 import { requireToFixedDigits } from './rules/reliability/require-to-fixed-digits';
 import { noUnclosedSpawnLogFd } from './rules/reliability/no-unclosed-spawn-log-fd';
@@ -138,9 +149,20 @@ export const rules = {
   'no-future-reserved-word': noFutureReservedWord,
   'consistent-new-call': consistentNewCall,
   'no-duplicate-type-constituent': noDuplicateTypeConstituent,
+  'no-float-equality': noFloatEquality,
+  'no-hardcoded-ip-address': noHardcodedIpAddress,
+  'no-node-modules-path-import': noNodeModulesPathImport,
+  'no-redundant-truthiness-check': noRedundantTruthinessCheck,
+  'no-redundant-type-alias': noRedundantTypeAlias,
+  'no-stateful-global-regex': noStatefulGlobalRegex,
   'require-join-separator': requireJoinSeparator,
   'no-confusing-array-splice': noConfusingArraySplice,
   'no-confusing-array-with': noConfusingArrayWith,
+  'no-accessor-recursion': noAccessorRecursion,
+  'no-array-concat-in-loop': noArrayConcatInLoop,
+  'no-ignored-array-this-argument': noIgnoredArrayThisArgument,
+  'no-array-callback-extra-params': noArrayCallbackExtraParams,
+  'no-shared-array-mutation': noSharedArrayMutation,
   'no-combinable-comparison': noCombinableComparison,
   'require-to-fixed-digits': requireToFixedDigits,
   'no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
@@ -207,9 +229,20 @@ export const rules = {
   'reliability/no-future-reserved-word': noFutureReservedWord,
   'reliability/consistent-new-call': consistentNewCall,
   'reliability/no-duplicate-type-constituent': noDuplicateTypeConstituent,
+  'reliability/no-float-equality': noFloatEquality,
+  'reliability/no-hardcoded-ip-address': noHardcodedIpAddress,
+  'reliability/no-node-modules-path-import': noNodeModulesPathImport,
+  'reliability/no-redundant-truthiness-check': noRedundantTruthinessCheck,
+  'reliability/no-redundant-type-alias': noRedundantTypeAlias,
+  'reliability/no-stateful-global-regex': noStatefulGlobalRegex,
   'reliability/require-join-separator': requireJoinSeparator,
   'reliability/no-confusing-array-splice': noConfusingArraySplice,
   'reliability/no-confusing-array-with': noConfusingArrayWith,
+  'reliability/no-accessor-recursion': noAccessorRecursion,
+  'reliability/no-array-concat-in-loop': noArrayConcatInLoop,
+  'reliability/no-ignored-array-this-argument': noIgnoredArrayThisArgument,
+  'reliability/no-array-callback-extra-params': noArrayCallbackExtraParams,
+  'reliability/no-shared-array-mutation': noSharedArrayMutation,
   'reliability/no-combinable-comparison': noCombinableComparison,
   'reliability/require-to-fixed-digits': requireToFixedDigits,
   'reliability/no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
@@ -228,7 +261,7 @@ withCanonicalDocsUrls('plugin-reliability', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-reliability',
-    version: '5.14.0',
+    version: '5.16.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -258,6 +291,11 @@ export const configs = {
       'reliability/no-future-reserved-word': 'error',
       'reliability/consistent-new-call': 'error',
       'reliability/no-duplicate-type-constituent': 'error',
+      'reliability/no-float-equality': 'warn',
+      'reliability/no-hardcoded-ip-address': 'warn',
+      'reliability/no-node-modules-path-import': 'error',
+      'reliability/no-redundant-truthiness-check': 'warn',
+      'reliability/no-stateful-global-regex': 'warn',
       'reliability/no-write-only-collection': 'warn',
       'reliability/no-empty-collection-read': 'warn',
       'reliability/no-mismatched-loop-counter': 'warn',
@@ -290,6 +328,11 @@ export const configs = {
       'reliability/require-join-separator': 'warn',
       'reliability/no-confusing-array-splice': 'warn',
       'reliability/no-confusing-array-with': 'warn',
+      'reliability/no-accessor-recursion': 'warn',
+      'reliability/no-array-concat-in-loop': 'warn',
+      'reliability/no-ignored-array-this-argument': 'warn',
+      'reliability/no-array-callback-extra-params': 'warn',
+      'reliability/no-shared-array-mutation': 'warn',
       'reliability/no-combinable-comparison': 'warn',
       'reliability/require-to-fixed-digits': 'warn',
     },

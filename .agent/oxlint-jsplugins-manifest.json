@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-24",
+  "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 687,
-  "oxlintCompatible": 687,
+  "totalRules": 701,
+  "oxlintCompatible": 701,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -40,7 +40,7 @@
       "short": "browser-security",
       "shim": "tools/oxlint-plugins/interlace-browser-security.cjs",
       "subpath": "eslint-plugin-browser-security/oxlint",
-      "ruleCount": 51,
+      "ruleCount": 54,
       "rules": [
         {
           "name": "detect-mixed-content",
@@ -50,6 +50,12 @@
         },
         {
           "name": "no-allow-arbitrary-loads",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-angular-bypass-sanitization",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -259,6 +265,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-unsafe-dompurify-config",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-unsafe-eval-csp",
           "portability": "compatible",
           "blockers": [],
@@ -332,6 +344,12 @@
         },
         {
           "name": "require-postmessage-origin-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-subresource-integrity",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3565,7 +3583,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 66,
+      "ruleCount": 77,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3598,6 +3616,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-accessor-recursion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-accidental-bitwise-operator",
           "portability": "compatible",
           "blockers": [],
@@ -3611,6 +3635,18 @@
         },
         {
           "name": "reliability/no-always-zero-arithmetic",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-array-callback-extra-params",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-array-concat-in-loop",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3724,13 +3760,31 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-float-equality",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-future-reserved-word",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-hardcoded-ip-address",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-identical-operands",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-ignored-array-this-argument",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3814,6 +3868,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-node-modules-path-import",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-nonstandard-promise-method",
           "portability": "compatible",
           "blockers": [],
@@ -3838,7 +3898,25 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-redundant-truthiness-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-redundant-type-alias",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-repeated-compound-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-shared-array-mutation",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3851,6 +3929,12 @@
         },
         {
           "name": "reliability/no-single-promise-combinator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-stateful-global-regex",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4437,6 +4521,7 @@
     "browser-security": [
       "detect-mixed-content",
       "no-allow-arbitrary-loads",
+      "no-angular-bypass-sanitization",
       "no-clickjacking",
       "no-client-side-auth-logic",
       "no-cookie-auth-tokens",
@@ -4471,6 +4556,7 @@
       "no-tracking-without-consent",
       "no-unencrypted-transmission",
       "no-unescaped-url-parameter",
+      "no-unsafe-dompurify-config",
       "no-unsafe-eval-csp",
       "no-unsafe-inline-csp",
       "no-unvalidated-deeplinks",
@@ -4484,6 +4570,7 @@
       "require-https-only",
       "require-mime-type-validation",
       "require-postmessage-origin-check",
+      "require-subresource-integrity",
       "require-url-validation",
       "require-websocket-wss"
     ],
@@ -5157,9 +5244,12 @@
       "error-handling/no-silent-errors",
       "error-handling/no-unhandled-promise",
       "error-message",
+      "no-accessor-recursion",
       "no-accidental-bitwise-operator",
       "no-all-identical-branches",
       "no-always-zero-arithmetic",
+      "no-array-callback-extra-params",
+      "no-array-concat-in-loop",
       "no-array-push-result",
       "no-async-finally-callback",
       "no-await-in-loop",
@@ -5178,8 +5268,11 @@
       "no-equality-loop-exit",
       "no-extra-arguments",
       "no-finally-callback-return",
+      "no-float-equality",
       "no-future-reserved-word",
+      "no-hardcoded-ip-address",
       "no-identical-operands",
+      "no-ignored-array-this-argument",
       "no-impossible-char-comparison",
       "no-impossible-length-comparison",
       "no-inline-listener-removal",
@@ -5194,14 +5287,19 @@
       "no-nested-then",
       "no-new-promise",
       "no-new-promise-static",
+      "no-node-modules-path-import",
       "no-nonstandard-promise-method",
       "no-overwritten-element",
       "no-overwritten-increment",
       "no-promise-in-callback",
+      "no-redundant-truthiness-check",
+      "no-redundant-type-alias",
       "no-repeated-compound-target",
+      "no-shared-array-mutation",
       "no-shared-fill-reference",
       "no-silent-errors",
       "no-single-promise-combinator",
+      "no-stateful-global-regex",
       "no-then-property",
       "no-transposed-assignment-operator",
       "no-unbounded-cause-recursion",
@@ -5217,9 +5315,12 @@
       "prefer-catch",
       "promise-executor-param-names",
       "reliability/consistent-new-call",
+      "reliability/no-accessor-recursion",
       "reliability/no-accidental-bitwise-operator",
       "reliability/no-all-identical-branches",
       "reliability/no-always-zero-arithmetic",
+      "reliability/no-array-callback-extra-params",
+      "reliability/no-array-concat-in-loop",
       "reliability/no-array-push-result",
       "reliability/no-async-finally-callback",
       "reliability/no-await-in-loop",
@@ -5238,8 +5339,11 @@
       "reliability/no-equality-loop-exit",
       "reliability/no-extra-arguments",
       "reliability/no-finally-callback-return",
+      "reliability/no-float-equality",
       "reliability/no-future-reserved-word",
+      "reliability/no-hardcoded-ip-address",
       "reliability/no-identical-operands",
+      "reliability/no-ignored-array-this-argument",
       "reliability/no-impossible-char-comparison",
       "reliability/no-impossible-length-comparison",
       "reliability/no-inline-listener-removal",
@@ -5253,13 +5357,18 @@
       "reliability/no-nested-then",
       "reliability/no-new-promise",
       "reliability/no-new-promise-static",
+      "reliability/no-node-modules-path-import",
       "reliability/no-nonstandard-promise-method",
       "reliability/no-overwritten-element",
       "reliability/no-overwritten-increment",
       "reliability/no-promise-in-callback",
+      "reliability/no-redundant-truthiness-check",
+      "reliability/no-redundant-type-alias",
       "reliability/no-repeated-compound-target",
+      "reliability/no-shared-array-mutation",
       "reliability/no-shared-fill-reference",
       "reliability/no-single-promise-combinator",
+      "reliability/no-stateful-global-regex",
       "reliability/no-then-property",
       "reliability/no-transposed-assignment-operator",
       "reliability/no-unbounded-cause-recursion",

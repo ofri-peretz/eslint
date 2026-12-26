@@ -119,9 +119,11 @@ that every rule an opted-in plugin ships has a banked score.
 
 [`.github/workflows/mutation.yml`](../.github/workflows/mutation.yml):
 
-- **Pull requests** (non-draft) that touch `packages/eslint-plugin-*/src/rules/**`
-  mutate only the changed rule files of opted-in plugins
-  (`--all --since origin/<base>`), so cost scales with the change.
+- **Merges to main** that touch `packages/eslint-plugin-*/src/rules/**` mutate
+  only the changed rule files of opted-in plugins (`--all --since` the commit
+  before the merge), so cost scales with the change. A score drop opens an
+  issue. Pull requests do not wait for it: run `--since origin/main` locally
+  before you push a rule change.
 - **Weekly** (Sat 02:47 UTC) and on dispatch: every opted-in plugin in full, as
   a matrix. The `plan` job runs `npm run mutation -- --all --plan`, which reads
   the plugins from the baseline and splits a plugin with more than

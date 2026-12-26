@@ -69,14 +69,20 @@ jobs:
         with:
           turbo-cache: 'false'
 
-      # The scan installs the plugins from THIS checkout, not from npm, so it
-      # measures the code in the branch rather than the last published release.
-      - name: Build plugins
-        run: npx turbo run build --output-logs=errors-only
+      # On a PR the scan installs the plugins from THIS checkout, so it measures
+      # the code in the branch. Only the plugins it packs are built: building
+      # every package was 264-391 s of a 352-722 s job. The published mode
+      # installs from npm and reads no build.
+      - name: Build the scanned plugins
+        if: github.event_name == 'pull_request'
+        run: |
+          filters=$(npx tsx scripts/corpus-scan.ts --build-filters)
+          # shellcheck disable=SC2086 # one flag per package, split on purpose
+          npx turbo run build $filters --output-logs=errors-only
 
       # `--local` on a PR, the published default on the cron.
       #
-      # The comment above and the `Build plugins` step before it both describe
+      # The comment above and the build step before it both describe
       # the LOCAL mode — but the command ran the default, which installs the
       # plugins from npm and ignores that build entirely. So a PR was measured
       # against the last RELEASE, and a PR that fixes a false positive could

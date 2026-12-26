@@ -1,19 +1,19 @@
 {
   "plugins": [
     {
+      "name": "eslint-plugin-browser-security",
+      "rules": 54,
+      "description": "ESLint browser security and XSS rules — detects DOM XSS, postMessage abuse, tokens in localStorage, insecure cookies, clickjacking, mixed content, and CSP gaps",
+      "category": "security",
+      "version": "3.3.0",
+      "published": true
+    },
+    {
       "name": "eslint-plugin-node-security",
       "rules": 52,
       "description": "ESLint Node security rules for Node.js — detects command injection, path traversal, SSRF, zip slip, and weak crypto (MD5/SHA-1, ECB, static IV) in fs, child_process, vm, and crypto",
       "category": "security",
       "version": "6.6.1",
-      "published": true
-    },
-    {
-      "name": "eslint-plugin-browser-security",
-      "rules": 51,
-      "description": "ESLint browser security and XSS rules — detects DOM XSS, postMessage abuse, tokens in localStorage, insecure cookies, clickjacking, mixed content, and CSP gaps",
-      "category": "security",
-      "version": "3.2.0",
       "published": true
     },
     {
@@ -194,10 +194,10 @@
     },
     {
       "name": "eslint-plugin-reliability",
-      "rules": 66,
+      "rules": 77,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.14.0",
+      "version": "5.16.0",
       "published": true
     },
     {
@@ -265,8 +265,8 @@
       "published": true
     }
   ],
-  "totalRules": 683,
+  "totalRules": 697,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-12-25"
+  "generatedAt": "2026-12-26"
 }
