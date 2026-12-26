@@ -30,6 +30,12 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-angular-bypass-sanitization": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on DomSanitizer.bypassSecurityTrust* with a non-constant argument, only on a receiver typed or injected as DomSanitizer from @angular/platform-browser (CWE-79)."
+    },
     "no-clickjacking": {
       "environment": "browser",
       "detection": "structural-pattern",
@@ -207,6 +213,12 @@
       "detection": "data-flow-lightweight",
       "confidence": "opt-in"
     },
+    "no-unsafe-dompurify-config": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on a DOMPurify option that re-enables script, event handlers or javascript: URLs, only on a value that resolves to the dompurify package (CWE-79)."
+    },
     "no-unsafe-eval-csp": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -272,6 +284,12 @@
       "environment": "browser",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "require-subresource-integrity": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on a script or stylesheet with a static cross-origin URL and no integrity, in JSX or built with document.createElement; abstains on dynamic URLs, spreads and elements handed to other code (CWE-353)."
     },
     "require-url-validation": {
       "environment": "universal",

@@ -31,6 +31,9 @@ import { noEval } from './rules/no-eval';
 import { noJavascriptUrl } from './rules/no-javascript-url';
 import { requireCssEscape } from './rules/require-css-escape';
 import { noInvalidSriIntegrity } from './rules/no-invalid-sri-integrity';
+import { requireSubresourceIntegrity } from './rules/require-subresource-integrity';
+import { noUnsafeDompurifyConfig } from './rules/no-unsafe-dompurify-config';
+import { noAngularBypassSanitization } from './rules/no-angular-bypass-sanitization';
 import { noIneffectiveCspDirective } from './rules/no-ineffective-csp-directive';
 import { noDocumentCookie } from './rules/no-document-cookie';
 
@@ -109,6 +112,9 @@ export const rules: Record<
   'no-javascript-url': noJavascriptUrl,
   'require-css-escape': requireCssEscape,
   'no-invalid-sri-integrity': noInvalidSriIntegrity,
+  'require-subresource-integrity': requireSubresourceIntegrity,
+  'no-unsafe-dompurify-config': noUnsafeDompurifyConfig,
+  'no-angular-bypass-sanitization': noAngularBypassSanitization,
   'no-ineffective-csp-directive': noIneffectiveCspDirective,
   'no-document-cookie': noDocumentCookie,
 
@@ -205,6 +211,9 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   'browser-security/no-eval': 'error',
   'browser-security/no-javascript-url': 'warn',
   'browser-security/no-invalid-sri-integrity': 'warn',
+  'browser-security/require-subresource-integrity': 'warn',
+  'browser-security/no-unsafe-dompurify-config': 'error',
+  'browser-security/no-angular-bypass-sanitization': 'error',
   'browser-security/no-ineffective-csp-directive': 'warn',
   'browser-security/require-css-escape': 'warn',
 

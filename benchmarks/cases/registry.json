@@ -9857,9 +9857,9 @@
     {
       "id": "ILB-0377",
       "added": "2026-12-24",
-      "title": "A union or intersection type written repeatedly gets a type alias: violation",
-      "rationale": "sonarjs/use-type-alias covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
+      "title": "a third-party script with no integrity hash",
+      "rationale": "A script loaded from another origin with no `integrity` attribute runs whatever that host serves, so a compromised CDN compromises the page (CWE-353). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-353",
       "severity": {
         "cvss": null,
         "vector": null,
@@ -9867,13 +9867,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "let a: A | B | C; let b: A | B | C; let c: A | B | C;\n",
+      "code": "const s = document.createElement('script');\ns.src = 'https://cdn.example.com/widget.js';\ndocument.head.appendChild(s);\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "conventions/use-type-alias",
+          "rule": "browser-security/require-subresource-integrity",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/use-type-alias.test.ts"
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/require-subresource-integrity/require-subresource-integrity.test.ts"
         }
       ],
       "peers": []
@@ -9881,9 +9881,9 @@
     {
       "id": "ILB-0378",
       "added": "2026-12-24",
-      "title": "Caught errors and rejection handlers use one parameter name: violation",
-      "rationale": "unicorn/catch-error-name covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
+      "title": "DOMPurify told to keep script tags",
+      "rationale": "`ADD_TAGS: ['script']` hands back the elements DOMPurify exists to remove, so sanitized markup can still run script (CWE-79). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-79",
       "severity": {
         "cvss": null,
         "vector": null,
@@ -9891,13 +9891,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "try {} catch (e) { log(e); }\n",
+      "code": "import DOMPurify from 'dompurify';\nexport const clean = (html: string) => DOMPurify.sanitize(html, { ADD_TAGS: ['script'] });\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "conventions/catch-error-name",
+          "rule": "browser-security/no-unsafe-dompurify-config",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/catch-error-name.test.ts"
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-unsafe-dompurify-config/no-unsafe-dompurify-config.test.ts"
         }
       ],
       "peers": []
@@ -9905,9 +9905,9 @@
     {
       "id": "ILB-0379",
       "added": "2026-12-24",
-      "title": "Static methods refer to their own class and superclass in one way: violation",
-      "rationale": "unicorn/class-reference-in-static-methods covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
+      "title": "an Angular sanitizer bypass on a dynamic value",
+      "rationale": "`bypassSecurityTrustHtml(value)` marks a non-constant string as safe, which switches off Angular's sanitizer for it (CWE-79). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-79",
       "severity": {
         "cvss": null,
         "vector": null,
@@ -9915,13 +9915,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "class A { static m() { return A.x; } }\n",
+      "code": "import { DomSanitizer } from '@angular/platform-browser';\nexport class C {\n  constructor(private s: DomSanitizer) {}\n  f(value: string) { return this.s.bypassSecurityTrustHtml(value); }\n}\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "conventions/class-reference-in-static-methods",
+          "rule": "browser-security/no-angular-bypass-sanitization",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/class-reference-in-static-methods.test.ts"
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-angular-bypass-sanitization/no-angular-bypass-sanitization.test.ts"
         }
       ],
       "peers": []
@@ -10066,6 +10066,78 @@
           "rule": "conventions/consistent-compound-words",
           "expect": "report",
           "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-compound-words.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0386",
+      "added": "2026-12-24",
+      "title": "A union or intersection type written repeatedly gets a type alias: violation",
+      "rationale": "sonarjs/use-type-alias covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let a: A | B | C; let b: A | B | C; let c: A | B | C;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/use-type-alias",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/use-type-alias.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0387",
+      "added": "2026-12-24",
+      "title": "Caught errors and rejection handlers use one parameter name: violation",
+      "rationale": "unicorn/catch-error-name covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "try {} catch (e) { log(e); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/catch-error-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/catch-error-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0388",
+      "added": "2026-12-24",
+      "title": "Static methods refer to their own class and superclass in one way: violation",
+      "rationale": "unicorn/class-reference-in-static-methods covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { static m() { return A.x; } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/class-reference-in-static-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/class-reference-in-static-methods.test.ts"
         }
       ],
       "peers": []

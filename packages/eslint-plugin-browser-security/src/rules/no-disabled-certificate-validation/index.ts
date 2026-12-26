@@ -111,11 +111,53 @@ export const noDisabledCertificateValidation = createRule<
   createOnce(context) {
     let dangerousProperties: Set<string>;
     let identityChecks: {
-      property: TSESTree.Property;
+      /** The `checkServerIdentity: fn` property, or `x.checkServerIdentity = fn`. */
+      property: TSESTree.Property | TSESTree.AssignmentExpression;
       canReportMismatch: boolean;
     }[];
     function report(node: TSESTree.Node) {
       context.report({ node, messageId: 'violationDetected' });
+    }
+
+    /**
+     * Judge a `checkServerIdentity` implementation, however it was attached:
+     * `{ checkServerIdentity: fn }` or `agent.checkServerIdentity = fn`.
+     */
+    function checkImplementation(
+      node: TSESTree.Property | TSESTree.AssignmentExpression,
+      implementation: TSESTree.Node,
+    ) {
+      if (
+        implementation.type !== 'FunctionExpression' &&
+        implementation.type !== 'ArrowFunctionExpression'
+      ) {
+        // A named reference is opaque — `checkServerIdentity: verifyPeer`
+        // may well be a real verifier, and guessing is how a rule reports
+        // something it cannot justify.
+        return;
+      }
+
+      // `(host, cert) => tls.checkServerIdentity(host, cert)` is decided by
+      // its single expression; there is no `return` to wait for.
+      if (implementation.body.type !== 'BlockStatement') {
+        if (isDefinitelyNotError(implementation.body)) {
+          context.report({ node, messageId: 'noopHostnameVerification' });
+        }
+        return;
+      }
+
+      identityChecks.push({ property: node, canReportMismatch: false });
+    }
+
+    function exitImplementation(
+      node: TSESTree.Property | TSESTree.AssignmentExpression,
+    ) {
+      const open = identityChecks[identityChecks.length - 1];
+      if (open === undefined || open.property !== node) return;
+      identityChecks.pop();
+      if (!open.canReportMismatch) {
+        context.report({ node, messageId: 'noopHostnameVerification' });
+      }
     }
 
     return {
@@ -144,40 +186,13 @@ export const noDisabledCertificateValidation = createRule<
           report(node);
         }
 
-        if (keyName !== 'checkServerIdentity') {
-          return;
-        }
-        const implementation = node.value;
-        if (
-          implementation.type !== 'FunctionExpression' &&
-          implementation.type !== 'ArrowFunctionExpression'
-        ) {
-          // A named reference is opaque — `checkServerIdentity: verifyPeer`
-          // may well be a real verifier, and guessing is how a rule reports
-          // something it cannot justify.
-          return;
-        }
-
-        // `(host, cert) => tls.checkServerIdentity(host, cert)` is decided by
-        // its single expression; there is no `return` to wait for.
-        if (implementation.body.type !== 'BlockStatement') {
-          if (isDefinitelyNotError(implementation.body)) {
-            context.report({ node, messageId: 'noopHostnameVerification' });
-          }
-          return;
-        }
-
-        identityChecks.push({ property: node, canReportMismatch: false });
-      },
-
-      'Property:exit'(node: TSESTree.Property) {
-        const open = identityChecks[identityChecks.length - 1];
-        if (open === undefined || open.property !== node) return;
-        identityChecks.pop();
-        if (!open.canReportMismatch) {
-          context.report({ node, messageId: 'noopHostnameVerification' });
+        if (keyName === 'checkServerIdentity') {
+          checkImplementation(node, node.value);
         }
       },
+
+      'Property:exit': exitImplementation,
+      'AssignmentExpression:exit': exitImplementation,
 
       ReturnStatement(node: TSESTree.ReturnStatement) {
         const open = identityChecks[identityChecks.length - 1];
@@ -201,6 +216,13 @@ export const noDisabledCertificateValidation = createRule<
         // to an env var, and `process.env!` a strict-null spelling; both are
         // the same object at runtime, so the type wrapper is looked through.
         if (node.left.type !== 'MemberExpression') return;
+        if (
+          node.operator === '=' &&
+          propertyName(node.left) === 'checkServerIdentity'
+        ) {
+          checkImplementation(node, node.right);
+          return;
+        }
         const env = withoutTypeWrapper(node.left.object);
         if (
           env.type === 'MemberExpression' &&

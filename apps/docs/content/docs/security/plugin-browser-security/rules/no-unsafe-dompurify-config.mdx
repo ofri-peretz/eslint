@@ -1,0 +1,101 @@
+---
+title: no-unsafe-dompurify-config
+description: "Disallow a DOMPurify configuration that re-enables script, event handlers or javascript - URLs"
+tags: ['security', 'browser', 'xss', 'dompurify', 'sanitization', 'cwe-79']
+category: security
+severity: high
+cwe: CWE-79
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+Disallow a DOMPurify configuration that re-enables script, event handlers or javascript: URLs
+
+Reports a DOMPurify option that gives back what the sanitizer exists to remove. This rule is part of [`eslint-plugin-browser-security`](https://www.npmjs.com/package/eslint-plugin-browser-security) and provides LLM-optimized error messages.
+
+**🚨 Security rule** | **Recommended: `error`**
+
+## Quick Summary
+
+| Aspect            | Details                                                                                                   |
+| ----------------- | --------------------------------------------------------------------------------------------------------- |
+| **CWE Reference** | [CWE-79](https://cwe.mitre.org/data/definitions/79.html) (Improper Neutralization of Input in a Web Page) |
+| **CVSS**          | 6.1 Medium                                                                                                |
+| **Auto-Fix**      | None                                                                                                      |
+| **Category**      | Security                                                                                                  |
+| **Best For**      | Code that sanitizes user HTML with DOMPurify                                                              |
+
+## Vulnerability and Risk
+
+**Vulnerability:** DOMPurify is safe with its defaults. Each option below widens what it lets through, so the call still looks like sanitization while attacker markup runs.
+
+**Risk:** Stored or reflected XSS through a value the team believes is sanitized.
+
+## Rule Details
+
+The call is `sanitize(html, config)` or `setConfig(config)` on a value that comes from `dompurify` or `isomorphic-dompurify` (default import, named import, `require`, or an instance made by `createDOMPurify(window)`). The config is an object literal, or a `const` initialised with one. Reported:
+
+- `ALLOW_UNKNOWN_PROTOCOLS: true`
+- `SANITIZE_DOM: false`
+- `ADD_TAGS` / `ALLOWED_TAGS` listing `script`, `iframe`, `object`, `embed` or `base`
+- `ADD_ATTR` / `ALLOWED_ATTR` listing an `on*` event handler or `srcdoc`
+- `ALLOWED_URI_REGEXP` set to a regular expression literal that matches `javascript:alert(1)`
+
+A method with the same name on anything that does not come from the package is never read.
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+import DOMPurify from 'dompurify';
+DOMPurify.sanitize(html, { ADD_TAGS: ['iframe'], ADD_ATTR: ['onload'] });
+```
+
+```ts
+DOMPurify.sanitize(html, { ALLOWED_URI_REGEXP: /.*/ });
+```
+
+### ✅ Correct
+
+```ts
+import DOMPurify from 'dompurify';
+DOMPurify.sanitize(html);
+DOMPurify.sanitize(html, {
+  ALLOWED_TAGS: ['b', 'i', 'a'],
+  ALLOWED_ATTR: ['href'],
+});
+```
+
+## Options
+
+This rule has no options.
+
+## When Not To Use It
+
+When the sanitized output goes into a sandboxed iframe that has no script permission.
+
+## Related Rules
+
+- [`no-innerhtml`](./no-innerhtml): HTML written to the page without sanitizing
+- [`no-angular-bypass-sanitization`](./no-angular-bypass-sanitization)
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- **Config built at runtime:** a config from a function call, a `let`, or a spread is not read.
+- **Hooks:** `DOMPurify.addHook` callbacks that put unsafe content back are not analysed.
+- **Regular expressions held in a variable:** only a regular expression literal is tested.
+
+## Further Reading
+
+- [DOMPurify configuration](https://github.com/cure53/DOMPurify#can-i-configure-dompurify)
+- [CWE-79](https://cwe.mitre.org/data/definitions/79.html)

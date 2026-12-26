@@ -32,8 +32,8 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
 | `flagship`    | 1     | 1      | 0        |
-| `recommended` | 37    | 32     | 5        |
-| `strict`      | 51    | 51     | 0        |
+| `recommended` | 40    | 34     | 6        |
+| `strict`      | 54    | 54     | 0        |
 | `xss`         | 2     | 2      | 0        |
 | `storage`     | 1     | 1      | 0        |
 | `postmessage` | 2     | 2      | 0        |
@@ -48,12 +48,12 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 ### `recommended`
 
-37 rules:
+40 rules:
 
 README.md describes each rule.
 
-- error: `no-innerhtml`, `no-eval`, `require-postmessage-origin-check`, `no-postmessage-wildcard-origin`, `no-postmessage-innerhtml`, `no-sensitive-localstorage`, `no-jwt-in-storage`, `no-sensitive-sessionstorage`, `no-sensitive-indexeddb`, `no-sensitive-cookie-js`, `no-cookie-auth-tokens`, `require-cookie-secure-attrs`, `require-websocket-wss`, `no-websocket-innerhtml`, `no-websocket-eval`, `no-filereader-innerhtml`, `no-dynamic-service-worker-url`, `no-worker-message-innerhtml`, `no-unsafe-inline-csp`, `no-unsafe-eval-csp`, `detect-mixed-content`, `no-unencrypted-transmission`, `no-allow-arbitrary-loads`, `no-credentials-in-query-params`, `no-http-urls`, `no-incomplete-url-sanitization`, `no-insecure-redirects`, `no-disabled-certificate-validation`, `require-https-only`, `no-insecure-websocket`, `no-unvalidated-deeplinks`, `no-client-side-auth-logic`
-- warn: `no-javascript-url`, `no-invalid-sri-integrity`, `no-ineffective-csp-directive`, `require-css-escape`, `require-blob-url-revocation`
+- error: `no-innerhtml`, `no-eval`, `no-unsafe-dompurify-config`, `no-angular-bypass-sanitization`, `require-postmessage-origin-check`, `no-postmessage-wildcard-origin`, `no-postmessage-innerhtml`, `no-sensitive-localstorage`, `no-jwt-in-storage`, `no-sensitive-sessionstorage`, `no-sensitive-indexeddb`, `no-sensitive-cookie-js`, `no-cookie-auth-tokens`, `require-cookie-secure-attrs`, `require-websocket-wss`, `no-websocket-innerhtml`, `no-websocket-eval`, `no-filereader-innerhtml`, `no-dynamic-service-worker-url`, `no-worker-message-innerhtml`, `no-unsafe-inline-csp`, `no-unsafe-eval-csp`, `detect-mixed-content`, `no-unencrypted-transmission`, `no-allow-arbitrary-loads`, `no-credentials-in-query-params`, `no-http-urls`, `no-incomplete-url-sanitization`, `no-insecure-redirects`, `no-disabled-certificate-validation`, `require-https-only`, `no-insecure-websocket`, `no-unvalidated-deeplinks`, `no-client-side-auth-logic`
+- warn: `no-javascript-url`, `no-invalid-sri-integrity`, `require-subresource-integrity`, `no-ineffective-csp-directive`, `require-css-escape`, `require-blob-url-revocation`
 
 ### `strict`
 

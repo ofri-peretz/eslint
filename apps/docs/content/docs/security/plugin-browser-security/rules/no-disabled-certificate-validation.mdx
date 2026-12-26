@@ -20,7 +20,7 @@ import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleCom
 | --------------- | ------------------------------------------------- |
 | **Severity**    | Critical (MitM Risk)                              |
 | **Auto-Fix**    | ❌ No (requires fixing infrastructure)            |
-| **Category**   | Security |
+| **Category**    | Security                                          |
 | **ESLint MCP**  | ✅ Optimized for ESLint MCP integration           |
 | **Best For**    | Node.js backend or apps using native network APIs |
 | **Suggestions** | ✅ Advice on using custom CAs for private certs   |
@@ -53,6 +53,8 @@ The rule provides **LLM-optimized error messages** (Compact 2-line format) with 
 ## Rule Details
 
 This rule flags common patterns used to disable certificate validation in Node.js and various HTTP client libraries, as well as dangerous environment variable overrides.
+
+A `checkServerIdentity` override that can never return an `Error` is reported whether it is an option (`{ checkServerIdentity: () => undefined }`) or assigned afterwards (`agent.checkServerIdentity = () => undefined`). Both turn off hostname verification, so a certificate issued for any other domain is accepted for the host.
 
 ```mermaid
 %%{init: {

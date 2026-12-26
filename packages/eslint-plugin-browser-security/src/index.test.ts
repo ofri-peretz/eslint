@@ -18,6 +18,9 @@ describe('eslint-plugin-browser-security plugin interface', () => {
       'no-javascript-url',
       'require-css-escape',
       'no-invalid-sri-integrity',
+      'require-subresource-integrity',
+      'no-unsafe-dompurify-config',
+      'no-angular-bypass-sanitization',
       'no-ineffective-csp-directive',
       'no-document-cookie',
       'require-postmessage-origin-check',
@@ -65,7 +68,7 @@ describe('eslint-plugin-browser-security plugin interface', () => {
       'no-disabled-certificate-validation',
       'no-client-side-auth-logic', // Migrated from secure-coding
     ]);
-    expect(ruleKeys.length).toBe(51);
+    expect(ruleKeys.length).toBe(54);
   });
 
   describe('configurations', () => {

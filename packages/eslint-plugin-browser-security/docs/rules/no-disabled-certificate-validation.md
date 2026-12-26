@@ -1,6 +1,6 @@
 ---
 title: no-disabled-certificate-validation
-description: "CWE: [CWE-295](https://cwe.mitre.org/data/definitions/295.html)"
+description: 'CWE: [CWE-295](https://cwe.mitre.org/data/definitions/295.html)'
 tags: ['security', 'browser']
 category: security
 severity: medium
@@ -12,8 +12,8 @@ autofix: false
 > **CWE:** [CWE-295: Improper Certificate Validation](https://cwe.mitre.org/data/definitions/295.html)  
 > **OWASP Mobile:** [OWASP Mobile Top 10 M5: Insufficient Communication Layer Security](https://owasp.org/www-project-mobile-top-10/)
 
-
 <!-- @rule-summary -->
+
 CWE: [CWE-295](https://cwe.mitre.org/data/definitions/295.html)
 <!-- @/rule-summary -->
 
@@ -25,7 +25,7 @@ ESLint Rule: no-disabled-certificate-validation. This rule is part of [`eslint-p
 | --------------- | ------------------------------------------------- |
 | **Severity**    | Critical (MitM Risk)                              |
 | **Auto-Fix**    | ❌ No (requires fixing infrastructure)            |
-| **Category**   | Security |
+| **Category**    | Security                                          |
 | **ESLint MCP**  | ✅ Optimized for ESLint MCP integration           |
 | **Best For**    | Node.js backend or apps using native network APIs |
 | **Suggestions** | ✅ Advice on using custom CAs for private certs   |
@@ -58,6 +58,8 @@ The rule provides **LLM-optimized error messages** (Compact 2-line format) with 
 ## Rule Details
 
 This rule flags common patterns used to disable certificate validation in Node.js and various HTTP client libraries, as well as dangerous environment variable overrides.
+
+A `checkServerIdentity` override that can never return an `Error` is reported whether it is an option (`{ checkServerIdentity: () => undefined }`) or assigned afterwards (`agent.checkServerIdentity = () => undefined`). Both turn off hostname verification, so a certificate issued for any other domain is accepted for the host.
 
 ```mermaid
 %%{init: {

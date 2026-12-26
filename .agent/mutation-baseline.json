@@ -764,6 +764,13 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "no-angular-bypass-sanitization": {
+          "score": 99.2,
+          "killed": 127,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "no-clickjacking": {
           "score": 92.5,
           "killed": 583,
@@ -974,6 +981,13 @@
           "noCoverage": 0,
           "timeout": 8
         },
+        "no-unsafe-dompurify-config": {
+          "score": 89.3,
+          "killed": 177,
+          "survived": 21,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "no-unsafe-eval-csp": {
           "score": 100,
           "killed": 31,
@@ -1055,6 +1069,13 @@
           "score": 95.3,
           "killed": 248,
           "survived": 12,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-subresource-integrity": {
+          "score": 96.4,
+          "killed": 220,
+          "survived": 8,
           "noCoverage": 0,
           "timeout": 0
         },
