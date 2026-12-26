@@ -12,7 +12,7 @@
  *   npm run mutation -- --plugin postgresql-security
  *   npm run mutation -- --plugin jwt-security --since origin/main
  *   npm run mutation -- --all                     # every opted-in plugin
- *   npm run mutation -- --all --since origin/main # what the PR job runs
+ *   npm run mutation -- --all --since origin/main # before you push
  *   npm run mutation -- --plugin jwt-security --update-baseline
  *   npm run mutation -- --plugin jwt-security --grade-only   # re-grade last report
  *
