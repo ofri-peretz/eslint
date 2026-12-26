@@ -629,35 +629,33 @@ function classify(r: Rule): Row {
   return { ...r, status: 'missing', ours: '' };
 }
 
-const unicornVersion = JSON.parse(
-  fs.readFileSync(
-    path.join(ROOT, 'node_modules/eslint-plugin-unicorn/package.json'),
-    'utf8',
-  ),
-).version;
-const sonarVersion = JSON.parse(
-  fs.readFileSync(
-    path.join(ROOT, 'node_modules/eslint-plugin-sonarjs/package.json'),
-    'utf8',
-  ),
-).version;
-const promiseVersion = JSON.parse(
-  fs.readFileSync(
-    path.join(ROOT, 'node_modules/eslint-plugin-promise/package.json'),
-    'utf8',
-  ),
-).version;
+// The list is only as current as the installed plugins: an outdated install drops
+// the newer rules from the count without a word, so require the locked version.
+const locked = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'),
+).packages;
+const versionOf = (plugin: string): string => {
+  const dir = `node_modules/${plugin}`;
+  const { version } = JSON.parse(
+    fs.readFileSync(path.join(ROOT, dir, 'package.json'), 'utf8'),
+  );
+  if (version !== locked[dir].version)
+    throw new Error(
+      `${plugin} ${version} is installed but package-lock.json has ${locked[dir].version}: run npm ci, then re-run this script`,
+    );
+  return version;
+};
 const sets: [string, Row[]][] = [
   [
-    `eslint-plugin-unicorn ${unicornVersion}`,
+    `eslint-plugin-unicorn ${versionOf('eslint-plugin-unicorn')}`,
     (await load('eslint-plugin-unicorn', 'unicorn')).map(classify),
   ],
   [
-    `eslint-plugin-sonarjs ${sonarVersion}`,
+    `eslint-plugin-sonarjs ${versionOf('eslint-plugin-sonarjs')}`,
     (await load('eslint-plugin-sonarjs', 'sonarjs')).map(classify),
   ],
   [
-    `eslint-plugin-promise ${promiseVersion}`,
+    `eslint-plugin-promise ${versionOf('eslint-plugin-promise')}`,
     (await load('eslint-plugin-promise', 'promise')).map(classify),
   ],
 ];
