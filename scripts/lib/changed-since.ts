@@ -102,12 +102,29 @@ export function sourceWithImports(rel: string, root: string): string {
 }
 
 /** File names that say nothing on their own: their folder is the name. */
-const GENERIC = /^(action|index|package|README|SKILL|CHANGELOG)$/;
+const GENERIC = /^(action|index|meta|package|AGENTS|CHANGELOG|README|SKILL)$/;
 
-/** What a lock would call this file: its name, or its folder's when generic. */
-function nameOf(file: string): string {
+/** Folders every package has: only their parent tells which one is meant. */
+const GENERIC_DIR = /^(docs|lib|meta|rules|scripts|src|tests|__tests__)$/;
+
+/** Whether the text names this folder, a generic one together with its parent. */
+function namesFolder(text: string, dir: string): boolean {
+  const base = path.posix.basename(dir);
+  if (!GENERIC_DIR.test(base)) return text.includes(base);
+  const parent = path.posix.basename(path.posix.dirname(dir));
+  // A top-level folder counts where the path ends with it: `join(ROOT, 'docs')`.
+  return parent === '.'
+    ? text.includes(`'${base}')`)
+    : text.includes(`${parent}/${base}`) ||
+        text.includes(`'${parent}', '${base}'`);
+}
+
+/** Whether the text names this file, or its folder when its name is generic. */
+function namesFile(text: string, file: string): boolean {
   const { name, dir } = path.posix.parse(file);
-  return GENERIC.test(name) && dir !== '' ? path.posix.basename(dir) : name;
+  return GENERIC.test(name) && dir !== ''
+    ? namesFolder(text, dir)
+    : text.includes(name);
 }
 
 /**
@@ -129,7 +146,7 @@ export function proofAffected(
     const dir = path.posix.dirname(file);
     return (
       lock.subjects.some((s) => path.posix.dirname(s) === dir) ||
-      (dir !== '.' && lock.src.includes(path.posix.basename(dir)))
+      (dir !== '.' && namesFolder(lock.src, dir))
     );
   };
   return changed.some(
@@ -138,7 +155,7 @@ export function proofAffected(
       lock.subjects.includes(f) ||
       (lists && listed(f)) ||
       // By name, not path: a lock may import `../name.js` or join the segments.
-      lock.imports.includes(nameOf(f)) ||
+      namesFile(lock.imports, f) ||
       /^package-lock\.json$|^scripts\/(prove-locks\.mts$|lib\/|__tests__\/vitest\.config)/.test(
         f,
       ),

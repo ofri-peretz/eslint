@@ -13,6 +13,7 @@
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"lock.subjects.includes(f) ||","replace":""}
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"(lists && listed(f)) ||","replace":""}
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"GENERIC.test(name) &&","replace":"false &&"}
+ * @provenBy {"file":"scripts/lib/changed-since.ts","find":"if (!GENERIC_DIR.test(base)) return","replace":"if (base) return"}
  * @provenBy {"file":".github/workflows/quality.yml","find":"check:format-drift -- --since=HEAD^1","replace":"check:format-drift"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"        if: github.event_name != 'pull_request'\n        run: npm run --silent check:format-drift","replace":"        if: false\n        run: npm run --silent check:format-drift"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"check:lock-proofs ${{ github.event_name == 'pull_request' && '-- --since=HEAD^1' || '' }}","replace":"check:lock-proofs -- --since=HEAD^1"}
@@ -122,6 +123,22 @@ describe('what a lock does not name itself', () => {
     expect(proofAffected(lock, [action('report-failure')])).toBe(true);
     expect(proofAffected(lock, [action('setup')])).toBe(false);
     expect(proofAffected(lock, ['packages/a/src/index.ts'])).toBe(false);
+  });
+
+  it('knows a folder every package has by its parent', () => {
+    const lock = {
+      rel: 'x.lock.test.ts',
+      src: "readdirSync(join(ROOT, 'docs')); 'src'; 'rules'; read('ci/scripts/x')",
+      imports: "the rules' meta and docs; 'eslint-devkit/src'",
+      subjects: [],
+    };
+    const hit = (file: string) => proofAffected(lock, [file]);
+    expect(hit('docs/new.md')).toBe(true);
+    expect(hit('ci/scripts/new.sh')).toBe(true);
+    expect(hit('packages/eslint-devkit/src/index.ts')).toBe(true);
+    expect(hit('packages/a/docs/rules/new.md')).toBe(false);
+    expect(hit('apps/docs/content/rules/meta.json')).toBe(false);
+    expect(hit('packages/a/AGENTS.md')).toBe(true);
   });
 
   it('follows imports: the lock names ilb-wild, which imports clone-repo', () => {

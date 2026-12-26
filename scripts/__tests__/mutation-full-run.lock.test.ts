@@ -4,6 +4,8 @@
  * MIT license that can be found in the LICENSE file.
  *
  * @provenBy {"file":".github/workflows/mutation.yml","find":"contains(needs.*.result, 'cancelled')","replace":"false"}
+ * @provenBy {"file":".github/workflows/mutation.yml","find":"github.event_name != 'workflow_dispatch'","replace":"github.event_name == 'schedule'"}
+ * @provenBy {"file":".github/workflows/mutation.yml","find":"github.event_name == 'push' && github.sha || github.ref","replace":"github.ref"}
  * @provenBy {"file":".github/workflows/mutation.yml","find":"npm run --silent mutation -- --all --plan","replace":"echo '[]'"}
  * @provenBy {"file":".github/workflows/mutation.yml","find":"      max-parallel: 8\n","replace":""}
  * @provenBy {"file":"scripts/lib/mutation-score.ts","find":"bin.size + size <= SHARD_MUTANTS","replace":"true"}
@@ -44,9 +46,13 @@ type Job = {
   };
   steps: { uses?: string; run?: string }[];
 };
-const { jobs } = parse(
+const { on, concurrency, jobs } = parse(
   readFileSync(join(ROOT, '.github/workflows/mutation.yml'), 'utf8'),
-) as { jobs: Record<string, Job> };
+) as {
+  on: Record<string, { branches?: string[] }>;
+  concurrency: { group: string; 'cancel-in-progress': boolean };
+  jobs: Record<string, Job>;
+};
 const runs = (j: Job) => j.steps.map((s) => s.run ?? '').join('\n');
 
 const baseline = JSON.parse(
@@ -64,7 +70,7 @@ describe('mutation.yml: the full run', () => {
     expect(runs(jobs.plan)).toContain(
       'echo "shards=$shards" >> "$GITHUB_OUTPUT"',
     );
-    expect(jobs.plan.if).toBe("github.event_name != 'pull_request'");
+    expect(jobs.plan.if).toBe("github.event_name != 'push'");
     expect(jobs.full.if).toBe("needs.plan.outputs.shards != '[]'");
     // Without --rules every shard of a split plugin would mutate all of it.
     expect(runs(jobs.full)).toContain(
@@ -88,12 +94,28 @@ describe('mutation.yml: the full run', () => {
     );
     expect(reporters.map(([id]) => id)).toEqual(['report']);
     const [[, report]] = reporters;
-    expect(report.needs).toEqual(expect.arrayContaining(['plan', 'full']));
+    expect(report.needs).toEqual(
+      expect.arrayContaining(['mutate', 'plan', 'full']),
+    );
     // `failure()` alone is false for a job its own timeout cancelled.
     expect(report.if).toBe(
-      "always() && github.event_name == 'schedule' && " +
+      "always() && github.event_name != 'workflow_dispatch' && " +
         "(contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))",
     );
+  });
+});
+
+describe('mutation.yml: after a merge', () => {
+  it('grades every merge to main against the commit before it', () => {
+    expect(on.push?.branches).toEqual(['main']);
+    expect(on).not.toHaveProperty('pull_request');
+    expect(jobs.mutate.if).toBe("github.event_name == 'push'");
+    expect(runs(jobs.mutate)).toContain('--all --since "$BEFORE"');
+  });
+
+  it('is never cancelled by the next merge', () => {
+    expect(concurrency.group).toContain('github.sha');
+    expect(concurrency['cancel-in-progress']).toBe(false);
   });
 });
 
