@@ -73,7 +73,7 @@ export const noAngularBypassSanitization = createRule<RuleOptions, MessageIds>({
         cvss: 6.1,
         description:
           '{{method}} marks this value as safe, so Angular stops sanitizing it and any markup or URL an attacker supplies reaches the page.',
-        severity: 'HIGH',
+        severity: 'MEDIUM',
         fix: 'Bind the value and let Angular sanitize it. If it must be trusted, sanitize it first (DOMPurify) or build it from an allow-list of constants.',
         documentationLink:
           'https://angular.dev/best-practices/security#trusting-safe-values',

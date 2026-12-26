@@ -124,7 +124,7 @@ export const noUnsafeDompurifyConfig = createRule<RuleOptions, MessageIds>({
         cvss: 6.1,
         description:
           'DOMPurify is configured with {{problem}}, which lets script run through the sanitizer.',
-        severity: 'HIGH',
+        severity: 'MEDIUM',
         fix: 'Remove the option and rely on the defaults; if some markup must be kept, allow it by tag and attribute without script, event handlers or unknown protocols.',
         documentationLink:
           'https://github.com/cure53/DOMPurify#can-i-configure-dompurify',

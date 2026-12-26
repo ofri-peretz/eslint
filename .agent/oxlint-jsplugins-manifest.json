@@ -4395,6 +4395,7 @@
     "browser-security": [
       "detect-mixed-content",
       "no-allow-arbitrary-loads",
+      "no-angular-bypass-sanitization",
       "no-clickjacking",
       "no-client-side-auth-logic",
       "no-cookie-auth-tokens",
@@ -4429,6 +4430,7 @@
       "no-tracking-without-consent",
       "no-unencrypted-transmission",
       "no-unescaped-url-parameter",
+      "no-unsafe-dompurify-config",
       "no-unsafe-eval-csp",
       "no-unsafe-inline-csp",
       "no-unvalidated-deeplinks",
@@ -4442,6 +4444,7 @@
       "require-https-only",
       "require-mime-type-validation",
       "require-postmessage-origin-check",
+      "require-subresource-integrity",
       "require-url-validation",
       "require-websocket-wss"
     ],
