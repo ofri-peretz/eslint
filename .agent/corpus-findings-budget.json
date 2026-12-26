@@ -91,7 +91,15 @@
     "reliability/no-future-reserved-word": 3,
     "reliability/no-duplicate-type-constituent": 2,
     "maintainability/no-unnecessary-array-splice-count": 1,
-    "maintainability/no-unnecessary-default-arguments": 1
+    "maintainability/no-unnecessary-default-arguments": 1,
+    "maintainability/no-useless-coercion": 2,
+    "maintainability/no-useless-recursion": 7,
+    "maintainability/no-useless-fallback-in-spread": 11,
+    "maintainability/no-unused-properties": 3,
+    "maintainability/no-unused-builtin-method-return": 6,
+    "maintainability/no-unnecessary-parameters": 2,
+    "maintainability/no-useless-boolean-cast": 2,
+    "maintainability/no-unnecessary-string-trim": 2
   },
   "triage": {
     "browser-security/no-eval": "okta-signin-widget scripts/buildtools/commands/generate-phone-codes.js: axios.get(METADATA_URI).then(({data}) => { ... eval(data) }). Evaluating a payload fetched over the network — the strongest true positive in this batch. A build script, so it is their risk to accept, but the rule is exactly right.",
@@ -195,7 +203,15 @@
     "reliability/no-future-reserved-word": "Shopify/cli eslint-plugin-cli specific-imports-in-bootstrap-code.js `const static`, okta-signin-widget pseudo-loc.js `const package`, ioredis bin/index.js `const interface`. All three are real: each binds a word reserved in strict mode and modules, legal only because the file is a sloppy-mode script. Unfixable by the rule; a rename is the fix. New rule (wave 1), so the published baseline was 0.",
     "reliability/no-duplicate-type-constituent": "Shopify/cli generated GraphQL types fetch_store_by_domain.ts:28 and list_app_dev_stores.ts:28: `{organizationPermissions: string[]} | {organizationPermissions: string[]} | null`. A verbatim repeated union member, correct finding, in codegen output a user cannot hand-edit. New rule (wave 1), so the published baseline was 0.",
     "maintainability/no-unnecessary-array-splice-count": "TRUE-POSITIVE. 1. okta-auth-js lib/util/misc.ts: parts.splice(1, parts.length) — the count runs past the end, so it is redundant. Budget set by hand because the rule is unpublished and --update cannot measure it; the next --update after release replaces it.",
-    "maintainability/no-unnecessary-default-arguments": "TRUE-POSITIVE. 1. Shopify cli graphql.config.ts: projectFactory('functions', '...', 'app') passes the parameter default 'app' as the last argument. Budget set by hand because the rule is unpublished and --update cannot measure it; the next --update after release replaces it."
+    "maintainability/no-unnecessary-default-arguments": "TRUE-POSITIVE. 1. Shopify cli graphql.config.ts: projectFactory('functions', '...', 'app') passes the parameter default 'app' as the last argument. Budget set by hand because the rule is unpublished and --update cannot measure it; the next --update after release replaces it.",
+    "maintainability/no-useless-coercion": "okta-auth-js browserStorage/serverStorage: `if (!!(Date.parse(x)))`. The if test coerces already, so the `!!` does nothing.",
+    "maintainability/no-useless-recursion": "e.g. Shopify cli storefront-session.ts: `return sessionEssentialCookie(…, retries + 1)`, a retry written as a tail call that a loop expresses. unicorn/no-useless-recursion reports the same lines.",
+    "maintainability/no-useless-fallback-in-spread": "e.g. ioredis lib/Redis.ts `...(override ?? {})`. Spreading undefined into an object is already a no-op. Same lines as unicorn.",
+    "maintainability/no-unused-properties": "e.g. Shopify cli trigger-flags.ts PUBSUB/EVENTBRIDGE: keys of a local object never read. Same lines as unicorn.",
+    "maintainability/no-unused-builtin-method-return": "e.g. okta-signin-widget OktaPluginDebugger/ui.ts `[..].map(...)` as a statement, the result dropped. Same lines as unicorn.",
+    "maintainability/no-unnecessary-parameters": "A parameter every call passes the same value for, or never passes. Same lines as unicorn.",
+    "maintainability/no-useless-boolean-cast": "e.g. Shopify cli device-authorization.ts `filter(([, value]) => Boolean(value))`: filter coerces already. Same lines as unicorn.",
+    "maintainability/no-unnecessary-string-trim": "Shopify cli device-authorization.ts `responseText.trim().startsWith(…)`: only the start has to be trimmed, so trimStart() is enough. Same lines as unicorn."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,

@@ -65,4 +65,7 @@ This rule has no options.
 
 ## When Not To Use It
 
+A callback that declares its return type (`: boolean`, or a `x is T` predicate) is
+not reported: the cast is what makes it type-check.
+
 Turn it off if the code base casts explicitly in predicates for readability, or relies on inferred `boolean` return types.

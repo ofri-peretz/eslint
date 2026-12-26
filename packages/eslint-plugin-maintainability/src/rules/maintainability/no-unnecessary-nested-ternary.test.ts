@@ -65,10 +65,6 @@ ruleTester.run('no-unnecessary-nested-ternary', noUnnecessaryNestedTernary, {
       code: "a ? (b ? 'x' : 'y') : \"y\";",
     },
     {
-      name: 'a member read against a computed read',
-      code: "a ? (b ? x : o.k) : o['k'];",
-    },
-    {
       name: 'a branch repeated in the condition of the inner ternary',
       code: 'a ? (x ? p : q) : x;',
     },
@@ -76,6 +72,21 @@ ruleTester.run('no-unnecessary-nested-ternary', noUnnecessaryNestedTernary, {
     { name: 'a sequence expression branch', code: 'a ? (b ? x : (1, y)) : y;' },
   ],
   invalid: [
+    {
+      name: 'a member read against a computed read',
+      code: "a ? (b ? x : o.k) : o['k'];",
+      errors: error,
+    },
+    {
+      name: 'the repeated branch is spelled with a subscript',
+      code: "a ? (b ? x : o['k']) : o.k;",
+      errors: error,
+    },
+    {
+      name: 'the repeated branch is an optional subscript',
+      code: "a ? (b ? x : o?.['k']) : o?.k;",
+      errors: error,
+    },
     {
       name: 'the alternate is repeated in the inner alternate',
       code: 'a ? (b ? x : y) : y;',

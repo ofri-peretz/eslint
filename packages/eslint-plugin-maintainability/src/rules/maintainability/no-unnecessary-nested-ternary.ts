@@ -55,7 +55,13 @@ export const noUnnecessaryNestedTernary = createRule<RuleOptions, MessageIds>({
       context.sourceCode
         .getTokens(node)
         .map((token) => token.value)
-        .join(' ');
+        .join(' ')
+        // `o['k']` and `o.k` read the same property.
+        .replace(
+          /(\?\. )?\[ (['"])([A-Za-z_$][\w$]*)\2 \]/g,
+          (_, optional: string | undefined, _quote, key: string) =>
+            `${optional ?? '. '}${key}`,
+        );
 
     /** `inner` is a ternary with one branch that is the outer `shared` branch. */
     const repeats = (

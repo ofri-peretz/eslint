@@ -135,7 +135,9 @@ export function toComputed(code: string): string {
   const reads = rewriteOutsideLiterals(
     calls,
     READ_SITE,
-    (r, p) => `${r}["${p}"]`,
+    // `new.target` and `import.meta` are meta properties: `new["target"]` is
+    // `new` applied to an array, a different program.
+    (r, p) => (r === 'new' || r === 'import' ? `${r}.${p}` : `${r}["${p}"]`),
   );
   return rewriteOutsideLiterals(
     reads,

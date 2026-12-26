@@ -11,7 +11,8 @@
  * `findLast`, `findLastIndex` and `some` all read the callback's return value
  * as a boolean. Only the cast that is the whole returned value is reported,
  * and only on a provably builtin array. Report-only: removing the cast can
- * change what TypeScript infers (a `x is T` predicate), so it is a decision.
+ * change what TypeScript infers, so it is a decision. A callback with a
+ * declared return type is left alone: the cast is what satisfies it.
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
@@ -244,6 +245,8 @@ export const noUselessBooleanCast = createRule<RuleOptions, MessageIds>({
 
     /** Reports `returned` if it is a cast and `fn` is a predicate callback. */
     const check = (fn: CallbackFunction, returned: TSESTree.Node): void => {
+      // A declared `: boolean` or `x is T` needs the cast to type-check.
+      if (fn.returnType) return;
       const cast = castOf(returned, context.sourceCode.getScope(returned));
       if (!cast) return;
       const [param] = fn.params;

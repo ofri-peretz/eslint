@@ -127,6 +127,21 @@ const UNPROVEN: Array<[string, string]> = [
 ruleTester.run('no-useless-boolean-cast', noUselessBooleanCast, {
   valid: [
     {
+      name: 'a cast that a type predicate needs to stay a boolean',
+      code: '[1, 2].filter((v): v is number => Boolean(v));',
+      filename: 'x.ts',
+    },
+    {
+      name: 'a double negation that gives the declared boolean return',
+      code: '[1, 2].filter((v): boolean => !!v);',
+      filename: 'x.ts',
+    },
+    {
+      name: 'a returned cast in a function declared to return boolean',
+      code: '[1, 2].some(function (v): boolean { return Boolean(v); });',
+      filename: 'x.ts',
+    },
+    {
       name: 'a string method with no known result',
       code: "'a'.toString().filter(item => !!item.ok);",
     },
