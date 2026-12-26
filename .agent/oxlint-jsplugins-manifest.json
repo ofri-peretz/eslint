@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-24",
   "totalPlugins": 33,
-  "totalRules": 697,
-  "oxlintCompatible": 697,
+  "totalRules": 707,
+  "oxlintCompatible": 707,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -388,7 +388,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 44,
+      "ruleCount": 54,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -481,6 +481,18 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/file-header",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/file-name-differ-from-class",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/filename-case",
           "portability": "compatible",
           "blockers": [],
@@ -494,6 +506,12 @@
         },
         {
           "name": "conventions/id-match",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/max-union-size",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -541,6 +559,12 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-nested-incdec",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-non-function-verb-prefix",
           "portability": "compatible",
           "blockers": [],
@@ -553,7 +577,19 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-sonar-comments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-todo-tag",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-undefined-assignment",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -589,6 +625,18 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/prefer-object-literal",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/public-static-readonly",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/require-data-testid",
           "portability": "compatible",
           "blockers": [],
@@ -602,6 +650,18 @@
         },
         {
           "name": "conventions/require-module-specifiers",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/shorthand-property-grouping",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/too-many-break-or-continue-in-loop",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4570,10 +4630,13 @@
       "elseif-without-else",
       "enforced-rule-in-prose",
       "expiring-todo-comments",
+      "file-header",
+      "file-name-differ-from-class",
       "filename-case",
       "function-name",
       "guidance-budget",
       "id-match",
+      "max-union-size",
       "no-blanket-eslint-disable",
       "no-commented-code",
       "no-console-spaces",
@@ -4583,19 +4646,26 @@
       "no-fixme-tag",
       "no-json-schema-tags",
       "no-magic-numbers",
+      "no-nested-incdec",
       "no-non-function-verb-prefix",
       "no-raw-cross-property-href",
+      "no-sonar-comments",
       "no-todo-tag",
+      "no-undefined-assignment",
       "no-useless-re-export",
       "prefer-code-point",
       "prefer-dependency-version-strategy",
       "prefer-dom-node-text-content",
       "prefer-export-from",
+      "prefer-object-literal",
       "procedure-in-memory",
+      "public-static-readonly",
       "require-data-testid",
       "require-module-attributes",
       "require-module-specifiers",
+      "shorthand-property-grouping",
       "subagent-declares-model",
+      "too-many-break-or-continue-in-loop",
       "utm-taxonomy",
       "variable-name"
     ],

@@ -704,3 +704,13 @@ maintainability	no-useless-iterator-to-array	unaware
 maintainability	no-useless-length-check	unaware
 maintainability	no-useless-logical-operand	unaware
 maintainability	no-useless-recursion	unaware
+conventions	file-header	unaware	
+conventions	file-name-differ-from-class	unaware	
+conventions	max-union-size	unaware	
+conventions	no-nested-incdec	unaware	
+conventions	no-sonar-comments	unaware	
+conventions	no-undefined-assignment	unaware	
+conventions	prefer-object-literal	unaware	
+conventions	public-static-readonly	unaware	
+conventions	shorthand-property-grouping	unaware	
+conventions	too-many-break-or-continue-in-loop	unaware	

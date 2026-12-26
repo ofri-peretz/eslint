@@ -1,0 +1,54 @@
+---
+title: shorthand-property-grouping
+description: "Shorthand properties are grouped at the start or the end of an object literal."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                               |
+| ------------ | ------------------------------------- |
+| **Severity** | Low                                   |
+| **Auto-Fix** | None                                  |
+| **Category** | Conventions                           |
+| **Same as**  | `sonarjs/shorthand-property-grouping` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+const o = { a: 1, b, c: 2 };
+```
+
+### ✅ Correct
+
+```ts
+const o = { b, a: 1, c: 2 };
+```
+
+## Options
+
+`location` is `either` (default), `start` or `end`.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Each run between spreads is grouped on its own, because a spread cannot be moved past.
+
+## When Not To Use It
+
+Turn it off if you order properties by meaning.
