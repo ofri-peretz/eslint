@@ -55,7 +55,7 @@ These deliberately fail instead of quietly doing nothing:
 
 | Skip | Condition | Legitimate because | Proof |
 |---|---|---|---|
-| Prerender of the per-page docs routes (page, OG image, markdown twin) | `DOCS_PRERENDER=on-demand`, set only by this workflow | The scan opens four routes; `next start` renders them on first request to the same HTML. The full prerender runs in `quality-full.yml`'s Build shard. | Verified 2026-12-24: the served HTML of a guide, a rule page and its markdown twin matched a full build's (scripts and asset paths aside), and 37 of 37 tests passed. The spec requires a 200. Locked by `three-minute-jobs-lock.test.ts`. |
+| Prerender of the per-page docs routes (page, OG image, markdown twin) | `DOCS_PRERENDER=on-demand`, set by this workflow, and by `scripts/ci-build.mts` when a pull request rebuilds only some packages | The scan opens four routes; `next start` renders them on first request to the same HTML. The full prerender runs in `quality-full.yml`'s Build shard on main, where a failure opens an issue, and on a pull request that changes a global input. | Verified 2026-12-24: the served HTML of a guide, a rule page and its markdown twin matched a full build's (scripts and asset paths aside), and 37 of 37 tests passed. The spec requires a 200. Locked by `three-minute-jobs-lock.test.ts`. |
 
 ---
 

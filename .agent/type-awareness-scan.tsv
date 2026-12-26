@@ -578,11 +578,6 @@ conventions	consistent-date-clone	unaware
 conventions	consistent-empty-array-spread	unaware	
 conventions	consistent-json-file-read	unaware	
 conventions	consistent-optional-chaining	unaware	
-conventions	class-name	unaware	
-conventions	consistent-date-clone	unaware	
-conventions	consistent-empty-array-spread	unaware	
-conventions	consistent-json-file-read	unaware	
-conventions	consistent-optional-chaining	unaware	
 reliability	no-write-only-collection	unaware	
 reliability	no-empty-collection-read	unaware	
 reliability	no-mismatched-loop-counter	unaware	
@@ -642,6 +637,11 @@ reliability	prefer-catch	unaware
 reliability	consistent-new-call	unaware	
 reliability	no-duplicate-type-constituent	unaware	
 reliability	no-future-reserved-word	unaware	
+reliability	no-accessor-recursion	unaware	
+reliability	no-array-concat-in-loop	unaware	
+reliability	no-ignored-array-this-argument	aware	
+reliability	no-array-callback-extra-params	aware	
+reliability	no-shared-array-mutation	aware	
 modernization	prefer-abort-signal-any	unaware	
 modernization	prefer-abort-signal-timeout	unaware	
 modernization	prefer-add-event-listener-options	unaware	
@@ -704,6 +704,9 @@ maintainability	no-useless-iterator-to-array	unaware
 maintainability	no-useless-length-check	unaware
 maintainability	no-useless-logical-operand	unaware
 maintainability	no-useless-recursion	unaware
+browser-security	no-angular-bypass-sanitization	unaware	
+browser-security	no-unsafe-dompurify-config	unaware	
+browser-security	require-subresource-integrity	unaware	
 conventions	file-header	unaware	
 conventions	file-name-differ-from-class	unaware	
 conventions	max-union-size	unaware	
