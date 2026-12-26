@@ -711,3 +711,9 @@ conventions	consistent-arrow-return-style	unaware
 conventions	consistent-boolean-name	unaware	
 conventions	consistent-class-member-order	unaware	
 conventions	consistent-compound-words	unaware	
+reliability	no-float-equality	unaware
+reliability	no-hardcoded-ip-address	unaware
+reliability	no-node-modules-path-import	unaware
+reliability	no-redundant-truthiness-check	unaware
+reliability	no-stateful-global-regex	unaware
+reliability	no-redundant-type-alias	unaware
