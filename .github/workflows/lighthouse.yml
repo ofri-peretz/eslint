@@ -30,7 +30,7 @@ on:
 
 concurrency:
   group: lighthouse-${{ github.ref }}
-  cancel-in-progress: true
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -142,7 +142,7 @@ jobs:
     needs: [lighthouse]
     if: >-
       always() && github.event_name == 'schedule' &&
-      contains(needs.*.result, 'failure')
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
     permissions:

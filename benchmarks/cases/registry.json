@@ -9610,6 +9610,251 @@
       "peers": []
     },
     {
+      "id": "ILB-0367",
+      "added": "2026-12-24",
+      "title": "A file starts with a header comment matching a configured format: violation",
+      "rationale": "sonarjs/file-header covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/file-header",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/file-header.test.ts",
+          "options": [
+            {
+              "headerFormat": "Copyright Acme"
+            }
+          ]
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0368",
+      "added": "2026-12-24",
+      "title": "A file's default export is named after the file: violation",
+      "rationale": "sonarjs/file-name-differ-from-class covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export default class Account {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/file-name-differ-from-class",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/file-name-differ-from-class.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0369",
+      "added": "2026-12-24",
+      "title": "A large union type is declared once, as a type alias: violation",
+      "rationale": "sonarjs/max-union-size covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare function f(v: 'a' | 'b' | 'c' | 'd'): void;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/max-union-size",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/max-union-size.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0370",
+      "added": "2026-12-24",
+      "title": "`++` and `--` are statements of their own: violation",
+      "rationale": "sonarjs/no-nested-incdec covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "a[i++];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-nested-incdec",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-nested-incdec.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0371",
+      "added": "2026-12-24",
+      "title": "No `NOSONAR` comments: violation",
+      "rationale": "sonarjs/no-sonar-comments covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "a(); // NOSONAR\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-sonar-comments",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-sonar-comments.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0372",
+      "added": "2026-12-24",
+      "title": "`undefined` is not assigned as a value: violation",
+      "rationale": "sonarjs/no-undefined-assignment covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let a = undefined;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-undefined-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-undefined-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0373",
+      "added": "2026-12-24",
+      "title": "An object is built in one literal: violation",
+      "rationale": "sonarjs/prefer-object-literal covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const o = {};\no.a = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/prefer-object-literal",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/prefer-object-literal.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0374",
+      "added": "2026-12-24",
+      "title": "A public static class field is `readonly`: violation",
+      "rationale": "sonarjs/public-static-readonly covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class C { static a = 1; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/public-static-readonly",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/public-static-readonly.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0375",
+      "added": "2026-12-24",
+      "title": "Shorthand properties are grouped at the start or the end of an object literal: violation",
+      "rationale": "sonarjs/shorthand-property-grouping covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const o = { a: 1, b, c: 2 };\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/shorthand-property-grouping",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/shorthand-property-grouping.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0376",
+      "added": "2026-12-24",
+      "title": "A loop has at most `max` `break` and `continue` statements: violation",
+      "rationale": "sonarjs/too-many-break-or-continue-in-loop covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (;;) { if (a) continue; break; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/too-many-break-or-continue-in-loop",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/too-many-break-or-continue-in-loop.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
       "id": "ILB-0391",
       "added": "2026-12-24",
       "title": "A getter that returns its own property",

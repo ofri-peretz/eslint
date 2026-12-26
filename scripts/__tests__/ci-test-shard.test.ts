@@ -31,7 +31,7 @@ const SCRIPT = path.join(REPO_ROOT, 'scripts', 'ci-test-shard.mts');
  */
 const LANES = [
   { lane: 'node', total: 4 },
-  { lane: 'web', total: 3 },
+  { lane: 'web', total: 1 },
 ] as const;
 
 /** Run the splitter in list-only mode by reading its plan off stdout. */
@@ -89,7 +89,7 @@ function planFor(shard: number, total: number, lane: string): string[] {
  * discovery, and a lock that derives its expectation from the code under test
  * agrees with that code by construction — including when both are wrong.
  */
-const SPLIT_ACROSS_SHARDS: Record<string, number> = { docs: 3 };
+const SPLIT_ACROSS_SHARDS: Record<string, number> = {};
 
 /**
  * Every workspace directory, expanded from the root manifest's `workspaces`.

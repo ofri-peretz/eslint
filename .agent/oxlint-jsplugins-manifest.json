@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 682,
-  "oxlintCompatible": 682,
+  "totalRules": 692,
+  "oxlintCompatible": 692,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -388,7 +388,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 44,
+      "ruleCount": 54,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -481,6 +481,18 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/file-header",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/file-name-differ-from-class",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/filename-case",
           "portability": "compatible",
           "blockers": [],
@@ -494,6 +506,12 @@
         },
         {
           "name": "conventions/id-match",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/max-union-size",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -541,6 +559,12 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-nested-incdec",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-non-function-verb-prefix",
           "portability": "compatible",
           "blockers": [],
@@ -553,7 +577,19 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-sonar-comments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-todo-tag",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-undefined-assignment",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -589,6 +625,18 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/prefer-object-literal",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/public-static-readonly",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/require-data-testid",
           "portability": "compatible",
           "blockers": [],
@@ -602,6 +650,18 @@
         },
         {
           "name": "conventions/require-module-specifiers",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/shorthand-property-grouping",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/too-many-break-or-continue-in-loop",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4480,10 +4540,13 @@
       "elseif-without-else",
       "enforced-rule-in-prose",
       "expiring-todo-comments",
+      "file-header",
+      "file-name-differ-from-class",
       "filename-case",
       "function-name",
       "guidance-budget",
       "id-match",
+      "max-union-size",
       "no-blanket-eslint-disable",
       "no-commented-code",
       "no-console-spaces",
@@ -4493,19 +4556,26 @@
       "no-fixme-tag",
       "no-json-schema-tags",
       "no-magic-numbers",
+      "no-nested-incdec",
       "no-non-function-verb-prefix",
       "no-raw-cross-property-href",
+      "no-sonar-comments",
       "no-todo-tag",
+      "no-undefined-assignment",
       "no-useless-re-export",
       "prefer-code-point",
       "prefer-dependency-version-strategy",
       "prefer-dom-node-text-content",
       "prefer-export-from",
+      "prefer-object-literal",
       "procedure-in-memory",
+      "public-static-readonly",
       "require-data-testid",
       "require-module-attributes",
       "require-module-specifiers",
+      "shorthand-property-grouping",
       "subagent-declares-model",
+      "too-many-break-or-continue-in-loop",
       "utm-taxonomy",
       "variable-name"
     ],
@@ -5117,9 +5187,12 @@
       "error-handling/no-silent-errors",
       "error-handling/no-unhandled-promise",
       "error-message",
+      "no-accessor-recursion",
       "no-accidental-bitwise-operator",
       "no-all-identical-branches",
       "no-always-zero-arithmetic",
+      "no-array-callback-extra-params",
+      "no-array-concat-in-loop",
       "no-array-push-result",
       "no-async-finally-callback",
       "no-await-in-loop",
@@ -5140,6 +5213,7 @@
       "no-finally-callback-return",
       "no-future-reserved-word",
       "no-identical-operands",
+      "no-ignored-array-this-argument",
       "no-impossible-char-comparison",
       "no-impossible-length-comparison",
       "no-inline-listener-removal",
@@ -5159,6 +5233,7 @@
       "no-overwritten-increment",
       "no-promise-in-callback",
       "no-repeated-compound-target",
+      "no-shared-array-mutation",
       "no-shared-fill-reference",
       "no-silent-errors",
       "no-single-promise-combinator",
@@ -5177,9 +5252,12 @@
       "prefer-catch",
       "promise-executor-param-names",
       "reliability/consistent-new-call",
+      "reliability/no-accessor-recursion",
       "reliability/no-accidental-bitwise-operator",
       "reliability/no-all-identical-branches",
       "reliability/no-always-zero-arithmetic",
+      "reliability/no-array-callback-extra-params",
+      "reliability/no-array-concat-in-loop",
       "reliability/no-array-push-result",
       "reliability/no-async-finally-callback",
       "reliability/no-await-in-loop",
@@ -5200,6 +5278,7 @@
       "reliability/no-finally-callback-return",
       "reliability/no-future-reserved-word",
       "reliability/no-identical-operands",
+      "reliability/no-ignored-array-this-argument",
       "reliability/no-impossible-char-comparison",
       "reliability/no-impossible-length-comparison",
       "reliability/no-inline-listener-removal",
@@ -5218,6 +5297,7 @@
       "reliability/no-overwritten-increment",
       "reliability/no-promise-in-callback",
       "reliability/no-repeated-compound-target",
+      "reliability/no-shared-array-mutation",
       "reliability/no-shared-fill-reference",
       "reliability/no-single-promise-combinator",
       "reliability/no-then-property",

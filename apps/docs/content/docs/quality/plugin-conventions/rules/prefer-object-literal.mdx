@@ -1,0 +1,55 @@
+---
+title: prefer-object-literal
+description: "An object is built in one literal."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                         |
+| ------------ | ------------------------------- |
+| **Severity** | Low                             |
+| **Auto-Fix** | None                            |
+| **Category** | Conventions                     |
+| **Same as**  | `sonarjs/prefer-object-literal` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+const user = {};
+user.id = id;
+```
+
+### ✅ Correct
+
+```ts
+const user = { id };
+```
+
+## Options
+
+No options. An assignment that reads the object is exempt.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Only the statement right after the declaration is checked.
+
+## When Not To Use It
+
+Turn it off if you build objects step by step for readability.
