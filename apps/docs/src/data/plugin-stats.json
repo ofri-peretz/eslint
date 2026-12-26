@@ -197,7 +197,7 @@
       "rules": 71,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.14.0",
+      "version": "5.15.0",
       "published": true
     },
     {
