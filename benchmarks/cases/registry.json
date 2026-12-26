@@ -9925,6 +9925,246 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0380",
+      "added": "2026-12-24",
+      "title": "Array.from(...).map(...) building two arrays",
+      "rationale": "`Array.from(set).map(fn)` allocates an intermediate array; `Array.from(set, fn)` maps while copying. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const doubled = Array.from(set).map((x) => x * 2);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-from-map",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-map.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0381",
+      "added": "2026-12-24",
+      "title": "range built with spread Array(n).keys()",
+      "rationale": "`[...Array(5).keys()]` goes through a sparse array and an iterator to produce what `Array.from({ length: 5 }, ...)` states directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const range = [...Array(5).keys()];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-from-range",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-range.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0382",
+      "added": "2026-12-24",
+      "title": "findIndex with a strict-equality callback",
+      "rationale": "`items.findIndex((item) => item === target)` is `items.indexOf(target)` with a callback call per element. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const index = items.findIndex((item) => item === target);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-index-of",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-index-of.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0383",
+      "added": "2026-12-24",
+      "title": "entries() loop with an unused index",
+      "rationale": "`for (const [, v] of xs.entries())` allocates a pair per element to throw the index away. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const xs = [1, 2];\nfor (const [, v] of xs.entries()) log(v);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-iterable-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-iterable-methods.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0384",
+      "added": "2026-12-24",
+      "title": "reversing a copy to find from the end",
+      "rationale": "`items.toReversed().find(fn)` copies and reverses the array just to search it backwards. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const last = items.toReversed().find((i) => i.ok);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-last-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-last-methods.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0385",
+      "added": "2026-12-24",
+      "title": "splice(start)[i] used only to read",
+      "rationale": "`items.splice(1)[0]` reads one element but also deletes everything after the first item from `items`. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const first = items.splice(1)[0];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-slice",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-slice.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0386",
+      "added": "2026-12-24",
+      "title": "existence check built from filter().length",
+      "rationale": "`items.filter(fn).length > 0` builds a whole array and keeps scanning after the first match; `items.some(fn)` stops there. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const ok = items.filter((i) => i.ok).length > 0;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-some",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-some.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0387",
+      "added": "2026-12-24",
+      "title": "flatMap with an identity callback to flatten",
+      "rationale": "`items.flatMap((x) => x)` runs a callback per element to do what `items.flat()` does directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const flat = items.flatMap((x) => x);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-flat",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0388",
+      "added": "2026-12-24",
+      "title": "map(...).flat() to flatten once",
+      "rationale": "`items.map(fn).flat()` allocates an intermediate array that `items.flatMap(fn)` avoids. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const out = items.map((x) => [x, x]).flat();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-flat-map",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat-map.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0389",
+      "added": "2026-12-24",
+      "title": "collecting a for-await loop into an array",
+      "rationale": "`for await (const x of it) out.push(x)` into an empty array is `await Array.fromAsync(it)` with more code and a mutable binding. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const out = [];\nfor await (const chunk of stream) out.push(chunk);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-from-async",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-async.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

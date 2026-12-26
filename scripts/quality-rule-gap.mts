@@ -57,10 +57,27 @@ const MAP: Record<string, string> = {
     'covered:maintainability/no-unnecessary-fetch-options',
   'unicorn/no-unnecessary-global-this':
     'covered:maintainability/no-unnecessary-global-this',
-  'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
+  'unicorn/no-instanceof-builtins': 'covered:modernization/no-instanceof-array',
   'unicorn/prefer-string-trim-start-end':
     'covered:modernization/prefer-string-trim-start-end',
   'unicorn/prefer-date-now': 'covered:modernization/prefer-date-now',
+  'unicorn/prefer-array-some': 'covered:modernization/prefer-array-some',
+  'unicorn/prefer-array-slice': 'covered:modernization/prefer-array-slice',
+  'unicorn/prefer-array-last-methods':
+    'covered:modernization/prefer-array-last-methods',
+  'unicorn/prefer-array-iterable-methods':
+    'covered:modernization/prefer-array-iterable-methods',
+  'unicorn/prefer-array-index-of':
+    'covered:modernization/prefer-array-index-of',
+  'unicorn/prefer-array-from-range':
+    'covered:modernization/prefer-array-from-range',
+  'unicorn/prefer-array-from-map':
+    'covered:modernization/prefer-array-from-map',
+  'unicorn/prefer-array-from-async':
+    'covered:modernization/prefer-array-from-async',
+  'unicorn/prefer-array-flat-map':
+    'covered:modernization/prefer-array-flat-map',
+  'unicorn/prefer-array-flat': 'covered:modernization/prefer-array-flat',
   'unicorn/prefer-string-slice': 'covered:modernization/prefer-string-slice',
   'unicorn/throw-new-error': 'covered:modernization/throw-new-error',
   'unicorn/prefer-bigint-literals':
@@ -161,7 +178,7 @@ const MAP: Record<string, string> = {
   'sonarjs/prefer-while': 'covered:modernization/prefer-while',
   'sonarjs/prefer-promise-shorthand':
     'covered:modernization/prefer-promise-shorthand',
-  'sonarjs/no-global-this': 'partial:modernization/no-global-this',
+  'sonarjs/no-global-this': 'covered:modernization/no-global-this',
   'sonarjs/no-hardcoded-passwords':
     'covered:secure-coding/no-hardcoded-credentials',
   'sonarjs/no-hardcoded-secrets':

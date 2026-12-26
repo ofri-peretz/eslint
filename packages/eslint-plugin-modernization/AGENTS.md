@@ -29,17 +29,17 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 23    | 1      | 22       |
-| `strict`      | 23    | 23     | 0        |
+| `recommended` | 33    | 1      | 32       |
+| `strict`      | 33    | 33     | 0        |
 
 ### `recommended`
 
-23 rules:
+33 rules:
 
 README.md describes each rule.
 
 - error: `no-instanceof-array`
-- warn: `prefer-at`, `prefer-event-target`, `prefer-template-literal`, `no-global-this`, `prefer-promise-shorthand`, `prefer-while`, `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`, `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`
+- warn: `prefer-at`, `prefer-event-target`, `prefer-template-literal`, `no-global-this`, `prefer-promise-shorthand`, `prefer-while`, `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`, `prefer-array-some`, `prefer-array-slice`, `prefer-array-last-methods`, `prefer-array-iterable-methods`, `prefer-array-index-of`, `prefer-array-from-range`, `prefer-array-from-map`, `prefer-array-from-async`, `prefer-array-flat-map`, `prefer-array-flat`, `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`
 
 ### `strict`
 

@@ -17,7 +17,8 @@ import {
 } from '@interlace/eslint-devkit';
 import { formatLLMMessage, MessageIcons } from '@interlace/eslint-devkit';
 
-type MessageIds = 'noInstanceofArray' | 'noInstanceofBuiltin';
+type MessageIds =
+  'noInstanceofArray' | 'noInstanceofBuiltin' | 'noInstanceofRealm';
 
 /**
  * Builtins whose `instanceof` is wrong for a reason the language answers
@@ -35,9 +36,53 @@ const BUILTIN_REPLACEMENT: Record<string, string> = {
   Function: "typeof value === 'function'",
 };
 
+/**
+ * The built-ins `strategy: 'strict'` adds: a value made in another realm
+ * (an iframe, a vm context, a worker's structured clone) is not an instance of
+ * this realm's constructor, so `instanceof` answers false for a real one.
+ */
+const STRICT_BUILTINS = new Set([
+  'Map',
+  'Set',
+  'WeakMap',
+  'WeakSet',
+  'WeakRef',
+  'Promise',
+  'RegExp',
+  'Date',
+  'ArrayBuffer',
+  'SharedArrayBuffer',
+  'DataView',
+  'Error',
+  'TypeError',
+  'RangeError',
+  'SyntaxError',
+  'ReferenceError',
+  'EvalError',
+  'URIError',
+  'AggregateError',
+  'Int8Array',
+  'Uint8Array',
+  'Uint8ClampedArray',
+  'Int16Array',
+  'Uint16Array',
+  'Int32Array',
+  'Uint32Array',
+  'Float32Array',
+  'Float64Array',
+  'BigInt64Array',
+  'BigUint64Array',
+]);
+
 export interface Options {
   /** Allow instanceof Array in specific contexts */
   allow?: string[];
+  /** `loose` (default): Array and the primitive wrappers. `strict`: also the cross-realm built-ins. */
+  strategy?: 'loose' | 'strict';
+  /** Further global constructors to report */
+  include?: string[];
+  /** Global constructors never to report */
+  exclude?: string[];
 }
 
 type RuleOptions = [Options?];
@@ -45,7 +90,10 @@ type RuleOptions = [Options?];
 export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
   name: 'no-instanceof-array',
   meta: {
-    interop: { runtimes: ['eslint', 'oxlint'], nativeEquivalent: 'unicorn/no-instanceof-array' },
+    interop: {
+      runtimes: ['eslint', 'oxlint'],
+      nativeEquivalent: 'unicorn/no-instanceof-array',
+    },
     type: 'suggestion',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-modernization/docs/rules/no-instanceof-array.md',
@@ -63,6 +111,16 @@ export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
         fix: 'Replace "value instanceof Array" with "Array.isArray(value)" for cross-realm compatibility',
         documentationLink:
           'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-instanceof-array.md',
+      }),
+      noInstanceofRealm: formatLLMMessage({
+        icon: MessageIcons.WARNING,
+        issueName: 'Instanceof on a built-in',
+        description:
+          '`instanceof` is false for a value built in another realm (iframe, vm context, worker)',
+        severity: 'MEDIUM',
+        fix: 'Use a brand check (`Error.isError`, `Object.prototype.toString.call`) or accept the realm limit and exclude the constructor',
+        documentationLink:
+          'https://github.com/sindresorhus/eslint-plugin-unicorn/blob/main/docs/rules/no-instanceof-builtins.md',
       }),
       noInstanceofBuiltin: formatLLMMessage({
         icon: MessageIcons.WARNING,
@@ -84,15 +142,25 @@ export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
             items: { type: 'string' },
             default: [],
           },
+          strategy: {
+            type: 'string',
+            enum: ['loose', 'strict'],
+            default: 'loose',
+          },
+          include: { type: 'array', items: { type: 'string' }, default: [] },
+          exclude: { type: 'array', items: { type: 'string' }, default: [] },
         },
         additionalProperties: false,
       },
     ],
   },
-  defaultOptions: [{ allow: [] }],
+  defaultOptions: [{ allow: [], strategy: 'loose', include: [], exclude: [] }],
 
   createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     let allowedContexts: Set<string>;
+    let strict = false;
+    let include = new Set<string>();
+    let exclude = new Set<string>();
 
     /**
      * Is this the built-in `Array` constructor? Decided by binding, not by the
@@ -122,9 +190,12 @@ export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
     ): MessageIds | undefined {
       if (node.operator !== 'instanceof') return undefined;
       const name = builtinName(node.right);
+      if (!name || exclude.has(name)) return undefined;
       if (name === 'Array') return 'noInstanceofArray';
-      if (name && Object.hasOwn(BUILTIN_REPLACEMENT, name))
+      if (Object.hasOwn(BUILTIN_REPLACEMENT, name))
         return 'noInstanceofBuiltin';
+      if (include.has(name) || (strict && STRICT_BUILTINS.has(name)))
+        return 'noInstanceofRealm';
       return undefined;
     }
 
@@ -144,9 +215,12 @@ export const noInstanceofArray = createRule<RuleOptions, MessageIds>({
     return {
       before() {
         const [options] = context.options;
-        const { allow = [] } = options || {};
+        const { allow = [], strategy = 'loose' } = options || {};
 
         allowedContexts = new Set(allow);
+        strict = strategy === 'strict';
+        include = new Set(options?.include);
+        exclude = new Set(options?.exclude);
       },
       BinaryExpression(node: TSESTree.BinaryExpression) {
         const messageId = messageFor(node);

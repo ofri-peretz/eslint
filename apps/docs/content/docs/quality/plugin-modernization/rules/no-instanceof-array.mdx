@@ -127,6 +127,15 @@ const isText = (v: unknown) => typeof v === 'string';
 const isFn = (v: unknown) => typeof v === 'function';
 ```
 
+### Options
+
+- `strategy`: `"loose"` (default) reports `Array` and the primitive wrappers and `Function`; `"strict"` also reports the
+  built-ins a value from another realm fails, such as `Map`, `Set`, `Promise`, `RegExp`, `Date`, the `Error` family and the typed arrays.
+- `include`: further global constructors to report under either strategy.
+- `exclude`: global constructors never reported; it wins over every other option.
+
+A constructor the file declares itself is never reported: the rule checks the binding, not the name.
+
 ## Related Rules
 
 - [`no-unsafe-type-narrowing`](./no-unsafe-type-narrowing) - General type safety patterns

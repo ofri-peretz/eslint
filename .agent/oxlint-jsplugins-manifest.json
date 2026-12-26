@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 690,
-  "oxlintCompatible": 690,
+  "totalRules": 700,
+  "oxlintCompatible": 700,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -2005,7 +2005,7 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 23,
+      "ruleCount": 33,
       "rules": [
         {
           "name": "new-for-builtins",
@@ -2063,6 +2063,66 @@
         },
         {
           "name": "prefer-array-find",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-flat-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-flat",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-async",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-range",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "prefer-array-index-of",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-iterable-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-last-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-slice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-some",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4839,6 +4899,16 @@
       "prefer-add-event-listener-options",
       "prefer-aggregate-error",
       "prefer-array-find",
+      "prefer-array-flat",
+      "prefer-array-flat-map",
+      "prefer-array-from-async",
+      "prefer-array-from-map",
+      "prefer-array-from-range",
+      "prefer-array-index-of",
+      "prefer-array-iterable-methods",
+      "prefer-array-last-methods",
+      "prefer-array-slice",
+      "prefer-array-some",
       "prefer-at",
       "prefer-bigint-literals",
       "prefer-date-now",

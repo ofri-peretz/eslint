@@ -8,8 +8,8 @@ autofix: suggestions
 
 > **Keywords:** Array.at(), negative index, last element, ESLint rule, ES2022, auto-fix, LLM-optimized
 
-
 <!-- @rule-summary -->
+
 Prefer using Array.at() for accessing elements, especially with negative indices
 <!-- @/rule-summary -->
 
@@ -17,13 +17,13 @@ Prefer using `Array.at()` for accessing elements, especially with negative indic
 
 ## Quick Summary
 
-| Aspect         | Details                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| **Severity**   | Warning (modern JavaScript)                                          |
+| Aspect         | Details                                                                                                      |
+| -------------- | ------------------------------------------------------------------------------------------------------------ |
+| **Severity**   | Warning (modern JavaScript)                                                                                  |
 | **Auto-Fix**   | ✅ Partial (`array.length - <literal>` only; the variable-offset and `array[-n]` forms report without a fix) |
-| **Category**   | Modernization |
-| **ESLint MCP** | ✅ Optimized for ESLint MCP integration                              |
-| **Best For**   | ES2022+ codebases, cleaner array access                              |
+| **Category**   | Modernization                                                                                                |
+| **ESLint MCP** | ✅ Optimized for ESLint MCP integration                                                                      |
+| **Best For**   | ES2022+ codebases, cleaner array access                                                                      |
 
 ## Rule Details
 
@@ -40,17 +40,17 @@ It does not report:
 
 ## Configuration
 
-| Option             | Type      | Default | Description                                                                         |
-| ------------------ | --------- | ------- | ----------------------------------------------------------------------------------- |
+| Option             | Type      | Default | Description                                                                               |
+| ------------------ | --------- | ------- | ----------------------------------------------------------------------------------------- |
 | `checkLastElement` | `boolean` | `true`  | Report the last-element form `xs[xs.length - 1]`. With `false` other offsets still report |
 
 ### Why This Matters
 
-| Issue                     | Impact                          | Solution                  |
-| ------------------------- | ------------------------------- | ------------------------- |
-| 📖 **Readability**        | `arr[arr.length - 1]` is verbose| Use `arr.at(-1)`          |
-| 🐛 **Off-by-one errors**  | Easy to make mistakes           | Negative indices          |
-| 🔄 **Consistency**        | Multiple patterns in codebase   | Standardize on .at()      |
+| Issue                    | Impact                           | Solution             |
+| ------------------------ | -------------------------------- | -------------------- |
+| 📖 **Readability**       | `arr[arr.length - 1]` is verbose | Use `arr.at(-1)`     |
+| 🐛 **Off-by-one errors** | Easy to make mistakes            | Negative indices     |
+| 🔄 **Consistency**       | Multiple patterns in codebase    | Standardize on .at() |
 
 ## Examples
 
@@ -125,6 +125,7 @@ const lastChar = string.at(-1);
 
 - **[Array.at() - MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/at)** - MDN reference
 - **[ES2022 Features](https://tc39.es/ecma262/)** - ECMAScript specification
+
 ## Known False Negatives
 
 The following patterns are **not detected** due to static analysis limitations:

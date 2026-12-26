@@ -18,6 +18,16 @@ import { preferAddEventListener } from './rules/prefer-add-event-listener';
 import { preferAddEventListenerOptions } from './rules/prefer-add-event-listener-options';
 import { preferAggregateError } from './rules/prefer-aggregate-error';
 import { preferArrayFind } from './rules/prefer-array-find';
+import { preferArraySome } from './rules/prefer-array-some';
+import { preferArraySlice } from './rules/prefer-array-slice';
+import { preferArrayLastMethods } from './rules/prefer-array-last-methods';
+import { preferArrayIterableMethods } from './rules/prefer-array-iterable-methods';
+import { preferArrayIndexOf } from './rules/prefer-array-index-of';
+import { preferArrayFromRange } from './rules/prefer-array-from-range';
+import { preferArrayFromMap } from './rules/prefer-array-from-map';
+import { preferArrayFromAsync } from './rules/prefer-array-from-async';
+import { preferArrayFlatMap } from './rules/prefer-array-flat-map';
+import { preferArrayFlat } from './rules/prefer-array-flat';
 import { preferStringTrimStartEnd } from './rules/prefer-string-trim-start-end';
 import { preferDateNow } from './rules/prefer-date-now';
 import { preferStringSlice } from './rules/prefer-string-slice';
@@ -51,6 +61,16 @@ export const rules: Record<
   'prefer-add-event-listener-options': preferAddEventListenerOptions,
   'prefer-aggregate-error': preferAggregateError,
   'prefer-array-find': preferArrayFind,
+  'prefer-array-some': preferArraySome,
+  'prefer-array-slice': preferArraySlice,
+  'prefer-array-last-methods': preferArrayLastMethods,
+  'prefer-array-iterable-methods': preferArrayIterableMethods,
+  'prefer-array-index-of': preferArrayIndexOf,
+  'prefer-array-from-range': preferArrayFromRange,
+  'prefer-array-from-map': preferArrayFromMap,
+  'prefer-array-from-async': preferArrayFromAsync,
+  'prefer-array-flat-map': preferArrayFlatMap,
+  'prefer-array-flat': preferArrayFlat,
   'prefer-string-trim-start-end': preferStringTrimStartEnd,
   'prefer-date-now': preferDateNow,
   'prefer-string-slice': preferStringSlice,
@@ -101,6 +121,16 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   'modernization/prefer-add-event-listener-options': 'warn',
   'modernization/prefer-aggregate-error': 'warn',
   'modernization/prefer-array-find': 'warn',
+  'modernization/prefer-array-some': 'warn',
+  'modernization/prefer-array-slice': 'warn',
+  'modernization/prefer-array-last-methods': 'warn',
+  'modernization/prefer-array-iterable-methods': 'warn',
+  'modernization/prefer-array-index-of': 'warn',
+  'modernization/prefer-array-from-range': 'warn',
+  'modernization/prefer-array-from-map': 'warn',
+  'modernization/prefer-array-from-async': 'warn',
+  'modernization/prefer-array-flat-map': 'warn',
+  'modernization/prefer-array-flat': 'warn',
   'modernization/prefer-string-trim-start-end': 'warn',
   'modernization/prefer-date-now': 'warn',
   'modernization/prefer-string-slice': 'warn',
