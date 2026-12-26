@@ -125,6 +125,10 @@ if (process.env.CI_TEST_SHARD_ALL !== '1') {
   } else {
     selected = all.filter((p) => decision.names.has(p.name));
     note = `${selected.length} affected workspace(s) incl. dependents`;
+    // The docs site still compiles and type-checks, without rendering its ~2400
+    // per-page routes (77s of a 107s build). Main renders them all, and so does
+    // a pull request that changes a global input, such as a Next.js upgrade.
+    process.env.DOCS_PRERENDER = 'on-demand';
   }
 }
 
