@@ -33,6 +33,7 @@
  *   tsx scripts/corpus-scan.ts --update    # rewrite the budget from this run
  *   tsx scripts/corpus-scan.ts --json      # machine-readable report on stdout
  *   tsx scripts/corpus-scan.ts --local     # scan the WORKING TREE, pre-release
+ *   tsx scripts/corpus-scan.ts --build-filters  # turbo filters for what --local reads
  *
  * ## Two modes, and why the default is the published one
  *
@@ -1095,6 +1096,16 @@ function main(): number {
     return 1;
   }
   return 0;
+}
+
+// CI builds from this list, so it cannot drift from the plugins `--local` packs.
+if (process.argv.includes('--build-filters')) {
+  console.log(
+    [...PLUGINS, '@interlace/eslint-devkit']
+      .map((name) => `--filter=${name}`)
+      .join(' '),
+  );
+  process.exit(0);
 }
 
 process.exit(main());

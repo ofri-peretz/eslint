@@ -73,6 +73,11 @@ import { noDuplicateTypeConstituent } from './rules/reliability/no-duplicate-typ
 import { requireJoinSeparator } from './rules/reliability/require-join-separator';
 import { noConfusingArraySplice } from './rules/reliability/no-confusing-array-splice';
 import { noConfusingArrayWith } from './rules/reliability/no-confusing-array-with';
+import { noAccessorRecursion } from './rules/reliability/no-accessor-recursion';
+import { noArrayConcatInLoop } from './rules/reliability/no-array-concat-in-loop';
+import { noIgnoredArrayThisArgument } from './rules/reliability/no-ignored-array-this-argument';
+import { noArrayCallbackExtraParams } from './rules/reliability/no-array-callback-extra-params';
+import { noSharedArrayMutation } from './rules/reliability/no-shared-array-mutation';
 import { noCombinableComparison } from './rules/reliability/no-combinable-comparison';
 import { requireToFixedDigits } from './rules/reliability/require-to-fixed-digits';
 import { noUnclosedSpawnLogFd } from './rules/reliability/no-unclosed-spawn-log-fd';
@@ -141,6 +146,11 @@ export const rules = {
   'require-join-separator': requireJoinSeparator,
   'no-confusing-array-splice': noConfusingArraySplice,
   'no-confusing-array-with': noConfusingArrayWith,
+  'no-accessor-recursion': noAccessorRecursion,
+  'no-array-concat-in-loop': noArrayConcatInLoop,
+  'no-ignored-array-this-argument': noIgnoredArrayThisArgument,
+  'no-array-callback-extra-params': noArrayCallbackExtraParams,
+  'no-shared-array-mutation': noSharedArrayMutation,
   'no-combinable-comparison': noCombinableComparison,
   'require-to-fixed-digits': requireToFixedDigits,
   'no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
@@ -210,6 +220,11 @@ export const rules = {
   'reliability/require-join-separator': requireJoinSeparator,
   'reliability/no-confusing-array-splice': noConfusingArraySplice,
   'reliability/no-confusing-array-with': noConfusingArrayWith,
+  'reliability/no-accessor-recursion': noAccessorRecursion,
+  'reliability/no-array-concat-in-loop': noArrayConcatInLoop,
+  'reliability/no-ignored-array-this-argument': noIgnoredArrayThisArgument,
+  'reliability/no-array-callback-extra-params': noArrayCallbackExtraParams,
+  'reliability/no-shared-array-mutation': noSharedArrayMutation,
   'reliability/no-combinable-comparison': noCombinableComparison,
   'reliability/require-to-fixed-digits': requireToFixedDigits,
   'reliability/no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
@@ -290,6 +305,11 @@ export const configs = {
       'reliability/require-join-separator': 'warn',
       'reliability/no-confusing-array-splice': 'warn',
       'reliability/no-confusing-array-with': 'warn',
+      'reliability/no-accessor-recursion': 'warn',
+      'reliability/no-array-concat-in-loop': 'warn',
+      'reliability/no-ignored-array-this-argument': 'warn',
+      'reliability/no-array-callback-extra-params': 'warn',
+      'reliability/no-shared-array-mutation': 'warn',
       'reliability/no-combinable-comparison': 'warn',
       'reliability/require-to-fixed-digits': 'warn',
     },

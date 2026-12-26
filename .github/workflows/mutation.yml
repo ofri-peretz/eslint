@@ -12,19 +12,20 @@ name: Mutation Testing
 # missing INVALID case (a false negative could). docs/MUTATION_TESTING.md has
 # the triage guide.
 #
-# PRs mutate only the rule files the PR changed (`--since` the base branch),
-# so the cost scales with the change, not the plugin. The weekly run mutates
+# Each merge to main mutates only the rule files it changed (`--since` the
+# commit before it), so the cost scales with the change, not the plugin, and no
+# pull request waits for it. A drop opens an issue. The weekly run mutates
 # every opted-in plugin in full, as a matrix planned from the baseline, and
 # uploads the HTML reports.
 #
 # The baseline is a RATCHET: a rule whose score drops fails the run, and so
-# does a rule with no banked score. Raising or (deliberately) lowering a score
+# does a rule with no banked score (mutation-ratchet.lock.test.ts, a required
+# check, fails the pull request for that one). Raising or (deliberately) lowering a score
 # is an `--update-baseline` commit, visible in review.
 
 on:
-  pull_request:
+  push:
     branches: [main]
-    types: [opened, synchronize, reopened, ready_for_review]
     paths:
       - 'packages/eslint-plugin-*/src/rules/**'
       - '.agent/mutation-baseline.json'
@@ -42,10 +43,11 @@ on:
         default: ''
 
 concurrency:
-  group: mutation-${{ github.event_name }}-${{ github.ref }}
-  # Only a pull request run is ever superseded. Grouped by event so a dispatch
-  # cannot cancel a weekly run, running or queued.
-  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+  # One group per merge: each run grades its own change, and in a shared group a
+  # newer merge would cancel a queued run ungraded. Grouped by event so a
+  # dispatch cannot cancel a weekly run, running or queued.
+  group: mutation-${{ github.event_name }}-${{ github.event_name == 'push' && github.sha || github.ref }}
+  cancel-in-progress: false
 
 permissions:
   contents: read
@@ -53,9 +55,7 @@ permissions:
 jobs:
   mutate:
     name: Mutate rule sources
-    # Draft PRs are WIP; the promote model in docs/CI_AND_RELEASE.md runs heavy gates when a
-    # PR is ready for review.
-    if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+    if: github.event_name == 'push'
     runs-on: ubuntu-latest
     # Changed rule files only: usually a few minutes. The largest secure-coding
     # rules take close to an hour each (1,790 mutants measured at 52 min).
@@ -63,7 +63,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # `--since` needs the merge-base with the base branch.
+          # `--since` needs the commit main was on before this merge.
           fetch-depth: 0
           persist-credentials: false
 
@@ -74,8 +74,8 @@ jobs:
 
       - name: Mutate changed rule files of opted-in plugins
         env:
-          BASE_REF: ${{ github.base_ref }}
-        run: npm run mutation -- --all --since "origin/$BASE_REF" --concurrency 4
+          BEFORE: ${{ github.event.before }}
+        run: npm run mutation -- --all --since "$BEFORE" --concurrency 4
 
       - name: Summary
         if: always()
@@ -98,7 +98,7 @@ jobs:
 
   plan:
     name: Plan the full run
-    if: github.event_name != 'pull_request'
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
@@ -177,14 +177,14 @@ jobs:
           if-no-files-found: ignore
           retention-days: 14
 
-  # A red cron notifies nobody by default. See .github/actions/report-failure.
+  # A red run on main or on a cron notifies nobody by default. See .github/actions/report-failure.
   # A shard that hits its timeout ends `cancelled`, for which `failure()` is false.
   report:
-    name: Report a scheduled failure
-    # `mutate` is skipped on a schedule; listed so every job here has a reporter.
+    name: Report a failure
+    # A merge runs `mutate`; a schedule runs `plan` and `full`.
     needs: [mutate, plan, full]
     if: >-
-      always() && github.event_name == 'schedule' &&
+      always() && github.event_name != 'workflow_dispatch' &&
       (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
     runs-on: ubuntu-latest
     timeout-minutes: 5
@@ -200,6 +200,6 @@ jobs:
       - name: 🚨 Report a scheduled failure
         uses: ./.github/actions/report-failure
         with:
-          title: 'Weekly mutation testing is failing'
-          body: 'The weekly mutation run did not pass: a rule in an opted-in plugin lost mutation score (a fixture stopped noticing a change to the rule), oxmutate itself broke, or a shard hit its timeout. The red job names the plugin and its summary names the rule.'
+          title: ${{ github.event_name == 'push' && 'A merged rule change lost mutation score' || 'Weekly mutation testing is failing' }}
+          body: 'Mutation testing did not pass on main: a rule in an opted-in plugin lost mutation score (a fixture stopped noticing a change to the rule), oxmutate itself broke, or a job hit its timeout. The red job names the plugin and its summary names the rule.'
           token: ${{ github.token }}
