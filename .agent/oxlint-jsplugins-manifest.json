@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 693,
-  "oxlintCompatible": 693,
+  "totalRules": 696,
+  "oxlintCompatible": 696,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -40,7 +40,7 @@
       "short": "browser-security",
       "shim": "tools/oxlint-plugins/interlace-browser-security.cjs",
       "subpath": "eslint-plugin-browser-security/oxlint",
-      "ruleCount": 51,
+      "ruleCount": 54,
       "rules": [
         {
           "name": "detect-mixed-content",
@@ -50,6 +50,12 @@
         },
         {
           "name": "no-allow-arbitrary-loads",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-angular-bypass-sanitization",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -259,6 +265,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-unsafe-dompurify-config",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-unsafe-eval-csp",
           "portability": "compatible",
           "blockers": [],
@@ -332,6 +344,12 @@
         },
         {
           "name": "require-postmessage-origin-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-subresource-integrity",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4473,6 +4491,7 @@
     "browser-security": [
       "detect-mixed-content",
       "no-allow-arbitrary-loads",
+      "no-angular-bypass-sanitization",
       "no-clickjacking",
       "no-client-side-auth-logic",
       "no-cookie-auth-tokens",
@@ -4507,6 +4526,7 @@
       "no-tracking-without-consent",
       "no-unencrypted-transmission",
       "no-unescaped-url-parameter",
+      "no-unsafe-dompurify-config",
       "no-unsafe-eval-csp",
       "no-unsafe-inline-csp",
       "no-unvalidated-deeplinks",
@@ -4520,6 +4540,7 @@
       "require-https-only",
       "require-mime-type-validation",
       "require-postmessage-origin-check",
+      "require-subresource-integrity",
       "require-url-validation",
       "require-websocket-wss"
     ],
