@@ -9857,9 +9857,9 @@
     {
       "id": "ILB-0377",
       "added": "2026-12-24",
-      "title": "flatMap with an identity callback to flatten",
-      "rationale": "`items.flatMap((x) => x)` runs a callback per element to do what `items.flat()` does directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
+      "title": "a third-party script with no integrity hash",
+      "rationale": "A script loaded from another origin with no `integrity` attribute runs whatever that host serves, so a compromised CDN compromises the page (CWE-353). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-353",
       "severity": {
         "cvss": null,
         "vector": null,
@@ -9867,13 +9867,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "const flat = items.flatMap((x) => x);\n",
+      "code": "const s = document.createElement('script');\ns.src = 'https://cdn.example.com/widget.js';\ndocument.head.appendChild(s);\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "modernization/prefer-array-flat",
+          "rule": "browser-security/require-subresource-integrity",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat.test.ts"
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/require-subresource-integrity/require-subresource-integrity.test.ts"
         }
       ],
       "peers": []
@@ -9881,9 +9881,9 @@
     {
       "id": "ILB-0378",
       "added": "2026-12-24",
-      "title": "map(...).flat() to flatten once",
-      "rationale": "`items.map(fn).flat()` allocates an intermediate array that `items.flatMap(fn)` avoids. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
+      "title": "DOMPurify told to keep script tags",
+      "rationale": "`ADD_TAGS: ['script']` hands back the elements DOMPurify exists to remove, so sanitized markup can still run script (CWE-79). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-79",
       "severity": {
         "cvss": null,
         "vector": null,
@@ -9891,13 +9891,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "const out = items.map((x) => [x, x]).flat();\n",
+      "code": "import DOMPurify from 'dompurify';\nexport const clean = (html: string) => DOMPurify.sanitize(html, { ADD_TAGS: ['script'] });\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "modernization/prefer-array-flat-map",
+          "rule": "browser-security/no-unsafe-dompurify-config",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat-map.test.ts"
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-unsafe-dompurify-config/no-unsafe-dompurify-config.test.ts"
         }
       ],
       "peers": []
@@ -9905,9 +9905,9 @@
     {
       "id": "ILB-0379",
       "added": "2026-12-24",
-      "title": "collecting a for-await loop into an array",
-      "rationale": "`for await (const x of it) out.push(x)` into an empty array is `await Array.fromAsync(it)` with more code and a mutable binding. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
+      "title": "an Angular sanitizer bypass on a dynamic value",
+      "rationale": "`bypassSecurityTrustHtml(value)` marks a non-constant string as safe, which switches off Angular's sanitizer for it (CWE-79). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-79",
       "severity": {
         "cvss": null,
         "vector": null,
@@ -9915,13 +9915,13 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "const out = [];\nfor await (const chunk of stream) out.push(chunk);\n",
+      "code": "import { DomSanitizer } from '@angular/platform-browser';\nexport class C {\n  constructor(private s: DomSanitizer) {}\n  f(value: string) { return this.s.bypassSecurityTrustHtml(value); }\n}\n",
       "kind": "defect",
       "coverage": [
         {
-          "rule": "modernization/prefer-array-from-async",
+          "rule": "browser-security/no-angular-bypass-sanitization",
           "expect": "report",
-          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-async.test.ts"
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-angular-bypass-sanitization/no-angular-bypass-sanitization.test.ts"
         }
       ],
       "peers": []
@@ -10090,6 +10090,78 @@
           "rule": "modernization/prefer-array-some",
           "expect": "report",
           "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-some.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0387",
+      "added": "2026-12-24",
+      "title": "flatMap with an identity callback to flatten",
+      "rationale": "`items.flatMap((x) => x)` runs a callback per element to do what `items.flat()` does directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const flat = items.flatMap((x) => x);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-flat",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0388",
+      "added": "2026-12-24",
+      "title": "map(...).flat() to flatten once",
+      "rationale": "`items.map(fn).flat()` allocates an intermediate array that `items.flatMap(fn)` avoids. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const out = items.map((x) => [x, x]).flat();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-flat-map",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat-map.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0389",
+      "added": "2026-12-24",
+      "title": "collecting a for-await loop into an array",
+      "rationale": "`for await (const x of it) out.push(x)` into an empty array is `await Array.fromAsync(it)` with more code and a mutable binding. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const out = [];\nfor await (const chunk of stream) out.push(chunk);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-from-async",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-async.test.ts"
         }
       ],
       "peers": []

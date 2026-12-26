@@ -73,11 +73,7 @@ export const preferArrayFromRange = createRule<RuleOptions, MessageIds>({
         case 'BinaryExpression':
           return ['-', '*', '/', '%', '**'].includes(node.operator);
         case 'MemberExpression':
-          return (
-            !node.computed &&
-            node.property.type === 'Identifier' &&
-            propertyName(node) === 'length'
-          );
+          return propertyName(node) === 'length';
         default:
           return isNumberType(node);
       }

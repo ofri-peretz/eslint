@@ -578,11 +578,6 @@ conventions	consistent-date-clone	unaware
 conventions	consistent-empty-array-spread	unaware	
 conventions	consistent-json-file-read	unaware	
 conventions	consistent-optional-chaining	unaware	
-conventions	class-name	unaware	
-conventions	consistent-date-clone	unaware	
-conventions	consistent-empty-array-spread	unaware	
-conventions	consistent-json-file-read	unaware	
-conventions	consistent-optional-chaining	unaware	
 reliability	no-write-only-collection	unaware	
 reliability	no-empty-collection-read	unaware	
 reliability	no-mismatched-loop-counter	unaware	
@@ -694,6 +689,9 @@ modernization	prefer-array-iterable-methods	unaware
 modernization	prefer-array-last-methods	unaware	
 modernization	prefer-array-slice	unaware	
 modernization	prefer-array-some	unaware	
+browser-security	no-angular-bypass-sanitization	unaware	
+browser-security	no-unsafe-dompurify-config	unaware	
+browser-security	require-subresource-integrity	unaware	
 conventions	file-header	unaware	
 conventions	file-name-differ-from-class	unaware	
 conventions	max-union-size	unaware	

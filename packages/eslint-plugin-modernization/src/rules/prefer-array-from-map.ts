@@ -55,7 +55,6 @@ export const preferArrayFromMap = createRule<RuleOptions, MessageIds>({
         const map = methodCall(node, ['map']);
         if (!map || map.args.length !== 1) return;
         const from = methodCall(map.object, ['from']);
-        if (from?.member.computed) return;
         if (
           !from ||
           from.args.length !== 1 ||

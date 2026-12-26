@@ -65,6 +65,13 @@ ruleTester.run('prefer-array-from-range', preferArrayFromRange, {
   ],
   invalid: [
     {
+      name: 'string subscript length',
+      code: 'const a = [...Array(xs["length"]).keys()];',
+      output:
+        'const a = Array.from({ length: xs["length"] }, (_, index) => index);',
+      errors: [{ messageId: 'preferFromRange' }],
+    },
+    {
       name: 'comment inside suppresses the fix',
       code: 'const a = [.../* c */ Array(5).keys()];',
       output: null,

@@ -44,9 +44,20 @@ ruleTester.run('prefer-array-from-map', preferArrayFromMap, {
     { name: 'map with no argument', code: 'const a = Array.from(xs).map();' },
     { name: 'optional map call', code: 'const a = Array.from(xs).map?.(f);' },
     { name: 'optional from call', code: 'const a = Array.from?.(xs).map(f);' },
-    { name: 'computed from', code: 'const a = Array["from"](xs).map(f);' },
   ],
   invalid: [
+    {
+      name: 'string subscript from',
+      code: 'const a = Array["from"](xs).map((x) => x);',
+      output: 'const a = Array["from"](xs, (x) => x);',
+      errors: [{ messageId: 'preferFromMap' }],
+    },
+    {
+      name: 'string subscript map',
+      code: 'const a = Array.from(xs)["map"]((x) => x);',
+      output: 'const a = Array.from(xs, (x) => x);',
+      errors: [{ messageId: 'preferFromMap' }],
+    },
     {
       name: 'inline arrow',
       code: 'const a = Array.from(xs).map((x) => x * 2);',
