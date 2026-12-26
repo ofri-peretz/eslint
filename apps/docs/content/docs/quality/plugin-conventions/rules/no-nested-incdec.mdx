@@ -1,0 +1,55 @@
+---
+title: no-nested-incdec
+description: "`++` and `--` are statements of their own."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                    |
+| ------------ | -------------------------- |
+| **Severity** | Low                        |
+| **Auto-Fix** | None                       |
+| **Category** | Conventions                |
+| **Same as**  | `sonarjs/no-nested-incdec` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+const next = list[i++];
+```
+
+### ✅ Correct
+
+```ts
+const next = list[i];
+i++;
+```
+
+## Options
+
+No options. A `for` update such as `i++, j--` is allowed.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Compound assignments such as `x += 1` inside an expression are not checked.
+
+## When Not To Use It
+
+Turn it off if your team reads `list[i++]` as idiomatic.

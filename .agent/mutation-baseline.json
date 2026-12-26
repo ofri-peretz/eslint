@@ -1842,6 +1842,20 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/file-header": {
+          "score": 86.1,
+          "killed": 31,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/file-name-differ-from-class": {
+          "score": 86.3,
+          "killed": 38,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/function-name": {
           "score": 98,
           "killed": 50,
@@ -1856,10 +1870,66 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/max-union-size": {
+          "score": 92.3,
+          "killed": 36,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-nested-incdec": {
+          "score": 81.2,
+          "killed": 26,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/no-non-function-verb-prefix": {
           "score": 98.5,
           "killed": 70,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-sonar-comments": {
+          "score": 87.5,
+          "killed": 7,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-undefined-assignment": {
+          "score": 95.8,
+          "killed": 23,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/prefer-object-literal": {
+          "score": 84,
+          "killed": 58,
+          "survived": 11,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/public-static-readonly": {
+          "score": 84.6,
+          "killed": 22,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/shorthand-property-grouping": {
+          "score": 82.5,
+          "killed": 33,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/too-many-break-or-continue-in-loop": {
+          "score": 87.5,
+          "killed": 49,
+          "survived": 7,
           "noCoverage": 0,
           "timeout": 0
         },

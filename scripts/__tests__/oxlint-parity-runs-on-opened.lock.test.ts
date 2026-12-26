@@ -66,6 +66,7 @@ describe('oxlint-parity schedules the alias drift check on dependency bumps', ()
   it('the job that runs the drift check is the one the trigger feeds', () => {
     const steps = staticAudit.steps.map((s: { run?: string }) => s.run ?? '');
     expect(steps).toContain('npm run oxlint:aliases:check');
-    expect(staticAudit.if).toContain("needs.gate.outputs.run == 'true'");
+    expect(staticAudit.needs).toBeUndefined();
+    expect(staticAudit.if).toContain('github.event.pull_request.draft != true');
   });
 });

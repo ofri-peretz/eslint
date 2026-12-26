@@ -9,7 +9,9 @@
     ".markdownlint.json",
     ".oxlintrc.json",
     "scripts/build-package.ts",
-    "scripts/lib/**",
+    "scripts/lib/lazify-export-barrel.ts",
+    "scripts/lib/lazify-rule-barrel.ts",
+    "scripts/lib/overlay-js.ts",
     "tsconfig.base.json"
   ],
   "tasks": {
@@ -38,10 +40,24 @@
       "dependsOn": ["^transit"]
     },
     "docs#test": {
-      "dependsOn": ["@interlace/ui#build", "^transit"]
+      "dependsOn": ["@interlace/ui#build", "^transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/lib/**",
+        "$TURBO_ROOT$/scripts/release-notes.ts",
+        "$TURBO_ROOT$/scripts/sync-readme-rules.ts",
+        "$TURBO_ROOT$/scripts/validate-doc-tables.ts"
+      ]
     },
     "docs#test:coverage": {
-      "dependsOn": ["@interlace/ui#build", "^transit"]
+      "dependsOn": ["@interlace/ui#build", "^transit"],
+      "inputs": [
+        "$TURBO_DEFAULT$",
+        "$TURBO_ROOT$/scripts/lib/**",
+        "$TURBO_ROOT$/scripts/release-notes.ts",
+        "$TURBO_ROOT$/scripts/sync-readme-rules.ts",
+        "$TURBO_ROOT$/scripts/validate-doc-tables.ts"
+      ]
     },
     "eslint-plugin-conventions#test": {
       "dependsOn": ["^build"]

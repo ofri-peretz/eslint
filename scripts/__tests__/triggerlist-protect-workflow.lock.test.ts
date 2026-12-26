@@ -5,84 +5,86 @@
  */
 
 /**
- * @provenBy {"file":".github/workflows/triggerlist-protect.yml","find":"BASE_SHA: ${{ github.event.pull_request.base.sha }}","replace":"BASE_SHA: origin/main"}
- * @provenBy {"file":".github/workflows/triggerlist-protect.yml","find":"    types: [opened, synchronize, reopened]\n","replace":"    types: [opened, synchronize, reopened]\n    paths: ['lefthook.yml']\n"}
+ * @provenBy {"file":".github/workflows/quality.yml","find":"uses: ofri-peretz/ts-monorepo-ci/triggerlist-protect@","replace":"uses: ofri-peretz/ts-monorepo-ci/setup@"}
+ * @provenBy {"file":".github/workflows/quality.yml","find":"    name: triggerlist protect\n    needs: [oxlint]\n","replace":"    name: triggerlist protect\n    needs: [recall]\n"}
  *
  * Lock: every pull request runs `triggerlist protect` in CI, in observe mode.
  *
  * protect flags a PR that edits a gate file (the `gates` in .sdlc/checklist.yaml) together with
- * the code those gates judge. Until this workflow it ran only in the hookset pre-push preset
- * (`npm run hook:triggerlist`), which a clone without hooks never runs and which leaves no record
- * an enforce decision can be read from. Held:
+ * the code those gates judge. The pre-push hook runs it too (`npm run hook:triggerlist`), but a
+ * clone without hooks never does. It is a step of quality.yml's `oxlint` job, from the shared
+ * action in ofri-peretz/ts-monorepo-ci, which reads the PR's base SHA (so the gate list is the
+ * base branch's), warns per flagged PR and has no enforce mode. Held:
  *
  *   1. it runs on every PR push, with no `paths` filter (a gate and its code sit anywhere);
- *   2. it protects against the PR's base SHA, so the gate list is the base branch's;
- *   3. it is observe mode: no `--enforce`, and a flagged PR leaves a `::warning`.
- *
- * Sabotage proof: set BASE_SHA to `origin/main`, or add a `paths` filter, and this fails.
+ *   2. the action is pinned, and runs even after another check in the job failed;
+ *   3. the required name fails whenever the job that runs it did not pass.
  */
 
-import { existsSync, readFileSync } from 'node:fs';
+import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 import { parse } from 'yaml';
 
-const WORKFLOW = resolve(
-  __dirname,
-  '..',
-  '..',
-  '.github/workflows/triggerlist-protect.yml',
-);
-
+interface Step {
+  readonly uses?: string;
+  readonly if?: string;
+  readonly run?: string;
+  readonly with?: Readonly<Record<string, unknown>>;
+}
 interface Workflow {
-  readonly on: {
-    readonly pull_request?: {
-      readonly types?: readonly string[];
-      readonly paths?: unknown;
-    };
-  };
+  readonly on: { readonly pull_request?: Record<string, unknown> | null };
   readonly jobs: Record<
     string,
-    { readonly steps: readonly { readonly run?: string }[] }
+    {
+      readonly name?: string;
+      readonly needs?: readonly string[];
+      readonly if?: string;
+      readonly steps: readonly Step[];
+    }
   >;
 }
 
-const workflow = (): Workflow =>
-  parse(readFileSync(WORKFLOW, 'utf8')) as Workflow;
-const runs = (): string =>
-  Object.values(workflow().jobs)
-    .flatMap((job) => job.steps.map((step) => step.run ?? ''))
-    .join('\n');
+const workflow = parse(
+  readFileSync(
+    resolve(__dirname, '..', '..', '.github/workflows/quality.yml'),
+    'utf8',
+  ),
+) as Workflow;
 
 describe('triggerlist protect runs on every pull request', () => {
-  it('exists and runs on every PR push, with no paths filter', () => {
+  it('runs on every PR push, with no paths filter', () => {
+    expect(workflow.on).toHaveProperty('pull_request');
+    const pr = workflow.on.pull_request ?? {};
     expect(
-      existsSync(WORKFLOW),
-      `${WORKFLOW} is missing: protect would run only where hooks are installed`,
-    ).toBe(true);
-    const pr = workflow().on.pull_request;
-    expect(pr?.types).toEqual(
-      expect.arrayContaining(['opened', 'synchronize', 'reopened']),
-    );
-    expect(
-      pr?.paths,
+      pr,
       'fix: drop the paths filter; a gate and its code can sit anywhere',
-    ).toBeUndefined();
-  });
-
-  it('protects against the base SHA, read from the event', () => {
-    expect(runs()).toMatch(/triggerlist@\d+ protect "\$BASE_SHA"/u);
-    expect(JSON.stringify(workflow().jobs)).toContain(
-      'github.event.pull_request.base.sha',
+    ).not.toHaveProperty('paths');
+    expect(pr).not.toHaveProperty('paths-ignore');
+    expect(pr, 'the default types include every push').not.toHaveProperty(
+      'types',
     );
+    expect(workflow.jobs['oxlint']?.if).toBeUndefined();
   });
 
-  it('stays in observe mode and leaves a warning to count', () => {
-    expect(
-      runs(),
-      'fix: moving protect to --enforce takes a decision first',
-    ).not.toContain('--enforce');
-    expect(runs()).toContain('::warning title=triggerlist protect::');
+  it('is the pinned shared action, whatever failed before it', () => {
+    const steps = workflow.jobs['oxlint']?.steps ?? [];
+    const step = steps.find((s) => s.uses?.includes('/triggerlist-protect@'));
+    expect(step?.uses).toMatch(
+      /^ofri-peretz\/ts-monorepo-ci\/triggerlist-protect@[0-9a-f]{40}$/u,
+    );
+    expect(step?.if).toBe('${{ !cancelled() }}');
+    expect(steps[0]?.with?.['fetch-depth']).toBe(0);
+  });
+
+  it('keeps the required name, failing when the shared job did not pass', () => {
+    const gate = workflow.jobs['triggerlist-protect'];
+    expect(gate?.name).toBe('triggerlist protect');
+    expect(gate?.needs).toEqual(['oxlint']);
+    expect(gate?.if).toBe(
+      "${{ always() && needs.oxlint.result != 'success' }}",
+    );
+    expect(gate?.steps).toEqual([{ run: 'exit 1' }]);
   });
 });

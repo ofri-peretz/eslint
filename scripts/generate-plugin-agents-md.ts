@@ -5,9 +5,8 @@
  *   npm run agents-md           # rewrite every file
  *   npm run agents-md -- --check  # exit 1 if any file is stale (the lock test does the same)
  *
- * Reads each plugin from its built dist (`npx turbo run build
- * --filter='eslint-plugin-*'` first); scripts/__tests__/plugin-agents-md.lock.test.ts
- * reads the TypeScript source instead and must agree.
+ * Reads each plugin's TypeScript source, as scripts/__tests__/plugin-agents-md.lock.test.ts
+ * does. It used to read the built dist, where an old build made `--check` pass a stale file.
  */
 import { existsSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { createRequire } from 'node:module';
@@ -38,13 +37,7 @@ async function main(): Promise<void> {
     if (!dir.startsWith('eslint-plugin-')) continue;
     if ((AGENTS_MD_EXCLUDED as readonly string[]).includes(dir)) continue;
     const pkgPath = join(PACKAGES, dir, 'package.json');
-    const entry = join(PACKAGES, dir, 'dist/src/index.js');
-    if (!existsSync(entry)) {
-      console.error(
-        `${dir}: no dist/src/index.js. Build first: npx turbo run build --filter='eslint-plugin-*'`,
-      );
-      process.exit(2);
-    }
+    const entry = join(PACKAGES, dir, 'src/index.ts');
     const pkg = JSON.parse(readFileSync(pkgPath, 'utf8'));
     const target = join(PACKAGES, dir, 'AGENTS.md');
     const md = await renderAgentsMd(

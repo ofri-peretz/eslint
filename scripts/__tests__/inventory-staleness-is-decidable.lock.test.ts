@@ -70,11 +70,19 @@ describe('the real-code inventory can be judged current', () => {
 
     const current = hashOf('eslint.real-source.config.mjs');
 
-    const out = execFileSync('npx', ['tsx', 'scripts/rule-case-ledger.ts'], {
-      cwd: REPO_ROOT,
-      encoding: 'utf-8',
-      timeout: 240_000,
-    });
+    const out = execFileSync(
+      process.execPath,
+      [
+        '--import',
+        './node_modules/tsx/dist/loader.mjs',
+        'scripts/rule-case-ledger.ts',
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: 'utf-8',
+        timeout: 240_000,
+      },
+    );
 
     if (recorded === current) {
       // The branch the bug made unreachable.
