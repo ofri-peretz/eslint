@@ -409,6 +409,21 @@ const MAP: Record<string, string> = {
     'covered:reliability/no-confusing-array-splice',
   'unicorn/no-confusing-array-with':
     'covered:reliability/no-confusing-array-with',
+  'unicorn/no-accessor-recursion': 'covered:reliability/no-accessor-recursion',
+  'unicorn/no-array-concat-in-loop':
+    'covered:reliability/no-array-concat-in-loop',
+  'unicorn/no-array-method-this-argument':
+    'partial:reliability/no-ignored-array-this-argument',
+  'unicorn/no-array-callback-reference':
+    'partial:reliability/no-array-callback-extra-params',
+  'unicorn/no-array-sort': 'partial:reliability/no-shared-array-mutation',
+  'unicorn/no-array-reverse': 'partial:reliability/no-shared-array-mutation',
+  'unicorn/no-array-from-fill':
+    'style:a performance preference; the shared-reference case is reliability/no-shared-fill-reference',
+  'unicorn/no-array-front-mutation':
+    'style:shift and unshift are correct, and amortised cheap on the engines we target',
+  'unicorn/better-dom-traversing':
+    'style:suggests equivalents that differ on text nodes; not a defect',
   'unicorn/no-double-comparison':
     'covered:reliability/no-combinable-comparison',
   'unicorn/require-number-to-fixed-digits-argument':
