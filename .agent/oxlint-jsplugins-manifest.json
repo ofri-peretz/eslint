@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 701,
-  "oxlintCompatible": 701,
+  "totalRules": 721,
+  "oxlintCompatible": 721,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1639,7 +1639,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 42,
+      "ruleCount": 62,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1876,7 +1876,127 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-unnecessary-nested-ternary",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-parameters",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-polyfills",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-slice-end",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-splice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-string-trim",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-unreadable-iife",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unused-builtin-method-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unused-iterator-helper",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unused-properties",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-boolean-cast",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-coercion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-collection-argument",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-compound-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-delete-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-error-capture-stack-trace",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-fallback-in-spread",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-iterator-to-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-length-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-logical-operand",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-recursion",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4835,7 +4955,27 @@
       "maintainability/no-unnecessary-default-arguments",
       "maintainability/no-unnecessary-fetch-options",
       "maintainability/no-unnecessary-global-this",
+      "maintainability/no-unnecessary-nested-ternary",
+      "maintainability/no-unnecessary-parameters",
+      "maintainability/no-unnecessary-polyfills",
+      "maintainability/no-unnecessary-slice-end",
+      "maintainability/no-unnecessary-splice",
+      "maintainability/no-unnecessary-string-trim",
       "maintainability/no-unreadable-iife",
+      "maintainability/no-unused-builtin-method-return",
+      "maintainability/no-unused-iterator-helper",
+      "maintainability/no-unused-properties",
+      "maintainability/no-useless-boolean-cast",
+      "maintainability/no-useless-coercion",
+      "maintainability/no-useless-collection-argument",
+      "maintainability/no-useless-compound-assignment",
+      "maintainability/no-useless-delete-check",
+      "maintainability/no-useless-error-capture-stack-trace",
+      "maintainability/no-useless-fallback-in-spread",
+      "maintainability/no-useless-iterator-to-array",
+      "maintainability/no-useless-length-check",
+      "maintainability/no-useless-logical-operand",
+      "maintainability/no-useless-recursion",
       "maintainability/prefer-direct-boolean-return",
       "maintainability/prefer-merged-if",
       "max-nested-calls",
@@ -4872,7 +5012,27 @@
       "no-unnecessary-default-arguments",
       "no-unnecessary-fetch-options",
       "no-unnecessary-global-this",
+      "no-unnecessary-nested-ternary",
+      "no-unnecessary-parameters",
+      "no-unnecessary-polyfills",
+      "no-unnecessary-slice-end",
+      "no-unnecessary-splice",
+      "no-unnecessary-string-trim",
       "no-unreadable-iife",
+      "no-unused-builtin-method-return",
+      "no-unused-iterator-helper",
+      "no-unused-properties",
+      "no-useless-boolean-cast",
+      "no-useless-coercion",
+      "no-useless-collection-argument",
+      "no-useless-compound-assignment",
+      "no-useless-delete-check",
+      "no-useless-error-capture-stack-trace",
+      "no-useless-fallback-in-spread",
+      "no-useless-iterator-to-array",
+      "no-useless-length-check",
+      "no-useless-logical-operand",
+      "no-useless-recursion",
       "prefer-direct-boolean-return",
       "prefer-merged-if"
     ],

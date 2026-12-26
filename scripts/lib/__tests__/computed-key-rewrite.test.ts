@@ -65,3 +65,11 @@ describe('the rewrite still does its job', () => {
     expect(toComputed('const s = "a.b";')).toBe('const s = "a.b";');
   });
 });
+
+describe('toComputed leaves meta properties alone', () => {
+  it('does not turn new.target or import.meta into a different program', () => {
+    expect(toComputed('f(new.target, import.meta)')).toBe(
+      'f(new.target, import.meta)',
+    );
+  });
+});
