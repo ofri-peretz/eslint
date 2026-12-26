@@ -5,6 +5,16 @@ All notable changes to `oxlint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.16.0
+
+### Minor Changes
+
+- **✨ Feature** — six rules matching eslint-plugin-sonarjs (`no-float-equality`, `no-redundant-truthiness-check`, `no-hardcoded-ip-address`, `no-node-modules-path-import`, `no-stateful-global-regex`, and `no-redundant-type-alias`, which is not in the recommended preset).
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-reliability@5.16.0`
+
 ## 5.15.0
 
 ### Minor Changes
