@@ -9855,6 +9855,78 @@
       "peers": []
     },
     {
+      "id": "ILB-0377",
+      "added": "2026-12-24",
+      "title": "a third-party script with no integrity hash",
+      "rationale": "A script loaded from another origin with no `integrity` attribute runs whatever that host serves, so a compromised CDN compromises the page (CWE-353). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-353",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = document.createElement('script');\ns.src = 'https://cdn.example.com/widget.js';\ndocument.head.appendChild(s);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/require-subresource-integrity",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/require-subresource-integrity/require-subresource-integrity.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0378",
+      "added": "2026-12-24",
+      "title": "DOMPurify told to keep script tags",
+      "rationale": "`ADD_TAGS: ['script']` hands back the elements DOMPurify exists to remove, so sanitized markup can still run script (CWE-79). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-79",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import DOMPurify from 'dompurify';\nexport const clean = (html: string) => DOMPurify.sanitize(html, { ADD_TAGS: ['script'] });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/no-unsafe-dompurify-config",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-unsafe-dompurify-config/no-unsafe-dompurify-config.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0379",
+      "added": "2026-12-24",
+      "title": "an Angular sanitizer bypass on a dynamic value",
+      "rationale": "`bypassSecurityTrustHtml(value)` marks a non-constant string as safe, which switches off Angular's sanitizer for it (CWE-79). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-79",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { DomSanitizer } from '@angular/platform-browser';\nexport class C {\n  constructor(private s: DomSanitizer) {}\n  f(value: string) { return this.s.bypassSecurityTrustHtml(value); }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "browser-security/no-angular-bypass-sanitization",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-browser-security/src/rules/no-angular-bypass-sanitization/no-angular-bypass-sanitization.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
       "id": "ILB-0391",
       "added": "2026-12-24",
       "title": "A getter that returns its own property",
