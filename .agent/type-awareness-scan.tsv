@@ -694,3 +694,13 @@ modernization	prefer-array-iterable-methods	unaware
 modernization	prefer-array-last-methods	unaware	
 modernization	prefer-array-slice	unaware	
 modernization	prefer-array-some	unaware	
+conventions	file-header	unaware	
+conventions	file-name-differ-from-class	unaware	
+conventions	max-union-size	unaware	
+conventions	no-nested-incdec	unaware	
+conventions	no-sonar-comments	unaware	
+conventions	no-undefined-assignment	unaware	
+conventions	prefer-object-literal	unaware	
+conventions	public-static-readonly	unaware	
+conventions	shorthand-property-grouping	unaware	
+conventions	too-many-break-or-continue-in-loop	unaware	

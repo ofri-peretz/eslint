@@ -16,7 +16,7 @@ pre-commit:
   parallel: true
   commands:
     markdown:
-      glob: '**/*.md'
+      glob: '*.md'
       run: npx --no markdownlint-cli2 {staged_files}
     shim-drift:
       run: perl -e 'alarm 120; exec @ARGV' -- npm run --silent oxlint:shims:check
@@ -43,7 +43,7 @@ pre-commit:
       # Validates that every ESLint rule lives in the correct plugin and that
       # its detection method matches its severity. Runs only when rule source
       # files or the manifest change. See scripts/ilb-plugin-scope-audit.ts.
-      glob: '{packages/eslint-plugin-*/src/rules/**/*.ts,.agent/plugin-rule-manifest.json}'
+      glob: '{packages/eslint-plugin-*/src/rules/*.ts,.agent/plugin-rule-manifest.json}'
       run: npm run --silent ilb:scope-audit
     rule-audit:
       # Ratchet over the per-rule defect taxonomy (scripts/rule-audit.ts): a rule
@@ -58,7 +58,7 @@ pre-commit:
       # This is the FAST path and it is deliberately incomplete: editing a
       # shared util can change a rule this glob never sees. CI runs the full
       # gate, which is what actually holds the line.
-      glob: '{packages/eslint-plugin-*/src/rules/**/*.ts,packages/eslint-plugin-*/src/utils/**/*.ts}'
+      glob: '{packages/eslint-plugin-*/src/rules/*.ts,packages/eslint-plugin-*/src/utils/*.ts}'
       run: npm run --silent rule-audit:gate -- --changed
     case-descriptions:
       # The description ratchet has no DOWNWARD force. It freezes undescribed
@@ -76,7 +76,7 @@ pre-commit:
       # Same glob and the same `changedRules()` resolver as the audit above —
       # two diff-to-rules mappings that could disagree is a defect this repo
       # has already paid for once.
-      glob: '{packages/eslint-plugin-*/src/rules/**/*.ts,packages/eslint-plugin-*/src/utils/**/*.ts}'
+      glob: '{packages/eslint-plugin-*/src/rules/*.ts,packages/eslint-plugin-*/src/utils/*.ts}'
       run: npm run --silent check:rule-cases:touched
     key-vocabulary:
       # An inline list of PROPERTY names compared against a key, with no option
@@ -91,7 +91,7 @@ pre-commit:
       # The test is who defines the name. Somebody else (WHATWG, an RFC, Node,
       # React, an SDK) -> say so in a `@vocabulary` comment. Our consumer ->
       # give them an option that REPLACES the default.
-      glob: 'packages/eslint-plugin-*/src/**/*.ts'
+      glob: 'packages/eslint-plugin-*/src/*.ts'
       run: npm run --silent check:key-vocabulary
     spellings:
       # A rule may not acquire a blind spot it did not already have.
@@ -104,7 +104,7 @@ pre-commit:
       #
       # Ratcheted, not enforced retroactively: the existing 1,022 sites are
       # baselined. With 700 rules coming, refusing the next one is what scales.
-      glob: 'packages/eslint-plugin-*/src/**/*.ts'
+      glob: 'packages/eslint-plugin-*/src/*.ts'
       run: npm run --silent check:spellings
     format-drift:
       # `CLAUDE.md` listed `Prettier (format check)` among the required checks.
@@ -132,8 +132,22 @@ pre-commit:
       #
       # Same glob as rule-audit: only a change to rule source or the register
       # itself can change a verdict.
-      glob: '{packages/eslint-plugin-*/src/**/*.ts,benchmarks/cases/registry.json}'
+      glob: '{packages/eslint-plugin-*/src/*.ts,benchmarks/cases/registry.json}'
       run: npm run --silent check:case-registry
+    # A new rule also changes generated files. On 2026-12-25 three waves in a row committed them
+    # stale and found out at push or in CI, each a new wait for a test slot.
+    # In these globs `*` crosses folders; `**/` would skip files directly under the folder.
+    agents-md:
+      glob: '{packages/eslint-plugin-*/src/*.ts,packages/eslint-plugin-*/package.json,packages/eslint-plugin-*/AGENTS.md,scripts/lib/plugin-agents-md.ts}'
+      exclude: ['*.test.ts']
+      run: perl -e 'alarm 120; exec @ARGV' -- npm run --silent agents-md -- --check
+    rule-pages:
+      glob: '{packages/eslint-plugin-*/docs/rules/*.md,apps/docs/content/*/rules/*,.agent/type-awareness-scan.tsv,apps/docs/scripts/sync-rules-docs.ts}'
+      run: perl -e 'alarm 120; exec @ARGV' -- npm run --silent sync:rules --workspace docs -- --check
+    generated-data:
+      # Generators write these files unformatted; running prettier on one fails this test.
+      glob: 'apps/docs/src/data/*.json'
+      run: cd apps/docs && perl -e 'alarm 120; exec @ARGV' -- npx --no vitest run src/__tests__/generated-data-write-lock.test.ts
     # No whole-branch test run here: `build-and-test` below runs the same `--filter=...[origin/main]`
     # suites once per push, and CI runs them again. On every commit it cost 118s median, 331s p90
     # (141 runs, 2026-12-17 to 12-23), docs suite included. `lefthook-turbo-cache-race` locks both halves.
@@ -192,6 +206,11 @@ pre-push:
     # it manufactures the stall it exists to prevent. `perl -e 'alarm N; exec'`
     # replaces itself with the command: one process, no child to leak, and a
     # timeout surfaces as exit 142 (a FAILED gate, never a green one).
+    #
+    # For `build-and-test` the limit is 1800, not 420. The alarm stops only `bash`:
+    # turbo keeps running and holds the pipe, so lefthook waits for it anyway and
+    # then reports a failure. On 2026-12-24/25, 3 of 16 pushes ended that way after
+    # 469 to 1241 s; in two of them every turbo task had passed.
     build-and-test:
       # Nothing outside these paths can change what `turbo run build test`
       # produces, so a config-only or docs-only push does not pay for a build.
@@ -224,7 +243,7 @@ pre-push:
       # (2026-12-20). No step after the build reads the docs build. CI still
       # builds and tests docs on every PR. `git diff --quiet` exits 1 on a
       # change and 128 when it cannot tell; both keep docs in.
-      run: perl -e 'alarm 420; exec @ARGV' -- bash -c 'set -f; FILTER=; git rev-parse --verify --quiet origin/main >/dev/null && FILTER=--filter=...[origin/main]; NODOCS=; git diff --quiet origin/main...HEAD -- apps/docs 2>/dev/null && NODOCS=--filter=!docs; npx --no turbo run build $NODOCS --output-logs=errors-only && npx --no turbo run test $FILTER $NODOCS --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
+      run: perl -e 'alarm 1800; exec @ARGV' -- bash -c 'set -f; FILTER=; git rev-parse --verify --quiet origin/main >/dev/null && FILTER=--filter=...[origin/main]; NODOCS=; git diff --quiet origin/main...HEAD -- apps/docs 2>/dev/null && NODOCS=--filter=!docs; npx --no turbo run build $NODOCS --output-logs=errors-only && npx --no turbo run test $FILTER $NODOCS --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
     # Only the markdown this push actually changes. `lint:md` walks 832 files
     # every time; a push that touches one .md paid for all of them.
     #
@@ -236,11 +255,11 @@ pre-push:
     # without changing the behaviour. There is no shell quoting to get wrong
     # when there is no shell. Verified against `docs/a file with spaces.md`.
     markdown-full:
-      glob: '**/*.md'
+      glob: '*.md'
       run: npx --no markdownlint-cli2 {push_files}
     portability:
       # Scores oxlint portability of the RULES; nothing else can move it.
-      glob: 'packages/eslint-plugin-*/src/**/*.ts'
+      glob: 'packages/eslint-plugin-*/src/*.ts'
       run: perl -e 'alarm 180; exec @ARGV' -- npm run --silent audit:portability:ci
     lockfile:
       # Version alignment can only drift when a manifest or the lockfile

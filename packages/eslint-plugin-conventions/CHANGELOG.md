@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-conventions` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 7.8.0
+
+### Minor Changes
+
+- **✨ Feature** — add `file-header`, `file-name-differ-from-class`, `max-union-size`, `no-nested-incdec`, `no-sonar-comments`, `no-undefined-assignment`, `prefer-object-literal`, `public-static-readonly`, `shorthand-property-grouping`, `too-many-break-or-continue-in-loop`
+
 ## 7.7.1
 
 ### Patch Changes

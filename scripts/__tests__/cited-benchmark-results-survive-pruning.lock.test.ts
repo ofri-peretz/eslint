@@ -65,10 +65,20 @@ const checkoutCiting = (cited: string): string => {
 };
 
 const prune = (root: string): void => {
-  execFileSync('npx', ['tsx', PRUNER, '--keep=3', `--root=${root}`], {
-    cwd: REPO_ROOT,
-    stdio: 'ignore',
-  });
+  execFileSync(
+    process.execPath,
+    [
+      '--import',
+      './node_modules/tsx/dist/loader.mjs',
+      PRUNER,
+      '--keep=3',
+      `--root=${root}`,
+    ],
+    {
+      cwd: REPO_ROOT,
+      stdio: 'ignore',
+    },
+  );
 };
 
 const survivors = (root: string): string[] =>

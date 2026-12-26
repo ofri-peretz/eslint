@@ -1,0 +1,54 @@
+---
+title: no-sonar-comments
+description: "No `NOSONAR` comments."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                     |
+| ------------ | --------------------------- |
+| **Severity** | Low                         |
+| **Auto-Fix** | None                        |
+| **Category** | Conventions                 |
+| **Same as**  | `sonarjs/no-sonar-comments` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+const key = read(); // NOSONAR
+```
+
+### ✅ Correct
+
+```ts
+const key = read();
+```
+
+## Options
+
+No options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Only comments are read, not strings.
+
+## When Not To Use It
+
+Turn it off if Sonar is your only analyzer and `NOSONAR` is your agreed suppression.
