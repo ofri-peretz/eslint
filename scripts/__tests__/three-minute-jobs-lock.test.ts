@@ -13,6 +13,8 @@
  * @provenBy {"file":"apps/docs/src/app/og/docs/[...slug]/route.tsx","find":"  if (!prerenderDocsPages()) return [];\n","replace":""}
  * @provenBy {"file":"apps/docs/e2e/a11y.spec.ts","find":".toBe(200)","replace":".toBeDefined()"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"          DOCS_BUILD_CPUS: '4'\n","replace":""}
+ * @provenBy {"file":"scripts/ci-build.mts","find":"    process.env.DOCS_PRERENDER = 'on-demand';\n","replace":""}
+ * @provenBy {"file":"apps/docs/turbo.json","find":", \"DOCS_PRERENDER\"","replace":""}
  * @provenBy {"file":"scripts/lint-publish-warnings.ts","find":"Math.min(limit, items.length)","replace":"1"}
  * @provenBy {"file":".github/workflows/evals.yml","find":"      - uses: ./.github/actions/setup\n        with:\n          turbo-cache: 'false'\n","replace":"      - run: npm ci\n"}
  */
@@ -55,7 +57,7 @@ describe('the axe scan builds only what it opens', () => {
     expect(build?.env?.DOCS_PRERENDER).toBe('on-demand');
   });
 
-  it('is the only workflow that does: every other build prerenders all', () => {
+  it('is the only workflow that sets it', () => {
     const others = readdirSync(join(ROOT, '.github/workflows')).filter(
       (f) => f.endsWith('.yml') && f !== 'a11y.yml',
     );
@@ -101,6 +103,27 @@ describe('the build shard prerenders on every core', () => {
     expect(read('apps/docs/next.config.mjs')).toContain(
       'cpus: Number(process.env.DOCS_BUILD_CPUS)',
     );
+  });
+});
+
+describe('a pull request does not render every docs page', () => {
+  it('skips them only when some packages are rebuilt, never all', () => {
+    const script = read('scripts/ci-build.mts');
+    expect(script.split('DOCS_PRERENDER')).toHaveLength(2);
+    const [everything, some] = script
+      .split("if (decision.mode === 'all') {")[1]
+      .split('} else {');
+    expect(everything).not.toContain('DOCS_PRERENDER');
+    expect(some.split('\n  }\n')[0]).toContain(
+      "process.env.DOCS_PRERENDER = 'on-demand';",
+    );
+  });
+
+  it('never replays that build where every page is needed', () => {
+    const root = JSON.parse(read('turbo.json')).tasks.build.env;
+    const docs = JSON.parse(read('apps/docs/turbo.json')).tasks.build.env;
+    // The package's list replaces the root's, so it repeats it.
+    expect(docs).toEqual([...root, 'DOCS_PRERENDER']);
   });
 });
 

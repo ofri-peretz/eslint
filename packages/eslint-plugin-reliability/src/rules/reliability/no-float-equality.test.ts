@@ -606,6 +606,21 @@ ruleTester.run('no-float-equality', noFloatEquality, {
       errors: one,
     },
     {
+      name: 'a range pair with one operand spelled as a string subscript',
+      code: 'if (a["b"]<=0.3&&a . b>=0.3) {}',
+      errors: [{ messageId: 'floatEquality' }],
+    },
+    {
+      name: 'a range pair with one operand spelled as a template subscript',
+      code: 'if (a[`b`]<=0.3&&a.b>=0.3) {}',
+      errors: [{ messageId: 'floatEquality' }],
+    },
+    {
+      name: 'a range pair with a subscript under a dynamic index',
+      code: 'if (a["b"][i]<=0.3&&a.b[i]>=0.3) {}',
+      errors: [{ messageId: 'floatEquality' }],
+    },
+    {
       name: 'a computed matcher and a computed chain link are read like dotted ones',
       code: "expect(0.1 + 0.2)['not']['toBe'](0.3);",
       errors: one,

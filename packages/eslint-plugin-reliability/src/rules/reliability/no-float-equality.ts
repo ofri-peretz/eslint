@@ -309,6 +309,24 @@ export const noFloatEquality = createRule<RuleOptions, MessageIds>({
       );
     };
 
+    /** The same operand, however its members are spelled: `a.b` is `a["b"]`. */
+    const sameOperand = (a: Node, b: Node): boolean => {
+      if (
+        a.type !== AST_NODE_TYPES.MemberExpression ||
+        b.type !== AST_NODE_TYPES.MemberExpression
+      )
+        return sameTokens(a, b);
+      const x = propertyName(a);
+      const y = propertyName(b);
+      if (x !== null || y !== null)
+        return x === y && sameOperand(a.object, b.object);
+      return (
+        a.computed === b.computed &&
+        sameOperand(a.object, b.object) &&
+        sameOperand(a.property, b.property)
+      );
+    };
+
     /** `x <= v && x >= v` (equality) and `x < v || x > v` (inequality). */
     const isRangeEquality = (node: TSESTree.LogicalExpression) => {
       const operators =
@@ -337,8 +355,8 @@ export const noFloatEquality = createRule<RuleOptions, MessageIds>({
         readings(right).some(
           ([rs, rb, rAbove]) =>
             lAbove !== rAbove &&
-            sameTokens(ls, rs) &&
-            sameTokens(lb, rb) &&
+            sameOperand(ls, rs) &&
+            sameOperand(lb, rb) &&
             (sensitive(ls) || sensitive(lb)),
         ),
       );

@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 696,
-  "oxlintCompatible": 696,
+  "totalRules": 701,
+  "oxlintCompatible": 701,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -3583,7 +3583,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 72,
+      "ruleCount": 77,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3616,6 +3616,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-accessor-recursion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-accidental-bitwise-operator",
           "portability": "compatible",
           "blockers": [],
@@ -3629,6 +3635,18 @@
         },
         {
           "name": "reliability/no-always-zero-arithmetic",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-array-callback-extra-params",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-array-concat-in-loop",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3766,6 +3784,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-ignored-array-this-argument",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-impossible-char-comparison",
           "portability": "compatible",
           "blockers": [],
@@ -3887,6 +3911,12 @@
         },
         {
           "name": "reliability/no-repeated-compound-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-shared-array-mutation",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -5214,9 +5244,12 @@
       "error-handling/no-silent-errors",
       "error-handling/no-unhandled-promise",
       "error-message",
+      "no-accessor-recursion",
       "no-accidental-bitwise-operator",
       "no-all-identical-branches",
       "no-always-zero-arithmetic",
+      "no-array-callback-extra-params",
+      "no-array-concat-in-loop",
       "no-array-push-result",
       "no-async-finally-callback",
       "no-await-in-loop",
@@ -5239,6 +5272,7 @@
       "no-future-reserved-word",
       "no-hardcoded-ip-address",
       "no-identical-operands",
+      "no-ignored-array-this-argument",
       "no-impossible-char-comparison",
       "no-impossible-length-comparison",
       "no-inline-listener-removal",
@@ -5261,6 +5295,7 @@
       "no-redundant-truthiness-check",
       "no-redundant-type-alias",
       "no-repeated-compound-target",
+      "no-shared-array-mutation",
       "no-shared-fill-reference",
       "no-silent-errors",
       "no-single-promise-combinator",
@@ -5280,9 +5315,12 @@
       "prefer-catch",
       "promise-executor-param-names",
       "reliability/consistent-new-call",
+      "reliability/no-accessor-recursion",
       "reliability/no-accidental-bitwise-operator",
       "reliability/no-all-identical-branches",
       "reliability/no-always-zero-arithmetic",
+      "reliability/no-array-callback-extra-params",
+      "reliability/no-array-concat-in-loop",
       "reliability/no-array-push-result",
       "reliability/no-async-finally-callback",
       "reliability/no-await-in-loop",
@@ -5305,6 +5343,7 @@
       "reliability/no-future-reserved-word",
       "reliability/no-hardcoded-ip-address",
       "reliability/no-identical-operands",
+      "reliability/no-ignored-array-this-argument",
       "reliability/no-impossible-char-comparison",
       "reliability/no-impossible-length-comparison",
       "reliability/no-inline-listener-removal",
@@ -5326,6 +5365,7 @@
       "reliability/no-redundant-truthiness-check",
       "reliability/no-redundant-type-alias",
       "reliability/no-repeated-compound-target",
+      "reliability/no-shared-array-mutation",
       "reliability/no-shared-fill-reference",
       "reliability/no-single-promise-combinator",
       "reliability/no-stateful-global-regex",

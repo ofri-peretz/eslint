@@ -132,6 +132,18 @@ ruleTester.run('no-stateful-global-regex', noStatefulGlobalRegex, {
       code: 'const re = /a/g; log(re.source, re.flags); const { test } = re;',
     },
     {
+      name: 'one input spelled dotted and as a subscript',
+      code: "const re = /a/g; re.test(o.key); re.test(o['key']);",
+    },
+    {
+      name: 'lastIndex reset through a string subscript',
+      code: "const re = /a/g; re['lastIndex'] = 0; re.test(a); re.test(b);",
+    },
+    {
+      name: 'one string input in two quotings',
+      code: "const re = /a/g; re.test('x'); re.test(`x`);",
+    },
+    {
       name: 'a computed member of the regex',
       code: 'const re = /a/g; re[a](x); re[b](y);',
     },
@@ -260,6 +272,21 @@ ruleTester.run('no-stateful-global-regex', noStatefulGlobalRegex, {
     {
       name: 'new RegExp held in a variable',
       code: "const re = new RegExp('foo', 'g'); re.test('foo'); re.test('bar');",
+      errors: inputs,
+    },
+    {
+      name: 'methods spelled as string subscripts',
+      code: 'const re = /foo/g; re["test"](\'foo\'); re["test"](\'bar\');',
+      errors: inputs,
+    },
+    {
+      name: 'methods spelled as template subscripts',
+      code: 'const re = /foo/g; re[`exec`](a); re[`exec`](b);',
+      errors: inputs,
+    },
+    {
+      name: 'two inputs read under dynamic indexes',
+      code: 'const re = /a/g; re.test(rows[i]); re.test(rows[j]);',
       errors: inputs,
     },
     {

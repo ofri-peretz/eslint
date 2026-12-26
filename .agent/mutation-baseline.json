@@ -2560,6 +2560,27 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "reliability/no-accessor-recursion": {
+          "score": 91.5,
+          "killed": 151,
+          "survived": 14,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-array-callback-extra-params": {
+          "score": 93.8,
+          "killed": 137,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-array-concat-in-loop": {
+          "score": 94.4,
+          "killed": 118,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "reliability/no-duplicate-type-constituent": {
           "score": 93.3,
           "killed": 14,
@@ -2567,19 +2588,33 @@
           "noCoverage": 0,
           "timeout": 0
         },
-        "reliability/no-float-equality": {
-          "score": 86.1,
-          "killed": 499,
-          "survived": 82,
-          "noCoverage": 0,
-          "timeout": 10
-        },
         "reliability/no-future-reserved-word": {
           "score": 94.7,
           "killed": 18,
           "survived": 1,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "reliability/no-ignored-array-this-argument": {
+          "score": 95.6,
+          "killed": 44,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-shared-array-mutation": {
+          "score": 83.9,
+          "killed": 116,
+          "survived": 22,
+          "noCoverage": 1,
+          "timeout": 4
+        },
+        "reliability/no-float-equality": {
+          "score": 86.1,
+          "killed": 499,
+          "survived": 82,
+          "noCoverage": 0,
+          "timeout": 10
         },
         "reliability/no-hardcoded-ip-address": {
           "score": 81.9,

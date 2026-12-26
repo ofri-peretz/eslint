@@ -92,6 +92,8 @@
     "reliability/no-duplicate-type-constituent": 2,
     "maintainability/no-unnecessary-array-splice-count": 1,
     "maintainability/no-unnecessary-default-arguments": 1,
+    "reliability/no-array-concat-in-loop": 1,
+    "reliability/no-shared-array-mutation": 1,
     "reliability/no-node-modules-path-import": 2,
     "reliability/no-redundant-truthiness-check": 2
   },
@@ -198,6 +200,8 @@
     "reliability/no-duplicate-type-constituent": "Shopify/cli generated GraphQL types fetch_store_by_domain.ts:28 and list_app_dev_stores.ts:28: `{organizationPermissions: string[]} | {organizationPermissions: string[]} | null`. A verbatim repeated union member, correct finding, in codegen output a user cannot hand-edit. New rule (wave 1), so the published baseline was 0.",
     "maintainability/no-unnecessary-array-splice-count": "TRUE-POSITIVE. 1. okta-auth-js lib/util/misc.ts: parts.splice(1, parts.length) — the count runs past the end, so it is redundant. Budget set by hand because the rule is unpublished and --update cannot measure it; the next --update after release replaces it.",
     "maintainability/no-unnecessary-default-arguments": "TRUE-POSITIVE. 1. Shopify cli graphql.config.ts: projectFactory('functions', '...', 'app') passes the parameter default 'app' as the last argument. Budget set by hand because the rule is unpublished and --update cannot measure it; the next --update after release replaces it.",
+    "reliability/no-array-concat-in-loop": "Shopify cli packages/app/src/cli/services/function/replay.ts: `functionRunData = functionRunData.concat(chunk)` inside a chunk loop copies the accumulator on every pass. True positive; the fix is `push(...chunk)` in the target's code.",
+    "reliability/no-shared-array-mutation": "Shopify cli app_config_webhook.ts: `sortWebhooksByUri(subscriptions)` returns `subscriptions.sort(...)`, so the caller's array is reordered while the result is used as a new value. True positive; toSorted (or a copy) is the fix, in the target's code.",
     "reliability/no-node-modules-path-import": "2, new rule, both true positives: okta-auth-js scripts/verify-package.js:7 and okta-signin-widget scripts/buildtools/commands/verify-package.js:36 `require('../node_modules/@okta/.../package.json')`. A relative path into node_modules breaks under hoisting and pnpm/Yarn PnP layouts, which is the rule's contract. Build scripts, so budgeted rather than must-fix.",
     "reliability/no-redundant-truthiness-check": "2, new rule, both true positives. Shopify/cli file-watcher.ts:281 tests `!isConfigAppPath` in the `else` of `if (isConfigAppPath)`, so it is always true there. theme hot-reload/server.ts:62 writes `Object.entries(sections || {})` inside `if (sections && ...)`, so the `|| {}` can never run. Both found by structure (a dominating guard on the same unreassigned binding), not by name."
   },

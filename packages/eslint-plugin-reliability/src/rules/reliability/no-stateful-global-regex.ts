@@ -145,6 +145,18 @@ export const noStatefulGlobalRegex = createRule<RuleOptions, MessageIds>({
       return false;
     };
 
+    /** Source text with member names normalized, so `a.b` and `a["b"]` are one input. */
+    const inputKey = (node: Node): string => {
+      if (node.type === AST_NODE_TYPES.MemberExpression) {
+        const name = propertyName(node);
+        if (name !== null) return `${inputKey(node.object)}.${name}`;
+      }
+      const text = staticString(node);
+      return text === null
+        ? context.sourceCode.getText(node)
+        : JSON.stringify(text);
+    };
+
     const checkVariable = (declarator: TSESTree.VariableDeclarator) => {
       const { id, init } = declarator;
       const flags = flagsOf(init);
@@ -169,12 +181,10 @@ export const noStatefulGlobalRegex = createRule<RuleOptions, MessageIds>({
         const member = ref.identifier.parent;
         if (
           member.type !== AST_NODE_TYPES.MemberExpression ||
-          member.object !== ref.identifier ||
-          member.computed ||
-          member.property.type !== AST_NODE_TYPES.Identifier
+          member.object !== ref.identifier
         )
           continue;
-        const { name } = member.property;
+        const name = propertyName(member);
         const parent = member.parent;
         if (name === 'lastIndex') {
           // The file resets or positions it itself: the state is managed.
@@ -194,7 +204,7 @@ export const noStatefulGlobalRegex = createRule<RuleOptions, MessageIds>({
           const [input] = parent.arguments;
           // `re.test('')` is the idiom for resetting a global regex.
           if (staticString(input) === '') return;
-          inputs.add(context.sourceCode.getText(input));
+          inputs.add(inputKey(input));
         }
       }
       if (inputs.size > 1)

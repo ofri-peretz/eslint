@@ -8,9 +8,9 @@
     "react": 2
   },
   "rules": {
-    "total": 692,
+    "total": 697,
     "security": 322,
-    "quality": 262,
+    "quality": 267,
     "react": 108
   },
   "generatedAt": "2026-12-26"
