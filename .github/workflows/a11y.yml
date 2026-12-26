@@ -83,8 +83,8 @@ jobs:
       #
       # The scan opens four routes, so the ~2400 per-page docs routes are not
       # prerendered here: `next start` renders them on first request, to the
-      # same HTML (apps/docs/src/lib/prerender.ts). The full prerender of the
-      # same commit is still checked by quality-full.yml's Build shard.
+      # same HTML (apps/docs/src/lib/prerender.ts). The full prerender runs in
+      # quality-full.yml's Build shard once the change is on main.
       - name: Build docs (production, per-page routes on demand)
         run: |
           npm run build --workspace=@interlace/ui

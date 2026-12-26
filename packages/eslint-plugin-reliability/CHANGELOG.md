@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.15.0
+
+### Minor Changes
+
+- **✨ Feature** — wave 3, five rules covering the defect cases of eleven eslint-plugin-unicorn array and class rules: `no-accessor-recursion`, `no-array-concat-in-loop`, `no-ignored-array-this-argument`, `no-array-callback-extra-params` and `no-shared-array-mutation`.
+
 ## 5.14.0
 
 ### Minor Changes

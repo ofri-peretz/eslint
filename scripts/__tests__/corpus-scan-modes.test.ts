@@ -11,7 +11,11 @@
  * consumer gets. `--local` installs the working tree and its numbers describe
  * what is about to ship. Confusing the two is how an unreleased fix takes
  * credit for a number nobody can see, so three properties are pinned here.
+ *
+ * @provenBy {"file":"scripts/corpus-scan.ts","find":"[...PLUGINS, '@interlace/eslint-devkit']","replace":"[...PLUGINS]"}
+ * @provenBy {"file":".github/workflows/weekly-corpus-scan.yml","find":"npx turbo run build $filters","replace":"npx turbo run build"}
  */
+import { execFileSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
@@ -168,5 +172,36 @@ describe('corpus-scan modes', () => {
     expect(SOURCE).toMatch(
       /failed to install; its dependency-dependent findings/,
     );
+  });
+});
+
+describe('what CI builds before a --local scan', () => {
+  const root = path.join(import.meta.dirname, '../..');
+
+  it('prints a filter for every scanned plugin and the devkit', () => {
+    const printed = execFileSync(
+      process.execPath,
+      ['--import', 'tsx', 'scripts/corpus-scan.ts', '--build-filters'],
+      { cwd: root, encoding: 'utf-8' },
+    );
+    const plugins = /const PLUGINS = \[([^\]]+)\]/.exec(SOURCE)?.[1] ?? '';
+    const expected = [...plugins.matchAll(/'([^']+)'/g)].map(
+      ([, name]) => name,
+    );
+    expect(expected.length).toBeGreaterThan(0);
+    expect(printed.trim().split(' ')).toEqual(
+      [...expected, '@interlace/eslint-devkit'].map((n) => `--filter=${n}`),
+    );
+  });
+
+  it('builds exactly that list, and only where the build is read', () => {
+    const workflow = readFileSync(
+      path.join(root, '.github/workflows/weekly-corpus-scan.yml'),
+      'utf-8',
+    );
+    expect(workflow).toMatch(
+      /if: github\.event_name == 'pull_request'\n\s+run: \|\n\s+filters=\$\(npx tsx scripts\/corpus-scan\.ts --build-filters\)/,
+    );
+    expect(workflow).toContain('npx turbo run build $filters');
   });
 });

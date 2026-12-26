@@ -1,9 +1,74 @@
 {
-  "releaseCount": 1916,
+  "releaseCount": 1920,
   "packageCount": 68,
-  "entryCount": 3893,
+  "entryCount": 3898,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.15.0",
+      "date": "2026-12-26T13:15:20Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "wave 3, five rules covering the defect cases of eleven eslint-plugin-unicorn array and class rules: `no-accessor-recursion`, `no-array-concat-in-loop`, `no-ignored-array-this-argument`, `no-array-callback-extra-params` and `no-shared-array-mutation`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.15.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.15.0",
+      "date": "2026-12-26T13:13:39Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "wave 3, five rules covering the defect cases of eleven eslint-plugin-unicorn array and class rules: `no-accessor-recursion`, `no-array-concat-in-loop`, `no-ignored-array-this-argument`, `no-array-callback-extra-params` and `no-shared-array-mutation`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-browser-security",
+      "short": "oxlint-plugin-browser-security",
+      "version": "3.3.0",
+      "date": "2026-12-26T09:44:37Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-browser-security@3.3.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-browser-security",
+      "short": "eslint-plugin-browser-security",
+      "version": "3.3.0",
+      "date": "2026-12-26T09:41:11Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `require-subresource-integrity`, `no-unsafe-dompurify-config` and `no-angular-bypass-sanitization`. `no-disabled-certificate-validation` now also reports a `checkServerIdentity` override assigned after the connection options are built.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-conventions",
       "short": "oxlint-plugin-conventions",
