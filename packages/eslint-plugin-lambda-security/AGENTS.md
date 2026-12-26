@@ -31,17 +31,17 @@ Use it alongside `eslint-plugin-security`, not instead of it: keep that plugin i
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 14    | 7      | 7        |
-| `strict`      | 14    | 14     | 0        |
+| `recommended` | 17    | 9      | 8        |
+| `strict`      | 17    | 17     | 0        |
 
 ### `recommended`
 
-14 rules:
+17 rules:
 
 README.md describes each rule.
 
-- error: `no-hardcoded-credentials-sdk`, `no-permissive-cors-response`, `no-permissive-cors-middy`, `no-secrets-in-env`, `no-user-controlled-requests`, `no-overly-permissive-iam-policy`, `no-exposed-debug-endpoints`
-- warn: `no-unvalidated-event-body`, `no-missing-authorization-check`, `no-exposed-error-details`, `no-env-logging`, `no-error-swallowing`, `require-timeout-handling`, `no-unbounded-batch-processing`
+- error: `no-hardcoded-credentials-sdk`, `no-permissive-cors-response`, `no-permissive-cors-middy`, `no-secrets-in-env`, `no-user-controlled-requests`, `no-overly-permissive-iam-policy`, `no-exposed-debug-endpoints`, `no-public-api-gateway-method`, `no-public-database-instance`
+- warn: `no-unvalidated-event-body`, `no-missing-authorization-check`, `no-exposed-error-details`, `no-env-logging`, `no-error-swallowing`, `require-timeout-handling`, `no-unbounded-batch-processing`, `require-encrypted-storage`
 
 ### `strict`
 

@@ -5,7 +5,7 @@
       "rules": 54,
       "description": "ESLint browser security and XSS rules — detects DOM XSS, postMessage abuse, tokens in localStorage, insecure cookies, clickjacking, mixed content, and CSP gaps",
       "category": "security",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "published": true
     },
     {
@@ -170,7 +170,7 @@
     },
     {
       "name": "eslint-plugin-lambda-security",
-      "rules": 14,
+      "rules": 17,
       "description": "ESLint Lambda security rules for AWS Lambda — detects overly permissive IAM policies and CORS, unvalidated event bodies, secrets in env vars, and leaked error details",
       "category": "framework",
       "version": "3.0.10",
@@ -197,7 +197,7 @@
       "rules": 66,
       "description": "ESLint reliability rules for runtime safety — enforces error handling, network timeouts, null checks, and safe type narrowing",
       "category": "quality",
-      "version": "5.14.0",
+      "version": "5.15.0",
       "published": true
     },
     {
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 686,
+  "totalRules": 689,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-26"

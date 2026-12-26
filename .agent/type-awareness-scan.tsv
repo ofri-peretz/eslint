@@ -697,3 +697,6 @@ conventions	prefer-object-literal	unaware
 conventions	public-static-readonly	unaware	
 conventions	shorthand-property-grouping	unaware	
 conventions	too-many-break-or-continue-in-loop	unaware	
+lambda-security	require-encrypted-storage	unaware	
+lambda-security	no-public-api-gateway-method	unaware	
+lambda-security	no-public-database-instance	unaware	

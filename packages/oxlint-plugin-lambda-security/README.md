@@ -26,7 +26,7 @@
 
 ## Covered natively by oxlint
 
-None of these 14 rules has an oxlint built-in equivalent. Every rule here is new to oxlint.
+None of these 17 rules has an oxlint built-in equivalent. Every rule here is new to oxlint.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -61,6 +61,8 @@ export default defineConfig({
       'lambda-security/no-overly-permissive-iam-policy': 'error',
       'lambda-security/no-permissive-cors-middy': 'error',
       'lambda-security/no-permissive-cors-response': 'error',
+      'lambda-security/no-public-api-gateway-method': 'error',
+      'lambda-security/no-public-database-instance': 'error',
       'lambda-security/no-secrets-in-env': 'error',
       'lambda-security/no-user-controlled-requests': 'error',
     },
@@ -79,6 +81,8 @@ export default defineConfig({
     "lambda-security/no-overly-permissive-iam-policy": "error",
     "lambda-security/no-permissive-cors-middy": "error",
     "lambda-security/no-permissive-cors-response": "error",
+    "lambda-security/no-public-api-gateway-method": "error",
+    "lambda-security/no-public-database-instance": "error",
     "lambda-security/no-secrets-in-env": "error",
     "lambda-security/no-user-controlled-requests": "error"
   }
@@ -125,10 +129,13 @@ Install [`eslint-plugin-lambda-security`](https://www.npmjs.com/package/eslint-p
 | [no-overly-permissive-iam-policy](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-overly-permissive-iam-policy?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security) | CWE-732 |          |      | Security rule for lambda-security. This rule is part of eslint-plugin-lambda-security and provides LLM-opti… | 🟢  | 💼  |     |     |     |     |
 | [no-permissive-cors-middy](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-permissive-cors-middy?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)               | CWE-942 |          |      | Detects permissive CORS configurations in Middy middleware                                                   | 🟢  | 💼  |     |     |     |     |
 | [no-permissive-cors-response](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-permissive-cors-response?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)         | CWE-942 |          |      | Detects permissive CORS headers in Lambda API Gateway responses                                              | 🟢  | 💼  |     |     |     |     |
+| [no-public-api-gateway-method](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-public-api-gateway-method?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)       | CWE-306 |          |      | Disallow API Gateway methods declared with AuthorizationType.NONE                                            | 🟢  | 💼  |     |     |     |     |
+| [no-public-database-instance](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-public-database-instance?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)         | CWE-284 |          |      | Disallow RDS and DMS instances that are publicly accessible or placed in a public subnet                     | 🟢  | 💼  |     |     |     |     |
 | [no-secrets-in-env](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-secrets-in-env?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)                             | CWE-798 |          |      | Detects secrets defined directly in environment variable configurations                                      | 🟢  | 💼  |     |     |     |     |
 | [no-unbounded-batch-processing](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-unbounded-batch-processing?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)     | CWE-770 |          |      | Detect processing batch records without size validation                                                      | 🟢  |     | ⚠️  |     |     |     |
 | [no-unvalidated-event-body](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-unvalidated-event-body?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)             | CWE-20  | A03:2021 |      | Detect Lambda handlers using event body without validation                                                   | 🟢  |     | ⚠️  |     |     |     |
 | [no-user-controlled-requests](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/no-user-controlled-requests?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)         | CWE-918 | A10:2021 |      | Detect HTTP requests with user-controlled URLs (SSRF)                                                        | 🟢  | 💼  |     |     |     |     |
+| [require-encrypted-storage](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/require-encrypted-storage?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)             | CWE-311 |          |      | Require encryption at rest on CDK volumes, file systems and search domains                                   | 🟢  |     | ⚠️  |     |     |     |
 | [require-timeout-handling](https://eslint.interlace.tools/docs/security/plugin-lambda-security/rules/require-timeout-handling?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-lambda-security)               | CWE-400 |          |      | Require timeout handling in Lambda handlers with external calls                                              | 🟢  |     | ⚠️  |     |     |     |
 
 <!-- AUTO-GENERATED:ECOSYSTEM_TABLE:START - Do not edit manually -->

@@ -3,18 +3,29 @@
   "name": "Missing Authentication for Critical Function",
   "owasp": "A05:2021",
   "severity": "MEDIUM",
-  "expectedPlugins": ["eslint-plugin-grpc-security"],
+  "expectedPlugins": [
+    "eslint-plugin-grpc-security",
+    "eslint-plugin-lambda-security"
+  ],
   "fixtures": {
     "vulnerable": [
       {
         "file": "grpc-2-lab-server.js",
         "description": "security-research protocol-ctf grpc-2 lab server, verbatim: reflection registered on the server that also carries an internal ops service, with no guard"
+      },
+      {
+        "file": "cdk-api-method-no-auth.ts",
+        "description": "CDK API Gateway method with authorizationType NONE"
       }
     ],
     "safe": [
       {
         "file": "grpc-2-lab-fixed-server.js",
         "description": "The lab's reference fix, verbatim: internal service moved to its own server and reflection registered only when NODE_ENV is development"
+      },
+      {
+        "file": "cdk-api-method-iam.ts",
+        "description": "CDK API Gateway method behind IAM authorization"
       }
     ]
   }

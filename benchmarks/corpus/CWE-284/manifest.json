@@ -1,0 +1,21 @@
+{
+  "cwe": "CWE-284",
+  "name": "Improper Access Control",
+  "owasp": "A01:2021",
+  "severity": "HIGH",
+  "expectedPlugins": ["eslint-plugin-lambda-security"],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "cdk-public-database.ts",
+        "description": "CDK RDS instance with publiclyAccessible: true"
+      }
+    ],
+    "safe": [
+      {
+        "file": "cdk-private-database.ts",
+        "description": "CDK RDS instance that is not publicly accessible"
+      }
+    ]
+  }
+}

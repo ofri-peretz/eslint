@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 690,
-  "oxlintCompatible": 690,
+  "totalRules": 693,
+  "oxlintCompatible": 693,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1546,7 +1546,7 @@
       "short": "lambda-security",
       "shim": "tools/oxlint-plugins/interlace-lambda-security.cjs",
       "subpath": "eslint-plugin-lambda-security/oxlint",
-      "ruleCount": 14,
+      "ruleCount": 17,
       "rules": [
         {
           "name": "no-env-logging",
@@ -1603,6 +1603,18 @@
           "isTypeAware": false
         },
         {
+          "name": "no-public-api-gateway-method",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-public-database-instance",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-secrets-in-env",
           "portability": "compatible",
           "blockers": [],
@@ -1622,6 +1634,12 @@
         },
         {
           "name": "no-user-controlled-requests",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-encrypted-storage",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4718,10 +4736,13 @@
       "no-overly-permissive-iam-policy",
       "no-permissive-cors-middy",
       "no-permissive-cors-response",
+      "no-public-api-gateway-method",
+      "no-public-database-instance",
       "no-secrets-in-env",
       "no-unbounded-batch-processing",
       "no-unvalidated-event-body",
       "no-user-controlled-requests",
+      "require-encrypted-storage",
       "require-timeout-handling"
     ],
     "maintainability": [

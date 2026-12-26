@@ -11,10 +11,13 @@
     "no-overly-permissive-iam-policy",
     "no-permissive-cors-middy",
     "no-permissive-cors-response",
+    "no-public-api-gateway-method",
+    "no-public-database-instance",
     "no-secrets-in-env",
     "no-unbounded-batch-processing",
     "no-unvalidated-event-body",
     "no-user-controlled-requests",
+    "require-encrypted-storage",
     "require-timeout-handling"
   ]
 }

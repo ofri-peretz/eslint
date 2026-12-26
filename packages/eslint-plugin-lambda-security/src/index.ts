@@ -55,8 +55,14 @@ import { noUserControlledRequests } from './rules/no-user-controlled-requests';
 // SAS-9: Functions Misconfiguration
 import { noExposedErrorDetails } from './rules/no-exposed-error-details';
 import { noExposedDebugEndpoints } from './rules/no-exposed-debug-endpoints';
+import { requireEncryptedStorage } from './rules/require-encrypted-storage';
+import { noPublicApiGatewayMethod } from './rules/no-public-api-gateway-method';
+import { noPublicDatabaseInstance } from './rules/no-public-database-instance';
 
-export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[]>> = {
+export const rules: Record<
+  string,
+  TSESLint.RuleModule<string, readonly unknown[]>
+> = {
   // Original rules
   'no-hardcoded-credentials-sdk': noHardcodedCredentialsSdk,
   'no-permissive-cors-response': noPermissiveCorsResponse,
@@ -84,6 +90,9 @@ export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[
   // SAS-9: Functions Misconfiguration
   'no-exposed-error-details': noExposedErrorDetails,
   'no-exposed-debug-endpoints': noExposedDebugEndpoints,
+  'require-encrypted-storage': requireEncryptedStorage,
+  'no-public-api-gateway-method': noPublicApiGatewayMethod,
+  'no-public-database-instance': noPublicDatabaseInstance,
 };
 
 /**
@@ -95,7 +104,6 @@ export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[
  * mutates in place and returns the same object, so this is equivalent.
  */
 withCanonicalDocsUrls('plugin-lambda-security', rules);
-
 
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
@@ -130,6 +138,9 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'lambda-security/no-error-swallowing': 'warn',
       'lambda-security/require-timeout-handling': 'warn',
       'lambda-security/no-unbounded-batch-processing': 'warn',
+      'lambda-security/require-encrypted-storage': 'warn',
+      'lambda-security/no-public-api-gateway-method': 'error',
+      'lambda-security/no-public-database-instance': 'error',
     },
   },
   strict: {
@@ -152,9 +163,11 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'lambda-security/no-user-controlled-requests': 'error',
       'lambda-security/no-exposed-error-details': 'error',
       'lambda-security/no-exposed-debug-endpoints': 'error',
+      'lambda-security/require-encrypted-storage': 'error',
+      'lambda-security/no-public-api-gateway-method': 'error',
+      'lambda-security/no-public-database-instance': 'error',
     },
   },
 };
 
 export default plugin;
-
