@@ -700,3 +700,6 @@ conventions	too-many-break-or-continue-in-loop	unaware
 lambda-security	require-encrypted-storage	unaware	
 lambda-security	no-public-api-gateway-method	unaware	
 lambda-security	no-public-database-instance	unaware	
+lambda-security	require-secure-s3-bucket	unaware	
+lambda-security	require-encrypted-messaging	unaware	
+lambda-security	no-open-admin-port	unaware	

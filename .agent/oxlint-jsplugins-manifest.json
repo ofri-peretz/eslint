@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 693,
-  "oxlintCompatible": 693,
+  "totalRules": 696,
+  "oxlintCompatible": 696,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1546,7 +1546,7 @@
       "short": "lambda-security",
       "shim": "tools/oxlint-plugins/interlace-lambda-security.cjs",
       "subpath": "eslint-plugin-lambda-security/oxlint",
-      "ruleCount": 17,
+      "ruleCount": 20,
       "rules": [
         {
           "name": "no-env-logging",
@@ -1580,6 +1580,12 @@
         },
         {
           "name": "no-missing-authorization-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-open-admin-port",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1639,7 +1645,19 @@
           "isTypeAware": false
         },
         {
+          "name": "require-encrypted-messaging",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "require-encrypted-storage",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-secure-s3-bucket",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4733,6 +4751,7 @@
       "no-exposed-error-details",
       "no-hardcoded-credentials-sdk",
       "no-missing-authorization-check",
+      "no-open-admin-port",
       "no-overly-permissive-iam-policy",
       "no-permissive-cors-middy",
       "no-permissive-cors-response",
@@ -4742,7 +4761,9 @@
       "no-unbounded-batch-processing",
       "no-unvalidated-event-body",
       "no-user-controlled-requests",
+      "require-encrypted-messaging",
       "require-encrypted-storage",
+      "require-secure-s3-bucket",
       "require-timeout-handling"
     ],
     "maintainability": [

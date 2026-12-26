@@ -9,12 +9,20 @@
       {
         "file": "cdk-unencrypted-volume.ts",
         "description": "CDK EBS volume created without encrypted: true"
+      },
+      {
+        "file": "cdk-unencrypted-topic.ts",
+        "description": "CDK SNS topic without a KMS key"
       }
     ],
     "safe": [
       {
         "file": "cdk-encrypted-volume.ts",
         "description": "CDK EBS volume with encryption at rest on"
+      },
+      {
+        "file": "cdk-encrypted-topic.ts",
+        "description": "CDK SNS topic with a KMS key"
       }
     ]
   }

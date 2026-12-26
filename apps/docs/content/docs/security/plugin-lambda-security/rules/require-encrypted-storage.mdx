@@ -48,6 +48,10 @@ A KMS key given without `enabled` counts as encrypted: the key is the opt-in. A 
 
 Constructs are resolved to `aws-cdk-lib` (`aws-cdk-lib/aws-<service>`, the `aws_<service>` namespace, or `@aws-cdk/aws-<service>`) by import, not by name, so a class of the same name from another package is not reported. The rule runs only in files with AWS evidence, and skips test files.
 
+RDS instances and clusters and SageMaker notebook instances are checked too. An
+Aurora member, a replica or a restored snapshot inherits its source's encryption
+and is not reported.
+
 ## Examples
 
 ### ❌ Incorrect

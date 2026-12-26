@@ -10021,6 +10021,78 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0384",
+      "added": "2026-12-26",
+      "title": "a CDK bucket with public read access",
+      "rationale": "`publicReadAccess: true` lets anyone read the objects. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as s3 from 'aws-cdk-lib/aws-s3';\n\nexport function uploads(scope) {\n  return new s3.Bucket(scope, 'Uploads', { publicReadAccess: true });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-secure-s3-bucket",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-secure-s3-bucket/require-secure-s3-bucket.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0385",
+      "added": "2026-12-26",
+      "title": "a CDK topic without a key",
+      "rationale": "An SNS topic without a KMS key stores messages in clear text. (CWE-311). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-311",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as sns from 'aws-cdk-lib/aws-sns';\n\nexport function events(scope) {\n  return new sns.Topic(scope, 'Events');\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-encrypted-messaging",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-encrypted-messaging/require-encrypted-messaging.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0386",
+      "added": "2026-12-26",
+      "title": "SSH open to every address",
+      "rationale": "Port 22 open to 0.0.0.0/0 exposes the host to the internet. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as ec2 from 'aws-cdk-lib/aws-ec2';\n\nexport function ssh(securityGroup) {\n  securityGroup.addIngressRule(ec2.Peer.anyIpv4(), ec2.Port.tcp(22));\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-open-admin-port",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-open-admin-port/no-open-admin-port.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

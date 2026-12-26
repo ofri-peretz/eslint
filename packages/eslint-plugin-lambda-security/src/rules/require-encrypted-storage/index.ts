@@ -32,12 +32,14 @@ type RuleOptions = [];
 interface Check {
   /** The prop that turns encryption on. */
   prop: string;
-  /** `flag` is a boolean prop; `atRest` is `{ enabled, kmsKey }`. */
-  shape: 'flag' | 'atRest';
+  /** `flag` is a boolean, `atRest` is `{ enabled, kmsKey }`, `key` is a KMS key. */
+  shape: 'flag' | 'atRest' | 'key';
   /** Whether leaving the prop out is a finding (the construct defaults off). */
   absentReports: boolean;
-  /** The prop that carries a key when `atRest` has no `enabled`. */
+  /** The prop that carries a key, which turns encryption on by itself. */
   keyProp?: string;
+  /** Props that make the resource take its encryption from somewhere else. */
+  inheritedFrom?: readonly string[];
 }
 
 /**
@@ -77,6 +79,44 @@ const CONSTRUCTS: Readonly<Record<string, Check>> = {
     absentReports: true,
     keyProp: 'kmsKeyId',
   },
+  'rds:DatabaseInstance': {
+    prop: 'storageEncrypted',
+    shape: 'flag',
+    absentReports: true,
+    keyProp: 'storageEncryptionKey',
+  },
+  'rds:DatabaseCluster': {
+    prop: 'storageEncrypted',
+    shape: 'flag',
+    absentReports: true,
+    keyProp: 'storageEncryptionKey',
+  },
+  // An Aurora member, a replica and a restored snapshot inherit their source's encryption.
+  'rds:CfnDBInstance': {
+    prop: 'storageEncrypted',
+    shape: 'flag',
+    absentReports: true,
+    inheritedFrom: [
+      'dbClusterIdentifier',
+      'sourceDbInstanceIdentifier',
+      'dbSnapshotIdentifier',
+    ],
+  },
+  'rds:CfnDBCluster': {
+    prop: 'storageEncrypted',
+    shape: 'flag',
+    absentReports: true,
+    inheritedFrom: [
+      'snapshotIdentifier',
+      'sourceDbClusterIdentifier',
+      'globalClusterIdentifier',
+    ],
+  },
+  'sagemaker:CfnNotebookInstance': {
+    prop: 'kmsKeyId',
+    shape: 'key',
+    absentReports: true,
+  },
 };
 
 export const requireEncryptedStorage = createRule<RuleOptions, MessageIds>({
@@ -88,7 +128,7 @@ export const requireEncryptedStorage = createRule<RuleOptions, MessageIds>({
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-lambda-security/docs/rules/require-encrypted-storage.md',
       description:
-        'Require encryption at rest on CDK volumes, file systems and search domains',
+        'Require encryption at rest on CDK volumes, file systems, databases, notebooks and search domains',
       cwe: 'CWE-311',
       cvss: 5.9,
     },
@@ -116,6 +156,8 @@ export const requireEncryptedStorage = createRule<RuleOptions, MessageIds>({
       check: Check,
     ): boolean | null {
       if (value === undefined) return check.absentReports;
+      // Any key, literal or from a variable, encrypts.
+      if (check.shape === 'key') return false;
       if (check.shape === 'flag') {
         if (value.type !== AST_NODE_TYPES.Literal) return null;
         return value.value === false;
@@ -152,7 +194,17 @@ export const requireEncryptedStorage = createRule<RuleOptions, MessageIds>({
         if (hasSpread(props) && propValue(props, check.prop) === undefined) {
           return;
         }
-        if (isOff(propValue(props, check.prop), check) === true) {
+        const value = propValue(props, check.prop);
+        if (
+          value === undefined &&
+          [check.keyProp, ...(check.inheritedFrom ?? [])].some(
+            (p) => p !== undefined && propValue(props, p) !== undefined,
+          ) &&
+          check.shape === 'flag'
+        ) {
+          return;
+        }
+        if (isOff(value, check) === true) {
           report(node, name.name, check.prop);
         }
       },

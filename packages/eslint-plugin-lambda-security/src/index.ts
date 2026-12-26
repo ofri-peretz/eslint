@@ -58,6 +58,9 @@ import { noExposedDebugEndpoints } from './rules/no-exposed-debug-endpoints';
 import { requireEncryptedStorage } from './rules/require-encrypted-storage';
 import { noPublicApiGatewayMethod } from './rules/no-public-api-gateway-method';
 import { noPublicDatabaseInstance } from './rules/no-public-database-instance';
+import { requireSecureS3Bucket } from './rules/require-secure-s3-bucket';
+import { requireEncryptedMessaging } from './rules/require-encrypted-messaging';
+import { noOpenAdminPort } from './rules/no-open-admin-port';
 
 export const rules: Record<
   string,
@@ -93,6 +96,9 @@ export const rules: Record<
   'require-encrypted-storage': requireEncryptedStorage,
   'no-public-api-gateway-method': noPublicApiGatewayMethod,
   'no-public-database-instance': noPublicDatabaseInstance,
+  'require-secure-s3-bucket': requireSecureS3Bucket,
+  'require-encrypted-messaging': requireEncryptedMessaging,
+  'no-open-admin-port': noOpenAdminPort,
 };
 
 /**
@@ -141,6 +147,9 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'lambda-security/require-encrypted-storage': 'warn',
       'lambda-security/no-public-api-gateway-method': 'error',
       'lambda-security/no-public-database-instance': 'error',
+      'lambda-security/require-secure-s3-bucket': 'error',
+      'lambda-security/require-encrypted-messaging': 'warn',
+      'lambda-security/no-open-admin-port': 'error',
     },
   },
   strict: {
@@ -166,6 +175,9 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'lambda-security/require-encrypted-storage': 'error',
       'lambda-security/no-public-api-gateway-method': 'error',
       'lambda-security/no-public-database-instance': 'error',
+      'lambda-security/require-secure-s3-bucket': 'error',
+      'lambda-security/require-encrypted-messaging': 'error',
+      'lambda-security/no-open-admin-port': 'error',
     },
   },
 };

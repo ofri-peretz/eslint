@@ -33,13 +33,16 @@ describe('eslint-plugin-lambda-security plugin interface', () => {
       'require-encrypted-storage',
       'no-public-api-gateway-method',
       'no-public-database-instance',
+      'require-secure-s3-bucket',
+      'require-encrypted-messaging',
+      'no-open-admin-port',
     ]);
-    expect(ruleKeys.length).toBe(17);
+    expect(ruleKeys.length).toBe(20);
   });
 
   it('should export rules matching plugin.rules', () => {
     expect(rules).toBeDefined();
-    expect(Object.keys(rules).length).toBe(17);
+    expect(Object.keys(rules).length).toBe(20);
     expect(Object.keys(rules)).toContain('no-hardcoded-credentials-sdk');
     expect(Object.keys(rules)).toContain('no-env-logging');
   });
