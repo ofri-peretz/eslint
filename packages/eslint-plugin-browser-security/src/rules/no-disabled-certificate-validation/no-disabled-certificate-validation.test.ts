@@ -31,6 +31,7 @@ ruleTester.run(
       // Corpus lock: benchmarks/corpus/CWE-295/safe/
       //              tls-checkserveridentity-validates.js
       {
+        name: 'a checkServerIdentity that returns the library error or its own',
         code: `
         tls.connect({
           host,
