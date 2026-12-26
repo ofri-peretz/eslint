@@ -5,7 +5,7 @@
       "rules": 54,
       "description": "ESLint browser security and XSS rules — detects DOM XSS, postMessage abuse, tokens in localStorage, insecure cookies, clickjacking, mixed content, and CSP gaps",
       "category": "security",
-      "version": "3.2.0",
+      "version": "3.3.0",
       "published": true
     },
     {
