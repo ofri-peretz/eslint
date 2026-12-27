@@ -27,6 +27,48 @@ const ruleTester = new RuleTester({
   languageOptions: { parser, ecmaVersion: 2022, sourceType: 'module' },
 });
 
+// no-xxe-injection: branches no other case separates
+ruleTester.run('mutation-regression: no-xxe-injection', noXxeInjection, {
+  valid: [],
+  invalid: [
+    {
+      name: 'super in a class that extends nothing is still judged',
+      code: 'class Plain { run(req) { return super.parseFromString(req.body); } }',
+      errors: [{ messageId: 'untrustedXmlSource' }],
+    },
+    {
+      name: 'a method on a non-prototype member defines no instance method',
+      code: 'function Parser() {}\nParser.statics.parseString = function (s) { return sax.write(s); };\nfunction handle(req) { return new Parser().parseString(req.body); }',
+      errors: [{ messageId: 'untrustedXmlSource' }],
+    },
+    {
+      name: 'a class field alias is not an own method',
+      code: 'class Parser { parseString = libxmljs.parseXml; }\nfunction handle(req) { return new Parser().parseString(req.body); }',
+      errors: [{ messageId: 'untrustedXmlSource' }],
+    },
+    {
+      name: 'this inside a non-prototype member function is not the parser',
+      code: 'function Parser() {}\nParser.prototype.parseString = function (s) { return sax.write(s); };\nParser.statics.run = function (req) { return this.parseString(req.body); };',
+      errors: [{ messageId: 'untrustedXmlSource' }],
+    },
+    {
+      name: 'calling the class without new is not a known instance',
+      code: 'class Parser { parseString(s) { return sax.write(s); } }\nfunction handle(req) { return Parser().parseString(req.body); }',
+      errors: [{ messageId: 'untrustedXmlSource' }],
+    },
+    {
+      name: 'a binding declared twice is not known to hold the parser',
+      code: 'function Parser() {}\nParser.prototype.parseString = function (s) { return sax.write(s); };\nfunction handle(req, other) { var p = new Parser(); var p = other(); return p.parseString(req.body); }',
+      errors: [{ messageId: 'untrustedXmlSource' }],
+    },
+    {
+      name: 'an uninitialised binding is not a known instance',
+      code: 'function Parser() {}\nParser.prototype.parseString = function (s) { return sax.write(s); };\nlet p;\nfunction handle(req) { return p.parseString(req.body); }',
+      errors: [{ messageId: 'untrustedXmlSource' }],
+    },
+  ],
+});
+
 describe('no-xxe-injection — own parser method', () => {
   ruleTester.run('own-parser-method', noXxeInjection, {
     valid: [

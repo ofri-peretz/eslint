@@ -78,6 +78,7 @@ describe('no-buffer-overread', () => {
         },
         // Literal indices (non-negative)
         {
+          name: 'a literal non-negative index is not reported',
           code: 'const firstByte = buffer[0];',
         },
       ],

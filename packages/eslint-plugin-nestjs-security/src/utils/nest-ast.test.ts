@@ -13,7 +13,7 @@
  * decorators, classes nested inside method bodies, and class expressions.
  */
 import { describe, it, expect } from 'vitest';
-import { parse } from '@typescript-eslint/parser';
+import { parse, parseForESLint } from '@typescript-eslint/parser';
 import type { TSESTree } from '@interlace/eslint-devkit';
 import {
   decoratorName,
@@ -28,6 +28,7 @@ import {
   rootBindingName,
   moduleRole,
   isRelativeOrLocal,
+  isModuleExport,
   enclosingClass,
   isControllerClass,
   isRouteHandler,
@@ -240,6 +241,29 @@ describe('isAuthDecoratorName', () => {
     'Field',
   ])('does not treat %s as access control', (name) => {
     expect(isAuthDecoratorName(name)).toBe(false);
+  });
+});
+
+describe('isModuleExport on a name with no import', () => {
+  /** Ask about the callee of the last `new` expression statement. */
+  const asks = (code: string): boolean => {
+    const { ast, scopeManager } = parseForESLint(code, {
+      sourceType: 'module',
+    });
+    const last = ast.body.at(-1) as unknown as TSESTree.ExpressionStatement;
+    const scope = scopeManager.scopes.at(-1)!;
+    return isModuleExport(
+      (last.expression as TSESTree.NewExpression).callee,
+      scope as unknown as Parameters<typeof isModuleExport>[1],
+      '@nestjs/common',
+      'ValidationPipe',
+    );
+  };
+
+  it('goes by the spelling of a variable declared in the file', () => {
+    expect(asks('const ValidationPipe = build(); new ValidationPipe();')).toBe(
+      true,
+    );
   });
 });
 

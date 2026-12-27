@@ -34,6 +34,83 @@ const ruleTester = new RuleTester({
   },
 });
 
+// no-zip-slip: branches no other case separates
+ruleTester.run('mutation-regression: no-zip-slip', noZipSlip, {
+  valid: [
+    {
+      name: 'the fs/promises specifier is a filesystem read',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nimport { readFile } from 'fs/promises';\nfunction f(dest, e, source, opts) {\n  readFile(path.join(dest, e.entryName));\n}",
+    },
+  ],
+  invalid: [
+    {
+      name: 'a readFile from another module is not a filesystem read',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nimport { readFile } from 'mylib';\nfunction f(dest, e, source, opts) {\n  readFile(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'promises.readFile on another module is not a filesystem read',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nimport store from 'mylib';\nfunction f(dest, e, source, opts) {\n  store.promises.readFile(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'readFile under another fs member is not a read',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  fs.cache.readFile(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a call on a member of an fs reader is not a read',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  fs.readFileSync.call(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a handle declared twice is not known to be fresh',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  var pack = new AdmZip(); var pack = new AdmZip(); pack.add(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a destructured member is not an archive handle',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  const { inner: pack } = new AdmZip(); pack.add(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a reassigned handle is not known to be fresh',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  let pack = new AdmZip(); pack = source; pack.add(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a static member of the archive module is not a constructor',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  const pack = AdmZip.open(); pack.add(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a constructor given a file name opens an existing archive',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  const pack = new AdmZip('in.zip'); pack.add(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a factory given a variable may open an existing archive',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  const pack = AdmZip(source); pack.add(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'every factory argument must be an option or a literal',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  const pack = AdmZip('zip', opts); pack.add(path.join(dest, e.entryName));\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a path destructured into a name is not followed',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  const [first] = path.join(dest, e.entryName); fs.readFileSync(first);\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+    {
+      name: 'a joined path that nothing reads still reports',
+      code: "import path from 'path';\nimport fs from 'fs';\nimport AdmZip from 'adm-zip';\nfunction f(dest, e, source, opts) {\n  const full = path.join(dest, e.entryName);\n}",
+      errors: [{ messageId: 'unvalidatedArchivePath' }],
+    },
+  ],
+});
+
 describe('no-zip-slip — creating an archive', () => {
   ruleTester.run('archive-creation', noZipSlip, {
     valid: [
