@@ -69,18 +69,11 @@ jobs:
         env:
           CLAUDE_CODE_OAUTH_TOKEN: ${{ secrets.CLAUDE_CODE_OAUTH_TOKEN }}
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
-        run: npx tsx scripts/run-evals.ts | tee evals.log
-
-      - name: 📋 Summary
-        if: always()
-        run: |
-          {
-            echo '## 🧪 Agent evals'
-            echo
-            echo '```'
-            cat evals.log || echo '(no output)'
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+        uses: ofri-peretz/ts-monorepo-ci/run-with-summary@38e6aed8d796771339bf7d034a3978b89695b074 # main, 2026-12-26
+        with:
+          title: 🧪 Agent evals
+          run: npx tsx scripts/run-evals.ts
+          log: evals.log
 
       - name: 📈 Upload results for historical comparison
         if: always() && hashFiles('evals/results/*.json') != ''
@@ -92,18 +85,10 @@ jobs:
 
       - name: 🚨 Open an issue on a scheduled failure
         if: failure() && github.event_name == 'schedule'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          TITLE="Agent evals are failing"
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" \
-            --json number --jq '.[0].number // empty')
-          BODY=$(printf '%s\n\n[Run](%s)\n' \
-            'The weekly agent-configuration evals failed. Either a config document drifted, or a task eval stopped passing against the current CLAUDE.md, skills and hooks.' "$RUN_URL")
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --body "$BODY"
-          fi
+        uses: ./.github/actions/report-failure
+        with:
+          title: Agent evals are failing
+          body: >-
+            The weekly agent-configuration evals failed. Either a config document drifted, or a
+            task eval stopped passing against the current CLAUDE.md, skills and hooks.
+          token: ${{ github.token }}

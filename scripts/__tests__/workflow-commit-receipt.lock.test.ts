@@ -5,7 +5,7 @@
  */
 
 /**
- * @provenBy {"file":".github/actions/commit-via-pr/action.yml","find":" -m \"Verified-by: none (data a workflow recorded: run $GITHUB_RUN_ID)\"","replace":""}
+ * @provenBy {"file":".github/workflows/docs-data.yml","find":"-m \"Verified-by: none (generated data written by this workflow; no test covers it)\"","replace":""}
  *
  * Lock: every commit a workflow or composite action writes carries a provedone receipt.
  *
@@ -14,12 +14,13 @@
  * `git commit -m "$MESSAGE"` alone, so every PR it opened (cve-latency, peer-health,
  * resource-profile, real-source-scan, comparison-refresh, control-bands) went red with no
  * `Verified-by:` line (#1836). docs-data.yml already carried one (#1797); this holds them all.
+ * `commit-via-pr` now runs the shared ts-monorepo-ci action, whose own test checks its receipt.
  *
  * For each `git commit`, the `Verified-by:` line is read from the command (its next few lines,
  * for a multi-line `-m`) or, for `git commit -F`, from the lines that write the file, and
  * provedone's own `verdict` must accept it.
  *
- * Sabotage proof: drop the second `-m` from commit-via-pr/action.yml and this fails naming it.
+ * Sabotage proof: drop the second `-m` from docs-data.yml and this fails naming it.
  */
 
 import { readdirSync, readFileSync, existsSync } from 'node:fs';
@@ -61,10 +62,7 @@ const commits = files.flatMap((file) => {
 describe('workflow commits carry a receipt', () => {
   it('finds the commits it guards', () => {
     expect(commits.map((c) => c.file)).toEqual(
-      expect.arrayContaining([
-        'actions/commit-via-pr/action.yml',
-        'workflows/docs-data.yml',
-      ]),
+      expect.arrayContaining(['workflows/docs-data.yml']),
     );
   });
 
