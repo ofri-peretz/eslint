@@ -1177,7 +1177,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
   - **Cross-file global registration is now detected.** Guards, pipes and rate
     limiting registered through DI (`{ provide: APP_GUARD | APP_PIPE |
-APP_INTERCEPTOR, ... }`), through `app.useGlobalPipes()` /
+    APP_INTERCEPTOR, ... }`), through `app.useGlobalPipes()` /
     `app.useGlobalGuards()`, or through `ThrottlerModule.forRoot(Async)` suppress
     the corresponding per-controller findings. The project root is resolved from
     the linted file and its module files are scanned once and cached. A
