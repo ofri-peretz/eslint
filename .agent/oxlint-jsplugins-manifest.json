@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-27",
   "totalPlugins": 33,
-  "totalRules": 731,
-  "oxlintCompatible": 731,
+  "totalRules": 740,
+  "oxlintCompatible": 740,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -406,7 +406,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 54,
+      "ruleCount": 63,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -433,13 +433,61 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/catch-error-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/class-name",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "conventions/class-reference-in-static-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/comma-spacing",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/comment-content",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/comment-regex",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-arrow-return-style",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-boolean-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-class-member-order",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-compound-words",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -680,6 +728,12 @@
         },
         {
           "name": "conventions/too-many-break-or-continue-in-loop",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/use-type-alias",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4765,8 +4819,16 @@
       "arrow-function-convention",
       "bool-param-default",
       "call-argument-line",
+      "catch-error-name",
       "class-name",
+      "class-reference-in-static-methods",
+      "comma-spacing",
+      "comment-content",
       "comment-regex",
+      "consistent-arrow-return-style",
+      "consistent-boolean-name",
+      "consistent-class-member-order",
+      "consistent-compound-words",
       "consistent-date-clone",
       "consistent-empty-array-spread",
       "consistent-existence-index-check",
@@ -4813,6 +4875,7 @@
       "shorthand-property-grouping",
       "subagent-declares-model",
       "too-many-break-or-continue-in-loop",
+      "use-type-alias",
       "utm-taxonomy",
       "variable-name"
     ],
