@@ -166,7 +166,12 @@ describe('detect-eval-with-expression', () => {
 
   describe('Edge Cases', () => {
     ruleTester.run('edge cases', detectEvalWithExpression, {
-      valid: ['const evalString = "eval(code)"; console.log(evalString);'],
+      valid: [
+        {
+          name: 'allows the text eval(code) inside a string because nothing evaluates it',
+          code: 'const evalString = "eval(code)"; console.log(evalString);',
+        },
+      ],
       invalid: [
         {
           code: '(eval)(code);',

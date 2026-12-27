@@ -109,7 +109,9 @@ export function propertyName(node: TSESTree.MemberExpression): string | null {
  */
 export function objectKeyName(
   node:
-    TSESTree.Property | TSESTree.MethodDefinition | TSESTree.PropertyDefinition,
+    | TSESTree.Property
+    | TSESTree.MethodDefinition
+    | TSESTree.PropertyDefinition,
 ): string | null {
   const key = node.key;
   if (!node.computed && key.type === AST_NODE_TYPES.Identifier) return key.name;

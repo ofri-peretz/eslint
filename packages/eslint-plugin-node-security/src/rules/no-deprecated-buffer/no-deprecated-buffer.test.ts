@@ -74,6 +74,7 @@ describe('no-deprecated-buffer', () => {
         errors: [{ messageId: 'deprecatedBufferConstructor' }],
       },
       {
+        name: 'reports new Buffer with an encoding and rewrites it to Buffer.from',
         code: 'new Buffer(data, "utf8")',
         output: 'Buffer.from(data, "utf8")',
         errors: [{ messageId: 'deprecatedBufferConstructor' }],

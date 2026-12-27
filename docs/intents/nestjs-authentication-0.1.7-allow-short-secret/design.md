@@ -26,7 +26,7 @@ Intent: [`intent.md`](./intent.md). **Status:** approved.
 One new branch in `packages/eslint-plugin-jwt-security/src/rules/no-weak-secret/index.ts`:
 
 1. Collect the local names bound by `import { JwtSigner, JwtVerifier,
-JwtBearerProvider, AuthenticationModule } from '@nestjs/authentication'`
+   JwtBearerProvider, AuthenticationModule } from '@nestjs/authentication'`
    (aliases included).
 2. On a `NewExpression` / `CallExpression` whose callee resolves to one of
    them (or `AuthenticationModule.forRoot`, reading its `accessToken`

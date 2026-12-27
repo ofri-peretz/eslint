@@ -132,6 +132,7 @@ describe('no-buffer-overread', () => {
           },
           // …and through one intermediate `const`.
           {
+            name: 'reports a buffer index converted from a query parameter because Number() does not bound it',
             code: 'function h(req) { const at = Number(req.query.at); return buffer[at]; }',
             errors: [{ messageId: 'userControlledBufferIndex' }],
           },

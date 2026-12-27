@@ -69,7 +69,7 @@ jobs:
   oxlint:
     name: oxlint (fast pass)
     runs-on: ubuntu-latest
-    timeout-minutes: 10 # a prettier bump still reads every file, about 3 min
+    timeout-minutes: 10 # an oxfmt bump still reads every file
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:

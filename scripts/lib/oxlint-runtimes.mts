@@ -308,10 +308,7 @@ ${causeRows.join('\n')}
 | :--- | :--- | :--- |
 ${ruleRows.join('\n')}
 `;
-  const { default: prettier } = await import('prettier');
+  const { formatFile } = await import('./format.js');
   const out = path.join(root, 'docs', 'oxlint-runtimes.md');
-  return prettier.format(doc, {
-    ...(await prettier.resolveConfig(out)),
-    filepath: out,
-  });
+  return formatFile(out, doc);
 }

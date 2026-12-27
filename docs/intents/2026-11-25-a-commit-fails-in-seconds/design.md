@@ -36,12 +36,12 @@ bump, not as a local edit that the bump would overwrite.
 ## Verification
 
 - R3, R4: `npx vitest run --config scripts/__tests__/vitest.config.mts
-scripts/__tests__/stale-dist-is-detected.lock.test.ts`. The new cases set mtimes on a fixture
+  scripts/__tests__/stale-dist-is-detected.lock.test.ts`. The new cases set mtimes on a fixture
   devkit (`utimesSync`): source newer than dist exits 1 with the rebuild command; dist newer exits
   0; a plugin with an older dist exits 0. The `@provenBy` mutation removes the push, and that
   case goes red (run 2026-11-26: 1 failed, 8 passed; restored: 9 passed).
 - On the warm checkout's real tree, `tsx scripts/check-stale-build-artifacts.ts
-../eslint/packages` exits 0 (a freshly built devkit is not flagged).
+  ../eslint/packages` exits 0 (a freshly built devkit is not flagged).
 - R1, R2: a hook test in burgee feeds a `git commit -m "ci(tools): x"` call and asserts the deny.
 - R5: grep the hook logs of the next 20 agent commits, as the intent measured.
 

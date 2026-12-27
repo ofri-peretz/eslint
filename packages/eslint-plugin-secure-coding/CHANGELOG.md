@@ -218,9 +218,9 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **🐛 Fix** — no-graphql-injection accepts `gql` documents composed from other `gql` documents
 
   `gql`query { ...Asset } ${ASSET_FRAGMENT}`` no longer reports when the interpolation is a `gql`/`graphql`
-tagged template, written in place or bound to a single-assignment `const`. That is the Apollo/graphql-tag
-composition idiom, and it was 192 of 254 findings in vendure-ecommerce/vendure. A `gql` tag now makes its
-template a document even with no static text, so `gql`${input}`` is checked. Imported fragments still report,
+  tagged template, written in place or bound to a single-assignment `const`. That is the Apollo/graphql-tag
+  composition idiom, and it was 192 of 254 findings in vendure-ecommerce/vendure. A `gql` tag now makes its
+  template a document even with no static text, so `gql`${input}`` is checked. Imported fragments still report,
   whatever they are named, because an import cannot be resolved within the file; so does any user value
   interpolated into a query.
 
@@ -421,7 +421,7 @@ template a document even with no static text, so `gql`${input}`` is checked. Imp
 - **✨ Feature** — no-disabled-template-escaping covers swig, nunjucks and Handlebars
 
   The rule only knew `escapeMarkup = false`. It now also reports `swig.setDefaults({ autoescape:
-false })`, `new swig.Swig({ autoescape: false })`, `nunjucks.configure(path, { autoescape: false })`,
+  false })`, `new swig.Swig({ autoescape: false })`, `nunjucks.configure(path, { autoescape: false })`,
   `new nunjucks.Environment(loader, { autoescape: false })`, `env.opts.autoescape = false` and
   Handlebars `compile` / `precompile` with `{ noEscape: true }`. An options object declared once as a
   `const` and then passed to one of those calls is followed.
@@ -792,8 +792,7 @@ false })`, `new swig.Swig({ autoescape: false })`, `nunjucks.configure(path, { a
     for (const key of Object.keys(source)) {
       if (Object.prototype.hasOwnProperty.call(seen, key)) continue; // names `seen`
       const value = source[key];
-      if (value && typeof value === 'object')
-        merge(target[key], value, seen); // writes `target`
+      if (value && typeof value === 'object') merge(target[key], value, seen); // writes `target`
       else target[key] = value;
     }
   }
@@ -878,7 +877,7 @@ false })`, `new swig.Swig({ autoescape: false })`, `nunjucks.configure(path, { a
 - **📚 Docs** — `no-unchecked-loop-condition` no longer promises a report it cannot make
 
   The rule's "❌ Incorrect" block listed a linked-list walk (`while (node) { node =
-node.next }`) as detected. Three of that block's four entries do report; this one
+  node.next }`) as detected. Three of that block's four entries do report; this one
   never did, and should not: termination depends on the data being acyclic, which
   is not a syntactic property. The identical shape is correct in an AST parent
   walk, a scope-chain walk and a queue drain — including several inside this
@@ -1012,7 +1011,7 @@ node.next }`) as detected. Three of that block's four entries do report; this on
 
   The `Object.create(null)` exemption resolved a bare binding but bailed the moment the
   null-prototype map was held as a property of another object. `const flags = { bools:
-Object.create(null) }` then reported `flags.bools[key] = true` at CVSS 9.8 — eight times in
+  Object.create(null) }` then reported `flags.bools[key] = true` at CVSS 9.8 — eight times in
   one burgee file — while the identical `safeObj[key] = value` one scope away stayed silent.
 
   The safety property `SPEC.md` G1 states is about the _target_ ("target is
@@ -1228,7 +1227,7 @@ Object.create(null) }` then reported `flags.bools[key] = true` at CVSS 9.8 — e
   corpus scan could see again:
 
   - `auth0/express-openid-connect` — `MTLS_INCOMPATIBLE_CLIENT_AUTH:
-'mtls_incompatible_client_auth'`, an error code. Every token but `mtls` is a
+    'mtls_incompatible_client_auth'`, an error code. Every token but `mtls` is a
     dictionary word, and the vowel requirement in `isNaturalWordString` made that
     one abbreviation opaque the whole string. `jwt`, `xhr`, `sql` and `ssh` did
     the same.
@@ -1382,7 +1381,7 @@ Object.create(null) }` then reported `flags.bools[key] = true` at CVSS 9.8 — e
 
   `doc['evaluate'](q)` never set the module's "this file evaluates XPath" flag,
   because the visitor selector read `MemberExpression[computed=false] >
-Identifier.property`. `password['trim']().length < 6` lost its receiver.
+  Identifier.property`. `password['trim']().length < 6` lost its receiver.
   `Date['now']() + salt` matched neither of the literal substrings
   `'Date.now()'` / `'Math.random()'` — that arm now reuses the rule's own
   `usesPredictableSource`, so there is one definition rather than two.
@@ -1419,7 +1418,7 @@ Identifier.property`. `password['trim']().length < 6` lost its receiver.
   `no-sql-injection` resolved the method name in two branches — a non-computed
   Identifier, then a string-literal subscript — where `propertyName` answers
   both. Resolving a key through a BINDING (`db[QUERY]` where `const QUERY =
-'query'`) is what the function is really for, and that arm stays.
+  'query'`) is what the function is really for, and that arm stays.
 
 - **🐛 Fix** — XPath, password-length, fail-open and regex gates read a subscripted member
 
@@ -1548,7 +1547,7 @@ Identifier.property`. `password['trim']().length < 6` lost its receiver.
 - **✨ Feature** — `detect-weak-password-validation` takes `passwordWords`
 
   The rule decided what counts as a credential from `password|passphrase|passwd|
-pwd|pass` — our guess at how a codebase spells it, not a specification. A
+  pwd|pass` — our guess at how a codebase spells it, not a specification. A
   project whose field is `secret` or `kennwort` matched none of it, so the rule
   silently judged nothing. `passwordWords` replaces the list.
 
@@ -1706,7 +1705,7 @@ pwd|pass` — our guess at how a codebase spells it, not a specification. A
   on `createHmac` evidence rather than on the binding being local. And
   `no-improper-sanitization` still reported when a JSON primitive sat beside the
   string, because `isSafeText` accepted only strings: `res.json([{ id: 1, text:
-"You don't have permission" }])` was still a finding. Numbers, booleans, `null`
+  "You don't have permission" }])` was still a finding. Numbers, booleans, `null`
   and array holes cannot carry markup and are accepted; a regex literal is not,
   because its source can.
 
@@ -1786,7 +1785,7 @@ pwd|pass` — our guess at how a codebase spells it, not a specification. A
   decides whether a literal is developer-authored stopped at the TypeScript
   wrapper, so the literal fell back to a check that asks only whether it contains
   a dangerous character, and an apostrophe in `"You don't have permission to
-write to this resource"` reported again.
+  write to this resource"` reported again.
 
   `satisfies`, `as`, `!` and angle-bracket assertions are now transparent in both
   the climb and the safety test. Markup underneath a wrapper still reports.
@@ -1799,7 +1798,7 @@ write to this resource"` reported again.
   `deserialize` is still dangerous on any receiver.
 
   `no-toctou-vulnerability` reported `if (!existsSync(dir)) mkdirSync(dir, {
-recursive: true })`. `recursive` means the call does not throw when the
+  recursive: true })`. `recursive` means the call does not throw when the
   directory already exists, so losing the race is not an error, and `mkdir`
   writes no content — a substituted symlink makes it a no-op rather than a
   mutation landing on the attacker's name. Seven findings on
@@ -2021,9 +2020,9 @@ recursive: true })`. `recursive` means the call does not throw when the
     being the global means.
   - `browser-security/no-credentials-in-query-params` reported the shape RFC 6749
     §2.3.1 prescribes: `body: \`client_id=${id}&client_secret=${s}&token=${t}\``,
-OAuth 2.0 sending credentials the way the spec says to. A query string and a
-form-encoded body are the same characters, so the exemption is positional — a
-`body`/`data`/`form`property value, or a`URLSearchParams` argument. The same
+    OAuth 2.0 sending credentials the way the spec says to. A query string and a
+    form-encoded body are the same characters, so the exemption is positional — a
+    `body`/`data`/`form`property value, or a`URLSearchParams` argument. The same
     string in a URL still reports.
   - `secure-coding/no-improper-type-validation` reported the correct null-safe
     idiom `typeof x == 'object' && x !== null`, because its `typeof` arm accepted
@@ -2459,7 +2458,7 @@ form-encoded body are the same characters, so the exemption is positional — a
   **A false negative in taint provenance.** `let c = 'ls'; c = req.query.c; exec(c)` answered
   `'ls'`, because only the declarator's initialiser was read. Provenance is now the last write
   before the use — not _any_ write, which inverts the error: `var mod = req.body.a; var mod =
-"fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
+  "fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
   applied.
 
   **`process` is the operator, not a remote attacker.** `spawn(process.execPath, argv)` and

@@ -22,7 +22,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import prettier from 'prettier';
+import { formatFile } from './lib/format.js';
 import {
   loadPluginRegistry,
   renderEcosystemTable,
@@ -408,16 +408,11 @@ changesetConfig.fixed = plugins.map(({ short, manifest }) => [
 ]);
 planned.set(CHANGESET_CONFIG, JSON.stringify(changesetConfig, null, 2) + '\n');
 
-// Through prettier, exactly as lint-staged would: otherwise the first commit
+// Through the formatter, exactly as lint-staged would: otherwise the first commit
 // reformats the output and `--check` reports drift on files nobody touched.
 for (const [file, content] of planned) {
-  const options = await prettier.resolveConfig(file);
-  const info = await prettier.getFileInfo(file);
-  if (info.inferredParser) {
-    planned.set(
-      file,
-      await prettier.format(content, { ...options, filepath: file }),
-    );
+  if (path.extname(file) !== '') {
+    planned.set(file, await formatFile(file, content));
   }
 }
 

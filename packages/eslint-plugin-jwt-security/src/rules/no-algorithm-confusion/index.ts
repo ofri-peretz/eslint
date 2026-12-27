@@ -32,7 +32,9 @@ import {
 import type { NoAlgorithmConfusionOptions } from '../../types';
 
 type MessageIds =
-  'algorithmConfusion' | 'symmetricWithPublicKey' | 'useAsymmetricAlgorithm';
+  | 'algorithmConfusion'
+  | 'symmetricWithPublicKey'
+  | 'useAsymmetricAlgorithm';
 
 type RuleOptions = [NoAlgorithmConfusionOptions?];
 

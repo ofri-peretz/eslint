@@ -48,7 +48,9 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
-  'unsafeRenderLocals' | 'userControlledView' | 'pickFieldsExplicitly';
+  | 'unsafeRenderLocals'
+  | 'userControlledView'
+  | 'pickFieldsExplicitly';
 
 export interface Options {
   /**

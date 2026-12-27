@@ -32,7 +32,10 @@ describe('no-sha1-hash', () => {
         code: 'import crypto from "crypto"; crypto.createHash("sha256");',
       },
       { code: 'import { sha1 } from "some-other-package"; sha1(data);' },
-      { code: 'sha1(data);' }, // Not from crypto-hash, should be valid
+      {
+        name: 'allows a bare sha1 call because nothing shows which package the function comes from',
+        code: 'sha1(data);',
+      }, // Not from crypto-hash, should be valid
       { code: 'const sha1 = () => {}; sha1(data);' },
     ],
     invalid: [

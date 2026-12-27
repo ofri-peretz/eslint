@@ -211,6 +211,7 @@ ruleTester.run('no-weak-cipher-algorithm', noWeakCipherAlgorithm, {
     },
     // Blowfish
     {
+      name: 'reports Blowfish and suggests AES-256-GCM or ChaCha20',
       code: `const cipher = crypto.createCipheriv('blowfish', key, iv);`,
       errors: [
         {

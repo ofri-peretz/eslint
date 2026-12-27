@@ -45,19 +45,19 @@ Downloads are **heavily concentrated on release days** (Dec 30 spike across all 
 
 ### NPM Downloads by Package (Last 30 Days)
 
-| Package                            | Downloads | First Published | Category         |
-| ---------------------------------- | --------- | --------------- | ---------------- |
-| `eslint-plugin-secure-coding`      | 1,881     | Dec 8, 2025     | 🛡️ Core Security |
-| `eslint-plugin-vercel-ai-security` | 976       | Dec 13, 2025    | 🤖 AI Security   |
-| `eslint-plugin-postgresql-security`                 | 696       | Dec 21, 2025    | 🐘 PostgreSQL    |
-| `eslint-plugin-browser-security`   | 567       | Dec 30, 2025    | 🌐 Browser       |
-| `eslint-plugin-lambda-security`    | 561       | Dec 30, 2025    | ☁️ Serverless    |
-| `eslint-plugin-express-security`   | 559       | Dec 30, 2025    | 🚂 Express       |
-| `eslint-plugin-crypto`             | 558       | Dec 29, 2025    | 🔐 Crypto        |
-| `eslint-plugin-jwt-security`                | 551       | Dec 29, 2025    | 🎫 JWT           |
-| `eslint-plugin-import-next`        | 446       | Dec 30, 2025    | ⚡ Performance   |
-| `eslint-plugin-nestjs-security`    | 428       | Dec 30, 2025    | 🏗️ NestJS        |
-| **TOTAL**                          | **7,223** | —               | —                |
+| Package                             | Downloads | First Published | Category         |
+| ----------------------------------- | --------- | --------------- | ---------------- |
+| `eslint-plugin-secure-coding`       | 1,881     | Dec 8, 2025     | 🛡️ Core Security |
+| `eslint-plugin-vercel-ai-security`  | 976       | Dec 13, 2025    | 🤖 AI Security   |
+| `eslint-plugin-postgresql-security` | 696       | Dec 21, 2025    | 🐘 PostgreSQL    |
+| `eslint-plugin-browser-security`    | 567       | Dec 30, 2025    | 🌐 Browser       |
+| `eslint-plugin-lambda-security`     | 561       | Dec 30, 2025    | ☁️ Serverless    |
+| `eslint-plugin-express-security`    | 559       | Dec 30, 2025    | 🚂 Express       |
+| `eslint-plugin-crypto`              | 558       | Dec 29, 2025    | 🔐 Crypto        |
+| `eslint-plugin-jwt-security`        | 551       | Dec 29, 2025    | 🎫 JWT           |
+| `eslint-plugin-import-next`         | 446       | Dec 30, 2025    | ⚡ Performance   |
+| `eslint-plugin-nestjs-security`     | 428       | Dec 30, 2025    | 🏗️ NestJS        |
+| **TOTAL**                           | **7,223** | —               | —                |
 
 ### Content Publishing Status
 
@@ -107,18 +107,18 @@ Jan 01:    ░░░░░ 22 (holiday)
 
 All 10 packages spiked simultaneously on Dec 30, 2025:
 
-| Package                          | Dec 30 Downloads |
-| -------------------------------- | ---------------- |
-| eslint-plugin-secure-coding      | 457              |
-| eslint-plugin-lambda-security    | 524              |
-| eslint-plugin-express-security   | 512              |
-| eslint-plugin-browser-security   | 511              |
-| eslint-plugin-crypto             | 447              |
-| eslint-plugin-vercel-ai-security | 444              |
-| eslint-plugin-jwt-security                | 427              |
-| eslint-plugin-import-next        | 408              |
-| eslint-plugin-postgresql-security                 | 407              |
-| eslint-plugin-nestjs-security    | 404              |
+| Package                           | Dec 30 Downloads |
+| --------------------------------- | ---------------- |
+| eslint-plugin-secure-coding       | 457              |
+| eslint-plugin-lambda-security     | 524              |
+| eslint-plugin-express-security    | 512              |
+| eslint-plugin-browser-security    | 511              |
+| eslint-plugin-crypto              | 447              |
+| eslint-plugin-vercel-ai-security  | 444              |
+| eslint-plugin-jwt-security        | 427              |
+| eslint-plugin-import-next         | 408              |
+| eslint-plugin-postgresql-security | 407              |
+| eslint-plugin-nestjs-security     | 404              |
 
 **Interpretation**: This synchronized spike indicates:
 

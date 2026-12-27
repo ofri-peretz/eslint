@@ -73,7 +73,9 @@ import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import { resolveInitializer } from '../../utils/resolve-binding';
 
 type MessageIds =
-  'violationDetected' | 'prefixMimeCheck' | 'missingMimeValidation';
+  | 'violationDetected'
+  | 'prefixMimeCheck'
+  | 'missingMimeValidation';
 
 // eslint-disable-next-line @typescript-eslint/no-empty-object-type, @typescript-eslint/no-empty-interface -- Rule has no configurable options
 export interface Options {}

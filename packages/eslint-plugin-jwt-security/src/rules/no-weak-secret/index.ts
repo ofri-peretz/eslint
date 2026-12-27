@@ -36,7 +36,10 @@ import type { KeyLiteral } from '../../utils';
 import type { NoWeakSecretOptions } from '../../types';
 
 type MessageIds =
-  'weakSecret' | 'shortSecret' | 'useStrongSecret' | 'nestAuthShortSecret';
+  | 'weakSecret'
+  | 'shortSecret'
+  | 'useStrongSecret'
+  | 'nestAuthShortSecret';
 
 type RuleOptions = [NoWeakSecretOptions?];
 

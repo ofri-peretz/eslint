@@ -1770,7 +1770,8 @@ export const noHardcodedCredentials = createRule<RuleOptions, MessageIds>({
           // `moduleReference` instead and no `source` at all). Reading `.source`
           // off the second threw and ended the whole eslint run.
           const declaration = def.parent as
-            TSESTree.ImportDeclaration | TSESTree.TSImportEqualsDeclaration;
+            | TSESTree.ImportDeclaration
+            | TSESTree.TSImportEqualsDeclaration;
           const source =
             declaration.type === 'ImportDeclaration'
               ? declaration.source.value

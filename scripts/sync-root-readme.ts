@@ -25,7 +25,7 @@
 
 import * as fs from 'fs';
 import * as path from 'path';
-import * as prettier from 'prettier';
+import { formatFile } from './lib/format.js';
 
 const ROOT_DIR = path.join(__dirname, '..');
 const README = path.join(ROOT_DIR, 'README.md');
@@ -231,15 +231,10 @@ async function main(): Promise<void> {
   );
   after = replaceBlock(after, 'NUMBERS', numbersLine(numbers));
 
-  // Prettier pads markdown table columns, so raw generator output and the
+  // The formatter pads markdown table columns, so raw generator output and the
   // committed file never match byte-for-byte. Format here and `--check` stays
   // a real drift signal instead of a permanent red.
-  const config = await prettier.resolveConfig(README);
-  after = await prettier.format(after, {
-    ...config,
-    filepath: README,
-    parser: 'markdown',
-  });
+  after = await formatFile(README, after);
 
   if (missingDocs.length > 0) {
     console.warn(

@@ -60,6 +60,7 @@ describe('no-math-random-crypto', () => {
       // Benchmark FP lock: Fisher-Yates shuffle assigns to a non-crypto var (`j`)
       // and is not returned from a crypto-named function — must NOT flag.
       {
+        name: 'allows Math.random for a shuffle index because no security value is built from it',
         code: `export function safe_random_shuffle(array) {
   const shuffled = [...array];
   for (let i = shuffled.length - 1; i > 0; i--) {

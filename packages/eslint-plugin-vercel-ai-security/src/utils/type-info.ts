@@ -36,7 +36,8 @@ export function typePropertyNames(
   sourceCode: Pick<TSESLint.SourceCode, 'parserServices'>,
 ): string[] | null {
   const services = sourceCode.parserServices as unknown as
-    TypeServices | undefined;
+    | TypeServices
+    | undefined;
   if (!services?.program) return null;
   const type = services.program
     .getTypeChecker()

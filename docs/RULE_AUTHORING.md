@@ -178,7 +178,7 @@ So:
   answers the question coverage cannot: _is this true about code we did not
   write?_ Both are the convention in #546 and should stay the convention.
 - **oxmutate automates the first half for opted-in plugins.** `npm run mutation
--- --plugin <name>` mutates every line of `src/rules/**` and lists the
+  -- --plugin <name>` mutates every line of `src/rules/**` and lists the
   changes no fixture notices; `.agent/mutation-baseline.json` ratchets the
   per-rule score in CI. A survivor in a guard is a missing `valid` case (FP
   risk), one in detection a missing `invalid` case (FN risk). See

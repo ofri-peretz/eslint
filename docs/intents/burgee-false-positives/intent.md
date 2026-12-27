@@ -118,7 +118,7 @@ Every row marked **reports** fails a RuleTester case on the unfixed rule:
   — is a separate decision with its own corpus measurement.
 - The maintainability `no-unhandled-promise` twin lacks the
   `isPromiseDelegatedToCaller` arm its reliability sibling has (`return
-p.then(…)` reports in one plugin and not the other — `commander-command.ts:909`).
+  p.then(…)` reports in one plugin and not the other — `commander-command.ts:909`).
   Same class of drift as FP 10, found while measuring; not this intent's scope.
 
 ## Closed — 2026-11-07

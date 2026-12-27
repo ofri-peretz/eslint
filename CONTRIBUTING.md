@@ -133,7 +133,7 @@ The policy and current ecosystem-share data are in [docs/ESLINT_VERSION_SUPPORT.
 
 - **TypeScript**: Use TypeScript for all new code
 - **ESLint**: Follow the project's ESLint configuration
-- **Prettier**: Code is automatically formatted with Prettier
+- **oxfmt**: Code is formatted with oxfmt (`npx oxfmt <file>`)
 - **Tests**: Write tests for all new features and bug fixes
 
 ### Adding a New ESLint Rule
@@ -342,7 +342,7 @@ We use [Conventional Commits](https://www.conventionalcommits.org/) for commit m
 | `feat`     | New feature             | `feat(rule): add no-console-log rule`     |
 | `fix`      | Bug fix                 | `fix(rule): handle edge case in parser`   |
 | `docs`     | Documentation           | `docs(readme): update installation guide` |
-| `style`    | Code style (formatting) | `style(utils): format code with prettier` |
+| `style`    | Code style (formatting) | `style(utils): format code with oxfmt` |
 | `refactor` | Code refactoring        | `refactor(rule): simplify rule logic`     |
 | `test`     | Tests                   | `test(rule): add tests for edge cases`    |
 | `chore`    | Maintenance             | `chore(deps): update dependencies`        |
