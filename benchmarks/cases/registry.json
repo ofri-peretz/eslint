@@ -10069,6 +10069,246 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0386",
+      "added": "2026-12-26",
+      "title": "Conditional object spreads use one style: violation",
+      "rationale": "unicorn/consistent-conditional-object-spread covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "({ ...(c ? { a } : {}) });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-conditional-object-spread",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-conditional-object-spread.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0387",
+      "added": "2026-12-26",
+      "title": "A destructured property is read through its binding: violation",
+      "rationale": "unicorn/consistent-destructuring covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const { a } = o;\no.a;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-destructuring",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-destructuring.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0388",
+      "added": "2026-12-26",
+      "title": "Decorators of an exported class sit in one position relative to export: violation",
+      "rationale": "unicorn/consistent-export-decorator-position covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "@a export class A {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-export-decorator-position",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-export-decorator-position.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0389",
+      "added": "2026-12-26",
+      "title": "Functions use one syntax per role: violation",
+      "rationale": "unicorn/consistent-function-style covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const f = () => 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-function-style",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-function-style.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0390",
+      "added": "2026-12-26",
+      "title": "A literal `${` in a template is escaped as `\\${`: violation",
+      "rationale": "unicorn/consistent-template-literal-escape covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "`$\\{a}`;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-template-literal-escape",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-template-literal-escape.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0391",
+      "added": "2026-12-26",
+      "title": "Tuple elements are all labelled or all unlabelled: violation",
+      "rationale": "unicorn/consistent-tuple-labels covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "type T = [a: string, number];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-tuple-labels",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-tuple-labels.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0392",
+      "added": "2026-12-26",
+      "title": "Default exported functions and classes use one declaration style: violation",
+      "rationale": "unicorn/default-export-style covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f() {}\nexport default f;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/default-export-style",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/default-export-style.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0393",
+      "added": "2026-12-26",
+      "title": "data-* attributes are accessed one way: violation",
+      "rationale": "unicorn/dom-node-dataset covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "el.getAttribute('data-a');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/dom-node-dataset",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/dom-node-dataset.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0394",
+      "added": "2026-12-26",
+      "title": "Empty braces hold no whitespace: violation",
+      "rationale": "unicorn/empty-brace-spaces covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = {   };\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/empty-brace-spaces",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/empty-brace-spaces.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0395",
+      "added": "2026-12-26",
+      "title": "Hex digits in escape sequences use one case: violation",
+      "rationale": "unicorn/escape-case covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "'\\xaf';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/escape-case",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/escape-case.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

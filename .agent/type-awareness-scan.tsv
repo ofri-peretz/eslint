@@ -703,3 +703,13 @@ conventions	consistent-arrow-return-style	unaware
 conventions	consistent-boolean-name	unaware	
 conventions	consistent-class-member-order	unaware	
 conventions	consistent-compound-words	unaware	
+conventions	consistent-conditional-object-spread	unaware	
+conventions	consistent-destructuring	unaware	
+conventions	consistent-export-decorator-position	unaware	
+conventions	consistent-function-style	unaware	
+conventions	consistent-template-literal-escape	unaware	
+conventions	consistent-tuple-labels	unaware	
+conventions	default-export-style	unaware	
+conventions	dom-node-dataset	unaware	
+conventions	empty-brace-spaces	unaware	
+conventions	escape-case	unaware	

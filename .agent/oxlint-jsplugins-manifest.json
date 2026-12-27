@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-25",
+  "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 696,
-  "oxlintCompatible": 696,
+  "totalRules": 706,
+  "oxlintCompatible": 706,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -388,7 +388,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 63,
+      "ruleCount": 73,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -475,7 +475,19 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/consistent-conditional-object-spread",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/consistent-date-clone",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-destructuring",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -493,6 +505,18 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/consistent-export-decorator-position",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-function-style",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/consistent-json-file-read",
           "portability": "compatible",
           "blockers": [],
@@ -500,6 +524,18 @@
         },
         {
           "name": "conventions/consistent-optional-chaining",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-template-literal-escape",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-tuple-labels",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -517,7 +553,31 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/default-export-style",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/dom-node-dataset",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/elseif-without-else",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/empty-brace-spaces",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/escape-case",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
