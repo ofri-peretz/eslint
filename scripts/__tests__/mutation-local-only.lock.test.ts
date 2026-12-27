@@ -5,6 +5,8 @@
  *
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"run: npm run --silent check:format-drift","replace":"run: npm run mutation -- --all"}
  * @provenBy {"file":"scripts/mutation.mts","find":"'run', '--container',","replace":"'run',"}
+ * @provenBy {"file":"scripts/mutation.mts","find":"path.relative(pluginDir, CONFIG)","replace":"CONFIG"}
+ * @provenBy {"file":"scripts/mutation/oxmutate.config.mjs","find":"'MUTATION_MUTATE', ","replace":""}
  * @provenBy {"file":"scripts/lib/mutation-score.ts","find":"bin.size + size <= SHARD_MUTANTS","replace":"true"}
  */
 
@@ -72,6 +74,18 @@ describe('mutation testing stays off GitHub Actions', () => {
     expect(readFileSync(join(ROOT, 'scripts/mutation.mts'), 'utf8')).toContain(
       "'run', '--container',",
     );
+  });
+
+  it('the container can find the config and what to mutate', () => {
+    const script = readFileSync(join(ROOT, 'scripts/mutation.mts'), 'utf8');
+    expect(script).toContain('path.relative(pluginDir, CONFIG)');
+    const config = readFileSync(
+      join(ROOT, 'scripts/mutation/oxmutate.config.mjs'),
+      'utf8',
+    );
+    const forwarded = /\benv: \[([^\]]*)\]/.exec(config)?.[1] ?? '';
+    const read = config.matchAll(/process\.env\.(MUTATION_\w+)/g);
+    for (const [, name] of read) expect(forwarded).toContain(`'${name}'`);
   });
 });
 

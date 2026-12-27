@@ -171,7 +171,9 @@ function runOxmutate(
 ): boolean {
   // `--no`: never let npx fetch a package on a miss. `--container`: on the host
   // every mutant is new files and processes for the virus scanner to read.
-  const args = ['--no', 'oxmutate', 'run', '--container', '--config', CONFIG];
+  // The config path is relative: the container has the repo, not this machine's paths.
+  const config = path.relative(pluginDir, CONFIG);
+  const args = ['--no', 'oxmutate', 'run', '--container', '--config', config];
   if (concurrency) args.push('--concurrency', concurrency);
   const r = spawnSync('npx', args, {
     cwd: pluginDir,
