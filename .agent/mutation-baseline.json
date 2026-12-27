@@ -2151,7 +2151,57 @@
       ]
     },
     "lambda-security": {
-      "rules": {},
+      "rules": {
+        "no-open-admin-port": {
+          "score": 88.9,
+          "killed": 153,
+          "survived": 19,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-overly-permissive-iam-policy": {
+          "score": 93.7,
+          "killed": 194,
+          "survived": 12,
+          "noCoverage": 1,
+          "timeout": 0
+        },
+        "no-public-api-gateway-method": {
+          "score": 79.2,
+          "killed": 65,
+          "survived": 17,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-public-database-instance": {
+          "score": 89.6,
+          "killed": 52,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-encrypted-messaging": {
+          "score": 96.1,
+          "killed": 75,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-encrypted-storage": {
+          "score": 95.5,
+          "killed": 129,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-secure-s3-bucket": {
+          "score": 87.8,
+          "killed": 144,
+          "survived": 20,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
       "pending": [
         "no-env-logging",
         "no-error-swallowing",
@@ -2159,7 +2209,6 @@
         "no-exposed-error-details",
         "no-hardcoded-credentials-sdk",
         "no-missing-authorization-check",
-        "no-overly-permissive-iam-policy",
         "no-permissive-cors-middy",
         "no-permissive-cors-response",
         "no-secrets-in-env",
@@ -2167,6 +2216,7 @@
         "no-unvalidated-event-body",
         "no-user-controlled-requests",
         "require-timeout-handling",
+        "utils/cdk-construct",
         "utils/handler-params",
         "utils/lambda-evidence",
         "utils/response-position"

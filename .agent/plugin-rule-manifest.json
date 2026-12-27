@@ -1164,6 +1164,36 @@
     }
   },
   "eslint-plugin-lambda-security": {
+    "require-secure-s3-bucket": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-encrypted-messaging": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-open-admin-port": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-encrypted-storage": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-public-api-gateway-method": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-public-database-instance": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-env-logging": {
       "environment": "lambda",
       "detection": "structural-api",

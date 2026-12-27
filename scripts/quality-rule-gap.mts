@@ -433,7 +433,10 @@ const MAP: Record<string, string> = {
     'covered:conventions/shorthand-property-grouping',
   'sonarjs/arrow-function-convention':
     'covered:conventions/arrow-function-convention',
-  'sonarjs/no-angular-bypass-sanitization': 'framework:Angular',
+  'sonarjs/no-angular-bypass-sanitization':
+    'covered:browser-security/no-angular-bypass-sanitization',
+  'sonarjs/disabled-resource-integrity':
+    'covered:browser-security/require-subresource-integrity',
   'sonarjs/no-vue-class-component': 'framework:Vue',
   'sonarjs/no-vue-mixins': 'framework:Vue',
   'sonarjs/no-mutate-reactive-state-in-updated-hook': 'framework:Vue',

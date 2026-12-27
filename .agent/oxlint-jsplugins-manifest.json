@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-27",
   "totalPlugins": 33,
-  "totalRules": 740,
-  "oxlintCompatible": 740,
+  "totalRules": 746,
+  "oxlintCompatible": 746,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1600,7 +1600,7 @@
       "short": "lambda-security",
       "shim": "tools/oxlint-plugins/interlace-lambda-security.cjs",
       "subpath": "eslint-plugin-lambda-security/oxlint",
-      "ruleCount": 14,
+      "ruleCount": 20,
       "rules": [
         {
           "name": "no-env-logging",
@@ -1639,6 +1639,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-open-admin-port",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-overly-permissive-iam-policy",
           "portability": "compatible",
           "blockers": [],
@@ -1652,6 +1658,18 @@
         },
         {
           "name": "no-permissive-cors-response",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-public-api-gateway-method",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-public-database-instance",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1676,6 +1694,24 @@
         },
         {
           "name": "no-user-controlled-requests",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-encrypted-messaging",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-encrypted-storage",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-secure-s3-bucket",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -5024,13 +5060,19 @@
       "no-exposed-error-details",
       "no-hardcoded-credentials-sdk",
       "no-missing-authorization-check",
+      "no-open-admin-port",
       "no-overly-permissive-iam-policy",
       "no-permissive-cors-middy",
       "no-permissive-cors-response",
+      "no-public-api-gateway-method",
+      "no-public-database-instance",
       "no-secrets-in-env",
       "no-unbounded-batch-processing",
       "no-unvalidated-event-body",
       "no-user-controlled-requests",
+      "require-encrypted-messaging",
+      "require-encrypted-storage",
+      "require-secure-s3-bucket",
       "require-timeout-handling"
     ],
     "maintainability": [

@@ -11135,6 +11135,174 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0449",
+      "added": "2026-12-27",
+      "title": "a CDK volume without encryption",
+      "rationale": "An EBS volume created without `encrypted: true` stores data in clear text. (CWE-311). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-311",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as ec2 from 'aws-cdk-lib/aws-ec2';\nimport { Stack } from 'aws-cdk-lib';\n\nexport class DataStack extends Stack {\n  constructor(scope: any, id: string) {\n    super(scope, id);\n    // No `encrypted`: the volume and every snapshot of it hold clear text.\n    new ec2.Volume(this, 'Data', {\n      availabilityZone: 'us-east-1a',\n      size: undefined as never,\n    });\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-encrypted-storage",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-encrypted-storage/require-encrypted-storage.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0450",
+      "added": "2026-12-27",
+      "title": "a CDK API method with no authorization",
+      "rationale": "`authorizationType: NONE` lets anyone call the method. (CWE-306). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-306",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as apigw from 'aws-cdk-lib/aws-apigateway';\n\nexport function wire(\n  orders: apigw.Resource,\n  integration: apigw.Integration,\n): void {\n  // Anyone on the internet can call this method.\n  orders.addMethod('GET', integration, {\n    authorizationType: apigw.AuthorizationType.NONE,\n  });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-public-api-gateway-method",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-public-api-gateway-method/no-public-api-gateway-method.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0451",
+      "added": "2026-12-27",
+      "title": "a publicly accessible CDK database",
+      "rationale": "`publiclyAccessible: true` puts the database on the internet. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as rds from 'aws-cdk-lib/aws-rds';\nimport { Stack } from 'aws-cdk-lib';\n\nexport class DbStack extends Stack {\n  constructor(scope: any, id: string, engine: rds.IInstanceEngine, vpc: any) {\n    super(scope, id);\n    // A public address: the security group is the only thing in front of the engine.\n    new rds.DatabaseInstance(this, 'Db', {\n      engine,\n      vpc,\n      publiclyAccessible: true,\n    });\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-public-database-instance",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-public-database-instance/no-public-database-instance.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0452",
+      "added": "2026-12-27",
+      "title": "a CDK policy statement that allows privilege escalation",
+      "rationale": "`iam:PassRole` on every resource lets the holder hand itself a stronger role. (CWE-269). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-269",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as iam from 'aws-cdk-lib/aws-iam';\nexport const s = new iam.PolicyStatement({ actions: ['iam:PassRole'], resources: ['*'] });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-overly-permissive-iam-policy",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-overly-permissive-iam-policy/cdk-policy.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0453",
+      "added": "2026-12-27",
+      "title": "a CDK bucket with public read access",
+      "rationale": "`publicReadAccess: true` lets anyone read the objects. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as s3 from 'aws-cdk-lib/aws-s3';\n\nexport function uploads(scope) {\n  return new s3.Bucket(scope, 'Uploads', { publicReadAccess: true });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-secure-s3-bucket",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-secure-s3-bucket/require-secure-s3-bucket.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0454",
+      "added": "2026-12-27",
+      "title": "a CDK topic without a key",
+      "rationale": "An SNS topic without a KMS key stores messages in clear text. (CWE-311). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-311",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as sns from 'aws-cdk-lib/aws-sns';\n\nexport function events(scope) {\n  return new sns.Topic(scope, 'Events');\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-encrypted-messaging",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-encrypted-messaging/require-encrypted-messaging.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0455",
+      "added": "2026-12-27",
+      "title": "SSH open to every address",
+      "rationale": "Port 22 open to 0.0.0.0/0 exposes the host to the internet. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as ec2 from 'aws-cdk-lib/aws-ec2';\n\nexport function ssh(securityGroup) {\n  securityGroup.addIngressRule(ec2.Peer.anyIpv4(), ec2.Port.tcp(22));\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-open-admin-port",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-open-admin-port/no-open-admin-port.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
