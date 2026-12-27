@@ -1,9 +1,44 @@
 {
-  "releaseCount": 1922,
+  "releaseCount": 1926,
   "packageCount": 68,
-  "entryCount": 3901,
+  "entryCount": 3906,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.8.0",
+      "date": "2026-12-26T22:47:38Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "twenty maintainability rules close gaps against eslint-plugin-unicorn: `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.8.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.8.0",
+      "date": "2026-12-26T22:46:12Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "twenty maintainability rules close gaps against eslint-plugin-unicorn: `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
@@ -38312,6 +38347,21 @@
     {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
+      "version": "4.4.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add 10 rules from the quality gap: `prefer-array-flat`, `prefer-array-flat-map`, `prefer-array-from-async`, `prefer-array-from-map`, `prefer-array-from-range`, `prefer-array-index-of`, `prefer-array-iterable-methods`, `prefer-array-last-methods`, `prefer-array-slice`, `prefer-array-some`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
       "version": "4.3.1",
       "date": null,
       "isApp": false,
@@ -38650,6 +38700,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-import-next@4.1.2`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.4.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.4.0`",
           "pr": null
         }
       ]

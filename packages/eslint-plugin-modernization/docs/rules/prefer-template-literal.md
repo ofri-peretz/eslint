@@ -8,8 +8,8 @@ autofix: code
 
 > **Keywords:** template literal, string concatenation, plus operator, interpolation, ESLint rule, ES2015, auto-fix, LLM-optimized
 
-
 <!-- @rule-summary -->
+
 Prefer template literals over string concatenation with runtime values
 <!-- @/rule-summary -->
 
@@ -17,13 +17,13 @@ Prefer template literals over string concatenation with `+` when at least one op
 
 ## Quick Summary
 
-| Aspect         | Details                                                                  |
-| -------------- | ------------------------------------------------------------------------ |
-| **Severity**   | Warning (modern JavaScript)                                              |
-| **Auto-Fix**   | ✅ Yes (replaces `+` chain with a template literal)                      |
-| **Category**   | Modernization |
-| **ESLint MCP** | ✅ Optimized for ESLint MCP integration                                  |
-| **Best For**   | ES2015+ codebases, cleaner string building                               |
+| Aspect         | Details                                             |
+| -------------- | --------------------------------------------------- |
+| **Severity**   | Warning (modern JavaScript)                         |
+| **Auto-Fix**   | ✅ Yes (replaces `+` chain with a template literal) |
+| **Category**   | Modernization                                       |
+| **ESLint MCP** | ✅ Optimized for ESLint MCP integration             |
+| **Best For**   | ES2015+ codebases, cleaner string building          |
 
 ## Rule Details
 
@@ -33,10 +33,10 @@ Pure string-literal concatenation (`"foo" + "bar"`) and numeric addition (`1 + 2
 
 ### Why This Matters
 
-| Issue                    | Impact                                     | Solution                       |
-| ------------------------ | ------------------------------------------ | ------------------------------ |
-| 📖 **Readability**       | Mixed `+` chains are hard to scan          | Use a `${expr}` placeholder    |
-| 🐛 **Implicit coercion** | `+` coerces operands unpredictably         | Interpolation is unambiguous   |
+| Issue                    | Impact                                      | Solution                         |
+| ------------------------ | ------------------------------------------- | -------------------------------- |
+| 📖 **Readability**       | Mixed `+` chains are hard to scan           | Use a `${expr}` placeholder      |
+| 🐛 **Implicit coercion** | `+` coerces operands unpredictably          | Interpolation is unambiguous     |
 | 🔄 **Consistency**       | Multiple string-building styles in codebase | Standardize on template literals |
 
 ## Examples
@@ -45,9 +45,9 @@ Pure string-literal concatenation (`"foo" + "bar"`) and numeric addition (`1 + 2
 
 ```javascript
 // String concatenation with runtime value
-const greeting = "Hello, " + name + "!";
-const path = "/api/v1/" + resource + "/" + id;
-const message = "Error: " + err.message;
+const greeting = 'Hello, ' + name + '!';
+const path = '/api/v1/' + resource + '/' + id;
+const message = 'Error: ' + err.message;
 ```
 
 ### ✅ Correct
@@ -58,7 +58,7 @@ const greeting = `Hello, ${name}!`;
 const path = `/api/v1/${resource}/${id}`;
 const message = `Error: ${err.message}`;
 // Pure string concat is fine (no runtime values)
-const url = "https://" + "example.com";
+const url = 'https://' + 'example.com';
 ```
 
 ## Configuration Examples

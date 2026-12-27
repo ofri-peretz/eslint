@@ -10191,7 +10191,737 @@
       "peers": []
     },
     {
+      "id": "ILB-0420",
+      "added": "2026-12-26",
+      "title": "A nested ternary repeats a branch of its parent, so one && or || says the same",
+      "rationale": "unicorn/no-unnecessary-nested-ternary covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "a ? (b ? x : y) : y;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-nested-ternary",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-nested-ternary.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0421",
+      "added": "2026-12-26",
+      "title": "A parameter receives the same literal at every call site, so it is not a parameter",
+      "rationale": "unicorn/no-unnecessary-parameters covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a) { return a; } f(1); f(1);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-parameters",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-parameters.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0422",
+      "added": "2026-12-26",
+      "title": "A polyfill package is imported for a built-in every targeted runtime already has",
+      "rationale": "unicorn/no-unnecessary-polyfills covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import assign from 'object-assign';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-polyfills",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-polyfills.test.ts",
+          "options": [
+            {
+              "targets": {
+                "chrome": "120",
+                "firefox": "120",
+                "safari": "17",
+                "node": "20"
+              }
+            }
+          ]
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0423",
+      "added": "2026-12-26",
+      "title": "slice is given an Infinity end, which is what omitting it already does",
+      "rationale": "unicorn/no-unnecessary-slice-end covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = 'abc'; s.slice(1, Infinity);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-slice-end",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-slice-end.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0424",
+      "added": "2026-12-26",
+      "title": "splice() with no arguments removes nothing and allocates an unused array",
+      "rationale": "unicorn/no-unnecessary-splice covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [1, 2]; a.splice();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-splice",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-splice.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0425",
+      "added": "2026-12-26",
+      "title": "A string is trimmed before a check that the whitespace cannot change",
+      "rationale": "unicorn/no-unnecessary-string-trim covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "Object.keys(x).join(',').trim().startsWith('x');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unnecessary-string-trim",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unnecessary-string-trim.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0426",
+      "added": "2026-12-26",
+      "title": "The result of a non-mutating built-in method is discarded, so the call does nothing",
+      "rationale": "unicorn/no-unused-builtin-method-return covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a: string) { a.split(',').map(f); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-builtin-method-return",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-builtin-method-return.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0427",
+      "added": "2026-12-26",
+      "title": "A lazy iterator helper is never consumed, so its callback never runs",
+      "rationale": "unicorn/no-unused-iterator-helper covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a: string) { a.split(',').values().map(g); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-iterator-helper",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-iterator-helper.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0428",
+      "added": "2026-12-26",
+      "title": "A property of a local object is never read",
+      "rationale": "unicorn/no-unused-properties covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const config = { a: 1, b: 2 }; use(config.a);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-properties",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-properties.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0429",
+      "added": "2026-12-26",
+      "title": "A predicate result is converted to boolean where only truthiness is read",
+      "rationale": "unicorn/no-useless-boolean-cast covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a: string) { a.split(',').filter(item => !!item.ok); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-boolean-cast",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-boolean-cast.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0430",
+      "added": "2026-12-26",
+      "title": "A value is coerced to the type it already has",
+      "rationale": "unicorn/no-useless-coercion covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "String('a');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-coercion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-coercion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0431",
+      "added": "2026-12-26",
+      "title": "A collection is constructed from an empty collection",
+      "rationale": "unicorn/no-useless-collection-argument covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "new Set([]);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-collection-argument",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-collection-argument.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0432",
+      "added": "2026-12-26",
+      "title": "A compound assignment cannot change its target",
+      "rationale": "unicorn/no-useless-compound-assignment covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let x = 1; x += 0;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-compound-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-compound-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0433",
+      "added": "2026-12-26",
+      "title": "A has() check guards a delete() that is already safe without it",
+      "rationale": "unicorn/no-useless-delete-check covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const m = new Map(); if (m.has(k)) m.delete(k);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-delete-check",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-delete-check.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0434",
+      "added": "2026-12-26",
+      "title": "Error.captureStackTrace repeats what the Error constructor already recorded",
+      "rationale": "unicorn/no-useless-error-capture-stack-trace covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class E extends Error { constructor() { super(); Error.captureStackTrace(this, new.target); } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-error-capture-stack-trace",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-error-capture-stack-trace.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0435",
+      "added": "2026-12-26",
+      "title": "An empty-object fallback is spread, which spreads undefined just as well",
+      "rationale": "unicorn/no-useless-fallback-in-spread covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "x = { ...(a || {}) };\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-fallback-in-spread",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-fallback-in-spread.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0436",
+      "added": "2026-12-26",
+      "title": "An iterator is collected into an array for a consumer that accepts the iterator",
+      "rationale": "unicorn/no-useless-iterator-to-array covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "new Set([1, 2].values().toArray());\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-iterator-to-array",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-iterator-to-array.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0437",
+      "added": "2026-12-26",
+      "title": "A non-empty check guards some(), which is already false on an empty array",
+      "rationale": "unicorn/no-useless-length-check covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [1, 2]; const r = a.length > 0 && a.some(x => x);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-length-check",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-length-check.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0438",
+      "added": "2026-12-26",
+      "title": "A constant operand of a logical expression never affects the result",
+      "rationale": "unicorn/no-useless-logical-operand covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "y = true && x;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-logical-operand",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-logical-operand.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0439",
+      "added": "2026-12-26",
+      "title": "A tail call recurses where a loop does the same work without growing the stack",
+      "rationale": "unicorn/no-useless-recursion covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function gcd(a, b) { if (b === 0) return a; return gcd(b, a % b); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-recursion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-recursion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0386",
+      "added": "2026-12-24",
+      "title": "existence check built from filter().length",
+      "rationale": "`items.filter(fn).length > 0` builds a whole array and keeps scanning after the first match; `items.some(fn)` stops there. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const ok = items.filter((i) => i.ok).length > 0;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-some",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-some.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0387",
+      "added": "2026-12-24",
+      "title": "flatMap with an identity callback to flatten",
+      "rationale": "`items.flatMap((x) => x)` runs a callback per element to do what `items.flat()` does directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const flat = items.flatMap((x) => x);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-flat",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0388",
+      "added": "2026-12-24",
+      "title": "map(...).flat() to flatten once",
+      "rationale": "`items.map(fn).flat()` allocates an intermediate array that `items.flatMap(fn)` avoids. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const out = items.map((x) => [x, x]).flat();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-flat-map",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-flat-map.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0389",
+      "added": "2026-12-24",
+      "title": "collecting a for-await loop into an array",
+      "rationale": "`for await (const x of it) out.push(x)` into an empty array is `await Array.fromAsync(it)` with more code and a mutable binding. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const out = [];\nfor await (const chunk of stream) out.push(chunk);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-from-async",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-async.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
       "id": "ILB-0396",
+      "added": "2026-12-24",
+      "title": "Array.from(...).map(...) building two arrays",
+      "rationale": "`Array.from(set).map(fn)` allocates an intermediate array; `Array.from(set, fn)` maps while copying. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const doubled = Array.from(set).map((x) => x * 2);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-from-map",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-map.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0397",
+      "added": "2026-12-24",
+      "title": "range built with spread Array(n).keys()",
+      "rationale": "`[...Array(5).keys()]` goes through a sparse array and an iterator to produce what `Array.from({ length: 5 }, ...)` states directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const range = [...Array(5).keys()];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-from-range",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-from-range.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0398",
+      "added": "2026-12-24",
+      "title": "findIndex with a strict-equality callback",
+      "rationale": "`items.findIndex((item) => item === target)` is `items.indexOf(target)` with a callback call per element. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const index = items.findIndex((item) => item === target);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-index-of",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-index-of.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0399",
+      "added": "2026-12-24",
+      "title": "entries() loop with an unused index",
+      "rationale": "`for (const [, v] of xs.entries())` allocates a pair per element to throw the index away. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const xs = [1, 2];\nfor (const [, v] of xs.entries()) log(v);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-iterable-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-iterable-methods.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0400",
+      "added": "2026-12-24",
+      "title": "reversing a copy to find from the end",
+      "rationale": "`items.toReversed().find(fn)` copies and reverses the array just to search it backwards. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const last = items.toReversed().find((i) => i.ok);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-last-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-last-methods.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0401",
+      "added": "2026-12-24",
+      "title": "splice(start)[i] used only to read",
+      "rationale": "`items.splice(1)[0]` reads one element but also deletes everything after the first item from `items`. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const first = items.splice(1)[0];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-array-slice",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-array-slice.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0440",
       "added": "2026-12-26",
       "title": "a CDK volume without encryption",
       "rationale": "An EBS volume created without `encrypted: true` stores data in clear text. (CWE-311). Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -10215,7 +10945,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0397",
+      "id": "ILB-0441",
       "added": "2026-12-26",
       "title": "a CDK API method with no authorization",
       "rationale": "`authorizationType: NONE` lets anyone call the method. (CWE-306). Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -10239,7 +10969,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0398",
+      "id": "ILB-0442",
       "added": "2026-12-26",
       "title": "a publicly accessible CDK database",
       "rationale": "`publiclyAccessible: true` puts the database on the internet. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -10263,7 +10993,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0399",
+      "id": "ILB-0443",
       "added": "2026-12-26",
       "title": "a CDK policy statement that allows privilege escalation",
       "rationale": "`iam:PassRole` on every resource lets the holder hand itself a stronger role. (CWE-269). Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -10287,7 +11017,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0400",
+      "id": "ILB-0444",
       "added": "2026-12-26",
       "title": "a CDK bucket with public read access",
       "rationale": "`publicReadAccess: true` lets anyone read the objects. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -10311,7 +11041,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0401",
+      "id": "ILB-0445",
       "added": "2026-12-26",
       "title": "a CDK topic without a key",
       "rationale": "An SNS topic without a KMS key stores messages in clear text. (CWE-311). Constructed from the rule's own docs; not observed in a third-party repository.",
@@ -10335,7 +11065,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0402",
+      "id": "ILB-0446",
       "added": "2026-12-26",
       "title": "SSH open to every address",
       "rationale": "Port 22 open to 0.0.0.0/0 exposes the host to the internet. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",

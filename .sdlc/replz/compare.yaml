@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 75bb708200aa
-    head: 769b111fc337
+    base: 2dc6ae6972c0
+    head: 15f6387e44cf
     reason: >-
-      modernization/prefer-add-event-listener is new and reports the `ws.onmessage = ...`
-      assignment at browser-security/no-eval/safe/case-01.js:9, which is the pattern it exists
-      for. That fixture is safe for no-eval only.
+      modernization/prefer-array-from-map is new and reports
+      `Array.from(crypto.randomBytes(length)).map(...)` at
+      CWE-330/vulnerable/password-modulo-random-bytes.js:18, which is the pattern it exists for.
