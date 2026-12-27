@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **752 of 896**
-rules (83.9%) run on both engines. The 144 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **752 of 904**
+rules (83.1%) run on both engines. The 152 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -30,7 +30,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | anthropic-security  |           3 / 3 |    100% |     105 / 105 |    100% |
 | browser-security    |         51 / 51 |    100% |   3678 / 3678 |    100% |
 | cli-floor           |           4 / 4 |    100% |     182 / 182 |    100% |
-| conventions         |         15 / 81 |   18.5% |     581 / 585 |   99.3% |
+| conventions         |         15 / 89 |   16.8% |     581 / 585 |   99.3% |
 | drizzle-security    |           4 / 4 |    100% |       86 / 86 |    100% |
 | express-security    |         28 / 32 |   87.5% |   1582 / 1582 |    100% |
 | gemini-security     |           3 / 3 |    100% |       72 / 72 |    100% |
@@ -60,7 +60,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |       752 / 896 |   83.9% | 41341 / 41435 |   99.7% |
+| **all**             |       752 / 904 |   83.1% | 41341 / 41435 |   99.7% |
 
 ## Why the rest are ESLint-only
 
@@ -70,7 +70,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |   126 |
+| No RuleTester cases to measure        | `unmeasured`      |   134 |
 
 | Rule                                                       | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :--------------------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -123,11 +123,19 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `conventions/no-duplicated-guidance`                       | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-fixme-tag`                                 | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-for-each`                                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-keyword-prefix`                            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-manually-wrapped-comments`                 | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-nested-incdec`                             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-non-function-verb-prefix`                  | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (hasParserServices).                                                                                                                                   |
+| `conventions/no-null`                                      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-sonar-comments`                            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-static-only-class`                         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-this-assignment`                           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-todo-tag`                                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-typeof-undefined`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-undefined-assignment`                      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-unreadable-array-destructuring`            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `conventions/no-unreadable-for-of-expression`              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/no-useless-re-export`                         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/prefer-export-from`                           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `conventions/prefer-object-literal`                        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |

@@ -721,3 +721,11 @@ conventions	no-array-reduce	unaware
 conventions	no-asterisk-prefix-in-documentation-comments	unaware	
 conventions	no-await-expression-member	unaware	
 conventions	no-for-each	unaware	
+conventions	no-keyword-prefix	unaware	
+conventions	no-manually-wrapped-comments	unaware	
+conventions	no-null	unaware	
+conventions	no-static-only-class	unaware	
+conventions	no-this-assignment	unaware	
+conventions	no-typeof-undefined	unaware	
+conventions	no-unreadable-array-destructuring	unaware	
+conventions	no-unreadable-for-of-expression	unaware	

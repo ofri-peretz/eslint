@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-27",
   "totalPlugins": 33,
-  "totalRules": 714,
-  "oxlintCompatible": 714,
+  "totalRules": 722,
+  "oxlintCompatible": 722,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -388,7 +388,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 81,
+      "ruleCount": 89,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -709,7 +709,19 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-keyword-prefix",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-magic-numbers",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-manually-wrapped-comments",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -727,6 +739,12 @@
           "isTypeAware": true
         },
         {
+          "name": "conventions/no-null",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-raw-cross-property-href",
           "portability": "compatible",
           "blockers": [],
@@ -739,13 +757,43 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-static-only-class",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-this-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-todo-tag",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-typeof-undefined",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-undefined-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-unreadable-array-destructuring",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-unreadable-for-of-expression",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4716,13 +4764,21 @@
       "no-fixme-tag",
       "no-for-each",
       "no-json-schema-tags",
+      "no-keyword-prefix",
       "no-magic-numbers",
+      "no-manually-wrapped-comments",
       "no-nested-incdec",
       "no-non-function-verb-prefix",
+      "no-null",
       "no-raw-cross-property-href",
       "no-sonar-comments",
+      "no-static-only-class",
+      "no-this-assignment",
       "no-todo-tag",
+      "no-typeof-undefined",
       "no-undefined-assignment",
+      "no-unreadable-array-destructuring",
+      "no-unreadable-for-of-expression",
       "no-useless-re-export",
       "prefer-code-point",
       "prefer-dependency-version-strategy",

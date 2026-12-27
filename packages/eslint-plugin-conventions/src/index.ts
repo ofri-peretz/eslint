@@ -84,6 +84,14 @@ import { noArrayReduce } from './rules/conventions/no-array-reduce';
 import { noAsteriskPrefixInDocumentationComments } from './rules/conventions/no-asterisk-prefix-in-documentation-comments';
 import { noAwaitExpressionMember } from './rules/conventions/no-await-expression-member';
 import { noForEach } from './rules/conventions/no-for-each';
+import { noKeywordPrefix } from './rules/conventions/no-keyword-prefix';
+import { noManuallyWrappedComments } from './rules/conventions/no-manually-wrapped-comments';
+import { noNull } from './rules/conventions/no-null';
+import { noStaticOnlyClass } from './rules/conventions/no-static-only-class';
+import { noThisAssignment } from './rules/conventions/no-this-assignment';
+import { noTypeofUndefined } from './rules/conventions/no-typeof-undefined';
+import { noUnreadableArrayDestructuring } from './rules/conventions/no-unreadable-array-destructuring';
+import { noUnreadableForOfExpression } from './rules/conventions/no-unreadable-for-of-expression';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -168,6 +176,14 @@ export const rules = {
     noAsteriskPrefixInDocumentationComments,
   'no-await-expression-member': noAwaitExpressionMember,
   'no-for-each': noForEach,
+  'no-keyword-prefix': noKeywordPrefix,
+  'no-manually-wrapped-comments': noManuallyWrappedComments,
+  'no-null': noNull,
+  'no-static-only-class': noStaticOnlyClass,
+  'no-this-assignment': noThisAssignment,
+  'no-typeof-undefined': noTypeofUndefined,
+  'no-unreadable-array-destructuring': noUnreadableArrayDestructuring,
+  'no-unreadable-for-of-expression': noUnreadableForOfExpression,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,

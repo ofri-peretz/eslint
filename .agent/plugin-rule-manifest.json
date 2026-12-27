@@ -573,10 +573,20 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-keyword-prefix": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-magic-numbers": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-manually-wrapped-comments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "no-nested-incdec": {
       "environment": "universal",
@@ -584,6 +594,11 @@
       "confidence": "opt-in"
     },
     "no-non-function-verb-prefix": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-null": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -598,12 +613,37 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "no-static-only-class": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-this-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-todo-tag": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "no-typeof-undefined": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-undefined-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unreadable-array-destructuring": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unreadable-for-of-expression": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"

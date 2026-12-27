@@ -1,0 +1,60 @@
+---
+title: no-static-only-class
+description: "A class with only static members is an object instead."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                        |
+| ------------ | ------------------------------ |
+| **Severity** | Low                            |
+| **Auto-Fix** | None                           |
+| **Category** | Conventions                    |
+| **Same as**  | `unicorn/no-static-only-class` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+class Utils {
+  static parse(text) {
+    return JSON.parse(text);
+  }
+}
+```
+
+### ✅ Correct
+
+```ts
+const utils = {
+  parse: (text) => JSON.parse(text),
+};
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Classes with a superclass, decorators, private or `readonly` members are left alone.
+
+## When Not To Use It
+
+Turn it off if you use static classes as namespaces.

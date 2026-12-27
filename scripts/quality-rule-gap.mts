@@ -107,7 +107,8 @@ const MAP: Record<string, string> = {
   'unicorn/escape-case': 'covered:conventions/escape-case',
   'unicorn/no-leading-empty-lines': 'style:prettier',
   'unicorn/single-line-block-comment-style': 'style:comment style',
-  'unicorn/no-manually-wrapped-comments': 'style:comment style',
+  'unicorn/no-manually-wrapped-comments':
+    'covered:conventions/no-manually-wrapped-comments',
   'unicorn/no-asterisk-prefix-in-documentation-comments':
     'covered:conventions/no-asterisk-prefix-in-documentation-comments',
   'unicorn/consistent-arrow-return-style':
@@ -436,14 +437,16 @@ const MAP: Record<string, string> = {
     'covered:conventions/iteration-fallback-style',
   'unicorn/no-array-reduce': 'covered:conventions/no-array-reduce',
   'unicorn/no-for-each': 'covered:conventions/no-for-each',
-  'unicorn/no-keyword-prefix': 'style:naming',
-  'unicorn/no-null': 'style:bans a valid value',
+  'unicorn/no-keyword-prefix': 'covered:conventions/no-keyword-prefix',
+  'unicorn/no-null': 'covered:conventions/no-null',
   'unicorn/no-await-expression-member':
     'covered:conventions/no-await-expression-member',
-  'unicorn/no-unreadable-array-destructuring': 'style:readability preference',
+  'unicorn/no-unreadable-array-destructuring':
+    'covered:conventions/no-unreadable-array-destructuring',
   'unicorn/no-unreadable-object-destructuring': 'style:readability preference',
   'unicorn/no-unreadable-new-expression': 'style:readability preference',
-  'unicorn/no-unreadable-for-of-expression': 'style:readability preference',
+  'unicorn/no-unreadable-for-of-expression':
+    'covered:conventions/no-unreadable-for-of-expression',
   'unicorn/prefer-identifier-import-export-specifiers': 'style:preference',
   'unicorn/prefer-literal-ascii': 'style:string escapes',
   'unicorn/prefer-string-raw': 'style:string escapes',
@@ -455,13 +458,13 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-then-catch': 'style:preference',
   'unicorn/explicit-timer-delay': 'covered:conventions/explicit-timer-delay',
   'unicorn/consistent-assert': 'style:import shape',
-  'unicorn/no-this-assignment': 'style:preference',
+  'unicorn/no-this-assignment': 'covered:conventions/no-this-assignment',
   'unicorn/prefer-simple-condition-first': 'style:operand order',
-  'unicorn/no-typeof-undefined': 'style:preference',
+  'unicorn/no-typeof-undefined': 'covered:conventions/no-typeof-undefined',
   'unicorn/no-useless-undefined': 'style:preference',
   'unicorn/prefer-unary-minus': 'style:preference',
   'unicorn/prefer-class-fields': 'style:preference',
-  'unicorn/no-static-only-class': 'style:preference',
+  'unicorn/no-static-only-class': 'covered:conventions/no-static-only-class',
   'unicorn/dom-node-dataset': 'covered:conventions/dom-node-dataset',
   'unicorn/no-empty-link-text': 'framework:Markdown',
   'unicorn/require-frontmatter-fields': 'framework:Markdown',

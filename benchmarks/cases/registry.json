@@ -10501,6 +10501,198 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0404",
+      "added": "2026-12-27",
+      "title": "Names are not prefixed with a keyword: violation",
+      "rationale": "unicorn/no-keyword-prefix covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const newUser = create();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-keyword-prefix",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-keyword-prefix.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0405",
+      "added": "2026-12-27",
+      "title": "Comment sentences are not wrapped by hand: violation",
+      "rationale": "unicorn/no-manually-wrapped-comments covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "// This function returns the user that was\n// created by the last call.\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-manually-wrapped-comments",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-manually-wrapped-comments.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0406",
+      "added": "2026-12-27",
+      "title": "undefined is used instead of null: violation",
+      "rationale": "unicorn/no-null covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let user = null;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-null",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-null.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0407",
+      "added": "2026-12-27",
+      "title": "A class with only static members is an object instead: violation",
+      "rationale": "unicorn/no-static-only-class covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class Utils {\n  static parse(text) {\n    return JSON.parse(text);\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-static-only-class",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-static-only-class.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0408",
+      "added": "2026-12-27",
+      "title": "this is not copied into a variable: violation",
+      "rationale": "unicorn/no-this-assignment covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const self = this;\nsetTimeout(function () {\n  self.run();\n});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-this-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-this-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0409",
+      "added": "2026-12-27",
+      "title": "undefined is compared directly, not through typeof: violation",
+      "rationale": "unicorn/no-typeof-undefined covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(value) {\n  return typeof value === 'undefined';\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-typeof-undefined",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-typeof-undefined.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0410",
+      "added": "2026-12-27",
+      "title": "Array destructuring stays readable: violation",
+      "rationale": "unicorn/no-unreadable-array-destructuring covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const [, , third] = list;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-unreadable-array-destructuring",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-unreadable-array-destructuring.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0411",
+      "added": "2026-12-27",
+      "title": "A for...of header iterates a simple expression: violation",
+      "rationale": "unicorn/no-unreadable-for-of-expression covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (const item of a ? b : c) use(item);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-unreadable-for-of-expression",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-unreadable-for-of-expression.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
