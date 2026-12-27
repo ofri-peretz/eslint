@@ -18,7 +18,7 @@ ruleTester.run('require-encrypted-messaging', requireEncryptedMessaging, {
       code: cdk + "new sns.Topic(this, 'T', { masterKey: key });",
     },
     {
-      name: 'L1 topic with a key',
+      name: 'CloudFormation topic with a key',
       code: cdk + "new sns.CfnTopic(this, 'T', { kmsMasterKeyId: id });",
     },
     {
@@ -36,12 +36,12 @@ ruleTester.run('require-encrypted-messaging', requireEncryptedMessaging, {
         "new sqs.Queue(this, 'Q', { encryption: sqs.QueueEncryption.KMS });",
     },
     {
-      name: 'L1 queue with managed SSE',
+      name: 'CloudFormation queue with managed SSE',
       code:
         cdk + "new sqs.CfnQueue(this, 'Q', { sqsManagedSseEnabled: true });",
     },
     {
-      name: 'L1 queue with a key',
+      name: 'CloudFormation queue with a key',
       code: cdk + "new sqs.CfnQueue(this, 'Q', { kmsMasterKeyId: id });",
     },
   ],
@@ -57,7 +57,7 @@ ruleTester.run('require-encrypted-messaging', requireEncryptedMessaging, {
       errors: [{ messageId: 'unencryptedMessaging' }],
     },
     {
-      name: 'L1 topic without a key',
+      name: 'CloudFormation topic without a key',
       code: cdk + "new sns.CfnTopic(this, 'T', {});",
       errors: [{ messageId: 'unencryptedMessaging' }],
     },
@@ -69,12 +69,12 @@ ruleTester.run('require-encrypted-messaging', requireEncryptedMessaging, {
       errors: [{ messageId: 'unencryptedMessaging' }],
     },
     {
-      name: 'L1 queue with nothing set',
+      name: 'CloudFormation queue with nothing set',
       code: cdk + "new sqs.CfnQueue(this, 'Q', {});",
       errors: [{ messageId: 'unencryptedMessaging' }],
     },
     {
-      name: 'L1 queue with managed SSE off',
+      name: 'CloudFormation queue with managed SSE off',
       code:
         cdk + "new sqs.CfnQueue(this, 'Q', { sqsManagedSseEnabled: false });",
       errors: [{ messageId: 'unencryptedMessaging' }],

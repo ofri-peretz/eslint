@@ -71,7 +71,7 @@ ruleTester.run('no-public-database-instance', noPublicDatabaseInstance, {
       errors: [{ messageId: 'publicInstance' }],
     },
     {
-      name: 'an L1 instance',
+      name: 'a CloudFormation instance',
       code:
         rds + "new rds.CfnDBInstance(this, 'D', { publiclyAccessible: true });",
       errors: [{ messageId: 'publicInstance' }],

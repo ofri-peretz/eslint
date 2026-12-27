@@ -29,11 +29,11 @@ ruleTester.run('require-encrypted-storage', requireEncryptedStorage, {
       code: ec2 + "new ec2.Volume(this, 'V', { ...shared });",
     },
     {
-      name: 'the L2 file system encrypts by default',
+      name: 'a construct-library file system encrypts by default',
       code: efs + "new efs.FileSystem(this, 'F', { vpc });",
     },
     {
-      name: 'an encrypted L1 file system',
+      name: 'an encrypted CloudFormation file system',
       code: efs + "new efs.CfnFileSystem(this, 'F', { encrypted: true });",
     },
     {
@@ -83,7 +83,7 @@ ruleTester.run('require-encrypted-storage', requireEncryptedStorage, {
       errors: [{ messageId: 'unencryptedStorage' }],
     },
     {
-      name: 'an L1 volume',
+      name: 'a CloudFormation volume',
       code: ec2 + "new ec2.CfnVolume(this, 'V', { availabilityZone: 'a' });",
       errors: [{ messageId: 'unencryptedStorage' }],
     },
@@ -103,12 +103,12 @@ ruleTester.run('require-encrypted-storage', requireEncryptedStorage, {
       errors: [{ messageId: 'unencryptedStorage' }],
     },
     {
-      name: 'an L2 file system with encrypted false',
+      name: 'a construct-library file system with encrypted false',
       code: efs + "new efs.FileSystem(this, 'F', { encrypted: false });",
       errors: [{ messageId: 'unencryptedStorage' }],
     },
     {
-      name: 'an L1 file system with no prop',
+      name: 'a CloudFormation file system with no prop',
       code: efs + "new efs.CfnFileSystem(this, 'F', {});",
       errors: [{ messageId: 'unencryptedStorage' }],
     },
@@ -130,7 +130,7 @@ ruleTester.run('require-encrypted-storage', requireEncryptedStorage, {
       errors: [{ messageId: 'unencryptedStorage' }],
     },
     {
-      name: 'an L1 domain with no block',
+      name: 'a CloudFormation domain with no block',
       code: os + "new os.CfnDomain(this, 'D', {});",
       errors: [{ messageId: 'unencryptedStorage' }],
     },

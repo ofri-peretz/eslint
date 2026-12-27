@@ -33,13 +33,13 @@ ruleTester.run('no-open-admin-port', noOpenAdminPort, {
         'sg.addIngressRule(ec2.Peer.anyIpv4(), ec2.Port.tcpRange(80, 443));',
     },
     {
-      name: 'L1 HTTPS',
+      name: 'CloudFormation HTTPS',
       code:
         cdk +
         "new ec2.CfnSecurityGroupIngress(this, 'I', { cidrIp: '0.0.0.0/0', fromPort: 443, toPort: 443 });",
     },
     {
-      name: 'L1 private SSH',
+      name: 'CloudFormation private SSH',
       code:
         cdk +
         "new ec2.CfnSecurityGroupIngress(this, 'I', { cidrIp: '10.0.0.0/8', fromPort: 22, toPort: 22 });",
@@ -76,14 +76,14 @@ ruleTester.run('no-open-admin-port', noOpenAdminPort, {
       errors: [{ messageId: 'openAdminPort' }],
     },
     {
-      name: 'L1 open SSH',
+      name: 'CloudFormation open SSH',
       code:
         cdk +
         "new ec2.CfnSecurityGroupIngress(this, 'I', { cidrIp: '0.0.0.0/0', fromPort: 22, toPort: 22 });",
       errors: [{ messageId: 'openAdminPort' }],
     },
     {
-      name: 'L1 open RDP over IPv6',
+      name: 'CloudFormation open RDP over IPv6',
       code:
         cdk +
         "new ec2.CfnSecurityGroupIngress(this, 'I', { cidrIpv6: '::/0', fromPort: 3000, toPort: 4000 });",

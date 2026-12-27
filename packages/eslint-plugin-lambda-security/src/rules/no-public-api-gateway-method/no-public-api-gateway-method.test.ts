@@ -41,11 +41,11 @@ ruleTester.run('no-public-api-gateway-method', noPublicApiGatewayMethod, {
         "import { AuthorizationType } from 'other';\nres.addMethod('GET', integ, { authorizationType: AuthorizationType.NONE });",
     },
     {
-      name: 'a plain NONE string outside an L1 method',
+      name: 'a plain NONE string outside a CloudFormation method',
       code: gw + "const cfg = { authorizationType: 'NONE' };",
     },
     {
-      name: 'a preflight L1 method',
+      name: 'a preflight CloudFormation method',
       code:
         gw +
         "new apigw.CfnMethod(this, 'M', { httpMethod: 'OPTIONS', authorizationType: 'NONE' });",
@@ -84,14 +84,14 @@ ruleTester.run('no-public-api-gateway-method', noPublicApiGatewayMethod, {
       errors: [{ messageId: 'publicMethod' }],
     },
     {
-      name: 'an L1 method with the CloudFormation string',
+      name: 'a CloudFormation method with the CloudFormation string',
       code:
         gw +
         "new apigw.CfnMethod(this, 'M', { httpMethod: 'GET', authorizationType: 'NONE' });",
       errors: [{ messageId: 'publicMethod' }],
     },
     {
-      name: 'an L1 HTTP API route',
+      name: 'a CloudFormation HTTP API route',
       code: "import * as v2 from 'aws-cdk-lib/aws-apigatewayv2';\nnew v2.CfnRoute(this, 'R', { authorizationType: 'NONE' });",
       errors: [{ messageId: 'publicMethod' }],
     },

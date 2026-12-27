@@ -2153,6 +2153,7 @@
         "no-unvalidated-event-body",
         "no-user-controlled-requests",
         "require-timeout-handling",
+        "utils/cdk-construct",
         "utils/handler-params",
         "utils/lambda-evidence",
         "utils/response-position"

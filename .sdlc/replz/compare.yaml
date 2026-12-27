@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 2dc6ae6972c0
-    head: 15f6387e44cf
+    base: 15f6387e44cf
+    head: bd051027cf8c
     reason: >-
-      modernization/prefer-array-from-map is new and reports
-      `Array.from(crypto.randomBytes(length)).map(...)` at
-      CWE-330/vulnerable/password-modulo-random-bytes.js:18, which is the pattern it exists for.
+      The CDK safe fixtures are new. import-next/no-namespace reports
+      `import * as ec2 from 'aws-cdk-lib/aws-ec2'` at
+      CWE-284/safe/cdk-office-ssh.ts:1, which is the import shape it exists to report.
