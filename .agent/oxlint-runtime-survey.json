@@ -992,8 +992,13 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-lambda-security/no-open-admin-port": {
+      "cases": 44,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-lambda-security/no-overly-permissive-iam-policy": {
-      "cases": 28,
+      "cases": 54,
       "failed": 0,
       "examples": []
     },
@@ -1004,6 +1009,16 @@
     },
     "eslint-plugin-lambda-security/no-permissive-cors-response": {
       "cases": 25,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-lambda-security/no-public-api-gateway-method": {
+      "cases": 20,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-lambda-security/no-public-database-instance": {
+      "cases": 15,
       "failed": 0,
       "examples": []
     },
@@ -1024,6 +1039,21 @@
     },
     "eslint-plugin-lambda-security/no-user-controlled-requests": {
       "cases": 35,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-lambda-security/require-encrypted-messaging": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-lambda-security/require-encrypted-storage": {
+      "cases": 48,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-lambda-security/require-secure-s3-bucket": {
+      "cases": 33,
       "failed": 0,
       "examples": []
     },

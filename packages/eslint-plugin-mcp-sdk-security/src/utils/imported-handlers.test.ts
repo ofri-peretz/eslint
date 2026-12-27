@@ -275,4 +275,34 @@ server.tool("c", "desc", { foreground_path: z.string() }, async (params) => crea
       ).map((m) => m.line),
     ).toEqual([3]);
   });
+
+  it('does not parse a neighbour too large to be hand-written', () => {
+    const dir = project({
+      'tool.js': `export function tool(args) { return args.path; }\n`,
+      'bundle.js': `import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { tool } from "./tool.js";
+server.tool("a", { path: z.string() }, tool);
+// ${'x'.repeat(1024 * 1024)}
+`,
+    });
+    const parsed: unknown[] = [];
+    const recording = {
+      parseForESLint(code: string, options: Record<string, unknown>) {
+        parsed.push(path.basename(String(options['filePath'])));
+        return parser.parseForESLint(code, options);
+      },
+    };
+    const file = path.join(dir, 'tool.js');
+    new Linter({ configType: 'flat', cwd: root }).verify(
+      fs.readFileSync(file, 'utf8'),
+      {
+        files: ['**/*.js'],
+        languageOptions: { parser: recording as unknown as Linter.Parser },
+        plugins: { m: plugin as unknown as Linter.Plugin },
+        rules: { 'm/no-path-traversal-in-tool': 'error' },
+      },
+      file,
+    );
+    expect(parsed).toEqual(['tool.js']);
+  });
 });

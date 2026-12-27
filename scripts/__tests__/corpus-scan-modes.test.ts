@@ -146,7 +146,7 @@ describe('corpus-scan modes', () => {
     // defect — a number that depends on cache state nobody declared.
     expect(SOURCE).toContain('let targetsInstalled = true;');
     expect(SOURCE).toMatch(
-      /if \(!existsSync\(path\.join\(dir, 'node_modules'\)\)\) targetsInstalled = false;/,
+      /if \(!existsSync\(path\.join\(dir, 'node_modules'\)\)\)\s+targetsInstalled = false;/,
     );
     expect(SOURCE).toContain('unmeasurableRules(targetsInstalled)');
   });

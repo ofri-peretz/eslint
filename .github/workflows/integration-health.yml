@@ -96,23 +96,14 @@ jobs:
         if: >-
           steps.probe.outcome == 'failure' &&
           (github.event_name != 'workflow_dispatch' || inputs.create-issue)
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          TITLE="Integration health check failed"
-          # One issue, reopened and commented — not a new one every week.
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" \
-            --json number --jq '.[0].number // empty')
-          BODY=$(printf '%s\n\n```\n%s\n```\n\n[Run](%s)\n' \
-            "A live integration probe failed. These check production behaviour, not config, so a failure here means something is broken for real users right now." \
-            "$(cat probe.log)" "$RUN_URL")
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --body "$BODY"
-          fi
+        uses: ./.github/actions/report-failure
+        with:
+          title: Integration health check failed
+          body: >-
+            A live integration probe failed. These check production behaviour, not config, so a
+            failure here means something is broken for real users right now.
+          log: probe.log
+          token: ${{ github.token }}
 
       - name: ⛔ Fail the job when a check failed
         if: steps.probe.outcome == 'failure'

@@ -35,6 +35,7 @@ ruleTester.run('no-client-side-auth-logic', noClientSideAuthLogic, {
     // src/v2/ion/ui-schema/ion-string-handler.js:79 — `secret: true` marks a
     // form field for password rendering. Nothing is authorised here.
     {
+      name: 'a boolean secret flag on a form field is not an auth decision',
       code: 'if (ionFormField.secret === true) { Object.assign(uiSchema, getPasswordUiSchema(settings)) }',
     },
     { code: 'if (field.secret === false) { renderPlain() }', name: 'a boolean flag on a field makes no auth decision' },

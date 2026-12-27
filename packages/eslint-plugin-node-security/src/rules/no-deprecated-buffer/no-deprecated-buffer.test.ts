@@ -24,7 +24,10 @@ describe('no-deprecated-buffer', () => {
         name: 'Buffer.allocUnsafe is the replacement API, not the deprecated constructor',
         code: 'Buffer.allocUnsafe(512)',
       },
-      { code: 'Buffer.concat([a, b])' },
+      {
+        name: 'Buffer.concat is not the deprecated constructor',
+        code: 'Buffer.concat([a, b])',
+      },
       { code: 'const buf = Buffer.from(data, "utf8")' },
 
       // ── Binding resolution (rule-corpus regressions) ────────────────────

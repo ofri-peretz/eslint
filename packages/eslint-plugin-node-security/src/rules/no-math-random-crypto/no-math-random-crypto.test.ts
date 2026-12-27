@@ -56,7 +56,10 @@ describe('no-math-random-crypto', () => {
         code: 'const index = Math.floor(Math.random() * array.length);',
       },
       // Secure alternative
-      { code: 'const token = crypto.randomBytes(32).toString("hex");' },
+      {
+        name: 'a token from crypto.randomBytes is not reported',
+        code: 'const token = crypto.randomBytes(32).toString("hex");',
+      },
       // Benchmark FP lock: Fisher-Yates shuffle assigns to a non-crypto var (`j`)
       // and is not returned from a crypto-named function — must NOT flag.
       {
