@@ -57,6 +57,45 @@ const MAP: Record<string, string> = {
     'covered:maintainability/no-unnecessary-fetch-options',
   'unicorn/no-unnecessary-global-this':
     'covered:maintainability/no-unnecessary-global-this',
+  'unicorn/no-unnecessary-nested-ternary':
+    'covered:maintainability/no-unnecessary-nested-ternary',
+  'unicorn/no-unnecessary-parameters':
+    'covered:maintainability/no-unnecessary-parameters',
+  'unicorn/no-unnecessary-polyfills':
+    'covered:maintainability/no-unnecessary-polyfills',
+  'unicorn/no-unnecessary-slice-end':
+    'covered:maintainability/no-unnecessary-slice-end',
+  'unicorn/no-unnecessary-splice':
+    'covered:maintainability/no-unnecessary-splice',
+  'unicorn/no-unnecessary-string-trim':
+    'covered:maintainability/no-unnecessary-string-trim',
+  'unicorn/no-unused-builtin-method-return':
+    'covered:maintainability/no-unused-builtin-method-return',
+  'unicorn/no-unused-iterator-helper':
+    'covered:maintainability/no-unused-iterator-helper',
+  'unicorn/no-unused-properties':
+    'covered:maintainability/no-unused-properties',
+  'unicorn/no-useless-boolean-cast':
+    'covered:maintainability/no-useless-boolean-cast',
+  'unicorn/no-useless-coercion': 'covered:maintainability/no-useless-coercion',
+  'unicorn/no-useless-collection-argument':
+    'covered:maintainability/no-useless-collection-argument',
+  'unicorn/no-useless-compound-assignment':
+    'covered:maintainability/no-useless-compound-assignment',
+  'unicorn/no-useless-delete-check':
+    'covered:maintainability/no-useless-delete-check',
+  'unicorn/no-useless-error-capture-stack-trace':
+    'covered:maintainability/no-useless-error-capture-stack-trace',
+  'unicorn/no-useless-fallback-in-spread':
+    'covered:maintainability/no-useless-fallback-in-spread',
+  'unicorn/no-useless-iterator-to-array':
+    'covered:maintainability/no-useless-iterator-to-array',
+  'unicorn/no-useless-length-check':
+    'covered:maintainability/no-useless-length-check',
+  'unicorn/no-useless-logical-operand':
+    'covered:maintainability/no-useless-logical-operand',
+  'unicorn/no-useless-recursion':
+    'covered:maintainability/no-useless-recursion',
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
   'unicorn/prefer-string-trim-start-end':
     'covered:modernization/prefer-string-trim-start-end',
@@ -594,35 +633,33 @@ function classify(r: Rule): Row {
   return { ...r, status: 'missing', ours: '' };
 }
 
-const unicornVersion = JSON.parse(
-  fs.readFileSync(
-    path.join(ROOT, 'node_modules/eslint-plugin-unicorn/package.json'),
-    'utf8',
-  ),
-).version;
-const sonarVersion = JSON.parse(
-  fs.readFileSync(
-    path.join(ROOT, 'node_modules/eslint-plugin-sonarjs/package.json'),
-    'utf8',
-  ),
-).version;
-const promiseVersion = JSON.parse(
-  fs.readFileSync(
-    path.join(ROOT, 'node_modules/eslint-plugin-promise/package.json'),
-    'utf8',
-  ),
-).version;
+// The list is only as current as the installed plugins: an outdated install drops
+// the newer rules from the count without a word, so require the locked version.
+const locked = JSON.parse(
+  fs.readFileSync(path.join(ROOT, 'package-lock.json'), 'utf8'),
+).packages;
+const versionOf = (plugin: string): string => {
+  const dir = `node_modules/${plugin}`;
+  const { version } = JSON.parse(
+    fs.readFileSync(path.join(ROOT, dir, 'package.json'), 'utf8'),
+  );
+  if (version !== locked[dir].version)
+    throw new Error(
+      `${plugin} ${version} is installed but package-lock.json has ${locked[dir].version}: run npm ci, then re-run this script`,
+    );
+  return version;
+};
 const sets: [string, Row[]][] = [
   [
-    `eslint-plugin-unicorn ${unicornVersion}`,
+    `eslint-plugin-unicorn ${versionOf('eslint-plugin-unicorn')}`,
     (await load('eslint-plugin-unicorn', 'unicorn')).map(classify),
   ],
   [
-    `eslint-plugin-sonarjs ${sonarVersion}`,
+    `eslint-plugin-sonarjs ${versionOf('eslint-plugin-sonarjs')}`,
     (await load('eslint-plugin-sonarjs', 'sonarjs')).map(classify),
   ],
   [
-    `eslint-plugin-promise ${promiseVersion}`,
+    `eslint-plugin-promise ${versionOf('eslint-plugin-promise')}`,
     (await load('eslint-plugin-promise', 'promise')).map(classify),
   ],
 ];

@@ -95,7 +95,15 @@
     "reliability/no-array-concat-in-loop": 1,
     "reliability/no-shared-array-mutation": 1,
     "reliability/no-node-modules-path-import": 2,
-    "reliability/no-redundant-truthiness-check": 2
+    "reliability/no-redundant-truthiness-check": 2,
+    "maintainability/no-useless-coercion": 2,
+    "maintainability/no-useless-recursion": 7,
+    "maintainability/no-useless-fallback-in-spread": 11,
+    "maintainability/no-unused-properties": 3,
+    "maintainability/no-unused-builtin-method-return": 6,
+    "maintainability/no-unnecessary-parameters": 2,
+    "maintainability/no-useless-boolean-cast": 2,
+    "maintainability/no-unnecessary-string-trim": 2
   },
   "triage": {
     "browser-security/no-eval": "okta-signin-widget scripts/buildtools/commands/generate-phone-codes.js: axios.get(METADATA_URI).then(({data}) => { ... eval(data) }). Evaluating a payload fetched over the network — the strongest true positive in this batch. A build script, so it is their risk to accept, but the rule is exactly right.",
@@ -203,7 +211,15 @@
     "reliability/no-array-concat-in-loop": "Shopify cli packages/app/src/cli/services/function/replay.ts: `functionRunData = functionRunData.concat(chunk)` inside a chunk loop copies the accumulator on every pass. True positive; the fix is `push(...chunk)` in the target's code.",
     "reliability/no-shared-array-mutation": "Shopify cli app_config_webhook.ts: `sortWebhooksByUri(subscriptions)` returns `subscriptions.sort(...)`, so the caller's array is reordered while the result is used as a new value. True positive; toSorted (or a copy) is the fix, in the target's code.",
     "reliability/no-node-modules-path-import": "2, new rule, both true positives: okta-auth-js scripts/verify-package.js:7 and okta-signin-widget scripts/buildtools/commands/verify-package.js:36 `require('../node_modules/@okta/.../package.json')`. A relative path into node_modules breaks under hoisting and pnpm/Yarn PnP layouts, which is the rule's contract. Build scripts, so budgeted rather than must-fix.",
-    "reliability/no-redundant-truthiness-check": "2, new rule, both true positives. Shopify/cli file-watcher.ts:281 tests `!isConfigAppPath` in the `else` of `if (isConfigAppPath)`, so it is always true there. theme hot-reload/server.ts:62 writes `Object.entries(sections || {})` inside `if (sections && ...)`, so the `|| {}` can never run. Both found by structure (a dominating guard on the same unreassigned binding), not by name."
+    "reliability/no-redundant-truthiness-check": "2, new rule, both true positives. Shopify/cli file-watcher.ts:281 tests `!isConfigAppPath` in the `else` of `if (isConfigAppPath)`, so it is always true there. theme hot-reload/server.ts:62 writes `Object.entries(sections || {})` inside `if (sections && ...)`, so the `|| {}` can never run. Both found by structure (a dominating guard on the same unreassigned binding), not by name.",
+    "maintainability/no-useless-coercion": "okta-auth-js browserStorage/serverStorage: `if (!!(Date.parse(x)))`. The if test coerces already, so the `!!` does nothing.",
+    "maintainability/no-useless-recursion": "e.g. Shopify cli storefront-session.ts: `return sessionEssentialCookie(…, retries + 1)`, a retry written as a tail call that a loop expresses. unicorn/no-useless-recursion reports the same lines.",
+    "maintainability/no-useless-fallback-in-spread": "e.g. ioredis lib/Redis.ts `...(override ?? {})`. Spreading undefined into an object is already a no-op. Same lines as unicorn.",
+    "maintainability/no-unused-properties": "e.g. Shopify cli trigger-flags.ts PUBSUB/EVENTBRIDGE: keys of a local object never read. Same lines as unicorn.",
+    "maintainability/no-unused-builtin-method-return": "e.g. okta-signin-widget OktaPluginDebugger/ui.ts `[..].map(...)` as a statement, the result dropped. Same lines as unicorn.",
+    "maintainability/no-unnecessary-parameters": "A parameter every call passes the same value for, or never passes. Same lines as unicorn.",
+    "maintainability/no-useless-boolean-cast": "e.g. Shopify cli device-authorization.ts `filter(([, value]) => Boolean(value))`: filter coerces already. Same lines as unicorn.",
+    "maintainability/no-unnecessary-string-trim": "Shopify cli device-authorization.ts `responseText.trim().startsWith(…)`: only the start has to be trimmed, so trimStart() is enough. Same lines as unicorn."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,

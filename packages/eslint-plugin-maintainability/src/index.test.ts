@@ -126,7 +126,7 @@ describe('eslint-plugin-maintainability plugin interface', () => {
     expect(ruleKeys).toContain('maintainability/no-silent-errors');
     expect(ruleKeys).toContain('maintainability/no-unhandled-promise');
 
-    expect(ruleKeys.length).toBe(84); // 42 flat + 42 categorized
+    expect(ruleKeys.length).toBe(124); // 62 flat + 62 categorized
   });
 
   it('should export rules matching plugin.rules', () => {

@@ -186,15 +186,15 @@
         "category": "quality"
       },
       {
-        "name": "eslint-plugin-conventions",
-        "slug": "conventions",
+        "name": "eslint-plugin-maintainability",
+        "slug": "maintainability",
         "coverage": 80,
         "status": "production",
         "category": "quality"
       },
       {
-        "name": "eslint-plugin-maintainability",
-        "slug": "maintainability",
+        "name": "eslint-plugin-conventions",
+        "slug": "conventions",
         "coverage": 80,
         "status": "production",
         "category": "quality"
@@ -235,7 +235,7 @@
     "qualityPlugins": 75
   },
   "meta": {
-    "generatedAt": "2026-12-26T09:25:47.366Z",
+    "generatedAt": "2026-12-26T22:30:23.811Z",
     "source": "estimated",
     "ttl": 14400
   }
