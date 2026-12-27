@@ -25,7 +25,10 @@ describe('no-instanceof-array', () => {
     ruleTester.run('allow Array.isArray', noInstanceofArray, {
       valid: [
         // Using Array.isArray (correct)
-        { name: 'Array.isArray works across realms', code: 'if (Array.isArray(value)) {}' },
+        {
+          name: 'Array.isArray works across realms',
+          code: 'if (Array.isArray(value)) {}',
+        },
         { code: 'const isArr = Array.isArray(arr);' },
         { code: 'Array.isArray(items) && items.length > 0' },
         // Other instanceof checks are fine
@@ -90,7 +93,10 @@ describe('no-instanceof-array', () => {
     ruleTester.run('builtins', noInstanceofArray, {
       valid: [
         { name: 'typeof string', code: "const ok = typeof v === 'string';" },
-        { name: 'Object stays an instanceof target', code: 'v instanceof Object' },
+        {
+          name: 'Object stays an instanceof target',
+          code: 'v instanceof Object',
+        },
         { name: 'Map is a real class', code: 'v instanceof Map' },
         { name: 'Date is a real class', code: 'v instanceof Date' },
         {
@@ -110,12 +116,30 @@ describe('no-instanceof-array', () => {
           code: '// legacy\nconst ok = v instanceof Function;',
           options: [{ allow: ['legacy'] }],
         },
-        { name: 'a non-instanceof operator is not tested', code: 'v === Array; v == String; v in Function;' },
-        { name: 'a call as the right side is not decided', code: 'v instanceof getCtor()' },
-        { name: 'a nested member is not decided', code: 'v instanceof a.b.Array' },
-        { name: 'computed member is not decided', code: 'v instanceof globalThis[k]' },
-        { name: 'member of another object is not the built-in', code: 'v instanceof lib.Array' },
-        { name: 'a locally declared globalThis is not the global', code: 'const globalThis = { Array: Foo }; v instanceof globalThis.Array;' },
+        {
+          name: 'a non-instanceof operator is not tested',
+          code: 'v === Array; v == String; v in Function;',
+        },
+        {
+          name: 'a call as the right side is not decided',
+          code: 'v instanceof getCtor()',
+        },
+        {
+          name: 'a nested member is not decided',
+          code: 'v instanceof a.b.Array',
+        },
+        {
+          name: 'computed member is not decided',
+          code: 'v instanceof globalThis[k]',
+        },
+        {
+          name: 'member of another object is not the built-in',
+          code: 'v instanceof lib.Array',
+        },
+        {
+          name: 'a locally declared globalThis is not the global',
+          code: 'const globalThis = { Array: Foo }; v instanceof globalThis.Array;',
+        },
       ],
       invalid: [
         ...['String', 'Number', 'Boolean', 'BigInt', 'Symbol', 'Function'].map(
@@ -140,6 +164,81 @@ describe('no-instanceof-array', () => {
           name: 'Array keeps its own message',
           code: 'const ok = v instanceof Array;',
           errors: [{ messageId: 'noInstanceofArray' }],
+        },
+      ],
+    });
+  });
+  describe('strategy, include and exclude', () => {
+    ruleTester.run('strict, include, exclude', noInstanceofArray, {
+      valid: [
+        { name: 'loose leaves Map alone', code: 'v instanceof Map;' },
+        {
+          name: 'strict leaves a locally declared Map alone',
+          code: 'class Map {}\nv instanceof Map;',
+          options: [{ strategy: 'strict' }],
+        },
+        {
+          name: 'strict leaves Object alone',
+          code: 'v instanceof Object;',
+          options: [{ strategy: 'strict' }],
+        },
+        {
+          name: 'strict leaves a DOM class alone',
+          code: 'v instanceof HTMLElement;',
+          options: [{ strategy: 'strict' }],
+        },
+        {
+          name: 'exclude wins over strict',
+          code: 'v instanceof Map;',
+          options: [{ strategy: 'strict', exclude: ['Map'] }],
+        },
+        {
+          name: 'exclude wins over the Array default',
+          code: 'v instanceof Array;',
+          options: [{ exclude: ['Array'] }],
+        },
+        {
+          name: 'exclude wins over a wrapper',
+          code: 'v instanceof String;',
+          options: [{ exclude: ['String'] }],
+        },
+      ],
+      invalid: [
+        {
+          name: 'strict reports Map',
+          code: 'v instanceof Map;',
+          options: [{ strategy: 'strict' }],
+          errors: [{ messageId: 'noInstanceofRealm' }],
+        },
+        {
+          name: 'strict reports an Error subclass',
+          code: 'v instanceof TypeError;',
+          options: [{ strategy: 'strict' }],
+          errors: [{ messageId: 'noInstanceofRealm' }],
+        },
+        {
+          name: 'strict reports a typed array',
+          code: 'v instanceof Uint8Array;',
+          options: [{ strategy: 'strict' }],
+          errors: [{ messageId: 'noInstanceofRealm' }],
+        },
+        {
+          name: 'strict reaches through globalThis',
+          code: 'v instanceof globalThis.Date;',
+          options: [{ strategy: 'strict' }],
+          errors: [{ messageId: 'noInstanceofRealm' }],
+        },
+        {
+          name: 'include adds one constructor under loose',
+          code: 'v instanceof Promise;',
+          options: [{ include: ['Promise'] }],
+          errors: [{ messageId: 'noInstanceofRealm' }],
+        },
+        {
+          name: 'include does not add the others',
+          code: 'v instanceof Promise; v instanceof Map;',
+          options: [{ include: ['Promise'] }],
+          errors: [{ messageId: 'noInstanceofRealm', line: 1, column: 1 }],
         },
       ],
     });

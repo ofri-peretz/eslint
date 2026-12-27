@@ -16,13 +16,13 @@ Prefer `EventTarget` over `EventEmitter` for isomorphic code. This rule is part 
 
 ## Quick Summary
 
-| Aspect         | Details                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| **Severity**   | Warning (compatibility)                                              |
-| **Auto-Fix**   | ❌ No (different API)                                                |
-| **Category**   | Modernization |
-| **ESLint MCP** | ✅ Optimized for ESLint MCP integration                              |
-| **Best For**   | Isomorphic code, browser compatibility                               |
+| Aspect         | Details                                 |
+| -------------- | --------------------------------------- |
+| **Severity**   | Warning (compatibility)                 |
+| **Auto-Fix**   | ❌ No (different API)                   |
+| **Category**   | Modernization                           |
+| **ESLint MCP** | ✅ Optimized for ESLint MCP integration |
+| **Best For**   | Isomorphic code, browser compatibility  |
 
 ## Rule Details
 
@@ -36,17 +36,17 @@ It does not report an `EventEmitter` from another module (Angular's `@angular/co
 
 ## Configuration
 
-| Option              | Type      | Default | Description                  |
-| ------------------- | --------- | ------- | ---------------------------- |
-| `allowEventEmitter` | `boolean` | `false` | Turn the rule off            |
+| Option              | Type      | Default | Description       |
+| ------------------- | --------- | ------- | ----------------- |
+| `allowEventEmitter` | `boolean` | `false` | Turn the rule off |
 
 ### Why This Matters
 
-| Issue                     | Impact                          | Solution                  |
-| ------------------------- | ------------------------------- | ------------------------- |
-| 🌐 **Browser support**    | EventEmitter not in browsers    | Use EventTarget           |
-| 📦 **Bundle size**        | Polyfills needed                | Native API                |
-| 🔄 **Isomorphic code**    | Different APIs per environment  | Standardize on EventTarget|
+| Issue                  | Impact                         | Solution                   |
+| ---------------------- | ------------------------------ | -------------------------- |
+| 🌐 **Browser support** | EventEmitter not in browsers   | Use EventTarget            |
+| 📦 **Bundle size**     | Polyfills needed               | Native API                 |
+| 🔄 **Isomorphic code** | Different APIs per environment | Standardize on EventTarget |
 
 ## Examples
 
@@ -97,6 +97,7 @@ emitter.dispatch('change', { value: 42 });
 
 - **[EventTarget - MDN](https://developer.mozilla.org/en-US/docs/Web/API/EventTarget)** - MDN reference
 - **[Node.js EventTarget](https://nodejs.org/api/events.html#eventtarget-and-event-api)** - Node.js docs
+
 <WhenNotToUse />
 
 <FalseNegativeCTA />
