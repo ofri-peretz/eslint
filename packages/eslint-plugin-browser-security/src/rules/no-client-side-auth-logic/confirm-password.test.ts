@@ -12,6 +12,27 @@ const ruleTester = new RuleTester({
  * authorise nothing. A stored credential lives on another object than the value
  * typed against it, which stays reported.
  */
+// no-client-side-auth-logic: branches no other case separates
+ruleTester.run(
+  'mutation-regression: no-client-side-auth-logic',
+  noClientSideAuthLogic,
+  {
+    valid: [],
+    invalid: [
+      {
+        name: 'the same property name on two objects is not a confirm-password check',
+        code: 'if (user.password === form.entered) { login(); }',
+        errors: [{ messageId: 'violationDetected' }],
+      },
+      {
+        name: 'a runtime-keyed read compared with a password is an auth decision',
+        code: 'if (form[key] === form.password) { login(); }',
+        errors: [{ messageId: 'violationDetected' }],
+      },
+    ],
+  },
+);
+
 ruleTester.run(
   'no-client-side-auth-logic (confirm password)',
   noClientSideAuthLogic,

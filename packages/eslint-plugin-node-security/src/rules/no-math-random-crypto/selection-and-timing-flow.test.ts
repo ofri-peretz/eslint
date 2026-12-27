@@ -33,6 +33,161 @@ const ruleTester = new RuleTester({
   languageOptions: { parser, ecmaVersion: 2022, sourceType: 'module' },
 });
 
+// no-math-random-crypto: branches no other case separates
+ruleTester.run(
+  'mutation-regression: no-math-random-crypto',
+  noMathRandomCrypto,
+  {
+    valid: [
+      {
+        name: 'indexing an empty array picks a value, not a character',
+        code: 'const items = [];\nconst token = items[Math.floor(Math.random() * 9)];',
+      },
+      {
+        name: 'picking a whole word from a list is selection',
+        code: "const items = ['alpha', 'beta'];\nconst token = items[Math.floor(Math.random() * 9)];",
+      },
+      {
+        name: 'picking a row from a filtered list is selection',
+        code: 'const items = data.filter(Boolean);\nconst token = items[Math.floor(Math.random() * 9)];',
+      },
+      {
+        name: 'returning a picked record is selection',
+        code: 'function makeToken(users) { return users[Math.floor(Math.random() * 9)]; }',
+      },
+      {
+        name: 'a picked record stored as a property is selection',
+        code: 'const token = { owner: users[Math.floor(Math.random() * 9)] };',
+      },
+      {
+        name: 'path.posix.join takes a file name',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); return path.posix.join(dir, key); }",
+      },
+      {
+        name: 'path.win32.join takes a file name',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); return path.win32.join(dir, key); }",
+      },
+      {
+        name: 'the first argument of an fs call is a path',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); fs.writeFileSync(key, data); }",
+      },
+      {
+        name: 'the fs/promises default import takes a path',
+        code: "import fsp from 'fs/promises';\nfunction f(dir, data, src) { const key = Math.random().toString(36); fsp.writeFile(key, data); }",
+      },
+      {
+        name: 'a crypto function with no key argument is not flagged',
+        code: "import crypto from 'crypto';\nconst h = crypto.randomFill(Math.random());",
+      },
+      {
+        name: 'createHmac from another module is not node crypto',
+        code: "import store from 'mylib';\nstore.createHmac('sha256', Math.random());",
+      },
+      {
+        name: 'the algorithm argument of createHmac is not key material',
+        code: "import crypto from 'crypto';\ncrypto.createHmac(Math.random(), secretKey);",
+      },
+    ],
+    invalid: [
+      {
+        name: 'a negated draw is not an index or a sample',
+        code: 'const token = !Math.random() < 1;',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'Math.sqrt is not one of the index-arithmetic functions',
+        code: 'const token = Math.sqrt(Math.random()) < 1;',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'floor on a library object is not Math.floor',
+        code: 'const token = lib.floor(Math.random()) < 1;',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a draw handed to an unknown function is not a delay',
+        code: 'const token = wait(Math.random() * 9);',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'the third argument of setTimeout is not the delay',
+        code: 'const token = setTimeout(done, 1, Math.random());',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a locally declared setTimeout is not the platform timer',
+        code: 'function setTimeout(v) { return v; }\nconst token = setTimeout(Math.random());',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a draw used as the object of a lookup is not an index',
+        code: 'const token = Math.random()[field];',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'picking from single characters composes a token',
+        code: "const items = ['a', 'b'];\nconst token = items[Math.floor(Math.random() * 9)];",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'appending a picked value with += builds a token',
+        code: "let token = '';\ntoken += users[Math.floor(Math.random() * 9)];",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a draw compared once and also sent is still a token',
+        code: 'const token = Math.random();\nif (token < 0.5) go();\nsend(token);',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'readlink is not the two-path link method',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); fs.readlink(src, key); }",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'linkat is not one of the two-path methods',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); fs.linkat(src, key); }",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a local variable named path is not the path module',
+        code: 'function f(dir, data, src) { const key = Math.random().toString(36); const path = makeQueue(); path.push(key); }',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a method of another module is not a file API',
+        code: "import store from 'mylib';\nfunction f(dir, data, src) { const key = Math.random().toString(36); store.save(key); }",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'an undeclared object that is not fs or path is not a file API',
+        code: 'function f(dir, data, src) { const key = Math.random().toString(36); db.save(key); }',
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'an extension must follow the value directly',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); return path.join(dir, `${key}-v1.2`); }",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a suffix longer than eight characters is not an extension',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); return path.join(dir, `${key}.abcdefghij`); }",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a binding whose name only contains dir is not a path binding',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); const dirty = `${key}.tmp`; return dirty; }",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+      {
+        name: 'a value used as a file name and also sent is a secret',
+        code: "import path from 'path';\nimport fs from 'fs';\nfunction f(dir, data, src) { const key = Math.random().toString(36); fs.writeFileSync(key, data); send(key); }",
+        errors: [{ messageId: 'mathRandomCrypto' }],
+      },
+    ],
+  },
+);
+
 ruleTester.run(
   'no-math-random-crypto — selection, delay and sampling are not secrets',
   noMathRandomCrypto,
