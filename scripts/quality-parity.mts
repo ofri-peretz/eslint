@@ -49,8 +49,8 @@ const SONAR_RULES = 'packages/analysis/src/jsts/rules';
 // The commit each installed release was cut from (`npm view <pkg>@<version> gitHead`).
 export const PINS: Record<string, [version: string, sha: string]> = {
   'eslint-plugin-unicorn': [
-    '80.0.0',
-    '1b9b0f33fbb824fac337bc1157449079804a244e',
+    '81.0.2',
+    '624467c6b86eb9e1ccfcce3ac690d9ee2ebd8dbe',
   ],
   'eslint-plugin-sonarjs': [
     '4.2.3',

@@ -87,6 +87,35 @@ import { noSharedArrayMutation } from './rules/reliability/no-shared-array-mutat
 import { noCombinableComparison } from './rules/reliability/no-combinable-comparison';
 import { requireToFixedDigits } from './rules/reliability/require-to-fixed-digits';
 import { noUnclosedSpawnLogFd } from './rules/reliability/no-unclosed-spawn-log-fd';
+import { noArraySortForMinMax } from './rules/reliability/no-array-sort-for-min-max';
+import { noArraySplice } from './rules/reliability/no-array-splice';
+import { noAsyncIteratorCallback } from './rules/reliability/no-async-iterator-callback';
+import { noBlobToFile } from './rules/reliability/no-blob-to-file';
+import { noBreakInNestedLoop } from './rules/reliability/no-break-in-nested-loop';
+import { noCanvasToImage } from './rules/reliability/no-canvas-to-image';
+import { noCollectionBracketAccess } from './rules/reliability/no-collection-bracket-access';
+import { noComputedPropertyExistenceCheck } from './rules/reliability/no-computed-property-existence-check';
+import { noConflictingConstraints } from './rules/reliability/no-conflicting-constraints';
+import { noDeclarationsBeforeEarlyExit } from './rules/reliability/no-declarations-before-early-exit';
+import { noErrorPropertyAssignment } from './rules/reliability/no-error-property-assignment';
+import { noExportsInScripts } from './rules/reliability/no-exports-in-scripts';
+import { noForLoop } from './rules/reliability/no-for-loop';
+import { noGlobalObjectPropertyAssignment } from './rules/reliability/no-global-object-property-assignment';
+import { noImmediateMutation } from './rules/reliability/no-immediate-mutation';
+import { noIncompleteAccessorOverride } from './rules/reliability/no-incomplete-accessor-override';
+import { noIncorrectQuerySelector } from './rules/reliability/no-incorrect-query-selector';
+import { noIncorrectTemplateStringInterpolation } from './rules/reliability/no-incorrect-template-string-interpolation';
+import { noInvalidArgumentCount } from './rules/reliability/no-invalid-argument-count';
+import { noInvalidBooleanAttributeValue } from './rules/reliability/no-invalid-boolean-attribute-value';
+import { noInvalidDomToken } from './rules/reliability/no-invalid-dom-token';
+import { noInvalidFetchOptions } from './rules/reliability/no-invalid-fetch-options';
+import { noInvalidFileInputAccept } from './rules/reliability/no-invalid-file-input-accept';
+import { noInvalidIntlOptions } from './rules/reliability/no-invalid-intl-options';
+import { noInvalidPropertyDescriptor } from './rules/reliability/no-invalid-property-descriptor';
+import { noInvalidResponseOptions } from './rules/reliability/no-invalid-response-options';
+import { noInvalidStyleSetProperty } from './rules/reliability/no-invalid-style-set-property';
+import { noInvalidTemporalArithmetic } from './rules/reliability/no-invalid-temporal-arithmetic';
+import { noInvalidUrlProtocolComparison } from './rules/reliability/no-invalid-url-protocol-comparison';
 
 export const rules = {
   'no-unhandled-promise': noUnhandledPromise,
@@ -166,6 +195,36 @@ export const rules = {
   'no-combinable-comparison': noCombinableComparison,
   'require-to-fixed-digits': requireToFixedDigits,
   'no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
+  'no-array-sort-for-min-max': noArraySortForMinMax,
+  'no-array-splice': noArraySplice,
+  'no-async-iterator-callback': noAsyncIteratorCallback,
+  'no-blob-to-file': noBlobToFile,
+  'no-break-in-nested-loop': noBreakInNestedLoop,
+  'no-canvas-to-image': noCanvasToImage,
+  'no-collection-bracket-access': noCollectionBracketAccess,
+  'no-computed-property-existence-check': noComputedPropertyExistenceCheck,
+  'no-conflicting-constraints': noConflictingConstraints,
+  'no-declarations-before-early-exit': noDeclarationsBeforeEarlyExit,
+  'no-error-property-assignment': noErrorPropertyAssignment,
+  'no-exports-in-scripts': noExportsInScripts,
+  'no-for-loop': noForLoop,
+  'no-global-object-property-assignment': noGlobalObjectPropertyAssignment,
+  'no-immediate-mutation': noImmediateMutation,
+  'no-incomplete-accessor-override': noIncompleteAccessorOverride,
+  'no-incorrect-query-selector': noIncorrectQuerySelector,
+  'no-incorrect-template-string-interpolation':
+    noIncorrectTemplateStringInterpolation,
+  'no-invalid-argument-count': noInvalidArgumentCount,
+  'no-invalid-boolean-attribute-value': noInvalidBooleanAttributeValue,
+  'no-invalid-dom-token': noInvalidDomToken,
+  'no-invalid-fetch-options': noInvalidFetchOptions,
+  'no-invalid-file-input-accept': noInvalidFileInputAccept,
+  'no-invalid-intl-options': noInvalidIntlOptions,
+  'no-invalid-property-descriptor': noInvalidPropertyDescriptor,
+  'no-invalid-response-options': noInvalidResponseOptions,
+  'no-invalid-style-set-property': noInvalidStyleSetProperty,
+  'no-invalid-temporal-arithmetic': noInvalidTemporalArithmetic,
+  'no-invalid-url-protocol-comparison': noInvalidUrlProtocolComparison,
 
   // Categorized names
   'error-handling/no-unhandled-promise': noUnhandledPromise,
@@ -246,6 +305,41 @@ export const rules = {
   'reliability/no-combinable-comparison': noCombinableComparison,
   'reliability/require-to-fixed-digits': requireToFixedDigits,
   'reliability/no-unclosed-spawn-log-fd': noUnclosedSpawnLogFd,
+  'reliability/no-array-sort-for-min-max': noArraySortForMinMax,
+  'reliability/no-array-splice': noArraySplice,
+  'reliability/no-async-iterator-callback': noAsyncIteratorCallback,
+  'reliability/no-blob-to-file': noBlobToFile,
+  'reliability/no-break-in-nested-loop': noBreakInNestedLoop,
+  'reliability/no-canvas-to-image': noCanvasToImage,
+  'reliability/no-collection-bracket-access': noCollectionBracketAccess,
+  'reliability/no-computed-property-existence-check':
+    noComputedPropertyExistenceCheck,
+  'reliability/no-conflicting-constraints': noConflictingConstraints,
+  'reliability/no-declarations-before-early-exit':
+    noDeclarationsBeforeEarlyExit,
+  'reliability/no-error-property-assignment': noErrorPropertyAssignment,
+  'reliability/no-exports-in-scripts': noExportsInScripts,
+  'reliability/no-for-loop': noForLoop,
+  'reliability/no-global-object-property-assignment':
+    noGlobalObjectPropertyAssignment,
+  'reliability/no-immediate-mutation': noImmediateMutation,
+  'reliability/no-incomplete-accessor-override': noIncompleteAccessorOverride,
+  'reliability/no-incorrect-query-selector': noIncorrectQuerySelector,
+  'reliability/no-incorrect-template-string-interpolation':
+    noIncorrectTemplateStringInterpolation,
+  'reliability/no-invalid-argument-count': noInvalidArgumentCount,
+  'reliability/no-invalid-boolean-attribute-value':
+    noInvalidBooleanAttributeValue,
+  'reliability/no-invalid-dom-token': noInvalidDomToken,
+  'reliability/no-invalid-fetch-options': noInvalidFetchOptions,
+  'reliability/no-invalid-file-input-accept': noInvalidFileInputAccept,
+  'reliability/no-invalid-intl-options': noInvalidIntlOptions,
+  'reliability/no-invalid-property-descriptor': noInvalidPropertyDescriptor,
+  'reliability/no-invalid-response-options': noInvalidResponseOptions,
+  'reliability/no-invalid-style-set-property': noInvalidStyleSetProperty,
+  'reliability/no-invalid-temporal-arithmetic': noInvalidTemporalArithmetic,
+  'reliability/no-invalid-url-protocol-comparison':
+    noInvalidUrlProtocolComparison,
 } satisfies Record<string, TSESLint.RuleModule<string, readonly unknown[]>>;
 
 /**
@@ -296,6 +390,24 @@ export const configs = {
       'reliability/no-node-modules-path-import': 'error',
       'reliability/no-redundant-truthiness-check': 'warn',
       'reliability/no-stateful-global-regex': 'warn',
+      'reliability/no-async-iterator-callback': 'error',
+      'reliability/no-collection-bracket-access': 'error',
+      'reliability/no-conflicting-constraints': 'error',
+      'reliability/no-error-property-assignment': 'warn',
+      'reliability/no-incomplete-accessor-override': 'error',
+      'reliability/no-incorrect-query-selector': 'error',
+      'reliability/no-incorrect-template-string-interpolation': 'warn',
+      'reliability/no-invalid-argument-count': 'error',
+      'reliability/no-invalid-boolean-attribute-value': 'error',
+      'reliability/no-invalid-dom-token': 'error',
+      'reliability/no-invalid-fetch-options': 'error',
+      'reliability/no-invalid-file-input-accept': 'error',
+      'reliability/no-invalid-intl-options': 'error',
+      'reliability/no-invalid-property-descriptor': 'error',
+      'reliability/no-invalid-response-options': 'error',
+      'reliability/no-invalid-style-set-property': 'error',
+      'reliability/no-invalid-temporal-arithmetic': 'error',
+      'reliability/no-invalid-url-protocol-comparison': 'error',
       'reliability/no-write-only-collection': 'warn',
       'reliability/no-empty-collection-read': 'warn',
       'reliability/no-mismatched-loop-counter': 'warn',

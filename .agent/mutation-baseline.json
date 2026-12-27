@@ -2581,6 +2581,76 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "reliability/no-array-sort-for-min-max": {
+          "score": 81.4,
+          "killed": 259,
+          "survived": 59,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-array-splice": {
+          "score": 79.1,
+          "killed": 274,
+          "survived": 72,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-async-iterator-callback": {
+          "score": 89.1,
+          "killed": 212,
+          "survived": 26,
+          "noCoverage": 0,
+          "timeout": 2
+        },
+        "reliability/no-blob-to-file": {
+          "score": 89,
+          "killed": 130,
+          "survived": 16,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-break-in-nested-loop": {
+          "score": 97.3,
+          "killed": 37,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-canvas-to-image": {
+          "score": 82.4,
+          "killed": 141,
+          "survived": 30,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-collection-bracket-access": {
+          "score": 92.2,
+          "killed": 130,
+          "survived": 11,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "reliability/no-computed-property-existence-check": {
+          "score": 85.9,
+          "killed": 383,
+          "survived": 63,
+          "noCoverage": 0,
+          "timeout": 2
+        },
+        "reliability/no-conflicting-constraints": {
+          "score": 84.2,
+          "killed": 118,
+          "survived": 22,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-declarations-before-early-exit": {
+          "score": 81.6,
+          "killed": 227,
+          "survived": 51,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "reliability/no-duplicate-type-constituent": {
           "score": 93.3,
           "killed": 14,
@@ -2588,10 +2658,52 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "reliability/no-error-property-assignment": {
+          "score": 79.8,
+          "killed": 161,
+          "survived": 41,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "reliability/no-exports-in-scripts": {
+          "score": 90,
+          "killed": 9,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-float-equality": {
+          "score": 86.1,
+          "killed": 499,
+          "survived": 82,
+          "noCoverage": 0,
+          "timeout": 10
+        },
+        "reliability/no-for-loop": {
+          "score": 82.3,
+          "killed": 298,
+          "survived": 64,
+          "noCoverage": 0,
+          "timeout": 1
+        },
         "reliability/no-future-reserved-word": {
           "score": 94.7,
           "killed": 18,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-global-object-property-assignment": {
+          "score": 95.2,
+          "killed": 40,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-hardcoded-ip-address": {
+          "score": 81.9,
+          "killed": 200,
+          "survived": 44,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2602,26 +2714,110 @@
           "noCoverage": 0,
           "timeout": 0
         },
-        "reliability/no-shared-array-mutation": {
-          "score": 83.9,
-          "killed": 116,
+        "reliability/no-immediate-mutation": {
+          "score": 91.3,
+          "killed": 231,
           "survived": 22,
-          "noCoverage": 1,
-          "timeout": 4
-        },
-        "reliability/no-float-equality": {
-          "score": 86.1,
-          "killed": 499,
-          "survived": 82,
           "noCoverage": 0,
-          "timeout": 10
+          "timeout": 1
         },
-        "reliability/no-hardcoded-ip-address": {
-          "score": 81.9,
-          "killed": 200,
-          "survived": 44,
+        "reliability/no-incomplete-accessor-override": {
+          "score": 82.3,
+          "killed": 184,
+          "survived": 40,
+          "noCoverage": 0,
+          "timeout": 2
+        },
+        "reliability/no-incorrect-query-selector": {
+          "score": 78.7,
+          "killed": 237,
+          "survived": 64,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "reliability/no-incorrect-template-string-interpolation": {
+          "score": 85.9,
+          "killed": 171,
+          "survived": 28,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-invalid-argument-count": {
+          "score": 79,
+          "killed": 156,
+          "survived": 43,
+          "noCoverage": 0,
+          "timeout": 6
+        },
+        "reliability/no-invalid-boolean-attribute-value": {
+          "score": 71,
+          "killed": 239,
+          "survived": 98,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "reliability/no-invalid-dom-token": {
+          "score": 87.3,
+          "killed": 131,
+          "survived": 19,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-invalid-fetch-options": {
+          "score": 86.8,
+          "killed": 156,
+          "survived": 24,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "reliability/no-invalid-file-input-accept": {
+          "score": 76.8,
+          "killed": 126,
+          "survived": 38,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-invalid-intl-options": {
+          "score": 78.1,
+          "killed": 565,
+          "survived": 159,
+          "noCoverage": 0,
+          "timeout": 5
+        },
+        "reliability/no-invalid-property-descriptor": {
+          "score": 85.4,
+          "killed": 199,
+          "survived": 34,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-invalid-response-options": {
+          "score": 84.5,
+          "killed": 131,
+          "survived": 24,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "reliability/no-invalid-style-set-property": {
+          "score": 84.3,
+          "killed": 169,
+          "survived": 32,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "reliability/no-invalid-temporal-arithmetic": {
+          "score": 81.1,
+          "killed": 657,
+          "survived": 153,
+          "noCoverage": 0,
+          "timeout": 3
+        },
+        "reliability/no-invalid-url-protocol-comparison": {
+          "score": 88.7,
+          "killed": 164,
+          "survived": 21,
+          "noCoverage": 0,
+          "timeout": 1
         },
         "reliability/no-node-modules-path-import": {
           "score": 91.1,
@@ -2643,6 +2839,13 @@
           "survived": 3,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "reliability/no-shared-array-mutation": {
+          "score": 83.9,
+          "killed": 116,
+          "survived": 22,
+          "noCoverage": 1,
+          "timeout": 4
         },
         "reliability/no-stateful-global-regex": {
           "score": 88.4,

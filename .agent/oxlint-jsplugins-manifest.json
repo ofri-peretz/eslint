@@ -3,10 +3,10 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-26",
   "totalPlugins": 33,
-  "totalRules": 701,
-  "oxlintCompatible": 701,
+  "totalRules": 730,
+  "oxlintCompatible": 729,
   "oxlintPartial": 0,
-  "oxlintBlocked": 0,
+  "oxlintBlocked": 1,
   "plugins": [
     {
       "package": "eslint-plugin-anthropic-security",
@@ -3583,7 +3583,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 77,
+      "ruleCount": 106,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3607,7 +3607,7 @@
           "name": "error-handling/no-unhandled-promise",
           "portability": "compatible",
           "blockers": [],
-          "isTypeAware": false
+          "isTypeAware": true
         },
         {
           "name": "reliability/consistent-new-call",
@@ -3658,10 +3658,28 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-array-sort-for-min-max",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-array-splice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-async-finally-callback",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-async-iterator-callback",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "reliability/no-await-in-loop",
@@ -3676,7 +3694,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-blob-to-file",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-boolean-sort-comparator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-break-in-nested-loop",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3686,6 +3716,18 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-canvas-to-image",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-collection-bracket-access",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "reliability/no-combinable-comparison",
@@ -3700,6 +3742,18 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-computed-property-existence-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-conflicting-constraints",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-confusing-array-splice",
           "portability": "compatible",
           "blockers": [],
@@ -3707,6 +3761,12 @@
         },
         {
           "name": "reliability/no-confusing-array-with",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-declarations-before-early-exit",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3748,6 +3808,18 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-error-property-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-exports-in-scripts",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-extra-arguments",
           "portability": "compatible",
           "blockers": [],
@@ -3766,7 +3838,19 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-for-loop",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
           "name": "reliability/no-future-reserved-word",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-global-object-property-assignment",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3790,6 +3874,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-immediate-mutation",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-impossible-char-comparison",
           "portability": "compatible",
           "blockers": [],
@@ -3802,7 +3892,93 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-incomplete-accessor-override",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-incorrect-query-selector",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-incorrect-template-string-interpolation",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-inline-listener-removal",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-argument-count",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-boolean-attribute-value",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-dom-token",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-fetch-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-file-input-accept",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-intl-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-invalid-property-descriptor",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-response-options",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-style-set-property",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-invalid-temporal-arithmetic",
+          "portability": "incompatible",
+          "blockers": [
+            "Type-aware (requires TS, no parserServices in oxlint)"
+          ],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-invalid-url-protocol-comparison",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -5251,31 +5427,60 @@
       "no-array-callback-extra-params",
       "no-array-concat-in-loop",
       "no-array-push-result",
+      "no-array-sort-for-min-max",
+      "no-array-splice",
       "no-async-finally-callback",
+      "no-async-iterator-callback",
       "no-await-in-loop",
       "no-await-in-promise-combinator",
+      "no-blob-to-file",
       "no-boolean-sort-comparator",
+      "no-break-in-nested-loop",
       "no-callback-in-promise",
+      "no-canvas-to-image",
+      "no-collection-bracket-access",
       "no-combinable-comparison",
       "no-combined-case-values",
+      "no-computed-property-existence-check",
+      "no-conflicting-constraints",
       "no-confusing-array-splice",
       "no-confusing-array-with",
+      "no-declarations-before-early-exit",
       "no-double-promise-settle",
       "no-duplicate-branch-body",
       "no-duplicate-set-entry",
       "no-duplicate-type-constituent",
       "no-empty-collection-read",
       "no-equality-loop-exit",
+      "no-error-property-assignment",
+      "no-exports-in-scripts",
       "no-extra-arguments",
       "no-finally-callback-return",
       "no-float-equality",
+      "no-for-loop",
       "no-future-reserved-word",
+      "no-global-object-property-assignment",
       "no-hardcoded-ip-address",
       "no-identical-operands",
       "no-ignored-array-this-argument",
+      "no-immediate-mutation",
       "no-impossible-char-comparison",
       "no-impossible-length-comparison",
+      "no-incomplete-accessor-override",
+      "no-incorrect-query-selector",
+      "no-incorrect-template-string-interpolation",
       "no-inline-listener-removal",
+      "no-invalid-argument-count",
+      "no-invalid-boolean-attribute-value",
+      "no-invalid-dom-token",
+      "no-invalid-fetch-options",
+      "no-invalid-file-input-accept",
+      "no-invalid-intl-options",
+      "no-invalid-property-descriptor",
+      "no-invalid-response-options",
+      "no-invalid-style-set-property",
+      "no-invalid-temporal-arithmetic",
+      "no-invalid-url-protocol-comparison",
       "no-jsdoc-terminator-in-example",
       "no-label-in-switch",
       "no-literal-call",
@@ -5322,31 +5527,60 @@
       "reliability/no-array-callback-extra-params",
       "reliability/no-array-concat-in-loop",
       "reliability/no-array-push-result",
+      "reliability/no-array-sort-for-min-max",
+      "reliability/no-array-splice",
       "reliability/no-async-finally-callback",
+      "reliability/no-async-iterator-callback",
       "reliability/no-await-in-loop",
       "reliability/no-await-in-promise-combinator",
+      "reliability/no-blob-to-file",
       "reliability/no-boolean-sort-comparator",
+      "reliability/no-break-in-nested-loop",
       "reliability/no-callback-in-promise",
+      "reliability/no-canvas-to-image",
+      "reliability/no-collection-bracket-access",
       "reliability/no-combinable-comparison",
       "reliability/no-combined-case-values",
+      "reliability/no-computed-property-existence-check",
+      "reliability/no-conflicting-constraints",
       "reliability/no-confusing-array-splice",
       "reliability/no-confusing-array-with",
+      "reliability/no-declarations-before-early-exit",
       "reliability/no-double-promise-settle",
       "reliability/no-duplicate-branch-body",
       "reliability/no-duplicate-set-entry",
       "reliability/no-duplicate-type-constituent",
       "reliability/no-empty-collection-read",
       "reliability/no-equality-loop-exit",
+      "reliability/no-error-property-assignment",
+      "reliability/no-exports-in-scripts",
       "reliability/no-extra-arguments",
       "reliability/no-finally-callback-return",
       "reliability/no-float-equality",
+      "reliability/no-for-loop",
       "reliability/no-future-reserved-word",
+      "reliability/no-global-object-property-assignment",
       "reliability/no-hardcoded-ip-address",
       "reliability/no-identical-operands",
       "reliability/no-ignored-array-this-argument",
+      "reliability/no-immediate-mutation",
       "reliability/no-impossible-char-comparison",
       "reliability/no-impossible-length-comparison",
+      "reliability/no-incomplete-accessor-override",
+      "reliability/no-incorrect-query-selector",
+      "reliability/no-incorrect-template-string-interpolation",
       "reliability/no-inline-listener-removal",
+      "reliability/no-invalid-argument-count",
+      "reliability/no-invalid-boolean-attribute-value",
+      "reliability/no-invalid-dom-token",
+      "reliability/no-invalid-fetch-options",
+      "reliability/no-invalid-file-input-accept",
+      "reliability/no-invalid-intl-options",
+      "reliability/no-invalid-property-descriptor",
+      "reliability/no-invalid-response-options",
+      "reliability/no-invalid-style-set-property",
+      "reliability/no-invalid-temporal-arithmetic",
+      "reliability/no-invalid-url-protocol-comparison",
       "reliability/no-jsdoc-terminator-in-example",
       "reliability/no-label-in-switch",
       "reliability/no-literal-call",
