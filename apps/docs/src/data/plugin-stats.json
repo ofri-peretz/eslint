@@ -173,7 +173,7 @@
       "rules": 20,
       "description": "ESLint Lambda security rules for AWS Lambda — detects overly permissive IAM policies and CORS, unvalidated event bodies, secrets in env vars, and leaked error details",
       "category": "framework",
-      "version": "3.0.10",
+      "version": "3.1.0",
       "published": true
     },
     {
