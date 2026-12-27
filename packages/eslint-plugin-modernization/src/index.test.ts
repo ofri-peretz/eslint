@@ -28,6 +28,16 @@ describe('eslint-plugin-modernization plugin interface', () => {
       'prefer-add-event-listener-options',
       'prefer-aggregate-error',
       'prefer-array-find',
+      'prefer-array-some',
+      'prefer-array-slice',
+      'prefer-array-last-methods',
+      'prefer-array-iterable-methods',
+      'prefer-array-index-of',
+      'prefer-array-from-range',
+      'prefer-array-from-map',
+      'prefer-array-from-async',
+      'prefer-array-flat-map',
+      'prefer-array-flat',
       'prefer-string-trim-start-end',
       'prefer-date-now',
       'prefer-string-slice',
@@ -38,7 +48,7 @@ describe('eslint-plugin-modernization plugin interface', () => {
       'no-new-array',
       'prefer-math-trunc',
     ]);
-    expect(ruleKeys.length).toBe(23);
+    expect(ruleKeys.length).toBe(33);
   });
 
   describe('configurations', () => {

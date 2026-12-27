@@ -31,6 +31,17 @@ const reportDir = path.join(ROOT, 'benchmark-results', 'mutation', plugin);
 export default {
   vitest: { configFile: 'vitest.config.mts' },
 
+  container: {
+    // Set by scripts/mutation.mts and read by this file, which also loads inside.
+    env: ['MUTATION_PLUGIN', 'MUTATION_MUTATE', 'MUTATION_FORCE'],
+    // npm reads a warm cache into memory: the install was killed at 1.8 GB with
+    // the shared cache volume and peaks at 1.3 GB without it.
+    memory: '1800m',
+    cache: false,
+    // The slim image has no Python for native builds, and no rule test needs one.
+    installEnv: ['npm_config_ignore_scripts=true'],
+  },
+
   // MUTATION_MUTATE (newline-separated) narrows it per run: --rules, --since.
   mutate: process.env.MUTATION_MUTATE?.split('\n') ?? [
     'src/rules/**/*.ts',

@@ -24,7 +24,7 @@
  *   --update-baseline    bank this run's per-rule scores (never lowers one)
  *   --allow-regression   with --update-baseline: lower a banked score anyway
  *   --grade-only         skip oxmutate; grade benchmark-results/mutation/<plugin>/mutation.json
- *   --plan               print the full run's CI jobs as a JSON matrix and exit
+ *   --plan               print the full run's shards as JSON and exit
  *   --force              ignore the incremental cache and re-test every mutant
  *
  * `--update-baseline` always implies `--force`. Incremental mode reuses a
@@ -33,7 +33,7 @@
  * notice a newly added test that kills them: on the pilot, nine survivors in
  * jwt-security/no-weak-secret kept their stale "Survived" after the fixtures
  * that kill them landed. Fine for a quick local loop; never for a number
- * that gets banked. CI has no cache, so every CI run is a full one.
+ * that gets banked.
  *
  * A plugin is OPTED IN when it has an entry in the baseline. --all runs those
  * and only those. A large plugin can be opted in batch by batch: its entry's
@@ -41,6 +41,9 @@
  * unless `--rules` names them. Banking a pending rule removes it from the list.
  *
  *   npm run mutation -- --plugin node-security --rules no-zip-slip,no-ssrf --update-baseline
+ *
+ * Runs on a developer's machine, in a container, never in GitHub Actions
+ * (docs/MUTATION_TESTING.md).
  *
  * Exit codes: 0 pass, 1 a rule regressed or is unbaselined,
  * 2 usage / oxmutate itself failed.
@@ -166,8 +169,11 @@ function runOxmutate(
   pluginDir: string,
   mutate: string[] | undefined,
 ): boolean {
-  // `--no`: never let npx fetch a package on a miss.
-  const args = ['--no', 'oxmutate', 'run', '--config', CONFIG];
+  // `--no`: never let npx fetch a package on a miss. `--container`: on the host
+  // every mutant is new files and processes for the virus scanner to read.
+  // The config path is relative: the container has the repo, not this machine's paths.
+  const config = path.relative(pluginDir, CONFIG);
+  const args = ['--no', 'oxmutate', 'run', '--container', '--config', config];
   if (concurrency) args.push('--concurrency', concurrency);
   const r = spawnSync('npx', args, {
     cwd: pluginDir,
