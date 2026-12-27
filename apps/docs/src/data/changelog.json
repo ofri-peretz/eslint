@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1926,
+  "releaseCount": 1928,
   "packageCount": 68,
-  "entryCount": 3906,
+  "entryCount": 3908,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.9.0",
+      "date": "2026-12-27T05:21:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.9.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.9.0",
+      "date": "2026-12-27T05:19:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "add `use-type-alias`, `catch-error-name`, `class-reference-in-static-methods`, `comma-spacing`, `comment-content`, `consistent-arrow-return-style`, `consistent-boolean-name`, `consistent-class-member-order`, `consistent-compound-words`",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-maintainability",
       "short": "oxlint-plugin-maintainability",
