@@ -114,7 +114,7 @@ withCanonicalDocsUrls('plugin-lambda-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-lambda-security',
-    version: '3.0.10',
+    version: '3.1.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
