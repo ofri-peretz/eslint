@@ -16,3 +16,25 @@ jobs:
     with:
       dry-run: true
       test-command: npm run build && npm test
+
+  report:
+    name: "\U0001F6A8 Report a scheduled failure"
+    needs: [fix]
+    if: >-
+      always() && github.event_name == 'schedule' &&
+      (contains(needs.*.result, 'failure') || contains(needs.*.result, 'cancelled'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ./.github/actions/report-failure
+        with:
+          title: 'Weekly ringosec fix is failing'
+          body: >-
+            The weekly dry run did not complete, so nobody sees which dependency upgrades it would propose.
+          token: ${{ github.token }}
