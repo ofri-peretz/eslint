@@ -399,7 +399,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   ```
 
   **The miss.** `find(req.body)` hands the caller the query document. `{"$ne":
-  null}` as a password turns the lookup into "any user" — the canonical NoSQL
+null}` as a password turns the lookup into "any user" — the canonical NoSQL
   authentication bypass, and the most direct form the bug takes. The rule
   early-returned on any first argument that was not an object literal, so it saw
   nothing.

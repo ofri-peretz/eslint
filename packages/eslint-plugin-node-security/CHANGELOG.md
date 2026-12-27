@@ -1056,7 +1056,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **🐛 Fix** — TOCTOU roots, secure deletion and CSPRNG checks read a subscripted member
 
   `os['homedir']()` names the same per-user root, `Reflect['deleteProperty'](rec,
-  'password')` unbinds the same secret without scrubbing it, and
+'password')` unbinds the same secret without scrubbing it, and
   `crypto['randomBytes'](n)` is the same CSPRNG call.
 
 - **🐛 Fix** — an alias to Math.random is found through either spelling
@@ -1302,7 +1302,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   on `createHmac` evidence rather than on the binding being local. And
   `no-improper-sanitization` still reported when a JSON primitive sat beside the
   string, because `isSafeText` accepted only strings: `res.json([{ id: 1, text:
-  "You don't have permission" }])` was still a finding. Numbers, booleans, `null`
+"You don't have permission" }])` was still a finding. Numbers, booleans, `null`
   and array holes cannot carry markup and are accepted; a regex literal is not,
   because its source can.
 
@@ -1333,7 +1333,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   decides whether a literal is developer-authored stopped at the TypeScript
   wrapper, so the literal fell back to a check that asks only whether it contains
   a dangerous character, and an apostrophe in `"You don't have permission to
-  write to this resource"` reported again.
+write to this resource"` reported again.
 
   `satisfies`, `as`, `!` and angle-bracket assertions are now transparent in both
   the climb and the safety test. Markup underneath a wrapper still reports.
@@ -1346,7 +1346,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `deserialize` is still dangerous on any receiver.
 
   `no-toctou-vulnerability` reported `if (!existsSync(dir)) mkdirSync(dir, {
-  recursive: true })`. `recursive` means the call does not throw when the
+recursive: true })`. `recursive` means the call does not throw when the
   directory already exists, so losing the race is not an error, and `mkdir`
   writes no content — a substituted symlink makes it a no-op rather than a
   mutation landing on the attacker's name. Seven findings on
@@ -1583,7 +1583,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - [#654](https://github.com/ofri-peretz/eslint/pull/654) [`681d998`](https://github.com/ofri-peretz/eslint/commit/681d998118e8248337ab3f55a0e6da1f21fc13dd) Thanks [@ofri-peretz](https://github.com/ofri-peretz)! - A visible origin beats a wire-shaped name.
 
   `no-unsafe-buffer-alloc` reported a PNG writer three times — `new Uint8Array(4 +
-  data.length)` and `new Uint8Array(bytes.length + chunk.length)` — as CWE-789, "the
+data.length)` and `new Uint8Array(bytes.length + chunk.length)` — as CWE-789, "the
   allocation size is read off the wire, so the peer picks it". The file never touches
   a socket. Found on IGNF/cartes.gouv.fr-entree-carto, a French government mapping
   site that runs this plugin.
@@ -1599,7 +1599,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   initializer instead of trusting the spelling. A name is evidence only where the
   origin is invisible — a parameter, or a binding this file never declares. This is
   the same move the `Buffer` case already made, generalised: `const chunk =
-  buildPngChunk('pHYs', phys)` is answered by looking at what `chunk` is, not at what
+buildPngChunk('pHYs', phys)` is answered by looking at what `chunk` is, not at what
   it is called.
 
   Recursing rather than bailing keeps the true case: `const chunk = req.body.raw`
@@ -1655,9 +1655,9 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
     being the global means.
   - `browser-security/no-credentials-in-query-params` reported the shape RFC 6749
     §2.3.1 prescribes: `body: \`client_id=${id}&client_secret=${s}&token=${t}\``,
-    OAuth 2.0 sending credentials the way the spec says to. A query string and a
-    form-encoded body are the same characters, so the exemption is positional — a
-    `body`/`data`/`form`property value, or a`URLSearchParams` argument. The same
+OAuth 2.0 sending credentials the way the spec says to. A query string and a
+form-encoded body are the same characters, so the exemption is positional — a
+`body`/`data`/`form`property value, or a`URLSearchParams` argument. The same
     string in a URL still reports.
   - `secure-coding/no-improper-type-validation` reported the correct null-safe
     idiom `typeof x == 'object' && x !== null`, because its `typeof` arm accepted
@@ -2159,7 +2159,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   **A false negative in taint provenance.** `let c = 'ls'; c = req.query.c; exec(c)` answered
   `'ls'`, because only the declarator's initialiser was read. Provenance is now the last write
   before the use — not _any_ write, which inverts the error: `var mod = req.body.a; var mod =
-  "fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
+"fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
   applied.
 
   **`process` is the operator, not a remote attacker.** `spawn(process.execPath, argv)` and

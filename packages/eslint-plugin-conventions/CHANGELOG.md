@@ -635,7 +635,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
   `no-commented-code` decides whether a comment holds code from source-text
   shapes, and every call pattern required a DOT — so `// await
-  client['connect']()` did not read as code. Minified or generated code pasted
+client['connect']()` did not read as code. Minified or generated code pasted
   into a comment is still commented-out code.
 
 - **🐛 Fix** — remaining member gates resolve a subscripted key
@@ -991,7 +991,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   file and keeps its semicolons and braces, while a sentence ends in a word.
 
   **2,441 → 143**, and what remains is real — `const target =
-  actionDefinition.href;`, `err = wwwAuthErr ?? err;`.
+actionDefinition.href;`, `err = wwwAuthErr ?? err;`.
 
   Known trade: a terminator-less fragment such as `// x = 1` is no longer
   reported.

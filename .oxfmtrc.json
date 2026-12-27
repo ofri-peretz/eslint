@@ -18,6 +18,7 @@
     "/.claude/hooks/verify-before-stop.mjs",
     "/.claude/hooks/worktree-sweep.mjs",
     "/.claude/hooks/format-on-edit.mjs",
-    "/docs/intents/quality-rule-gap/gap-list.md"
+    "/docs/intents/quality-rule-gap/gap-list.md",
+    "**/CHANGELOG.md"
   ]
 }

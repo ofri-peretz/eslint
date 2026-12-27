@@ -112,7 +112,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `git for-each-ref`.
 
   **Entry titles render their markdown.** 857 of 1537 titles contain `inline
-  code` and 263 a `[link](url)` — as plain text, most of the page shows a reader
+code` and 263 a `[link](url)` — as plain text, most of the page shows a reader
   raw backticks. A focused inline renderer handles code, bold and http(s) links
   and treats everything else as literal, so nothing can inject markup.
 

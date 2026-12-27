@@ -103,7 +103,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   - `no-unsafe-inline-csp`: `'unsafe-inline'` is judged by its directive. It is
     reported under `script-src*`, under `default-src` when no `script-src`
     overrides it, and in a bare source list at a CSP header. `style-src
-    'unsafe-inline'` (inline CSS, not script execution) is reported only with the
+'unsafe-inline'` (inline CSS, not script execution) is reported only with the
     new `checkStyleSrc: true` option, under its own MEDIUM message; `img-src` and
     similar are not reported.
   - `no-credentials-in-query-params`: the message names the matched parameter

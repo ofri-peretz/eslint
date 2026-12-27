@@ -409,7 +409,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
   Expect new findings on codebases calling jose's low-level verify API without
   an `algorithms` option. The fix is to pass one: `compactVerify(jws, key, {
-  algorithms: ['ES256'] })`.
+algorithms: ['ES256'] })`.
 
 ## 3.2.2
 
@@ -625,7 +625,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
   **The plugin was silent on CommonJS.** Its module gate read `ImportDeclaration`
   only, so `const jwt = require('jsonwebtoken')` — and `import jwt =
-  require(...)`, `require('jsonwebtoken').decode`, a destructured require, a
+require(...)`, `require('jsonwebtoken').decode`, a destructured require, a
   side-effect require — left every rule switched off. It now resolves the
   specifier for each of those spellings.
 

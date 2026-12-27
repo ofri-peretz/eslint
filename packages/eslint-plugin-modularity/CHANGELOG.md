@@ -299,7 +299,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   a client library is supposed to ship.
 
   New `domainPaths` option, default `['domain', 'domains', 'entities', 'entity',
-  'aggregate', 'aggregates', 'model', 'models']`, matched by path **segment**.
+'aggregate', 'aggregates', 'model', 'models']`, matched by path **segment**.
   Set it to `[]` to check every class, which is the previous behaviour.
 
   **526 → 0** on the pinned corpus. Not one finding was in a domain layer: on

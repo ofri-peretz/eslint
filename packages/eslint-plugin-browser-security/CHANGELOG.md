@@ -112,7 +112,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   - `no-unsafe-inline-csp`: `'unsafe-inline'` is judged by its directive. It is
     reported under `script-src*`, under `default-src` when no `script-src`
     overrides it, and in a bare source list at a CSP header. `style-src
-    'unsafe-inline'` (inline CSS, not script execution) is reported only with the
+'unsafe-inline'` (inline CSS, not script execution) is reported only with the
     new `checkStyleSrc: true` option, under its own MEDIUM message; `img-src` and
     similar are not reported.
   - `no-credentials-in-query-params`: the message names the matched parameter
@@ -692,7 +692,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   decides whether a literal is developer-authored stopped at the TypeScript
   wrapper, so the literal fell back to a check that asks only whether it contains
   a dangerous character, and an apostrophe in `"You don't have permission to
-  write to this resource"` reported again.
+write to this resource"` reported again.
 
   `satisfies`, `as`, `!` and angle-bracket assertions are now transparent in both
   the climb and the safety test. Markup underneath a wrapper still reports.
@@ -705,7 +705,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `deserialize` is still dangerous on any receiver.
 
   `no-toctou-vulnerability` reported `if (!existsSync(dir)) mkdirSync(dir, {
-  recursive: true })`. `recursive` means the call does not throw when the
+recursive: true })`. `recursive` means the call does not throw when the
   directory already exists, so losing the race is not an error, and `mkdir`
   writes no content — a substituted symlink makes it a no-op rather than a
   mutation landing on the attacker's name. Seven findings on
@@ -842,7 +842,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `skipTestFiles`.
 
   It also stops reporting a bare scheme with no authority. `['http://',
-  'https://', 'data:']` is a table for classifying URLs rather than a URL, and
+'https://', 'data:']` is a table for classifying URLs rather than a URL, and
   the diagnostic it produced — `Hardcoded HTTP URL detected: "http://"` — named
   no host and suggested no fix.
 
@@ -888,7 +888,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   `skipTestFiles`.
 
   It also stops reporting a bare scheme with no authority. `['http://',
-  'https://', 'data:']` is a table for classifying URLs rather than a URL, and
+'https://', 'data:']` is a table for classifying URLs rather than a URL, and
   the diagnostic it produced — `Hardcoded HTTP URL detected: "http://"` — named
   no host and suggested no fix.
 
@@ -940,9 +940,9 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
     being the global means.
   - `browser-security/no-credentials-in-query-params` reported the shape RFC 6749
     §2.3.1 prescribes: `body: \`client_id=${id}&client_secret=${s}&token=${t}\``,
-    OAuth 2.0 sending credentials the way the spec says to. A query string and a
-    form-encoded body are the same characters, so the exemption is positional — a
-    `body`/`data`/`form`property value, or a`URLSearchParams` argument. The same
+OAuth 2.0 sending credentials the way the spec says to. A query string and a
+form-encoded body are the same characters, so the exemption is positional — a
+`body`/`data`/`form`property value, or a`URLSearchParams` argument. The same
     string in a URL still reports.
   - `secure-coding/no-improper-type-validation` reported the correct null-safe
     idiom `typeof x == 'object' && x !== null`, because its `typeof` arm accepted
@@ -1338,7 +1338,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   **A false negative in taint provenance.** `let c = 'ls'; c = req.query.c; exec(c)` answered
   `'ls'`, because only the declarator's initialiser was read. Provenance is now the last write
   before the use — not _any_ write, which inverts the error: `var mod = req.body.a; var mod =
-  "fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
+"fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
   applied.
 
   **`process` is the operator, not a remote attacker.** `spawn(process.execPath, argv)` and

@@ -768,7 +768,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   on `createHmac` evidence rather than on the binding being local. And
   `no-improper-sanitization` still reported when a JSON primitive sat beside the
   string, because `isSafeText` accepted only strings: `res.json([{ id: 1, text:
-  "You don't have permission" }])` was still a finding. Numbers, booleans, `null`
+"You don't have permission" }])` was still a finding. Numbers, booleans, `null`
   and array holes cannot carry markup and are accepted; a regex literal is not,
   because its source can.
 
@@ -1232,7 +1232,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   **A false negative in taint provenance.** `let c = 'ls'; c = req.query.c; exec(c)` answered
   `'ls'`, because only the declarator's initialiser was read. Provenance is now the last write
   before the use — not _any_ write, which inverts the error: `var mod = req.body.a; var mod =
-  "fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
+"fs"; require(mod)` loads `fs`, and reporting that is a false positive whose fix is already
   applied.
 
   **`process` is the operator, not a remote attacker.** `spawn(process.execPath, argv)` and
