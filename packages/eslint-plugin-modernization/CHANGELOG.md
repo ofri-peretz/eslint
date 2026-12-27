@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-modernization` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.4.0
+
+### Minor Changes
+
+- **✨ Feature** — Add 10 rules from the quality gap: `prefer-array-flat`, `prefer-array-flat-map`, `prefer-array-from-async`, `prefer-array-from-map`, `prefer-array-from-range`, `prefer-array-index-of`, `prefer-array-iterable-methods`, `prefer-array-last-methods`, `prefer-array-slice`, `prefer-array-some`.
+
 ## 4.3.1
 
 ### Patch Changes
