@@ -21,13 +21,20 @@
  * The invariant: within a single parallel hook, at most one command may invoke
  * turbo, UNLESS each invocation names its own `--cache-dir`. Both shapes are
  * safe; anything else is the bug coming back.
+ *
+ * @provenBy {"file": ".github/workflows/quality-full.yml", "find": "needs: [gate, test, test-web, scripts-tests,", "replace": "needs: [gate, test-web, scripts-tests,"}
  */
 
 import { describe, expect, it } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { parse } from 'yaml';
 
 const LEFTHOOK = resolve(__dirname, '..', '..', 'lefthook.yml');
+const QUALITY_FULL = resolve(
+  __dirname,
+  '../../.github/workflows/quality-full.yml',
+);
 
 /**
  * `{ hookName: [command text, ...] }` — a deliberately small YAML reader.
@@ -117,25 +124,46 @@ describe('lefthook: no two turbo processes share one cache', () => {
     });
   }
 
-  it('still builds and tests', () => {
-    const prePush = hooks['pre-push']!.join('\n');
-    expect(prePush).toMatch(/turbo\s+run\s+[^\n]*\bbuild\b/);
-    expect(prePush).toMatch(/turbo\s+run\s+[^\n]*\btest\b/);
-  });
-
-  // Commits stay fast because the branch's suites run once, at push. Drop them from the push and
-  // nothing local runs them; add them back to the commit and every commit waits for all of them.
-  // From the branch point: `[origin/main]` also tests whatever main changed since the branch began.
-  it('tests the affected packages at push, not again on every commit', () => {
-    expect(turboInvocations(hooks['pre-commit'] ?? [])).toEqual([]);
+  it('still builds before a push', () => {
     expect(hooks['pre-push']!.join('\n')).toMatch(
-      /BASE=\$\(git merge-base origin\/main HEAD [^\n]*--filter=\.\.\.\[\$BASE\][^\n]*turbo run test \$FILTER/,
+      /turbo\s+run\s+[^\n]*\bbuild\b/,
     );
   });
 
-  // The alarm stops bash, not turbo: the push still waits for the suites, then fails although they
-  // passed (2026-12-24: every task passed after 1241 s, limit 420). So it must outlast a slow pass.
-  it('gives the affected suites time to finish on a loaded machine', () => {
+  // The suites run once, in CI. In the hook they held a machine-wide test slot for minutes a push
+  // and proved what the PR proves again. So the two halves go together: no suite in a hook, and
+  // both CI lanes behind the required gate. Drop a lane from the gate and nothing tests the PR.
+  it('leaves the suites to CI, whose required gate waits for them', () => {
+    for (const hook of ['pre-commit', 'pre-push'])
+      expect(
+        // One named test file is a check, not a suite.
+        (hooks[hook] ?? []).filter(
+          (c) =>
+            /turbo\s+run\s+[^\n&]*\btest\b/.test(c) ||
+            /\bvitest\b(?!.*\.test\.ts\b)/.test(c),
+        ),
+        `${hook} runs a suite that CI runs too`,
+      ).toEqual([]);
+
+    const { jobs } = parse(readFileSync(QUALITY_FULL, 'utf-8')) as {
+      jobs: Record<
+        string,
+        { name?: string; needs?: string[]; steps?: { run?: string }[] }
+      >;
+    };
+    const runs = (job: string) =>
+      (jobs[job]?.steps ?? []).map((s) => s.run ?? '').join('\n');
+    expect(runs('test')).toMatch(/ci-test-shard\.mts .*--lane node/);
+    expect(runs('test-web')).toMatch(/ci-test-shard\.mts .*--lane web/);
+    expect(jobs['quality-full-gate']!.name).toBe('Quality (Full) Gate');
+    expect(jobs['quality-full-gate']!.needs).toEqual(
+      expect.arrayContaining(['test', 'test-web', 'scripts-tests']),
+    );
+  });
+
+  // The alarm stops bash, not turbo: the push still waits for turbo, then fails although every
+  // task passed (2026-12-24: after 1241 s, limit 420). So it must outlast a slow, cold build.
+  it('gives a cold build time to finish on a loaded machine', () => {
     const [push] = turboInvocations(hooks['pre-push']!);
     expect(Number(/\balarm (\d+)/.exec(push!)?.[1])).toBeGreaterThanOrEqual(
       1800,
