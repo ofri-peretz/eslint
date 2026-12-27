@@ -473,6 +473,17 @@ describe('scanProject — global provider registration', () => {
       expect(context.hasGlobalAuthGuard).toBe(true);
     });
 
+    it('stops at the closing parenthesis: a guard named later is not registered', () => {
+      const context = scanProject(
+        bootstrap(
+          `app.useGlobalGuards(new ThrottlerGuard());
+           const guard = app.get(JwtAuthGuard);`,
+        ),
+      );
+      expect(context.hasGlobalThrottler).toBe(true);
+      expect(context.hasGlobalAuthGuard).toBe(false);
+    });
+
     it('takes a call whose argument names no guard for authentication', () => {
       const context = scanProject(bootstrap(`app.useGlobalGuards(...guards);`));
       expect(context.hasGlobalAuthGuard).toBe(true);
