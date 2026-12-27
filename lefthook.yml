@@ -148,7 +148,7 @@ pre-commit:
       # Generators write these files unformatted; running prettier on one fails this test.
       glob: 'apps/docs/src/data/*.json'
       run: cd apps/docs && perl -e 'alarm 120; exec @ARGV' -- npx --no vitest run src/__tests__/generated-data-write-lock.test.ts
-    # No whole-branch test run here: `build-and-test` below runs the same `--filter=...[origin/main]`
+    # No whole-branch test run here: `build-and-test` below runs the affected
     # suites once per push, and CI runs them again. On every commit it cost 118s median, 331s p90
     # (141 runs, 2026-12-17 to 12-23), docs suite included. `lefthook-turbo-cache-race` locks both halves.
 
@@ -232,6 +232,11 @@ pre-push:
       # build is cache-hit in seconds once warm, so scoping only `test` keeps
       # the speed win without handing the verify a half-built tree.
       #
+      # Affected since the branch point, not against the tip of main: turbo
+      # compares two trees, so on a branch behind main `[origin/main]` also
+      # selected every package main had changed since. A push of two workflow
+      # files ran four other packages' suites for 736s (2026-12-26).
+      #
       # `lint:severity-consistency` reads the built dist too, so it rides the
       # same chain. It ran only in CI's conditional `Benchmark configs load`
       # job, which is how #1578 reached main with a contradiction (~1s here).
@@ -243,7 +248,7 @@ pre-push:
       # (2026-12-20). No step after the build reads the docs build. CI still
       # builds and tests docs on every PR. `git diff --quiet` exits 1 on a
       # change and 128 when it cannot tell; both keep docs in.
-      run: perl -e 'alarm 1800; exec @ARGV' -- bash -c 'set -f; FILTER=; git rev-parse --verify --quiet origin/main >/dev/null && FILTER=--filter=...[origin/main]; NODOCS=; git diff --quiet origin/main...HEAD -- apps/docs 2>/dev/null && NODOCS=--filter=!docs; npx --no turbo run build $NODOCS --output-logs=errors-only && npx --no turbo run test $FILTER $NODOCS --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
+      run: perl -e 'alarm 1800; exec @ARGV' -- bash -c 'set -f; FILTER=; BASE=$(git merge-base origin/main HEAD 2>/dev/null) && FILTER=--filter=...[$BASE]; NODOCS=; git diff --quiet origin/main...HEAD -- apps/docs 2>/dev/null && NODOCS=--filter=!docs; npx --no turbo run build $NODOCS --output-logs=errors-only && npx --no turbo run test $FILTER $NODOCS --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
     # Only the markdown this push actually changes. `lint:md` walks 832 files
     # every time; a push that touches one .md paid for all of them.
     #
