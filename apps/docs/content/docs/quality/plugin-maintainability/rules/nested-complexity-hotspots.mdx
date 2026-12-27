@@ -18,12 +18,12 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ## Quick Summary
 
-| Aspect          | Details                                                  |
-| --------------- | -------------------------------------------------------- |
-| **Severity**    | Error (code quality)                                     |
-| **Auto-Fix**    | ❌ No                                                    |
-| **Category**    | Quality                                                  |
-| **Suggestions** | 💡 Early return, guard clauses, extract method           |
+| Aspect          | Details                                        |
+| --------------- | ---------------------------------------------- |
+| **Severity**    | Error (code quality)                           |
+| **Auto-Fix**    | ❌ No                                          |
+| **Category**    | Quality                                        |
+| **Suggestions** | 💡 Early return, guard clauses, extract method |
 
 ## Rule Details
 
@@ -41,10 +41,10 @@ An `else if` is a link of a flat chain, not a nested level: a long
 
 ## Configuration
 
-| Option              | Type      | Default | Description                                         |
-| ------------------- | --------- | ------- | --------------------------------------------------- |
-| `maxDepth`          | `number`  | `4`     | Deepest nesting allowed                             |
-| `countConditionals` | `boolean` | `true`  | Report `if` and `switch` structures                 |
+| Option              | Type      | Default | Description                                                          |
+| ------------------- | --------- | ------- | -------------------------------------------------------------------- |
+| `maxDepth`          | `number`  | `4`     | Deepest nesting allowed                                              |
+| `countConditionals` | `boolean` | `true`  | Report `if` and `switch` structures                                  |
 | `countLoops`        | `boolean` | `true`  | Report `for`, `for...of`, `for...in`, `while` and `do...while` loops |
 
 A kind turned off is not reported; it still adds a level to the structures

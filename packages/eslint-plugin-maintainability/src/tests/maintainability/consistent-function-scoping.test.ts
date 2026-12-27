@@ -681,93 +681,101 @@ function helper() {
       },
     );
   });
-/*
- * ── REGRESSION: already at module scope, told to move to module scope ────────
- * Surfaced by the burgee FP/FN corpus sweep, 2026-09-21.
- * Anchor: burgee packages/burgee/src/yargs-parser.ts:899
- *
- *   const yargsParser = function Parser(args, opts) { ... } as Parser;  // silent
- *   yargsParser.detailed = (args, opts) => parser.parse(args.slice(), opts);
- *                                                        // ^ REPORTED
- *
- * Two lines apart, same scope, same capture set — the verdict turned purely on
- * how the binding was spelled. The walk over BINDING_WRAPPERS stopped at the
- * `AssignmentExpression` and so never reached `Program`, leaving the
- * "already at the top scope" guard unreachable. Same shape as the type-operator
- * bug that guard was extended for; different node type.
- */
-describe('a function already at module scope has nowhere higher to go', () => {
-  ruleTester.run('module-scope bindings that are not declarations', consistentFunctionScoping, {
-    valid: [
+  /*
+   * ── REGRESSION: already at module scope, told to move to module scope ────────
+   * Surfaced by the burgee FP/FN corpus sweep, 2026-09-21.
+   * Anchor: burgee packages/burgee/src/yargs-parser.ts:899
+   *
+   *   const yargsParser = function Parser(args, opts) { ... } as Parser;  // silent
+   *   yargsParser.detailed = (args, opts) => parser.parse(args.slice(), opts);
+   *                                                        // ^ REPORTED
+   *
+   * Two lines apart, same scope, same capture set — the verdict turned purely on
+   * how the binding was spelled. The walk over BINDING_WRAPPERS stopped at the
+   * `AssignmentExpression` and so never reached `Program`, leaving the
+   * "already at the top scope" guard unreachable. Same shape as the type-operator
+   * bug that guard was extended for; different node type.
+   */
+  describe('a function already at module scope has nowhere higher to go', () => {
+    ruleTester.run(
+      'module-scope bindings that are not declarations',
+      consistentFunctionScoping,
       {
-        name: 'the control: a const-bound arrow at module scope is silent',
-        code: 'export const control = (): number => 1;',
+        valid: [
+          {
+            name: 'the control: a const-bound arrow at module scope is silent',
+            code: 'export const control = (): number => 1;',
+          },
+          {
+            name: 'an arrow assigned to a property at module scope is already at module scope',
+            code: 'export const api = {} as { direct?: () => number };\napi.direct = (): number => 1;',
+          },
+          {
+            name: 'the burgee anchor: a function expression attached to a module-scope binding',
+            code: 'const parser = {} as { detailed?: (a: string) => string };\nparser.detailed = function detailed(a: string) { return a; };',
+          },
+          {
+            name: 'both arms of a module-scope ternary sit in module scope',
+            code: 'declare const flag: boolean;\nexport const pick = flag ? (x: number) => x + 1 : (x: number) => x - 1;',
+          },
+          {
+            name: 'a module-scope logical fallback is chosen between, not moved',
+            code: 'declare const preset: ((x: number) => number) | undefined;\nexport const fn = preset || ((x: number) => x);',
+          },
+        ],
+        // No new invalid fixtures. The guard must stay a MODULE-scope guard, and
+        // the 51 pre-existing cases in this file already pin that: each is a
+        // function nested inside another function, and all still report. Widening
+        // BINDING_WRAPPERS could only have loosened those, so they ARE the
+        // over-widening fence; a fresh fixture would only restate them.
+        invalid: [],
       },
-      {
-        name: 'an arrow assigned to a property at module scope is already at module scope',
-        code: 'export const api = {} as { direct?: () => number };\napi.direct = (): number => 1;',
-      },
-      {
-        name: 'the burgee anchor: a function expression attached to a module-scope binding',
-        code: 'const parser = {} as { detailed?: (a: string) => string };\nparser.detailed = function detailed(a: string) { return a; };',
-      },
-      {
-        name: 'both arms of a module-scope ternary sit in module scope',
-        code: 'declare const flag: boolean;\nexport const pick = flag ? (x: number) => x + 1 : (x: number) => x - 1;',
-      },
-      {
-        name: 'a module-scope logical fallback is chosen between, not moved',
-        code: 'declare const preset: ((x: number) => number) | undefined;\nexport const fn = preset || ((x: number) => x);',
-      },
-    ],
-    // No new invalid fixtures. The guard must stay a MODULE-scope guard, and
-    // the 51 pre-existing cases in this file already pin that: each is a
-    // function nested inside another function, and all still report. Widening
-    // BINDING_WRAPPERS could only have loosened those, so they ARE the
-    // over-widening fence; a fresh fixture would only restate them.
-    invalid: [],
+    );
   });
-});
 
   // FP from the burgee sweep (packages/burgee/src/fig-schema.test.ts:253, where burgee
   // carries a block disable for it): a function nested in an expression at module top
   // level was reported, because the module-scope guard only stepped over binding
   // wrappers and stopped at the ArrayExpression / ObjectExpression. The docs ask for a
   // HIGHER scope, and there is none above the module.
-  ruleTester.run('module-scope functions nested in expressions', consistentFunctionScoping, {
-    valid: [
-      {
-        name: 'an arrow in a module-scope it.each table has no higher scope to move to',
-        code: "const spec = { a: 1 };\nconst broken = [['a', () => ({ ...spec, x: 1 }), 'msg']];\ndescribe('d', () => { it.each(broken)('t', () => {}); });",
-      },
-      {
-        name: 'an arrow as a module-scope object property value is already at module scope',
-        code: 'export const handlers = { double: (x: number) => x * 2 };',
-      },
-      {
-        name: 'a function expression in a module-scope array is already at module scope',
-        code: 'export const steps = [function first() { return 1; }];',
-      },
-    ],
-    invalid: [
-      {
-        name: 'an arrow in an array literal bound inside a function still reports',
-        code: "function build() {\n  const table = [['a', () => 1]];\n  return table.length;\n}",
-        errors: [
-          {
-            messageId: 'inconsistentFunctionScoping',
-            suggestions: [
-              {
-                messageId: 'moveToModuleScope',
-                output:
-                  "function build() {\n  const table = [['a', // TODO: Move this function to module scope - it doesn't capture outer variables\n() => 1]];\n  return table.length;\n}",
-              },
-            ],
-          },
-        ],
-      },
-    ],
-  });
+  ruleTester.run(
+    'module-scope functions nested in expressions',
+    consistentFunctionScoping,
+    {
+      valid: [
+        {
+          name: 'an arrow in a module-scope it.each table has no higher scope to move to',
+          code: "const spec = { a: 1 };\nconst broken = [['a', () => ({ ...spec, x: 1 }), 'msg']];\ndescribe('d', () => { it.each(broken)('t', () => {}); });",
+        },
+        {
+          name: 'an arrow as a module-scope object property value is already at module scope',
+          code: 'export const handlers = { double: (x: number) => x * 2 };',
+        },
+        {
+          name: 'a function expression in a module-scope array is already at module scope',
+          code: 'export const steps = [function first() { return 1; }];',
+        },
+      ],
+      invalid: [
+        {
+          name: 'an arrow in an array literal bound inside a function still reports',
+          code: "function build() {\n  const table = [['a', () => 1]];\n  return table.length;\n}",
+          errors: [
+            {
+              messageId: 'inconsistentFunctionScoping',
+              suggestions: [
+                {
+                  messageId: 'moveToModuleScope',
+                  output:
+                    "function build() {\n  const table = [['a', // TODO: Move this function to module scope - it doesn't capture outer variables\n() => 1]];\n  return table.length;\n}",
+                },
+              ],
+            },
+          ],
+        },
+      ],
+    },
+  );
 
   // Fidelity divergences (consistent_function_scoping): capture was decided
   // by NAME, so a helper's own `const factor` read as the outer `factor`, and
@@ -796,27 +804,37 @@ describe('a function already at module scope has nowhere higher to go', () => {
         {
           name: 'a helper declaring its own binding under the outer name',
           code: 'export function outer(factor: number) { function helper(x: number) { const factor = 2; return x * factor; } return helper(factor); }',
-          errors: [{ messageId: 'inconsistentFunctionScoping', suggestions: 1 }],
+          errors: [
+            { messageId: 'inconsistentFunctionScoping', suggestions: 1 },
+          ],
         },
         {
           name: 'a self-recursive helper that captures nothing else',
           code: 'export function outer() { function helper(n: number): number { return n ? helper(n - 1) : 0; } return helper(3); }',
-          errors: [{ messageId: 'inconsistentFunctionScoping', suggestions: 1 }],
+          errors: [
+            { messageId: 'inconsistentFunctionScoping', suggestions: 1 },
+          ],
         },
         {
           name: 'a self-recursive arrow helper bound through a type assertion',
           code: 'export function outer() { const helper = ((n: number): number => (n ? helper(n - 1) : 0)) as (n: number) => number; return helper(3); }',
-          errors: [{ messageId: 'inconsistentFunctionScoping', suggestions: 1 }],
+          errors: [
+            { messageId: 'inconsistentFunctionScoping', suggestions: 1 },
+          ],
         },
         {
           name: 'a named function expression calling itself by its own name',
           code: 'export function outer() { const helper = function walk(n: number): number { return n ? walk(n - 1) : 0; }; return helper(3); }',
-          errors: [{ messageId: 'inconsistentFunctionScoping', suggestions: 1 }],
+          errors: [
+            { messageId: 'inconsistentFunctionScoping', suggestions: 1 },
+          ],
         },
         {
           name: 'a function helper using its own `this`',
           code: 'export function outer() { function helper(this: { rate: number }, x: number) { return x * this.rate; } return helper.call({ rate: 2 }, 1); }',
-          errors: [{ messageId: 'inconsistentFunctionScoping', suggestions: 1 }],
+          errors: [
+            { messageId: 'inconsistentFunctionScoping', suggestions: 1 },
+          ],
         },
       ],
     });

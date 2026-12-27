@@ -8,8 +8,8 @@ autofix: suggestions
 
 > **Keywords:** if, else, refactoring, readability, ESLint rule, code quality, LLM-optimized
 
-
 <!-- @rule-summary -->
+
 Disallow if statements as the only statement in else blocks
 <!-- @/rule-summary -->
 
@@ -21,7 +21,7 @@ Disallow `if` statements as the only statement in `else` blocks. This rule is pa
 | -------------- | --------------------------------------- |
 | **Severity**   | Warning (code quality)                  |
 | **Auto-Fix**   | ✅ Yes (converts to else if)            |
-| **Category**   | Quality |
+| **Category**   | Quality                                 |
 | **ESLint MCP** | ✅ Optimized for ESLint MCP integration |
 | **Best For**   | Code readability, reducing nesting      |
 

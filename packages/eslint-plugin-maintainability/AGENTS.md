@@ -29,16 +29,16 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 53    | 1      | 52       |
+| `recommended` | 72    | 1      | 71       |
 
 ### `recommended`
 
-53 rules:
+72 rules:
 
 README.md describes each rule.
 
 - error: `no-outer-scope-in-isolated-function`
-- warn: `cognitive-complexity`, `identical-functions`, `max-parameters`, `no-redundant-promise-wrap`, `prefer-merged-if`, `prefer-direct-boolean-return`, `no-redundant-jump`, `max-nested-calls`, `no-intermediate-array-in-for-of`, `no-redundant-assignment`, `no-negated-comparison`, `no-same-line-if`, `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals`, `no-redundant-boolean`, `no-misleading-unbraced-body`, `no-same-value-returns`, `no-redundant-comparison`, `no-repeated-call-wrappers`, `no-unnecessary-array-flat-depth`, `no-unnecessary-array-flat-map`, `no-unnecessary-array-splice-count`, `no-unnecessary-await`, `no-unnecessary-boolean-comparison`, `no-unnecessary-default-arguments`, `no-unnecessary-fetch-options`, `no-unnecessary-global-this`, `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`
+- warn: `cognitive-complexity`, `identical-functions`, `max-parameters`, `no-redundant-promise-wrap`, `prefer-merged-if`, `prefer-direct-boolean-return`, `no-redundant-jump`, `max-nested-calls`, `no-intermediate-array-in-for-of`, `no-redundant-assignment`, `no-negated-comparison`, `no-same-line-if`, `expression-complexity`, `max-switch-cases`, `no-duplicate-string`, `no-nested-assignment`, `no-nested-functions`, `no-nested-switch`, `no-nested-template-literals`, `no-redundant-boolean`, `no-misleading-unbraced-body`, `no-same-value-returns`, `no-redundant-comparison`, `no-repeated-call-wrappers`, `no-unnecessary-array-flat-depth`, `no-unnecessary-array-flat-map`, `no-unnecessary-array-splice-count`, `no-unnecessary-await`, `no-unnecessary-boolean-comparison`, `no-unnecessary-default-arguments`, `no-unnecessary-fetch-options`, `no-unnecessary-global-this`, `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`, `function-return-type`, `no-redundant-optional`, `no-return-type-any`, `no-selector-parameter`, `no-small-switch`, `no-useless-concat`, `no-useless-else`, `no-useless-intersection`, `no-useless-override`, `unused-import`, `no-useless-switch-case`, `max-lines`, `max-lines-per-function`, `no-unused-function-argument`, `no-useless-spread`, `no-useless-template-literals`, `no-useless-set-construction`, `no-unused-vars`, `no-dead-store`
 
 ### Rules in no preset
 

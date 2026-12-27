@@ -38,6 +38,25 @@ import { noUselessIteratorToArray } from './rules/maintainability/no-useless-ite
 import { noUselessLengthCheck } from './rules/maintainability/no-useless-length-check';
 import { noUselessLogicalOperand } from './rules/maintainability/no-useless-logical-operand';
 import { noUselessRecursion } from './rules/maintainability/no-useless-recursion';
+import { functionReturnType } from './rules/maintainability/function-return-type';
+import { noRedundantOptional } from './rules/maintainability/no-redundant-optional';
+import { noReturnTypeAny } from './rules/maintainability/no-return-type-any';
+import { noSelectorParameter } from './rules/maintainability/no-selector-parameter';
+import { noSmallSwitch } from './rules/maintainability/no-small-switch';
+import { noUselessConcat } from './rules/maintainability/no-useless-concat';
+import { noUselessElse } from './rules/maintainability/no-useless-else';
+import { noUselessIntersection } from './rules/maintainability/no-useless-intersection';
+import { noUselessOverride } from './rules/maintainability/no-useless-override';
+import { unusedImport } from './rules/maintainability/unused-import';
+import { noUselessSwitchCase } from './rules/maintainability/no-useless-switch-case';
+import { maxLines } from './rules/maintainability/max-lines';
+import { maxLinesPerFunction } from './rules/maintainability/max-lines-per-function';
+import { noUnusedFunctionArgument } from './rules/maintainability/no-unused-function-argument';
+import { noUselessSpread } from './rules/maintainability/no-useless-spread';
+import { noUselessTemplateLiterals } from './rules/maintainability/no-useless-template-literals';
+import { noUselessSetConstruction } from './rules/maintainability/no-useless-set-construction';
+import { noUnusedVars } from './rules/maintainability/no-unused-vars';
+import { noDeadStore } from './rules/maintainability/no-dead-store';
 import { cognitiveComplexity } from './rules/maintainability/cognitive-complexity';
 import { nestedComplexityHotspots } from './rules/maintainability/nested-complexity-hotspots';
 import { identicalFunctions } from './rules/maintainability/identical-functions';
@@ -132,6 +151,25 @@ export const rules = {
   'no-useless-length-check': noUselessLengthCheck,
   'no-useless-logical-operand': noUselessLogicalOperand,
   'no-useless-recursion': noUselessRecursion,
+  'function-return-type': functionReturnType,
+  'no-redundant-optional': noRedundantOptional,
+  'no-return-type-any': noReturnTypeAny,
+  'no-selector-parameter': noSelectorParameter,
+  'no-small-switch': noSmallSwitch,
+  'no-useless-concat': noUselessConcat,
+  'no-useless-else': noUselessElse,
+  'no-useless-intersection': noUselessIntersection,
+  'no-useless-override': noUselessOverride,
+  'unused-import': unusedImport,
+  'no-useless-switch-case': noUselessSwitchCase,
+  'max-lines': maxLines,
+  'max-lines-per-function': maxLinesPerFunction,
+  'no-unused-function-argument': noUnusedFunctionArgument,
+  'no-useless-spread': noUselessSpread,
+  'no-useless-template-literals': noUselessTemplateLiterals,
+  'no-useless-set-construction': noUselessSetConstruction,
+  'no-unused-vars': noUnusedVars,
+  'no-dead-store': noDeadStore,
   'error-message': errorMessage,
   'no-missing-error-context': noMissingErrorContext,
   'no-silent-errors': noSilentErrors,
@@ -191,7 +229,8 @@ export const rules = {
   'maintainability/no-unnecessary-slice-end': noUnnecessarySliceEnd,
   'maintainability/no-unnecessary-splice': noUnnecessarySplice,
   'maintainability/no-unnecessary-string-trim': noUnnecessaryStringTrim,
-  'maintainability/no-unused-builtin-method-return': noUnusedBuiltinMethodReturn,
+  'maintainability/no-unused-builtin-method-return':
+    noUnusedBuiltinMethodReturn,
   'maintainability/no-unused-iterator-helper': noUnusedIteratorHelper,
   'maintainability/no-unused-properties': noUnusedProperties,
   'maintainability/no-useless-boolean-cast': noUselessBooleanCast,
@@ -199,12 +238,32 @@ export const rules = {
   'maintainability/no-useless-collection-argument': noUselessCollectionArgument,
   'maintainability/no-useless-compound-assignment': noUselessCompoundAssignment,
   'maintainability/no-useless-delete-check': noUselessDeleteCheck,
-  'maintainability/no-useless-error-capture-stack-trace': noUselessErrorCaptureStackTrace,
+  'maintainability/no-useless-error-capture-stack-trace':
+    noUselessErrorCaptureStackTrace,
   'maintainability/no-useless-fallback-in-spread': noUselessFallbackInSpread,
   'maintainability/no-useless-iterator-to-array': noUselessIteratorToArray,
   'maintainability/no-useless-length-check': noUselessLengthCheck,
   'maintainability/no-useless-logical-operand': noUselessLogicalOperand,
   'maintainability/no-useless-recursion': noUselessRecursion,
+  'maintainability/function-return-type': functionReturnType,
+  'maintainability/no-redundant-optional': noRedundantOptional,
+  'maintainability/no-return-type-any': noReturnTypeAny,
+  'maintainability/no-selector-parameter': noSelectorParameter,
+  'maintainability/no-small-switch': noSmallSwitch,
+  'maintainability/no-useless-concat': noUselessConcat,
+  'maintainability/no-useless-else': noUselessElse,
+  'maintainability/no-useless-intersection': noUselessIntersection,
+  'maintainability/no-useless-override': noUselessOverride,
+  'maintainability/unused-import': unusedImport,
+  'maintainability/no-useless-switch-case': noUselessSwitchCase,
+  'maintainability/max-lines': maxLines,
+  'maintainability/max-lines-per-function': maxLinesPerFunction,
+  'maintainability/no-unused-function-argument': noUnusedFunctionArgument,
+  'maintainability/no-useless-spread': noUselessSpread,
+  'maintainability/no-useless-template-literals': noUselessTemplateLiterals,
+  'maintainability/no-useless-set-construction': noUselessSetConstruction,
+  'maintainability/no-unused-vars': noUnusedVars,
+  'maintainability/no-dead-store': noDeadStore,
   'maintainability/error-message': errorMessage,
   'maintainability/no-missing-error-context': noMissingErrorContext,
   'maintainability/no-silent-errors': noSilentErrors,
@@ -292,6 +351,25 @@ export const configs = {
       'maintainability/no-useless-length-check': 'warn',
       'maintainability/no-useless-logical-operand': 'warn',
       'maintainability/no-useless-recursion': 'warn',
+      'maintainability/function-return-type': 'warn',
+      'maintainability/no-redundant-optional': 'warn',
+      'maintainability/no-return-type-any': 'warn',
+      'maintainability/no-selector-parameter': 'warn',
+      'maintainability/no-small-switch': 'warn',
+      'maintainability/no-useless-concat': 'warn',
+      'maintainability/no-useless-else': 'warn',
+      'maintainability/no-useless-intersection': 'warn',
+      'maintainability/no-useless-override': 'warn',
+      'maintainability/unused-import': 'warn',
+      'maintainability/no-useless-switch-case': 'warn',
+      'maintainability/max-lines': 'warn',
+      'maintainability/max-lines-per-function': 'warn',
+      'maintainability/no-unused-function-argument': 'warn',
+      'maintainability/no-useless-spread': 'warn',
+      'maintainability/no-useless-template-literals': 'warn',
+      'maintainability/no-useless-set-construction': 'warn',
+      'maintainability/no-unused-vars': 'warn',
+      'maintainability/no-dead-store': 'warn',
     },
   } satisfies TSESLint.FlatConfig.Config,
 } satisfies Record<string, TSESLint.FlatConfig.Config>;

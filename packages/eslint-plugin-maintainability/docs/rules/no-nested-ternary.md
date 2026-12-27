@@ -8,8 +8,8 @@ autofix: suggestions
 
 > **Keywords:** ternary, conditional, nested, readability, ESLint rule, code quality, refactoring, LLM-optimized
 
-
 <!-- @rule-summary -->
+
 Prevent nested ternary expressions for better readability
 <!-- @/rule-summary -->
 
@@ -21,7 +21,7 @@ Prevent nested ternary expressions for better readability. This rule is part of 
 | -------------- | --------------------------------------------------------- |
 | **Severity**   | Warning (code quality)                                    |
 | **Auto-Fix**   | 💡 Suggests fixes                                         |
-| **Category**   | Quality |
+| **Category**   | Quality                                                   |
 | **ESLint MCP** | ✅ Optimized for ESLint MCP integration                   |
 | **Best For**   | All projects prioritizing readability and maintainability |
 
@@ -80,12 +80,12 @@ ternary: bare, parenthesized, or behind a TypeScript wrapper (`as`,
 `allow` accepts these contexts; a nested ternary anywhere inside one of them is
 not reported:
 
-| Context      | Allows a nested ternary inside                  |
-| ------------ | ----------------------------------------------- |
-| `'variable'` | a variable declaration (`const label = ...`)    |
-| `'return'`   | a `return` statement                            |
-| `'argument'` | a call's arguments                              |
-| `'jsx'`      | a JSX expression container or element           |
+| Context      | Allows a nested ternary inside               |
+| ------------ | -------------------------------------------- |
+| `'variable'` | a variable declaration (`const label = ...`) |
+| `'return'`   | a `return` statement                         |
+| `'argument'` | a call's arguments                           |
+| `'jsx'`      | a JSX expression container or element        |
 
 ## Examples
 

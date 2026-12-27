@@ -56,7 +56,9 @@ const MANY_PARAMS = 'function build(a, b, c, d, e, f, g, h) { return a; }';
 
 describe('maintainability — generated files', () => {
   ruleTester.run('cognitive-complexity', cognitiveComplexity, {
-    valid: [{ code: `${BANNER}\n${COMPLEX}`, filename: '/repo/src/rest/v1/bulk.ts' }],
+    valid: [
+      { code: `${BANNER}\n${COMPLEX}`, filename: '/repo/src/rest/v1/bulk.ts' },
+    ],
     invalid: [
       {
         // POSITIVE CONTROL.
@@ -74,7 +76,12 @@ describe('maintainability — generated files', () => {
   });
 
   ruleTester.run('max-parameters', maxParameters, {
-    valid: [{ code: `${BANNER}\n${MANY_PARAMS}`, filename: '/repo/src/rest/v1/bulk.ts' }],
+    valid: [
+      {
+        code: `${BANNER}\n${MANY_PARAMS}`,
+        filename: '/repo/src/rest/v1/bulk.ts',
+      },
+    ],
     invalid: [
       {
         // POSITIVE CONTROL.

@@ -85,7 +85,9 @@ describe('coverage fixtures', () => {
         {
           // Identifier argument is neither a string literal nor a template.
           code: 'function f() { throw new Error(errVar); }',
-          errors: [{ messageId: 'missingErrorContext', data: { missing: 'message' } }],
+          errors: [
+            { messageId: 'missingErrorContext', data: { missing: 'message' } },
+          ],
         },
         {
           // Non-Error constructor: "boom" IS the message — a custom class formats

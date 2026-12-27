@@ -18,12 +18,12 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ## Quick Summary
 
-| Aspect          | Details                                    |
-| --------------- | ------------------------------------------ |
-| **Severity**    | Error (code quality)                       |
-| **Auto-Fix**    | ❌ No                                      |
-| **Category**    | Error-handling                             |
-| **Suggestions** | ✅ Add a message, throw an Error instance  |
+| Aspect          | Details                                   |
+| --------------- | ----------------------------------------- |
+| **Severity**    | Error (code quality)                      |
+| **Auto-Fix**    | ❌ No                                     |
+| **Category**    | Error-handling                            |
+| **Suggestions** | ✅ Add a message, throw an Error instance |
 
 ## Rule Details
 
@@ -50,11 +50,11 @@ whether its name ends in "Error".
 
 ## Configuration
 
-| Option              | Type      | Default | Description                                   |
-| ------------------- | --------- | ------- | --------------------------------------------- |
-| `requireMessage`    | `boolean` | `true`  | Report thrown values with no message          |
-| `requireStackTrace` | `boolean` | `false` | Report thrown values that are not Errors      |
-| `ignoreInTests`     | `boolean` | `true`  | Skip `*.test.*` / `*.spec.*` files            |
+| Option              | Type      | Default | Description                              |
+| ------------------- | --------- | ------- | ---------------------------------------- |
+| `requireMessage`    | `boolean` | `true`  | Report thrown values with no message     |
+| `requireStackTrace` | `boolean` | `false` | Report thrown values that are not Errors |
+| `ignoreInTests`     | `boolean` | `true`  | Skip `*.test.*` / `*.spec.*` files       |
 
 ## Examples
 
@@ -101,7 +101,10 @@ try {
 export default [
   {
     rules: {
-      'maintainability/no-missing-error-context': ['error', { requireStackTrace: true }],
+      'maintainability/no-missing-error-context': [
+        'error',
+        { requireStackTrace: true },
+      ],
     },
   },
 ];

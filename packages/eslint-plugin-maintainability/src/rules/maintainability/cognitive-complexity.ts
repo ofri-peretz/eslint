@@ -195,7 +195,6 @@ export const cognitiveComplexity = createRule<RuleOptions, MessageIds>({
         recursion: 0,
       };
 
-
       function traverse(n: TSESTree.Node, currentNesting: number) {
         // A nested function is scored as its own function, not as part of this one. The
         // docs' Complexity Factors table lists the seven things that cost a point and a
