@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1930,
+  "releaseCount": 1932,
   "packageCount": 68,
-  "entryCount": 3911,
+  "entryCount": 3913,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-mcp-sdk-security",
+      "short": "oxlint-plugin-mcp-sdk-security",
+      "version": "2.4.3",
+      "date": "2026-12-27T15:30:35Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.4.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-mcp-sdk-security",
+      "short": "eslint-plugin-mcp-sdk-security",
+      "version": "2.4.3",
+      "date": "2026-12-27T15:27:40Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "do not run out of memory next to a large bundle. The rules read the server files beside the one they lint, and parsing a 17 MB bundle took over 1 GB. Files over 1 MB beside a linted file are no longer read, so a handler registered only in such a file is not found.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-lambda-security",
       "short": "oxlint-plugin-lambda-security",
