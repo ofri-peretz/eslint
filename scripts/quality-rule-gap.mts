@@ -108,7 +108,8 @@ const MAP: Record<string, string> = {
   'unicorn/no-leading-empty-lines': 'style:prettier',
   'unicorn/single-line-block-comment-style': 'style:comment style',
   'unicorn/no-manually-wrapped-comments': 'style:comment style',
-  'unicorn/no-asterisk-prefix-in-documentation-comments': 'style:comment style',
+  'unicorn/no-asterisk-prefix-in-documentation-comments':
+    'covered:conventions/no-asterisk-prefix-in-documentation-comments',
   'unicorn/consistent-arrow-return-style':
     'covered:conventions/consistent-arrow-return-style',
   'unicorn/consistent-function-style':
@@ -129,7 +130,7 @@ const MAP: Record<string, string> = {
   'unicorn/relative-url-style': 'style:spelling',
   'unicorn/comment-content': 'covered:conventions/comment-content',
   'unicorn/string-content': 'style:configurable word list',
-  'unicorn/name-replacements': 'style:naming',
+  'unicorn/name-replacements': 'covered:conventions/name-replacements',
   'unicorn/consistent-compound-words':
     'covered:conventions/consistent-compound-words',
   'unicorn/consistent-boolean-name':
@@ -430,13 +431,15 @@ const MAP: Record<string, string> = {
   'unicorn/consistent-destructuring':
     'covered:conventions/consistent-destructuring',
   'unicorn/default-export-style': 'covered:conventions/default-export-style',
-  'unicorn/explicit-length-check': 'style:preference',
-  'unicorn/iteration-fallback-style': 'style:preference',
-  'unicorn/no-array-reduce': 'style:bans a valid API',
-  'unicorn/no-for-each': 'style:loop preference',
+  'unicorn/explicit-length-check': 'covered:conventions/explicit-length-check',
+  'unicorn/iteration-fallback-style':
+    'covered:conventions/iteration-fallback-style',
+  'unicorn/no-array-reduce': 'covered:conventions/no-array-reduce',
+  'unicorn/no-for-each': 'covered:conventions/no-for-each',
   'unicorn/no-keyword-prefix': 'style:naming',
   'unicorn/no-null': 'style:bans a valid value',
-  'unicorn/no-await-expression-member': 'style:preference',
+  'unicorn/no-await-expression-member':
+    'covered:conventions/no-await-expression-member',
   'unicorn/no-unreadable-array-destructuring': 'style:readability preference',
   'unicorn/no-unreadable-object-destructuring': 'style:readability preference',
   'unicorn/no-unreadable-new-expression': 'style:readability preference',
@@ -450,7 +453,7 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-logical-operator-over-ternary': 'style:preference',
   'unicorn/prefer-switch': 'style:preference',
   'unicorn/prefer-then-catch': 'style:preference',
-  'unicorn/explicit-timer-delay': 'style:preference',
+  'unicorn/explicit-timer-delay': 'covered:conventions/explicit-timer-delay',
   'unicorn/consistent-assert': 'style:import shape',
   'unicorn/no-this-assignment': 'style:preference',
   'unicorn/prefer-simple-condition-first': 'style:operand order',

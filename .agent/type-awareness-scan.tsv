@@ -713,3 +713,11 @@ conventions	default-export-style	unaware
 conventions	dom-node-dataset	unaware	
 conventions	empty-brace-spaces	unaware	
 conventions	escape-case	unaware	
+conventions	explicit-length-check	unaware	
+conventions	explicit-timer-delay	unaware	
+conventions	iteration-fallback-style	unaware	
+conventions	name-replacements	unaware	
+conventions	no-array-reduce	unaware	
+conventions	no-asterisk-prefix-in-documentation-comments	unaware	
+conventions	no-await-expression-member	unaware	
+conventions	no-for-each	unaware	

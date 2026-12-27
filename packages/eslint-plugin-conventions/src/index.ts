@@ -76,6 +76,14 @@ import { defaultExportStyle } from './rules/conventions/default-export-style';
 import { domNodeDataset } from './rules/conventions/dom-node-dataset';
 import { emptyBraceSpaces } from './rules/conventions/empty-brace-spaces';
 import { escapeCase } from './rules/conventions/escape-case';
+import { explicitLengthCheck } from './rules/conventions/explicit-length-check';
+import { explicitTimerDelay } from './rules/conventions/explicit-timer-delay';
+import { iterationFallbackStyle } from './rules/conventions/iteration-fallback-style';
+import { nameReplacements } from './rules/conventions/name-replacements';
+import { noArrayReduce } from './rules/conventions/no-array-reduce';
+import { noAsteriskPrefixInDocumentationComments } from './rules/conventions/no-asterisk-prefix-in-documentation-comments';
+import { noAwaitExpressionMember } from './rules/conventions/no-await-expression-member';
+import { noForEach } from './rules/conventions/no-for-each';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -151,6 +159,15 @@ export const rules = {
   'dom-node-dataset': domNodeDataset,
   'empty-brace-spaces': emptyBraceSpaces,
   'escape-case': escapeCase,
+  'explicit-length-check': explicitLengthCheck,
+  'explicit-timer-delay': explicitTimerDelay,
+  'iteration-fallback-style': iterationFallbackStyle,
+  'name-replacements': nameReplacements,
+  'no-array-reduce': noArrayReduce,
+  'no-asterisk-prefix-in-documentation-comments':
+    noAsteriskPrefixInDocumentationComments,
+  'no-await-expression-member': noAwaitExpressionMember,
+  'no-for-each': noForEach,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,

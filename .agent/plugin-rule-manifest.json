@@ -456,6 +456,16 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "explicit-length-check": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "explicit-timer-delay": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "file-header": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -487,7 +497,32 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "iteration-fallback-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "max-union-size": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "name-replacements": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-array-reduce": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-asterisk-prefix-in-documentation-comments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-await-expression-member": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -527,6 +562,11 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-for-each": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     },
     "no-json-schema-tags": {
       "environment": "universal",

@@ -10309,6 +10309,198 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0396",
+      "added": "2026-12-27",
+      "title": "A length or size check says what it compares against: violation",
+      "rationale": "unicorn/explicit-length-check covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (list.length) run();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/explicit-length-check",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/explicit-length-check.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0397",
+      "added": "2026-12-27",
+      "title": "Timers state their delay one way: violation",
+      "rationale": "unicorn/explicit-timer-delay covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "setTimeout(run);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/explicit-timer-delay",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/explicit-timer-delay.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0398",
+      "added": "2026-12-27",
+      "title": "An optional loop source is handled one way: violation",
+      "rationale": "unicorn/iteration-fallback-style covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (const item of items || []) use(item);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/iteration-fallback-style",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/iteration-fallback-style.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0399",
+      "added": "2026-12-27",
+      "title": "Names are spelled out instead of abbreviated: violation",
+      "rationale": "unicorn/name-replacements covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const btn = find();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/name-replacements",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/name-replacements.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0400",
+      "added": "2026-12-27",
+      "title": "reduce() is replaced by a loop: violation",
+      "rationale": "unicorn/no-array-reduce covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "items.reduce((acc, item) => {\n  acc[item.id] = item;\n  return acc;\n}, {});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-array-reduce",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-array-reduce.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0401",
+      "added": "2026-12-27",
+      "title": "Documentation comments have no leading asterisks: violation",
+      "rationale": "unicorn/no-asterisk-prefix-in-documentation-comments covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "/**\n * Adds two numbers.\n */\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-asterisk-prefix-in-documentation-comments",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-asterisk-prefix-in-documentation-comments.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0402",
+      "added": "2026-12-27",
+      "title": "An awaited value is named before it is read: violation",
+      "rationale": "unicorn/no-await-expression-member covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const data = (await load()).data;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-await-expression-member",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-await-expression-member.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0403",
+      "added": "2026-12-27",
+      "title": "Iteration uses for...of instead of forEach(): violation",
+      "rationale": "unicorn/no-for-each covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "items.forEach((item) => use(item));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-for-each",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/no-for-each.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }
