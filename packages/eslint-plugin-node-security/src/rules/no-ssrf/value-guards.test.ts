@@ -93,6 +93,26 @@ describe('no-ssrf value guards', () => {
         errors: report,
       },
       {
+        name: 'a check of another body field does not guard a field named href',
+        code: 'function f(req) { if (!NAMES.has(req.body.name)) return; return fetch(req.body.href); }',
+        errors: report,
+      },
+      {
+        name: 'a check of another field does not guard a destructured href',
+        code: 'function f(req) { const { href, name } = req.body; if (!NAMES.has(name)) return; return fetch(href); }',
+        errors: report,
+      },
+      {
+        name: 'a host check on one URL does not guard the href of another',
+        code: 'function f(req) { const a = new URL(req.query.a); const b = new URL(req.query.b); if (!HOSTS.has(a.hostname)) return; return fetch(b.href); }',
+        errors: report,
+      },
+      {
+        name: 'a check on the href of circular locals does not guard the URL',
+        code: 'function f(req) { const a = b; const b = a; if (!HOSTS.has(a.href)) return; return fetch(req.query.u); }',
+        errors: report,
+      },
+      {
         name: 'a check of a constant does not guard the URL',
         code: "const KIND = 'k'; function f(req) { if (!KINDS.includes(KIND)) return; return fetch(req.query.u); }",
         errors: report,
@@ -132,6 +152,18 @@ describe('no-ssrf value guards', () => {
 
   ruleTester.run('allowed-hosts checks on the value', noSsrf, {
     valid: [
+      {
+        name: 'a host check on a parsed URL guards its href',
+        code: "async function f(req) { const target = new URL(req.query.url); if (target.protocol !== 'https:' || !ALLOWED_HOSTS.has(target.hostname)) throw new Error('host not allowed'); return await fetch(target.href); }",
+      },
+      {
+        name: 'a host check guards an href destructured from the same URL',
+        code: 'function f(req) { const { href, hostname } = new URL(req.query.u); if (!HOSTS.has(hostname)) return; return fetch(href); }',
+      },
+      {
+        name: 'a host check guards the href of a URL.parse result held in an alias',
+        code: 'function f(req) { const parsed = URL.parse(req.query.u); const target = parsed; if (!HOSTS.has(target.hostname)) return; return fetch(target.href); }',
+      },
       {
         name: 'a parsed hostname checked against a list that throws is a guard',
         code: "function f(req) { const url = new URL(req.query.u); if (!HOSTS.includes(url.hostname)) throw new Error('x'); return fetch(url); }",

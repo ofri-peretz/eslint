@@ -36,6 +36,7 @@ Prefer `.flat()` over `.flatMap(x => x)`, `.reduce((a, b) => a.concat(b), [])` a
 const a = xs.flatMap((x) => x);
 const b = xs.reduce((a, b) => a.concat(b), []);
 const c = [].concat(...xs);
+const d = xs.flatMap((x, i) => x, thisArg); // extra parameters and thisArg
 ```
 
 ### ✅ Correct
