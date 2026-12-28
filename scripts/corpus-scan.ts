@@ -935,7 +935,7 @@ async function main(): Promise<number> {
     },
   );
   for (const scan of scans) {
-    if (scan.error) {
+    if ('error' in scan) {
       failed.push(`${scan.repo}: ${String(scan.error.message).slice(0, 200)}`);
       continue;
     }
