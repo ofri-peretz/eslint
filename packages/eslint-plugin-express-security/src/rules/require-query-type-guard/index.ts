@@ -52,7 +52,9 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
-  'unguardedQueryStringMethod' | 'wrapString' | 'coerceAtAssignment';
+  | 'unguardedQueryStringMethod'
+  | 'wrapString'
+  | 'coerceAtAssignment';
 
 export interface Options {
   /** Callee names whose result is a safe string coercion. Default: ['String'] */

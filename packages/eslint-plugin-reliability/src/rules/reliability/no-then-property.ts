@@ -116,7 +116,9 @@ export const noThenProperty = createRule<RuleOptions, MessageIds>({
       ExportAllDeclaration(node: TSESTree.ExportAllDeclaration) {
         // The typings say Identifier, but `export * as 'then'` parses as a Literal.
         const exported = node.exported as
-          TSESTree.Identifier | TSESTree.StringLiteral | null;
+          | TSESTree.Identifier
+          | TSESTree.StringLiteral
+          | null;
         if (!exported) return;
         const name =
           exported.type === AST_NODE_TYPES.Identifier

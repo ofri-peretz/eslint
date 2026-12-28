@@ -497,8 +497,7 @@ function generateManifest(): Record<
       // Every branch below assigns `environment`, so no seed value is needed
       // (the old `= pluginPrimaryEnv` seed was always overwritten — dead store).
       let environment: string;
-      if (envs.length === 0)
-        environment = allowedEnvs[0]; // default to plugin's first
+      if (envs.length === 0) environment = allowedEnvs[0]; // default to plugin's first
       else if (envs.length === 1) environment = envs[0];
       else {
         // Multiple env signals — use the most specific non-universal one

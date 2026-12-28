@@ -85,6 +85,7 @@ describe('no-insecure-key-derivation', () => {
         ],
       },
       {
+        name: 'reports pbkdf2Sync with 5000 iterations as too few and suggests raising the count',
         code: 'crypto.pbkdf2Sync(password, salt, 5000, 32, "sha256");',
         errors: [
           {

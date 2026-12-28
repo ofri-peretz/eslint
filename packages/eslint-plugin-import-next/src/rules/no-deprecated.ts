@@ -35,7 +35,10 @@ import {
  * @see https://jsdoc.app/tags-deprecated
  */
 type MessageIds =
-  'deprecatedImport' | 'deprecatedExport' | 'deprecatedUsage' | 'parseError';
+  | 'deprecatedImport'
+  | 'deprecatedExport'
+  | 'deprecatedUsage'
+  | 'parseError';
 
 /** The `@deprecated` tag of an export's doc, if it has one. */
 const deprecationOf = (meta: ExportMeta | null | undefined) =>

@@ -78,6 +78,7 @@ describe('no-buffer-overread', () => {
         },
         // Literal indices (non-negative)
         {
+          name: 'a literal non-negative index is not reported',
           code: 'const firstByte = buffer[0];',
         },
       ],
@@ -132,6 +133,7 @@ describe('no-buffer-overread', () => {
           },
           // …and through one intermediate `const`.
           {
+            name: 'reports a buffer index converted from a query parameter because Number() does not bound it',
             code: 'function h(req) { const at = Number(req.query.at); return buffer[at]; }',
             errors: [{ messageId: 'userControlledBufferIndex' }],
           },

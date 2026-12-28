@@ -8,11 +8,11 @@ on:
     branches: [main]
     types: [ready_for_review, labeled, synchronize]
     paths:
-      - "apps/docs/content/**/*.mdx"
-      - "apps/docs/content/**/*.md"
+      - 'apps/docs/content/**/*.mdx'
+      - 'apps/docs/content/**/*.md'
   workflow_dispatch:
   schedule:
-    - cron: "25 4 * * 5" # Fri 04:25 UTC — weekly (staggered off the Sunday burst)
+    - cron: '25 4 * * 5' # Fri 04:25 UTC — weekly (staggered off the Sunday burst)
 
 concurrency:
   group: check-links-${{ github.ref }}
@@ -53,7 +53,7 @@ jobs:
       - name: README "Used by" rows still ship our plugins
         if: github.event_name != 'pull_request'
         env:
-          USED_BY_LIVE: "1"
+          USED_BY_LIVE: '1'
         run: npx vitest run --config scripts/__tests__/vitest.config.mts scripts/__tests__/readme-used-by.lock.test.ts
 
       - name: Run link checker
@@ -115,21 +115,13 @@ jobs:
       # reopened and commented rather than a new one per week.
       - name: 🚨 Open an issue on a scheduled failure
         if: failure() && github.event_name == 'schedule'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          TITLE="Link integrity check failed"
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" \
-            --json number --jq '.[0].number // empty')
-          BODY=$(printf '%s\n\n[Run](%s) — the full report is the `link-report` artifact.\n' \
-            "The weekly link check found broken or insecure links in the docs content." "$RUN_URL")
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --body "$BODY"
-          fi
+        uses: ./.github/actions/report-failure
+        with:
+          title: Link integrity check failed
+          body: >-
+            The weekly link check found broken or insecure links in the docs content. The full
+            report is the `link-report` artifact.
+          token: ${{ github.token }}
 
   # Without this the jobs above can fail on a schedule with nobody watching:
   # a red cron produces no PR, no reviewer and no notification, so silence and
@@ -151,7 +143,7 @@ jobs:
           persist-credentials: false
       - uses: ./.github/actions/report-failure
         with:
-          title: "Link integrity scan is failing"
+          title: 'Link integrity scan is failing'
           body: >-
             The scheduled link check did not complete, so dead links in docs and READMEs are no longer being found. Readers hit them before we do.
           token: ${{ github.token }}

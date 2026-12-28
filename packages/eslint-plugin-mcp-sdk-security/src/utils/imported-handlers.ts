@@ -53,6 +53,9 @@ const SOURCE = /\.(?:[cm]?[jt]sx?)$/;
 // ponytail: a directory past this many entries is not scanned; raise if a
 // real server keeps its registrations in a bigger one.
 const MAX_DIR_ENTRIES = 300;
+// A file past this size is a bundle, not hand-written. Parsing a 17 MB one
+// took over 1 GB of memory.
+const MAX_FILE_BYTES = 1024 * 1024;
 
 /** Files in a directory whose text names an MCP package, per directory. */
 const mcpFilesByDir = createLRUCache<string, readonly string[]>(256);
@@ -68,6 +71,7 @@ function mcpFilesIn(dir: string): readonly string[] {
         .map((n) => path.join(dir, n))
         .filter((file) => {
           try {
+            if (fs.statSync(file).size > MAX_FILE_BYTES) return false;
             const text = fs.readFileSync(file, 'utf8');
             return (
               text.includes('@modelcontextprotocol/') ||

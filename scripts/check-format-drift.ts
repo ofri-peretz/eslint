@@ -8,22 +8,22 @@
  * `CLAUDE.md` lists `✅ Prettier (format check)` among the required checks on
  * every PR. There is no such check. Prettier appears in no workflow and in no
  * lefthook hook — it is a devDependency that people happen to run. Measured on
- * `main`: 3,613 source files we own are not prettier-clean, and nothing in the
+ * `main`: 3,613 source files we own were not formatted, and nothing in the
  * repository would have told anyone.
  *
  * That is the failure this codebase keeps finding in itself: a control that is
  * documented as enforced, believed to be enforced, and enforcing nothing. It
  * cost real review time this quarter — twice, a formatting pass caught by a
  * wide glob put 34 and 35 unrelated files into a diff, and both times the only
- * way to tell "my change" from "prettier finally reached this file" was to
+ * way to tell "my change" from "the formatter finally reached this file" was to
  * check each against `origin/main` by hand.
  *
- * ## Why a ratchet and not `prettier --write`
+ * ## Why a ratchet and not one big reformat
  *
  * Reformatting 3,613 files is one commit that rewrites `git blame` across most
  * of the repository and conflicts with every branch in flight — around ten
  * worktrees are active here on any given day. It would buy nothing a ratchet
- * does not: the files are not WRONG, they are formatted to an older prettier
+ * does not: the files are not WRONG, they are formatted by an older tool
  * or by hand, and no bug has ever come from that.
  *
  * What does cause harm is DRIFT — a file that was clean becoming unclean, and
@@ -39,20 +39,20 @@
  * source: formatting it would change the very text the benchmarks measure.
  * Generated output (`benchmark-results/**`) is rewritten by its producer, and
  * a formatter and an emitter fighting over one file is a loop, not a gate —
- * `.prettierignore` already carries `benchmarks/corpus-index.json` for exactly
+ * `.oxfmtrc.json` already ignores `benchmarks/corpus-index.json` for exactly
  * that reason.
  *
- * ## Two modes, because a full pass costs 76s
+ * ## Two modes, because a full pass reads 10,000 files
  *
  * With no file arguments it scans the repository — that is the CI job on `main`,
  * and it is the only run that can notice a file leaving the baseline.
  *
  * With `--since=<ref>` it checks the files that differ from <ref>, which is what
  * a pull request runs: a file the diff does not touch cannot become unformatted.
- * A change to prettier, its config, or the baseline still scans everything.
+ * A change to oxfmt, its config, or the baseline still scans everything.
  *
  * With file arguments it checks only those, which is what the pre-commit hook
- * passes. 76 seconds on every commit would get the hook disabled within a
+ * passes. A full scan on every commit would get the hook disabled within a
  * week, and the question at commit time is only ever "did I just make one of
  * MY files unclean".
  *
@@ -70,7 +70,6 @@ import {
   changedSince,
   formatScope,
   lockedVersionChanged,
-  prettierKeyChanged,
   report,
 } from './lib/changed-since.js';
 import { readFlag } from './lib/prover-args.js';
@@ -96,10 +95,13 @@ const changed = SINCE === undefined ? [] : changedSince(SINCE, ROOT);
 /** Paths to check, or null for a full-repository scan. */
 const ONLY: string[] | null =
   SINCE !== undefined
-    ? formatScope(
+    ? // The lockfile only matters when it changed; the change that brings oxfmt
+      // in also adds its config, which already means a full scan.
+      formatScope(changed, false) &&
+      formatScope(
         changed,
-        lockedVersionChanged('prettier', SINCE, ROOT) ||
-          prettierKeyChanged(changed, SINCE, ROOT),
+        changed.includes('package-lock.json') &&
+          lockedVersionChanged('oxfmt', SINCE, ROOT),
       )
     : named.length > 0
       ? named
@@ -112,8 +114,8 @@ const EXCLUDED =
 /*
  * TRACKED files only.
  *
- * Prettier honours `.prettierignore` and knows nothing about `.gitignore`, so
- * a full scan also walks generated output that happens to be on disk. Caught
+ * What the formatter skips and what git ignores are not the same list, so
+ * a full scan may also walks generated output that happens to be on disk. Caught
  * by running this gate in a second worktree: one that had built the docs site
  * carried `apps/docs/.source/*`, which fumadocs generates and git ignores, and
  * the gate reported four files as newly unformatted purely because that
@@ -134,18 +136,19 @@ const tracked = new Set(
     .filter(Boolean),
 );
 
-/** Paths prettier reports as differing, minus the ones we do not own. */
+/** Paths oxfmt reports as differing, minus the ones we do not own. */
 export function uncleanFiles(only: string[] | null = ONLY): string[] {
-  // A deleted file has no formatting, and prettier fails on a missing path.
+  // A deleted file has no formatting, and oxfmt fails on a missing path.
   only = only?.filter((f) => fs.existsSync(path.join(ROOT, f))) ?? null;
   if (only?.length === 0) return [];
   let out = '';
   try {
     out = execFileSync(
-      'npx',
+      path.join(ROOT, 'node_modules', '.bin', 'oxfmt'),
       [
-        'prettier',
         '--list-different',
+        // Every named file may be one the config ignores.
+        '--no-error-on-unmatched-pattern',
         ...(only ?? ['**/*.{ts,tsx,mts,cts,js,mjs,cjs,json,md}']),
       ],
       { cwd: ROOT, encoding: 'utf-8', maxBuffer: 64 * 1024 * 1024 },
@@ -199,7 +202,7 @@ if (UPDATE) {
           .slice(0, 20)
           .map((f) => `     ${f}`)
           .join('\n') +
-        '\n\n  Format them instead — `npx prettier --write <file>`.\n',
+        '\n\n  Format them instead — `npx oxfmt <file>`.\n',
     );
     process.exit(1);
   }
@@ -210,8 +213,8 @@ if (UPDATE) {
       {
         command: 'npx tsx scripts/check-format-drift.ts --update',
         note:
-          'Source files we own that are not prettier-clean. SHRINK-ONLY: a file may ' +
-          'leave this list, never join it. Prettier is enforced nowhere else in this ' +
+          'Source files we own that are not oxfmt-clean. SHRINK-ONLY: a file may ' +
+          'leave this list, never join it. Formatting is enforced nowhere else in this ' +
           'repository — see the header of scripts/check-format-drift.ts.',
         recordedAt: new Date().toISOString().slice(0, 10),
         count: current.length,
@@ -234,7 +237,7 @@ if (ONLY !== null) {
     `Formatting: checked ${ONLY.length} changed file(s); the rest are unchanged.`,
   );
 } else {
-  console.log(`\n  ${current.length} owned source file(s) not prettier-clean.`);
+  console.log(`\n  ${current.length} owned source file(s) not oxfmt-clean.`);
   /*
    * Only a FULL scan may claim a file left the baseline. A scoped run sees a
    * handful of paths, so every baselined file it did not look at would read as
@@ -252,7 +255,7 @@ if (added.length > 0) {
   console.error(
     `\n  ⛔ ${added.length} file(s) BECAME unformatted:\n` +
       added.map((f) => `     ${f}`).join('\n') +
-      '\n\n  Run `npx prettier --write` on them. The existing debt is baselined' +
+      '\n\n  Run `npx oxfmt` on them. The existing debt is baselined' +
       '\n  and is not your problem; a file that was clean and is not any more is.\n',
   );
   process.exit(1);

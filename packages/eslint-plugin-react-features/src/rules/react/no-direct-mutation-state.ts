@@ -18,7 +18,9 @@ import { formatLLMMessage, MessageIcons } from '@interlace/eslint-devkit';
 import { componentThis } from '../../utils/component-set-state';
 
 type MessageIds =
-  'noDirectMutationState' | 'suggestSetState' | 'suggestFunctionalUpdate';
+  | 'noDirectMutationState'
+  | 'suggestSetState'
+  | 'suggestFunctionalUpdate';
 
 export interface Options {
   /** Allow mutations in lifecycle methods */

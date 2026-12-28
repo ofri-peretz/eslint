@@ -12,7 +12,7 @@
     "bytes": 6723
   },
   "packages/eslint-plugin-conventions/AGENTS.md": {
-    "bytes": 4017
+    "bytes": 4250
   },
   "packages/eslint-plugin-drizzle-security/AGENTS.md": {
     "bytes": 4634
@@ -37,7 +37,7 @@
     "bytes": 4838
   },
   "packages/eslint-plugin-lambda-security/AGENTS.md": {
-    "bytes": 4303
+    "bytes": 4476
   },
   "packages/eslint-plugin-maintainability/AGENTS.md": {
     "bytes": 3480
@@ -46,7 +46,7 @@
     "bytes": 4888
   },
   "packages/eslint-plugin-modernization/AGENTS.md": {
-    "bytes": 2534
+    "bytes": 2770
   },
   "packages/eslint-plugin-mongodb-security/AGENTS.md": {
     "bytes": 5566

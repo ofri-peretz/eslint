@@ -1,0 +1,21 @@
+# Scans the JS and TS code on each pull request. Findings show as warnings; the job does not fail on them.
+name: ringosec
+on:
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: ringosec-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: ringosec/scan@bd01f682c1a7b5d43382ce79035b40479d02bfc4 # v1
+        with:
+          fail-on: none

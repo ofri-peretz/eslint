@@ -33,7 +33,7 @@ from inside the code that was trying to report the first error.
   with no memo. A fix with a `SafeMap` of copies is prepared upstream.
 - Reproduced 2026-11-25 on Next.js 16.4.6 (this repo's `node_modules`):
   `unstable_rethrow(e)` with `e.cause = e` throws `RangeError: Maximum call
-stack size exceeded` (`next/dist/client/components/unstable-rethrow.js`).
+  stack size exceeded` (`next/dist/client/components/unstable-rethrow.js`).
   `unstable_rethrow` is called in `catch` blocks of app code, so the overflow
   replaces the error being handled.
 - Measured 2026-11-25 over this repo's `node_modules` (same acorn scan as

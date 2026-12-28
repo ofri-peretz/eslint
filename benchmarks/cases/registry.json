@@ -107,7 +107,7 @@
       "id": "ILB-0004",
       "added": "2026-08-26",
       "title": "Array append written as a self-indexed length",
-      "rationale": "NOT a defect. `arr.length` is a number, so the key cannot name a prototype slot. Written with `arr` as a PARAMETER on purpose: a locally-constructed array was already cleared by an older path, so `const arr = []` would pass whether or not the fix exists \u2014 a case that cannot fail is not evidence.",
+      "rationale": "NOT a defect. `arr.length` is a number, so the key cannot name a prototype slot. Written with `arr` as a PARAMETER on purpose: a locally-constructed array was already cleared by an older path, so `const arr = []` would pass whether or not the fix exists — a case that cannot fail is not evidence.",
       "cwe": null,
       "severity": {
         "cvss": null,
@@ -359,7 +359,7 @@
     {
       "id": "ILB-0013",
       "added": "2026-08-26",
-      "title": "a named const through a type assertion \u2014 33% of findings, with the arithmetic case",
+      "title": "a named const through a type assertion — 33% of findings, with the arithmetic case",
       "rationale": "Looks like a conventions/no-magic-numbers finding and is not. We reported it in real code (excalidraw/excalidraw packages/excalidraw/colors.ts:17) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -419,7 +419,7 @@
     {
       "id": "ILB-0015",
       "added": "2026-08-26",
-      "title": "a coordinate pair \u2014 39% of findings, the largest class",
+      "title": "a coordinate pair — 39% of findings, the largest class",
       "rationale": "Looks like a conventions/no-magic-numbers finding and is not. We reported it in real code (excalidraw/excalidraw examples/.../initialData.tsx:64) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -698,7 +698,7 @@
     {
       "id": "ILB-0024",
       "added": "2026-08-26",
-      "title": "a describe block \u2014 1,415 findings in the wild",
+      "title": "a describe block — 1,415 findings in the wild",
       "rationale": "Looks like a maintainability/consistent-function-scoping finding and is not. We reported it in real code (nwutils/getter tests/specs/request.test.js:10) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -758,7 +758,7 @@
     {
       "id": "ILB-0026",
       "added": "2026-08-26",
-      "title": "addListener \u2014 `addEventListener` was on the old host list and this was not",
+      "title": "addListener — `addEventListener` was on the old host list and this was not",
       "rationale": "Looks like a maintainability/consistent-function-scoping finding and is not. We reported it in real code (telepat-io/otto extension/src/background.ts:217) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -898,7 +898,7 @@
     {
       "id": "ILB-0031",
       "added": "2026-08-26",
-      "title": "a promise passed as an argument \u2014 the nested call is skipped",
+      "title": "a promise passed as an argument — the nested call is skipped",
       "rationale": "A defect this rule still misses. Registered with no coverage so the hole is visible rather than implied.",
       "cwe": null,
       "severity": {
@@ -1158,7 +1158,7 @@
     {
       "id": "ILB-0041",
       "added": "2026-08-26",
-      "title": "an AST discriminant is not a credential \u2014 11 findings in the wild",
+      "title": "an AST discriminant is not a credential — 11 findings in the wild",
       "rationale": "Looks like a node-security/no-timing-unsafe-compare finding and is not. We reported it in real code (flint-fyi/flint packages/ts/src/rules/errorSubclassProperties.ts:56) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -1232,7 +1232,7 @@
     {
       "id": "ILB-0044",
       "added": "2026-08-26",
-      "title": "OpenTelemetry context propagation is not an archive \u2014 6 findings in the wild",
+      "title": "OpenTelemetry context propagation is not an archive — 6 findings in the wild",
       "rationale": "Looks like a node-security/no-zip-slip finding and is not. We reported it in real code (diia-open-source/be-diia-app src/grpc/grpcService.ts:280) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -1287,7 +1287,7 @@
     {
       "id": "ILB-0046",
       "added": "2026-08-26",
-      "title": "an algorithm name \u2014 110 findings in the wild came from this shape",
+      "title": "an algorithm name — 110 findings in the wild came from this shape",
       "rationale": "Looks like a node-security/require-secure-credential-storage finding and is not. We reported it in real code (auth0/express-openid-connect api.js:2) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -1317,7 +1317,7 @@
     {
       "id": "ILB-0047",
       "added": "2026-08-26",
-      "title": "minify \u2014 the Vite, Rollup and esbuild spelling of the same setting",
+      "title": "minify — the Vite, Rollup and esbuild spelling of the same setting",
       "rationale": "A defect this rule missed and now catches. Imported from the sealed case that proved it.",
       "cwe": null,
       "severity": {
@@ -1750,7 +1750,7 @@
     {
       "id": "ILB-0061",
       "added": "2026-08-26",
-      "title": "an error code is not a credential \u2014 69 findings in the wild",
+      "title": "an error code is not a credential — 69 findings in the wild",
       "rationale": "Looks like a secure-coding/no-insecure-comparison finding and is not. We reported it in real code (moleculerjs/moleculer utils.js:289) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -1785,7 +1785,7 @@
     {
       "id": "ILB-0062",
       "added": "2026-08-26",
-      "title": "a filename is not a credential \u2014 71 findings, the largest shape",
+      "title": "a filename is not a credential — 71 findings, the largest shape",
       "rationale": "Looks like a secure-coding/no-insecure-comparison finding and is not. We reported it in real code (IGNF/cartes.gouv.fr-entree-carto) and have since sealed it.",
       "cwe": null,
       "severity": {
@@ -3389,7 +3389,7 @@
       "id": "ILB-0114",
       "added": "2026-08-26",
       "title": "execFile with a caller-chosen argument",
-      "rationale": "Written as a decoy on the assumption that no shell means no defect. Executed: `execFileSync('echo', ['safe; echo PWNED'])` yields the literal string, so command injection is indeed impossible \u2014 but the caller still chooses an ARGUMENT, and a leading `-` is a flag. The rule reports CWE-88 argument injection here, not CWE-78, and goes silent once `--` terminates option parsing. The rule was right and the case was wrong.",
+      "rationale": "Written as a decoy on the assumption that no shell means no defect. Executed: `execFileSync('echo', ['safe; echo PWNED'])` yields the literal string, so command injection is indeed impossible — but the caller still chooses an ARGUMENT, and a leading `-` is a flag. The rule reports CWE-88 argument injection here, not CWE-78, and goes silent once `--` terminates option parsing. The rule was right and the case was wrong.",
       "cwe": null,
       "severity": {
         "cvss": null,
@@ -3420,7 +3420,7 @@
       "id": "ILB-0115",
       "added": "2026-08-26",
       "title": "spawn with a caller-chosen argument",
-      "rationale": "Written as a decoy on the assumption that no shell means no defect. Executed: `execFileSync('echo', ['safe; echo PWNED'])` yields the literal string, so command injection is indeed impossible \u2014 but the caller still chooses an ARGUMENT, and a leading `-` is a flag. The rule reports CWE-88 argument injection here, not CWE-78, and goes silent once `--` terminates option parsing. The rule was right and the case was wrong.",
+      "rationale": "Written as a decoy on the assumption that no shell means no defect. Executed: `execFileSync('echo', ['safe; echo PWNED'])` yields the literal string, so command injection is indeed impossible — but the caller still chooses an ARGUMENT, and a leading `-` is a flag. The rule reports CWE-88 argument injection here, not CWE-78, and goes silent once `--` terminates option parsing. The rule was right and the case was wrong.",
       "cwe": null,
       "severity": {
         "cvss": null,
@@ -3542,7 +3542,7 @@
       "id": "ILB-0119",
       "added": "2026-08-30",
       "title": "A concrete target origin",
-      "rationale": "The same call with an origin the browser must match before delivering. Looks identical in shape to the defect and must stay quiet \u2014 this is the form the fix takes.",
+      "rationale": "The same call with an origin the browser must match before delivering. Looks identical in shape to the defect and must stay quiet — this is the form the fix takes.",
       "cwe": "CWE-346",
       "severity": {
         "cvss": null,
@@ -3687,7 +3687,7 @@
       "id": "ILB-0124",
       "added": "2026-08-30",
       "title": "A vendor secret key committed as a literal",
-      "rationale": "`sk_live_` is Stripe's published prefix for a live secret key. The name of the binding is irrelevant \u2014 the FORMAT is somebody else's contract, so the finding does not depend on what a project calls its variables.",
+      "rationale": "`sk_live_` is Stripe's published prefix for a live secret key. The name of the binding is irrelevant — the FORMAT is somebody else's contract, so the finding does not depend on what a project calls its variables.",
       "cwe": "CWE-798",
       "severity": {
         "cvss": null,
@@ -3948,7 +3948,7 @@
       "id": "ILB-0133",
       "added": "2026-08-30",
       "title": "Model output written straight into the DOM",
-      "rationale": "A model's text is attacker-influenced whenever any part of the prompt is. Writing it to `innerHTML` makes prompt injection into stored XSS \u2014 OWASP's LLM02 in its shortest form.",
+      "rationale": "A model's text is attacker-influenced whenever any part of the prompt is. Writing it to `innerHTML` makes prompt injection into stored XSS — OWASP's LLM02 in its shortest form.",
       "cwe": "CWE-79",
       "severity": {
         "cvss": null,
@@ -4021,7 +4021,7 @@
         }
       ],
       "occurrences": [],
-      "code": "import { generateText } from 'ai';\nasync function f(el) { const label = 'Loading\u2026'; el.innerHTML = label; }",
+      "code": "import { generateText } from 'ai';\nasync function f(el) { const label = 'Loading…'; el.innerHTML = label; }",
       "coverage": [
         {
           "rule": "vercel-ai-security/no-unsafe-output-handling",
@@ -4035,7 +4035,7 @@
       "id": "ILB-0136",
       "added": "2026-08-30",
       "title": "Two modules importing each other",
-      "rationale": "`a` imports `b`, `b` imports `a`. At runtime one of them observes the other half-initialised, so a `const` is `undefined` at module-evaluation time and the failure appears far from its cause. Needs real files: a cycle is a property of the module GRAPH, so a single source string cannot express one \u2014 the fixture pair under benchmarks/cases/fixtures/cycle exists for that reason.",
+      "rationale": "`a` imports `b`, `b` imports `a`. At runtime one of them observes the other half-initialised, so a `const` is `undefined` at module-evaluation time and the failure appears far from its cause. Needs real files: a cycle is a property of the module GRAPH, so a single source string cannot express one — the fixture pair under benchmarks/cases/fixtures/cycle exists for that reason.",
       "cwe": "CWE-1047",
       "severity": {
         "cvss": null,
@@ -4065,7 +4065,7 @@
       "id": "ILB-0137",
       "added": "2026-08-30",
       "title": "The same import, to a module that imports nothing back",
-      "rationale": "Structurally identical at the import site \u2014 same syntax, same directory, same resolver work. Only the far end differs, which is what makes it the decoy: a rule that reports on 'this file imports a sibling' rather than on the graph reports this too.",
+      "rationale": "Structurally identical at the import site — same syntax, same directory, same resolver work. Only the far end differs, which is what makes it the decoy: a rule that reports on 'this file imports a sibling' rather than on the graph reports this too.",
       "cwe": "CWE-1047",
       "severity": {
         "cvss": null,
@@ -4095,7 +4095,7 @@
       "id": "ILB-0138",
       "added": "2026-08-30",
       "title": "Allocation sized by a request, on a handler whose parameter is not spelled req",
-      "rationale": "`Buffer.allocUnsafe(capacity)` where `capacity` comes from `req.query.capacity`. The rule recognised the request by the root identifier's SPELLING, against REQUEST_ROOTS = ['req','request','ctx','event'], so the identical handler written `(inbound, outbound)` \u2014 or TypeScript's own `(request: Request, response: Response)` renamed on the way in \u2014 allocated from a peer-chosen size and reported nothing. The rename probe found 18 true positives that went silent this way, with `.query.capacity` still in plain sight one link up. Fixed 2026-08-30 by asking readsRequestShape before walking to the root.",
+      "rationale": "`Buffer.allocUnsafe(capacity)` where `capacity` comes from `req.query.capacity`. The rule recognised the request by the root identifier's SPELLING, against REQUEST_ROOTS = ['req','request','ctx','event'], so the identical handler written `(inbound, outbound)` — or TypeScript's own `(request: Request, response: Response)` renamed on the way in — allocated from a peer-chosen size and reported nothing. The rename probe found 18 true positives that went silent this way, with `.query.capacity` still in plain sight one link up. Fixed 2026-08-30 by asking readsRequestShape before walking to the root.",
       "cwe": "CWE-770",
       "severity": {
         "cvss": null,
@@ -4124,7 +4124,7 @@
       "id": "ILB-0139",
       "added": "2026-08-30",
       "title": "A log line named message reported as bytes off the wire",
-      "rationale": "WIRE_NAMES hardcoded ['chunk','chunks','buffer','buf','payload','frame','packet','raw','message','msg'] with no way for a consumer to disagree. A project whose `message` is a log line, or whose `raw` is a template string, was reported on the word alone and could do nothing about it \u2014 an additive option can grow the list but never remove the word we guessed wrong about. Fixed 2026-08-30 by making wireNames, requestRootNames and countNames REPLACE their defaults; `wireNames: []` turns the name arm off entirely.",
+      "rationale": "WIRE_NAMES hardcoded ['chunk','chunks','buffer','buf','payload','frame','packet','raw','message','msg'] with no way for a consumer to disagree. A project whose `message` is a log line, or whose `raw` is a template string, was reported on the word alone and could do nothing about it — an additive option can grow the list but never remove the word we guessed wrong about. Fixed 2026-08-30 by making wireNames, requestRootNames and countNames REPLACE their defaults; `wireNames: []` turns the name arm off entirely.",
       "cwe": "CWE-770",
       "severity": {
         "cvss": null,
@@ -4158,7 +4158,7 @@
       "id": "ILB-0140",
       "added": "2026-09-02",
       "title": "An error code containing an abbreviation reported as a credential",
-      "rationale": "auth0/express-openid-connect lib/errors.js:25 declares MTLS_INCOMPATIBLE_CLIENT_AUTH: 'mtls_incompatible_client_auth'. isNaturalWordString requires every 3+ character token to carry a vowel, and 'mtls' does not \u2014 nor do jwt, xhr, sql, ssh. One abbreviation among four dictionary words made the whole identifier read as opaque, and an error code was reported at CWE-798 CVSS 9.8 CRITICAL tagged SOC2 PCI-DSS HIPAA GDPR, inside an authentication library. Found 2026-09-01, the first hour the corpus scan could see again after #811.",
+      "rationale": "auth0/express-openid-connect lib/errors.js:25 declares MTLS_INCOMPATIBLE_CLIENT_AUTH: 'mtls_incompatible_client_auth'. isNaturalWordString requires every 3+ character token to carry a vowel, and 'mtls' does not — nor do jwt, xhr, sql, ssh. One abbreviation among four dictionary words made the whole identifier read as opaque, and an error code was reported at CWE-798 CVSS 9.8 CRITICAL tagged SOC2 PCI-DSS HIPAA GDPR, inside an authentication library. Found 2026-09-01, the first hour the corpus scan could see again after #811.",
       "cwe": "CWE-798",
       "severity": {
         "cvss": null,
@@ -4187,7 +4187,7 @@
       "id": "ILB-0141",
       "added": "2026-09-02",
       "title": "A build-tool path template reported as a credential",
-      "rationale": "okta/okta-auth-js jest.cjs.js:15 declares const OktaAuth = '<rootDir>/build/cjs/exports/default.js'. isUrlOrPath accepts a scheme or a leading slash; Jest writes <rootDir>/ and webpack writes [name]/, and the templated root is not a segment it can parse \u2014 so the value never reached the path guard and a module map entry was reported at CWE-798 CVSS 9.8 CRITICAL. Only the ROOT token is stripped and the remainder must still pass the segment test, so an opaque segment after a template root is still a credential.",
+      "rationale": "okta/okta-auth-js jest.cjs.js:15 declares const OktaAuth = '<rootDir>/build/cjs/exports/default.js'. isUrlOrPath accepts a scheme or a leading slash; Jest writes <rootDir>/ and webpack writes [name]/, and the templated root is not a segment it can parse — so the value never reached the path guard and a module map entry was reported at CWE-798 CVSS 9.8 CRITICAL. Only the ROOT token is stripped and the remainder must still pass the segment test, so an opaque segment after a template root is still a credential.",
       "cwe": "CWE-798",
       "severity": {
         "cvss": null,
@@ -4266,7 +4266,7 @@
       "id": "ILB-0144",
       "added": "2026-09-09",
       "title": "Supabase service_role key inlined into the browser bundle",
-      "rationale": "`service_role` bypasses Row Level Security entirely \u2014 it is a database superuser in a string. A `NEXT_PUBLIC_` prefix exists to inline a value into the client bundle at build time, so the two together publish unrestricted read and write on every table. The line is indistinguishable from any other `createClient` call, which is why review does not catch it.",
+      "rationale": "`service_role` bypasses Row Level Security entirely — it is a database superuser in a string. A `NEXT_PUBLIC_` prefix exists to inline a value into the client bundle at build time, so the two together publish unrestricted read and write on every table. The line is indistinguishable from any other `createClient` call, which is why review does not catch it.",
       "cwe": "CWE-798",
       "severity": {
         "cvss": 9.8,
@@ -4313,9 +4313,9 @@
     {
       "id": "ILB-0146",
       "added": "2026-09-09",
-      "retired": "2026-10-12 FP/FN audit: the case's code is fail-closed. On failure getUser() resolves { data: { user: null } }, so `if (!data.user) throw` takes the deny branch \u2014 the documented Supabase pattern, not an authentication bypass. The rule no longer reports a guarded identity; the unsafe shape (testing the always-truthy `data` container) is ILB-0165, and this shape is pinned silent as ILB-0166.",
+      "retired": "2026-10-12 FP/FN audit: the case's code is fail-closed. On failure getUser() resolves { data: { user: null } }, so `if (!data.user) throw` takes the deny branch — the documented Supabase pattern, not an authentication bypass. The rule no longer reports a guarded identity; the unsafe shape (testing the always-truthy `data` container) is ILB-0165, and this shape is pinned silent as ILB-0166.",
       "title": "Supabase auth failure read as an anonymous request",
-      "rationale": "`getUser()` reports a missing, expired or forged token by RETURNING `error`, not by throwing. Destructuring only `data` makes an authentication failure and an anonymous request indistinguishable, because `user` is null on both paths \u2014 so a downstream `if (!user)` guard cannot tell them apart.",
+      "rationale": "`getUser()` reports a missing, expired or forged token by RETURNING `error`, not by throwing. Destructuring only `data` makes an authentication failure and an anonymous request indistinguishable, because `user` is null on both paths — so a downstream `if (!user)` guard cannot tell them apart.",
       "cwe": "CWE-287",
       "severity": {
         "cvss": 7.5,
@@ -4435,7 +4435,7 @@
       "id": "ILB-0151",
       "added": "2026-09-24",
       "title": "Prompt in a CLI command with no flag behind it",
-      "rationale": "burgee P1. A prompt that no flag can answer hangs or fails every non-interactive caller \u2014 an agent, CI, a pipe (clack #167, oclif/oclif #1492).",
+      "rationale": "burgee P1. A prompt that no flag can answer hangs or fails every non-interactive caller — an agent, CI, a pipe (clack #167, oclif/oclif #1492).",
       "cwe": null,
       "severity": {
         "cvss": null,
@@ -4507,7 +4507,7 @@
       "id": "ILB-0154",
       "added": "2026-10-12",
       "title": "A tool argument joined onto a root and read from disk",
-      "rationale": "path.join(ROOT, p) still resolves `../../.ssh/id_rsa` outside ROOT; nothing confines the joined path before fs reads it \u2014 the EscapeRoute class (CVE-2025-53109 / CVE-2025-53110).",
+      "rationale": "path.join(ROOT, p) still resolves `../../.ssh/id_rsa` outside ROOT; nothing confines the joined path before fs reads it — the EscapeRoute class (CVE-2025-53109 / CVE-2025-53110).",
       "cwe": "CWE-22",
       "severity": {
         "cvss": 7.5,
@@ -4870,7 +4870,7 @@
         }
       ],
       "occurrences": [],
-      "code": "const commands = [\n  'ping -c 1 example.com',\n  'curl -s http://example.com/',\u3164\n];\nfor (const command of commands) run(command);",
+      "code": "const commands = [\n  'ping -c 1 example.com',\n  'curl -s http://example.com/',ㅤ\n];\nfor (const command of commands) run(command);",
       "coverage": [
         {
           "rule": "secure-coding/no-invisible-characters",
@@ -4883,7 +4883,7 @@
         {
           "plugin": "eslint-plugin-security",
           "rule": "detect-invisible-characters",
-          "control": "const adm\u3164in = true;"
+          "control": "const admㅤin = true;"
         }
       ]
     },
@@ -5423,7 +5423,7 @@
       },
       "references": [],
       "occurrences": [],
-      "code": "export const a = <span>\ud83d\udc3c</span>;",
+      "code": "export const a = <span>🐼</span>;",
       "kind": "decoy",
       "coverage": [
         {
@@ -5903,7 +5903,7 @@
       "id": "ILB-0207",
       "added": "2026-11-26",
       "title": "Recursive merge guarded by a Set#has denylist of the three prototype keys",
-      "rationale": "`if (FORBIDDEN.has(key)) continue;` against a module `const` Set holding __proto__, constructor and prototype rejects every key that reaches Object.prototype, exactly as the `key === '__proto__' || \u2026` spelling does. Found dogfooding the protocol-ctf ws-3 fixed server (ofri-peretz/security-research, protocol-ctf/docs/SCANNER-RESULTS.md run 2), reported as massAssignment.",
+      "rationale": "`if (FORBIDDEN.has(key)) continue;` against a module `const` Set holding __proto__, constructor and prototype rejects every key that reaches Object.prototype, exactly as the `key === '__proto__' || …` spelling does. Found dogfooding the protocol-ctf ws-3 fixed server (ofri-peretz/security-research, protocol-ctf/docs/SCANNER-RESULTS.md run 2), reported as massAssignment.",
       "cwe": "CWE-1321",
       "severity": {
         "cvss": null,
@@ -10922,6 +10922,390 @@
     },
     {
       "id": "ILB-0440",
+      "added": "2026-12-24",
+      "title": "A comma has no space before it and one space after it: violation",
+      "rationale": "unicorn/comma-spacing covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "f(a , b);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/comma-spacing",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/comma-spacing.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0441",
+      "added": "2026-12-24",
+      "title": "Comments spell technical names the way their owners do: violation",
+      "rationale": "unicorn/comment-content covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "// reads the json\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/comment-content",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/comment-content.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0442",
+      "added": "2026-12-24",
+      "title": "A multiline arrow body uses a block, and a one-line return does not: violation",
+      "rationale": "unicorn/consistent-arrow-return-style covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const f = () => a\n  .b();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-arrow-return-style",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-arrow-return-style.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0443",
+      "added": "2026-12-24",
+      "title": "Names that hold or return a boolean read as a question: violation",
+      "rationale": "unicorn/consistent-boolean-name covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const open = true;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-boolean-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-boolean-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0444",
+      "added": "2026-12-24",
+      "title": "Class members are declared in one group order: violation",
+      "rationale": "unicorn/consistent-class-member-order covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { f() {} d; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-class-member-order",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-class-member-order.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0445",
+      "added": "2026-12-24",
+      "title": "Compound words are written as one word in identifiers: violation",
+      "rationale": "unicorn/consistent-compound-words covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const callBack = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/consistent-compound-words",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/consistent-compound-words.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0446",
+      "added": "2026-12-24",
+      "title": "A union or intersection type written repeatedly gets a type alias: violation",
+      "rationale": "sonarjs/use-type-alias covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "let a: A | B | C; let b: A | B | C; let c: A | B | C;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/use-type-alias",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/use-type-alias.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0447",
+      "added": "2026-12-24",
+      "title": "Caught errors and rejection handlers use one parameter name: violation",
+      "rationale": "unicorn/catch-error-name covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "try {} catch (e) { log(e); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/catch-error-name",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/catch-error-name.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0448",
+      "added": "2026-12-24",
+      "title": "Static methods refer to their own class and superclass in one way: violation",
+      "rationale": "unicorn/class-reference-in-static-methods covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { static m() { return A.x; } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/class-reference-in-static-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/rules/conventions/class-reference-in-static-methods.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0449",
+      "added": "2026-12-27",
+      "title": "a CDK volume without encryption",
+      "rationale": "An EBS volume created without `encrypted: true` stores data in clear text. (CWE-311). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-311",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as ec2 from 'aws-cdk-lib/aws-ec2';\nimport { Stack } from 'aws-cdk-lib';\n\nexport class DataStack extends Stack {\n  constructor(scope: any, id: string) {\n    super(scope, id);\n    // No `encrypted`: the volume and every snapshot of it hold clear text.\n    new ec2.Volume(this, 'Data', {\n      availabilityZone: 'us-east-1a',\n      size: undefined as never,\n    });\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-encrypted-storage",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-encrypted-storage/require-encrypted-storage.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0450",
+      "added": "2026-12-27",
+      "title": "a CDK API method with no authorization",
+      "rationale": "`authorizationType: NONE` lets anyone call the method. (CWE-306). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-306",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as apigw from 'aws-cdk-lib/aws-apigateway';\n\nexport function wire(\n  orders: apigw.Resource,\n  integration: apigw.Integration,\n): void {\n  // Anyone on the internet can call this method.\n  orders.addMethod('GET', integration, {\n    authorizationType: apigw.AuthorizationType.NONE,\n  });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-public-api-gateway-method",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-public-api-gateway-method/no-public-api-gateway-method.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0451",
+      "added": "2026-12-27",
+      "title": "a publicly accessible CDK database",
+      "rationale": "`publiclyAccessible: true` puts the database on the internet. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as rds from 'aws-cdk-lib/aws-rds';\nimport { Stack } from 'aws-cdk-lib';\n\nexport class DbStack extends Stack {\n  constructor(scope: any, id: string, engine: rds.IInstanceEngine, vpc: any) {\n    super(scope, id);\n    // A public address: the security group is the only thing in front of the engine.\n    new rds.DatabaseInstance(this, 'Db', {\n      engine,\n      vpc,\n      publiclyAccessible: true,\n    });\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-public-database-instance",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-public-database-instance/no-public-database-instance.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0452",
+      "added": "2026-12-27",
+      "title": "a CDK policy statement that allows privilege escalation",
+      "rationale": "`iam:PassRole` on every resource lets the holder hand itself a stronger role. (CWE-269). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-269",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as iam from 'aws-cdk-lib/aws-iam';\nexport const s = new iam.PolicyStatement({ actions: ['iam:PassRole'], resources: ['*'] });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-overly-permissive-iam-policy",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-overly-permissive-iam-policy/cdk-policy.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0453",
+      "added": "2026-12-27",
+      "title": "a CDK bucket with public read access",
+      "rationale": "`publicReadAccess: true` lets anyone read the objects. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as s3 from 'aws-cdk-lib/aws-s3';\n\nexport function uploads(scope) {\n  return new s3.Bucket(scope, 'Uploads', { publicReadAccess: true });\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-secure-s3-bucket",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-secure-s3-bucket/require-secure-s3-bucket.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0454",
+      "added": "2026-12-27",
+      "title": "a CDK topic without a key",
+      "rationale": "An SNS topic without a KMS key stores messages in clear text. (CWE-311). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-311",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as sns from 'aws-cdk-lib/aws-sns';\n\nexport function events(scope) {\n  return new sns.Topic(scope, 'Events');\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/require-encrypted-messaging",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/require-encrypted-messaging/require-encrypted-messaging.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0455",
+      "added": "2026-12-27",
+      "title": "SSH open to every address",
+      "rationale": "Port 22 open to 0.0.0.0/0 exposes the host to the internet. (CWE-284). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": "CWE-284",
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import * as ec2 from 'aws-cdk-lib/aws-ec2';\n\nexport function ssh(securityGroup) {\n  securityGroup.addIngressRule(ec2.Peer.anyIpv4(), ec2.Port.tcp(22));\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "lambda-security/no-open-admin-port",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-lambda-security/src/rules/no-open-admin-port/no-open-admin-port.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0456",
       "added": "2026-12-26",
       "title": "FileReader#readAsText instead of Blob#text",
       "rationale": "`reader.readAsText(blob)` needs `onload` wiring where `await blob.text()` returns the text directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -10945,7 +11329,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0441",
+      "id": "ILB-0457",
       "added": "2026-12-26",
       "title": "IIFE used only to scope variables",
       "rationale": "`(() => { const x = 1; log(x); })()` creates and calls a function for a scope that a plain block already provides. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -10969,7 +11353,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0442",
+      "id": "ILB-0458",
       "added": "2026-12-26",
       "title": "if/else that returns true and false",
       "rationale": "`if (a > 1) { return true; } return false;` is `return a > 1;` in four more lines. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -10993,7 +11377,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0443",
+      "id": "ILB-0459",
       "added": "2026-12-26",
       "title": "classList add/remove picked by a condition",
       "rationale": "`classList.toggle(name, force)` expresses the same choice in one call. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -11017,7 +11401,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0444",
+      "id": "ILB-0460",
       "added": "2026-12-26",
       "title": "Adjacent guards with an identical exit",
       "rationale": "Two `if` statements that exit identically read as one condition split in two. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -11041,7 +11425,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0445",
+      "id": "ILB-0461",
       "added": "2026-12-26",
       "title": "Large trailing if inside a loop",
       "rationale": "A loop body whose work sits inside one `if` nests the main path; an early `continue` keeps it flat. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -11065,7 +11449,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0446",
+      "id": "ILB-0462",
       "added": "2026-12-26",
       "title": "Fallback assigned inside the body",
       "rationale": "A default parameter states the fallback in the signature where callers see it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -11089,10 +11473,10 @@
       "peers": []
     },
     {
-      "id": "ILB-0447",
+      "id": "ILB-0463",
       "added": "2026-12-26",
       "title": "Iterator method that is the default iterator",
-      "rationale": "`for\u2026of` calls the default iterator itself, so naming it adds no information. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "rationale": "`for…of` calls the default iterator itself, so naming it adds no information. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
       "cwe": null,
       "severity": {
         "cvss": null,
@@ -11113,7 +11497,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0448",
+      "id": "ILB-0464",
       "added": "2026-12-26",
       "title": "Promise chain instead of await",
       "rationale": "`.then()` chains scatter error handling across callbacks; `await` keeps it in one `try`. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

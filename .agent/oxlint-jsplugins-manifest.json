@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-28",
   "totalPlugins": 33,
-  "totalRules": 740,
-  "oxlintCompatible": 740,
+  "totalRules": 755,
+  "oxlintCompatible": 755,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -406,7 +406,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 54,
+      "ruleCount": 63,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -433,13 +433,61 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/catch-error-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/class-name",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "conventions/class-reference-in-static-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/comma-spacing",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/comment-content",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/comment-regex",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-arrow-return-style",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-boolean-name",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-class-member-order",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-compound-words",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -680,6 +728,12 @@
         },
         {
           "name": "conventions/too-many-break-or-continue-in-loop",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/use-type-alias",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1546,7 +1600,7 @@
       "short": "lambda-security",
       "shim": "tools/oxlint-plugins/interlace-lambda-security.cjs",
       "subpath": "eslint-plugin-lambda-security/oxlint",
-      "ruleCount": 14,
+      "ruleCount": 20,
       "rules": [
         {
           "name": "no-env-logging",
@@ -1585,6 +1639,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-open-admin-port",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-overly-permissive-iam-policy",
           "portability": "compatible",
           "blockers": [],
@@ -1598,6 +1658,18 @@
         },
         {
           "name": "no-permissive-cors-response",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-public-api-gateway-method",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-public-database-instance",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1622,6 +1694,24 @@
         },
         {
           "name": "no-user-controlled-requests",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-encrypted-messaging",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-encrypted-storage",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-secure-s3-bucket",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4819,8 +4909,16 @@
       "arrow-function-convention",
       "bool-param-default",
       "call-argument-line",
+      "catch-error-name",
       "class-name",
+      "class-reference-in-static-methods",
+      "comma-spacing",
+      "comment-content",
       "comment-regex",
+      "consistent-arrow-return-style",
+      "consistent-boolean-name",
+      "consistent-class-member-order",
+      "consistent-compound-words",
       "consistent-date-clone",
       "consistent-empty-array-spread",
       "consistent-existence-index-check",
@@ -4867,6 +4965,7 @@
       "shorthand-property-grouping",
       "subagent-declares-model",
       "too-many-break-or-continue-in-loop",
+      "use-type-alias",
       "utm-taxonomy",
       "variable-name"
     ],
@@ -5015,13 +5114,19 @@
       "no-exposed-error-details",
       "no-hardcoded-credentials-sdk",
       "no-missing-authorization-check",
+      "no-open-admin-port",
       "no-overly-permissive-iam-policy",
       "no-permissive-cors-middy",
       "no-permissive-cors-response",
+      "no-public-api-gateway-method",
+      "no-public-database-instance",
       "no-secrets-in-env",
       "no-unbounded-batch-processing",
       "no-unvalidated-event-body",
       "no-user-controlled-requests",
+      "require-encrypted-messaging",
+      "require-encrypted-storage",
+      "require-secure-s3-bucket",
       "require-timeout-handling"
     ],
     "maintainability": [
@@ -5190,8 +5295,17 @@
       "prefer-array-slice",
       "prefer-array-some",
       "prefer-at",
+      "prefer-await",
       "prefer-bigint-literals",
+      "prefer-blob-reading-methods",
+      "prefer-block-statement-over-iife",
+      "prefer-boolean-return",
+      "prefer-classlist-toggle",
+      "prefer-combined-guards",
+      "prefer-continue",
       "prefer-date-now",
+      "prefer-default-parameters",
+      "prefer-direct-iteration",
       "prefer-event-target",
       "prefer-math-trunc",
       "prefer-promise-shorthand",

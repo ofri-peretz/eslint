@@ -42,6 +42,7 @@ describe('no-cryptojs-weak-random', () => {
         errors: [{ messageId: 'weakRandom' }],
       },
       {
+        name: 'reports CryptoJS.lib.WordArray.random as a weak source of randomness',
         code: 'import CryptoJS from "crypto-js"; CryptoJS.lib.WordArray.random(16);',
         errors: [{ messageId: 'weakRandom' }],
       },

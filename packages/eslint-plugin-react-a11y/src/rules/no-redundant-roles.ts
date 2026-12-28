@@ -118,7 +118,7 @@ export const noRedundantRoles = createRule<RuleOptions, MessageIds>({
     let options: Options;
     return {
       before() {
-        [options = {} as Options] = currentOptions();
+        [options = ({} as Options)] = currentOptions();
       },
       JSXOpeningElement(node: TSESTree.JSXOpeningElement) {
         if (node.name.type !== 'JSXIdentifier') return;

@@ -14,6 +14,7 @@
  */
 import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import { fileIsLambda } from '../../utils/lambda-evidence';
+import { cdkName, propValue } from '../../utils/cdk-construct';
 import {
   AST_NODE_TYPES,
   createRule,
@@ -31,7 +32,7 @@ import {
  *
  * @see https://docs.aws.amazon.com/IAM/latest/UserGuide/reference_policies_elements.html
  */
-type MessageIds = 'permissivePolicy';
+type MessageIds = 'permissivePolicy' | 'privilegeEscalation';
 
 export interface Options {
   /** Allow in test files. Default: true */
@@ -42,6 +43,29 @@ type RuleOptions = [Options?];
 
 // IAM policy property names
 const POLICY_PROPERTIES = new Set(['Resource', 'Action', 'Principal']);
+
+/**
+ * @protocol-constant these are the IAM actions AWS documents as letting a principal grant itself or another principal more access; the list is AWS's, not a project vocabulary.
+ */
+const ESCALATION_ACTIONS = new Set([
+  'iam:passrole',
+  'iam:createaccesskey',
+  'iam:createloginprofile',
+  'iam:updateloginprofile',
+  'iam:attachuserpolicy',
+  'iam:attachgrouppolicy',
+  'iam:attachrolepolicy',
+  'iam:putuserpolicy',
+  'iam:putgrouppolicy',
+  'iam:putrolepolicy',
+  'iam:createpolicyversion',
+  'iam:setdefaultpolicyversion',
+  'iam:addusertogroup',
+  'iam:updateassumerolepolicy',
+]);
+
+/** CDK principals that are everyone, whatever the account. */
+const PUBLIC_PRINCIPALS = new Set(['AnyPrincipal', 'StarPrincipal']);
 
 // Wildcards that indicate overly permissive
 const DANGEROUS_WILDCARDS = new Set(['*', 'arn:aws:*', 'arn:*:*:*:*:*']);
@@ -70,6 +94,18 @@ export const noOverlyPermissiveIamPolicy = createRule<RuleOptions, MessageIds>({
         fix: 'Restrict {{property}} to specific resources/actions. Example: "arn:aws:s3:::my-bucket/*" instead of "*"',
         documentationLink:
           'https://docs.aws.amazon.com/IAM/latest/UserGuide/best-practices.html#grant-least-privilege',
+      }),
+      privilegeEscalation: formatLLMMessage({
+        icon: MessageIcons.SECURITY,
+        issueName: 'IAM Privilege Escalation',
+        cwe: 'CWE-269',
+        cvss: 8.8,
+        description:
+          '{{action}} on every resource lets the caller grant itself more access than this policy gives it.',
+        severity: 'HIGH',
+        fix: 'Scope Resource to the exact role or policy ARN, or drop the action. Pair iam:PassRole with an iam:PassedToService condition.',
+        documentationLink:
+          'https://docs.aws.amazon.com/IAM/latest/UserGuide/id_roles_use_passrole.html',
       }),
     },
     schema: [
@@ -158,6 +194,112 @@ export const noOverlyPermissiveIamPolicy = createRule<RuleOptions, MessageIds>({
       }
     }
 
+    /** Every string an `Action` or `actions` value spells, lowercased. */
+    function actionStrings(value: TSESTree.Node): TSESTree.Node[] {
+      return value.type === AST_NODE_TYPES.ArrayExpression
+        ? (value.elements.filter(Boolean) as TSESTree.Node[])
+        : [value];
+    }
+
+    /** Whether any resource in the value is a dangerous wildcard. */
+    function wildcardResource(value: TSESTree.Node | undefined): boolean {
+      if (!value) return false;
+      return actionStrings(value).some((element) => {
+        const text = staticString(element);
+        return text !== null && isDangerousWildcard(text);
+      });
+    }
+
+    /** Report each escalation action when the statement spans every resource. */
+    function checkEscalation(
+      actions: TSESTree.Node | undefined,
+      resources: TSESTree.Node | undefined,
+    ): void {
+      if (!actions || !wildcardResource(resources)) return;
+      for (const element of actionStrings(actions)) {
+        const text = staticString(element);
+        if (text !== null && ESCALATION_ACTIONS.has(text.toLowerCase())) {
+          context.report({
+            node: element,
+            messageId: 'privilegeEscalation',
+            data: { action: text },
+          });
+        }
+      }
+    }
+
+    /** The `Action`/`Resource` pair of the JSON-shaped statement holding this property. */
+    function checkStatementEscalation(node: TSESTree.Property): void {
+      if (inDenyStatement(node)) return;
+      const statement = node.parent as TSESTree.ObjectExpression;
+      checkEscalation(
+        propValue(statement, 'Action'),
+        propValue(statement, 'Resource'),
+      );
+    }
+
+    /** `effect: iam.Effect.DENY` restricts instead of granting. */
+    function cdkDenies(
+      props: TSESTree.ObjectExpression,
+      scope: TSESLint.Scope.Scope,
+    ): boolean {
+      const effect = propValue(props, 'effect');
+      if (!effect) return false;
+      const name = cdkName(effect, scope);
+      return (
+        name?.service === 'iam' &&
+        name.name === 'Effect' &&
+        name.rest[0] === 'DENY'
+      );
+    }
+
+    /** `new iam.AnyPrincipal()`, or `new iam.ArnPrincipal('*')`. */
+    function isPublicPrincipal(
+      node: TSESTree.Node,
+      scope: TSESLint.Scope.Scope,
+    ): boolean {
+      if (node.type !== AST_NODE_TYPES.NewExpression) return false;
+      const name = cdkName(node.callee, scope);
+      if (name?.service !== 'iam' || name.rest.length > 0) return false;
+      if (PUBLIC_PRINCIPALS.has(name.name)) return true;
+      return (
+        name.name === 'ArnPrincipal' && staticString(node.arguments[0]) === '*'
+      );
+    }
+
+    function checkCdkStatement(node: TSESTree.NewExpression): void {
+      const scope = context.sourceCode.getScope(node);
+      const name = cdkName(node.callee, scope);
+      if (
+        name?.service !== 'iam' ||
+        name.name !== 'PolicyStatement' ||
+        name.rest.length > 0
+      ) {
+        return;
+      }
+      // `new PolicyStatement()` with no props, or a spread, says nothing.
+      const props = node.arguments[0];
+      if (props?.type !== AST_NODE_TYPES.ObjectExpression) return;
+      if (cdkDenies(props, scope)) return;
+      const actions = propValue(props, 'actions');
+      const resources = propValue(props, 'resources');
+      if (actions) checkWildcards(actions, actions, 'Action');
+      if (resources) checkWildcards(resources, resources, 'Resource');
+      checkEscalation(actions, resources);
+      const principals = propValue(props, 'principals');
+      if (principals?.type === AST_NODE_TYPES.ArrayExpression) {
+        for (const principal of principals.elements) {
+          if (principal && isPublicPrincipal(principal, scope)) {
+            context.report({
+              node: principal,
+              messageId: 'permissivePolicy',
+              data: { property: 'Principal', value: '*' },
+            });
+          }
+        }
+      }
+    }
+
     return {
       before() {
         const [options = {}] = currentOptions();
@@ -181,7 +323,9 @@ export const noOverlyPermissiveIamPolicy = createRule<RuleOptions, MessageIds>({
         if (keyName !== null && POLICY_PROPERTIES.has(keyName)) {
           checkPolicyProperty(node, keyName);
         }
+        if (keyName === 'Action') checkStatementEscalation(node);
       },
+      NewExpression: checkCdkStatement,
     };
   },
 });

@@ -974,7 +974,8 @@ export function createUpstreamOrder(context: UpstreamContext) {
       ].map((source) => new RegExp(source));
       coreModules = (settings['import/core-modules'] as string[]) ?? [];
       externalFolders = (settings['import/external-module-folders'] as
-        string[] | undefined) ?? ['node_modules'];
+        | string[]
+        | undefined) ?? ['node_modules'];
       // resolveModule returns real paths, so the package dir must be one too.
       // Through a symlinked directory (macOS's /var → /private/var, a linked
       // checkout) every resolved path was otherwise "outside" the package, and

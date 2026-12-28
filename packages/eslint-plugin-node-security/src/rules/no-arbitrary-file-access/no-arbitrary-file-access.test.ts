@@ -506,6 +506,7 @@ export function read(req, other){ const file = req.query.f; if (!other.startsWit
       errors: [{ messageId: 'violationDetected' }],
     },
     {
+      name: 'reports readdir on a directory passed in from the request body through a function parameter',
       code: 'function read(userDir) { fs.readdir(userDir); } read(body.dir);',
       errors: [{ messageId: 'violationDetected' }],
     },

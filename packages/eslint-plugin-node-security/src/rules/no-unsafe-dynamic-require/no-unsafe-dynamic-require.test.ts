@@ -81,6 +81,7 @@ describe('no-unsafe-dynamic-require', () => {
           errors: [{ messageId: 'unsafeDynamicRequire' }],
         },
         {
+          name: 'reports require of an unresolved identifier when reportUnresolvedSpecifiers is on',
           code: 'const mod = require(userInput);',
           options: UNRESOLVED,
           errors: [{ messageId: 'unsafeDynamicRequire' }],

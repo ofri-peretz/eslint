@@ -197,6 +197,7 @@ describe('no-unbounded-decompression', () => {
         errors: [{ messageId: 'unboundedDecompression' }],
       },
       {
+        name: 'reports inflate with no options because nothing caps the decompressed size',
         code: `${REQUIRE}zlib.inflate(body, cb);`,
         errors: [{ messageId: 'unboundedDecompression' }],
       },

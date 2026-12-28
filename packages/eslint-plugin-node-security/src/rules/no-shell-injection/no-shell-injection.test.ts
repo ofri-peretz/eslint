@@ -145,6 +145,7 @@ describe('no-shell-injection', () => {
           },
           // execSync with concatenation
           {
+            name: 'reports execSync of a concatenated command because the shell parses the appended path',
             code: "import { exec, execSync, spawn, spawnSync, execFile, execFileSync } from 'node:child_process';\nexecSync('rm -rf ' + path);",
             errors: [{ messageId: 'shellInjection' }],
           },

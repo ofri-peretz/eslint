@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-conventions` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 7.9.0
+
+### Minor Changes
+
+- **✨ Feature** — add `use-type-alias`, `catch-error-name`, `class-reference-in-static-methods`, `comma-spacing`, `comment-content`, `consistent-arrow-return-style`, `consistent-boolean-name`, `consistent-class-member-order`, `consistent-compound-words`
+
 ## 7.8.0
 
 ### Minor Changes
@@ -629,7 +635,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
   `no-commented-code` decides whether a comment holds code from source-text
   shapes, and every call pattern required a DOT — so `// await
-client['connect']()` did not read as code. Minified or generated code pasted
+  client['connect']()` did not read as code. Minified or generated code pasted
   into a comment is still commented-out code.
 
 - **🐛 Fix** — remaining member gates resolve a subscripted key
@@ -985,7 +991,7 @@ client['connect']()` did not read as code. Minified or generated code pasted
   file and keeps its semicolons and braces, while a sentence ends in a word.
 
   **2,441 → 143**, and what remains is real — `const target =
-actionDefinition.href;`, `err = wwwAuthErr ?? err;`.
+  actionDefinition.href;`, `err = wwwAuthErr ?? err;`.
 
   Known trade: a terminator-less fragment such as `// x = 1` is no longer
   reported.

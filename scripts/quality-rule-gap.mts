@@ -168,7 +168,7 @@ const MAP: Record<string, string> = {
     'covered:sqlite-security/no-unsafe-query',
   'unicorn/import-style': 'partial:import-next/no-namespace',
   'unicorn/prefer-template': 'covered:modernization/prefer-template-literal',
-  'unicorn/comma-spacing': 'style:prettier',
+  'unicorn/comma-spacing': 'covered:conventions/comma-spacing',
   'unicorn/indent': 'style:prettier',
   'unicorn/empty-brace-spaces': 'style:prettier',
   'unicorn/number-literal-case': 'style:prettier',
@@ -181,7 +181,8 @@ const MAP: Record<string, string> = {
   'unicorn/single-line-block-comment-style': 'style:comment style',
   'unicorn/no-manually-wrapped-comments': 'style:comment style',
   'unicorn/no-asterisk-prefix-in-documentation-comments': 'style:comment style',
-  'unicorn/consistent-arrow-return-style': 'style:preference',
+  'unicorn/consistent-arrow-return-style':
+    'covered:conventions/consistent-arrow-return-style',
   'unicorn/consistent-function-style': 'style:preference',
   'unicorn/prefer-short-arrow-method': 'style:preference',
   'unicorn/text-encoding-identifier-case': 'style:spelling',
@@ -194,12 +195,14 @@ const MAP: Record<string, string> = {
   'unicorn/consistent-tuple-labels': 'style:naming',
   'unicorn/consistent-export-decorator-position': 'style:formatting',
   'unicorn/relative-url-style': 'style:spelling',
-  'unicorn/comment-content': 'style:configurable word list',
+  'unicorn/comment-content': 'covered:conventions/comment-content',
   'unicorn/string-content': 'style:configurable word list',
   'unicorn/name-replacements': 'style:naming',
-  'unicorn/consistent-compound-words': 'style:naming',
-  'unicorn/consistent-boolean-name': 'style:naming',
-  'unicorn/catch-error-name': 'style:naming',
+  'unicorn/consistent-compound-words':
+    'covered:conventions/consistent-compound-words',
+  'unicorn/consistent-boolean-name':
+    'covered:conventions/consistent-boolean-name',
+  'unicorn/catch-error-name': 'covered:conventions/catch-error-name',
   'unicorn/id-match': 'core:id-match',
   'unicorn/no-loss-of-precision': 'core:no-loss-of-precision',
   'unicorn/logical-assignment-operators': 'core:logical-assignment-operators',
@@ -446,7 +449,10 @@ const MAP: Record<string, string> = {
     'covered:conventions/shorthand-property-grouping',
   'sonarjs/arrow-function-convention':
     'covered:conventions/arrow-function-convention',
-  'sonarjs/no-angular-bypass-sanitization': 'framework:Angular',
+  'sonarjs/no-angular-bypass-sanitization':
+    'covered:browser-security/no-angular-bypass-sanitization',
+  'sonarjs/disabled-resource-integrity':
+    'covered:browser-security/require-subresource-integrity',
   'sonarjs/no-vue-class-component': 'framework:Vue',
   'sonarjs/no-vue-mixins': 'framework:Vue',
   'sonarjs/no-mutate-reactive-state-in-updated-hook': 'framework:Vue',
@@ -511,8 +517,9 @@ const MAP: Record<string, string> = {
     'covered:reliability/require-to-fixed-digits',
   // Triage for ranks 21–40 (2026-12-13): out of scope for a quality plugin.
   'unicorn/class-reference-in-static-methods':
-    'style:preference between this and the class name',
-  'unicorn/consistent-class-member-order': 'style:member ordering',
+    'covered:conventions/class-reference-in-static-methods',
+  'unicorn/consistent-class-member-order':
+    'covered:conventions/consistent-class-member-order',
   'unicorn/consistent-conditional-object-spread': 'style:preference',
   'unicorn/consistent-destructuring': 'style:preference',
   'unicorn/default-export-style': 'style:export shape',
@@ -560,7 +567,7 @@ const MAP: Record<string, string> = {
     'covered:conventions/no-undefined-assignment',
   'sonarjs/public-static-readonly':
     'covered:conventions/public-static-readonly',
-  'sonarjs/use-type-alias': 'style:preference',
+  'sonarjs/use-type-alias': 'covered:conventions/use-type-alias',
   'sonarjs/too-many-break-or-continue-in-loop':
     'covered:conventions/too-many-break-or-continue-in-loop',
   'sonarjs/prefer-object-literal': 'covered:conventions/prefer-object-literal',

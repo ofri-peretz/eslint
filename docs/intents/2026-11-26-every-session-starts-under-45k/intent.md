@@ -84,7 +84,7 @@ per-folder MCP lists), eslint's auto-memory index, and the scheduled tasks in
 
 - The fixed context in eslint is under 45,000 tokens (median of 3), down from 58,487.
 - A Snappy repo session lists the same skills and MCP servers as before, checked by `claude mcp
-list` and the skill list in a Snappy folder before and after.
+  list` and the skill list in a Snappy folder before and after.
 - Over one week, the number of Claude sessions started by `pr-shepherd` and `gmail-tagging` falls by
   at least half, with no missed work. Missed work would show as a PR left unshepherded or a thread
   left untagged in that week.

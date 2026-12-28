@@ -20,6 +20,59 @@ const ruleTester = new RuleTester({
 
 const OAEP = 'crypto.constants.RSA_PKCS1_OAEP_PADDING';
 
+// no-insecure-rsa-padding: branches no other case separates
+ruleTester.run(
+  'mutation-regression: no-insecure-rsa-padding',
+  noInsecureRsaPadding,
+  {
+    valid: [
+      {
+        name: 'privateDecrypt with no arguments is ignored',
+        code: 'crypto.privateDecrypt();',
+      },
+      {
+        name: 'another property before an OAEP padding is not read as the padding',
+        code: 'crypto.publicEncrypt({ key, version: 1, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, data);',
+      },
+    ],
+    invalid: [
+      {
+        name: 'privateDecrypt with only the key object is still checked',
+        code: 'crypto.privateDecrypt({ key, padding: crypto.constants.RSA_PKCS1_PADDING });',
+        errors: [
+          {
+            messageId: 'insecureRsaPadding',
+            suggestions: [
+              {
+                messageId: 'useOaep',
+                output:
+                  'crypto.privateDecrypt({ key, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING });',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        name: 'test files are checked unless allowInTests is set',
+        code: 'crypto.privateDecrypt({ key, padding: crypto.constants.RSA_PKCS1_PADDING }, buffer);',
+        filename: 'rsa.test.ts',
+        errors: [
+          {
+            messageId: 'insecureRsaPadding',
+            suggestions: [
+              {
+                messageId: 'useOaep',
+                output:
+                  'crypto.privateDecrypt({ key, padding: crypto.constants.RSA_PKCS1_OAEP_PADDING }, buffer);',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+);
+
 describe('no-insecure-rsa-padding fidelity', () => {
   ruleTester.run('numeric padding and hoisted options', noInsecureRsaPadding, {
     valid: [

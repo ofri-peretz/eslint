@@ -96,6 +96,7 @@ ruleTester.run(
     ],
     invalid: [
       {
+        name: 'reports a password written to a file without encryption',
         code: "fs.writeFile('creds.json', password)",
         errors: [{ messageId: 'violationDetected' }],
       },

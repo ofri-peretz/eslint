@@ -81,6 +81,7 @@ ruleTester.run(
       // Dependency confusion: the scope is fixed, the package name is not. This
       // is the shape the rule's own docs open with.
       {
+        name: 'reports a require with a fixed scope and a variable package name because any package in it can load',
         code: "const plugin = require('@my-org/' + pluginName);",
         errors: [{ messageId: 'violationDetected' }],
       },

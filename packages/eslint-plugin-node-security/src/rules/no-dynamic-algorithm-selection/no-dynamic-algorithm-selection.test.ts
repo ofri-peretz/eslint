@@ -59,6 +59,7 @@ describe('no-dynamic-algorithm-selection', () => {
           ],
         },
         {
+          name: 'reports createHash with an algorithm from the query string because the caller picks the hash',
           code: 'crypto.createHash(req.query.algo)',
           errors: [
             { messageId: 'dynamicAlgorithm', data: { method: 'createHash' } },

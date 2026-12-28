@@ -35,7 +35,8 @@
 import ts from 'typescript';
 
 export type Harness =
-  { before: string; after: string } | { unresolved: string };
+  | { before: string; after: string }
+  | { unresolved: string };
 
 export interface ResolvedCase {
   /** The code as written (or fully evaluated), or null when it cannot be evaluated. */

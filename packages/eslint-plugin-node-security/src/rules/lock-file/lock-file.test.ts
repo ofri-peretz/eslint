@@ -171,6 +171,7 @@ ruleTester.run('lock-file', lockFile, {
     // …and spelling `'any'` explicitly must be indistinguishable from omitting
     // it. If these two ever diverge, the documented default is a lie.
     {
+      name: 'reports a missing lock file under an explicit packageManager any and names all three accepted lock files',
       code: 'const invalidExplicitAny = 1',
       filename: projectWithoutLockFile(),
       options: [{ packageManager: 'any' }],

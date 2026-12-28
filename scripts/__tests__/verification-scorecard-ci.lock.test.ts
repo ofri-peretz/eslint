@@ -35,6 +35,7 @@ const BANDS = resolve(ROOT, '.sdlc/bands/verification-scorecard.json');
 interface Step {
   readonly name?: string;
   readonly run?: string;
+  readonly with?: { readonly run?: string };
   readonly env?: Record<string, string>;
 }
 interface Job {
@@ -48,9 +49,11 @@ interface Workflow {
 
 const workflow = (): Workflow =>
   parse(readFileSync(WORKFLOW, 'utf8')) as Workflow;
+/** The command a step runs, directly or through the shared run-with-summary action. */
+const commandOf = (step: Step): string => step.run ?? step.with?.run ?? '';
 const scoreStep = (): { job: Job; step: Step } => {
   const job = workflow().jobs.score;
-  const step = job.steps.find((s) => (s.run ?? '').includes('scorecard'));
+  const step = job.steps.find((s) => commandOf(s).includes('scorecard'));
   if (!step) throw new Error('no step runs replz scorecard');
   return { job, step };
 };
@@ -58,8 +61,8 @@ const scoreStep = (): { job: Job; step: Step } => {
 describe('the weekly scorecard scores pass^3 per CI check', () => {
   it('passes --ci and the band file', () => {
     const { step } = scoreStep();
-    expect(step.run).toMatch(/replz@1 scorecard\b[^\n]* --ci\b/);
-    expect(step.run).toContain(
+    expect(commandOf(step)).toMatch(/replz@1 scorecard\b[^\n]* --ci\b/);
+    expect(commandOf(step)).toContain(
       '--ratchet .sdlc/bands/verification-scorecard.json',
     );
   });

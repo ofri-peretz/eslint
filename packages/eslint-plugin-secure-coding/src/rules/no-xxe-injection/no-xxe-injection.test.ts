@@ -52,6 +52,7 @@ describe('no-xxe-injection', () => {
         },
         // The XML modes are unchanged.
         {
+          name: 'xmldom parsing as text/html is not an XML entity risk',
           code: [
             "import { DOMParser } from '@xmldom/xmldom';",
             "export const doc = new DOMParser().parseFromString(input, 'text/html');",

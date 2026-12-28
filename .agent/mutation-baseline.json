@@ -1,6 +1,6 @@
 {
   "command": "npm run mutation -- --plugin <name> --update-baseline",
-  "$comment": "Per-rule mutation scores (oxmutate, Stryker-compatible) (killed+timeout over killed+timeout+survived+no-coverage, floored to 1 decimal). Every plugin is listed (a lock test enforces it), so every plugin is opted in to .github/workflows/mutation.yml; a rule not yet graded sits in its pending list. Ratchet: a rule may not drop below its banked score, and --update-baseline refuses to lower one without --allow-regression. See docs/MUTATION_TESTING.md.",
+  "$comment": "Per-rule mutation scores (oxmutate, Stryker-compatible) (killed+timeout over killed+timeout+survived+no-coverage, floored to 1 decimal). Every plugin is listed (a lock test enforces it), so every plugin is opted in; a rule not yet graded sits in its pending list. Ratchet: a rule may not drop below its banked score, and --update-baseline refuses to lower one without --allow-regression. See docs/MUTATION_TESTING.md.",
   "plugins": {
     "jwt-security": {
       "rules": {
@@ -1786,6 +1786,13 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/catch-error-name": {
+          "score": 90.5,
+          "killed": 77,
+          "survived": 8,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/class-name": {
           "score": 94.7,
           "killed": 18,
@@ -1793,10 +1800,59 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/class-reference-in-static-methods": {
+          "score": 93.9,
+          "killed": 124,
+          "survived": 8,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/comma-spacing": {
+          "score": 90.5,
+          "killed": 48,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/comment-content": {
+          "score": 80.3,
+          "killed": 41,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/comment-regex": {
           "score": 94.1,
           "killed": 16,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-arrow-return-style": {
+          "score": 95.4,
+          "killed": 42,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-boolean-name": {
+          "score": 93.1,
+          "killed": 204,
+          "survived": 15,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-class-member-order": {
+          "score": 88.1,
+          "killed": 67,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-compound-words": {
+          "score": 94.7,
+          "killed": 91,
+          "survived": 5,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -1930,6 +1986,13 @@
           "score": 87.5,
           "killed": 49,
           "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/use-type-alias": {
+          "score": 88.6,
+          "killed": 39,
+          "survived": 5,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2088,7 +2151,57 @@
       ]
     },
     "lambda-security": {
-      "rules": {},
+      "rules": {
+        "no-open-admin-port": {
+          "score": 88.9,
+          "killed": 153,
+          "survived": 19,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-overly-permissive-iam-policy": {
+          "score": 93.7,
+          "killed": 194,
+          "survived": 12,
+          "noCoverage": 1,
+          "timeout": 0
+        },
+        "no-public-api-gateway-method": {
+          "score": 79.2,
+          "killed": 65,
+          "survived": 17,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-public-database-instance": {
+          "score": 89.6,
+          "killed": 52,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-encrypted-messaging": {
+          "score": 96.1,
+          "killed": 75,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-encrypted-storage": {
+          "score": 95.5,
+          "killed": 129,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "require-secure-s3-bucket": {
+          "score": 87.8,
+          "killed": 144,
+          "survived": 20,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
       "pending": [
         "no-env-logging",
         "no-error-swallowing",
@@ -2096,7 +2209,6 @@
         "no-exposed-error-details",
         "no-hardcoded-credentials-sdk",
         "no-missing-authorization-check",
-        "no-overly-permissive-iam-policy",
         "no-permissive-cors-middy",
         "no-permissive-cors-response",
         "no-secrets-in-env",
@@ -2104,6 +2216,7 @@
         "no-unvalidated-event-body",
         "no-user-controlled-requests",
         "require-timeout-handling",
+        "utils/cdk-construct",
         "utils/handler-params",
         "utils/lambda-evidence",
         "utils/response-position"

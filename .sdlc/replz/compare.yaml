@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 2dc6ae6972c0
-    head: 15f6387e44cf
+    base: bd051027cf8c
+    head: f39435ab41d8
     reason: >-
-      modernization/prefer-array-from-map is new and reports
-      `Array.from(crypto.randomBytes(length)).map(...)` at
-      CWE-330/vulnerable/password-modulo-random-bytes.js:18, which is the pattern it exists for.
+      Prettier is no longer installed here (oxfmt replaced it), so `import prettier from 'prettier'`
+      at by-rule/import-next/max-dependencies/safe/case-02.js:17 is now reported by
+      import-next/no-unresolved instead of import-next/no-extraneous-dependencies.

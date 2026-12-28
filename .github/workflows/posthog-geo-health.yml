@@ -63,23 +63,13 @@ jobs:
 
       - name: 🚨 Open an issue on a geo gap
         if: steps.check.outputs.code == '2'
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          TITLE="PostHog pageviews are missing geo"
-          # One issue, reopened and commented, not a new one every day.
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" \
-            --json number --jq '.[0].number // empty')
-          BODY=$(printf '%s\n\n```\n%s\n```\n\n[Run](%s)\n' \
-            "An Interlace host's pageviews are arriving without \$ip / GeoIP." \
-            "$(cat check.log)" "$RUN_URL")
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --body "$BODY"
-          fi
+        uses: ./.github/actions/report-failure
+        with:
+          title: PostHog pageviews are missing geo
+          body: >-
+            An Interlace host's pageviews are arriving without $ip / GeoIP.
+          log: check.log
+          token: ${{ github.token }}
 
       # The alarm closes itself once every host is back above the threshold; without this the
       # issue stayed open after the gap was fixed until someone closed it by hand (#1250).

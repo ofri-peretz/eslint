@@ -49,6 +49,7 @@ describe('no-cryptojs', () => {
       },
       // Invalid: crypto-js submodule import
       {
+        name: 'reports an import from a crypto-js submodule, not only from the package root',
         code: 'import { AES } from "crypto-js/aes";',
         errors: [{ messageId: 'deprecatedCryptojs' }],
       },
