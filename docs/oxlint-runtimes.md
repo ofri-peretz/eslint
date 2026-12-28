@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **758 of 1043**
-rules (72.6%) run on both engines. The 285 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **758 of 1052**
+rules (72%) run on both engines. The 294 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -41,7 +41,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | lambda-security     |         20 / 20 |    100% |     734 / 734 |    100% |
 | maintainability     |        84 / 124 |   67.7% |   2904 / 2904 |    100% |
 | mcp-sdk-security    |         11 / 16 |   68.7% |   1046 / 1052 |   99.4% |
-| modernization       |          4 / 33 |   12.1% |     187 / 187 |    100% |
+| modernization       |          4 / 42 |    9.5% |     187 / 187 |    100% |
 | modularity          |           4 / 6 |   66.6% |     193 / 209 |   92.3% |
 | mongodb-security    |         16 / 16 |    100% |     796 / 796 |    100% |
 | mysql-security      |           3 / 3 |    100% |       68 / 68 |    100% |
@@ -60,17 +60,17 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |      758 / 1043 |   72.6% | 41550 / 41644 |   99.7% |
+| **all**             |      758 / 1052 |     72% | 41550 / 41644 |   99.7% |
 
 ## Why the rest are ESLint-only
 
 | Cause                                 | Class             | Rules |
 | :------------------------------------ | :---------------- | ----: |
-| Needs type info (`parserServices`)    | `type-info`       |    17 |
+| Needs type info (`parserServices`)    | `type-info`       |    20 |
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |   256 |
+| No RuleTester cases to measure        | `unmeasured`      |   262 |
 
 | Rule                                                       | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :--------------------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -223,8 +223,17 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `modernization/prefer-array-last-methods`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-array-slice`                         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-array-some`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-await`                               | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide.                                                                                                                                                       |
 | `modernization/prefer-bigint-literals`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-blob-reading-methods`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-block-statement-over-iife`           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-boolean-return`                      | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-classlist-toggle`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-combined-guards`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-continue`                            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-date-now`                            | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-default-parameters`                  | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide.                                                                                                                                                       |
+| `modernization/prefer-direct-iteration`                    | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide.                                                                                                                                                       |
 | `modernization/prefer-math-trunc`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-promise-shorthand`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-reflect-apply`                       | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |

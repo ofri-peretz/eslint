@@ -4,7 +4,7 @@ module prefer_array_flat {
   type Shape = FlatMapIdentity | ReduceConcat | ConcatSpread | FlatMapTransform | ReduceInit | Flat | ConcatNonEmpty | FlatMapIndex
 
   pure def reports(s: Shape): bool =
-    Set(FlatMapIdentity, ReduceConcat, ConcatSpread).contains(s)
+    Set(FlatMapIdentity, ReduceConcat, ConcatSpread, FlatMapIndex).contains(s)
 
   var shape: Shape
   var verdict: bool

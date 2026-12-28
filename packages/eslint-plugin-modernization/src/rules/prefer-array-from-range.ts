@@ -58,7 +58,7 @@ export const preferArrayFromRange = createRule<RuleOptions, MessageIds>({
       const type = checker.getTypeAtLocation(
         services.esTreeNodeToTSNodeMap.get(node),
       );
-      return /^(number|-?\d[\d.e+-]*)$/.test(checker.typeToString(type));
+      return /^(number|\d+)$/.test(checker.typeToString(type));
     };
 
     const isNumeric = (node: TSESTree.Node): boolean => {
