@@ -53,6 +53,11 @@ export interface Options {
   checkJSDoc?: boolean;
   /** Check for deprecation in TypeScript deprecated decorator */
   checkDecorators?: boolean;
+  /**
+   * With type information, report every use TypeScript marks as deprecated:
+   * methods, properties, overloads, globals and re-exports.
+   */
+  checkUsages?: boolean;
 }
 
 type RuleOptions = [Options?];
@@ -60,7 +65,7 @@ type RuleOptions = [Options?];
 export const noDeprecated = createRule<RuleOptions, MessageIds>({
   name: 'no-deprecated',
   meta: {
-    interop: { runtimes: ['eslint', 'oxlint'] },
+    interop: { runtimes: ['eslint'] },
     type: 'problem',
     docs: {
       url: 'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-import-next/docs/rules/no-deprecated.md',
@@ -124,6 +129,12 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
             default: true,
             description: 'Check for @deprecated decorator in TypeScript',
           },
+          checkUsages: {
+            type: 'boolean',
+            default: false,
+            description:
+              'With type information, report every use TypeScript marks as deprecated',
+          },
         },
         additionalProperties: false,
       },
@@ -135,6 +146,7 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
       deprecationMarkers: ['@deprecated'],
       checkJSDoc: true,
       checkDecorators: true,
+      checkUsages: false,
     },
   ],
 
@@ -143,6 +155,9 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
     let deprecationMarkers: string[];
     let checkJSDoc: boolean;
     let checkDecorators: boolean;
+    let checkUsages: boolean;
+    /** Start offsets reported or allowed, which `checkUsages` skips. */
+    let reported: Set<number>;
     /**
      * Deprecated declarations of THIS file, by binding: a parameter or an
      * object key that happens to share the name is not the deprecated item.
@@ -420,6 +435,11 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
     ) {
       if (isAllowed(name)) return;
 
+      // `node` is the used name or the expression it starts (`new old()`).
+      reported.add(
+        node.type === 'NewExpression' ? node.callee.range[0] : node.range[0],
+      );
+
       const { replacement } = deprecationInfo;
 
       context.report({
@@ -479,6 +499,42 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
         );
       } else {
         reportDeprecatedUsage(id, name, name, info);
+      }
+    }
+
+    /**
+     * Every use TypeScript itself strikes through. It decides what is
+     * deprecated (the JSDoc tag of the declaration or overload the use
+     * resolves to), so members and globals need no rule of their own.
+     */
+    function reportCheckerDeprecations({
+      services,
+    }: NonNullable<typeof typed>) {
+      const { sourceCode } = context;
+      const file = services.esTreeNodeToTSNodeMap.get(
+        sourceCode.ast,
+      ) as unknown as ts.SourceFile;
+      // Not in the public `TypeChecker` type; it is what editors call.
+      const checker = (
+        services.program as ts.Program
+      ).getTypeChecker() as unknown as {
+        getSuggestionDiagnostics(
+          file: ts.SourceFile,
+        ): (ts.DiagnosticWithLocation & { reportsDeprecated?: unknown })[];
+      };
+      for (const diagnostic of checker.getSuggestionDiagnostics(file)) {
+        const { start, length, reportsDeprecated } = diagnostic;
+        if (!reportsDeprecated || reported.has(start)) continue;
+        const name = sourceCode.text.slice(start, start + length);
+        if (isAllowed(name)) continue;
+        context.report({
+          loc: {
+            start: sourceCode.getLocFromIndex(start),
+            end: sourceCode.getLocFromIndex(start + length),
+          },
+          messageId: 'deprecatedUsage',
+          data: { name },
+        });
       }
     }
 
@@ -542,7 +598,9 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
           deprecationMarkers = [],
           checkJSDoc = true,
           checkDecorators = true,
+          checkUsages = false,
         } = options || {});
+        reported = new Set();
         // Custom markers ADD to the standard JSDoc tag; they do not replace it.
         deprecationMarkers = ['@deprecated', ...deprecationMarkers];
 
@@ -617,6 +675,25 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
             checkDecoratorsForDeprecation(declaration, declaration.id.name);
           }
         }
+        // TypeScript does not strike through `export { a } from`, so ask it here.
+        if (node.source && checkUsages && typed) {
+          for (const specifier of node.specifiers) {
+            const name = exportName(specifier.local);
+            if (
+              !isAllowed(name) &&
+              isDeprecatedSymbol(
+                symbolOf(specifier.local, typed),
+                typed.checker,
+              )
+            ) {
+              context.report({
+                node: specifier,
+                messageId: 'deprecatedUsage',
+                data: { name },
+              });
+            }
+          }
+        }
         // `/** @deprecated */ export { a };` deprecates the local `a`.
         if (!node.source) {
           for (const specifier of node.specifiers ?? []) {
@@ -642,8 +719,20 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
               : spec.imported.type === 'Identifier'
                 ? spec.imported.name
                 : spec.imported.value;
-          if (isAllowed(imported)) continue;
+          if (isAllowed(imported)) {
+            // `checkUsages` sees the local alias, not the allowed name.
+            reported.add(spec.range[0]);
+            for (const variable of context.sourceCode.getDeclaredVariables(
+              spec,
+            )) {
+              for (const reference of variable.references) {
+                reported.add(reference.identifier.range[0]);
+              }
+            }
+            continue;
+          }
           if (isDeprecatedSymbol(symbolOf(spec.local, typed), typed.checker)) {
+            reported.add(spec.range[0]);
             context.report({
               node: spec,
               messageId: 'deprecatedImport',
@@ -676,6 +765,7 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
           .getExportsOfModule(moduleSymbol)
           .find((symbol) => symbol.name === member);
         if (isDeprecatedSymbol(exported, checker)) {
+          reported.add(node.property.range[0]);
           context.report({
             node,
             messageId: 'deprecatedExport',
@@ -699,6 +789,10 @@ export const noDeprecated = createRule<RuleOptions, MessageIds>({
           for (const reference of variable.references) {
             reportReference(reference, info);
           }
+        }
+        // TypeScript only strikes through JSDoc marks.
+        if (checkUsages && checkJSDoc && typed) {
+          reportCheckerDeprecations(typed);
         }
       },
     };
