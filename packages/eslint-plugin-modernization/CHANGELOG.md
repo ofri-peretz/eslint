@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-modernization` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.5.0
+
+### Minor Changes
+
+- **✨ Feature** — Add 9 rules from the quality gap: `prefer-blob-reading-methods`, `prefer-block-statement-over-iife`, `prefer-boolean-return`, `prefer-classlist-toggle`, `prefer-combined-guards`, `prefer-continue`, `prefer-default-parameters`, `prefer-direct-iteration`, `prefer-await`.
+
 ## 4.4.0
 
 ### Minor Changes
