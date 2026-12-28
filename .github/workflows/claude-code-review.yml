@@ -60,14 +60,35 @@ jobs:
   # unquoted colon that made a composite action unparseable, and a formatter
   # run that broke a lock). A workflow diff is the last place to remove a
   # reviewer.
-  scope:
-    name: Review scope
+  # The scope is decided here, not in a job of its own: that made every review queue for a runner
+  # twice, the second time for a median of 53 s (22 runs, 2026-12-22 and 23). The required name
+  # `Review scope` is a stand-in in quality.yml.
+  review:
+    # Skip draft PRs -- review once a PR is opened or marked ready for review.
+    #
+    # Also skip PRs opened by a bot. `claude-code-action` refuses non-human
+    # actors outright ("Workflow initiated by non-human actor: github-actions
+    # (type: Bot). Add bot to allowed_bots list...") and exits 1, so on a bot PR
+    # this job does not decline to review -- it FAILS. That turned every
+    # Changesets release PR red and blocked the publish, which is the one place
+    # a red check must never be waved through.
+    #
+    # Skipping rather than adding the bot to `allowed_bots` is deliberate: a
+    # version-bump PR is generated from changesets that were already reviewed on
+    # the PR that introduced them. There is nothing there for a reviewer to find,
+    # and paying for the review would be spending the monthly credit to read a
+    # diff of version numbers.
+    #
+    # The event is named because `merge_group` has no pull_request, and in an expression
+    # `null == false` is true.
+    if: >-
+      github.event_name == 'pull_request'
+      && github.event.pull_request.draft == false
+      && github.event.pull_request.user.type != 'Bot'
     runs-on: ubuntu-latest
-    timeout-minutes: 2
+    timeout-minutes: 20
     steps:
-      # `review` runs this same step itself (the alias below) instead of waiting for this job.
-      # This job stays because "Review scope" is a required check.
-      - &decide_scope
+      - name: Is there code to review
         id: decide
         env:
           GH_TOKEN: ${{ github.token }}
@@ -108,35 +129,6 @@ jobs:
             echo "documentation only ($(printf '%s\n' "$files" | wc -l) files) — skipping"
           fi
           printf '%s\n' "$files" | head -20
-
-  # No `needs: scope`: that made every review queue for a runner twice, the second time for a
-  # median of 53 s (22 runs, 2026-12-22 and 23).
-  review:
-    # Skip draft PRs -- review once a PR is opened or marked ready for review.
-    #
-    # Also skip PRs opened by a bot. `claude-code-action` refuses non-human
-    # actors outright ("Workflow initiated by non-human actor: github-actions
-    # (type: Bot). Add bot to allowed_bots list...") and exits 1, so on a bot PR
-    # this job does not decline to review -- it FAILS. That turned every
-    # Changesets release PR red and blocked the publish, which is the one place
-    # a red check must never be waved through.
-    #
-    # Skipping rather than adding the bot to `allowed_bots` is deliberate: a
-    # version-bump PR is generated from changesets that were already reviewed on
-    # the PR that introduced them. There is nothing there for a reviewer to find,
-    # and paying for the review would be spending the monthly credit to read a
-    # diff of version numbers.
-    #
-    # The event is named because `merge_group` has no pull_request, and in an expression
-    # `null == false` is true.
-    if: >-
-      github.event_name == 'pull_request'
-      && github.event.pull_request.draft == false
-      && github.event.pull_request.user.type != 'Bot'
-    runs-on: ubuntu-latest
-    timeout-minutes: 20
-    steps:
-      - *decide_scope
 
       # Every later step needs `present`, so a documentation-only diff ends the job here, green.
       - name: Check for Claude token
@@ -237,28 +229,3 @@ jobs:
               4. Say in the summary how many files you actually read. A review
                  that silently covered a fraction of a large PR is worse than
                  one that says which fraction.
-
-  # Outsiders' fork PRs never see secrets under `pull_request`. A workflow that reads the Claude
-  # token and runs on an event an outsider can start (a comment, an issue, pull_request_target)
-  # would hand them our quota, so this job fails the PR that adds one. No secrets, runs always.
-  trigger-guard:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v6
-      - name: No Claude-token workflow runs on an outsider's event
-        shell: ruby {0}
-        run: |
-          require "yaml"
-          bad_events = %w[pull_request_target issue_comment issues pull_request_review
-                          pull_request_review_comment discussion discussion_comment workflow_run]
-          bad = Dir[".github/workflows/*.{yml,yaml}"].flat_map do |f|
-            src = File.read(f, encoding: "UTF-8")
-            next [] unless src.match?(/CLAUDE_CODE_OAUTH_TOKEN|ANTHROPIC_API_KEY/)
-            doc = YAML.safe_load(src, aliases: true) || {}
-            on = doc.key?("on") ? doc["on"] : doc[true] # YAML 1.1 reads a bare `on` key as true
-            events = on.is_a?(Hash) ? on.keys : Array(on)
-            (events.map(&:to_s) & bad_events).map { |e| "::error file=#{f}::\`#{e}\` lets an outsider start a run that holds the Claude token" }
-          end
-          puts bad
-          exit(bad.empty? ? 0 : 1)

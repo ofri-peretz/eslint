@@ -29,9 +29,9 @@ const ruleTester = new RuleTester({
 describe('no-ssrf coverage gaps', () => {
   ruleTester.run('no-ssrf', noSsrf, {
     valid: [
-      // new URL(x) in a preceding statement counts as validation
+      // A helper parameter is not evidence, parsed or not
       {
-        name: 'a preceding `new URL(targetUrl)` statement counts as validation before the fetch',
+        name: 'a parsed helper parameter is silent because nothing traces it to a request',
         code: [
           'function callApi(targetUrl) {',
           '  const parsed = new URL(targetUrl);',
@@ -50,6 +50,7 @@ describe('no-ssrf coverage gaps', () => {
       },
       // Allowlist .includes() in the guarding if-test
       {
+        name: 'fetch guarded by an includes() allowlist is not reported',
         code: [
           'function callApi(targetUrl) {',
           '  if (allowedHosts.includes(targetUrl)) { return fetch(targetUrl); }',

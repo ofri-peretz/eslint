@@ -52,27 +52,23 @@ function packageName(pkgPath: string): string | null {
 }
 
 /**
- * The nearest package at or above `startDir`. A package.json without a
+ * The nearest package at or above `dir`. A package.json without a
  * `name` (a `{"type":"module"}` scope marker, a private tool folder) is not a
  * package anyone imports by name, so the walk goes past it.
  */
-function findPackage(startDir: string): PackageRoot | null {
-  const cached = packageCache.get(startDir);
+function findPackage(dir: string): PackageRoot | null {
+  const cached = packageCache.get(dir);
   if (cached !== undefined) return cached;
 
-  let found: PackageRoot | null = null;
-  let currentDir = startDir;
-  while (currentDir !== path.dirname(currentDir)) {
-    const pkgPath = path.join(currentDir, 'package.json');
-    const name = fs.existsSync(pkgPath) ? packageName(pkgPath) : null;
-    if (name) {
-      found = { dir: currentDir, name };
-      break;
-    }
-    currentDir = path.dirname(currentDir);
-  }
+  const parent = path.dirname(dir);
+  if (parent === dir) return null;
 
-  packageCache.set(startDir, found);
+  // Every directory on the way up is cached, so sibling directories do not
+  // look for the same package.json files again.
+  const pkgPath = path.join(dir, 'package.json');
+  const name = fs.existsSync(pkgPath) ? packageName(pkgPath) : null;
+  const found = name ? { dir, name } : findPackage(parent);
+  packageCache.set(dir, found);
   return found;
 }
 

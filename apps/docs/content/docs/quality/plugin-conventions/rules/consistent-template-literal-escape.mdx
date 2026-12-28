@@ -1,0 +1,54 @@
+---
+title: consistent-template-literal-escape
+description: "A literal `${` in a template is escaped as `\\${`."
+tags: ['conventions']
+category: quality
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                                      |
+| ------------ | -------------------------------------------- |
+| **Severity** | Low                                          |
+| **Auto-Fix** | Yes                                          |
+| **Category** | Conventions                                  |
+| **Same as**  | `unicorn/consistent-template-literal-escape` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+const a = `$\{name}`;
+```
+
+### ✅ Correct
+
+```ts
+const a = `\${name}`;
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Tagged templates are left alone, because the tag reads the raw text.
+
+## When Not To Use It
+
+Turn it off if you do not care how a literal `${` is escaped.

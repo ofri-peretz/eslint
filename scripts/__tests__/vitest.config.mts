@@ -3,6 +3,7 @@ import { resolve } from 'path';
 import { existsSync, readdirSync } from 'node:fs';
 import {
   changedSince,
+  installsChanged,
   proofAffected,
   sourceWithImports,
 } from '../lib/changed-since.ts';
@@ -63,6 +64,7 @@ const FIXTURE_TESTS = {
 function unaffected(since: string | undefined): string[] {
   if (!since) return [];
   const changed = changedSince(since, ROOT);
+  const installsMoved = installsChanged(since, ROOT);
   const skipped = Object.entries(FIXTURE_TESTS)
     .map(([name, subject]) => ({
       rel: `scripts/__tests__/${name}.test.ts`,
@@ -79,6 +81,7 @@ function unaffected(since: string | undefined): string[] {
             subjects: [subject],
           },
           changed,
+          installsMoved,
         ),
     )
     .map(({ rel }) => rel);

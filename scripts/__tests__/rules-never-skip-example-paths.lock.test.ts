@@ -43,6 +43,8 @@ export function examplePathLiterals(
   source: string,
   file = 'rule.ts',
 ): string[] {
+  // Parsing is the cost, and a file without either word cannot match below.
+  if (!/example|fixture/i.test(source)) return [];
   const sf = ts.createSourceFile(file, source, ts.ScriptTarget.Latest, true);
   const hits: string[] = [];
   const visit = (node: ts.Node) => {

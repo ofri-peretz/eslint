@@ -7,7 +7,7 @@
 /**
  * `.claude/hooks/stop-after-3.mjs` holds the "stop after three failed test runs" rule
  * that used to be prose. It is pinned here through the same stdin/stdout contract Claude
- * Code uses: the third consecutive failure of a test command ends the turn, a pass resets
+ * Code uses, and its own case list by calling `record`: the third consecutive failure of a test command ends the turn, a pass resets
  * the count, and commands that are not test runs are ignored.
  */
 import { describe, it, expect } from 'vitest';
@@ -97,29 +97,29 @@ describe('stop-after-3 hook', () => {
   });
 });
 
-// Every case the hook's own `--self-test` carries also runs here, so a case added to the
-// hook is locked by CI without editing this file.
-const CASES = JSON.parse(
-  spawnSync(
-    process.execPath,
-    [
-      '--input-type=module',
-      '-e',
-      `import { CASES } from ${JSON.stringify(pathToFileURL(HOOK).href)}; process.stdout.write(JSON.stringify(CASES));`,
-    ],
-    { encoding: 'utf8' },
-  ).stdout,
-) as { tests: string[]; other: string[] };
+interface Hook {
+  CASES: { tests: string[]; other: string[] };
+  record: (
+    session: string,
+    command: string,
+    failed: boolean,
+  ) => { continue?: boolean } | null;
+}
 
-describe('stop-after-3 hook: its own self-test cases', () => {
+// Every case the hook's own `--self-test` carries also runs here, so a case added to the
+// hook is locked by CI without editing this file. These call `record` directly: three Node
+// processes per case cost seconds. The block above goes through stdin.
+describe('stop-after-3 hook: its own self-test cases', async () => {
+  const { CASES, record } = (await import(pathToFileURL(HOOK).href)) as Hook;
+
   it.each(CASES.tests)('counts %j as a test run', (command) => {
     const s = randomUUID();
-    run(s, command, true);
-    run(s, command, true);
-    expect(run(s, command, true)?.continue).toBe(false);
+    record(s, command, true);
+    record(s, command, true);
+    expect(record(s, command, true)?.continue).toBe(false);
   });
   it.each(CASES.other)('ignores %j', (command) => {
     const s = randomUUID();
-    for (let i = 0; i < 3; i++) expect(run(s, command, true)).toBeNull();
+    for (let i = 0; i < 3; i++) expect(record(s, command, true)).toBeNull();
   });
 });

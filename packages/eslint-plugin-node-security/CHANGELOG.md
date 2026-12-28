@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.6.2
+
+### Patch Changes
+
+- **🐛 Fix** — `no-ssrf` now accepts a guard only when it checks the value being requested, before the call, in the same function. It no longer reports a literal scheme and host followed only by `encodeURIComponent`-wrapped request values.
+
 ## 6.6.1
 
 ### Patch Changes

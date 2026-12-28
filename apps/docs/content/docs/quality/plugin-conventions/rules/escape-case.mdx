@@ -1,0 +1,54 @@
+---
+title: escape-case
+description: "Hex digits in escape sequences use one case."
+tags: ['conventions']
+category: quality
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details               |
+| ------------ | --------------------- |
+| **Severity** | Low                   |
+| **Auto-Fix** | Yes                   |
+| **Category** | Conventions           |
+| **Same as**  | `unicorn/escape-case` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+const a = '\xa9';
+```
+
+### ✅ Correct
+
+```ts
+const a = '\xA9';
+```
+
+## Options
+
+A string option: `'uppercase'` (default) or `'lowercase'`.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Tagged templates and JSX attribute strings are left alone.
+
+## When Not To Use It
+
+Turn it off if you do not care about the case of escape digits.
