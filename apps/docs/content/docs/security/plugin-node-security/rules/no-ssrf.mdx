@@ -145,7 +145,7 @@ function fetchProfile(host, path, cb) {
 const r = await fetch(`https://api.internal/items/${id}`); // id is a local
 ```
 
-Two shapes count as evidence, wherever they sit in the argument — the URL
+Three shapes count as evidence, wherever they sit in the argument — the URL
 itself, or any field of a Node options object:
 
 1. Any part of the expression reads off a request object (`req`, `request`,
@@ -153,6 +153,11 @@ itself, or any field of a Node options object:
    through a local bound to it (`const { feedUrl } = req.body`).
 2. A template literal or concatenation interpolating the above —
    ``https.request({ host: `${API_BASE}${req.params.path}` })``.
+3. In a route handler, a value of its web `Request`:
+   `new URL(request.url).searchParams.get('u')`,
+   `request.nextUrl.searchParams.get('u')` or `await request.json()`. The
+   request is a parameter typed `Request` or `NextRequest`, or the first
+   parameter of an exported `GET`, `POST`, … function, whatever its name.
 
 With `reportUnresolvedUrls: true`, a user-input-named identifier with no
 traceable source counts too — `fetch(userUrl)`, `https.request({ host: userUrl })`.

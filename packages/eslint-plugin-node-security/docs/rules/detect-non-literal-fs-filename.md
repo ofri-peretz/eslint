@@ -57,6 +57,14 @@ Detects variable in filename argument of fs calls, which might allow an attacker
 
 This rule detects dangerous use of Node.js fs methods with dynamic paths that can lead to path traversal attacks (also known as directory traversal).
 
+### Values of a web `Request`
+
+In a route handler, `new URL(request.url).searchParams.get('f')`,
+`request.nextUrl.searchParams.get('f')` and `await request.json()` are request
+values, like Express `req.query.f`. The request is a parameter typed `Request`
+or `NextRequest`, or the first parameter of an exported `GET`, `POST`, …
+function, whatever its name.
+
 ### Traversal needs a path to traverse _out of_
 
 CWE-22 is about escaping a directory the code chose, by extending or

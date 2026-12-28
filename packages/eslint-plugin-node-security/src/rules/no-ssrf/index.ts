@@ -28,6 +28,7 @@ import {
   propertyName,
 } from '@interlace/eslint-devkit';
 import { bindingInit } from '../../utils/provenance';
+import { webRequestField } from '../../utils/web-request';
 import { isEncodedBehindFixedOrigin, makeIsGuarded } from './guards';
 
 type MessageIds = 'ssrfVulnerability';
@@ -226,6 +227,7 @@ function makeCarriesUntrustedUrl(
     // the node, so it spends none of the depth budget.
     const bare = unwrapTypeSyntax(node);
     if (bare !== node) return carries(bare, depth);
+    if (webRequestField(sourceCode, node) !== undefined) return true;
 
     switch (node.type) {
       case AST_NODE_TYPES.Identifier: {

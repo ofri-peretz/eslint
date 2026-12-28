@@ -6,7 +6,7 @@
 
 /**
  * ═══════════════════════════════════════════════════════════════════════════
- * 🔒 LOCKED 2026-11-02 — read this whole block before changing anything here.
+ * 🔒 LOCKED 2026-12-28 — read this whole block before changing anything here.
  * ═══════════════════════════════════════════════════════════════════════════
  *
  * 2026-11-02: depth budgets replaced by a const-hop cycle cut (they dropped
@@ -14,6 +14,11 @@
  * clauses honoured in any statement list; literals judged on their VALUE (a
  * Windows-escaped `..\\..\\etc\\passwd` was missed); a spread argument
  * reports under `reportUnresolvedPaths`. Each pinned in `survivor-kills.test.ts`.
+ *
+ * 2026-12-28: the values of a web `Request` (`new URL(request.url).searchParams`,
+ * `request.nextUrl`, `await request.json()`) count as request taint; they were
+ * silent. Decided by the handler's parameter in `utils/web-request.ts`. Pinned
+ * in `web-request.test.ts`.
  *
  * Behaviour derived from the semantics of CWE-22, every claim executed in Node
  * 24 rather than reasoned about, and scored head-to-head against
@@ -132,6 +137,7 @@ import {
 } from '@interlace/eslint-devkit';
 import { createRule } from '@interlace/eslint-devkit';
 import { undeclaredFsBinding } from '../../utils/module-binding';
+import { webRequestField } from '../../utils/web-request';
 
 type MessageIds = 'fsPathTraversal';
 
@@ -715,6 +721,14 @@ export const detectNonLiteralFsFilename = createRule<RuleOptions, MessageIds>({
       return verdict;
     };
 
+    /**
+     * `new URL(request.url).searchParams.get('f')`, `await request.json()`.
+     * Silent when `taintSources` leaves requests to `no-arbitrary-file-access`.
+     */
+    const isWebRequestRead = (node: TSESTree.Node): boolean =>
+      taintRoots.has('request') &&
+      webRequestField(context.sourceCode, node) !== undefined;
+
     /** Does this expression read from something outside the program? */
     const readsTaintSource = (
       rawNode: TSESTree.Node,
@@ -730,6 +744,7 @@ export const detectNonLiteralFsFilename = createRule<RuleOptions, MessageIds>({
       // written for exactly this class and already wired into the shared
       // `makeReadsTaintSource`; this rule rolls its own walker and was missed.
       const node = unwrapTypeSyntax(rawNode);
+      if (isWebRequestRead(node)) return true;
       switch (node.type) {
         case AST_NODE_TYPES.Identifier: {
           if (taintRoots.has(node.name)) {
@@ -878,6 +893,7 @@ export const detectNonLiteralFsFilename = createRule<RuleOptions, MessageIds>({
       node: TSESTree.Node,
       onPath = new Set<TSESTree.Node>(),
     ): boolean => {
+      if (isWebRequestRead(node)) return true;
       switch (node.type) {
         case AST_NODE_TYPES.Identifier: {
           if (taintRoots.has(node.name))
@@ -1271,7 +1287,11 @@ export const detectNonLiteralFsFilename = createRule<RuleOptions, MessageIds>({
             n.expressions.forEach((e) => collect(e));
             return;
           }
-          if (n.type === AST_NODE_TYPES.CallExpression) {
+          // `q.get('f')` is a part itself; its argument is only the field name.
+          if (
+            n.type === AST_NODE_TYPES.CallExpression &&
+            !isWebRequestRead(n)
+          ) {
             // A SpreadElement reads no taint, so `collect` keeps nothing of it.
             n.arguments.forEach((a) => collect(a));
             return;
