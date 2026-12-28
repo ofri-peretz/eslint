@@ -36,8 +36,13 @@
 import { Linter } from 'eslint';
 import * as fc from 'fast-check';
 import * as fs from 'node:fs';
+import { createRequire } from 'node:module';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
+
+// Node loads the built plugins: `import()` would send them all through
+// Vitest's transform, which was most of this file's run time.
+const load = createRequire(import.meta.url);
 
 const PACKAGES_DIR = path.resolve(__dirname, '..', '..', 'packages');
 
@@ -127,7 +132,9 @@ const { expression } = fc.letrec<{ expression: string }>((tie) => ({
       .map(([o, k]) => `${o}?.[${k}]`),
     // Calls, including optional calls, spreads and zero-argument calls.
     tie('expression').map((e) => `${e}()`),
-    fc.tuple(tie('expression'), tie('expression')).map(([c, a]) => `${c}(${a})`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([c, a]) => `${c}(${a})`),
     fc
       .tuple(tie('expression'), tie('expression'))
       .map(([c, a]) => `${c}?.(...${a})`),
@@ -136,12 +143,20 @@ const { expression } = fc.letrec<{ expression: string }>((tie) => ({
     tie('expression').map((e) => `\`pre \${${e}} post\``),
     // Object/array literals with spread and computed keys.
     tie('expression').map((e) => `({ ...${e} })`),
-    fc.tuple(tie('expression'), tie('expression')).map(([k, v]) => `({[${k}]: ${v}})`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([k, v]) => `({[${k}]: ${v}})`),
     tie('expression').map((e) => `[...${e}]`),
     // Operators and control flow inside expressions.
-    fc.tuple(tie('expression'), tie('expression')).map(([l, r]) => `${l} + ${r}`),
-    fc.tuple(tie('expression'), tie('expression')).map(([l, r]) => `${l} || ${r}`),
-    fc.tuple(tie('expression'), tie('expression')).map(([l, r]) => `${l} ?? ${r}`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([l, r]) => `${l} + ${r}`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([l, r]) => `${l} || ${r}`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([l, r]) => `${l} ?? ${r}`),
     fc
       .tuple(tie('expression'), tie('expression'), tie('expression'))
       .map(([t, c, a]) => `(${t} ? ${c} : ${a})`),
@@ -160,8 +175,12 @@ const program = fc.oneof(
   expression.map((e) => `if (${e}) { ${e}; }`),
   expression.map((e) => `try { ${e}; } catch (err) { ${e}; }`),
   expression.map((e) => `export default ${e};`),
-  fc.tuple(expression, expression).map(([a, b]) => `function f(p) { ${a}; return ${b}; }`),
-  fc.tuple(expression, expression).map(([a, b]) => `class C { m() { ${a}; } n = ${b}; }`),
+  fc
+    .tuple(expression, expression)
+    .map(([a, b]) => `function f(p) { ${a}; return ${b}; }`),
+  fc
+    .tuple(expression, expression)
+    .map(([a, b]) => `class C { m() { ${a}; } n = ${b}; }`),
 );
 
 /**
@@ -211,11 +230,11 @@ describe('harness validity', () => {
     ).toThrow(/BOOM/);
   });
 
-  it('generates programs that actually reach rule logic', async () => {
+  it('generates programs that actually reach rule logic', () => {
     // node-security is the probe: its sinks (child_process, fs, eval) are the
     // ones the generator biases toward, so zero findings here means the
     // generator has drifted into emitting inert code.
-    const mod = (await import('eslint-plugin-node-security')) as {
+    const mod = load('eslint-plugin-node-security') as {
       default?: Plugin;
     } & Plugin;
     const plugin: Plugin = mod.default ?? mod;
@@ -246,8 +265,8 @@ describe('rule fleet survives arbitrary parseable input', () => {
   });
 
   describe.each(pluginDirs)('%s', (pkgName) => {
-    it('never throws while linting generated programs', async () => {
-      const mod = (await import(pkgName)) as { default?: Plugin } & Plugin;
+    it('never throws while linting generated programs', () => {
+      const mod = load(pkgName) as { default?: Plugin } & Plugin;
       const plugin: Plugin = mod.default ?? mod;
 
       const rules = allRulesOf(pkgName, plugin);
