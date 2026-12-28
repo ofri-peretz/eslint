@@ -15,7 +15,7 @@
  *      outside its `needs:` and could fail without blocking anything.
  *   4. The required contexts keep their names (`oxlint (fast pass)`,
  *      `Quality Gate`): a renamed required check never reports.
- *   5. The two hook gates run inside `oxlint (fast pass)`. Their required names
+ *   5. The hook gates and the trigger guard run inside `oxlint (fast pass)`. Their required names
  *      are stand-ins: skipped (a pass, and no runner) unless that job failed.
  *   6. No workflow keys concurrency on `github.run_id`, which makes every main
  *      push its own group, so an older run is never cancelled.
@@ -32,6 +32,7 @@
  * @provenBy {"file":"scripts/__tests__/extract-changelog.test.ts","find":"    process.execPath,\n    [\n      '--import',\n      './node_modules/tsx/dist/loader.mjs',\n","replace":"    'npx',\n    [\n      'tsx',\n"}
  * @provenBy {"file":".github/workflows/quality.yml","find":"        uses: ofri-peretz/ts-monorepo-ci/git-hook-gates@","replace":"        uses: ofri-peretz/ts-monorepo-ci/report-failure@"}
  * @provenBy {"file":".github/workflows/quality.yml","find":"    name: hookset / hookset check\n    needs: [oxlint]\n    if: ${{ always() && needs.oxlint.result != 'success' }}\n","replace":"    name: hookset / hookset check\n    needs: [oxlint]\n"}
+ * @provenBy {"file":".github/workflows/quality.yml","find":"        uses: ofri-peretz/ts-monorepo-ci/trigger-guard@","replace":"        uses: ofri-peretz/ts-monorepo-ci/setup@"}
  */
 
 import { describe, it, expect } from 'vitest';
@@ -52,7 +53,13 @@ type Job = {
 const jobsOf = (file: string): Record<string, Job> =>
   parse(readFileSync(join(WF_DIR, file), 'utf8')).jobs;
 
-const STAND_INS = ['hookset-check', 'hookset-receipts', 'triggerlist-protect'];
+const STAND_INS = [
+  'hookset-check',
+  'hookset-receipts',
+  'triggerlist-protect',
+  'trigger-guard',
+  'review-scope',
+];
 const everyJob = jobsOf('quality.yml');
 const quality = Object.fromEntries(
   Object.entries(everyJob).filter(([id]) => !STAND_INS.includes(id)),
@@ -139,10 +146,17 @@ describe('quality.yml spends few runner slots', () => {
       s.uses?.startsWith('ofri-peretz/ts-monorepo-ci/git-hook-gates@'),
     );
     expect(gates?.if).toBe('${{ !cancelled() }}');
+    const guard = (everyJob.oxlint.steps ?? []).find((s) =>
+      s.uses?.startsWith('ofri-peretz/ts-monorepo-ci/trigger-guard@'),
+    );
+    expect(guard?.uses).toMatch(/@[0-9a-f]{40}$/);
+    expect(guard?.if).toBe('${{ !cancelled() }}');
     expect(STAND_INS.map((id) => everyJob[id]?.name)).toEqual([
       'hookset / hookset check',
       'hookset / provedone receipts',
       'triggerlist protect',
+      'trigger-guard',
+      'Review scope',
     ]);
     for (const id of STAND_INS) {
       expect(everyJob[id].needs).toEqual(['oxlint']);

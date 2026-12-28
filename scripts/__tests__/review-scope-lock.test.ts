@@ -6,7 +6,7 @@
 
 /**
  * @provenBy {"file":".github/workflows/claude-code-review.yml","find":"  review:\n","replace":"  review:\n    needs: scope\n"}
- * @provenBy {"file":".github/workflows/claude-code-review.yml","find":"      - *decide_scope\n","replace":""}
+ * @provenBy {"file":".github/workflows/claude-code-review.yml","find":"        id: decide\n","replace":"        id: scope\n"}
  */
 
 /**
@@ -100,8 +100,8 @@ describe('the review scope classifier', () => {
 
 describe('the gate fails open', () => {
   const scope = WORKFLOW.slice(
-    WORKFLOW.indexOf('  scope:'),
-    WORKFLOW.indexOf('  review:'),
+    WORKFLOW.indexOf('        id: decide'),
+    WORKFLOW.indexOf('        id: token'),
   );
 
   it('reviews when the file list cannot be read', () => {
@@ -120,19 +120,20 @@ describe('review does not queue for a runner twice', () => {
   type Job = {
     needs?: unknown;
     if?: string;
-    steps: { id?: string; name?: string; if?: string }[];
+    steps: { id?: string; name?: string; if?: string; run?: string }[];
   };
-  const { scope, review } = (parse(WORKFLOW) as { jobs: Record<string, Job> })
-    .jobs;
+  const { jobs } = parse(WORKFLOW) as { jobs: Record<string, Job> };
+  const { review } = jobs;
 
   it('waits for no other job', () => {
     // `needs: scope` cost a second runner wait, median 53 s over 22 runs.
     expect(review.needs).toBeUndefined();
   });
 
-  it('decides the scope itself, by the same step', () => {
-    expect(review.steps[0]).toEqual(scope.steps[0]);
+  it('decides the scope itself, in no second job', () => {
+    expect(Object.keys(jobs)).toEqual(['review']);
     expect(review.steps[0].id).toBe('decide');
+    expect(review.steps[0].run).toContain('grep -qvE');
   });
 
   it('runs nothing else on a documentation-only diff', () => {
