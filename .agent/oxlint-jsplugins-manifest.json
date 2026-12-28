@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-27",
   "totalPlugins": 33,
-  "totalRules": 722,
-  "oxlintCompatible": 722,
+  "totalRules": 772,
+  "oxlintCompatible": 772,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -40,7 +40,7 @@
       "short": "browser-security",
       "shim": "tools/oxlint-plugins/interlace-browser-security.cjs",
       "subpath": "eslint-plugin-browser-security/oxlint",
-      "ruleCount": 51,
+      "ruleCount": 54,
       "rules": [
         {
           "name": "detect-mixed-content",
@@ -50,6 +50,12 @@
         },
         {
           "name": "no-allow-arbitrary-loads",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-angular-bypass-sanitization",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -259,6 +265,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-unsafe-dompurify-config",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-unsafe-eval-csp",
           "portability": "compatible",
           "blockers": [],
@@ -332,6 +344,12 @@
         },
         {
           "name": "require-postmessage-origin-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-subresource-integrity",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1738,7 +1756,7 @@
       "short": "lambda-security",
       "shim": "tools/oxlint-plugins/interlace-lambda-security.cjs",
       "subpath": "eslint-plugin-lambda-security/oxlint",
-      "ruleCount": 14,
+      "ruleCount": 20,
       "rules": [
         {
           "name": "no-env-logging",
@@ -1777,6 +1795,12 @@
           "isTypeAware": false
         },
         {
+          "name": "no-open-admin-port",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-overly-permissive-iam-policy",
           "portability": "compatible",
           "blockers": [],
@@ -1790,6 +1814,18 @@
         },
         {
           "name": "no-permissive-cors-response",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-public-api-gateway-method",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-public-database-instance",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1819,6 +1855,24 @@
           "isTypeAware": false
         },
         {
+          "name": "require-encrypted-messaging",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-encrypted-storage",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-secure-s3-bucket",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "require-timeout-handling",
           "portability": "compatible",
           "blockers": [],
@@ -1831,7 +1885,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 42,
+      "ruleCount": 62,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -2068,7 +2122,127 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-unnecessary-nested-ternary",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-parameters",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-polyfills",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-slice-end",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-splice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unnecessary-string-trim",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-unreadable-iife",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unused-builtin-method-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unused-iterator-helper",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unused-properties",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-boolean-cast",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-coercion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-collection-argument",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-compound-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-delete-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-error-capture-stack-trace",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-fallback-in-spread",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-iterator-to-array",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-length-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-logical-operand",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-recursion",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -2197,7 +2371,7 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 23,
+      "ruleCount": 33,
       "rules": [
         {
           "name": "new-for-builtins",
@@ -2255,6 +2429,66 @@
         },
         {
           "name": "prefer-array-find",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-flat-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-flat",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-async",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-map",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-from-range",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "prefer-array-index-of",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-iterable-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-last-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-slice",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-array-some",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3775,7 +4009,7 @@
       "short": "reliability",
       "shim": "tools/oxlint-plugins/interlace-reliability.cjs",
       "subpath": "eslint-plugin-reliability/oxlint",
-      "ruleCount": 66,
+      "ruleCount": 77,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -3808,6 +4042,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-accessor-recursion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-accidental-bitwise-operator",
           "portability": "compatible",
           "blockers": [],
@@ -3821,6 +4061,18 @@
         },
         {
           "name": "reliability/no-always-zero-arithmetic",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-array-callback-extra-params",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "reliability/no-array-concat-in-loop",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3934,13 +4186,31 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-float-equality",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-future-reserved-word",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-hardcoded-ip-address",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-identical-operands",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-ignored-array-this-argument",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4024,6 +4294,12 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-node-modules-path-import",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-nonstandard-promise-method",
           "portability": "compatible",
           "blockers": [],
@@ -4048,7 +4324,25 @@
           "isTypeAware": false
         },
         {
+          "name": "reliability/no-redundant-truthiness-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-redundant-type-alias",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "reliability/no-repeated-compound-target",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-shared-array-mutation",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4061,6 +4355,12 @@
         },
         {
           "name": "reliability/no-single-promise-combinator",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "reliability/no-stateful-global-regex",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4942,13 +5242,19 @@
       "no-exposed-error-details",
       "no-hardcoded-credentials-sdk",
       "no-missing-authorization-check",
+      "no-open-admin-port",
       "no-overly-permissive-iam-policy",
       "no-permissive-cors-middy",
       "no-permissive-cors-response",
+      "no-public-api-gateway-method",
+      "no-public-database-instance",
       "no-secrets-in-env",
       "no-unbounded-batch-processing",
       "no-unvalidated-event-body",
       "no-user-controlled-requests",
+      "require-encrypted-messaging",
+      "require-encrypted-storage",
+      "require-secure-s3-bucket",
       "require-timeout-handling"
     ],
     "maintainability": [

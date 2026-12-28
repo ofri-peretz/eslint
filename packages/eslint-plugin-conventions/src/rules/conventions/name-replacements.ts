@@ -106,7 +106,7 @@ export const nameReplacements = createRule<RuleOptions, MessageIds>({
       }
     };
     const fn = (node: TSESTree.FunctionLike) => {
-      if ('id' in node) check(node.id);
+      check(node.id);
       for (const parameter of node.params) {
         check(
           parameter.type === 'AssignmentPattern'

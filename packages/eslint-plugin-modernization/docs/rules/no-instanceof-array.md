@@ -8,8 +8,8 @@ autofix: suggestions
 
 > **Keywords:** no-instanceof-array, Array.isArray, type checking, cross-realm, iframes, web workers, reliability, ESLint rule, modernization
 
-
 <!-- @rule-summary -->
+
 Prefer Array.isArray() over instanceof Array for reliable type checking across different JavaScript realms (iframes, Web Workers).
 <!-- @/rule-summary -->
 
@@ -125,6 +125,15 @@ const isArray = (v: any) => Array.isArray(v);
 const isText = (v: unknown) => typeof v === 'string';
 const isFn = (v: unknown) => typeof v === 'function';
 ```
+
+### Options
+
+- `strategy`: `"loose"` (default) reports `Array` and the primitive wrappers and `Function`; `"strict"` also reports the
+  built-ins a value from another realm fails, such as `Map`, `Set`, `Promise`, `RegExp`, `Date`, the `Error` family and the typed arrays.
+- `include`: further global constructors to report under either strategy.
+- `exclude`: global constructors never reported; it wins over every other option.
+
+A constructor the file declares itself is never reported: the rule checks the binding, not the name.
 
 ## Related Rules
 

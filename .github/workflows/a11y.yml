@@ -67,12 +67,12 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: ./.github/actions/setup
         with:
-          playwright-cache: "true"
-          next-cache: "true"
+          playwright-cache: 'true'
+          next-cache: 'true'
           # No Turbo cache. This workflow runs only when apps/docs, packages/ui
           # or this file change, so the docs build was a miss on the runs that
           # matter, and saving its 1.3 GB of output cost time for no replay.
-          turbo-cache: "false"
+          turbo-cache: 'false'
 
       - name: Install Playwright browsers
         run: npx playwright install --with-deps chromium
@@ -83,14 +83,14 @@ jobs:
       #
       # The scan opens four routes, so the ~2400 per-page docs routes are not
       # prerendered here: `next start` renders them on first request, to the
-      # same HTML (apps/docs/src/lib/prerender.ts). The full prerender of the
-      # same commit is still checked by quality-full.yml's Build shard.
+      # same HTML (apps/docs/src/lib/prerender.ts). The full prerender runs in
+      # quality-full.yml's Build shard once the change is on main.
       - name: Build docs (production, per-page routes on demand)
         run: |
           npm run build --workspace=@interlace/ui
           npm run build --workspace=docs
         env:
-          NEXT_TELEMETRY_DISABLED: "1"
+          NEXT_TELEMETRY_DISABLED: '1'
           DOCS_PRERENDER: on-demand
 
       - name: Run strict a11y scan (Playwright + axe)

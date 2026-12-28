@@ -53,7 +53,7 @@ export const noKeywordPrefix = createRule<RuleOptions, MessageIds>({
       context.report({ node, messageId: 'prefix', data: { name, keyword } });
     };
     const fn = (node: TSESTree.FunctionLike) => {
-      if ('id' in node) check(node.id);
+      check(node.id);
       node.params.forEach(check);
     };
     return {

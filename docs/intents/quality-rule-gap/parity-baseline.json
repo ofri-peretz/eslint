@@ -2819,7 +2819,7 @@
       "skipped": {}
     },
     "sonarjs/no-floating-point-equality": {
-      "ours": "",
+      "ours": "reliability/no-float-equality",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -2847,9 +2847,9 @@
       }
     },
     "sonarjs/no-hardcoded-ip": {
-      "ours": "",
+      "ours": "reliability/no-hardcoded-ip-address",
       "total": 7,
-      "passed": 0,
+      "passed": 6,
       "skipped": {}
     },
     "sonarjs/label-position": {
@@ -3167,9 +3167,9 @@
       }
     },
     "sonarjs/no-gratuitous-expressions": {
-      "ours": "",
+      "ours": "reliability/no-redundant-truthiness-check",
       "total": 15,
-      "passed": 0,
+      "passed": 15,
       "skipped": {}
     },
     "sonarjs/file-uploads": {
@@ -4234,9 +4234,9 @@
       }
     },
     "sonarjs/stateful-regex": {
-      "ours": "",
+      "ours": "reliability/no-stateful-global-regex",
       "total": 39,
-      "passed": 0,
+      "passed": 39,
       "skipped": {}
     },
     "sonarjs/concise-regex": {
@@ -4308,7 +4308,7 @@
       }
     },
     "sonarjs/redundant-type-aliases": {
-      "ours": "",
+      "ours": "reliability/no-redundant-type-alias",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -4324,7 +4324,7 @@
       }
     },
     "sonarjs/no-internal-api-use": {
-      "ours": "",
+      "ours": "reliability/no-node-modules-path-import",
       "total": 0,
       "passed": 0,
       "skipped": {

@@ -137,11 +137,21 @@ describe('eslint-plugin-reliability plugin interface', () => {
     expect(ruleKeys).toContain('reliability/no-confusing-array-splice');
     expect(ruleKeys).toContain('no-confusing-array-with');
     expect(ruleKeys).toContain('reliability/no-confusing-array-with');
+    expect(ruleKeys).toContain('no-accessor-recursion');
+    expect(ruleKeys).toContain('reliability/no-accessor-recursion');
+    expect(ruleKeys).toContain('no-array-concat-in-loop');
+    expect(ruleKeys).toContain('reliability/no-array-concat-in-loop');
+    expect(ruleKeys).toContain('no-ignored-array-this-argument');
+    expect(ruleKeys).toContain('reliability/no-ignored-array-this-argument');
+    expect(ruleKeys).toContain('no-array-callback-extra-params');
+    expect(ruleKeys).toContain('reliability/no-array-callback-extra-params');
+    expect(ruleKeys).toContain('no-shared-array-mutation');
+    expect(ruleKeys).toContain('reliability/no-shared-array-mutation');
     expect(ruleKeys).toContain('no-combinable-comparison');
     expect(ruleKeys).toContain('reliability/no-combinable-comparison');
     expect(ruleKeys).toContain('require-to-fixed-digits');
     expect(ruleKeys).toContain('reliability/require-to-fixed-digits');
-    expect(ruleKeys.length).toBe(132); // 66 flat + 66 categorized
+    expect(ruleKeys.length).toBe(154); // 77 flat + 77 categorized
     expect(ruleKeys).toContain('no-unclosed-spawn-log-fd');
     expect(ruleKeys).toContain('reliability/no-unclosed-spawn-log-fd');
   });

@@ -30,6 +30,12 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "no-angular-bypass-sanitization": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on DomSanitizer.bypassSecurityTrust* with a non-constant argument, only on a receiver typed or injected as DomSanitizer from @angular/platform-browser (CWE-79)."
+    },
     "no-clickjacking": {
       "environment": "browser",
       "detection": "structural-pattern",
@@ -207,6 +213,12 @@
       "detection": "data-flow-lightweight",
       "confidence": "opt-in"
     },
+    "no-unsafe-dompurify-config": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on a DOMPurify option that re-enables script, event handlers or javascript: URLs, only on a value that resolves to the dompurify package (CWE-79)."
+    },
     "no-unsafe-eval-csp": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -272,6 +284,12 @@
       "environment": "browser",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "require-subresource-integrity": {
+      "environment": "browser",
+      "detection": "structural-pattern",
+      "confidence": "enforcement",
+      "notes": "Fires on a script or stylesheet with a static cross-origin URL and no integrity, in JSX or built with document.createElement; abstains on dynamic URLs, spreads and elements handed to other code (CWE-353)."
     },
     "require-url-validation": {
       "environment": "universal",
@@ -355,20 +373,10 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "consistent-conditional-object-spread": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "consistent-date-clone": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
-    },
-    "consistent-destructuring": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
     },
     "consistent-empty-array-spread": {
       "environment": "universal",
@@ -376,16 +384,6 @@
       "confidence": "enforcement"
     },
     "consistent-existence-index-check": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "consistent-export-decorator-position": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "consistent-function-style": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -400,16 +398,6 @@
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
-    "consistent-template-literal-escape": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "consistent-tuple-labels": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "custom-error-definition": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -420,22 +408,7 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "default-export-style": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "dom-node-dataset": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "elseif-without-else": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "empty-brace-spaces": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -446,25 +419,10 @@
       "confidence": "opt-in",
       "notes": "Markdown, guidance preset. An imperative in command position (clause-initial never/always/do not/IMPORTANT, or an actor with must) that names a code span, flag or file path, with no link to a lint rule, hook, lock test or gate (unenforced) or with one (removable). Generated files are skipped."
     },
-    "escape-case": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "expiring-todo-comments": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
-    },
-    "explicit-length-check": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "explicit-timer-delay": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
     },
     "file-header": {
       "environment": "universal",
@@ -497,32 +455,7 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "iteration-fallback-style": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "max-union-size": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "name-replacements": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-array-reduce": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-asterisk-prefix-in-documentation-comments": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-await-expression-member": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -563,17 +496,7 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-for-each": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "no-json-schema-tags": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-keyword-prefix": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -583,22 +506,12 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-manually-wrapped-comments": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "no-nested-incdec": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
     "no-non-function-verb-prefix": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-null": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -613,37 +526,12 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
-    "no-static-only-class": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-this-assignment": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "no-todo-tag": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
-    "no-typeof-undefined": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
     "no-undefined-assignment": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-unreadable-array-destructuring": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "opt-in"
-    },
-    "no-unreadable-for-of-expression": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -731,6 +619,136 @@
       "confidence": "enforcement"
     },
     "variable-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-conditional-object-spread": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-destructuring": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-export-decorator-position": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-function-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-template-literal-escape": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-tuple-labels": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "default-export-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "dom-node-dataset": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "empty-brace-spaces": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "escape-case": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "explicit-length-check": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "explicit-timer-delay": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "iteration-fallback-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "name-replacements": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-array-reduce": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-asterisk-prefix-in-documentation-comments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-await-expression-member": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-for-each": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-keyword-prefix": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-manually-wrapped-comments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-null": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-static-only-class": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-this-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-typeof-undefined": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unreadable-array-destructuring": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unreadable-for-of-expression": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -1276,6 +1294,36 @@
     }
   },
   "eslint-plugin-lambda-security": {
+    "require-secure-s3-bucket": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-encrypted-messaging": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-open-admin-port": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-encrypted-storage": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-public-api-gateway-method": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-public-database-instance": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-env-logging": {
       "environment": "lambda",
       "detection": "structural-api",
@@ -1557,6 +1605,106 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-unnecessary-nested-ternary": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-parameters": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-polyfills": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-slice-end": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-splice": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unnecessary-string-trim": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unused-builtin-method-return": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unused-iterator-helper": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-unused-properties": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-boolean-cast": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-coercion": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-collection-argument": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-compound-assignment": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-delete-check": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-error-capture-stack-trace": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-fallback-in-spread": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-useless-iterator-to-array": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-length-check": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-logical-operand": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
+    },
+    "no-useless-recursion": {
+      "environment": "universal",
+      "detection": "data-flow-lightweight",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-mcp-sdk-security": {
@@ -1768,6 +1916,56 @@
       "confidence": "review-prompt"
     },
     "prefer-array-find": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-flat": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-flat-map": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-from-async": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-from-map": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-from-range": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-index-of": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-iterable-methods": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-last-methods": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-slice": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-some": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
@@ -3204,6 +3402,31 @@
       "detection": "structural-pattern",
       "confidence": "review-prompt"
     },
+    "no-accessor-recursion": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-array-concat-in-loop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-ignored-array-this-argument": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-array-callback-extra-params": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-shared-array-mutation": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
     "no-combinable-comparison": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -3213,6 +3436,36 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"
+    },
+    "no-float-equality": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-hardcoded-ip-address": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-node-modules-path-import": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-redundant-truthiness-check": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-stateful-global-regex": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-redundant-type-alias": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     }
   },
   "eslint-plugin-secure-coding": {

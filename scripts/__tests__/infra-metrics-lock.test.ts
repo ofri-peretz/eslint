@@ -13,7 +13,7 @@
 
 import { describe, it, expect } from 'vitest';
 import { readFileSync, readdirSync, existsSync } from 'node:fs';
-import { join, resolve, dirname } from 'node:path';
+import { join, resolve, dirname, matchesGlob } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -230,11 +230,17 @@ describe('bench_configs gate — the metrics must actually fire', () => {
     'utf8',
   );
 
-  /** The grep pattern the gate uses to decide whether bench-configs runs. */
-  function gatePattern(): RegExp {
-    const m = workflow.match(/grep -qE '\^\((.+?)\)\$'/);
-    if (!m) throw new Error('bench_configs gate pattern not found');
-    return new RegExp(`^(${m[1]})$`);
+  /** Whether the paths the gate hands to the shared `affected` action hold a file. */
+  function opensFor(file: string): boolean {
+    const block = workflow.match(
+      /- id: bench_configs\n[\s\S]*?paths: \|\n((?: {12}\S.*\n)+)/,
+    );
+    if (!block) throw new Error('bench_configs gate paths not found');
+    return block[1]
+      .split('\n')
+      .map((line) => line.trim())
+      .filter((line) => line !== '' && !line.startsWith('#'))
+      .some((glob) => matchesGlob(file, glob));
   }
 
   /**
@@ -246,36 +252,31 @@ describe('bench_configs gate — the metrics must actually fire', () => {
    */
   it('opens for a package source change', () => {
     expect(
-      gatePattern().test(
-        'packages/eslint-plugin-node-security/src/rules/some-rule.ts',
-      ),
+      opensFor('packages/eslint-plugin-node-security/src/rules/some-rule.ts'),
     ).toBe(true);
   });
 
   it('still opens for a manifest and a benchmark config', () => {
-    const re = gatePattern();
-    expect(re.test('packages/eslint-plugin-node-security/package.json')).toBe(
+    expect(opensFor('packages/eslint-plugin-node-security/package.json')).toBe(
       true,
     );
     expect(
-      re.test('benchmarks/suites/ilb-arena/configs/interlace.config.js'),
+      opensFor('benchmarks/suites/ilb-arena/configs/interlace.config.js'),
     ).toBe(true);
   });
 
   it('opens when the metric scripts or their baselines change', () => {
-    const re = gatePattern();
-    expect(re.test('scripts/check-artifact-size.ts')).toBe(true);
-    expect(re.test('scripts/devkit-infra-metrics.ts')).toBe(true);
-    expect(re.test('.agent/artifact-size-baseline.json')).toBe(true);
+    expect(opensFor('scripts/check-artifact-size.ts')).toBe(true);
+    expect(opensFor('scripts/devkit-infra-metrics.ts')).toBe(true);
+    expect(opensFor('.agent/artifact-size-baseline.json')).toBe(true);
   });
 
   // The gate has to stay a gate: a docs-only PR ships no bytes and should not
   // pay for a full build. A pattern that matched everything would "fix" the
   // bug above while quietly making the job unconditional.
   it('stays closed for a change that ships no bytes', () => {
-    const re = gatePattern();
-    expect(re.test('README.md')).toBe(false);
-    expect(re.test('docs/intents/infra-metrics/intent.md')).toBe(false);
+    expect(opensFor('README.md')).toBe(false);
+    expect(opensFor('docs/intents/infra-metrics/intent.md')).toBe(false);
   });
 });
 

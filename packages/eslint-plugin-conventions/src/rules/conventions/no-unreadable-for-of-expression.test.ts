@@ -15,6 +15,10 @@ const ruleTester = new RuleTester({
 ruleTester.run('no-unreadable-for-of-expression', noUnreadableForOfExpression, {
   valid: [
     {
+      name: 'accepts: zero-argument call two calls deep',
+      code: 'for (const a of f(g(h()))) {}',
+    },
+    {
       name: 'accepts: name',
       code: 'for (const a of b) {}',
     },
@@ -52,6 +56,11 @@ ruleTester.run('no-unreadable-for-of-expression', noUnreadableForOfExpression, {
     },
   ],
   invalid: [
+    {
+      name: 'reports: array nested two calls deep',
+      code: 'for (const a of f(g([b]))) {}',
+      errors: [{ messageId: 'complex' }],
+    },
     {
       name: 'reports: chain',
       code: 'for (const a of b.filter((x) => x).map(f)) {}',

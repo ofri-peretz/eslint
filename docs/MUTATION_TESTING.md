@@ -115,26 +115,21 @@ npm run mutation -- --plugin <name> --rules <new-rule> --update-baseline  # bank
 `scripts/__tests__/mutation-ratchet.lock.test.ts` locks the grading rules and
 that every rule an opted-in plugin ships has a banked score.
 
-## CI
+## Where it runs
 
-[`.github/workflows/mutation.yml`](../.github/workflows/mutation.yml):
+On a developer's machine, in a container, never in GitHub Actions: CI enforces
+rules, and a mutation run is too expensive to hold a shared runner.
+`scripts/__tests__/mutation-local-only.lock.test.ts` fails when a workflow step
+runs one.
 
-- **Pull requests** (non-draft) that touch `packages/eslint-plugin-*/src/rules/**`
-  mutate only the changed rule files of opted-in plugins
-  (`--all --since origin/<base>`), so cost scales with the change.
-- **Weekly** (Sat 02:47 UTC) and on dispatch: every opted-in plugin in full, as
-  a matrix. The `plan` job runs `npm run mutation -- --all --plan`, which reads
-  the plugins from the baseline and splits a plugin with more than
-  `SHARD_MUTANTS` (2,000) banked mutants into several `--rules` jobs. At most 8
-  run at once. A plugin joins the run, and is split when it grows, with no edit
-  to the workflow. Dispatch with a `plugin` input plans that plugin alone.
-- Each job writes its per-rule table to the job summary and uploads its HTML
-  report: `mutation-report` on a pull request, `mutation-report-<shard>` in a
-  full run.
-- A scheduled job that fails **or hits its timeout** opens or updates the issue
-  "Weekly mutation testing is failing". A separate `report` job does it, because
-  a timed-out job ends `cancelled` and its own `failure()` steps never run.
-  `scripts/__tests__/mutation-full-run.lock.test.ts` locks this shape.
+- **Before you push a rule change:** `npm run mutation -- --all --since origin/main`
+  mutates only the rule files you changed.
+- **A full run:** `npm run mutation -- --all`. `--plan` prints it as shards of at
+  most `SHARD_MUTANTS` (2,000) banked mutants, to run it in parts.
+- **In CI**, only `mutation-ratchet.lock.test.ts` runs: every rule has a banked
+  score, read from the baseline without mutating anything.
+
+`npm run mutation` passes `--container`, so Docker has to be running.
 
 ## Opting a plugin in
 

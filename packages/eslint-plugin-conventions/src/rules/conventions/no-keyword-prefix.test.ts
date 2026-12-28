@@ -42,6 +42,11 @@ ruleTester.run('no-keyword-prefix', noKeywordPrefix, {
   ],
   invalid: [
     {
+      name: 'reports: arrow parameter',
+      code: 'const run = (newFoo) => 1;',
+      errors: [{ messageId: 'prefix' }],
+    },
+    {
       name: 'reports: variable',
       code: 'const newValue = 1;',
       errors: [{ messageId: 'prefix' }],

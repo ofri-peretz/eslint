@@ -4,9 +4,11 @@
  *
  * The axe scan (.github/workflows/a11y.yml) opens four routes, so its build
  * skips them and `next start` renders each one on first request, from the same
- * component and data. Every other build prerenders everything, and on the same
- * PR the `Build (n/4)` shard still does: a page that cannot prerender fails
- * there. Nothing else may set this; a11y-scope-lock.test.ts holds that.
+ * component and data. The `Build (n/4)` shard skips them too when a pull request
+ * rebuilds only some packages (scripts/ci-build.mts). Main and the deploy
+ * prerender everything: a page that cannot prerender fails main's build, which
+ * opens an issue. Nothing else may set this; three-minute-jobs-lock.test.ts
+ * holds that.
  */
 export const prerenderDocsPages = (): boolean =>
   process.env.DOCS_PRERENDER !== 'on-demand';

@@ -148,5 +148,6 @@ async function main(): Promise<void> {
 }
 
 if (import.meta.url === url.pathToFileURL(process.argv[1] ?? '').href) {
-  await main();
+  // Not awaited: `tsx` loads the scripts that import this file as CommonJS.
+  void main();
 }

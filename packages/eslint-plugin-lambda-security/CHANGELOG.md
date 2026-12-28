@@ -5,6 +5,13 @@ All notable changes to `eslint-plugin-lambda-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.1.0
+
+### Minor Changes
+
+- **✨ Feature** — Add CDK checks: `require-encrypted-storage`, `no-public-api-gateway-method` and `no-public-database-instance`. `no-overly-permissive-iam-policy` now also reads CDK `PolicyStatement`s, including privilege escalation and public principals.
+- **✨ Feature** — Add CDK checks: `require-secure-s3-bucket`, `require-encrypted-messaging` and `no-open-admin-port`. `require-encrypted-storage` now covers RDS and SageMaker.
+
 ## 3.0.10
 
 ### Patch Changes

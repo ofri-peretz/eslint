@@ -51,6 +51,11 @@ ruleTester.run('name-replacements', nameReplacements, {
   ],
   invalid: [
     {
+      name: 'reports: arrow parameter',
+      code: 'const run = (btn) => 1;',
+      errors: [{ messageId: 'replace' }],
+    },
+    {
       name: 'reports: variable',
       code: 'const btn = 1;',
       errors: [{ messageId: 'replace' }],

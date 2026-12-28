@@ -33,6 +33,7 @@
  *   tsx scripts/corpus-scan.ts --update    # rewrite the budget from this run
  *   tsx scripts/corpus-scan.ts --json      # machine-readable report on stdout
  *   tsx scripts/corpus-scan.ts --local     # scan the WORKING TREE, pre-release
+ *   tsx scripts/corpus-scan.ts --build-filters  # turbo filters for what --local reads
  *
  * ## Two modes, and why the default is the published one
  *
@@ -49,7 +50,7 @@
  * letting a local run rewrite it would let an unreleased fix claim credit — the
  * exact confusion the two modes exist to keep apart.
  */
-import { execFileSync } from 'node:child_process';
+import { execFile, execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -58,9 +59,12 @@ import {
   rmSync,
   writeFileSync,
 } from 'node:fs';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
+import { promisify } from 'node:util';
 import { SCAN_IGNORES } from './lib/corpus-scan-ignores.ts';
 import { ensurePrivateDir, resolveCacheHome } from './lib/private-cache-dir.ts';
+import { mapConcurrent } from './lint-publish-warnings.ts';
 
 /**
  * Plugins whose rules apply to server and library code.
@@ -449,47 +453,69 @@ function sh(cmd: string, args: string[], cwd?: string): string {
       stdio: ['ignore', 'pipe', 'pipe'],
     });
   } catch (error) {
-    /*
-     * Put the child's own output INTO the thrown error.
-     *
-     * `execFileSync` throws "Command failed: <the command line>" and leaves
-     * stdout and stderr on the error object, which no handler here read. A
-     * failing install therefore reported the command it ran and nothing about
-     * why it failed, and the CI log showed `stdout: '', stderr: ''` under
-     * `--silent` — a stack trace pointing at the line that broke and no cause.
-     */
-    const child = error as {
-      stdout?: string;
-      stderr?: string;
-      message?: string;
-    };
-    const detail = [child.stdout, child.stderr]
-      .map((stream) => (stream ?? '').trim())
-      .filter(Boolean)
-      .join('\n');
-    const wrapped = new Error(
-      `${child.message ?? String(error)}` +
-        (detail === ''
-          ? '\n  (the command produced no output — check for a --silent flag)'
-          : `\n\n${detail}`),
-    );
-    /*
-     * Carry the child's streams ONTO the wrapped error.
-     *
-     * Losing them broke `scanTarget`, which recovers a successful scan from a
-     * non-zero exit: ESLint exits 1 whenever it reports anything, so its
-     * findings arrive on `error.stdout` and the scan is complete. That handler
-     * reads `error.stdout` and rethrows when it is empty — and this wrapper
-     * made it empty for every target, so a scan that produced 3,474 findings
-     * across 900 files reported "every target failed to scan — no findings
-     * were measured".
-     *
-     * Two correct fixes, and the second silently disabled the first: the
-     * recovery landed 2026-08-12 (#533), the wrapper 2026-08-31 (#739).
-     */
-    Object.assign(wrapped, { stdout: child.stdout, stderr: child.stderr });
-    throw wrapped;
+    rethrowWithOutput(error);
   }
+}
+
+/** `sh`, without holding up the other targets while the command runs. */
+async function shAsync(
+  cmd: string,
+  args: string[],
+  cwd: string,
+): Promise<string> {
+  try {
+    const { stdout } = await promisify(execFile)(cmd, args, {
+      cwd,
+      encoding: 'utf-8',
+      maxBuffer: 512 * 1024 * 1024,
+    });
+    return stdout;
+  } catch (error) {
+    rethrowWithOutput(error);
+  }
+}
+
+function rethrowWithOutput(error: unknown): never {
+  /*
+   * Put the child's own output INTO the thrown error.
+   *
+   * `execFileSync` throws "Command failed: <the command line>" and leaves
+   * stdout and stderr on the error object, which no handler here read. A
+   * failing install therefore reported the command it ran and nothing about
+   * why it failed, and the CI log showed `stdout: '', stderr: ''` under
+   * `--silent` — a stack trace pointing at the line that broke and no cause.
+   */
+  const child = error as {
+    stdout?: string;
+    stderr?: string;
+    message?: string;
+  };
+  const detail = [child.stdout, child.stderr]
+    .map((stream) => (stream ?? '').trim())
+    .filter(Boolean)
+    .join('\n');
+  const wrapped = new Error(
+    `${child.message ?? String(error)}` +
+      (detail === ''
+        ? '\n  (the command produced no output — check for a --silent flag)'
+        : `\n\n${detail}`),
+  );
+  /*
+   * Carry the child's streams ONTO the wrapped error.
+   *
+   * Losing them broke `scanTarget`, which recovers a successful scan from a
+   * non-zero exit: ESLint exits 1 whenever it reports anything, so its
+   * findings arrive on `error.stdout` and the scan is complete. That handler
+   * reads `error.stdout` and rethrows when it is empty — and this wrapper
+   * made it empty for every target, so a scan that produced 3,474 findings
+   * across 900 files reported "every target failed to scan — no findings
+   * were measured".
+   *
+   * Two correct fixes, and the second silently disabled the first: the
+   * recovery landed 2026-08-12 (#533), the wrapper 2026-08-31 (#739).
+   */
+  Object.assign(wrapped, { stdout: child.stdout, stderr: child.stderr });
+  throw wrapped;
 }
 
 /**
@@ -542,15 +568,15 @@ const OUR_PREFIXES = new Set(
   ]),
 );
 
-function scanTarget(
+async function scanTarget(
   dir: string,
   configPath: string,
-): { counts: Map<string, number>; unparsed: number } {
+): Promise<{ counts: Map<string, number>; unparsed: number }> {
   const counts = new Map<string, number>();
   let unparsed = 0;
   let raw: string;
   try {
-    raw = sh(
+    raw = await shAsync(
       path.join(RIG, 'node_modules/.bin/eslint'),
       ['--no-config-lookup', '--config', configPath, '--format', 'json', '.'],
       dir,
@@ -637,7 +663,7 @@ function installTargetDependencies(dir: string, repo: string): void {
   }
 }
 
-function main(): number {
+async function main(): Promise<number> {
   const update = process.argv.includes('--update');
   const local = process.argv.includes('--local');
   // Install each target's dependencies before scanning it. Off by default: it
@@ -844,66 +870,80 @@ function main(): number {
   let targetsInstalled = true;
   const failed: string[] = [];
 
-  for (const { repo, ref } of TARGETS) {
-    const dir = path.join(WORK, repo.replace('/', '__'));
-    try {
-      // `git clone --branch` takes a branch or tag, never a SHA, so a pinned
-      // commit needs init + fetch. Kept shallow: one commit, no history.
-      //
-      // The cached clone is also VERIFIED against the pin rather than trusted.
-      // Reusing whatever `dir` happens to hold is how a scan silently measures
-      // the wrong code — the cache survives a pin change, and the run would
-      // report numbers for the old commit under the new pin's name.
-      const headMatches = (): boolean => {
-        if (!existsSync(path.join(dir, '.git'))) return false;
-        try {
-          return sh('git', ['-C', dir, 'rev-parse', 'HEAD']).trim() === ref;
-        } catch {
-          return false;
+  // Each scan is one mostly single-threaded ESLint process, so the targets run
+  // side by side. Results are merged below in TARGETS order, so the report does
+  // not depend on which target finishes first.
+  const scans = await mapConcurrent(
+    TARGETS,
+    availableParallelism(),
+    async ({ repo, ref }) => {
+      const dir = path.join(WORK, repo.replace('/', '__'));
+      try {
+        // `git clone --branch` takes a branch or tag, never a SHA, so a pinned
+        // commit needs init + fetch. Kept shallow: one commit, no history.
+        //
+        // The cached clone is also VERIFIED against the pin rather than trusted.
+        // Reusing whatever `dir` happens to hold is how a scan silently measures
+        // the wrong code — the cache survives a pin change, and the run would
+        // report numbers for the old commit under the new pin's name.
+        const headMatches = (): boolean => {
+          if (!existsSync(path.join(dir, '.git'))) return false;
+          try {
+            return sh('git', ['-C', dir, 'rev-parse', 'HEAD']).trim() === ref;
+          } catch {
+            return false;
+          }
+        };
+        if (!headMatches()) {
+          if (existsSync(dir)) {
+            log(`Cached ${repo} is not at ${ref.slice(0, 8)} — refetching…`);
+            rmSync(dir, { recursive: true, force: true });
+          }
+          log(`Fetching ${repo}@${ref.slice(0, 8)}…`);
+          // Through the hardening, not a bare mkdirSync — `private-cache-dir`
+          // rejects a relative path or one inside the shared tmpdir, and the
+          // scratch-space lock test asserts every directory here goes via it.
+          ensurePrivateDir(dir, CACHE_HOME);
+          sh('git', ['-C', dir, 'init', '--quiet']);
+          sh('git', [
+            '-C',
+            dir,
+            'remote',
+            'add',
+            'origin',
+            `https://github.com/${repo}.git`,
+          ]);
+          sh('git', [
+            '-C',
+            dir,
+            'fetch',
+            '--depth',
+            '1',
+            '--quiet',
+            'origin',
+            ref,
+          ]);
+          sh('git', ['-C', dir, 'checkout', '--quiet', 'FETCH_HEAD']);
         }
-      };
-      if (!headMatches()) {
-        if (existsSync(dir)) {
-          log(`Cached ${repo} is not at ${ref.slice(0, 8)} — refetching…`);
-          rmSync(dir, { recursive: true, force: true });
-        }
-        log(`Fetching ${repo}@${ref.slice(0, 8)}…`);
-        // Through the hardening, not a bare mkdirSync — `private-cache-dir`
-        // rejects a relative path or one inside the shared tmpdir, and the
-        // scratch-space lock test asserts every directory here goes via it.
-        ensurePrivateDir(dir, CACHE_HOME);
-        sh('git', ['-C', dir, 'init', '--quiet']);
-        sh('git', [
-          '-C',
-          dir,
-          'remote',
-          'add',
-          'origin',
-          `https://github.com/${repo}.git`,
-        ]);
-        sh('git', [
-          '-C',
-          dir,
-          'fetch',
-          '--depth',
-          '1',
-          '--quiet',
-          'origin',
-          ref,
-        ]);
-        sh('git', ['-C', dir, 'checkout', '--quiet', 'FETCH_HEAD']);
+        if (installTargets) installTargetDependencies(dir, repo);
+        if (!existsSync(path.join(dir, 'node_modules')))
+          targetsInstalled = false;
+        return { repo, ...(await scanTarget(dir, configPath)) };
+      } catch (error) {
+        return { repo, error: error as Error };
       }
-      if (installTargets) installTargetDependencies(dir, repo);
-      if (!existsSync(path.join(dir, 'node_modules'))) targetsInstalled = false;
-      const scan = scanTarget(dir, configPath);
-      for (const [rule, n] of scan.counts) {
-        totals.set(rule, (totals.get(rule) ?? 0) + n);
-      }
-      if (scan.unparsed > 0) unparsedByRepo.set(repo, scan.unparsed);
-      scanned += 1;
-    } catch (error) {
-      failed.push(`${repo}: ${String((error as Error).message).slice(0, 200)}`);
+    },
+  );
+  for (const scan of scans) {
+    if (scan.error) {
+      failed.push(`${scan.repo}: ${String(scan.error.message).slice(0, 200)}`);
+      continue;
     }
+    for (const [rule, n] of scan.counts) {
+      totals.set(rule, (totals.get(rule) ?? 0) + n);
+    }
+    if (scan.unparsed > 0) unparsedByRepo.set(scan.repo, scan.unparsed);
+    scanned += 1;
   }
 
   // A run where every clone or scan failed once reported "0 findings" as its
@@ -1097,4 +1137,15 @@ function main(): number {
   return 0;
 }
 
-process.exit(main());
+// CI builds from this list, so it cannot drift from the plugins `--local` packs.
+if (process.argv.includes('--build-filters')) {
+  console.log(
+    [...PLUGINS, '@interlace/eslint-devkit']
+      .map((name) => `--filter=${name}`)
+      .join(' '),
+  );
+  process.exit(0);
+}
+
+// Not `await main()`: `tsx` loads this file as CommonJS, which has none at the top.
+void main().then((code) => process.exit(code));

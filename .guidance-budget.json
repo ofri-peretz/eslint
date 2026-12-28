@@ -9,7 +9,7 @@
     "bytes": 4316
   },
   "packages/eslint-plugin-browser-security/AGENTS.md": {
-    "bytes": 6626
+    "bytes": 6723
   },
   "packages/eslint-plugin-conventions/AGENTS.md": {
     "bytes": 4948
@@ -37,16 +37,16 @@
     "bytes": 4838
   },
   "packages/eslint-plugin-lambda-security/AGENTS.md": {
-    "bytes": 4303
+    "bytes": 4476
   },
   "packages/eslint-plugin-maintainability/AGENTS.md": {
-    "bytes": 2888
+    "bytes": 3480
   },
   "packages/eslint-plugin-mcp-sdk-security/AGENTS.md": {
     "bytes": 4888
   },
   "packages/eslint-plugin-modernization/AGENTS.md": {
-    "bytes": 2279
+    "bytes": 2534
   },
   "packages/eslint-plugin-mongodb-security/AGENTS.md": {
     "bytes": 5566
@@ -76,7 +76,7 @@
     "bytes": 4881
   },
   "packages/eslint-plugin-reliability/AGENTS.md": {
-    "bytes": 3467
+    "bytes": 3782
   },
   "packages/eslint-plugin-secure-coding/AGENTS.md": {
     "bytes": 6398

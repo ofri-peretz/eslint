@@ -23,6 +23,78 @@ const ruleTester = new RuleTester({
   languageOptions: { parser, ecmaVersion: 2022, sourceType: 'module' },
 });
 
+// no-buffer-overread: branches no other case separates
+ruleTester.run('mutation-regression: no-buffer-overread', noBufferOverread, {
+  valid: [
+    {
+      name: 'a method that only ends like an accessor takes no noAssert',
+      code: 'zip.unreadInt8(0, true);',
+    },
+    {
+      name: 'a method that only starts like an accessor takes no noAssert',
+      code: 'store.readInt8Array(0, true);',
+    },
+    {
+      name: 'Buffer.byteLength returns a number, not a Buffer',
+      code: 'const n = Buffer.byteLength(text); const i = getIndex(); n[i];',
+      options: [{ reportUnvalidatedIndices: true }],
+    },
+    {
+      name: 'toString of a Buffer is not a Buffer',
+      code: 'const buf = Buffer.alloc(8); const text = buf.toString(); const i = getIndex(); text[i];',
+      options: [{ reportUnvalidatedIndices: true }],
+    },
+    {
+      name: 'slice of an unknown receiver is not a Buffer',
+      code: 'const part = items.slice(1); const i = getIndex(); part[i];',
+      options: [{ reportUnvalidatedIndices: true }],
+    },
+    {
+      name: 'DataView called without new is not tracked',
+      code: 'const view = DataView(raw); const i = getIndex(); view[i];',
+      options: [{ reportUnvalidatedIndices: true }],
+    },
+  ],
+  invalid: [
+    {
+      name: 'a do-while condition is not treated as a loop bound',
+      code: 'const buf = Buffer.alloc(8); let i = getIndex(); do { buf[i]; i++; } while (i < 4);',
+      options: [{ reportUnvalidatedIndices: true }],
+      errors: [{ messageId: 'unsafeBufferAccess' }],
+    },
+    {
+      name: 'an if condition is not a loop bound',
+      code: 'const buf = Buffer.alloc(8); const i = getIndex(); if (i < 4) { buf[i]; }',
+      options: [{ reportUnvalidatedIndices: true }],
+      errors: [{ messageId: 'unsafeBufferAccess' }],
+    },
+    {
+      name: 'a guard on a product does not guard the quotient',
+      code: 'const buf = Buffer.alloc(8); const i = getIndex(); if (i * 4 < buf.length) {} else {} buf[i / 1];',
+      options: [{ reportUnvalidatedIndices: true }],
+      errors: [{ messageId: 'unsafeBufferAccess' }],
+    },
+    {
+      name: 'a guard on the index does not guard a multiple of it',
+      code: 'const buf = Buffer.alloc(8); const i = getIndex(); if (i < buf.length) { buf[i * 4]; }',
+      options: [{ reportUnvalidatedIndices: true }],
+      errors: [{ messageId: 'unsafeBufferAccess' }],
+    },
+    {
+      name: 'a guard on one term does not guard a variable sum',
+      code: 'const buf = Buffer.alloc(8); const i = getIndex(); const j = getIndex(); if (i < buf.length) { buf[i + j]; }',
+      options: [{ reportUnvalidatedIndices: true }],
+      errors: [{ messageId: 'unsafeBufferAccess' }],
+    },
+    {
+      name: 'Math.abs does not clamp an index',
+      code: 'const buf = Buffer.alloc(8); const i = Math.abs(getIndex()); buf[i];',
+      options: [{ reportUnvalidatedIndices: true }],
+      errors: [{ messageId: 'unsafeBufferAccess' }],
+    },
+  ],
+});
+
 describe('no-buffer-overread — noAssert needs a Buffer accessor', () => {
   ruleTester.run('no-assert-accessor', noBufferOverread, {
     valid: [
