@@ -26,22 +26,31 @@ import { preferEventTarget } from './prefer-event-target';
 const config = [
   {
     files: ['**/*.ts'],
-    languageOptions: { parser: tsParser as never, ecmaVersion: 2022, sourceType: 'module' },
-    plugins: { m: { rules: { 'prefer-event-target': preferEventTarget as never } } },
+    languageOptions: {
+      parser: tsParser as never,
+      ecmaVersion: 2022,
+      sourceType: 'module',
+    },
+    plugins: {
+      m: { rules: { 'prefer-event-target': preferEventTarget as never } },
+    },
     rules: { 'm/prefer-event-target': 'error' as const },
   },
 ];
 
 const fixed = (code: string): string =>
-  new Linter({ configType: 'flat' }).verifyAndFix(code, config, 'subject.ts').output;
+  new Linter({ configType: 'flat' }).verifyAndFix(code, config, 'subject.ts')
+    .output;
 
 const reports = (code: string): number =>
   new Linter({ configType: 'flat' })
     .verify(code, config, 'subject.ts')
     .filter((m) => m.ruleId === 'm/prefer-event-target').length;
 
-const IMPORT_FORM = 'import { EventEmitter } from "events";\nexport class Bus extends EventEmitter {}\n';
-const REQUIRE_FORM = 'const { EventEmitter } = require("events");\nclass Bus extends EventEmitter {}\n';
+const IMPORT_FORM =
+  'import { EventEmitter } from "events";\nexport class Bus extends EventEmitter {}\n';
+const REQUIRE_FORM =
+  'const { EventEmitter } = require("events");\nclass Bus extends EventEmitter {}\n';
 
 describe('never rewrites the source', () => {
   it('leaves the import form byte-for-byte unchanged', () => {
@@ -90,6 +99,8 @@ describe('an events import that is not EventEmitter', () => {
   });
 
   it('ignores a require from events that is not EventEmitter', () => {
-    expect(reports('const { once } = require("events");\nonce(x, "y");\n')).toBe(0);
+    expect(
+      reports('const { once } = require("events");\nonce(x, "y");\n'),
+    ).toBe(0);
   });
 });

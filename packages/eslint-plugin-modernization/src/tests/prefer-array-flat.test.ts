@@ -45,10 +45,6 @@ ruleTester.run('prefer-array-flat', preferArrayFlat, {
       code: 'const a = xs.flatMap((x) => x.items);',
     },
     {
-      name: 'flatMap with two params',
-      code: 'const a = xs.flatMap((x, i) => x);',
-    },
-    {
       name: 'flatMap with a destructured param',
       code: 'const a = xs.flatMap(({ a }) => a);',
     },
@@ -98,6 +94,61 @@ ruleTester.run('prefer-array-flat', preferArrayFlat, {
       code: 'const a = [].concat.apply([1], xs);',
     },
     { name: 'apply on another function', code: 'const a = f.apply([], xs);' },
+    { name: 'silent: xs.flatMap(() => x);', code: 'xs.flatMap(() => x);' },
+    { name: 'silent: xs.flatMap((x) => y);', code: 'xs.flatMap((x) => y);' },
+    {
+      name: 'silent: xs.flatMap((x) => { log(x); });',
+      code: 'xs.flatMap((x) => { log(x); });',
+    },
+    {
+      name: 'silent: xs.flatMap((a, b) => b);',
+      code: 'xs.flatMap((a, b) => b);',
+    },
+    {
+      name: 'silent: xs.flatMap((a) => f(a), self);',
+      code: 'xs.flatMap((a) => f(a), self);',
+    },
+    {
+      name: 'silent: xs.flatMap((x) => x, t, u);',
+      code: 'xs.flatMap((x) => x, t, u);',
+    },
+    { name: 'silent: xs.concat((x) => x);', code: 'xs.concat((x) => x);' },
+    { name: 'silent: xs.reduce(merge, []);', code: 'xs.reduce(merge, []);' },
+    {
+      name: 'silent: xs.reduce((a) => a.concat(b), []);',
+      code: 'xs.reduce((a) => a.concat(b), []);',
+    },
+    {
+      name: 'silent: xs.reduce((a, b, c) => a.concat(b), []);',
+      code: 'xs.reduce((a, b, c) => a.concat(b), []);',
+    },
+    {
+      name: 'silent: xs.reduce((a, b) => c.concat(b), []);',
+      code: 'xs.reduce((a, b) => c.concat(b), []);',
+    },
+    {
+      name: 'silent: xs.reduce((a, b) => a.concat(b, c), []);',
+      code: 'xs.reduce((a, b) => a.concat(b, c), []);',
+    },
+    {
+      name: 'silent: xs.reduce((a, b) => a.concat(c), []);',
+      code: 'xs.reduce((a, b) => a.concat(c), []);',
+    },
+    {
+      name: 'silent: xs.reduce((a, b) => a.concat(b), [], extra);',
+      code: 'xs.reduce((a, b) => a.concat(b), [], extra);',
+    },
+    {
+      name: 'silent: xs.concat((a, b) => a.concat(b), []);',
+      code: 'xs.concat((a, b) => a.concat(b), []);',
+    },
+    { name: 'silent: [].flatMap(...xs);', code: '[].flatMap(...xs);' },
+    { name: 'silent: [].concat(xs);', code: '[].concat(xs);' },
+    { name: 'silent: [].concat.apply([]);', code: '[].concat.apply([]);' },
+    {
+      name: 'silent: [].concat.concat([], xs);',
+      code: '[].concat.concat([], xs);',
+    },
   ],
   invalid: [
     {
@@ -153,6 +204,48 @@ ruleTester.run('prefer-array-flat', preferArrayFlat, {
       code: 'const a = [].concat.apply([], xs);',
       output: null,
       errors: [{ messageId: 'preferFlat' }],
+    },
+    {
+      name: 'reports: xs.flatMap((a, b) => a);',
+      code: 'xs.flatMap((a, b) => a);',
+      errors: [{ messageId: 'preferFlat' }],
+      output: 'xs.flat();',
+    },
+    {
+      name: 'reports: xs.flatMap((x) => x, thisArg);',
+      code: 'xs.flatMap((x) => x, thisArg);',
+      errors: [{ messageId: 'preferFlat' }],
+      output: 'xs.flat();',
+    },
+    {
+      name: 'reports: xs.flatMap((x) => x, this);',
+      code: 'xs.flatMap((x) => x, this);',
+      errors: [{ messageId: 'preferFlat' }],
+      output: 'xs.flat();',
+    },
+    {
+      name: 'reports: xs.flatMap((x) => x, 1);',
+      code: 'xs.flatMap((x) => x, 1);',
+      errors: [{ messageId: 'preferFlat' }],
+      output: 'xs.flat();',
+    },
+    {
+      name: 'reports: xs.flatMap((x) => x, make());',
+      code: 'xs.flatMap((x) => x, make());',
+      errors: [{ messageId: 'preferFlat' }],
+      output: null,
+    },
+    {
+      name: 'reports: xs.flatMap((a, { b }) => a);',
+      code: 'xs.flatMap((a, { b }) => a);',
+      errors: [{ messageId: 'preferFlat' }],
+      output: null,
+    },
+    {
+      name: 'reports: xs.flatMap((a, b = init()) => a);',
+      code: 'xs.flatMap((a, b = init()) => a);',
+      errors: [{ messageId: 'preferFlat' }],
+      output: null,
     },
   ],
 });
