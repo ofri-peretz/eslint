@@ -5,6 +5,51 @@
   "oldestYear": 2024,
   "releases": [
     {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.10.0",
+      "date": "2026-12-28T13:14:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.10.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.10.0",
+      "date": "2026-12-28T13:12:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "add `use-type-alias`, `catch-error-name`, `class-reference-in-static-methods`, `comma-spacing`, `comment-content`, `consistent-arrow-return-style`, `consistent-boolean-name`, `consistent-class-member-order`, `consistent-compound-words`",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add `consistent-conditional-object-spread`, `consistent-destructuring`, `consistent-export-decorator-position`, `consistent-function-style`, `consistent-template-literal-escape`, `consistent-tuple-labels`, `default-export-style`, `dom-node-dataset`, `empty-brace-spaces`, `escape-case`",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add `explicit-length-check`, `explicit-timer-delay`, `iteration-fallback-style`, `name-replacements`, `no-array-reduce`, `no-asterisk-prefix-in-documentation-comments`, `no-await-expression-member`, `no-for-each`",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add `no-keyword-prefix`, `no-manually-wrapped-comments`, `no-null`, `no-static-only-class`, `no-this-assignment`, `no-typeof-undefined`, `no-unreadable-array-destructuring`, `no-unreadable-for-of-expression`",
+          "pr": null
+        }
+      ]
+    },
+    {
       "package": "oxlint-plugin-node-security",
       "short": "oxlint-plugin-node-security",
       "version": "6.6.2",
@@ -38585,36 +38630,6 @@
       ]
     },
     {
-      "package": "eslint-plugin-conventions",
-      "short": "eslint-plugin-conventions",
-      "version": "7.10.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "feature",
-          "title": "add `use-type-alias`, `catch-error-name`, `class-reference-in-static-methods`, `comma-spacing`, `comment-content`, `consistent-arrow-return-style`, `consistent-boolean-name`, `consistent-class-member-order`, `consistent-compound-words`",
-          "pr": null
-        },
-        {
-          "kind": "feature",
-          "title": "add `consistent-conditional-object-spread`, `consistent-destructuring`, `consistent-export-decorator-position`, `consistent-function-style`, `consistent-template-literal-escape`, `consistent-tuple-labels`, `default-export-style`, `dom-node-dataset`, `empty-brace-spaces`, `escape-case`",
-          "pr": null
-        },
-        {
-          "kind": "feature",
-          "title": "add `explicit-length-check`, `explicit-timer-delay`, `iteration-fallback-style`, `name-replacements`, `no-array-reduce`, `no-asterisk-prefix-in-documentation-comments`, `no-await-expression-member`, `no-for-each`",
-          "pr": null
-        },
-        {
-          "kind": "feature",
-          "title": "add `no-keyword-prefix`, `no-manually-wrapped-comments`, `no-null`, `no-static-only-class`, `no-this-assignment`, `no-typeof-undefined`, `no-unreadable-array-destructuring`, `no-unreadable-for-of-expression`",
-          "pr": null
-        }
-      ]
-    },
-    {
       "package": "eslint-plugin-express-security",
       "short": "eslint-plugin-express-security",
       "version": "4.7.0",
@@ -39090,21 +39105,6 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `@interlace/eslint-devkit@1.20.0`",
-          "pr": null
-        }
-      ]
-    },
-    {
-      "package": "oxlint-plugin-conventions",
-      "short": "oxlint-plugin-conventions",
-      "version": "7.10.0",
-      "date": null,
-      "isApp": false,
-      "isPrivate": false,
-      "entries": [
-        {
-          "kind": "deps",
-          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.10.0`",
           "pr": null
         }
       ]
