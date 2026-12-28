@@ -16,7 +16,8 @@ import {
   staticString,
 } from '@interlace/eslint-devkit';
 import { createRule } from '@interlace/eslint-devkit';
-import { attributeValue } from '../utils/jsx-static';
+import { attributeValue, findAttribute } from '../utils/jsx-static';
+import { isStaticallyHidden } from '../utils/visibility';
 
 type MessageIds =
   | 'missingAlt'
@@ -321,25 +322,43 @@ export const altText = createRule<RuleOptions, MessageIds>({
     };
 
     /**
-     * <object>foo</object> is OK because the inner text serves as the text
-     * alternative. Walks the parent JSXElement's children for text or
-     * non-empty JSX children.
+     * <object>foo</object> is OK because the inner content is the text
+     * alternative. It has to be content that renders: not `{undefined}`, an
+     * empty fragment, or an element hidden from assistive technology.
      */
+    const isFallback = (child: TSESTree.JSXChild): boolean => {
+      switch (child.type) {
+        case 'JSXText':
+          return child.value.trim().length > 0;
+        case 'JSXExpressionContainer': {
+          const e = child.expression;
+          // Synthetic ASTs may omit it: unknown content counts as content.
+          if (!e) return true;
+          if (e.type === 'JSXEmptyExpression') return false;
+          if (e.type === 'Identifier') return e.name !== 'undefined';
+          if (e.type !== 'Literal') return true;
+          return typeof e.value === 'string'
+            ? e.value.trim().length > 0
+            : typeof e.value === 'number';
+        }
+        case 'JSXElement':
+          return !isStaticallyHidden(child.openingElement);
+        case 'JSXFragment':
+          return child.children.some(isFallback);
+        default:
+          return false;
+      }
+    };
+
     // oxlint-disable-next-line consistent-function-scoping
     const hasAccessibleChild = (node: TSESTree.JSXOpeningElement): boolean => {
       const parent = node.parent;
       if (!parent || parent.type !== 'JSXElement') return false;
-      return (parent.children || []).some((child) => {
-        if (child.type === 'JSXText' && child.value.trim().length > 0)
-          return true;
-        if (
-          child.type === 'JSXExpressionContainer' &&
-          child.expression?.type !== 'JSXEmptyExpression'
-        )
-          return true;
-        if (child.type === 'JSXElement') return true; // nested element is some content
-        return false;
-      });
+      return (
+        findAttribute(node, 'children') !== undefined ||
+        findAttribute(node, 'dangerouslySetInnerHTML') !== undefined ||
+        (parent.children ?? []).some(isFallback)
+      );
     };
 
     /** Aria-label/-labelledby gate (used as fallback for img when allowed,

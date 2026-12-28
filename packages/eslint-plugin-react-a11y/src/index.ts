@@ -6,17 +6,17 @@
 
 /**
  * eslint-plugin-react-a11y
- * 
- * A comprehensive React accessibility ESLint plugin with 37 LLM-optimized rules plus 3
+ *
+ * A comprehensive React accessibility ESLint plugin with 41 LLM-optimized rules plus 3
  * deprecated no-op stubs
  * for detecting and preventing accessibility violations in React/JSX code.
- * 
+ *
  * Features:
  * - WCAG 2.1 Level A, AA, and AAA compliance
  * - LLM-optimized error messages with fix suggestions
  * - Auto-fix capabilities where safe
  * - Structured context for AI assistants
- * 
+ *
  * @see https://github.com/ofri-peretz/eslint#readme
  */
 
@@ -27,6 +27,7 @@ import { withCanonicalDocsUrls } from '@interlace/eslint-devkit';
 import { anchorAmbiguousText } from './rules/anchor-ambiguous-text';
 import { anchorHasContent } from './rules/anchor-has-content';
 import { anchorIsValid } from './rules/anchor-is-valid';
+import { noConflictingLinkText } from './rules/no-conflicting-link-text';
 
 // ARIA rules
 import { ariaActivedescendantHasTabindex } from './rules/aria-activedescendant-has-tabindex';
@@ -49,6 +50,9 @@ import { htmlHasLang } from './rules/html-has-lang';
 import { iframeHasTitle } from './rules/iframe-has-title';
 import { lang } from './rules/lang';
 import { mediaHasCaption } from './rules/media-has-caption';
+import { noLayoutTable } from './rules/no-layout-table';
+import { noHeaderlessTable } from './rules/no-headerless-table';
+import { noBrokenHeaderReference } from './rules/no-broken-header-reference';
 
 // Image rules
 import { imgRedundantAlt } from './rules/img-redundant-alt';
@@ -87,69 +91,77 @@ import { accessibleEmoji } from './rules/accessible-emoji';
 import { labelHasFor } from './rules/label-has-for';
 import { noOnchange } from './rules/no-onchange';
 
-
 /**
  * Collection of all accessibility ESLint rules
  */
-export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[]>> = {
+export const rules: Record<
+  string,
+  TSESLint.RuleModule<string, readonly unknown[]>
+> = {
   // Anchor rules
   'anchor-ambiguous-text': anchorAmbiguousText,
   'anchor-has-content': anchorHasContent,
   'anchor-is-valid': anchorIsValid,
-  
+  'no-conflicting-link-text': noConflictingLinkText,
+
   // ARIA rules
   'aria-activedescendant-has-tabindex': ariaActivedescendantHasTabindex,
   'aria-props': ariaProps,
   'aria-role': ariaRole,
   'aria-unsupported-elements': ariaUnsupportedElements,
-  
+
   // Form & Input rules
   'autocomplete-valid': autocompleteValid,
   'control-has-associated-label': controlHasAssociatedLabel,
   'label-has-associated-control': labelHasAssociatedControl,
-  
+
   // Event rules
   'click-events-have-key-events': clickEventsHaveKeyEvents,
   'mouse-events-have-key-events': mouseEventsHaveKeyEvents,
-  
+
   // Content rules
   'heading-has-content': headingHasContent,
   'html-has-lang': htmlHasLang,
   'iframe-has-title': iframeHasTitle,
-  'lang': lang,
+  lang: lang,
   'media-has-caption': mediaHasCaption,
-  
+  'no-layout-table': noLayoutTable,
+  'no-headerless-table': noHeaderlessTable,
+  'no-broken-header-reference': noBrokenHeaderReference,
+
   // Image rules
   'img-redundant-alt': imgRedundantAlt,
   'alt-text': altText,
-  
+
   // Interactive element rules
   'interactive-supports-focus': interactiveSupportsFocus,
-  'no-interactive-element-to-noninteractive-role': noInteractiveElementToNoninteractiveRole,
+  'no-interactive-element-to-noninteractive-role':
+    noInteractiveElementToNoninteractiveRole,
   'no-noninteractive-element-interactions': noNoninteractiveElementInteractions,
-  'no-noninteractive-element-to-interactive-role': noNoninteractiveElementToInteractiveRole,
+  'no-noninteractive-element-to-interactive-role':
+    noNoninteractiveElementToInteractiveRole,
   'no-noninteractive-tabindex': noNoninteractiveTabindex,
   'no-static-element-interactions': noStaticElementInteractions,
-  
+
   // Focus & Navigation rules
   'no-access-key': noAccessKey,
   'no-aria-hidden-on-focusable': noAriaHiddenOnFocusable,
   'no-autofocus': noAutofocus,
   'no-keyboard-inaccessible-elements': noKeyboardInaccessibleElements,
   'tabindex-no-positive': tabindexNoPositive,
-  
+
   // Visual & Distraction rules
   'no-distracting-elements': noDistractingElements,
   'no-missing-aria-labels': noMissingAriaLabels,
   'no-redundant-roles': noRedundantRoles,
-  
+
   // Role rules
   'role-has-required-aria-props': roleHasRequiredAriaProps,
   'role-supports-aria-props': roleSupportsAriaProps,
   'prefer-tag-over-role': preferTagOverRole,
-  
+
   // Scope rule
-  'scope': scope,
+  scope: scope,
 
   // Deprecated upstream (eslint-plugin-jsx-a11y 6.10.2), no-ops here: they report
   // nothing and exist so a config or disable comment naming them does not throw.
@@ -167,7 +179,6 @@ export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[
  * mutates in place and returns the same object, so this is equivalent.
  */
 withCanonicalDocsUrls('plugin-react-a11y', rules);
-
 
 /**
  * ESLint Plugin object
@@ -252,14 +263,14 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'react-a11y/no-distracting-elements': 'error',
       'react-a11y/scope': 'error',
       'react-a11y/no-aria-hidden-on-focusable': 'error',
-      
+
       // WCAG 2.1 Level A - Keyboard accessibility
       'react-a11y/click-events-have-key-events': 'error',
       'react-a11y/no-keyboard-inaccessible-elements': 'error',
       'react-a11y/interactive-supports-focus': 'error',
       'react-a11y/no-noninteractive-element-interactions': 'warn',
       'react-a11y/no-static-element-interactions': 'warn',
-      
+
       // WCAG 2.1 Level AA - Important (warnings)
       'react-a11y/anchor-is-valid': 'warn',
       'react-a11y/anchor-ambiguous-text': 'warn',
@@ -267,13 +278,17 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'react-a11y/control-has-associated-label': 'warn',
       'react-a11y/label-has-associated-control': 'warn',
       'react-a11y/media-has-caption': 'warn',
+      'react-a11y/no-layout-table': 'warn',
+      'react-a11y/no-headerless-table': 'warn',
+      'react-a11y/no-broken-header-reference': 'warn',
+      'react-a11y/no-conflicting-link-text': 'warn',
       'react-a11y/mouse-events-have-key-events': 'warn',
       'react-a11y/no-access-key': 'warn',
       'react-a11y/no-autofocus': 'warn',
       'react-a11y/no-redundant-roles': 'warn',
       'react-a11y/tabindex-no-positive': 'warn',
       'react-a11y/aria-activedescendant-has-tabindex': 'warn',
-      
+
       // Best practices (warnings)
       'react-a11y/img-redundant-alt': 'warn',
       'react-a11y/no-missing-aria-labels': 'warn',
@@ -286,7 +301,7 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
 
   /**
    * Strict accessibility configuration
-   * 
+   *
    * All accessibility rules set to 'error' for maximum WCAG compliance
    */
   strict: {
@@ -301,13 +316,13 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
     rules: Object.fromEntries(
       Object.keys(rules)
         .filter((ruleName) => !DEPRECATED_STUBS.has(ruleName))
-        .map((ruleName) => [`react-a11y/${ruleName}`, 'error'])
+        .map((ruleName) => [`react-a11y/${ruleName}`, 'error']),
     ),
   } satisfies TSESLint.FlatConfig.Config,
 
   /**
    * WCAG 2.1 Level A configuration
-   * 
+   *
    * Only rules required for WCAG 2.1 Level A compliance
    */
   'wcag-a': {
@@ -319,33 +334,37 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
     rules: {
       // 1.1.1 Non-text Content
       'react-a11y/alt-text': 'error',
-      
+
       // 1.3.1 Info and Relationships
       'react-a11y/heading-has-content': 'error',
       'react-a11y/scope': 'error',
+      'react-a11y/no-layout-table': 'error',
+      'react-a11y/no-headerless-table': 'error',
+      'react-a11y/no-broken-header-reference': 'error',
       'react-a11y/role-has-required-aria-props': 'error',
-      
+
       // 2.1.1 Keyboard
       'react-a11y/click-events-have-key-events': 'error',
       'react-a11y/no-keyboard-inaccessible-elements': 'error',
       'react-a11y/interactive-supports-focus': 'error',
-      
+
       // 2.4.4 Link Purpose
       'react-a11y/anchor-has-content': 'error',
-      
+      'react-a11y/no-conflicting-link-text': 'error',
+
       // 3.1.1 Language of Page
       'react-a11y/html-has-lang': 'error',
       'react-a11y/lang': 'error',
-      
+
       // 4.1.1 Parsing
       'react-a11y/aria-props': 'error',
       'react-a11y/aria-role': 'error',
       'react-a11y/aria-unsupported-elements': 'error',
-      
+
       // 4.1.2 Name, Role, Value
       'react-a11y/role-supports-aria-props': 'error',
       'react-a11y/iframe-has-title': 'error',
-      
+
       // 2.3.1 Three Flashes or Below Threshold
       'react-a11y/no-distracting-elements': 'error',
     },
@@ -353,7 +372,7 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
 
   /**
    * WCAG 2.1 Level AA configuration
-   * 
+   *
    * Includes Level A + additional rules for Level AA compliance
    */
   'wcag-aa': {
@@ -380,25 +399,25 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'react-a11y/role-supports-aria-props': 'error',
       'react-a11y/iframe-has-title': 'error',
       'react-a11y/no-distracting-elements': 'error',
-      
+
       // Level AA additions
       // 1.2.4 Captions (Live) & 1.2.5 Audio Description
       'react-a11y/media-has-caption': 'error',
-      
+
       // 1.3.5 Identify Input Purpose
       'react-a11y/autocomplete-valid': 'error',
-      
+
       // 1.4.4 Resize text (no autofocus related)
       'react-a11y/no-autofocus': 'error',
-      
+
       // 2.4.6 Headings and Labels
       'react-a11y/control-has-associated-label': 'error',
       'react-a11y/label-has-associated-control': 'error',
-      
+
       // 2.4.7 Focus Visible
       'react-a11y/tabindex-no-positive': 'error',
       'react-a11y/no-aria-hidden-on-focusable': 'error',
-      
+
       // 3.2.1 On Focus
       'react-a11y/mouse-events-have-key-events': 'error',
     },
@@ -411,7 +430,10 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
  * `configs.recommended` / `configs.strict`: they are keyed `react-a11y`, not
  * `jsx-a11y`, and carry this plugin's rule set and severities.
  */
-export const flatConfigs: Record<'recommended' | 'strict', TSESLint.FlatConfig.Config> = {
+export const flatConfigs: Record<
+  'recommended' | 'strict',
+  TSESLint.FlatConfig.Config
+> = {
   recommended: configs['recommended'],
   strict: configs['strict'],
 };
