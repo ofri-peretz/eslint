@@ -19,6 +19,7 @@ import {
   createRule,
   formatLLMMessage,
   MessageIcons,
+  hasParserServices,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'uselessInterpolation' | 'useString';
@@ -85,7 +86,8 @@ export const noUselessTemplateLiterals = createRule<RuleOptions, MessageIds>({
     function stringFits(node: TSESTree.TemplateLiteral): boolean {
       if (!TS_FILE.test(context.physicalFilename)) return true;
       const services = context.sourceCode.parserServices;
-      if (!services?.program || !services.esTreeNodeToTSNodeMap) return false;
+      if (!hasParserServices(context) || !services?.program) return false;
+      if (!services.esTreeNodeToTSNodeMap) return false;
       const checker = services.program.getTypeChecker();
       const tsNode = services.esTreeNodeToTSNodeMap.get(node) as ts.Expression;
       const type =

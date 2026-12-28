@@ -4,9 +4,9 @@
   "generatedAt": "2026-12-28",
   "totalPlugins": 33,
   "totalRules": 821,
-  "oxlintCompatible": 819,
+  "oxlintCompatible": 821,
   "oxlintPartial": 0,
-  "oxlintBlocked": 2,
+  "oxlintBlocked": 0,
   "plugins": [
     {
       "package": "eslint-plugin-anthropic-security",
@@ -2327,11 +2327,8 @@
         },
         {
           "name": "maintainability/no-useless-override",
-          "portability": "incompatible",
-          "blockers": [
-            "Type-aware (requires TS, no parserServices in oxlint)",
-            "TS↔ESTree bridge (no type bridge in oxlint)"
-          ],
+          "portability": "compatible",
+          "blockers": [],
           "isTypeAware": true
         },
         {
@@ -2360,11 +2357,8 @@
         },
         {
           "name": "maintainability/no-useless-template-literals",
-          "portability": "incompatible",
-          "blockers": [
-            "Type-aware (requires TS, no parserServices in oxlint)",
-            "TS↔ESTree bridge (no type bridge in oxlint)"
-          ],
+          "portability": "compatible",
+          "blockers": [],
           "isTypeAware": true
         },
         {

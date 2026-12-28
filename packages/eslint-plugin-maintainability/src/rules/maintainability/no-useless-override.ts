@@ -22,6 +22,7 @@ import {
   isGlobalReference,
   propertyName,
   variableOf,
+  hasParserServices,
 } from '@interlace/eslint-devkit';
 
 const TS_FILE = /\.[cm]?tsx?$/;
@@ -119,6 +120,7 @@ export const noUselessOverride = createRule<RuleOptions, MessageIds>({
     ): boolean {
       const services = context.sourceCode.parserServices;
       if (
+        !hasParserServices(context) ||
         !services?.program ||
         !services.getTypeAtLocation ||
         !services.getSymbolAtLocation ||
