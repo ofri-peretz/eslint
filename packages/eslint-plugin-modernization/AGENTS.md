@@ -29,17 +29,17 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
-| `recommended` | 33    | 1      | 32       |
-| `strict`      | 33    | 33     | 0        |
+| `recommended` | 42    | 1      | 41       |
+| `strict`      | 42    | 42     | 0        |
 
 ### `recommended`
 
-33 rules:
+42 rules:
 
 README.md describes each rule.
 
 - error: `no-instanceof-array`
-- warn: `prefer-at`, `prefer-event-target`, `prefer-template-literal`, `no-global-this`, `prefer-promise-shorthand`, `prefer-while`, `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`, `prefer-array-some`, `prefer-array-slice`, `prefer-array-last-methods`, `prefer-array-iterable-methods`, `prefer-array-index-of`, `prefer-array-from-range`, `prefer-array-from-map`, `prefer-array-from-async`, `prefer-array-flat-map`, `prefer-array-flat`, `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`
+- warn: `prefer-at`, `prefer-event-target`, `prefer-template-literal`, `no-global-this`, `prefer-promise-shorthand`, `prefer-while`, `prefer-type-guard`, `prefer-abort-signal-any`, `prefer-abort-signal-timeout`, `prefer-add-event-listener`, `prefer-add-event-listener-options`, `prefer-aggregate-error`, `prefer-array-find`, `prefer-await`, `prefer-direct-iteration`, `prefer-default-parameters`, `prefer-continue`, `prefer-combined-guards`, `prefer-classlist-toggle`, `prefer-boolean-return`, `prefer-block-statement-over-iife`, `prefer-blob-reading-methods`, `prefer-array-some`, `prefer-array-slice`, `prefer-array-last-methods`, `prefer-array-iterable-methods`, `prefer-array-index-of`, `prefer-array-from-range`, `prefer-array-from-map`, `prefer-array-from-async`, `prefer-array-flat-map`, `prefer-array-flat`, `prefer-string-trim-start-end`, `prefer-date-now`, `prefer-string-slice`, `throw-new-error`, `prefer-bigint-literals`, `prefer-reflect-apply`, `new-for-builtins`, `no-new-array`, `prefer-math-trunc`
 
 ### `strict`
 

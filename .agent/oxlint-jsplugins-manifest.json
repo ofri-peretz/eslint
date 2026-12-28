@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-27",
   "totalPlugins": 33,
-  "totalRules": 731,
-  "oxlintCompatible": 731,
+  "totalRules": 740,
+  "oxlintCompatible": 740,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -2125,7 +2125,7 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 33,
+      "ruleCount": 42,
       "rules": [
         {
           "name": "new-for-builtins",
@@ -2254,7 +2254,49 @@
           "isTypeAware": true
         },
         {
+          "name": "prefer-await",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
           "name": "prefer-bigint-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-blob-reading-methods",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "prefer-block-statement-over-iife",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-boolean-return",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-classlist-toggle",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-combined-guards",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "prefer-continue",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -2264,6 +2306,18 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "prefer-default-parameters",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "prefer-direct-iteration",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "prefer-event-target",

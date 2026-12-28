@@ -100,6 +100,22 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-string-trim-start-end':
     'covered:modernization/prefer-string-trim-start-end',
   'unicorn/prefer-date-now': 'covered:modernization/prefer-date-now',
+  'unicorn/prefer-await': 'covered:modernization/prefer-await',
+  'unicorn/prefer-direct-iteration':
+    'covered:modernization/prefer-direct-iteration',
+  'unicorn/prefer-default-parameters':
+    'covered:modernization/prefer-default-parameters',
+  'unicorn/prefer-continue': 'covered:modernization/prefer-continue',
+  'unicorn/prefer-combined-guards':
+    'covered:modernization/prefer-combined-guards',
+  'unicorn/prefer-classlist-toggle':
+    'covered:modernization/prefer-classlist-toggle',
+  'unicorn/prefer-boolean-return':
+    'covered:modernization/prefer-boolean-return',
+  'unicorn/prefer-block-statement-over-iife':
+    'covered:modernization/prefer-block-statement-over-iife',
+  'unicorn/prefer-blob-reading-methods':
+    'covered:modernization/prefer-blob-reading-methods',
   'unicorn/prefer-array-some': 'covered:modernization/prefer-array-some',
   'unicorn/prefer-array-slice': 'covered:modernization/prefer-array-slice',
   'unicorn/prefer-array-last-methods':
