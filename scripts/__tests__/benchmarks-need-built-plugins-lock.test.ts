@@ -32,6 +32,11 @@
  * build step — every sibling job in the same file builds first — and failed
  * with ~35 `Cannot find module '@interlace/eslint-devkit'` / `eslint-plugin-*`
  * errors that had nothing to do with the actual scripts under test.
+ *
+ * On pull requests the `typecheck` job runs both after `npm run typecheck`,
+ * which emits the plugin declarations, so it builds only devkit.
+ *
+ * @provenBy {"file": ".github/workflows/quality-full.yml", "find": "          npx turbo run build --filter=@interlace/eslint-devkit\n", "replace": ""}
  */
 
 import { describe, it, expect } from 'vitest';
@@ -79,6 +84,13 @@ describe('benchmark jobs build the plugins they load', () => {
 
   it('finds jobs that run a benchmark', () => {
     expect(jobs.length).toBeGreaterThan(0);
+  });
+
+  it('typechecks scripts/ on pull requests, not only weekly', () => {
+    const files = jobs
+      .filter((j) => j.body.includes('npm run typecheck:scripts'))
+      .map((j) => j.file);
+    expect(files).toContain('quality-full.yml');
   });
 
   it('each builds dist/ before running one', () => {
