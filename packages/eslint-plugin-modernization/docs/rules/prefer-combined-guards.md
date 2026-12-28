@@ -1,6 +1,6 @@
 ---
 title: prefer-combined-guards
-description: 'Prefer one guard with `||` over consecutive `if` statements that exit the same way.'
+description: 'Prefer one combined guard over consecutive `if` statements that exit the same way.'
 tags: ['modernization']
 category: modernization
 autofix: true
@@ -10,7 +10,7 @@ autofix: true
 
 <!-- @rule-summary -->
 
-Prefer one guard with `||` over consecutive `if` statements that exit the same way.
+Prefer one combined guard over consecutive `if` statements that exit the same way.
 <!-- @/rule-summary -->
 
 This rule is part of [`eslint-plugin-modernization`](https://www.npmjs.com/package/eslint-plugin-modernization).

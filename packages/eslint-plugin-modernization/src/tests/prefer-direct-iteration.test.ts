@@ -69,6 +69,66 @@ ruleTester.run('prefer-direct-iteration', preferDirectIteration, {
   ],
   invalid: [
     {
+      name: 'BigInt64Array instance',
+      code: 'for (const v of new BigInt64Array(a).values()) use(v);',
+      output: 'for (const v of new BigInt64Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'BigUint64Array instance',
+      code: 'for (const v of new BigUint64Array(a).values()) use(v);',
+      output: 'for (const v of new BigUint64Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Float16Array instance',
+      code: 'for (const v of new Float16Array(a).values()) use(v);',
+      output: 'for (const v of new Float16Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Float32Array instance',
+      code: 'for (const v of new Float32Array(a).values()) use(v);',
+      output: 'for (const v of new Float32Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Float64Array instance',
+      code: 'for (const v of new Float64Array(a).values()) use(v);',
+      output: 'for (const v of new Float64Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Int16Array instance',
+      code: 'for (const v of new Int16Array(a).values()) use(v);',
+      output: 'for (const v of new Int16Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Int32Array instance',
+      code: 'for (const v of new Int32Array(a).values()) use(v);',
+      output: 'for (const v of new Int32Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Uint16Array instance',
+      code: 'for (const v of new Uint16Array(a).values()) use(v);',
+      output: 'for (const v of new Uint16Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Uint32Array instance',
+      code: 'for (const v of new Uint32Array(a).values()) use(v);',
+      output: 'for (const v of new Uint32Array(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
+      name: 'Uint8ClampedArray instance',
+      code: 'for (const v of new Uint8ClampedArray(a).values()) use(v);',
+      output: 'for (const v of new Uint8ClampedArray(a)) use(v);',
+      errors: [{ messageId: 'preferDirect' }],
+    },
+    {
       name: 'string-subscript method',
       code: 'for (const v of new Set(a)["values"]()) use(v);',
       output: 'for (const v of new Set(a)) use(v);',

@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-28T13:37:59.959Z",
+  "generatedAt": "2026-12-28T16:09:20.909Z",
   "totals": {
     "plugins": 32,
     "rules": 806,
@@ -8884,7 +8884,7 @@
       "docsUrl": "https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-await",
       "typeAware": "optional",
       "corpusFindings": 4032,
-      "budgetReason": "4032. Real `.then()` chains, mostly Twilio's generated client. New rule from quality-gap wave W20; unicorn 81.0.2 run over the same corpus reports the same locations. Re-measure with `corpus-scan --update` after release.",
+      "budgetReason": "UNSAMPLED-DEBT. 4032. Real `.then()` chains, mostly Twilio's generated client. New rule from quality-gap wave W20; unicorn 81.0.2 run over the same corpus reports the same locations. Re-measure with `corpus-scan --update` after release.",
       "seal": null,
       "detection": null
     },

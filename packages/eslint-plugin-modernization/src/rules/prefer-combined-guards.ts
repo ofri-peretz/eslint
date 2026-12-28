@@ -30,7 +30,7 @@ export const preferCombinedGuards = createRule<RuleOptions, MessageIds>({
     docs: {
       url: DOCS,
       description:
-        'Prefer one guard with `||` over consecutive `if` statements that exit the same way.',
+        'Prefer one combined guard over consecutive `if` statements that exit the same way.',
     },
     messages: {
       preferCombined: formatLLMMessage({
