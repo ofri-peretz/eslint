@@ -179,8 +179,15 @@ jobs:
         if: ${{ !cancelled() }}
         uses: ofri-peretz/ts-monorepo-ci/triggerlist-protect@ce71e3ee3d701e626bc904fa4dfd5a3db8187952 # main, 2026-12-25
 
-  # Required names of the three checks above. Skipped, which GitHub counts as passed and which takes
-  # no runner, unless the job that runs them did not succeed.
+      # Outsiders' fork PRs never see secrets under `pull_request`. A workflow that reads the Claude
+      # token and runs on an event an outsider can start would hand them our quota.
+      - name: No Claude-token workflow runs on an outsider's event
+        if: ${{ !cancelled() }}
+        uses: ofri-peretz/ts-monorepo-ci/trigger-guard@5616f84cd4fbefef1c77fdbc2a844491951b834b # main, 2026-12-27
+
+  # Required names of the four checks above, and `Review scope`, which never
+  # judged anything. Skipped, which GitHub counts as passed and which takes no
+  # runner, unless the job that runs them did not succeed.
   hookset-check:
     name: hookset / hookset check
     needs: [oxlint]
@@ -203,6 +210,26 @@ jobs:
 
   triggerlist-protect:
     name: triggerlist protect
+    needs: [oxlint]
+    if: ${{ always() && needs.oxlint.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions: {}
+    steps:
+      - run: exit 1
+
+  trigger-guard:
+    name: trigger-guard
+    needs: [oxlint]
+    if: ${{ always() && needs.oxlint.result != 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 1
+    permissions: {}
+    steps:
+      - run: exit 1
+
+  review-scope:
+    name: Review scope
     needs: [oxlint]
     if: ${{ always() && needs.oxlint.result != 'success' }}
     runs-on: ubuntu-latest
