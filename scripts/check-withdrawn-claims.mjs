@@ -131,7 +131,7 @@ function normalize(line) {
 }
 
 function trackedFiles() {
-  return execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+  return execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8', maxBuffer: 1 << 26 })
     .split('\0')
     .filter((f) => f && TEXT_FILE.test(f) && !ALLOWLIST.has(f));
 }

@@ -24,7 +24,7 @@
 
 ## Covered natively by oxlint
 
-oxlint already ships 6 of these 63 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
+oxlint already ships 6 of these 64 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
 
 | This plugin                                    | oxlint built-in                            |
 | :--------------------------------------------- | :----------------------------------------- |
@@ -35,7 +35,7 @@ oxlint already ships 6 of these 63 rules as built-ins. Enable the built-in inste
 | `conventions/prefer-code-point`                | `unicorn/prefer-code-point`                |
 | `conventions/prefer-dom-node-text-content`     | `unicorn/prefer-dom-node-text-content`     |
 
-What this package adds to oxlint is the other 57: every rule in the table below that is not listed here.
+What this package adds to oxlint is the other 58: every rule in the table below that is not listed here.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -154,6 +154,7 @@ Install [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugi
 | [no-deprecated-api](https://eslint.interlace.tools/docs/quality/plugin-conventions/rules/no-deprecated-api?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-conventions)                                   | CWE-1078 |       |      | Prevent usage of deprecated APIs with migration context and timeline. This rule is part of eslint-plugin-co…   | 🟢  |     | ⚠️  |     | 💡  |     |
 | [no-duplicated-guidance](https://eslint.interlace.tools/docs/quality/plugin-conventions/rules/no-duplicated-guidance?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-conventions)                         |          |       |      | Disallow the same guidance line in two always-loaded agent files (CLAUDE.md, AGENTS.md, GEMINI.md) of one repo | 🟢  |     |     |     |     |     |
 | [no-empty-file](https://eslint.interlace.tools/docs/quality/plugin-conventions/rules/no-empty-file?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-conventions)                                           |          |       |      | Disallow source files that contain no code.                                                                    | 🟢  |     | ⚠️  |     |     |     |
+| [no-empty-link-text](https://eslint.interlace.tools/docs/quality/plugin-conventions/rules/no-empty-link-text?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-conventions)                                 |          |       |      | Disallow empty link text in Markdown                                                                           | 🟢  |     |     |     |     |     |
 | [no-fixme-tag](https://eslint.interlace.tools/docs/quality/plugin-conventions/rules/no-fixme-tag?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-conventions)                                             |          |       |      | Disallow `FIXME` comments.                                                                                     | 🟢  |     |     |     |     |     |
 | [no-json-schema-tags](https://eslint.interlace.tools/docs/quality/plugin-conventions/rules/no-json-schema-tags?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-conventions)                               |          |       |      | Disallow JSON Schema keywords (e.g. @minimum, @maximum, @pattern, @format) used as JSDoc tags.                 | 🟢  |     |     |     | 💡  |     |
 | [no-magic-numbers](https://eslint.interlace.tools/docs/quality/plugin-conventions/rules/no-magic-numbers?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-conventions)                                     |          |       |      | Disallow magic numbers (numeric literals without a named constant)                                             | 🟢  |     |     |     | 💡  |     |

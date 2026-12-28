@@ -298,8 +298,108 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/arrow-function-convention": {
+      "cases": 21,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/bool-param-default": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/call-argument-line": {
+      "cases": 13,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/catch-error-name": {
+      "cases": 19,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/class-name": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/class-reference-in-static-methods": {
+      "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/comma-spacing": {
+      "cases": 16,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/comment-content": {
+      "cases": 30,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/comment-regex": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-arrow-return-style": {
+      "cases": 19,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-boolean-name": {
+      "cases": 62,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-class-member-order": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-compound-words": {
+      "cases": 50,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-date-clone": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-empty-array-spread": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/consistent-existence-index-check": {
       "cases": 62,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-json-file-read": {
+      "cases": 49,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/consistent-optional-chaining": {
+      "cases": 20,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/custom-error-definition": {
+      "cases": 21,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/declarations-in-global-scope": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/elseif-without-else": {
+      "cases": 8,
       "failed": 0,
       "examples": []
     },
@@ -308,10 +408,35 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/file-header": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/file-name-differ-from-class": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/filename-case": {
       "cases": 37,
       "failed": 1,
       "examples": ["const x = 1;: Should have no errors but had 1: ["]
+    },
+    "eslint-plugin-conventions/function-name": {
+      "cases": 32,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/id-match": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/max-union-size": {
+      "cases": 10,
+      "failed": 0,
+      "examples": []
     },
     "eslint-plugin-conventions/no-blanket-eslint-disable": {
       "cases": 9,
@@ -323,7 +448,7 @@
       ]
     },
     "eslint-plugin-conventions/no-commented-code": {
-      "cases": 61,
+      "cases": 64,
       "failed": 0,
       "examples": []
     },
@@ -342,18 +467,53 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/no-fixme-tag": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/no-json-schema-tags": {
       "cases": 22,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-conventions/no-magic-numbers": {
-      "cases": 66,
+      "cases": 80,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-nested-incdec": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-non-function-verb-prefix": {
+      "cases": 34,
       "failed": 0,
       "examples": []
     },
     "eslint-plugin-conventions/no-raw-cross-property-href": {
       "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-sonar-comments": {
+      "cases": 6,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-todo-tag": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-undefined-assignment": {
+      "cases": 7,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/no-useless-re-export": {
+      "cases": 16,
       "failed": 0,
       "examples": []
     },
@@ -372,13 +532,58 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/prefer-export-from": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/prefer-object-literal": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/public-static-readonly": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/require-data-testid": {
       "cases": 32,
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-conventions/require-module-attributes": {
+      "cases": 12,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/require-module-specifiers": {
+      "cases": 11,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/shorthand-property-grouping": {
+      "cases": 8,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/too-many-break-or-continue-in-loop": {
+      "cases": 13,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/use-type-alias": {
+      "cases": 14,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-conventions/utm-taxonomy": {
       "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-conventions/variable-name": {
+      "cases": 23,
       "failed": 0,
       "examples": []
     },
@@ -652,6 +857,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-import-next/import-style": {
+      "cases": 53,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-import-next/imports-first": {
       "cases": 8,
       "failed": 0,
@@ -733,7 +943,7 @@
       "examples": []
     },
     "eslint-plugin-import-next/no-full-package-import": {
-      "cases": 29,
+      "cases": 39,
       "failed": 0,
       "examples": []
     },
@@ -849,6 +1059,16 @@
     },
     "eslint-plugin-import-next/prefer-modern-api": {
       "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-import-next/prefer-module": {
+      "cases": 24,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-import-next/prefer-native-lodash-alternative": {
+      "cases": 42,
       "failed": 0,
       "examples": []
     },
@@ -2204,7 +2424,7 @@
       "examples": []
     },
     "eslint-plugin-react-a11y/alt-text": {
-      "cases": 121,
+      "cases": 143,
       "failed": 0,
       "examples": []
     },
@@ -2318,8 +2538,23 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-a11y/no-broken-header-reference": {
+      "cases": 32,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-a11y/no-conflicting-link-text": {
+      "cases": 106,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-a11y/no-distracting-elements": {
       "cases": 7,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-a11y/no-headerless-table": {
+      "cases": 49,
       "failed": 0,
       "examples": []
     },
@@ -2330,6 +2565,11 @@
     },
     "eslint-plugin-react-a11y/no-keyboard-inaccessible-elements": {
       "cases": 13,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-a11y/no-layout-table": {
+      "cases": 11,
       "failed": 0,
       "examples": []
     },
@@ -2548,6 +2788,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/no-debounce-in-render": {
+      "cases": 53,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/no-default-test-id": {
       "cases": 9,
       "failed": 0,
@@ -2578,6 +2823,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/no-generated-jsx-key": {
+      "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/no-inline-style": {
       "cases": 20,
       "failed": 0,
@@ -2600,6 +2850,11 @@
     },
     "eslint-plugin-react-features/no-kind-prop-discriminator": {
       "cases": 18,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/no-leaked-number-render": {
+      "cases": 1,
       "failed": 0,
       "examples": []
     },
@@ -2638,6 +2893,16 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/no-set-state-to-current-value": {
+      "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/no-state-set-during-render": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/no-string-refs": {
       "cases": 35,
       "failed": 0,
@@ -2655,6 +2920,11 @@
     },
     "eslint-plugin-react-features/no-unescaped-entities": {
       "cases": 29,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/no-unguarded-mutation-in-updated-hook": {
+      "cases": 48,
       "failed": 0,
       "examples": []
     },
@@ -2838,6 +3108,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/react/no-debounce-in-render": {
+      "cases": 53,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/react/no-deprecated": {
       "cases": 76,
       "failed": 0,
@@ -2863,6 +3138,11 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/react/no-generated-jsx-key": {
+      "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/react/no-invalid-html-attribute": {
       "cases": 59,
       "failed": 0,
@@ -2870,6 +3150,11 @@
     },
     "eslint-plugin-react-features/react/no-is-mounted": {
       "cases": 27,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/react/no-leaked-number-render": {
+      "cases": 1,
       "failed": 0,
       "examples": []
     },
@@ -2903,6 +3188,16 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/react/no-set-state-to-current-value": {
+      "cases": 22,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/react/no-state-set-during-render": {
+      "cases": 23,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/react/no-string-refs": {
       "cases": 35,
       "failed": 0,
@@ -2920,6 +3215,11 @@
     },
     "eslint-plugin-react-features/react/no-unescaped-entities": {
       "cases": 29,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/react/no-unguarded-mutation-in-updated-hook": {
+      "cases": 48,
       "failed": 0,
       "examples": []
     },
@@ -2958,8 +3258,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/react/require-memoize-cache-key": {
+      "cases": 31,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/react/require-optimization": {
       "cases": 39,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/react/require-readonly-props": {
+      "cases": 1,
       "failed": 0,
       "examples": []
     },
@@ -3008,8 +3318,18 @@
       "failed": 0,
       "examples": []
     },
+    "eslint-plugin-react-features/require-memoize-cache-key": {
+      "cases": 31,
+      "failed": 0,
+      "examples": []
+    },
     "eslint-plugin-react-features/require-optimization": {
       "cases": 39,
+      "failed": 0,
+      "examples": []
+    },
+    "eslint-plugin-react-features/require-readonly-props": {
+      "cases": 1,
       "failed": 0,
       "examples": []
     },

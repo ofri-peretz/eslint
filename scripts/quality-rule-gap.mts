@@ -126,7 +126,6 @@ const MAP: Record<string, string> = {
   'unicorn/no-new-array': 'covered:modernization/no-new-array',
   'unicorn/prefer-math-trunc': 'covered:modernization/prefer-math-trunc',
   'unicorn/no-barrel-files': 'covered:import-next/no-barrel-file',
-  'unicorn/prefer-module': 'partial:import-next/no-commonjs',
   'unicorn/no-magic-array-flat-depth': 'covered:conventions/no-magic-numbers',
   'unicorn/consistent-date-clone': 'covered:conventions/consistent-date-clone',
   'unicorn/consistent-empty-array-spread':
@@ -150,7 +149,6 @@ const MAP: Record<string, string> = {
   'unicorn/no-new-buffer': 'covered:node-security/no-deprecated-buffer',
   'unicorn/no-unsafe-sqlite-interpolation':
     'covered:sqlite-security/no-unsafe-query',
-  'unicorn/import-style': 'partial:import-next/no-namespace',
   'unicorn/prefer-template': 'covered:modernization/prefer-template-literal',
   'unicorn/comma-spacing': 'covered:conventions/comma-spacing',
   'unicorn/indent': 'style:prettier',
@@ -250,7 +248,7 @@ const MAP: Record<string, string> = {
   'sonarjs/unverified-certificate':
     'covered:browser-security/no-disabled-certificate-validation',
   'sonarjs/unverified-hostname':
-    'partial:browser-security/no-disabled-certificate-validation',
+    'covered:browser-security/no-disabled-certificate-validation',
   'sonarjs/no-weak-keys': 'covered:node-security/no-short-key-size',
   'sonarjs/csrf': 'covered:express-security/require-csrf-protection',
   'sonarjs/production-debug': 'covered:operability/no-debug-code-in-production',
@@ -282,7 +280,7 @@ const MAP: Record<string, string> = {
     'covered:secure-coding/no-redos-vulnerable-regex',
   'sonarjs/dynamically-constructed-templates':
     'covered:secure-coding/no-template-injection',
-  'sonarjs/deprecation': 'partial:import-next/no-deprecated',
+  'sonarjs/deprecation': 'covered:import-next/no-deprecated',
   'sonarjs/no-implicit-dependencies':
     'covered:import-next/no-extraneous-dependencies',
   'sonarjs/no-wildcard-import': 'covered:import-next/no-namespace',
@@ -290,8 +288,6 @@ const MAP: Record<string, string> = {
     'covered:import-next/no-commonjs import-next/no-amd',
   'sonarjs/no-default-utility-imports':
     'partial:import-next/no-full-package-import',
-  'sonarjs/prefer-native-lodash-alternative':
-    'partial:import-next/prefer-modern-api',
   'sonarjs/no-ignored-exceptions': 'covered:maintainability/no-silent-errors',
   'sonarjs/no-identical-expressions':
     'covered:reliability/no-identical-operands',
@@ -439,7 +435,8 @@ const MAP: Record<string, string> = {
     'covered:browser-security/require-subresource-integrity',
   'sonarjs/no-vue-class-component': 'framework:Vue',
   'sonarjs/no-vue-mixins': 'framework:Vue',
-  'sonarjs/no-mutate-reactive-state-in-updated-hook': 'framework:Vue',
+  'sonarjs/no-mutate-reactive-state-in-updated-hook':
+    'covered:react-features/no-unguarded-mutation-in-updated-hook',
   'sonarjs/prefer-native-jquery-alternative': 'framework:jQuery',
   'sonarjs/prefer-native-axios-alternative': 'framework:axios',
   'unicorn/no-xor-as-exponentiation': 'covered:reliability/no-xor-as-power',
@@ -537,7 +534,6 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-class-fields': 'style:preference',
   'unicorn/no-static-only-class': 'style:preference',
   'unicorn/dom-node-dataset': 'style:DOM API preference',
-  'unicorn/no-empty-link-text': 'framework:Markdown',
   'unicorn/require-frontmatter-fields': 'framework:Markdown',
   'sonarjs/bool-param-default': 'covered:conventions/bool-param-default',
   'sonarjs/declarations-in-global-scope':
@@ -557,16 +553,22 @@ const MAP: Record<string, string> = {
   'sonarjs/prefer-object-literal': 'covered:conventions/prefer-object-literal',
   'sonarjs/avoid-mutating-nested-properties-of-shallow-clones':
     'framework:lodash',
-  'sonarjs/memoize-cache-key': 'framework:lodash',
-  'sonarjs/no-debounce-throttle-in-render': 'framework:React',
-  'sonarjs/no-hook-setter-in-body': 'framework:React',
-  'sonarjs/no-useless-react-setstate': 'framework:React',
-  'sonarjs/no-uniq-key': 'framework:React',
-  'sonarjs/links-identical-texts-different-targets': 'framework:JSX a11y',
-  'sonarjs/no-table-as-layout': 'framework:JSX a11y',
-  'sonarjs/object-alt-content': 'framework:JSX a11y',
-  'sonarjs/table-header': 'framework:JSX a11y',
-  'sonarjs/table-header-reference': 'framework:JSX a11y',
+  'sonarjs/memoize-cache-key':
+    'covered:react-features/require-memoize-cache-key',
+  'sonarjs/no-debounce-throttle-in-render':
+    'covered:react-features/no-debounce-in-render',
+  'sonarjs/no-hook-setter-in-body':
+    'covered:react-features/no-state-set-during-render',
+  'sonarjs/no-useless-react-setstate':
+    'covered:react-features/no-set-state-to-current-value',
+  'sonarjs/no-uniq-key': 'covered:react-features/no-generated-jsx-key',
+  'sonarjs/links-identical-texts-different-targets':
+    'covered:react-a11y/no-conflicting-link-text',
+  'sonarjs/no-table-as-layout': 'covered:react-a11y/no-layout-table',
+  'sonarjs/object-alt-content': 'covered:react-a11y/alt-text',
+  'sonarjs/table-header': 'covered:react-a11y/no-headerless-table',
+  'sonarjs/table-header-reference':
+    'covered:react-a11y/no-broken-header-reference',
   'sonarjs/no-mixed-completion-style': 'framework:test runner',
   'sonarjs/no-session-cookies-on-static-assets':
     'covered:express-security/no-session-cookies-on-static-assets',
@@ -574,6 +576,12 @@ const MAP: Record<string, string> = {
     'covered:express-security/session-regeneration',
   'sonarjs/constructor-for-side-effects': 'core:no-new',
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
+  'sonarjs/dompurify-unsafe-config':
+    'covered:browser-security/no-unsafe-dompurify-config',
+  'sonarjs/prefer-read-only-props':
+    'covered:react-features/require-readonly-props',
+  'sonarjs/jsx-no-leaked-render':
+    'covered:react-features/no-leaked-number-render',
   // ── promise ──
   'promise/catch-or-return': 'partial:reliability/no-unhandled-promise',
   'promise/no-return-wrap': 'covered:maintainability/no-redundant-promise-wrap',

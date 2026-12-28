@@ -622,6 +622,11 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
+    },
+    "no-empty-link-text": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     }
   },
   "eslint-plugin-express-security": {
@@ -870,8 +875,7 @@
     "import-style": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in",
-      "notes": "Source not found \u2014 manual review required"
+      "confidence": "opt-in"
     },
     "imports-first": {
       "environment": "universal",
@@ -1091,6 +1095,16 @@
       "confidence": "review-prompt"
     },
     "require-import-approval": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "prefer-module": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "prefer-native-lodash-alternative": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -2607,6 +2621,26 @@
       "detection": "structural-pattern",
       "confidence": "opt-in",
       "notes": "Source not found \u2014 manual review required"
+    },
+    "no-layout-table": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-headerless-table": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-broken-header-reference": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "no-conflicting-link-text": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
     }
   },
   "eslint-plugin-react-features": {
@@ -2946,6 +2980,46 @@
       "confidence": "opt-in"
     },
     "void-dom-elements-no-children": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-leaked-number-render": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "require-readonly-props": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "require-memoize-cache-key": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-debounce-in-render": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-state-set-during-render": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unguarded-mutation-in-updated-hook": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-generated-jsx-key": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-set-state-to-current-value": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"

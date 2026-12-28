@@ -40,6 +40,7 @@
     "no-deprecated-api",
     "no-duplicated-guidance",
     "no-empty-file",
+    "no-empty-link-text",
     "no-fixme-tag",
     "no-json-schema-tags",
     "no-magic-numbers",
