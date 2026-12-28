@@ -40,10 +40,6 @@ import { createRequire } from 'node:module';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
-// Node loads the built plugins: `import()` would send them all through
-// Vitest's transform, which was most of this file's run time.
-const load = createRequire(import.meta.url);
-
 const PACKAGES_DIR = path.resolve(__dirname, '..', '..', 'packages');
 
 /**
@@ -64,6 +60,36 @@ const pluginDirs = fs
   .filter((name) => name.startsWith('eslint-plugin-'))
   .filter((name) => fs.statSync(path.join(PACKAGES_DIR, name)).isDirectory())
   .sort();
+
+// One bundle of every plugin's source, loaded by Node. `import()` would send
+// each file through Vitest's transform, which was most of this file's run time,
+// and the job that runs this has no built `dist` to load instead.
+const load = createRequire(import.meta.url);
+const ROOT = path.dirname(PACKAGES_DIR);
+const BUNDLE = path.join(ROOT, 'node_modules/.cache/rule-fuzz/plugins.cjs');
+(load('esbuild') as typeof import('esbuild')).buildSync({
+  stdin: {
+    contents: pluginDirs
+      .map(
+        (dir) =>
+          `exports['${dir}'] = require('./packages/${dir}/src/index.ts');`,
+      )
+      .join('\n'),
+    resolveDir: ROOT,
+  },
+  outfile: BUNDLE,
+  bundle: true,
+  platform: 'node',
+  packages: 'external',
+  alias: {
+    '@interlace/eslint-devkit': path.join(
+      PACKAGES_DIR,
+      'eslint-devkit/src/index.ts',
+    ),
+  },
+  logLevel: 'error',
+});
+const plugins = load(BUNDLE) as Record<string, { default?: Plugin } & Plugin>;
 
 /** Identifiers that actually reach sink-matching logic in the security rules. */
 const SINK_NAMES = [
@@ -234,9 +260,7 @@ describe('harness validity', () => {
     // node-security is the probe: its sinks (child_process, fs, eval) are the
     // ones the generator biases toward, so zero findings here means the
     // generator has drifted into emitting inert code.
-    const mod = load('eslint-plugin-node-security') as {
-      default?: Plugin;
-    } & Plugin;
+    const mod = plugins['eslint-plugin-node-security'];
     const plugin: Plugin = mod.default ?? mod;
     const linter = new Linter();
     const config: Linter.Config[] = [
@@ -266,7 +290,7 @@ describe('rule fleet survives arbitrary parseable input', () => {
 
   describe.each(pluginDirs)('%s', (pkgName) => {
     it('never throws while linting generated programs', () => {
-      const mod = load(pkgName) as { default?: Plugin } & Plugin;
+      const mod = plugins[pkgName];
       const plugin: Plugin = mod.default ?? mod;
 
       const rules = allRulesOf(pkgName, plugin);
