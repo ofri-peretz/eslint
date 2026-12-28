@@ -36,6 +36,7 @@
 import { Linter } from 'eslint';
 import * as fc from 'fast-check';
 import * as fs from 'node:fs';
+import { createRequire } from 'node:module';
 import * as path from 'node:path';
 import { describe, expect, it } from 'vitest';
 
@@ -59,6 +60,36 @@ const pluginDirs = fs
   .filter((name) => name.startsWith('eslint-plugin-'))
   .filter((name) => fs.statSync(path.join(PACKAGES_DIR, name)).isDirectory())
   .sort();
+
+// One bundle of every plugin's source, loaded by Node. `import()` would send
+// each file through Vitest's transform, which was most of this file's run time,
+// and the job that runs this has no built `dist` to load instead.
+const load = createRequire(import.meta.url);
+const ROOT = path.dirname(PACKAGES_DIR);
+const BUNDLE = path.join(ROOT, 'node_modules/.cache/rule-fuzz/plugins.cjs');
+(load('esbuild') as typeof import('esbuild')).buildSync({
+  stdin: {
+    contents: pluginDirs
+      .map(
+        (dir) =>
+          `exports['${dir}'] = require('./packages/${dir}/src/index.ts');`,
+      )
+      .join('\n'),
+    resolveDir: ROOT,
+  },
+  outfile: BUNDLE,
+  bundle: true,
+  platform: 'node',
+  packages: 'external',
+  alias: {
+    '@interlace/eslint-devkit': path.join(
+      PACKAGES_DIR,
+      'eslint-devkit/src/index.ts',
+    ),
+  },
+  logLevel: 'error',
+});
+const plugins = load(BUNDLE) as Record<string, { default?: Plugin } & Plugin>;
 
 /** Identifiers that actually reach sink-matching logic in the security rules. */
 const SINK_NAMES = [
@@ -127,7 +158,9 @@ const { expression } = fc.letrec<{ expression: string }>((tie) => ({
       .map(([o, k]) => `${o}?.[${k}]`),
     // Calls, including optional calls, spreads and zero-argument calls.
     tie('expression').map((e) => `${e}()`),
-    fc.tuple(tie('expression'), tie('expression')).map(([c, a]) => `${c}(${a})`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([c, a]) => `${c}(${a})`),
     fc
       .tuple(tie('expression'), tie('expression'))
       .map(([c, a]) => `${c}?.(...${a})`),
@@ -136,12 +169,20 @@ const { expression } = fc.letrec<{ expression: string }>((tie) => ({
     tie('expression').map((e) => `\`pre \${${e}} post\``),
     // Object/array literals with spread and computed keys.
     tie('expression').map((e) => `({ ...${e} })`),
-    fc.tuple(tie('expression'), tie('expression')).map(([k, v]) => `({[${k}]: ${v}})`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([k, v]) => `({[${k}]: ${v}})`),
     tie('expression').map((e) => `[...${e}]`),
     // Operators and control flow inside expressions.
-    fc.tuple(tie('expression'), tie('expression')).map(([l, r]) => `${l} + ${r}`),
-    fc.tuple(tie('expression'), tie('expression')).map(([l, r]) => `${l} || ${r}`),
-    fc.tuple(tie('expression'), tie('expression')).map(([l, r]) => `${l} ?? ${r}`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([l, r]) => `${l} + ${r}`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([l, r]) => `${l} || ${r}`),
+    fc
+      .tuple(tie('expression'), tie('expression'))
+      .map(([l, r]) => `${l} ?? ${r}`),
     fc
       .tuple(tie('expression'), tie('expression'), tie('expression'))
       .map(([t, c, a]) => `(${t} ? ${c} : ${a})`),
@@ -160,8 +201,12 @@ const program = fc.oneof(
   expression.map((e) => `if (${e}) { ${e}; }`),
   expression.map((e) => `try { ${e}; } catch (err) { ${e}; }`),
   expression.map((e) => `export default ${e};`),
-  fc.tuple(expression, expression).map(([a, b]) => `function f(p) { ${a}; return ${b}; }`),
-  fc.tuple(expression, expression).map(([a, b]) => `class C { m() { ${a}; } n = ${b}; }`),
+  fc
+    .tuple(expression, expression)
+    .map(([a, b]) => `function f(p) { ${a}; return ${b}; }`),
+  fc
+    .tuple(expression, expression)
+    .map(([a, b]) => `class C { m() { ${a}; } n = ${b}; }`),
 );
 
 /**
@@ -211,13 +256,11 @@ describe('harness validity', () => {
     ).toThrow(/BOOM/);
   });
 
-  it('generates programs that actually reach rule logic', async () => {
+  it('generates programs that actually reach rule logic', () => {
     // node-security is the probe: its sinks (child_process, fs, eval) are the
     // ones the generator biases toward, so zero findings here means the
     // generator has drifted into emitting inert code.
-    const mod = (await import('eslint-plugin-node-security')) as {
-      default?: Plugin;
-    } & Plugin;
+    const mod = plugins['eslint-plugin-node-security'];
     const plugin: Plugin = mod.default ?? mod;
     const linter = new Linter();
     const config: Linter.Config[] = [
@@ -246,8 +289,8 @@ describe('rule fleet survives arbitrary parseable input', () => {
   });
 
   describe.each(pluginDirs)('%s', (pkgName) => {
-    it('never throws while linting generated programs', async () => {
-      const mod = (await import(pkgName)) as { default?: Plugin } & Plugin;
+    it('never throws while linting generated programs', () => {
+      const mod = plugins[pkgName];
       const plugin: Plugin = mod.default ?? mod;
 
       const rules = allRulesOf(pkgName, plugin);

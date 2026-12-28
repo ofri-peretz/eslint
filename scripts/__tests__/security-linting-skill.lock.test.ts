@@ -19,7 +19,7 @@
  */
 /// <reference types="vite/client" />
 import { describe, expect, it } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import {
   existsSync,
@@ -30,6 +30,7 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { promisify } from 'node:util';
 
 const ROOT = resolve(__dirname, '../..');
 const read = (p: string) => readFileSync(join(ROOT, p), 'utf8');
@@ -166,10 +167,21 @@ describe('SKILL.md', () => {
   });
 });
 
-describe('render-config.mjs', () => {
-  const render = (dir: string) =>
-    JSON.parse(
-      execFileSync(
+// Side by side: each case waits on its own `node` processes.
+describe.concurrent('render-config.mjs', () => {
+  const exec = promisify(execFile);
+  type Plan = {
+    additions: { package: string }[];
+    baselineAlreadyWired: boolean;
+    file: { contents: string };
+    patch: { import: string; spread: string };
+  };
+  // The script only reads the app, so each app is rendered once.
+  const plans = new Map<string, Promise<Plan>>();
+  const render = (dir: string): Promise<Plan> => {
+    let plan = plans.get(dir);
+    if (!plan) {
+      plan = exec(
         'node',
         [
           join(ROOT, 'skills/security-linting/scripts/render-config.mjs'),
@@ -178,8 +190,11 @@ describe('render-config.mjs', () => {
           '--json',
         ],
         { encoding: 'utf8' },
-      ),
-    );
+      ).then(({ stdout }) => JSON.parse(stdout) as Plan);
+      plans.set(dir, plan);
+    }
+    return plan;
+  };
 
   it.each([
     [
@@ -210,8 +225,8 @@ describe('render-config.mjs', () => {
     ],
   ])(
     '%s gets exactly the matching plugins and keeps the baseline',
-    (app, expected) => {
-      const plan = render(app);
+    async (app, expected) => {
+      const plan = await render(app);
       expect(plan.additions.map((a: { package: string }) => a.package)).toEqual(
         expected,
       );
@@ -222,21 +237,23 @@ describe('render-config.mjs', () => {
       const dir = mkdtempSync(join(tmpdir(), 'skill-render-'));
       const file = join(dir, 'x.mjs');
       writeFileSync(file, plan.file.contents);
-      execFileSync('node', ['--check', file]);
+      await exec('node', ['--check', file]);
     },
   );
 
-  it('wires the existing config with a patch that cannot collide with an existing `security` import', () => {
-    const plan = render('nest');
+  it('wires the existing config with a patch that cannot collide with an existing `security` import', async () => {
+    const plan = await render('nest');
     expect(plan.patch.import).toBe(
       "import interlaceSecurity from './eslint.security.config.mjs';",
     );
     expect(plan.patch.spread).toBe('...interlaceSecurity,');
   });
 
-  it('adds a TypeScript parser only when the config has none', () => {
-    expect(render('nest').file.contents).not.toContain('typescript-eslint');
-    expect(render('react').file.contents).toContain('tseslint.parser');
+  it('adds a TypeScript parser only when the config has none', async () => {
+    expect((await render('nest')).file.contents).not.toContain(
+      'typescript-eslint',
+    );
+    expect((await render('react')).file.contents).toContain('tseslint.parser');
   });
 });
 
