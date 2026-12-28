@@ -176,7 +176,7 @@ withCanonicalDocsUrls('plugin-vercel-ai-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-vercel-ai-security',
-    version: '3.0.8',
+    version: '3.0.9',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;

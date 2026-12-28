@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-vercel-ai-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.0.9
+
+### Patch Changes
+
+- **🐛 Fix** — named imports work again on Node before 24.15
+
+  `import { noAlgorithmNone } from 'eslint-plugin-jwt-security'` failed on Node 20, 22 and 24.0 to 24.14, because the build defined the lazy rule exports in a form those versions cannot detect. The default import and `require` were not affected.
+
 ## 3.0.8
 
 ### Patch Changes
