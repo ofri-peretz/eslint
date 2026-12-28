@@ -220,9 +220,6 @@
     "signature",
     "verify"
   ],
-  "packages/eslint-plugin-node-security/src/rules/no-ssrf/index.ts#USER_INPUT_SUBSTRINGS": [
-    "href"
-  ],
   "packages/eslint-plugin-node-security/src/rules/no-timing-unsafe-compare/index.ts#DEFAULT_SECRET_PATTERNS": [
     "auth_token",
     "encryption-key",

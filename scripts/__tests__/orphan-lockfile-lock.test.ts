@@ -35,7 +35,7 @@
  * Run from the repo root:
  *   npx vitest run --config scripts/__tests__/vitest.config.mts scripts/__tests__/orphan-lockfile-lock.test.ts
  *
- * @provenBy {"file":"packages/eslint-plugin-mongodb-security/package.json","find":"\"mongodb\": \"^7.10.1\"","replace":"\"mongodb\": \"^6.0.0\""}
+ * @provenBy {"file":"packages/eslint-plugin-mongodb-security/package.json","find":"\"mongodb\": \"^","replace":"\"mongodb\": \"6.0.0 ^"}
  */
 import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
