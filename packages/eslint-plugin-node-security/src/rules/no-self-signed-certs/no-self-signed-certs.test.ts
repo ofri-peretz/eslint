@@ -2,7 +2,7 @@
  * Tests for no-self-signed-certs rule
  */
 import { RuleTester } from '@typescript-eslint/rule-tester';
-import { describe, it, afterAll } from 'vitest';
+import { describe, it, expect, afterAll } from 'vitest';
 import parser from '@typescript-eslint/parser';
 import { noSelfSignedCerts } from './index';
 
@@ -39,6 +39,7 @@ describe('no-self-signed-certs', () => {
         code: 'const x = { rejectUnauthorized: validated };',
       },
       {
+        name: 'rejectUnauthorized true on a request keeps verification on',
         code: 'https.request({ hostname: "example.com", rejectUnauthorized: true });',
       },
     ],
@@ -104,6 +105,7 @@ describe('no-self-signed-certs', () => {
         ],
       },
       {
+        name: 'rejectUnauthorized false in the options of a fetch',
         code: 'fetch(url, { rejectUnauthorized: false });',
         errors: [
           {
@@ -240,31 +242,47 @@ describe('no-self-signed-certs', () => {
       {
         name: 'the env switch written with a bracket key is reported',
         code: "process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';",
-        errors: [{ messageId: 'insecureTls' }],
+        errors: [{ messageId: 'insecureTlsEnv' }],
       },
       {
         name: 'the env switch set through globalThis.process is reported',
         code: "globalThis.process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';",
-        errors: [{ messageId: 'insecureTls' }],
+        errors: [{ messageId: 'insecureTlsEnv' }],
       },
       {
         name: 'the env switch set with a template literal is reported',
         code: 'process.env.NODE_TLS_REJECT_UNAUTHORIZED = `0`;',
-        errors: [{ messageId: 'insecureTls' }],
+        errors: [{ messageId: 'insecureTlsEnv' }],
       },
       {
         name: 'the env switch in a test path is reported without allowInTests',
         code: "process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';",
         filename: 'test/setup.js',
-        errors: [{ messageId: 'insecureTls' }],
+        errors: [{ messageId: 'insecureTlsEnv' }],
       },
       {
         name: 'the env switch outside a test path is reported even with allowInTests',
         code: "process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';",
         filename: 'src/setup.js',
         options: [{ allowInTests: true }],
-        errors: [{ messageId: 'insecureTls' }],
+        errors: [{ messageId: 'insecureTlsEnv' }],
       },
     ],
+  });
+});
+
+describe('no-self-signed-certs message for the env switch', () => {
+  const { insecureTls, insecureTlsEnv } = noSelfSignedCerts.meta.messages;
+
+  it('names the variable, its process-wide reach and the way out', () => {
+    expect(insecureTlsEnv).toContain('NODE_TLS_REJECT_UNAUTHORIZED');
+    expect(insecureTlsEnv).toContain('every TLS connection');
+    expect(insecureTlsEnv).toContain('NODE_EXTRA_CA_CERTS');
+    expect(insecureTlsEnv).not.toContain('rejectUnauthorized: false');
+  });
+
+  it('leaves the text for rejectUnauthorized: false alone', () => {
+    expect(insecureTls).toContain('Remove rejectUnauthorized: false');
+    expect(insecureTls).not.toContain('NODE_TLS_REJECT_UNAUTHORIZED');
   });
 });
