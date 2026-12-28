@@ -168,6 +168,10 @@ describe('the client comes from a file or package the rule cannot read', () => {
   ruleTester.run('no Prisma import', noUnsafeQuery, {
     valid: [
       {
+        name: "OK: a method of the same name on another library's object",
+        code: "import { ApolloClient } from '@apollo/client';\nconst db = new ApolloClient({});\nexport const h = (req) => db.$queryRawUnsafe(`SELECT * FROM u WHERE id = ${req.query.id}`);",
+      },
+      {
         name: 'OK: $queryRawUnsafe with a bound value, no Prisma import',
         code: h(
           "$queryRawUnsafe('SELECT * FROM u WHERE id = $1', req.query.id)",
@@ -186,6 +190,7 @@ describe('the client comes from a file or package the rule cannot read', () => {
     ],
     invalid: [
       {
+        // @found Ringo roadmap review, 2026-12-28: raw query in a file that requires its client from ./db
         name: 'FN: $queryRawUnsafe with a request value, no Prisma import',
         code: h(
           '$queryRawUnsafe(`SELECT * FROM u WHERE id = ${req.query.id}`)',
@@ -193,6 +198,7 @@ describe('the client comes from a file or package the rule cannot read', () => {
         errors: [{ messageId: 'unsafeTemplateLiteral' }],
       },
       {
+        // @found synthetic probe of the same gap: the other raw call
         name: 'FN: $executeRawUnsafe with a request value, no Prisma import',
         code: h(
           '$executeRawUnsafe(`DELETE FROM u WHERE id = ${req.query.id}`)',
@@ -200,6 +206,7 @@ describe('the client comes from a file or package the rule cannot read', () => {
         errors: [{ messageId: 'unsafeTemplateLiteral' }],
       },
       {
+        // @found synthetic probe of the same gap: the client from a workspace package
         name: "FN: the client from the workspace's own db package",
         code: "import { prisma } from '@acme/db';\nexport const h = (req) => prisma.$queryRawUnsafe(`SELECT * FROM u WHERE id = ${req.query.id}`);",
         errors: [{ messageId: 'unsafeTemplateLiteral' }],

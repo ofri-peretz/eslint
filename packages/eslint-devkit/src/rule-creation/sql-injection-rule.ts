@@ -86,8 +86,8 @@ export interface SqlFragmentSink {
   readonly requireDriverReceiver?: boolean;
   /**
    * A name no other library uses (`$queryRawUnsafe`). The name itself is the
-   * evidence, so it reports without an import of the plugin's modules and
-   * whatever package the receiver comes from.
+   * evidence, so it reports without an import of the plugin's modules, unless
+   * the file builds the receiver from another library.
    */
   readonly uniqueToDriver?: boolean;
 }
@@ -688,12 +688,23 @@ export function createSqlInjectionRule(
             return;
           }
 
-          const receiver = originOf(
-            valueAt((callee as TSESTree.MemberExpression).object, env),
+          const receiverValue = valueAt(
+            (callee as TSESTree.MemberExpression).object,
+            env,
           );
+          const receiver = originOf(receiverValue);
           // A method of another library that shares the name: `/re/.exec`,
           // `cp.exec`, `new Map().get`, a GraphQL client's `query`.
-          if (receiver === 'foreign' && !fragment?.uniqueToDriver) return;
+          // Under a name only the driver has, an imported client may be the
+          // driver's, passed on by the project's own package; an object built
+          // here from another library is not.
+          if (
+            receiver === 'foreign' &&
+            (!fragment?.uniqueToDriver ||
+              unwrapTypeSyntax(follow(receiverValue).node).type ===
+                AST_NODE_TYPES.NewExpression)
+          )
+            return;
           if (fragment?.requireDriverReceiver && receiver !== 'ours') return;
           if (
             !ownsFile &&

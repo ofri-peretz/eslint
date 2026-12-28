@@ -8,7 +8,7 @@
  * spelling tag to `{ head, pre }`: the import line(s) and the statements that
  * build the handle the model's sink is called on. Every table has a `NoImport`
  * entry: the same handle code with no library import in the file, which must
- * always stay silent.
+ * stay silent unless the method name belongs to that library alone.
  *
  * Lives outside `models/` because the runner treats every `.cjs` there as a
  * model.
