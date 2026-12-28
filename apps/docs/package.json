@@ -35,7 +35,7 @@
     "@interlace/benchmarks": "*",
     "@interlace/ui": "*",
     "@monaco-editor/react": "^4.7.0",
-    "@supabase/supabase-js": "^2.120.1",
+    "@supabase/supabase-js": "^2.121.0",
     "@tailwindcss/postcss": "^4.3.5",
     "@vercel/analytics": "^2.0.1",
     "clsx": "^2.1.1",
@@ -45,7 +45,7 @@
     "mermaid": "^13.0.0",
     "motion": "^15.0.2",
     "next": "^16.5.1",
-    "posthog-js": "^1.458.10",
+    "posthog-js": "^1.467.13",
     "radix-ui": "^1.8.4",
     "react": "^19.0.0",
     "react-dom": "^19.0.0",
@@ -56,12 +56,12 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@playwright/test": "^1.66.0",
-    "@posthog/nextjs-config": "^2.0.0",
+    "@posthog/nextjs-config": "^2.0.1",
     "@types/mdx": "^2.0.14",
     "@types/node": "^26.6.12",
     "ajv": "^8.20.0",
     "axe-core": "^4.14.1",
-    "shiki": "^4.6.1",
+    "shiki": "^4.8.2",
     "vitest": "^4.1.10"
   }
 }

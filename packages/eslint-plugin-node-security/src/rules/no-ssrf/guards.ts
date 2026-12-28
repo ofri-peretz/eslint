@@ -112,6 +112,39 @@ function destructuredPath(name: TSESTree.Node): string[] {
   return path;
 }
 
+/** Is this `new URL(…)` or `URL.parse(…)`, directly or through locals? */
+function isParsedUrl(
+  sourceCode: TSESLint.SourceCode,
+  node: TSESTree.Node,
+  depth = 0,
+): boolean {
+  if (depth > 8) return false;
+  const bare = unwrapTypeSyntax(node);
+  if (bare.type === AST_NODE_TYPES.Identifier) {
+    const init = bindingInit(sourceCode, bare);
+    const name = findVariable(sourceCode, bare)?.defs[0]?.name;
+    return (
+      init !== undefined &&
+      name !== undefined &&
+      destructuredPath(name).length === 0 &&
+      isParsedUrl(sourceCode, init, depth + 1)
+    );
+  }
+  if (bare.type === AST_NODE_TYPES.NewExpression) {
+    return (
+      bare.callee.type === AST_NODE_TYPES.Identifier &&
+      bare.callee.name === 'URL'
+    );
+  }
+  return (
+    bare.type === AST_NODE_TYPES.CallExpression &&
+    bare.callee.type === AST_NODE_TYPES.MemberExpression &&
+    bare.callee.object.type === AST_NODE_TYPES.Identifier &&
+    bare.callee.object.name === 'URL' &&
+    propertyName(bare.callee) === 'parse'
+  );
+}
+
 export function makeIsGuarded(
   sourceCode: TSESLint.SourceCode,
   carries: Carries,
@@ -125,7 +158,8 @@ export function makeIsGuarded(
    *
    * `anyCall` follows the arguments of every call. It is on for the URL being
    * requested and off for the value being checked, where only a URL or string
-   * conversion keeps the identity: `lookup(u)` is not `u`.
+   * conversion keeps the identity: `lookup(u)` is not `u`. The `href` of a
+   * parsed URL is the whole URL, so it keeps the identity too.
    */
   const keys = (node: TSESTree.Node, anyCall: boolean, depth = 0): string[] => {
     if (depth > 8) return [];
@@ -148,12 +182,18 @@ export function makeIsGuarded(
         const init = bindingInit(sourceCode, bare);
         if (init === undefined) return [own];
         const path = destructuredPath(variable.defs[0].name);
+        if (path.join('.') === 'href' && isParsedUrl(sourceCode, init)) {
+          return [own, ...next(init)];
+        }
         return [own, ...next(init).map((key) => [key, ...path].join('.'))];
       }
       case AST_NODE_TYPES.MemberExpression: {
         const name = propertyName(bare);
         const object = next(bare.object);
-        return name === null ? object : object.map((key) => `${key}.${name}`);
+        const whole =
+          name === null ||
+          (name === 'href' && isParsedUrl(sourceCode, bare.object));
+        return whole ? object : object.map((key) => `${key}.${name}`);
       }
       case AST_NODE_TYPES.CallExpression:
       case AST_NODE_TYPES.NewExpression: {
