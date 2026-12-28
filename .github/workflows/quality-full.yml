@@ -324,6 +324,8 @@ jobs:
           fetch-depth: 2 # HEAD^1 of a pull request's merge commit is its base
       - uses: ./.github/actions/setup
       - name: Run scripts/__tests__
+        env:
+          SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
         run: npm run --silent test:scripts
 
       # A lock nobody has broken is a lock nobody has tested.

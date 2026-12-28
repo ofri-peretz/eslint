@@ -18,6 +18,7 @@
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"        if: github.event_name != 'pull_request'\n        run: npm run --silent check:format-drift","replace":"        if: false\n        run: npm run --silent check:format-drift"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"check:lock-proofs ${{ github.event_name == 'pull_request' && '-- --since=HEAD^1' || '' }}","replace":"check:lock-proofs -- --since=HEAD^1"}
  * @provenBy {"file":"scripts/check-format-drift.ts","find":"? [] : changedSince(SINCE, ROOT)","replace":"? [] : ['gone.ts']"}
+ * @provenBy {"file":".github/workflows/quality-full.yml","find":"SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}","replace":"SCRIPT_TESTS_SINCE: HEAD^1"}
  * @provenBy {"file":"scripts/prove-locks.mts","find":"CHANGED === null ||","replace":"CHANGED !== undefined ||"}
  */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -258,6 +259,24 @@ describe('the scope', () => {
     expect(job('quality-full.yml', 'scripts-tests')).toContain(
       "        if: github.event_name != 'pull_request'\n        run: npm run --silent check:format-drift\n",
     );
+  });
+
+  it('scopes the script tests on pull requests only', () => {
+    expect(job('quality-full.yml', 'scripts-tests')).toContain(
+      "SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}\n",
+    );
+  });
+
+  it('skips a fixture test only when its script exists to be matched', () => {
+    const config = fs.readFileSync(
+      path.join(ROOT, 'scripts/__tests__/vitest.config.mts'),
+      'utf8',
+    );
+    const listed = [...config.matchAll(/^ {2}'?([\w-]+)'?: '([^']+)',$/gm)];
+    expect(listed.length).toBeGreaterThan(0);
+    for (const [, name, subject] of listed)
+      for (const file of [`scripts/__tests__/${name}.test.ts`, subject])
+        expect(fs.existsSync(path.join(ROOT, file)), file).toBe(true);
   });
 
   it('scopes the lock proofs on pull requests only', () => {
