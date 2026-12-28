@@ -5,6 +5,15 @@ All notable changes to `eslint-plugin-conventions` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 7.10.0
+
+### Minor Changes
+
+- **✨ Feature** — add `use-type-alias`, `catch-error-name`, `class-reference-in-static-methods`, `comma-spacing`, `comment-content`, `consistent-arrow-return-style`, `consistent-boolean-name`, `consistent-class-member-order`, `consistent-compound-words`
+- **✨ Feature** — add `consistent-conditional-object-spread`, `consistent-destructuring`, `consistent-export-decorator-position`, `consistent-function-style`, `consistent-template-literal-escape`, `consistent-tuple-labels`, `default-export-style`, `dom-node-dataset`, `empty-brace-spaces`, `escape-case`
+- **✨ Feature** — add `explicit-length-check`, `explicit-timer-delay`, `iteration-fallback-style`, `name-replacements`, `no-array-reduce`, `no-asterisk-prefix-in-documentation-comments`, `no-await-expression-member`, `no-for-each`
+- **✨ Feature** — add `no-keyword-prefix`, `no-manually-wrapped-comments`, `no-null`, `no-static-only-class`, `no-this-assignment`, `no-typeof-undefined`, `no-unreadable-array-destructuring`, `no-unreadable-for-of-expression`
+
 ## 7.9.0
 
 ### Minor Changes
