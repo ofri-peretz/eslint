@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-mcp-sdk-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.4.3
+
+### Patch Changes
+
+- **🐛 Fix** — do not run out of memory next to a large bundle. The rules read the server files beside the one they lint, and parsing a 17 MB bundle took over 1 GB. Files over 1 MB beside a linted file are no longer read, so a handler registered only in such a file is not found.
+
 ## 2.4.2
 
 ### Patch Changes

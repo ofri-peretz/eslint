@@ -1,9 +1,174 @@
 {
-  "releaseCount": 1920,
+  "releaseCount": 1932,
   "packageCount": 68,
-  "entryCount": 3898,
+  "entryCount": 3913,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-mcp-sdk-security",
+      "short": "oxlint-plugin-mcp-sdk-security",
+      "version": "2.4.3",
+      "date": "2026-12-27T15:30:35Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.4.3`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-mcp-sdk-security",
+      "short": "eslint-plugin-mcp-sdk-security",
+      "version": "2.4.3",
+      "date": "2026-12-27T15:27:40Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "do not run out of memory next to a large bundle. The rules read the server files beside the one they lint, and parsing a 17 MB bundle took over 1 GB. Files over 1 MB beside a linted file are no longer read, so a handler registered only in such a file is not found.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-lambda-security",
+      "short": "oxlint-plugin-lambda-security",
+      "version": "3.1.0",
+      "date": "2026-12-27T11:43:55Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-lambda-security@3.1.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-lambda-security",
+      "short": "eslint-plugin-lambda-security",
+      "version": "3.1.0",
+      "date": "2026-12-27T11:41:31Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add CDK checks: `require-encrypted-storage`, `no-public-api-gateway-method` and `no-public-database-instance`. `no-overly-permissive-iam-policy` now also reads CDK `PolicyStatement`s, including privilege escalation and public principals.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "Add CDK checks: `require-secure-s3-bucket`, `require-encrypted-messaging` and `no-open-admin-port`. `require-encrypted-storage` now covers RDS and SageMaker.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.9.0",
+      "date": "2026-12-27T05:21:15Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.9.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.9.0",
+      "date": "2026-12-27T05:19:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "add `use-type-alias`, `catch-error-name`, `class-reference-in-static-methods`, `comma-spacing`, `comment-content`, `consistent-arrow-return-style`, `consistent-boolean-name`, `consistent-class-member-order`, `consistent-compound-words`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.8.0",
+      "date": "2026-12-26T22:47:38Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "twenty maintainability rules close gaps against eslint-plugin-unicorn: `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.8.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.8.0",
+      "date": "2026-12-26T22:46:12Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "twenty maintainability rules close gaps against eslint-plugin-unicorn: `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.16.0",
+      "date": "2026-12-26T16:30:32Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "six rules matching eslint-plugin-sonarjs (`no-float-equality`, `no-redundant-truthiness-check`, `no-hardcoded-ip-address`, `no-node-modules-path-import`, `no-stateful-global-regex`, and `no-redundant-type-alias`, which is not in the recommended preset).",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.16.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.16.0",
+      "date": "2026-12-26T16:26:05Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "six rules matching eslint-plugin-sonarjs (`no-float-equality`, `no-redundant-truthiness-check`, `no-hardcoded-ip-address`, `no-node-modules-path-import`, `no-stateful-global-regex`, and `no-redundant-type-alias`, which is not in the recommended preset).",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
@@ -38277,6 +38442,21 @@
     {
       "package": "eslint-plugin-modernization",
       "short": "eslint-plugin-modernization",
+      "version": "4.4.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add 10 rules from the quality gap: `prefer-array-flat`, `prefer-array-flat-map`, `prefer-array-from-async`, `prefer-array-from-map`, `prefer-array-from-range`, `prefer-array-index-of`, `prefer-array-iterable-methods`, `prefer-array-last-methods`, `prefer-array-slice`, `prefer-array-some`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-modernization",
+      "short": "eslint-plugin-modernization",
       "version": "4.3.1",
       "date": null,
       "isApp": false,
@@ -38615,6 +38795,21 @@
         {
           "kind": "deps",
           "title": "updated workspace dependencies: `eslint-plugin-import-next@4.1.2`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-modernization",
+      "short": "oxlint-plugin-modernization",
+      "version": "4.4.0",
+      "date": null,
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-modernization@4.4.0`",
           "pr": null
         }
       ]

@@ -37,7 +37,7 @@
       "rules": 16,
       "description": "ESLint MCP security rules for the Model Context Protocol SDK — follows tool arguments into shells, file paths, URLs, SQL and eval; catches credential leaks, untrusted text in model-facing descriptions and prompts, unhardened HTTP transports, shared stateless servers, predictable session ids, untrusted stdio commands and schema/handler drift",
       "category": "security",
-      "version": "2.4.2",
+      "version": "2.4.3",
       "published": true
     },
     {
@@ -170,7 +170,7 @@
     },
     {
       "name": "eslint-plugin-lambda-security",
-      "rules": 14,
+      "rules": 20,
       "description": "ESLint Lambda security rules for AWS Lambda — detects overly permissive IAM policies and CORS, unvalidated event bodies, secrets in env vars, and leaked error details",
       "category": "framework",
       "version": "3.1.0",
@@ -202,7 +202,7 @@
     },
     {
       "name": "eslint-plugin-conventions",
-      "rules": 54,
+      "rules": 63,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
       "version": "7.9.0",
@@ -210,7 +210,7 @@
     },
     {
       "name": "eslint-plugin-maintainability",
-      "rules": 42,
+      "rules": 62,
       "description": "ESLint maintainability rules — limits cognitive complexity, nesting depth, parameter counts, duplicate functions, and unhandled or silent errors",
       "category": "quality",
       "version": "4.8.0",
@@ -218,7 +218,7 @@
     },
     {
       "name": "eslint-plugin-modernization",
-      "rules": 23,
+      "rules": 33,
       "description": "ESLint modernization rules for JavaScript — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)",
       "category": "quality",
       "version": "4.4.0",
@@ -265,7 +265,7 @@
       "published": true
     }
   ],
-  "totalRules": 726,
+  "totalRules": 771,
   "totalPlugins": 32,
   "allPluginsCount": 33,
   "generatedAt": "2026-12-27"

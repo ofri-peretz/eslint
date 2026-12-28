@@ -21,23 +21,24 @@
       "skipped": {}
     },
     "unicorn/catch-error-name": {
-      "ours": "",
+      "ours": "conventions/catch-error-name",
       "total": 84,
-      "passed": 0,
+      "passed": 84,
       "skipped": {
         "competitor options": 38
       }
     },
     "unicorn/class-reference-in-static-methods": {
-      "ours": "",
-      "total": 83,
-      "passed": 0,
+      "ours": "conventions/class-reference-in-static-methods",
+      "total": 81,
+      "passed": 59,
       "skipped": {
-        "competitor options": 52
+        "competitor options": 52,
+        "parse error": 2
       }
     },
     "unicorn/comma-spacing": {
-      "ours": "",
+      "ours": "conventions/comma-spacing",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -45,7 +46,7 @@
       }
     },
     "unicorn/comment-content": {
-      "ours": "",
+      "ours": "conventions/comment-content",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -53,10 +54,12 @@
       }
     },
     "unicorn/consistent-arrow-return-style": {
-      "ours": "",
-      "total": 80,
-      "passed": 0,
-      "skipped": {}
+      "ours": "conventions/consistent-arrow-return-style",
+      "total": 78,
+      "passed": 68,
+      "skipped": {
+        "parse error": 2
+      }
     },
     "unicorn/consistent-assert": {
       "ours": "",
@@ -65,26 +68,27 @@
       "skipped": {}
     },
     "unicorn/consistent-boolean-name": {
-      "ours": "",
-      "total": 1280,
-      "passed": 0,
+      "ours": "conventions/consistent-boolean-name",
+      "total": 1277,
+      "passed": 725,
       "skipped": {
         "competitor options": 780,
+        "parse error": 3,
         "svelte parser": 3
       }
     },
     "unicorn/consistent-class-member-order": {
-      "ours": "",
+      "ours": "conventions/consistent-class-member-order",
       "total": 36,
-      "passed": 0,
+      "passed": 36,
       "skipped": {
         "competitor options": 3
       }
     },
     "unicorn/consistent-compound-words": {
-      "ours": "",
+      "ours": "conventions/consistent-compound-words",
       "total": 108,
-      "passed": 0,
+      "passed": 70,
       "skipped": {
         "competitor options": 46,
         "non-JS language": 66
@@ -752,10 +756,10 @@
     },
     "unicorn/no-invalid-boolean-attribute-value": {
       "ours": "reliability/no-invalid-boolean-attribute-value",
-      "total": 348,
-      "passed": 346,
+      "total": 349,
+      "passed": 347,
       "skipped": {
-        "parse error": 2
+        "parse error": 1
       }
     },
     "unicorn/no-invalid-character-comparison": {
@@ -1038,12 +1042,12 @@
     },
     "unicorn/no-non-function-verb-prefix": {
       "ours": "conventions/no-non-function-verb-prefix",
-      "total": 102,
-      "passed": 59,
+      "total": 116,
+      "passed": 66,
       "skipped": {
         "competitor options": 6,
-        "parse error": 17,
-        "vue parser": 4
+        "vue parser": 4,
+        "parse error": 3
       }
     },
     "unicorn/no-nonstandard-builtin-properties": {
@@ -1283,44 +1287,49 @@
       }
     },
     "unicorn/no-unnecessary-nested-ternary": {
-      "ours": "",
+      "ours": "maintainability/no-unnecessary-nested-ternary",
       "total": 163,
-      "passed": 0,
+      "passed": 112,
       "skipped": {}
     },
     "unicorn/no-unnecessary-parameters": {
-      "ours": "",
-      "total": 210,
-      "passed": 0,
+      "ours": "maintainability/no-unnecessary-parameters",
+      "total": 195,
+      "passed": 117,
       "skipped": {
-        "competitor options": 3
+        "competitor options": 3,
+        "parse error": 15
       }
     },
     "unicorn/no-unnecessary-polyfills": {
-      "ours": "",
+      "ours": "maintainability/no-unnecessary-polyfills",
       "total": 7,
-      "passed": 0,
+      "passed": 3,
       "skipped": {
         "competitor options": 94
       }
     },
     "unicorn/no-unnecessary-slice-end": {
-      "ours": "",
+      "ours": "maintainability/no-unnecessary-slice-end",
       "total": 53,
-      "passed": 0,
+      "passed": 23,
       "skipped": {}
     },
     "unicorn/no-unnecessary-splice": {
-      "ours": "",
-      "total": 110,
-      "passed": 0,
-      "skipped": {}
+      "ours": "maintainability/no-unnecessary-splice",
+      "total": 109,
+      "passed": 42,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/no-unnecessary-string-trim": {
-      "ours": "",
-      "total": 96,
-      "passed": 0,
-      "skipped": {}
+      "ours": "maintainability/no-unnecessary-string-trim",
+      "total": 95,
+      "passed": 58,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/no-unreadable-array-destructuring": {
       "ours": "",
@@ -1399,21 +1408,25 @@
       "skipped": {}
     },
     "unicorn/no-unused-builtin-method-return": {
-      "ours": "",
-      "total": 366,
-      "passed": 0,
-      "skipped": {}
+      "ours": "maintainability/no-unused-builtin-method-return",
+      "total": 365,
+      "passed": 169,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/no-unused-iterator-helper": {
-      "ours": "",
-      "total": 117,
-      "passed": 0,
-      "skipped": {}
+      "ours": "maintainability/no-unused-iterator-helper",
+      "total": 115,
+      "passed": 58,
+      "skipped": {
+        "parse error": 2
+      }
     },
     "unicorn/no-unused-properties": {
-      "ours": "",
+      "ours": "maintainability/no-unused-properties",
       "total": 106,
-      "passed": 0,
+      "passed": 90,
       "skipped": {}
     },
     "unicorn/no-url-in-search-params": {
@@ -1423,29 +1436,30 @@
       "skipped": {}
     },
     "unicorn/no-useless-boolean-cast": {
-      "ours": "",
+      "ours": "maintainability/no-useless-boolean-cast",
       "total": 145,
-      "passed": 0,
+      "passed": 72,
       "skipped": {}
     },
     "unicorn/no-useless-coercion": {
-      "ours": "",
-      "total": 807,
-      "passed": 0,
+      "ours": "maintainability/no-useless-coercion",
+      "total": 696,
+      "passed": 356,
       "skipped": {
-        "svelte parser": 1
+        "svelte parser": 1,
+        "parse error": 111
       }
     },
     "unicorn/no-useless-collection-argument": {
-      "ours": "",
+      "ours": "maintainability/no-useless-collection-argument",
       "total": 73,
-      "passed": 0,
+      "passed": 71,
       "skipped": {}
     },
     "unicorn/no-useless-compound-assignment": {
-      "ours": "",
+      "ours": "maintainability/no-useless-compound-assignment",
       "total": 79,
-      "passed": 0,
+      "passed": 35,
       "skipped": {}
     },
     "unicorn/no-useless-concat": {
@@ -1461,10 +1475,12 @@
       "skipped": {}
     },
     "unicorn/no-useless-delete-check": {
-      "ours": "",
-      "total": 148,
-      "passed": 0,
-      "skipped": {}
+      "ours": "maintainability/no-useless-delete-check",
+      "total": 143,
+      "passed": 110,
+      "skipped": {
+        "parse error": 5
+      }
     },
     "unicorn/no-useless-else": {
       "ours": "",
@@ -1473,7 +1489,7 @@
       "skipped": {}
     },
     "unicorn/no-useless-error-capture-stack-trace": {
-      "ours": "",
+      "ours": "maintainability/no-useless-error-capture-stack-trace",
       "total": 0,
       "passed": 0,
       "skipped": {
@@ -1481,28 +1497,31 @@
       }
     },
     "unicorn/no-useless-fallback-in-spread": {
-      "ours": "",
+      "ours": "maintainability/no-useless-fallback-in-spread",
       "total": 61,
-      "passed": 0,
+      "passed": 61,
       "skipped": {}
     },
     "unicorn/no-useless-iterator-to-array": {
-      "ours": "",
+      "ours": "maintainability/no-useless-iterator-to-array",
       "total": 135,
-      "passed": 0,
+      "passed": 72,
       "skipped": {}
     },
     "unicorn/no-useless-length-check": {
-      "ours": "",
-      "total": 167,
-      "passed": 0,
-      "skipped": {}
+      "ours": "maintainability/no-useless-length-check",
+      "total": 165,
+      "passed": 83,
+      "skipped": {
+        "parse error": 2
+      }
     },
     "unicorn/no-useless-logical-operand": {
-      "ours": "",
-      "total": 214,
-      "passed": 0,
+      "ours": "maintainability/no-useless-logical-operand",
+      "total": 209,
+      "passed": 151,
       "skipped": {
+        "parse error": 5,
         "svelte parser": 6
       }
     },
@@ -1527,9 +1546,9 @@
       "skipped": {}
     },
     "unicorn/no-useless-recursion": {
-      "ours": "",
+      "ours": "maintainability/no-useless-recursion",
       "total": 29,
-      "passed": 0,
+      "passed": 29,
       "skipped": {}
     },
     "unicorn/no-useless-set-construction": {
@@ -1657,67 +1676,76 @@
       }
     },
     "unicorn/prefer-array-flat": {
-      "ours": "",
+      "ours": "modernization/prefer-array-flat",
       "total": 298,
-      "passed": 0,
+      "passed": 220,
       "skipped": {
         "competitor options": 36
       }
     },
     "unicorn/prefer-array-flat-map": {
-      "ours": "",
-      "total": 116,
-      "passed": 0,
-      "skipped": {}
+      "ours": "modernization/prefer-array-flat-map",
+      "total": 114,
+      "passed": 97,
+      "skipped": {
+        "parse error": 2
+      }
     },
     "unicorn/prefer-array-from-async": {
-      "ours": "",
+      "ours": "modernization/prefer-array-from-async",
       "total": 140,
-      "passed": 0,
+      "passed": 86,
       "skipped": {}
     },
     "unicorn/prefer-array-from-map": {
-      "ours": "",
+      "ours": "modernization/prefer-array-from-map",
       "total": 109,
-      "passed": 0,
+      "passed": 63,
       "skipped": {}
     },
     "unicorn/prefer-array-from-range": {
-      "ours": "",
-      "total": 99,
-      "passed": 0,
-      "skipped": {}
+      "ours": "modernization/prefer-array-from-range",
+      "total": 98,
+      "passed": 61,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/prefer-array-index-of": {
-      "ours": "",
-      "total": 162,
-      "passed": 0,
+      "ours": "modernization/prefer-array-index-of",
+      "total": 158,
+      "passed": 144,
       "skipped": {
-        "vue parser": 2
+        "vue parser": 2,
+        "parse error": 4
       }
     },
     "unicorn/prefer-array-iterable-methods": {
-      "ours": "",
-      "total": 114,
-      "passed": 0,
-      "skipped": {}
+      "ours": "modernization/prefer-array-iterable-methods",
+      "total": 113,
+      "passed": 75,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/prefer-array-last-methods": {
-      "ours": "",
+      "ours": "modernization/prefer-array-last-methods",
       "total": 48,
-      "passed": 0,
+      "passed": 30,
       "skipped": {}
     },
     "unicorn/prefer-array-slice": {
-      "ours": "",
-      "total": 62,
-      "passed": 0,
-      "skipped": {}
+      "ours": "modernization/prefer-array-slice",
+      "total": 61,
+      "passed": 45,
+      "skipped": {
+        "parse error": 1
+      }
     },
     "unicorn/prefer-array-some": {
-      "ours": "",
+      "ours": "modernization/prefer-array-some",
       "total": 380,
-      "passed": 0,
+      "passed": 243,
       "skipped": {
         "svelte parser": 17,
         "vue parser": 38
@@ -3746,9 +3774,9 @@
       "skipped": {}
     },
     "sonarjs/use-type-alias": {
-      "ours": "",
+      "ours": "conventions/use-type-alias",
       "total": 12,
-      "passed": 0,
+      "passed": 12,
       "skipped": {}
     },
     "sonarjs/no-return-type-any": {
@@ -3993,7 +4021,7 @@
       }
     },
     "sonarjs/disabled-resource-integrity": {
-      "ours": "",
+      "ours": "browser-security/require-subresource-integrity",
       "total": 1,
       "passed": 0,
       "skipped": {
@@ -4200,9 +4228,9 @@
       }
     },
     "sonarjs/no-angular-bypass-sanitization": {
-      "ours": "",
+      "ours": "browser-security/no-angular-bypass-sanitization",
       "total": 8,
-      "passed": 0,
+      "passed": 1,
       "skipped": {}
     },
     "sonarjs/aws-iam-public-access": {

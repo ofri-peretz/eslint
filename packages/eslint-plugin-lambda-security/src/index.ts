@@ -55,8 +55,17 @@ import { noUserControlledRequests } from './rules/no-user-controlled-requests';
 // SAS-9: Functions Misconfiguration
 import { noExposedErrorDetails } from './rules/no-exposed-error-details';
 import { noExposedDebugEndpoints } from './rules/no-exposed-debug-endpoints';
+import { requireEncryptedStorage } from './rules/require-encrypted-storage';
+import { noPublicApiGatewayMethod } from './rules/no-public-api-gateway-method';
+import { noPublicDatabaseInstance } from './rules/no-public-database-instance';
+import { requireSecureS3Bucket } from './rules/require-secure-s3-bucket';
+import { requireEncryptedMessaging } from './rules/require-encrypted-messaging';
+import { noOpenAdminPort } from './rules/no-open-admin-port';
 
-export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[]>> = {
+export const rules: Record<
+  string,
+  TSESLint.RuleModule<string, readonly unknown[]>
+> = {
   // Original rules
   'no-hardcoded-credentials-sdk': noHardcodedCredentialsSdk,
   'no-permissive-cors-response': noPermissiveCorsResponse,
@@ -84,6 +93,12 @@ export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[
   // SAS-9: Functions Misconfiguration
   'no-exposed-error-details': noExposedErrorDetails,
   'no-exposed-debug-endpoints': noExposedDebugEndpoints,
+  'require-encrypted-storage': requireEncryptedStorage,
+  'no-public-api-gateway-method': noPublicApiGatewayMethod,
+  'no-public-database-instance': noPublicDatabaseInstance,
+  'require-secure-s3-bucket': requireSecureS3Bucket,
+  'require-encrypted-messaging': requireEncryptedMessaging,
+  'no-open-admin-port': noOpenAdminPort,
 };
 
 /**
@@ -96,11 +111,10 @@ export const rules: Record<string, TSESLint.RuleModule<string, readonly unknown[
  */
 withCanonicalDocsUrls('plugin-lambda-security', rules);
 
-
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-lambda-security',
-    version: '3.0.10',
+    version: '3.1.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -130,6 +144,12 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'lambda-security/no-error-swallowing': 'warn',
       'lambda-security/require-timeout-handling': 'warn',
       'lambda-security/no-unbounded-batch-processing': 'warn',
+      'lambda-security/require-encrypted-storage': 'warn',
+      'lambda-security/no-public-api-gateway-method': 'error',
+      'lambda-security/no-public-database-instance': 'error',
+      'lambda-security/require-secure-s3-bucket': 'error',
+      'lambda-security/require-encrypted-messaging': 'warn',
+      'lambda-security/no-open-admin-port': 'error',
     },
   },
   strict: {
@@ -152,9 +172,14 @@ export const configs: Record<string, TSESLint.FlatConfig.Config> = {
       'lambda-security/no-user-controlled-requests': 'error',
       'lambda-security/no-exposed-error-details': 'error',
       'lambda-security/no-exposed-debug-endpoints': 'error',
+      'lambda-security/require-encrypted-storage': 'error',
+      'lambda-security/no-public-api-gateway-method': 'error',
+      'lambda-security/no-public-database-instance': 'error',
+      'lambda-security/require-secure-s3-bucket': 'error',
+      'lambda-security/require-encrypted-messaging': 'error',
+      'lambda-security/no-open-admin-port': 'error',
     },
   },
 };
 
 export default plugin;
-

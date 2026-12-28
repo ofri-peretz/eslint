@@ -23,9 +23,9 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     permissions:
-      contents: write        # commit the snapshot
-      pull-requests: write   # open/update the snapshot PR
-      issues: write          # open/comment the failure issue
+      contents: write # commit the snapshot
+      pull-requests: write # open/update the snapshot PR
+      issues: write # open/comment the failure issue
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -66,8 +66,8 @@ jobs:
         with:
           branch: automated/peer-health-snapshot
           paths: benchmark-results/peer-health.json benchmark-results/peer-health.md
-          commit-message: "chore(benchmarks): refresh peer-health snapshot"
-          pr-title: "chore(benchmarks): refresh peer-health snapshot"
+          commit-message: 'chore(benchmarks): refresh peer-health snapshot'
+          pr-title: 'chore(benchmarks): refresh peer-health snapshot'
           pr-body: |
             Automated weekly refresh of the peer-plugin health metrics named in
             `distribution/ECOSYSTEM_LANDSCAPE.md`. Source data from the npm
@@ -82,18 +82,10 @@ jobs:
       # and commented rather than a new one per run, same shape as integration-health.
       - name: 🚨 Open an issue on failure
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          TITLE="peer-health snapshot refresh is failing"
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" \
-            --json number --jq '.[0].number // empty')
-          BODY=$(printf '%s\n\n[Run](%s)\n' \
-            'The weekly peer-health refresher failed, so `benchmark-results/peer-health.{json,md}` is now stale. Those numbers back `distribution/ECOSYSTEM_LANDSCAPE.md`.' "$RUN_URL")
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --body "$BODY"
-          fi
+        uses: ./.github/actions/report-failure
+        with:
+          title: peer-health snapshot refresh is failing
+          body: >-
+            The weekly peer-health refresher failed, so `benchmark-results/peer-health.{json,md}`
+            is now stale. Those numbers back `distribution/ECOSYSTEM_LANDSCAPE.md`.
+          token: ${{ github.token }}

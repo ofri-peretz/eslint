@@ -84,18 +84,13 @@ jobs:
       - name: 📈 Record observations and evaluate bands
         id: bands
         continue-on-error: true
-        run: npx tsx scripts/control-bands.ts --backfill-git --write-intent --check | tee bands.log
-
-      - name: 📋 Summary
-        if: always()
-        run: |
-          {
-            echo '## 🎛️ Control bands'
-            echo
-            echo '```'
-            cat bands.log || echo '(no output)'
-            echo '```'
-          } >> "$GITHUB_STEP_SUMMARY"
+        # The shared action keeps the exit code. A bare `| tee` reports tee's own, so a breach
+        # read as success (run 50805062697).
+        uses: ofri-peretz/ts-monorepo-ci/run-with-summary@38e6aed8d796771339bf7d034a3978b89695b074 # main, 2026-12-26
+        with:
+          title: 🎛️ Control bands
+          run: npx tsx scripts/control-bands.ts --backfill-git --write-intent --check
+          log: bands.log
 
       # The write-back. `--write-intent` only creates a file when a band is breached,
       # and only one per band, so an unchanged tree here means everything is inside
@@ -163,7 +158,11 @@ jobs:
       - name: 🕰️ Check snapshot freshness
         id: freshness
         continue-on-error: true
-        run: npm run --silent check:audit-freshness | tee freshness.log
+        uses: ofri-peretz/ts-monorepo-ci/run-with-summary@38e6aed8d796771339bf7d034a3978b89695b074 # main, 2026-12-26
+        with:
+          title: 🕰️ Snapshot freshness
+          run: npm run --silent check:audit-freshness
+          log: freshness.log
 
       - name: 🚨 Report a stale snapshot
         if: steps.freshness.outcome == 'failure' && github.event_name == 'schedule'
@@ -177,18 +176,10 @@ jobs:
         # Distinct from a breach. A breach is a finding and becomes an intent; the
         # watcher failing to RUN is an outage of the loop and has nowhere else to go.
         if: failure()
-        env:
-          GH_TOKEN: ${{ github.token }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -euo pipefail
-          TITLE="Control-band watcher is failing"
-          EXISTING=$(gh issue list --state open --search "$TITLE in:title" \
-            --json number --jq '.[0].number // empty')
-          BODY=$(printf '%s\n\n[Run](%s)\n' \
-            'The Stage 6 watcher did not complete, so no band was evaluated and no drift would be seen.' "$RUN_URL")
-          if [ -n "$EXISTING" ]; then
-            gh issue comment "$EXISTING" --body "$BODY"
-          else
-            gh issue create --title "$TITLE" --body "$BODY"
-          fi
+        uses: ./.github/actions/report-failure
+        with:
+          title: Control-band watcher is failing
+          body: >-
+            The Stage 6 watcher did not complete, so no band was evaluated and no drift would be
+            seen.
+          token: ${{ github.token }}

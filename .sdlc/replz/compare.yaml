@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 75bb708200aa
-    head: 769b111fc337
+    base: 15f6387e44cf
+    head: bd051027cf8c
     reason: >-
-      modernization/prefer-add-event-listener is new and reports the `ws.onmessage = ...`
-      assignment at browser-security/no-eval/safe/case-01.js:9, which is the pattern it exists
-      for. That fixture is safe for no-eval only.
+      The CDK safe fixtures are new. import-next/no-namespace reports
+      `import * as ec2 from 'aws-cdk-lib/aws-ec2'` at
+      CWE-284/safe/cdk-office-ssh.ts:1, which is the import shape it exists to report.

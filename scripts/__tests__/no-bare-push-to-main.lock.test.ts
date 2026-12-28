@@ -77,11 +77,10 @@ describe('no bare push to a protected branch', () => {
   it('the commit-via-pr action every workflow is pointed at exists', () => {
     const action = join(REPO_ROOT, '.github/actions/commit-via-pr/action.yml');
     const src = readFileSync(action, 'utf-8');
-    // The lease read is the part that is easy to lose in a refactor and whose
-    // absence only shows up on the SECOND run, once the branch already exists.
-    expect(src).toContain('git ls-remote origin "refs/heads/$BRANCH"');
-    expect(src).toContain('--force-with-lease="$BRANCH:$LEASE"');
-    // Bot commits were running the developer hook chain inside CI.
-    expect(src).toContain("LEFTHOOK: '0'");
+    // The lease read, the skipped developer hooks and the commit receipt live in the shared
+    // action, whose own tests run them against a real repository. Here: it is that action, pinned.
+    expect(src).toMatch(
+      /uses: ofri-peretz\/ts-monorepo-ci\/commit-via-pr@[0-9a-f]{40}\b/u,
+    );
   });
 });

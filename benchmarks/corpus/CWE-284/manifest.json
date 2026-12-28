@@ -1,0 +1,37 @@
+{
+  "cwe": "CWE-284",
+  "name": "Improper Access Control",
+  "owasp": "A01:2021",
+  "severity": "HIGH",
+  "expectedPlugins": ["eslint-plugin-lambda-security"],
+  "fixtures": {
+    "vulnerable": [
+      {
+        "file": "cdk-public-database.ts",
+        "description": "CDK RDS instance with publiclyAccessible: true"
+      },
+      {
+        "file": "cdk-public-bucket.ts",
+        "description": "CDK S3 bucket with public read access"
+      },
+      {
+        "file": "cdk-open-ssh.ts",
+        "description": "Security group opening SSH to every address"
+      }
+    ],
+    "safe": [
+      {
+        "file": "cdk-private-database.ts",
+        "description": "CDK RDS instance that is not publicly accessible"
+      },
+      {
+        "file": "cdk-private-bucket.ts",
+        "description": "CDK S3 bucket that blocks public access, enforces TLS and versions"
+      },
+      {
+        "file": "cdk-office-ssh.ts",
+        "description": "Security group opening SSH to one private range"
+      }
+    ]
+  }
+}

@@ -8,10 +8,10 @@
     "react": 2
   },
   "rules": {
-    "total": 726,
-    "security": 322,
-    "quality": 296,
+    "total": 771,
+    "security": 328,
+    "quality": 335,
     "react": 108
   },
-  "generatedAt": "2026-12-26"
+  "generatedAt": "2026-12-27"
 }

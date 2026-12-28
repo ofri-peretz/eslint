@@ -98,7 +98,7 @@ jobs:
       heavy: ${{ steps.matrix.outputs.heavy }}
       build_shards: ${{ steps.build_matrix.outputs.build_shards }}
       build_any: ${{ steps.build_matrix.outputs.build_any }}
-      bench_configs: ${{ steps.bench_configs.outputs.run }}
+      bench_configs: ${{ steps.bench_configs.outputs.hit }}
     steps:
       - id: decide
         env:
@@ -231,36 +231,22 @@ jobs:
       # zero for two days).
       - id: bench_configs
         if: steps.decide.outputs.run == 'true'
-        env:
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
-        run: |
-          set -euo pipefail
-          if [ -z "${BASE_SHA:-}" ]; then
-            # Not a PR (main / cron / dispatch): always run, same backstop
-            # posture as the test shards.
-            echo "run=true" >> "$GITHUB_OUTPUT"
-            exit 0
-          fi
-          CHANGED=$(git diff --name-only "$BASE_SHA"...HEAD)
-          # `packages/[^/]+/src/` is in this list because the job no longer only
-          # loads benchmark configs — it also carries the artifact-size and
-          # devkit-infra metrics, and those measure SHIPPED BYTES. Gating them on
-          # manifest changes alone meant a PR that adds a rule (the most common
-          # change in this repo) skipped measurement entirely while the workflow
-          # comment claimed feedback was merely "slightly delayed". Source is
-          # exactly what moves the number, so source has to open the gate.
-          #
-          # `benchmarks/suites/**` and `benchmarks/__tests__/**` are whole
-          # directories rather than the two filenames that used to be listed.
-          # ILB-Arena's runner and its peer-support module sit beside the
-          # configs and are what the configs are loaded to exercise; a PR
-          # rewriting run.js matched nothing here and this job did not run.
-          if echo "$CHANGED" | grep -qE '^(benchmarks/suites/.*|benchmarks/package\.json|benchmarks/__tests__/.*|benchmarks/vitest\.configs-load\.mts|packages/[^/]+/package\.json|packages/[^/]+/src/.*|scripts/(check-artifact-size|devkit-infra-metrics)\.ts|\.agent/(artifact-size-baseline|devkit-infra-baseline)\.json|\.github/workflows/quality-full\.yml)$'; then
-            echo "run=true" >> "$GITHUB_OUTPUT"
-          else
-            echo "run=false" >> "$GITHUB_OUTPUT"
-            echo "::notice::No benchmark config, package source/manifest or size-metric input touched — skipping the config-load + size-metrics job."
-          fi
+        # On main, cron and dispatch the answer is always yes.
+        uses: ofri-peretz/ts-monorepo-ci/affected@5c696a471e8fbffca7329fd38676f24fa0efc6d4
+        with:
+          paths: |
+            benchmarks/suites/**
+            benchmarks/package.json
+            benchmarks/__tests__/**
+            benchmarks/vitest.configs-load.mts
+            packages/*/package.json
+            # The job also measures shipped bytes, and source is what moves them.
+            packages/*/src/**
+            scripts/check-artifact-size.ts
+            scripts/devkit-infra-metrics.ts
+            .agent/artifact-size-baseline.json
+            .agent/devkit-infra-baseline.json
+            .github/workflows/quality-full.yml
 
   # A skipped job leaves NO row in the PR's checks list. That makes an
   # affected-filtered matrix that legitimately selected nothing look identical
@@ -651,8 +637,9 @@ jobs:
 
   typecheck:
     name: Typecheck (whole-graph tsgo)
-    needs: gate
-    if: needs.gate.outputs.run == 'true' && needs.gate.outputs.heavy == 'true'
+    # No `needs: gate`: it starts with the push. It also runs where the gate would
+    # have skipped it as not heavy; with the cache below that costs about 30s.
+    if: github.event.pull_request.draft != true || contains(github.event.pull_request.labels.*.name, 'run-full-ci')
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
@@ -667,12 +654,34 @@ jobs:
         with:
           turbo-cache: 'false'
           turbo-remote-cache: 'true'
+      # The last main commit's build info AND the declarations it describes, so
+      # tsgo checks only the projects a pull request changes (ADR 0003: both or
+      # neither). Main never restores: every push there checks from nothing, so a
+      # stale declaration that hid an error on a pull request turns main red.
+      - name: Restore main's typecheck outputs (pull requests)
+        if: github.event_name == 'pull_request'
+        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            packages/*/.tsbuildinfo
+            packages/*/dist/src
+          key: tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
+          restore-keys: |
+            tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-
       - name: Typecheck (whole-graph tsgo / TS7 native)
         # One `tsgo --build tsconfig.solution.json` over the full plugin graph
         # (+ @interlace/ui). A single whole-graph build is what makes TS7 faster
         # here; per-package tsgo pays Go startup 21× and loses to TS6.
         # typescript-eslint stays on typescript@6.0.3. See TS7_MIGRATION_PLAN.md.
         run: npm run typecheck
+      - name: Save typecheck outputs for pull requests (main)
+        if: github.ref == 'refs/heads/main'
+        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        with:
+          path: |
+            packages/*/.tsbuildinfo
+            packages/*/dist/src
+          key: tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
 
   portability:
     name: Portability Audit

@@ -125,10 +125,11 @@ describe('lefthook: no two turbo processes share one cache', () => {
 
   // Commits stay fast because the branch's suites run once, at push. Drop them from the push and
   // nothing local runs them; add them back to the commit and every commit waits for all of them.
+  // From the branch point: `[origin/main]` also tests whatever main changed since the branch began.
   it('tests the affected packages at push, not again on every commit', () => {
     expect(turboInvocations(hooks['pre-commit'] ?? [])).toEqual([]);
     expect(hooks['pre-push']!.join('\n')).toMatch(
-      /--filter=\.\.\.\[origin\/main\][^\n]*turbo run test \$FILTER/,
+      /BASE=\$\(git merge-base origin\/main HEAD [^\n]*--filter=\.\.\.\[\$BASE\][^\n]*turbo run test \$FILTER/,
     );
   });
 
