@@ -91,6 +91,7 @@ describe('no-ssrf', () => {
         },
         // axios.post
         {
+          name: 'axios.post with a target identifier is reported when names alone decide',
           code: 'import axios from "axios";\naxios.post(targetUrl, data);',
           options: NAME_ONLY,
           errors: [{ messageId: 'ssrfVulnerability' }],
@@ -345,15 +346,9 @@ describe('validation guards in front of a request-sourced URL', () => {
   ruleTester.run('guards', noSsrf, {
     valid: [
       {
-        name: 'a URL parsed with new URL in the first statement of the handler is validated',
-        code: `app.get('/preview', (req, res) => {
-                 const parsed = new URL(req.query.url);
-                 return fetch(parsed);
-               });`,
-      },
-      {
         name: 'a guard at module scope is scanned like one in a function body',
         code: `const parsed = new URL(req.query.url);
+               if (!ALLOWED_HOSTS.has(parsed.hostname)) throw new Error('x');
                await fetch(parsed);`,
       },
       {
@@ -403,25 +398,29 @@ describe('validation guards in front of a request-sourced URL', () => {
       },
       {
         name: 'a hostname === literal guards the request',
-        code: `function forward(req, parsed) {
+        code: `function forward(req) {
+                 const parsed = new URL(req.query.url);
                  if (parsed.hostname === 'api.partner.example') return fetch(req.query.url);
                }`,
       },
       {
         name: 'a host == literal guards the request',
-        code: `function forward(req, parsed) {
+        code: `function forward(req) {
+                 const parsed = new URL(req.query.url);
                  if (parsed.host == 'api.partner.example') return fetch(req.query.url);
                }`,
       },
       {
         name: 'a literal === hostname guards the request',
-        code: `function forward(req, parsed) {
+        code: `function forward(req) {
+                 const parsed = new URL(req.query.url);
                  if ('api.partner.example' === parsed.hostname) return fetch(req.query.url);
                }`,
       },
       {
         name: 'a literal === host guards the request',
-        code: `function forward(req, parsed) {
+        code: `function forward(req) {
+                 const parsed = new URL(req.query.url);
                  if ('api.partner.example' === parsed.host) return fetch(req.query.url);
                }`,
       },
@@ -440,6 +439,14 @@ describe('validation guards in front of a request-sourced URL', () => {
       },
     ],
     invalid: [
+      {
+        name: 'a URL only parsed with new URL in the handler is not checked',
+        code: `app.get('/preview', (req, res) => {
+                 const parsed = new URL(req.query.url);
+                 return fetch(parsed);
+               });`,
+        errors: [{ messageId: 'ssrfVulnerability' }],
+      },
       {
         name: 'a hostname inequality is a denylist, not a guard',
         code: `function forward(req, parsed) {

@@ -26,11 +26,12 @@
  * @provenBy {"file":"turbo.json","find":"\"docs#test\": {\n      \"dependsOn\": [\"@interlace/ui#build\", \"^transit\"]","replace":"\"docs#test\": {\n      \"dependsOn\": [\"@interlace/ui#build\"]"}
  */
 
-import { describe, it, expect, afterAll } from 'vitest';
-import { execFileSync } from 'node:child_process';
+import { describe, it, expect, afterAll, beforeAll } from 'vitest';
+import { execFile } from 'node:child_process';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { join, resolve, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { promisify } from 'node:util';
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
@@ -44,23 +45,22 @@ interface Task {
 }
 
 /** The tasks `turbo run test` plans for `pkg`, without running anything. */
-function plan(pkg: string): Task[] {
-  const out = execFileSync(
+async function plan(pkg: string): Promise<Task[]> {
+  const { stdout } = await promisify(execFile)(
     join(ROOT, 'node_modules', '.bin', 'turbo'),
     ['run', 'test', `--filter=${pkg}`, '--dry=json'],
     {
       cwd: ROOT,
       encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'ignore'],
       // The docs plan lists every upstream package: over node's 1 MB default.
       maxBuffer: 64 * 1024 * 1024,
     },
   );
-  return (JSON.parse(out) as { tasks: Task[] }).tasks;
+  return (JSON.parse(stdout) as { tasks: Task[] }).tasks;
 }
 
 /** The hash turbo would use for `<pkg>#test`. */
-function testHash(pkg: string, tasks = plan(pkg)): string {
+function testHash(pkg: string, tasks: Task[]): string {
   const task = tasks.find((t) => t.taskId === `${pkg}#test`);
   expect(task, `no \`${pkg}#test\` task in the turbo plan`).toBeDefined();
   return (task as Task).hash;
@@ -79,36 +79,52 @@ afterAll(() => {
   writeFileSync(DOCS_UPSTREAM, docsOriginal);
 });
 
+// Turbo takes seconds to plan, so plans of the same tree run side by side. The
+// two edits stay apart: the devkit is a global dependency, so editing it moves
+// the docs hash too and would hide a missing `^transit`.
+let before: { dependent: Task[]; docs: Task[] };
+let afterDocsUpstream: { dependent: Task[]; docs: Task[] };
+let afterDevkit: Task[];
+const plans = async () => {
+  const [dependent, docs] = await Promise.all([plan(DEPENDENT), plan('docs')]);
+  return { dependent, docs };
+};
+beforeAll(async () => {
+  before = await plans();
+  writeFileSync(DOCS_UPSTREAM, `${docsOriginal}\n// probe\n`);
+  afterDocsUpstream = await plans();
+  writeFileSync(DOCS_UPSTREAM, docsOriginal);
+  writeFileSync(UPSTREAM, `${original}\n// turbo-cache-invalidation probe\n`);
+  afterDevkit = await plan(DEPENDENT);
+  writeFileSync(UPSTREAM, original);
+}, 60_000);
+
 describe('the test cache sees upstream changes', () => {
   it('moves a dependent plugin’s test hash when the devkit source changes', () => {
-    const before = testHash(DEPENDENT);
-    writeFileSync(UPSTREAM, `${original}\n// turbo-cache-invalidation probe\n`);
-    const after = testHash(DEPENDENT);
-    writeFileSync(UPSTREAM, original);
-
+    const hash = testHash(DEPENDENT, before.dependent);
     expect(
-      after,
+      testHash(DEPENDENT, afterDevkit),
       `Editing packages/eslint-devkit/src/index.ts left ${DEPENDENT}'s test hash ` +
-        `at ${before}. Its tests would replay from cache and report success ` +
+        `at ${hash}. Its tests would replay from cache and report success ` +
         'without running. Check `test.dependsOn` in turbo.json.',
-    ).not.toBe(before);
+    ).not.toBe(hash);
   });
 
   it('moves the docs test hash when a plugin it reads changes, without building it', () => {
-    const tasks = plan('docs');
     expect(
-      tasks.filter((t) => /^eslint-plugin-.*#build$/.test(t.taskId)),
+      before.docs.filter((t) => /^eslint-plugin-.*#build$/.test(t.taskId)),
     ).toEqual([]);
-    const before = testHash('docs', tasks);
-    writeFileSync(DOCS_UPSTREAM, `${docsOriginal}\n// probe\n`);
-    const after = testHash('docs');
-    writeFileSync(DOCS_UPSTREAM, docsOriginal);
-    expect(after, 'docs#test needs `^transit` in turbo.json').not.toBe(before);
+    expect(
+      testHash('docs', afterDocsUpstream.docs),
+      'docs#test needs `^transit` in turbo.json',
+    ).not.toBe(testHash('docs', before.docs));
   });
 
-  it('the probe is real — an unchanged tree gives a stable hash', () => {
+  it('the probe is real — a package the edit cannot reach keeps its hash', () => {
     // Without this, a `testHash` that returned something random would satisfy
-    // the assertion above for the wrong reason.
-    expect(testHash(DEPENDENT)).toBe(testHash(DEPENDENT));
+    // the assertions above for the wrong reason.
+    expect(testHash(DEPENDENT, afterDocsUpstream.dependent)).toBe(
+      testHash(DEPENDENT, before.dependent),
+    );
   });
-}, 60_000);
+});

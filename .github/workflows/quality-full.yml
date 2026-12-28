@@ -326,6 +326,8 @@ jobs:
       - name: Run scripts/__tests__
         env:
           SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+          # One slow file holds up every PR. Make it faster, never raise this.
+          SCRIPT_TESTS_MAX_MS: 5000
         run: npm run --silent test:scripts
 
       # A lock nobody has broken is a lock nobody has tested.
@@ -606,6 +608,11 @@ jobs:
       # tarball and is ~2.5min — too slow for every push, kept for pre-release.
       - name: Runtime dependency check (published packages must be requirable)
         run: npm run verify:runtime-deps
+      # `import { rule } from 'eslint-plugin-x'` on the LOWEST Node each
+      # package's `engines` admits. This job's own Node reads named exports with
+      # a newer scanner that hides the failure.
+      - name: Named ESM exports on the lowest supported Node
+        run: npm run verify:esm-named-exports
       # Packaging lock that reads devkit's own dist/. It lives here, not in the
       # unit suite, so `test` does not have to dependOn `build` — a unit test
       # should never wait on a compile. Same invariant as the step above,

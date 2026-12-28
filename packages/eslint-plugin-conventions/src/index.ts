@@ -67,6 +67,32 @@ import { consistentArrowReturnStyle } from './rules/conventions/consistent-arrow
 import { consistentBooleanName } from './rules/conventions/consistent-boolean-name';
 import { consistentClassMemberOrder } from './rules/conventions/consistent-class-member-order';
 import { consistentCompoundWords } from './rules/conventions/consistent-compound-words';
+import { consistentConditionalObjectSpread } from './rules/conventions/consistent-conditional-object-spread';
+import { consistentDestructuring } from './rules/conventions/consistent-destructuring';
+import { consistentExportDecoratorPosition } from './rules/conventions/consistent-export-decorator-position';
+import { consistentFunctionStyle } from './rules/conventions/consistent-function-style';
+import { consistentTemplateLiteralEscape } from './rules/conventions/consistent-template-literal-escape';
+import { consistentTupleLabels } from './rules/conventions/consistent-tuple-labels';
+import { defaultExportStyle } from './rules/conventions/default-export-style';
+import { domNodeDataset } from './rules/conventions/dom-node-dataset';
+import { emptyBraceSpaces } from './rules/conventions/empty-brace-spaces';
+import { escapeCase } from './rules/conventions/escape-case';
+import { explicitLengthCheck } from './rules/conventions/explicit-length-check';
+import { explicitTimerDelay } from './rules/conventions/explicit-timer-delay';
+import { iterationFallbackStyle } from './rules/conventions/iteration-fallback-style';
+import { nameReplacements } from './rules/conventions/name-replacements';
+import { noArrayReduce } from './rules/conventions/no-array-reduce';
+import { noAsteriskPrefixInDocumentationComments } from './rules/conventions/no-asterisk-prefix-in-documentation-comments';
+import { noAwaitExpressionMember } from './rules/conventions/no-await-expression-member';
+import { noForEach } from './rules/conventions/no-for-each';
+import { noKeywordPrefix } from './rules/conventions/no-keyword-prefix';
+import { noManuallyWrappedComments } from './rules/conventions/no-manually-wrapped-comments';
+import { noNull } from './rules/conventions/no-null';
+import { noStaticOnlyClass } from './rules/conventions/no-static-only-class';
+import { noThisAssignment } from './rules/conventions/no-this-assignment';
+import { noTypeofUndefined } from './rules/conventions/no-typeof-undefined';
+import { noUnreadableArrayDestructuring } from './rules/conventions/no-unreadable-array-destructuring';
+import { noUnreadableForOfExpression } from './rules/conventions/no-unreadable-for-of-expression';
 import { enforcedRuleInProse } from './rules/guidance/enforced-rule-in-prose';
 import { guidanceBudget } from './rules/guidance/guidance-budget';
 import { noDuplicatedGuidance } from './rules/guidance/no-duplicated-guidance';
@@ -132,6 +158,33 @@ export const rules = {
   'consistent-boolean-name': consistentBooleanName,
   'consistent-class-member-order': consistentClassMemberOrder,
   'consistent-compound-words': consistentCompoundWords,
+  'consistent-conditional-object-spread': consistentConditionalObjectSpread,
+  'consistent-destructuring': consistentDestructuring,
+  'consistent-export-decorator-position': consistentExportDecoratorPosition,
+  'consistent-function-style': consistentFunctionStyle,
+  'consistent-template-literal-escape': consistentTemplateLiteralEscape,
+  'consistent-tuple-labels': consistentTupleLabels,
+  'default-export-style': defaultExportStyle,
+  'dom-node-dataset': domNodeDataset,
+  'empty-brace-spaces': emptyBraceSpaces,
+  'escape-case': escapeCase,
+  'explicit-length-check': explicitLengthCheck,
+  'explicit-timer-delay': explicitTimerDelay,
+  'iteration-fallback-style': iterationFallbackStyle,
+  'name-replacements': nameReplacements,
+  'no-array-reduce': noArrayReduce,
+  'no-asterisk-prefix-in-documentation-comments':
+    noAsteriskPrefixInDocumentationComments,
+  'no-await-expression-member': noAwaitExpressionMember,
+  'no-for-each': noForEach,
+  'no-keyword-prefix': noKeywordPrefix,
+  'no-manually-wrapped-comments': noManuallyWrappedComments,
+  'no-null': noNull,
+  'no-static-only-class': noStaticOnlyClass,
+  'no-this-assignment': noThisAssignment,
+  'no-typeof-undefined': noTypeofUndefined,
+  'no-unreadable-array-destructuring': noUnreadableArrayDestructuring,
+  'no-unreadable-for-of-expression': noUnreadableForOfExpression,
   'no-empty-link-text': noEmptyLinkText,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
@@ -154,7 +207,7 @@ withCanonicalDocsUrls('plugin-conventions', rules);
 export const plugin = {
   meta: {
     name: 'eslint-plugin-conventions',
-    version: '7.9.0',
+    version: '7.10.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;

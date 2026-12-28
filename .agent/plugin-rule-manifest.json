@@ -16,7 +16,7 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement",
-      "notes": "A system prompt that is not static, in both raw-SDK shapes: the named option and the messages array with role 'system'. A bare identifier counts as static \u2014 the const-above-the-call pattern. Gated by qualified member path, not leaf method, so it cannot collide with vercel-ai-security/no-dynamic-system-prompt, which owns the bare-function form. strict-only pending FP measurement."
+      "notes": "A system prompt that is not static, in both raw-SDK shapes: the named option and the messages array with role 'system'. A bare identifier counts as static — the const-above-the-call pattern. Gated by qualified member path, not leaf method, so it cannot collide with vercel-ai-security/no-dynamic-system-prompt, which owns the bare-function form. strict-only pending FP measurement."
     }
   },
   "eslint-plugin-browser-security": {
@@ -134,19 +134,19 @@
       "environment": "browser",
       "detection": "naming-heuristic",
       "confidence": "review-prompt",
-      "deprecated": "DEPRECATED in browser-security \u2014 moved to express-security; use express-security/no-missing-cors-check"
+      "deprecated": "DEPRECATED in browser-security — moved to express-security; use express-security/no-missing-cors-check"
     },
     "no-missing-csrf-protection": {
       "environment": "browser",
       "detection": "structural-api",
       "confidence": "review-prompt",
-      "deprecated": "DEPRECATED in browser-security \u2014 moved to express-security; use express-security/no-missing-csrf-protection"
+      "deprecated": "DEPRECATED in browser-security — moved to express-security; use express-security/no-missing-csrf-protection"
     },
     "no-missing-security-headers": {
       "environment": "browser",
       "detection": "structural-api",
       "confidence": "review-prompt",
-      "deprecated": "DEPRECATED in browser-security \u2014 moved to express-security; use express-security/no-missing-security-headers"
+      "deprecated": "DEPRECATED in browser-security — moved to express-security; use express-security/no-missing-security-headers"
     },
     "no-password-in-url": {
       "environment": "universal",
@@ -623,6 +623,136 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "consistent-conditional-object-spread": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-destructuring": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-export-decorator-position": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-function-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-template-literal-escape": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-tuple-labels": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "default-export-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "dom-node-dataset": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "empty-brace-spaces": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "escape-case": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "explicit-length-check": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "explicit-timer-delay": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "iteration-fallback-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "name-replacements": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-array-reduce": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-asterisk-prefix-in-documentation-comments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-await-expression-member": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-for-each": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-keyword-prefix": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-manually-wrapped-comments": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-null": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-static-only-class": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-this-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-typeof-undefined": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unreadable-array-destructuring": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-unreadable-for-of-expression": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "no-empty-link-text": {
       "environment": "universal",
       "detection": "structural-pattern",
@@ -672,13 +802,13 @@
       "environment": "express",
       "detection": "data-flow-lightweight",
       "confidence": "enforcement",
-      "notes": "Tracks req.headers.host / req.get('host') assignments into URL construction and mail sinks within a function \u2014 conservative same-scope flow, not a name match."
+      "notes": "Tracks req.headers.host / req.get('host') assignments into URL construction and mail sinks within a function — conservative same-scope flow, not a name match."
     },
     "no-idor-resource-access": {
       "environment": "express",
       "detection": "naming-heuristic",
       "confidence": "review-prompt",
-      "notes": "\"Handler never reads the principal\" stands in for \"no ownership check\", and the lookup-method list is name-based \u2014 ships as warn per I3."
+      "notes": "\"Handler never reads the principal\" stands in for \"no ownership check\", and the lookup-method list is name-based — ships as warn per I3."
     },
     "no-insecure-cookie-options": {
       "environment": "express",
@@ -689,19 +819,19 @@
       "environment": "express",
       "detection": "structural-api",
       "confidence": "review-prompt",
-      "notes": "Migrated from browser-security \u2014 checks Express/Koa/Fastify server-side patterns"
+      "notes": "Migrated from browser-security — checks Express/Koa/Fastify server-side patterns"
     },
     "no-missing-csrf-protection": {
       "environment": "express",
       "detection": "structural-api",
       "confidence": "review-prompt",
-      "notes": "Migrated from browser-security \u2014 checks Express/Koa/Fastify server-side patterns"
+      "notes": "Migrated from browser-security — checks Express/Koa/Fastify server-side patterns"
     },
     "no-missing-security-headers": {
       "environment": "express",
       "detection": "structural-api",
       "confidence": "review-prompt",
-      "notes": "Migrated from browser-security \u2014 checks Express/Koa/Fastify server-side patterns"
+      "notes": "Migrated from browser-security — checks Express/Koa/Fastify server-side patterns"
     },
     "no-permissive-cors": {
       "environment": "express",
@@ -712,13 +842,13 @@
       "environment": "express",
       "detection": "structural-api",
       "confidence": "enforcement",
-      "notes": "Fires on app.set('trust proxy', true) / app.enable('trust proxy') \u2014 req.ip becomes client-controlled (CWE-348)."
+      "notes": "Fires on app.set('trust proxy', true) / app.enable('trust proxy') — req.ip becomes client-controlled (CWE-348)."
     },
     "no-sensitive-data-in-query": {
       "environment": "express",
       "detection": "naming-heuristic",
       "confidence": "review-prompt",
-      "notes": "Token-based matching of sensitive parameter names on req.query reads \u2014 names are the signal, so ships as warn per I3."
+      "notes": "Token-based matching of sensitive parameter names on req.query reads — names are the signal, so ships as warn per I3."
     },
     "no-session-cookies-on-static-assets": {
       "environment": "express",
@@ -741,7 +871,7 @@
       "environment": "express",
       "detection": "structural-api",
       "confidence": "enforcement",
-      "notes": "Fires on res.redirect(req.query.*) AST shape \u2014 structural, not naming heuristic. Passes litmus test: rename res/req and it still fires."
+      "notes": "Fires on res.redirect(req.query.*) AST shape — structural, not naming heuristic. Passes litmus test: rename res/req and it still fires."
     },
     "no-user-controlled-render-locals": {
       "environment": "express",
@@ -797,7 +927,7 @@
       "environment": "express",
       "detection": "structural-api",
       "confidence": "enforcement",
-      "notes": "Fires on the hsts/strictTransportSecurity option and the helmet.hsts() factory \u2014 disabled, max-age below floor, includeSubDomains false."
+      "notes": "Fires on the hsts/strictTransportSecurity option and the helmet.hsts() factory — disabled, max-age below floor, includeSubDomains false."
     },
     "require-upload-size-limit": {
       "environment": "express",
@@ -828,7 +958,7 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement",
-      "notes": "A system prompt that is not static, in both raw-SDK shapes: the named option and the messages array with role 'system'. A bare identifier counts as static \u2014 the const-above-the-call pattern. Gated by qualified member path, not leaf method, so it cannot collide with vercel-ai-security/no-dynamic-system-prompt, which owns the bare-function form. strict-only pending FP measurement."
+      "notes": "A system prompt that is not static, in both raw-SDK shapes: the named option and the messages array with role 'system'. A bare identifier counts as static — the const-above-the-call pattern. Gated by qualified member path, not leaf method, so it cannot collide with vercel-ai-security/no-dynamic-system-prompt, which owns the bare-function form. strict-only pending FP measurement."
     }
   },
   "eslint-plugin-import-next": {
@@ -875,7 +1005,8 @@
     "import-style": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "opt-in"
+      "confidence": "opt-in",
+      "notes": "Source not found — manual review required"
     },
     "imports-first": {
       "environment": "universal",
@@ -892,7 +1023,7 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in",
-      "notes": "Source not found \u2014 manual review required"
+      "notes": "Source not found — manual review required"
     },
     "newline-after-import": {
       "environment": "universal",
@@ -2051,7 +2182,7 @@
       "environment": "node",
       "detection": "structural-api",
       "confidence": "opt-in",
-      "deprecated": "Use CI tooling instead \u2014 this checks filesystem for lock file existence, not AST analysis"
+      "deprecated": "Use CI tooling instead — this checks filesystem for lock file existence, not AST analysis"
     },
     "no-arbitrary-file-access": {
       "environment": "node",
@@ -2307,7 +2438,7 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement",
-      "notes": "A system prompt that is not static, in both raw-SDK shapes: the named option and the messages array with role 'system'. A bare identifier counts as static \u2014 the const-above-the-call pattern. Gated by qualified member path, not leaf method, so it cannot collide with vercel-ai-security/no-dynamic-system-prompt, which owns the bare-function form. strict-only pending FP measurement."
+      "notes": "A system prompt that is not static, in both raw-SDK shapes: the named option and the messages array with role 'system'. A bare identifier counts as static — the const-above-the-call pattern. Gated by qualified member path, not leaf method, so it cannot collide with vercel-ai-security/no-dynamic-system-prompt, which owns the bare-function form. strict-only pending FP measurement."
     }
   },
   "eslint-plugin-operability": {
@@ -2614,33 +2745,33 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in",
-      "notes": "Source not found \u2014 manual review required"
+      "notes": "Source not found — manual review required"
     },
     "wcag-aa": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in",
-      "notes": "Source not found \u2014 manual review required"
-    },
-    "no-layout-table": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-headerless-table": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
-    },
-    "no-broken-header-reference": {
-      "environment": "universal",
-      "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "notes": "Source not found — manual review required"
     },
     "no-conflicting-link-text": {
       "environment": "universal",
       "detection": "structural-pattern",
-      "confidence": "review-prompt"
+      "confidence": "opt-in"
+    },
+    "no-layout-table": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-headerless-table": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "no-broken-header-reference": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
     }
   },
   "eslint-plugin-react-features": {
@@ -3410,6 +3541,151 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
+    },
+    "no-array-sort-for-min-max": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-array-splice": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-async-iterator-callback": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-blob-to-file": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-break-in-nested-loop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-canvas-to-image": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-collection-bracket-access": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-computed-property-existence-check": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-conflicting-constraints": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-declarations-before-early-exit": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-error-property-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-exports-in-scripts": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-for-loop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-global-object-property-assignment": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-immediate-mutation": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-incomplete-accessor-override": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-incorrect-query-selector": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-incorrect-template-string-interpolation": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-argument-count": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-boolean-attribute-value": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-dom-token": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-fetch-options": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-file-input-accept": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-intl-options": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-property-descriptor": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-response-options": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-style-set-property": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-temporal-arithmetic": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-invalid-url-protocol-comparison": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
     }
   },
   "eslint-plugin-secure-coding": {
@@ -3447,7 +3723,7 @@
       "environment": "node",
       "detection": "structural-api",
       "confidence": "opt-in",
-      "deprecated": "Use a dedicated electron-security plugin \u2014 Electron requires framework-specific context"
+      "deprecated": "Use a dedicated electron-security plugin — Electron requires framework-specific context"
     },
     "no-fail-open-auth": {
       "environment": "universal",
@@ -3513,7 +3789,7 @@
       "environment": "express",
       "detection": "naming-heuristic",
       "confidence": "review-prompt",
-      "deprecated": "Use express-security plugin instead \u2014 this rule requires Express route handler context"
+      "deprecated": "Use express-security plugin instead — this rule requires Express route handler context"
     },
     "no-pii-in-logs": {
       "environment": "universal",
@@ -3590,13 +3866,13 @@
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in",
-      "notes": "Source not found \u2014 manual review required"
+      "notes": "Source not found — manual review required"
     },
     "require-backend-authorization": {
       "environment": "express",
       "detection": "naming-heuristic",
       "confidence": "review-prompt",
-      "deprecated": "Use express-security plugin instead \u2014 this rule requires Express route handler context"
+      "deprecated": "Use express-security plugin instead — this rule requires Express route handler context"
     },
     "require-secure-defaults": {
       "environment": "universal",
@@ -3615,7 +3891,7 @@
       "environment": "supabase",
       "detection": "structural-api",
       "confidence": "opt-in",
-      "notes": "`createBucket`/`updateBucket` with a literal `public: true`. Opt-in because a bucket of site assets is legitimately public and the source cannot distinguish that from a bucket of invoices \u2014 strict only."
+      "notes": "`createBucket`/`updateBucket` with a literal `public: true`. Opt-in because a bucket of site assets is legitimately public and the source cannot distinguish that from a bucket of invoices — strict only."
     },
     "no-service-role-key-in-client": {
       "environment": "supabase",
@@ -3635,7 +3911,7 @@
       "environment": "cli",
       "detection": "structural-api",
       "confidence": "enforcement",
-      "notes": "A call on the global `console` lexically inside a command handler whose host is proven by binding \u2014 commander `.action()`, a yargs handler, burgee `run`. A local binding named `console` and a helper defined outside the handler are not reported."
+      "notes": "A call on the global `console` lexically inside a command handler whose host is proven by binding — commander `.action()`, a yargs handler, burgee `run`. A local binding named `console` and a helper defined outside the handler are not reported."
     },
     "no-prompt-without-flag": {
       "environment": "cli",
@@ -3810,7 +4086,7 @@
       "environment": "prisma",
       "detection": "structural-pattern",
       "confidence": "enforcement",
-      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template ($queryRaw / $executeRaw), where no-unsafe-query is silent by design \u2014 its sinks are the raw string APIs."
+      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template ($queryRaw / $executeRaw), where no-unsafe-query is silent by design — its sinks are the raw string APIs."
     },
     "no-unsafe-query": {
       "environment": "prisma",
@@ -3836,7 +4112,7 @@
       "environment": "drizzle",
       "detection": "structural-pattern",
       "confidence": "enforcement",
-      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template (sql``), where no-unsafe-query is silent by design \u2014 its sinks are the raw string APIs."
+      "notes": "Instantiates createRawIdentifierRule (@interlace/eslint-devkit). Gates on the value-parameterizing tagged template (sql``), where no-unsafe-query is silent by design — its sinks are the raw string APIs."
     },
     "no-unsafe-query": {
       "environment": "drizzle",
@@ -3934,7 +4210,7 @@
       "environment": "grpc",
       "detection": "data-flow-lightweight",
       "confidence": "enforcement",
-      "notes": "A `.get(\u2026)` read of a gRPC handler's call metadata (handler = method of the object passed to `.addService`), followed backwards through consts, string wrappers and same-file function returns, that lands on one side of an equality check in an `if`/ternary test against a per-request record field. A lookup keyed by the value or a call that takes it ends the flow; comparisons with `process.env` or module constants are credential checks. Never decided from a header name."
+      "notes": "A `.get(…)` read of a gRPC handler's call metadata (handler = method of the object passed to `.addService`), followed backwards through consts, string wrappers and same-file function returns, that lands on one side of an equality check in an `if`/ternary test against a per-request record field. A lookup keyed by the value or a call that takes it ends the flow; comparisons with `process.env` or module constants are credential checks. Never decided from a header name."
     },
     "no-insecure-channel-credentials": {
       "environment": "grpc",
@@ -3958,13 +4234,13 @@
       "environment": "grpc",
       "detection": "structural-api",
       "confidence": "enforcement",
-      "notes": "`new ReflectionService(def).addToServer(server)` from `@grpc/reflection` or `addReflection(server, \u2026)` from `grpc-server-reflection`, resolved by module binding, with no branch between the registration and the program running. Any branch is a guard; named helpers are followed to their same-file call sites, and a helper with none is left to its caller."
+      "notes": "`new ReflectionService(def).addToServer(server)` from `@grpc/reflection` or `addReflection(server, …)` from `grpc-server-reflection`, resolved by module binding, with no branch between the registration and the program running. Any branch is a guard; named helpers are followed to their same-file call sites, and a helper with none is left to its caller."
     },
     "require-call-deadline": {
       "environment": "grpc",
       "detection": "structural-api",
       "confidence": "opt-in",
-      "notes": "Strict only. A method call on a client built with gRPC channel credentials (`new X(target, credentials.create\u2026())`) where no argument is an options object with `deadline`, and every unreadable argument sits where only the request can go. Opt-in because interceptors or wrappers can set deadlines the file cannot see."
+      "notes": "Strict only. A method call on a client built with gRPC channel credentials (`new X(target, credentials.create…())`) where no argument is an options object with `deadline`, and every unreadable argument sits where only the request can go. Opt-in because interceptors or wrappers can set deadlines the file cannot see."
     }
   }
 }

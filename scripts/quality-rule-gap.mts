@@ -151,35 +151,44 @@ const MAP: Record<string, string> = {
     'covered:sqlite-security/no-unsafe-query',
   'unicorn/prefer-template': 'covered:modernization/prefer-template-literal',
   'unicorn/comma-spacing': 'covered:conventions/comma-spacing',
-  'unicorn/indent': 'style:prettier',
-  'unicorn/empty-brace-spaces': 'style:prettier',
+  'unicorn/indent':
+    'skipped:Prettier re-indents on save, so every report would duplicate the formatter',
+  'unicorn/empty-brace-spaces': 'covered:conventions/empty-brace-spaces',
   'unicorn/number-literal-case': 'style:prettier',
   'unicorn/numeric-separators-style': 'style:formatting',
   'unicorn/template-indent': 'style:formatting',
   'unicorn/switch-case-braces': 'style:formatting',
   'unicorn/switch-case-break-position': 'style:formatting',
-  'unicorn/escape-case': 'style:formatting',
-  'unicorn/no-leading-empty-lines': 'style:prettier',
+  'unicorn/escape-case': 'covered:conventions/escape-case',
+  'unicorn/no-leading-empty-lines':
+    'skipped:Prettier removes leading blank lines on save',
   'unicorn/single-line-block-comment-style': 'style:comment style',
-  'unicorn/no-manually-wrapped-comments': 'style:comment style',
-  'unicorn/no-asterisk-prefix-in-documentation-comments': 'style:comment style',
+  'unicorn/no-manually-wrapped-comments':
+    'covered:conventions/no-manually-wrapped-comments',
+  'unicorn/no-asterisk-prefix-in-documentation-comments':
+    'covered:conventions/no-asterisk-prefix-in-documentation-comments',
   'unicorn/consistent-arrow-return-style':
     'covered:conventions/consistent-arrow-return-style',
-  'unicorn/consistent-function-style': 'style:preference',
+  'unicorn/consistent-function-style':
+    'covered:conventions/consistent-function-style',
   'unicorn/prefer-short-arrow-method': 'style:preference',
   'unicorn/text-encoding-identifier-case': 'style:spelling',
   'unicorn/no-zero-fractions': 'style:prettier',
   'unicorn/prefer-short-escape-sequences': 'style:spelling',
   'unicorn/prefer-unicode-code-point-escapes': 'style:spelling',
-  'unicorn/consistent-template-literal-escape': 'style:spelling',
+  'unicorn/consistent-template-literal-escape':
+    'covered:conventions/consistent-template-literal-escape',
   'unicorn/require-spread-parentheses': 'style:prettier',
-  'unicorn/key-name-casing': 'style:naming',
-  'unicorn/consistent-tuple-labels': 'style:naming',
-  'unicorn/consistent-export-decorator-position': 'style:formatting',
+  'unicorn/key-name-casing':
+    'skipped:upstream checks keys in data files only, which this plugin does not parse',
+  'unicorn/consistent-tuple-labels':
+    'covered:conventions/consistent-tuple-labels',
+  'unicorn/consistent-export-decorator-position':
+    'covered:conventions/consistent-export-decorator-position',
   'unicorn/relative-url-style': 'style:spelling',
   'unicorn/comment-content': 'covered:conventions/comment-content',
   'unicorn/string-content': 'style:configurable word list',
-  'unicorn/name-replacements': 'style:naming',
+  'unicorn/name-replacements': 'covered:conventions/name-replacements',
   'unicorn/consistent-compound-words':
     'covered:conventions/consistent-compound-words',
   'unicorn/consistent-boolean-name':
@@ -372,8 +381,8 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-export-from': 'partial:conventions/prefer-export-from',
   'unicorn/custom-error-definition':
     'partial:conventions/custom-error-definition',
-  'sonarjs/no-try-promise': 'partial:reliability/no-unhandled-promise',
-  'sonarjs/null-dereference': 'partial:reliability/no-missing-null-checks',
+  'sonarjs/no-try-promise': 'covered:reliability/no-unhandled-promise',
+  'sonarjs/null-dereference': 'covered:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':
     'partial:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-all-resources-accessible':
@@ -501,20 +510,26 @@ const MAP: Record<string, string> = {
     'covered:conventions/class-reference-in-static-methods',
   'unicorn/consistent-class-member-order':
     'covered:conventions/consistent-class-member-order',
-  'unicorn/consistent-conditional-object-spread': 'style:preference',
-  'unicorn/consistent-destructuring': 'style:preference',
-  'unicorn/default-export-style': 'style:export shape',
-  'unicorn/explicit-length-check': 'style:preference',
-  'unicorn/iteration-fallback-style': 'style:preference',
-  'unicorn/no-array-reduce': 'style:bans a valid API',
-  'unicorn/no-for-each': 'style:loop preference',
-  'unicorn/no-keyword-prefix': 'style:naming',
-  'unicorn/no-null': 'style:bans a valid value',
-  'unicorn/no-await-expression-member': 'style:preference',
-  'unicorn/no-unreadable-array-destructuring': 'style:readability preference',
+  'unicorn/consistent-conditional-object-spread':
+    'covered:conventions/consistent-conditional-object-spread',
+  'unicorn/consistent-destructuring':
+    'covered:conventions/consistent-destructuring',
+  'unicorn/default-export-style': 'covered:conventions/default-export-style',
+  'unicorn/explicit-length-check': 'covered:conventions/explicit-length-check',
+  'unicorn/iteration-fallback-style':
+    'covered:conventions/iteration-fallback-style',
+  'unicorn/no-array-reduce': 'covered:conventions/no-array-reduce',
+  'unicorn/no-for-each': 'covered:conventions/no-for-each',
+  'unicorn/no-keyword-prefix': 'covered:conventions/no-keyword-prefix',
+  'unicorn/no-null': 'covered:conventions/no-null',
+  'unicorn/no-await-expression-member':
+    'covered:conventions/no-await-expression-member',
+  'unicorn/no-unreadable-array-destructuring':
+    'covered:conventions/no-unreadable-array-destructuring',
   'unicorn/no-unreadable-object-destructuring': 'style:readability preference',
   'unicorn/no-unreadable-new-expression': 'style:readability preference',
-  'unicorn/no-unreadable-for-of-expression': 'style:readability preference',
+  'unicorn/no-unreadable-for-of-expression':
+    'covered:conventions/no-unreadable-for-of-expression',
   'unicorn/prefer-identifier-import-export-specifiers': 'style:preference',
   'unicorn/prefer-literal-ascii': 'style:string escapes',
   'unicorn/prefer-string-raw': 'style:string escapes',
@@ -524,16 +539,16 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-logical-operator-over-ternary': 'style:preference',
   'unicorn/prefer-switch': 'style:preference',
   'unicorn/prefer-then-catch': 'style:preference',
-  'unicorn/explicit-timer-delay': 'style:preference',
+  'unicorn/explicit-timer-delay': 'covered:conventions/explicit-timer-delay',
   'unicorn/consistent-assert': 'style:import shape',
-  'unicorn/no-this-assignment': 'style:preference',
+  'unicorn/no-this-assignment': 'covered:conventions/no-this-assignment',
   'unicorn/prefer-simple-condition-first': 'style:operand order',
-  'unicorn/no-typeof-undefined': 'style:preference',
+  'unicorn/no-typeof-undefined': 'covered:conventions/no-typeof-undefined',
   'unicorn/no-useless-undefined': 'style:preference',
   'unicorn/prefer-unary-minus': 'style:preference',
   'unicorn/prefer-class-fields': 'style:preference',
-  'unicorn/no-static-only-class': 'style:preference',
-  'unicorn/dom-node-dataset': 'style:DOM API preference',
+  'unicorn/no-static-only-class': 'covered:conventions/no-static-only-class',
+  'unicorn/dom-node-dataset': 'covered:conventions/dom-node-dataset',
   'unicorn/require-frontmatter-fields': 'framework:Markdown',
   'sonarjs/bool-param-default': 'covered:conventions/bool-param-default',
   'sonarjs/declarations-in-global-scope':
@@ -583,10 +598,10 @@ const MAP: Record<string, string> = {
   'sonarjs/jsx-no-leaked-render':
     'covered:react-features/no-leaked-number-render',
   // ── promise ──
-  'promise/catch-or-return': 'partial:reliability/no-unhandled-promise',
+  'promise/catch-or-return': 'covered:reliability/no-unhandled-promise',
   'promise/no-return-wrap': 'covered:maintainability/no-redundant-promise-wrap',
   'promise/no-multiple-resolved':
-    'partial:reliability/no-double-promise-settle',
+    'covered:reliability/no-double-promise-settle',
   'promise/always-return': 'covered:reliability/require-then-return',
   'promise/no-nesting': 'covered:reliability/no-nested-then',
   'promise/no-return-in-finally':
@@ -598,6 +613,69 @@ const MAP: Record<string, string> = {
   'promise/valid-params': 'covered:reliability/valid-promise-method-args',
   'promise/no-native':
     'skipped:flags `Promise` used without a polyfill import, a pre-ES2015 check: every supported runtime ships a native Promise',
+  'unicorn/no-array-sort-for-min-max':
+    'covered:reliability/no-array-sort-for-min-max',
+  'unicorn/no-array-splice': 'covered:reliability/no-array-splice',
+  // partial: `.values()`, `.entries()` and `.matchAll()` on an unknown receiver may return an array, so only a proven iterator is reported.
+  'unicorn/no-async-iterator-callback':
+    'partial:reliability/no-async-iterator-callback',
+  'unicorn/no-blob-to-file': 'covered:reliability/no-blob-to-file',
+  'unicorn/no-break-in-nested-loop':
+    'covered:reliability/no-break-in-nested-loop',
+  // partial: a `toDataURL()` receiver is reported only when proven to be a canvas; charts and signature pads have the method too.
+  'unicorn/no-canvas-to-image': 'partial:reliability/no-canvas-to-image',
+  // partial: a computed key is left alone when one of its branches may name a real method.
+  'unicorn/no-collection-bracket-access':
+    'partial:reliability/no-collection-bracket-access',
+  // partial: a string literal stays a string whatever a JSDoc comment claims.
+  'unicorn/no-computed-property-existence-check':
+    'partial:reliability/no-computed-property-existence-check',
+  'unicorn/no-conflicting-constraints':
+    'covered:reliability/no-conflicting-constraints',
+  'unicorn/no-declarations-before-early-exit':
+    'covered:reliability/no-declarations-before-early-exit',
+  'unicorn/no-error-property-assignment':
+    'covered:reliability/no-error-property-assignment',
+  'unicorn/no-exports-in-scripts': 'covered:reliability/no-exports-in-scripts',
+  // partial: loops over values with no `Symbol.iterator`, or that call, tag or delete `items[i]`, cannot become `for…of` safely.
+  'unicorn/no-for-loop': 'partial:reliability/no-for-loop',
+  'unicorn/no-global-object-property-assignment':
+    'covered:reliability/no-global-object-property-assignment',
+  // partial: no fix is offered where folding the write into the initializer would change what runs (another binding, a condition, an accessor).
+  'unicorn/no-immediate-mutation': 'partial:reliability/no-immediate-mutation',
+  'unicorn/no-incomplete-accessor-override':
+    'covered:reliability/no-incomplete-accessor-override',
+  'unicorn/no-incorrect-query-selector':
+    'covered:reliability/no-incorrect-query-selector',
+  // partial: an undeclared `{name}` may be a URI template or an ICU message.
+  'unicorn/no-incorrect-template-string-interpolation':
+    'partial:reliability/no-incorrect-template-string-interpolation',
+  'unicorn/no-invalid-argument-count':
+    'covered:reliability/no-invalid-argument-count',
+  // partial: uppercase spellings such as `DISABLED` behave the same in HTML.
+  'unicorn/no-invalid-boolean-attribute-value':
+    'partial:reliability/no-invalid-boolean-attribute-value',
+  'unicorn/no-invalid-dom-token': 'covered:reliability/no-invalid-dom-token',
+  'unicorn/no-invalid-fetch-options':
+    'covered:reliability/no-invalid-fetch-options',
+  // partial: only values that select nothing are reported, not case, spacing or duplicate variants; HTML files are not checked.
+  'unicorn/no-invalid-file-input-accept':
+    'partial:reliability/no-invalid-file-input-accept',
+  'unicorn/no-invalid-intl-options':
+    'covered:reliability/no-invalid-intl-options',
+  // partial: an `as const satisfies` descriptor behind a non-null assertion is not followed.
+  'unicorn/no-invalid-property-descriptor':
+    'partial:reliability/no-invalid-property-descriptor',
+  'unicorn/no-invalid-response-options':
+    'covered:reliability/no-invalid-response-options',
+  'unicorn/no-invalid-style-set-property':
+    'covered:reliability/no-invalid-style-set-property',
+  // partial: a generic call written in a `.js` file parses as comparisons.
+  'unicorn/no-invalid-temporal-arithmetic':
+    'partial:reliability/no-invalid-temporal-arithmetic',
+  // partial: a function that redeclares the `URL` type is not followed.
+  'unicorn/no-invalid-url-protocol-comparison':
+    'partial:reliability/no-invalid-url-protocol-comparison',
 };
 // Test-runner and AWS CDK rules are matched by pattern, not listed one by one.
 const FRAMEWORK_PATTERNS: [RegExp, string][] = [

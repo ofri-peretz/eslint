@@ -1,0 +1,58 @@
+---
+title: no-asterisk-prefix-in-documentation-comments
+description: "Documentation comments have no leading asterisks."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                                                |
+| ------------ | ------------------------------------------------------ |
+| **Severity** | Low                                                    |
+| **Auto-Fix** | None                                                   |
+| **Category** | Conventions                                            |
+| **Same as**  | `unicorn/no-asterisk-prefix-in-documentation-comments` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+/**
+ * Adds two numbers.
+ */
+```
+
+### ✅ Correct
+
+```ts
+/**
+  Adds two numbers.
+*/
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- A comment is reported only when every inner line starts with an asterisk.
+
+## When Not To Use It
+
+Turn it off if your team writes JSDoc with asterisks, which most editors insert.

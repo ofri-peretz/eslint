@@ -298,108 +298,8 @@
       "failed": 0,
       "examples": []
     },
-    "eslint-plugin-conventions/arrow-function-convention": {
-      "cases": 21,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/bool-param-default": {
-      "cases": 14,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/call-argument-line": {
-      "cases": 13,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/catch-error-name": {
-      "cases": 19,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/class-name": {
-      "cases": 14,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/class-reference-in-static-methods": {
-      "cases": 27,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/comma-spacing": {
-      "cases": 16,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/comment-content": {
-      "cases": 30,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/comment-regex": {
-      "cases": 10,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-arrow-return-style": {
-      "cases": 19,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-boolean-name": {
-      "cases": 62,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-class-member-order": {
-      "cases": 23,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-compound-words": {
-      "cases": 50,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-date-clone": {
-      "cases": 14,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-empty-array-spread": {
-      "cases": 14,
-      "failed": 0,
-      "examples": []
-    },
     "eslint-plugin-conventions/consistent-existence-index-check": {
       "cases": 62,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-json-file-read": {
-      "cases": 49,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/consistent-optional-chaining": {
-      "cases": 20,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/custom-error-definition": {
-      "cases": 21,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/declarations-in-global-scope": {
-      "cases": 8,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/elseif-without-else": {
-      "cases": 8,
       "failed": 0,
       "examples": []
     },
@@ -408,35 +308,10 @@
       "failed": 0,
       "examples": []
     },
-    "eslint-plugin-conventions/file-header": {
-      "cases": 8,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/file-name-differ-from-class": {
-      "cases": 11,
-      "failed": 0,
-      "examples": []
-    },
     "eslint-plugin-conventions/filename-case": {
       "cases": 37,
       "failed": 1,
       "examples": ["const x = 1;: Should have no errors but had 1: ["]
-    },
-    "eslint-plugin-conventions/function-name": {
-      "cases": 32,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/id-match": {
-      "cases": 24,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/max-union-size": {
-      "cases": 10,
-      "failed": 0,
-      "examples": []
     },
     "eslint-plugin-conventions/no-blanket-eslint-disable": {
       "cases": 9,
@@ -467,11 +342,6 @@
       "failed": 0,
       "examples": []
     },
-    "eslint-plugin-conventions/no-fixme-tag": {
-      "cases": 8,
-      "failed": 0,
-      "examples": []
-    },
     "eslint-plugin-conventions/no-json-schema-tags": {
       "cases": 22,
       "failed": 0,
@@ -482,38 +352,8 @@
       "failed": 0,
       "examples": []
     },
-    "eslint-plugin-conventions/no-nested-incdec": {
-      "cases": 8,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/no-non-function-verb-prefix": {
-      "cases": 34,
-      "failed": 0,
-      "examples": []
-    },
     "eslint-plugin-conventions/no-raw-cross-property-href": {
       "cases": 22,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/no-sonar-comments": {
-      "cases": 6,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/no-todo-tag": {
-      "cases": 11,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/no-undefined-assignment": {
-      "cases": 7,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/no-useless-re-export": {
-      "cases": 16,
       "failed": 0,
       "examples": []
     },
@@ -532,58 +372,13 @@
       "failed": 0,
       "examples": []
     },
-    "eslint-plugin-conventions/prefer-export-from": {
-      "cases": 14,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/prefer-object-literal": {
-      "cases": 14,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/public-static-readonly": {
-      "cases": 8,
-      "failed": 0,
-      "examples": []
-    },
     "eslint-plugin-conventions/require-data-testid": {
       "cases": 32,
       "failed": 0,
       "examples": []
     },
-    "eslint-plugin-conventions/require-module-attributes": {
-      "cases": 12,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/require-module-specifiers": {
-      "cases": 11,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/shorthand-property-grouping": {
-      "cases": 8,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/too-many-break-or-continue-in-loop": {
-      "cases": 13,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/use-type-alias": {
-      "cases": 14,
-      "failed": 0,
-      "examples": []
-    },
     "eslint-plugin-conventions/utm-taxonomy": {
       "cases": 27,
-      "failed": 0,
-      "examples": []
-    },
-    "eslint-plugin-conventions/variable-name": {
-      "cases": 23,
       "failed": 0,
       "examples": []
     },

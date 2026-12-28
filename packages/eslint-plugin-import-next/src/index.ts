@@ -205,7 +205,7 @@ withCanonicalDocsUrls('plugin-import-next', rules);
 const base = {
   meta: {
     name: 'eslint-plugin-import-next',
-    version: '4.2.6',
+    version: '4.2.7',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;

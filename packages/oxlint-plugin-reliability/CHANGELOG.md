@@ -5,6 +5,19 @@ All notable changes to `oxlint-plugin-reliability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 5.17.0
+
+### Minor Changes
+
+- **🐛 Fix** — `no-unhandled-promise` reports a promise in a `try` block that cannot catch it, matching eslint-plugin-sonarjs `no-try-promise`.
+- **✨ Feature** — 10 rules matching eslint-plugin-unicorn (`no-array-sort-for-min-max`, `no-array-splice`, `no-async-iterator-callback`, `no-blob-to-file`, `no-break-in-nested-loop`, `no-canvas-to-image`, `no-collection-bracket-access`, `no-computed-property-existence-check`, `no-conflicting-constraints`, `no-declarations-before-early-exit`).
+- **✨ Feature** — 9 rules matching eslint-plugin-unicorn (`no-error-property-assignment`, `no-exports-in-scripts`, `no-for-loop`, `no-global-object-property-assignment`, `no-immediate-mutation`, `no-incomplete-accessor-override`, `no-incorrect-query-selector`, `no-incorrect-template-string-interpolation`, `no-invalid-argument-count`).
+- **✨ Feature** — 10 rules matching eslint-plugin-unicorn (`no-invalid-boolean-attribute-value`, `no-invalid-dom-token`, `no-invalid-fetch-options`, `no-invalid-file-input-accept`, `no-invalid-intl-options`, `no-invalid-property-descriptor`, `no-invalid-response-options`, `no-invalid-style-set-property`, `no-invalid-temporal-arithmetic`, `no-invalid-url-protocol-comparison`).
+
+### Patch Changes
+
+- **🔗 Dependencies** — updated workspace dependencies: `eslint-plugin-reliability@5.17.0`
+
 ## 5.16.0
 
 ### Minor Changes

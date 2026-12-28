@@ -82,7 +82,7 @@ withCanonicalDocsUrls('plugin-grpc-security', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-grpc-security',
-    version: '1.0.1',
+    version: '1.0.2',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
