@@ -20,9 +20,24 @@
  *     once, then passes silently forever.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
+import {
+  describe,
+  it,
+  expect,
+  beforeAll,
+  afterAll,
+  beforeEach,
+  afterEach,
+} from 'vitest';
 import { execFileSync, spawnSync } from 'node:child_process';
-import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import {
+  appendFileSync,
+  cpSync,
+  mkdtempSync,
+  mkdirSync,
+  rmSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
@@ -37,6 +52,8 @@ const TSX_LOADER = pathToFileURL(
 ).href;
 
 let repo: string;
+/** The fixture repository, built once and copied for every test. */
+let template: string;
 
 function git(...args: string[]) {
   const env = { ...process.env };
@@ -89,12 +106,15 @@ function run(...args: string[]): { out: string; status: number } {
   };
 }
 
-beforeEach(() => {
-  repo = mkdtempSync(join(tmpdir(), 'new-rule-gate-'));
+beforeAll(() => {
+  template = repo = mkdtempSync(join(tmpdir(), 'new-rule-gate-base-'));
   git('init', '-q', '-b', 'main');
-  git('config', 'user.email', 'test@example.com');
-  git('config', 'user.name', 'Test');
-  git('config', 'commit.gpgsign', 'false');
+  // Written in one go: every `git config` is a process of its own.
+  // A commit starts background maintenance, whose lock file can vanish mid-copy.
+  appendFileSync(
+    join(repo, '.git', 'config'),
+    '[user]\n\temail = test@example.com\n\tname = Test\n[commit]\n\tgpgsign = false\n[maintenance]\n\tauto = false\n',
+  );
 
   // Two commits: one BEFORE the manifest existed, one with it. The first is
   // what the "unreadable at the base" case needs — a ref that shares history
@@ -109,6 +129,15 @@ beforeEach(() => {
   git('add', '-A');
   git('commit', '-q', '-m', 'base');
   git('branch', 'base-ref');
+});
+
+afterAll(() => {
+  rmSync(template, { recursive: true, force: true });
+});
+
+beforeEach(() => {
+  repo = mkdtempSync(join(tmpdir(), 'new-rule-gate-'));
+  cpSync(template, repo, { recursive: true });
 });
 
 afterEach(() => {
