@@ -98,6 +98,23 @@ app.get('/', (req, res) => {
 A helper of your own counts as an escaper when it is in the same file and writes `&lt;` or replaces every `<`. For an imported helper, add its
 name to `trustedSanitizers`.
 
+### HTML built in a variable
+
+A variable declared inside a function is followed from where the HTML is joined to `send`, `write` or `end`:
+
+```ts
+app.get('/', (req, res) => {
+  let page = '<h1>';
+  page += req.query.name;
+  res.end(page); // reported
+
+  const safe = '<h1>' + escapeHtml(req.query.name);
+  res.end(safe); // fine
+});
+```
+
+A parameter that is used as it is (`function show(res, title) { … }`) is not reported on this path, because its origin cannot be seen.
+
 ## Examples
 
 ### ❌ Incorrect
@@ -168,7 +185,7 @@ The following patterns are **not detected** due to static analysis limitations:
 
 ### Values from Variables
 
-**Why**: Values stored in variables are not traced.
+**Why**: Values stored in variables are not traced, except HTML sent with `send`, `write` or `end` (see above).
 
 ```typescript
 // ❌ NOT DETECTED - Value from variable
