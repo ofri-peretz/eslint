@@ -96,7 +96,7 @@
     "build": "tsx ../../scripts/build-package.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "typecheck": "tsgo -p tsconfig.lib.json --noEmit"
+    "typecheck": "tsrs -p tsconfig.lib.json --noEmit"
   },
   "interlace": {
     "surface": {
