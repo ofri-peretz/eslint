@@ -12625,7 +12625,223 @@
       "peers": []
     },
     {
+      "id": "ILB-0500",
+      "added": "2026-12-26",
+      "title": "FileReader#readAsText instead of Blob#text",
+      "rationale": "`reader.readAsText(blob)` needs `onload` wiring where `await blob.text()` returns the text directly. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "reader.readAsText(blob);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-blob-reading-methods",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-blob-reading-methods.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0501",
+      "added": "2026-12-26",
+      "title": "IIFE used only to scope variables",
+      "rationale": "`(() => { const x = 1; log(x); })()` creates and calls a function for a scope that a plain block already provides. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "(() => {\n  const x = 1;\n  log(x);\n})();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-block-statement-over-iife",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-block-statement-over-iife.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0502",
+      "added": "2026-12-26",
+      "title": "if/else that returns true and false",
+      "rationale": "`if (a > 1) { return true; } return false;` is `return a > 1;` in four more lines. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function ok(a) {\n  if (a > 1) {\n    return true;\n  }\n  return false;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-boolean-return",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-boolean-return.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0503",
+      "added": "2026-12-26",
+      "title": "classList add/remove picked by a condition",
+      "rationale": "`classList.toggle(name, force)` expresses the same choice in one call. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (isOpen) {\n  el.classList.add(\"open\");\n} else {\n  el.classList.remove(\"open\");\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-classlist-toggle",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-classlist-toggle.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
       "id": "ILB-0504",
+      "added": "2026-12-26",
+      "title": "Adjacent guards with an identical exit",
+      "rationale": "Two `if` statements that exit identically read as one condition split in two. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f() {\n  if (!a) return;\n  if (!b) return;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-combined-guards",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-combined-guards.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0505",
+      "added": "2026-12-26",
+      "title": "Large trailing if inside a loop",
+      "rationale": "A loop body whose work sits inside one `if` nests the main path; an early `continue` keeps it flat. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (const x of xs) {\n  if (x.ok) {\n    a(x);\n    b(x);\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-continue",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-continue.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0506",
+      "added": "2026-12-26",
+      "title": "Fallback assigned inside the body",
+      "rationale": "A default parameter states the fallback in the signature where callers see it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a) {\n  a = a ?? 1;\n  return a;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-default-parameters",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-default-parameters.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0507",
+      "added": "2026-12-26",
+      "title": "Iterator method that is the default iterator",
+      "rationale": "`for…of` calls the default iterator itself, so naming it adds no information. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (const item of new Set(a).values()) use(item);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-direct-iteration",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-direct-iteration.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0508",
+      "added": "2026-12-26",
+      "title": "Promise chain instead of await",
+      "rationale": "`.then()` chains scatter error handling across callbacks; `await` keeps it in one `try`. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function load() {\n  return fetch(url).then((r) => r.json());\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-await",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-await.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0519",
       "added": "2026-12-26",
       "title": "Flags: empty cases that only fall through to `default`",
       "rationale": "unicorn/no-useless-switch-case covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12649,7 +12865,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0505",
+      "id": "ILB-0520",
       "added": "2026-12-26",
       "title": "Flags breaking: a maximum number of lines of code per file",
       "rationale": "sonarjs/max-lines covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12678,7 +12894,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0506",
+      "id": "ILB-0521",
       "added": "2026-12-26",
       "title": "Flags breaking: a maximum number of lines of code per function",
       "rationale": "sonarjs/max-lines-per-function covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12707,7 +12923,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0507",
+      "id": "ILB-0522",
       "added": "2026-12-26",
       "title": "Flags: function parameters that are never read",
       "rationale": "sonarjs/no-unused-function-argument covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12731,7 +12947,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0508",
+      "id": "ILB-0523",
       "added": "2026-12-26",
       "title": "Flags: spreads that only build a throwaway copy",
       "rationale": "unicorn/no-useless-spread covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12996,7 +13212,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0500",
+      "id": "ILB-0524",
       "added": "2026-12-26",
       "title": "Require a function to always return the same type",
       "rationale": "sonarjs/function-return-type covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13021,7 +13237,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0501",
+      "id": "ILB-0525",
       "added": "2026-12-26",
       "title": "Flags: an `any` return type when the returned type is known",
       "rationale": "sonarjs/no-return-type-any covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13046,7 +13262,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0502",
+      "id": "ILB-0526",
       "added": "2026-12-26",
       "title": "Flags: a boolean parameter that selects between two behaviours",
       "rationale": "sonarjs/no-selector-parameter covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13070,7 +13286,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0503",
+      "id": "ILB-0527",
       "added": "2026-12-26",
       "title": "Flags: intersection members that change nothing",
       "rationale": "sonarjs/no-useless-intersection covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

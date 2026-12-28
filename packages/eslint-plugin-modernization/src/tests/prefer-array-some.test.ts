@@ -73,6 +73,60 @@ ruleTester.run('prefer-array-some', preferArraySome, {
       name: 'double negation is a boolean cast',
       code: 'const a = !!xs.filter(f).length;',
     },
+    {
+      name: 'silent: xs.filter(f).length > 2;',
+      code: 'xs.filter(f).length > 2;',
+    },
+    {
+      name: 'silent: xs.filter(f).length === 5;',
+      code: 'xs.filter(f).length === 5;',
+    },
+    {
+      name: 'silent: 2 < xs.filter(f).length;',
+      code: '2 < xs.filter(f).length;',
+    },
+    { name: 'silent: xs.findIndex(f) !== 5;', code: 'xs.findIndex(f) !== 5;' },
+    { name: 'silent: xs.findIndex(f) === 5;', code: 'xs.findIndex(f) === 5;' },
+    { name: 'silent: xs.findIndex(f) < 5;', code: 'xs.findIndex(f) < 5;' },
+    { name: 'silent: xs.find(f) !== null;', code: 'xs.find(f) !== null;' },
+    { name: 'silent: xs.find(f) !== -1;', code: 'xs.find(f) !== -1;' },
+    { name: 'silent: xs.find(f) === !0;', code: 'xs.find(f) === !0;' },
+    {
+      name: 'silent: xs.findIndex(f) !== +1;',
+      code: 'xs.findIndex(f) !== +1;',
+    },
+    {
+      name: 'silent: xs.findIndex(f) !== ~1;',
+      code: 'xs.findIndex(f) !== ~1;',
+    },
+    {
+      name: "silent: xs.findIndex(f) !== -'1';",
+      code: "xs.findIndex(f) !== -'1';",
+    },
+    { name: 'silent: x !== undefined;', code: 'x !== undefined;' },
+    { name: 'silent: if (a.b) {}', code: 'if (a.b) {}' },
+    {
+      name: 'silent: foo(xs.filter(f).length);',
+      code: 'foo(xs.filter(f).length);',
+    },
+    {
+      name: 'silent: const n = c ? xs.filter(f).length : 0;',
+      code: 'const n = c ? xs.filter(f).length : 0;',
+    },
+    {
+      name: 'silent: for (let i = xs.filter(f).length; i < 3; i++) {}',
+      code: 'for (let i = xs.filter(f).length; i < 3; i++) {}',
+    },
+    {
+      name: 'silent: const n = -xs.filter(f).length;',
+      code: 'const n = -xs.filter(f).length;',
+    },
+    {
+      name: 'silent: const n = typeof xs.filter(f).length;',
+      code: 'const n = typeof xs.filter(f).length;',
+    },
+    { name: 'silent: xs.filter(f).size > 0;', code: 'xs.filter(f).size > 0;' },
+    { name: 'silent: !!xs.filter(f).length;', code: '!!xs.filter(f).length;' },
   ],
   invalid: [
     {
@@ -212,6 +266,12 @@ ruleTester.run('prefer-array-some', preferArraySome, {
       code: 'const a = xs.filter(isOk).length > 0;',
       output: null,
       errors: [{ messageId: 'preferSome' }],
+    },
+    {
+      name: 'reports: xs.findIndex(/* c */ (x) => x > 1) !== -1;',
+      code: 'xs.findIndex(/* c */ (x) => x > 1) !== -1;',
+      errors: [{ messageId: 'preferSome' }],
+      output: null,
     },
   ],
 });

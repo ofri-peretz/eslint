@@ -62,6 +62,29 @@ ruleTester.run('prefer-array-from-range', preferArrayFromRange, {
       name: 'Array.from with a mapper',
       code: 'const a = Array.from(Array(5).keys(), f);',
     },
+    {
+      name: 'silent: [...Array(opts.size).keys()];',
+      code: '[...Array(opts.size).keys()];',
+    },
+    { name: 'silent: [...Foo(3).keys()];', code: '[...Foo(3).keys()];' },
+    {
+      name: 'silent: Uint8Array.from(Array(3).keys());',
+      code: 'Uint8Array.from(Array(3).keys());',
+    },
+    {
+      name: 'silent: Array.of(Array(3).keys());',
+      code: 'Array.of(Array(3).keys());',
+    },
+    {
+      name: "silent: [...Array(3).keys(), 'x'];",
+      code: "[...Array(3).keys(), 'x'];",
+    },
+    { name: 'silent: [Array(3).keys()];', code: '[Array(3).keys()];' },
+    { name: 'silent: [,];', code: '[,];' },
+    {
+      name: 'silent: class A { #length = 3; f() { return [...Array(this.#length).keys()]; } }',
+      code: 'class A { #length = 3; f() { return [...Array(this.#length).keys()]; } }',
+    },
   ],
   invalid: [
     {
@@ -120,6 +143,75 @@ ruleTester.run('prefer-array-from-range', preferArrayFromRange, {
       output:
         'for (const i of Array.from({ length: 3 }, (_, index) => index)) log(i);',
       errors: [{ messageId: 'preferFromRange' }],
+    },
+  ],
+});
+
+const typed = new RuleTester({
+  languageOptions: {
+    parser,
+    parserOptions: {
+      projectService: {
+        allowDefaultProject: ['src/*.ts'],
+        defaultProject: 'tsconfig.json',
+      },
+      tsconfigRootDir: import.meta.dirname + '/../..',
+    },
+  },
+});
+
+typed.run('prefer-array-from-range (typed)', preferArrayFromRange, {
+  valid: [
+    {
+      name: 'typed: declare const n: number[];',
+      filename: 'src/typed-1.ts',
+      code: 'export {};\ndeclare const n: number[];\n[...Array(n).keys()];',
+    },
+    {
+      name: 'typed: declare const n: -3;',
+      filename: 'src/typed-2.ts',
+      code: 'export {};\ndeclare const n: -3;\n[...Array(n).keys()];',
+    },
+    {
+      name: 'typed: declare const n: 1.5;',
+      filename: 'src/typed-3.ts',
+      code: 'export {};\ndeclare const n: 1.5;\n[...Array(n).keys()];',
+    },
+    {
+      name: 'typed: declare const n: string;',
+      filename: 'src/typed-4.ts',
+      code: 'export {};\ndeclare const n: string;\n[...Array(n).keys()];',
+    },
+    {
+      name: 'typed: interface Mynumber {}',
+      filename: 'src/typed-5.ts',
+      code: 'export {};\ninterface Mynumber {}\ndeclare const n: Mynumber;\n[...Array(n).keys()];',
+    },
+  ],
+  invalid: [
+    {
+      name: 'typed: declare const n: number;',
+      filename: 'src/typed-6.ts',
+      code: 'export {};\ndeclare const n: number;\n[...Array(n).keys()];',
+      errors: [{ messageId: 'preferFromRange' }],
+      output:
+        'export {};\ndeclare const n: number;\nArray.from({ length: n }, (_, index) => index);',
+    },
+    {
+      name: 'typed: declare const n: 5;',
+      filename: 'src/typed-7.ts',
+      code: 'export {};\ndeclare const n: 5;\n[...Array(n).keys()];',
+      errors: [{ messageId: 'preferFromRange' }],
+      output:
+        'export {};\ndeclare const n: 5;\nArray.from({ length: n }, (_, index) => index);',
+    },
+    {
+      name: 'typed: declare const n: 10;',
+      filename: 'src/typed-8.ts',
+      code: 'export {};\ndeclare const n: 10;\n[...Array(n).keys()];',
+      errors: [{ messageId: 'preferFromRange' }],
+      output:
+        'export {};\ndeclare const n: 10;\nArray.from({ length: n }, (_, index) => index);',
     },
   ],
 });

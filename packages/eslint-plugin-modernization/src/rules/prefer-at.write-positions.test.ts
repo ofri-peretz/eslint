@@ -30,7 +30,11 @@ const count = (code: string): number => {
       [
         {
           files: ['**/*.ts'],
-          languageOptions: { parser: tsParser as never, ecmaVersion: 2022, sourceType: 'module' },
+          languageOptions: {
+            parser: tsParser as never,
+            ecmaVersion: 2022,
+            sourceType: 'module',
+          },
           plugins: { m: { rules: { 'prefer-at': preferAt as never } } },
           rules: { 'm/prefer-at': 'error' },
         },
@@ -87,6 +91,10 @@ describe('write positions do not report — `.at()` cannot express them', () => 
 describe('the exact corpus line', () => {
   it('reports the read and not the assignment target', () => {
     // Two findings before; one after, and it is the right one.
-    expect(count('durationStack[durationStack.length - 1] = (durationStack[durationStack.length - 1] ?? 0) + d;')).toBe(1);
+    expect(
+      count(
+        'durationStack[durationStack.length - 1] = (durationStack[durationStack.length - 1] ?? 0) + d;',
+      ),
+    ).toBe(1);
   });
 });

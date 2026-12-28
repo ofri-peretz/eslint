@@ -172,7 +172,7 @@ describe('react-features: the four JSX scope rules', () => {
       overrideConfigFile: true,
       overrideConfig: [
         {
-          plugins: { 'react-features': plugin },
+          plugins: { 'react-features': plugin as never },
           rules: { [`react-features/${rule}`]: 'error' },
         },
       ],

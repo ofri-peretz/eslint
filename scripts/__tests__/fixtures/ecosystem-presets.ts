@@ -78,7 +78,7 @@ export const flagship: readonly FlatConfig[] = [
   (mongoConfigs as ConfigMap)['flagship']!,
   (jwtConfigs as ConfigMap)['flagship']!,
   (browserConfigs as ConfigMap)['flagship']!,
-  (reactFeaturesConfigs as ConfigMap)['flagship']!,
+  reactFeaturesConfigs.flagship,
   (reactA11yConfigs as ConfigMap)['flagship']!,
   (vercelAiConfigs as ConfigMap)['flagship']!,
 ];
@@ -118,7 +118,7 @@ export const quality: readonly FlatConfig[] = [
  * Apply only to JSX/TSX files.
  */
 export const react: readonly FlatConfig[] = [
-  (reactFeaturesConfigs as ConfigMap)['recommended']!,
+  reactFeaturesConfigs.recommended,
   (reactA11yConfigs as ConfigMap)['recommended']!,
 ];
 
@@ -134,7 +134,7 @@ export const react: readonly FlatConfig[] = [
  * preset too.
  */
 export const componentApi: readonly FlatConfig[] = [
-  (reactFeaturesConfigs as ConfigMap)['componentApi']!,
+  reactFeaturesConfigs.componentApi,
 ];
 
 /**

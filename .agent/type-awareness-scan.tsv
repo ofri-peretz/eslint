@@ -793,6 +793,15 @@ maintainability	function-return-type	aware
 maintainability	no-return-type-any	aware	
 maintainability	no-selector-parameter	aware	
 maintainability	no-useless-intersection	aware	
+modernization	prefer-blob-reading-methods	unaware	
+modernization	prefer-block-statement-over-iife	unaware	
+modernization	prefer-boolean-return	unaware	
+modernization	prefer-classlist-toggle	unaware	
+modernization	prefer-combined-guards	unaware	
+modernization	prefer-continue	unaware	
+modernization	prefer-default-parameters	optional	
+modernization	prefer-direct-iteration	optional	
+modernization	prefer-await	optional	
 reliability	no-array-sort-for-min-max	aware	
 reliability	no-array-splice	aware	
 reliability	no-async-iterator-callback	aware	
