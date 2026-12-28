@@ -606,6 +606,11 @@ jobs:
       # tarball and is ~2.5min — too slow for every push, kept for pre-release.
       - name: Runtime dependency check (published packages must be requirable)
         run: npm run verify:runtime-deps
+      # `import { rule } from 'eslint-plugin-x'` on the LOWEST Node each
+      # package's `engines` admits. This job's own Node reads named exports with
+      # a newer scanner that hides the failure.
+      - name: Named ESM exports on the lowest supported Node
+        run: npm run verify:esm-named-exports
       # Packaging lock that reads devkit's own dist/. It lives here, not in the
       # unit suite, so `test` does not have to dependOn `build` — a unit test
       # should never wait on a compile. Same invariant as the step above,
