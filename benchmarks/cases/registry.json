@@ -11303,6 +11303,702 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0456",
+      "added": "2026-12-26",
+      "title": "Sorting numbers only to read one end is an O(n log n) min/max",
+      "rationale": "Sorting numbers only to read one end is an O(n log n) min/max. Matches unicorn/no-array-sort-for-min-max; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [3, 1];\nexport const x = a.toSorted((p, q) => p - q)[0];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-array-sort-for-min-max",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-array-sort-for-min-max.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0457",
+      "added": "2026-12-26",
+      "title": "A local array changed by splice can be replaced by toSpliced",
+      "rationale": "A local array changed by splice can be replaced by toSpliced. Matches unicorn/no-array-splice; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f() {\n  let a = [1, 2, 3];\n  a.splice(1, 1);\n  return a.length;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-array-splice",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-array-splice.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0458",
+      "added": "2026-12-26",
+      "title": "A synchronous iterator helper does not await its callback",
+      "rationale": "A synchronous iterator helper does not await its callback. Matches unicorn/no-async-iterator-callback; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = [1].values().filter(async (v) => v);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-async-iterator-callback",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-async-iterator-callback.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0459",
+      "added": "2026-12-26",
+      "title": "A File built from one Blob only to be handed where a Blob is taken is waste",
+      "rationale": "A File built from one Blob only to be handed where a Blob is taken is waste. Matches unicorn/no-blob-to-file; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const b = new Blob([\"a\"]);\nconst f = new File([b], \"a.txt\");\nexport const u = URL.createObjectURL(f);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-blob-to-file",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-blob-to-file.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0460",
+      "added": "2026-12-26",
+      "title": "`break` in a nested loop leaves only the inner loop",
+      "rationale": "`break` in a nested loop leaves only the inner loop. Matches unicorn/no-break-in-nested-loop; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "for (const a of xs) {\n  for (const b of a) {\n    if (b) break;\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-break-in-nested-loop",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-break-in-nested-loop.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0461",
+      "added": "2026-12-26",
+      "title": "A canvas encoded or read back only to be drawn again can be drawn directly",
+      "rationale": "A canvas encoded or read back only to be drawn again can be drawn directly. Matches unicorn/no-canvas-to-image; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export async function f(ctx) {\n  const canvas = document.createElement(\"canvas\");\n  ctx.drawImage(await loadImage(canvas.toDataURL()), 0, 0);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-canvas-to-image",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-canvas-to-image.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0462",
+      "added": "2026-12-26",
+      "title": "Bracket access on a Map or Set reads a property, not an entry",
+      "rationale": "Bracket access on a Map or Set reads a property, not an entry. Matches unicorn/no-collection-bracket-access; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const m = new Map();\nexport const x = (k) => m[k];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-collection-bracket-access",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-collection-bracket-access.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0463",
+      "added": "2026-12-26",
+      "title": "An existence test with a runtime key also matches inherited names",
+      "rationale": "An existence test with a runtime key also matches inherited names. Matches unicorn/no-computed-property-existence-check; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const o = {};\nexport function f(k) {\n  if (o[k]) return 1;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-computed-property-existence-check",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-computed-property-existence-check.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0464",
+      "added": "2026-12-26",
+      "title": "A minimum above its maximum leaves no valid value",
+      "rationale": "A minimum above its maximum leaves no valid value. Matches unicorn/no-conflicting-constraints; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = <input minLength={6} maxLength={5} />;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-conflicting-constraints",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-conflicting-constraints.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0465",
+      "added": "2026-12-26",
+      "title": "A declaration an early exit never reads can move below the exit",
+      "rationale": "A declaration an early exit never reads can move below the exit. Matches unicorn/no-declarations-before-early-exit; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(s) {\n  const r = 1;\n  if (s) return;\n  return r;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-declarations-before-early-exit",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-declarations-before-early-exit.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0466",
+      "added": "2026-12-26",
+      "title": "Built-in error properties have their own constructor arguments",
+      "rationale": "Built-in error properties have their own constructor arguments. Matches unicorn/no-error-property-assignment; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const e = new Error();\ne.name = \"x\";\nthrow e;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-error-property-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-error-property-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0467",
+      "added": "2026-12-26",
+      "title": "A file with a shebang is run, not imported",
+      "rationale": "A file with a shebang is run, not imported. Matches unicorn/no-exports-in-scripts; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "#!/usr/bin/env node\nexport const a = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-exports-in-scripts",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-exports-in-scripts.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0468",
+      "added": "2026-12-26",
+      "title": "An index loop that only reads each element can be for-of",
+      "rationale": "An index loop that only reads each element can be for-of. Matches unicorn/no-for-loop; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(a) {\n  for (let i = 0; i < a.length; i++) {\n    use(a[i]);\n  }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-for-loop",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-for-loop.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0469",
+      "added": "2026-12-26",
+      "title": "Assigning a property on the global object leaks state",
+      "rationale": "Assigning a property on the global object leaks state. Matches unicorn/no-global-object-property-assignment; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "window.total = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-global-object-property-assignment",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-global-object-property-assignment.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0470",
+      "added": "2026-12-26",
+      "title": "A value mutated right after it is created can be created complete",
+      "rationale": "A value mutated right after it is created can be created complete. Matches unicorn/no-immediate-mutation; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [1];\na.push(2);\nexport { a };\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-immediate-mutation",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-immediate-mutation.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0471",
+      "added": "2026-12-26",
+      "title": "Overriding half of an accessor pair hides the inherited other half",
+      "rationale": "Overriding half of an accessor pair hides the inherited other half. Matches unicorn/no-incomplete-accessor-override; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class B {\n  get v() { return 1; }\n  set v(x) {}\n}\nexport class A extends B {\n  get v() { return 2; }\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-incomplete-accessor-override",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-incomplete-accessor-override.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0472",
+      "added": "2026-12-26",
+      "title": "querySelectorAll to take the first match, or tested as a boolean",
+      "rationale": "querySelectorAll to take the first match, or tested as a boolean. Matches unicorn/no-incorrect-query-selector; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = document.querySelectorAll(\".a\")[0];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-incorrect-query-selector",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-incorrect-query-selector.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0473",
+      "added": "2026-12-26",
+      "title": "`{name}` in a template, with `name` in scope, is a missing `$`",
+      "rationale": "`{name}` in a template, with `name` in scope, is a missing `$`. Matches unicorn/no-incorrect-template-string-interpolation; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const name = 1;\nexport const x = `Hello {name}`;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-incorrect-template-string-interpolation",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-incorrect-template-string-interpolation.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0474",
+      "added": "2026-12-26",
+      "title": "A built-in called with fewer or more arguments than it takes",
+      "rationale": "A built-in called with fewer or more arguments than it takes. Matches unicorn/no-invalid-argument-count; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = Math.abs(1, 2);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-argument-count",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-argument-count.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0475",
+      "added": "2026-12-26",
+      "title": "A boolean attribute is on whatever its value says",
+      "rationale": "A boolean attribute is on whatever its value says. Matches unicorn/no-invalid-boolean-attribute-value; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "document.createElement('input').setAttribute('disabled', 'false');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-boolean-attribute-value",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-boolean-attribute-value.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0476",
+      "added": "2026-12-26",
+      "title": "A DOMTokenList token cannot be empty or contain whitespace",
+      "rationale": "A DOMTokenList token cannot be empty or contain whitespace. Matches unicorn/no-invalid-dom-token; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const f = (el) => el.classList.add('');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-dom-token",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-dom-token.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0477",
+      "added": "2026-12-26",
+      "title": "A GET or HEAD request cannot carry a body",
+      "rationale": "A GET or HEAD request cannot carry a body. Matches unicorn/no-invalid-fetch-options; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = fetch(\"/a\", { method: \"GET\", body: \"b\" });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-fetch-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-fetch-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0478",
+      "added": "2026-12-26",
+      "title": "A malformed `accept` entry filters nothing",
+      "rationale": "A malformed `accept` entry filters nothing. Matches unicorn/no-invalid-file-input-accept; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = <input type=\"file\" accept=\"png\" />;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-file-input-accept",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-file-input-accept.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0479",
+      "added": "2026-12-26",
+      "title": "An option value the Intl constructor rejects throws at run time",
+      "rationale": "An option value the Intl constructor rejects throws at run time. Matches unicorn/no-invalid-intl-options; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = new Intl.NumberFormat('en', { style: 'money' });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-intl-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-intl-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0480",
+      "added": "2026-12-26",
+      "title": "A descriptor that mixes kinds or has a non-callable accessor throws",
+      "rationale": "A descriptor that mixes kinds or has a non-callable accessor throws. Matches unicorn/no-invalid-property-descriptor; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const f = (o, k) => Object.defineProperty(o, k, { get() {}, value: 1 });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-property-descriptor",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-property-descriptor.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0481",
+      "added": "2026-12-26",
+      "title": "A status out of range, or a body with a null-body status, throws",
+      "rationale": "A status out of range, or a body with a null-body status, throws. Matches unicorn/no-invalid-response-options; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = new Response('x', { status: 600 });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-response-options",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-response-options.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0482",
+      "added": "2026-12-26",
+      "title": "setProperty takes CSS names, and priority as its own argument",
+      "rationale": "setProperty takes CSS names, and priority as its own argument. Matches unicorn/no-invalid-style-set-property; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const f = (el) => el.style.setProperty('backgroundColor', 'red');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-style-set-property",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-style-set-property.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0483",
+      "added": "2026-12-26",
+      "title": "A Temporal value rejects units it does not carry",
+      "rationale": "A Temporal value rejects units it does not carry. Matches unicorn/no-invalid-temporal-arithmetic; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const x = Temporal.Now.instant().add({ days: 1 });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-temporal-arithmetic",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-temporal-arithmetic.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0484",
+      "added": "2026-12-26",
+      "title": "`URL#protocol` always ends in a colon",
+      "rationale": "`URL#protocol` always ends in a colon. Matches unicorn/no-invalid-url-protocol-comparison; nothing in this repo reported it. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const f = (u) => new URL(u).protocol === 'https';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "reliability/no-invalid-url-protocol-comparison",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-reliability/src/rules/reliability/no-invalid-url-protocol-comparison.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

@@ -60,7 +60,11 @@ const RE_URL = /(http|https):\/\/[a-zA-Z0-9./?=_%:-]*/;
 const RE_EMAIL = /\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,6}\b/;
 
 const trackedFiles = (): string[] =>
-  execFileSync('git', ['ls-files', '-z'], { cwd: REPO_ROOT, encoding: 'utf8' })
+  execFileSync('git', ['ls-files', '-z'], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    maxBuffer: 1 << 26,
+  })
     .split('\0')
     .filter(Boolean);
 

@@ -47,7 +47,11 @@ const readJson = <T>(file: string): T =>
   JSON.parse(fs.readFileSync(path.join(REPO_ROOT, file), 'utf8')) as T;
 
 const trackedFiles = (): string[] =>
-  execFileSync('git', ['ls-files', '-z'], { cwd: REPO_ROOT, encoding: 'utf8' })
+  execFileSync('git', ['ls-files', '-z'], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    maxBuffer: 1 << 26,
+  })
     .split('\0')
     .filter(Boolean);
 
