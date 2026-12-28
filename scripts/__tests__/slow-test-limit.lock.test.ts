@@ -1,7 +1,7 @@
 /**
  * A slow test file fails CI, and only there.
  *
- * @provenBy {"file":"scripts/lib/slow-test-limit.ts","find":"if (slow.length > 0) process.exitCode = 1;","replace":""}
+ * @provenBy {"file":"scripts/lib/slow-test-limit.ts","find":"if (!recheck(paths)) process.exitCode = 1;","replace":""}
  * @provenBy {"file":"scripts/lib/slow-test-limit.ts","find":"ms > (slower[file] ?? limit)","replace":"ms > Infinity"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"          SCRIPT_TESTS_MAX_MS: 5000","replace":""}
  * @provenBy {"file":"scripts/__tests__/vitest.config.mts","find":"        slowTestLimit(MAX_MS),","replace":""}
@@ -27,7 +27,7 @@ describe('slow test limit', () => {
 
   it('fails the run and names the slow file', () => {
     const error = vi.spyOn(console, 'error').mockImplementation(() => {});
-    slowTestLimit(1000).onTestRunEnd([
+    slowTestLimit(1000, true).onTestRunEnd([
       timed('fast.test.ts', 1000),
       timed('slow.test.ts', 1001),
     ]);
@@ -36,6 +36,22 @@ describe('slow test limit', () => {
     expect(code).toBe(1);
     expect(error).toHaveBeenCalledTimes(1);
     expect(error.mock.calls[0]?.[0]).toContain('slow.test.ts took 1001 ms');
+  });
+
+  it('times a slow file again alone, and lets that run decide', () => {
+    vi.spyOn(console, 'log').mockImplementation(() => {});
+    const modules = [timed('fast.test.ts', 5), timed('slow.test.ts', 1001)];
+    const codes = [true, false].map((fast) => {
+      const recheck = vi.fn(() => fast);
+      process.exitCode = 0;
+      slowTestLimit(1000, false, recheck).onTestRunEnd(modules);
+      expect(recheck).toHaveBeenCalledExactlyOnceWith([
+        '/repo/scripts/__tests__/slow.test.ts',
+      ]);
+      return process.exitCode;
+    });
+    process.exitCode = before;
+    expect(codes).toEqual([0, 1]);
   });
 
   it('leaves a fast run alone', () => {
