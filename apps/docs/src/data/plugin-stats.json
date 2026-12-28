@@ -21,7 +21,7 @@
       "rules": 36,
       "description": "ESLint security rules for secure coding — detects LDAP, XPath, XXE, GraphQL and template injection, unsafe deserialization, ReDoS, missing authentication, and PII in logs",
       "category": "security",
-      "version": "6.8.0",
+      "version": "6.9.0",
       "published": true
     },
     {
@@ -221,7 +221,7 @@
       "rules": 42,
       "description": "ESLint modernization rules for JavaScript — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)",
       "category": "quality",
-      "version": "4.4.0",
+      "version": "4.5.0",
       "published": true
     },
     {
