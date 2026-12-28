@@ -28,6 +28,15 @@ describe('eslint-plugin-modernization plugin interface', () => {
       'prefer-add-event-listener-options',
       'prefer-aggregate-error',
       'prefer-array-find',
+      'prefer-await',
+      'prefer-direct-iteration',
+      'prefer-default-parameters',
+      'prefer-continue',
+      'prefer-combined-guards',
+      'prefer-classlist-toggle',
+      'prefer-boolean-return',
+      'prefer-block-statement-over-iife',
+      'prefer-blob-reading-methods',
       'prefer-array-some',
       'prefer-array-slice',
       'prefer-array-last-methods',
@@ -48,7 +57,7 @@ describe('eslint-plugin-modernization plugin interface', () => {
       'no-new-array',
       'prefer-math-trunc',
     ]);
-    expect(ruleKeys.length).toBe(33);
+    expect(ruleKeys.length).toBe(42);
   });
 
   describe('configurations', () => {

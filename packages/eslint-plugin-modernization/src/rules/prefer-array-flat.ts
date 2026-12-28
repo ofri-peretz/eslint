@@ -52,8 +52,7 @@ export const preferArrayFlat = createRule<RuleOptions, MessageIds>({
     const isIdentity = (node: TSESTree.Node | undefined): boolean => {
       const fn = inlineFunction(node);
       const [param] = fn?.params ?? [];
-      if (!fn || fn.params.length !== 1 || param.type !== 'Identifier')
-        return false;
+      if (!fn || param?.type !== 'Identifier') return false;
       const ret = returnedExpression(fn);
       return ret?.type === 'Identifier' && ret.name === param.name;
     };
@@ -80,6 +79,12 @@ export const preferArrayFlat = createRule<RuleOptions, MessageIds>({
       );
     };
 
+    const isInertThisArg = (node: TSESTree.Node | undefined): boolean =>
+      node === undefined ||
+      node.type === 'Identifier' ||
+      node.type === 'ThisExpression' ||
+      node.type === 'Literal';
+
     const isEmptyArray = (node: TSESTree.Node | undefined): boolean =>
       node?.type === 'ArrayExpression' && node.elements.length === 0;
 
@@ -101,11 +106,19 @@ export const preferArrayFlat = createRule<RuleOptions, MessageIds>({
 
         if (
           m.name === 'flatMap' &&
-          m.args.length === 1 &&
+          m.args.length >= 1 &&
+          m.args.length <= 2 &&
           isIdentity(m.args[0]) &&
           mayBeArray(context, m.object)
         )
-          return report(fix);
+          // dropping an extra parameter or a `thisArg` must not drop any behaviour
+          return report(
+            inlineFunction(m.args[0])!.params.every(
+              (p) => p.type === 'Identifier',
+            ) && isInertThisArg(m.args[1])
+              ? fix
+              : null,
+          );
         if (
           m.name === 'reduce' &&
           m.args.length === 2 &&

@@ -25,7 +25,10 @@ describe('prefer-event-target', () => {
     ruleTester.run('detect EventEmitter import', preferEventTarget, {
       valid: [
         // EventTarget is fine
-        { name: 'EventTarget is the platform-native emitter', code: 'class MyEmitter extends EventTarget {}' },
+        {
+          name: 'EventTarget is the platform-native emitter',
+          code: 'class MyEmitter extends EventTarget {}',
+        },
         // Allow when option is set
         {
           code: 'import { EventEmitter } from "events";',
@@ -134,25 +137,32 @@ describe('prefer-event-target', () => {
   });
 
   describe('ClassExpression extends', () => {
-    ruleTester.run('detect ClassExpression extends EventEmitter', preferEventTarget, {
-      valid: [
-        // ClassExpression extending EventTarget is fine
-        { code: 'const MyEmitter = class extends EventTarget {};' },
-      ],
-      invalid: [
-        // ClassExpression extending EventEmitter
-        {
-          code: 'const MyEmitter = class extends EventEmitter {};',
-          errors: [{ messageId: 'preferEventTarget' }],
-        },
-        // ClassExpression extending events.EventEmitter (MemberExpression superclass)
-        // Rule fires on both MemberExpression and class-extends visitors
-        {
-          code: 'const MyEmitter = class extends events.EventEmitter {};',
-          errors: [{ messageId: 'preferEventTarget' }, { messageId: 'preferEventTarget' }],
-        },
-      ],
-    });
+    ruleTester.run(
+      'detect ClassExpression extends EventEmitter',
+      preferEventTarget,
+      {
+        valid: [
+          // ClassExpression extending EventTarget is fine
+          { code: 'const MyEmitter = class extends EventTarget {};' },
+        ],
+        invalid: [
+          // ClassExpression extending EventEmitter
+          {
+            code: 'const MyEmitter = class extends EventEmitter {};',
+            errors: [{ messageId: 'preferEventTarget' }],
+          },
+          // ClassExpression extending events.EventEmitter (MemberExpression superclass)
+          // Rule fires on both MemberExpression and class-extends visitors
+          {
+            code: 'const MyEmitter = class extends events.EventEmitter {};',
+            errors: [
+              { messageId: 'preferEventTarget' },
+              { messageId: 'preferEventTarget' },
+            ],
+          },
+        ],
+      },
+    );
   });
 
   describe('require with node:events', () => {
@@ -184,7 +194,7 @@ describe('prefer-event-target', () => {
           code: "import { EventEmitter } from '@angular/core';\nclass Bus extends EventEmitter {}",
         },
         {
-          name: 'a class the file declares is not Node\'s EventEmitter',
+          name: "a class the file declares is not Node's EventEmitter",
           code: 'class EventEmitter { on() {} }\nclass Bus extends EventEmitter {}',
         },
         {
