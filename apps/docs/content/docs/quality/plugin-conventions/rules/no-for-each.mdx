@@ -1,0 +1,54 @@
+---
+title: no-for-each
+description: "Iteration uses for...of instead of forEach()."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details               |
+| ------------ | --------------------- |
+| **Severity** | Low                   |
+| **Auto-Fix** | None                  |
+| **Category** | Conventions           |
+| **Same as**  | `unicorn/no-for-each` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+items.forEach((item) => use(item));
+```
+
+### ✅ Correct
+
+```ts
+for (const item of items) use(item);
+```
+
+## Options
+
+`ignore` (string array, default `['Children', 'React.Children', 'R', 'pIteration']`) lists receivers to accept.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Every other receiver with a `forEach` method is reported, including `Map` and `Set`.
+
+## When Not To Use It
+
+Turn it off if your team prefers `forEach`.

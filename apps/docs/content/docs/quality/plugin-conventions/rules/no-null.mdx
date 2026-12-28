@@ -1,0 +1,54 @@
+---
+title: no-null
+description: "undefined is used instead of null."
+tags: ['conventions']
+category: quality
+autofix: false
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details           |
+| ------------ | ----------------- |
+| **Severity** | Low               |
+| **Auto-Fix** | None              |
+| **Category** | Conventions       |
+| **Same as**  | `unicorn/no-null` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+let user = null;
+```
+
+### ✅ Correct
+
+```ts
+let user;
+```
+
+## Options
+
+`checkArguments` (boolean, default `true`) reports `null` passed to a call. `checkStrictEquality` (boolean, default `false`) reports `=== null`.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- `== null`, `Object.create(null)`, `useRef(null)`, `createContext(null)` and `insertBefore` are accepted.
+
+## When Not To Use It
+
+Turn it off where APIs or database rows use `null`.
