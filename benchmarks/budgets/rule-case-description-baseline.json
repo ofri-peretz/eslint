@@ -248,7 +248,7 @@
     "node-security/no-unsafe-buffer-alloc": 133,
     "node-security/no-unsafe-dynamic-require": 62,
     "node-security/no-weak-cipher-algorithm": 19,
-    "node-security/no-weak-hash-algorithm": 67,
+    "node-security/no-weak-hash-algorithm": 64,
     "node-security/no-zip-slip": 36,
     "node-security/prefer-native-crypto": 42,
     "node-security/require-aead-tag-verification": 18,
