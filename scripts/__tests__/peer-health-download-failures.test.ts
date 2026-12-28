@@ -45,7 +45,16 @@ function stubFetch(
   }) as typeof globalThis.fetch;
 }
 
+/** The retry waits 500ms; fake timers run that wait out at once. */
+async function weeklyDownloads(pkg: string) {
+  vi.useFakeTimers();
+  const result = fetchWeeklyDownloads(pkg);
+  await vi.runAllTimersAsync();
+  return result;
+}
+
 afterEach(() => {
+  vi.useRealTimers();
   globalThis.fetch = realFetch;
   vi.restoreAllMocks();
 });
@@ -53,7 +62,7 @@ afterEach(() => {
 describe('fetchWeeklyDownloads', () => {
   it('reports an error when the registry never answers', async () => {
     stubFetch({ status: 503 }, { status: 503 });
-    const r = await fetchWeeklyDownloads('eslint-plugin-typeorm-security');
+    const r = await weeklyDownloads('eslint-plugin-typeorm-security');
     expect(r.downloads).toBeNull();
     // The whole point: a failure is distinguishable from an absence.
     expect(r.error).toBeTruthy();
@@ -62,20 +71,20 @@ describe('fetchWeeklyDownloads', () => {
 
   it('reports an error when the connection throws', async () => {
     stubFetch(new Error('ECONNRESET'), new Error('ECONNRESET'));
-    const r = await fetchWeeklyDownloads('eslint-plugin-knex-security');
+    const r = await weeklyDownloads('eslint-plugin-knex-security');
     expect(r.downloads).toBeNull();
     expect(r.error).toContain('ECONNRESET');
   });
 
   it('retries once, so a single transient miss is not published as data', async () => {
     stubFetch({ status: 503 }, { status: 200, body: { downloads: 584 } });
-    const r = await fetchWeeklyDownloads('eslint-plugin-typeorm-security');
+    const r = await weeklyDownloads('eslint-plugin-typeorm-security');
     expect(r).toEqual({ downloads: 584, error: null });
   });
 
   it('treats 404 as absence, not failure — the registry did answer', async () => {
     stubFetch({ status: 404 });
-    const r = await fetchWeeklyDownloads('eslint-plugin-does-not-exist');
+    const r = await weeklyDownloads('eslint-plugin-does-not-exist');
     expect(r).toEqual({ downloads: null, error: null });
   });
 
@@ -84,13 +93,13 @@ describe('fetchWeeklyDownloads', () => {
     // rewritten to null — `eslint-plugin-supabase-security` entered the
     // snapshot at exactly this value.
     stubFetch({ status: 200, body: { downloads: 0 } });
-    const r = await fetchWeeklyDownloads('eslint-plugin-supabase-security');
+    const r = await weeklyDownloads('eslint-plugin-supabase-security');
     expect(r).toEqual({ downloads: 0, error: null });
   });
 
   it('errors when the response carries no downloads field', async () => {
     stubFetch({ status: 200, body: {} }, { status: 200, body: {} });
-    const r = await fetchWeeklyDownloads('eslint-plugin-mysql-security');
+    const r = await weeklyDownloads('eslint-plugin-mysql-security');
     expect(r.downloads).toBeNull();
     expect(r.error).toContain('downloads');
   });
@@ -101,7 +110,7 @@ describe('fetchWeeklyDownloads retry policy', () => {
     // Second queued response would succeed; reaching it means we retried
     // something that will never change its answer.
     stubFetch({ status: 403 }, { status: 200, body: { downloads: 999 } });
-    const r = await fetchWeeklyDownloads('eslint-plugin-forbidden');
+    const r = await weeklyDownloads('eslint-plugin-forbidden');
     expect(r.downloads).toBeNull();
     expect(r.error).toContain('403');
   });
@@ -109,7 +118,7 @@ describe('fetchWeeklyDownloads retry policy', () => {
   it('retries 429 and 408, which do recover', async () => {
     for (const status of [429, 408]) {
       stubFetch({ status }, { status: 200, body: { downloads: 12 } });
-      const r = await fetchWeeklyDownloads('eslint-plugin-rate-limited');
+      const r = await weeklyDownloads('eslint-plugin-rate-limited');
       expect(r, `HTTP ${status} should be retried`).toEqual({
         downloads: 12,
         error: null,

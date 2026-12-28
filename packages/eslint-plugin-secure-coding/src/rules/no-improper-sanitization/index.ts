@@ -828,6 +828,294 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
       }
     };
 
+    /** The one declaration a name resolves to, if there is exactly one. */
+    const soleDefinition = (id: TSESTree.Identifier) => {
+      let scope: TSESLint.Scope.Scope | null = sourceCode.getScope(id);
+      while (scope) {
+        const variable = scope.set.get(id.name);
+        if (variable) {
+          return variable.defs.length === 1 ? variable.defs[0] : undefined;
+        }
+        scope = scope.upper;
+      }
+      return undefined;
+    };
+
+    /**
+     * Is this a function of this file that writes `&lt;` or replaces every `<`?
+     * What the function does decides, not what it is called.
+     */
+    const isLocalEscaper = (callee: TSESTree.Identifier): boolean => {
+      const definition = soleDefinition(callee)?.node;
+      const fn =
+        definition?.type === AST_NODE_TYPES.VariableDeclarator
+          ? definition.init
+          : definition;
+      if (
+        fn?.type !== AST_NODE_TYPES.FunctionDeclaration &&
+        fn?.type !== AST_NODE_TYPES.FunctionExpression &&
+        fn?.type !== AST_NODE_TYPES.ArrowFunctionExpression
+      ) {
+        return false;
+      }
+      const writesEntity = (node: TSESTree.Node): boolean =>
+        (node.type === AST_NODE_TYPES.Literal &&
+          (node.value === '&lt;' ||
+            // `.replace(/[&<>"']/g, (c) => ENTITIES[c])`: every `<` is replaced,
+            // the entity itself sits in a table elsewhere.
+            ('regex' in node &&
+              node.regex.flags.includes('g') &&
+              /^\[(?!\^)[^\]]*<[^\]]*\]$/.test(node.regex.pattern) &&
+              node.parent.type === AST_NODE_TYPES.CallExpression &&
+              node.parent.callee.type === AST_NODE_TYPES.MemberExpression &&
+              propertyName(node.parent.callee) === 'replace'))) ||
+        Object.entries(node).some(
+          ([key, child]) =>
+            key !== 'parent' &&
+            (Array.isArray(child) ? child : [child]).some(
+              (item) =>
+                typeof (item as { type?: unknown } | null)?.type === 'string' &&
+                writesEntity(item as TSESTree.Node),
+            ),
+        );
+      return writesEntity(fn.body);
+    };
+
+    /** `escapeHtml` / `DOMPurify.sanitize` / `encodeURIComponent`… */
+    const sanitizerNames = () =>
+      new Set([
+        ...safeSanitizers,
+        ...trustedSanitizers,
+        'escapeHtml',
+        'escapeHTML',
+        'htmlEscape',
+      ]);
+    const calleeName = (callee: TSESTree.Node): string | undefined => {
+      if (callee.type === 'Identifier') return callee.name;
+      if (
+        callee.type === 'MemberExpression' &&
+        callee.object.type === 'Identifier' &&
+        callee.property.type === 'Identifier'
+      ) {
+        return `${callee.object.name}.${callee.property.name}`;
+      }
+      return undefined;
+    };
+
+    /** Initializers being resolved; a const cycle terminates as unsafe. */
+    const resolving = new Set<TSESTree.Node>();
+    /**
+     * Every leaf is either text the developer typed or a value that has
+     * been run through a sanitizer — nothing an attacker controls
+     * reaches the sink unescaped.
+     */
+    const isSafeText = (expr: TSESTree.Node): boolean => {
+      if (expr.type === 'Literal') {
+        // A number, a boolean or `null` cannot carry markup, so it cannot
+        // be the thing that needs escaping. Excluding them made one
+        // primitive poison the whole payload: `res.json([{ id: 1, text:
+        // "You don't have permission" }])` — an id field beside the
+        // string — put the array back on the dangerous-character path and
+        // reported the apostrophe again. A regex literal is deliberately
+        // NOT here; `expr.value` is a RegExp object and its source can
+        // contain `<`.
+        if (
+          expr.value === null ||
+          typeof expr.value === 'number' ||
+          typeof expr.value === 'boolean' ||
+          typeof expr.value === 'bigint'
+        ) {
+          return true;
+        }
+        return typeof expr.value === 'string';
+      }
+      if (expr.type === 'TemplateLiteral') {
+        return expr.expressions.every((inner) => isSafeText(inner));
+      }
+      // A `const` bound once to safe text IS that text. `let`, `var`,
+      // parameters and imports can change or come from elsewhere, so
+      // they stay unresolved.
+      if (expr.type === 'Identifier') {
+        const init = constInitializer(expr);
+        if (init === undefined || resolving.has(init)) return false;
+        resolving.add(init);
+        const safe = isSafeText(init);
+        resolving.delete(init);
+        return safe;
+      }
+      // Every unary operator yields a number, a boolean, a type name or
+      // `undefined`, and every binary operator but `+` a number or a
+      // boolean: none of them can carry markup.
+      // `'<p>Total: ' + price * qty + '</p>'` has nothing to escape.
+      if (expr.type === 'UnaryExpression') return true;
+      if (expr.type === 'BinaryExpression') {
+        return (
+          expr.operator !== '+' ||
+          (isSafeText(expr.left) && isSafeText(expr.right))
+        );
+      }
+      // A choice is safe when everything it can yield is.
+      if (expr.type === 'ConditionalExpression') {
+        return isSafeText(expr.consequent) && isSafeText(expr.alternate);
+      }
+      if (expr.type === 'LogicalExpression') {
+        return isSafeText(expr.left) && isSafeText(expr.right);
+      }
+      // A tag receives the values apart from the text and escapes them
+      // itself. `String.raw` is the one built-in tag, and it does not.
+      if (expr.type === 'TaggedTemplateExpression') {
+        return expr.tag.type === 'MemberExpression' &&
+          propertyName(expr.tag) === 'raw'
+          ? isSafeText(expr.quasi)
+          : true;
+      }
+      if (expr.type === 'ObjectExpression') {
+        return expr.properties.every(
+          (property) =>
+            property.type === 'Property' && isSafeText(property.value),
+        );
+      }
+      // The climb above already walks through arrays, but the safety
+      // test did not, so a literal nested in one fell straight to the
+      // dangerous-character check. `Response.json([{ children: [{ text:
+      // "You don't have permission…" }] }])` — the Vercel marketplace
+      // example — was reported three times on the apostrophe alone.
+      //
+      // A hole in the element list means something non-literal is
+      // being spread or elided, so it is not safe text.
+      if (
+        expr.type === AST_NODE_TYPES.TSSatisfiesExpression ||
+        expr.type === AST_NODE_TYPES.TSAsExpression ||
+        expr.type === AST_NODE_TYPES.TSNonNullExpression ||
+        expr.type === AST_NODE_TYPES.TSTypeAssertion
+      ) {
+        return isSafeText(expr.expression);
+      }
+      if (expr.type === AST_NODE_TYPES.ArrayExpression) {
+        // `null` here is a HOLE (`[1, , 3]`), not a null literal — the
+        // parser models the two differently. A hole evaluates to
+        // `undefined`, which cannot carry markup either, so it is safe
+        // for the same reason the primitives above are.
+        return expr.elements.every(
+          (element) => element === null || isSafeText(element),
+        );
+      }
+      // `.length` is a number in every JavaScript engine, and a number
+      // cannot carry markup. `res.send('<p>Users online: ' + ids.length +
+      // '</p>')` (express `examples/online/index.js:53`) was reported as
+      // an unescaped interpolation; there is nothing to escape.
+      //
+      // Non-computed only: `obj['length']` is the same property, but
+      // `obj[length]` reads a variable, and this guard must not be a way
+      // to smuggle an attacker-controlled key past the check.
+      if (expr.type === 'MemberExpression' && propertyName(expr) === 'length') {
+        return true;
+      }
+      if (expr.type === 'CallExpression') {
+        const callee = expr.callee;
+        // ['<h1>', '<li>…'].join('\n') — express/examples/resource
+        // builds eight lines of static markup this way, and every one
+        // of them was reported.
+        if (
+          callee.type === 'MemberExpression' &&
+          propertyName(callee) === 'join' &&
+          callee.object.type === 'ArrayExpression'
+        ) {
+          // Joined text is safe exactly when the array is.
+          return isSafeText(callee.object);
+        }
+        // `items.map((i) => `<li>${escapeHtml(i)}</li>`).join('')`: the
+        // text is what the callback returns.
+        if (
+          callee.type === 'MemberExpression' &&
+          propertyName(callee) === 'join' &&
+          callee.object.type === 'CallExpression' &&
+          callee.object.callee.type === 'MemberExpression' &&
+          propertyName(callee.object.callee) === 'map'
+        ) {
+          const [callback] = callee.object.arguments;
+          return (
+            callback?.type === 'ArrowFunctionExpression' &&
+            callback.body.type !== 'BlockStatement' &&
+            isSafeText(callback.body)
+          );
+        }
+        // @vocabulary ECMAScript: these return a number
+        if (
+          callee.type === 'Identifier' &&
+          namesOneOf(callee.name, ['Number', 'parseInt', 'parseFloat'])
+        ) {
+          return true;
+        }
+        if (callee.type === 'Identifier' && isLocalEscaper(callee)) {
+          return true;
+        }
+        // `res.send('user ' + escapeHtml(req.params.uid) + "'s pets")`
+        // — this rule exists to demand escaping, and was reporting the
+        // code that escapes. Only *named* sanitizers count; an
+        // arbitrary call still taints the concatenation.
+        const name = calleeName(callee);
+        return name !== undefined && sanitizerNames().has(name);
+      }
+      return false;
+    };
+
+    /** An opening or closing tag the author typed. */
+    const HTML_TAG = /<\/?[a-z][a-z0-9-]*(?=[\s/>]|$)/i;
+
+    /**
+     * The `res.send(…)`, `res.write(…)` or `res.end(…)` whose text this template
+     * is part of. The receiver has to start at a function parameter: that is how
+     * a handler gets its response, and it leaves out the terminal and the files
+     * and sockets a module opened itself.
+     */
+    const responseCall = (
+      template: TSESTree.TemplateLiteral,
+    ): TSESTree.CallExpression | undefined => {
+      let current: TSESTree.Node = template;
+      let parent = current.parent as TSESTree.Node;
+      while (
+        (parent.type === AST_NODE_TYPES.BinaryExpression &&
+          parent.operator === '+') ||
+        (parent.type === AST_NODE_TYPES.ConditionalExpression &&
+          parent.test !== current) ||
+        parent.type === AST_NODE_TYPES.LogicalExpression ||
+        parent.type === AST_NODE_TYPES.TemplateLiteral ||
+        parent.type === AST_NODE_TYPES.TSAsExpression ||
+        parent.type === AST_NODE_TYPES.TSNonNullExpression
+      ) {
+        current = parent;
+        parent = current.parent as TSESTree.Node;
+      }
+      if (
+        parent.type !== AST_NODE_TYPES.CallExpression ||
+        parent.arguments[0] !== current ||
+        parent.callee.type !== AST_NODE_TYPES.MemberExpression ||
+        // @vocabulary Express and node:http response API
+        !namesOneOf(propertyName(parent.callee), ['send', 'write', 'end'])
+      ) {
+        return undefined;
+      }
+      let receiver: TSESTree.Node = parent.callee;
+      for (;;) {
+        if (receiver.type === AST_NODE_TYPES.MemberExpression) {
+          receiver = receiver.object;
+        } else if (receiver.type === AST_NODE_TYPES.CallExpression) {
+          receiver = receiver.callee;
+        } else {
+          break;
+        }
+      }
+      return receiver.type === AST_NODE_TYPES.Identifier &&
+        soleDefinition(receiver)?.type === 'Parameter'
+        ? parent
+        : undefined;
+    };
+
+    /** Calls already reported, so one call gives one finding. */
+    const reportedTemplates = new WeakSet<TSESTree.Node>();
+    const reportedLiterals = new WeakSet<TSESTree.Node>();
+
     return {
       before() {
         const options = context.options[0] || {};
@@ -996,6 +1284,29 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
         }
       },
 
+      /** `` res.send(`<h1>${name}</h1>`) ``: HTML built around an unescaped value. */
+      TemplateLiteral(node: TSESTree.TemplateLiteral) {
+        if (!node.quasis.some((quasi) => HTML_TAG.test(quasi.value.raw))) {
+          return;
+        }
+        const call = responseCall(node);
+        if (
+          call === undefined ||
+          reportedTemplates.has(call) ||
+          reportedLiterals.has(call) ||
+          isSafeText(node) ||
+          safetyChecker.isSafe(node, context)
+        ) {
+          return;
+        }
+        reportedTemplates.add(call);
+        context.report({
+          node,
+          messageId: 'unsafeReplaceSanitization',
+          data: { filePath: filename, line: String(node.loc.start.line) },
+        });
+      },
+
       // Check string literals that might contain dangerous characters
       Literal(node: TSESTree.Literal) {
         if (typeof node.value !== 'string') {
@@ -1093,6 +1404,10 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
             crossedConstructor = true;
           }
           current = current.parent as TSESTree.Node;
+        }
+
+        if (sinkCall !== undefined && reportedTemplates.has(sinkCall)) {
+          return;
         }
 
         if (isInDangerousContext) {
@@ -1229,172 +1544,6 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
             return undefined;
           };
 
-          /** `escapeHtml` / `DOMPurify.sanitize` / `encodeURIComponent`… */
-          const sanitizerNames = new Set([
-            ...safeSanitizers,
-            ...trustedSanitizers,
-            'escapeHtml',
-            'escapeHTML',
-            'htmlEscape',
-          ]);
-          const calleeName = (callee: TSESTree.Node): string | undefined => {
-            if (callee.type === 'Identifier') return callee.name;
-            if (
-              callee.type === 'MemberExpression' &&
-              callee.object.type === 'Identifier' &&
-              callee.property.type === 'Identifier'
-            ) {
-              return `${callee.object.name}.${callee.property.name}`;
-            }
-            return undefined;
-          };
-
-          /** Initializers being resolved; a const cycle terminates as unsafe. */
-          const resolving = new Set<TSESTree.Node>();
-          /** The initializer of the `const` `identifier` resolves to, if any. */
-          const constInitializer = (
-            identifier: TSESTree.Identifier,
-          ): TSESTree.Expression | undefined => {
-            let scope: TSESLint.Scope.Scope | null =
-              sourceCode.getScope(identifier);
-            while (scope) {
-              const variable = scope.set.get(identifier.name);
-              if (variable) {
-                const def = variable.defs[0];
-                if (
-                  variable.defs.length === 1 &&
-                  def.type === 'Variable' &&
-                  def.parent.kind === 'const' &&
-                  def.node.id.type === AST_NODE_TYPES.Identifier &&
-                  def.node.init &&
-                  !resolving.has(def.node.init)
-                ) {
-                  return def.node.init;
-                }
-                return undefined;
-              }
-              scope = scope.upper;
-            }
-            return undefined;
-          };
-          /**
-           * Every leaf is either text the developer typed or a value that has
-           * been run through a sanitizer — nothing an attacker controls
-           * reaches the sink unescaped.
-           */
-          const isSafeText = (expr: TSESTree.Node): boolean => {
-            if (expr.type === 'Literal') {
-              // A number, a boolean or `null` cannot carry markup, so it cannot
-              // be the thing that needs escaping. Excluding them made one
-              // primitive poison the whole payload: `res.json([{ id: 1, text:
-              // "You don't have permission" }])` — an id field beside the
-              // string — put the array back on the dangerous-character path and
-              // reported the apostrophe again. A regex literal is deliberately
-              // NOT here; `expr.value` is a RegExp object and its source can
-              // contain `<`.
-              if (
-                expr.value === null ||
-                typeof expr.value === 'number' ||
-                typeof expr.value === 'boolean' ||
-                typeof expr.value === 'bigint'
-              ) {
-                return true;
-              }
-              return typeof expr.value === 'string';
-            }
-            if (expr.type === 'TemplateLiteral') {
-              return expr.expressions.every((inner) => isSafeText(inner));
-            }
-            // A `const` bound once to safe text IS that text. `let`, `var`,
-            // parameters and imports can change or come from elsewhere, so
-            // they stay unresolved.
-            if (expr.type === 'Identifier') {
-              const init = constInitializer(expr);
-              if (init === undefined) return false;
-              resolving.add(init);
-              const safe = isSafeText(init);
-              resolving.delete(init);
-              return safe;
-            }
-            // Every unary operator yields a number, a boolean, a type name or
-            // `undefined`, and every binary operator but `+` a number or a
-            // boolean: none of them can carry markup.
-            // `'<p>Total: ' + price * qty + '</p>'` has nothing to escape.
-            if (expr.type === 'UnaryExpression') return true;
-            if (expr.type === 'BinaryExpression') {
-              return (
-                expr.operator !== '+' ||
-                (isSafeText(expr.left) && isSafeText(expr.right))
-              );
-            }
-            if (expr.type === 'ObjectExpression') {
-              return expr.properties.every(
-                (property) =>
-                  property.type === 'Property' && isSafeText(property.value),
-              );
-            }
-            // The climb above already walks through arrays, but the safety
-            // test did not, so a literal nested in one fell straight to the
-            // dangerous-character check. `Response.json([{ children: [{ text:
-            // "You don't have permission…" }] }])` — the Vercel marketplace
-            // example — was reported three times on the apostrophe alone.
-            //
-            // A hole in the element list means something non-literal is
-            // being spread or elided, so it is not safe text.
-            if (
-              expr.type === AST_NODE_TYPES.TSSatisfiesExpression ||
-              expr.type === AST_NODE_TYPES.TSAsExpression ||
-              expr.type === AST_NODE_TYPES.TSNonNullExpression ||
-              expr.type === AST_NODE_TYPES.TSTypeAssertion
-            ) {
-              return isSafeText(expr.expression);
-            }
-            if (expr.type === AST_NODE_TYPES.ArrayExpression) {
-              // `null` here is a HOLE (`[1, , 3]`), not a null literal — the
-              // parser models the two differently. A hole evaluates to
-              // `undefined`, which cannot carry markup either, so it is safe
-              // for the same reason the primitives above are.
-              return expr.elements.every(
-                (element) => element === null || isSafeText(element),
-              );
-            }
-            // `.length` is a number in every JavaScript engine, and a number
-            // cannot carry markup. `res.send('<p>Users online: ' + ids.length +
-            // '</p>')` (express `examples/online/index.js:53`) was reported as
-            // an unescaped interpolation; there is nothing to escape.
-            //
-            // Non-computed only: `obj['length']` is the same property, but
-            // `obj[length]` reads a variable, and this guard must not be a way
-            // to smuggle an attacker-controlled key past the check.
-            if (
-              expr.type === 'MemberExpression' &&
-              propertyName(expr) === 'length'
-            ) {
-              return true;
-            }
-            if (expr.type === 'CallExpression') {
-              const callee = expr.callee;
-              // ['<h1>', '<li>…'].join('\n') — express/examples/resource
-              // builds eight lines of static markup this way, and every one
-              // of them was reported.
-              if (
-                callee.type === 'MemberExpression' &&
-                propertyName(callee) === 'join' &&
-                callee.object.type === 'ArrayExpression'
-              ) {
-                // Joined text is safe exactly when the array is.
-                return isSafeText(callee.object);
-              }
-              // `res.send('user ' + escapeHtml(req.params.uid) + "'s pets")`
-              // — this rule exists to demand escaping, and was reporting the
-              // code that escapes. Only *named* sanitizers count; an
-              // arbitrary call still taints the concatenation.
-              const name = calleeName(callee);
-              return name !== undefined && sanitizerNames.has(name);
-            }
-            return false;
-          };
-
           const argument = enclosingArgument(node as TSESTree.Node);
           const isBareLiteral = argument !== undefined && isSafeText(argument);
           const hasDangerousMarkup =
@@ -1419,6 +1568,7 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
               return;
             }
 
+            if (sinkCall !== undefined) reportedLiterals.add(sinkCall);
             context.report({
               node,
               messageId: 'unsafeReplaceSanitization',

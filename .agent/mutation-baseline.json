@@ -1856,6 +1856,13 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/consistent-conditional-object-spread": {
+          "score": 84.1,
+          "killed": 85,
+          "survived": 16,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/consistent-date-clone": {
           "score": 95.1,
           "killed": 39,
@@ -1863,10 +1870,31 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/consistent-destructuring": {
+          "score": 80.2,
+          "killed": 137,
+          "survived": 34,
+          "noCoverage": 0,
+          "timeout": 1
+        },
         "conventions/consistent-empty-array-spread": {
           "score": 92.1,
           "killed": 47,
           "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-export-decorator-position": {
+          "score": 87.8,
+          "killed": 29,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-function-style": {
+          "score": 89.7,
+          "killed": 132,
+          "survived": 15,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -1884,6 +1912,20 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/consistent-template-literal-escape": {
+          "score": 95.4,
+          "killed": 21,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/consistent-tuple-labels": {
+          "score": 95.6,
+          "killed": 22,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/declarations-in-global-scope": {
           "score": 100,
           "killed": 18,
@@ -1891,10 +1933,52 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/default-export-style": {
+          "score": 89.1,
+          "killed": 82,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/dom-node-dataset": {
+          "score": 88.4,
+          "killed": 92,
+          "survived": 12,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/elseif-without-else": {
           "score": 87.5,
           "killed": 14,
           "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/empty-brace-spaces": {
+          "score": 92,
+          "killed": 23,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/escape-case": {
+          "score": 93.7,
+          "killed": 60,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/explicit-length-check": {
+          "score": 94.2,
+          "killed": 33,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/explicit-timer-delay": {
+          "score": 89.2,
+          "killed": 50,
+          "survived": 6,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -1926,10 +2010,66 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/iteration-fallback-style": {
+          "score": 94.4,
+          "killed": 51,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/max-union-size": {
           "score": 92.3,
           "killed": 36,
           "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/name-replacements": {
+          "score": 92.1,
+          "killed": 35,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-array-reduce": {
+          "score": 90.7,
+          "killed": 49,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-asterisk-prefix-in-documentation-comments": {
+          "score": 91.3,
+          "killed": 21,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-await-expression-member": {
+          "score": 83.3,
+          "killed": 5,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-for-each": {
+          "score": 92.8,
+          "killed": 26,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-keyword-prefix": {
+          "score": 93.9,
+          "killed": 31,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-manually-wrapped-comments": {
+          "score": 80.3,
+          "killed": 49,
+          "survived": 12,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -1947,6 +2087,13 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/no-null": {
+          "score": 80.8,
+          "killed": 38,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/no-sonar-comments": {
           "score": 87.5,
           "killed": 7,
@@ -1954,10 +2101,45 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/no-static-only-class": {
+          "score": 88.8,
+          "killed": 40,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-this-assignment": {
+          "score": 93.7,
+          "killed": 15,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-typeof-undefined": {
+          "score": 78.7,
+          "killed": 37,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/no-undefined-assignment": {
           "score": 95.8,
           "killed": 23,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-unreadable-array-destructuring": {
+          "score": 91.6,
+          "killed": 22,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "conventions/no-unreadable-for-of-expression": {
+          "score": 93.2,
+          "killed": 97,
+          "survived": 7,
           "noCoverage": 0,
           "timeout": 0
         },

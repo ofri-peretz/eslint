@@ -81,6 +81,22 @@ this.html = this.sanitizer.bypassSecurityTrustHtml(DOMPurify.sanitize(query)); /
 this.html = this.sanitizer.bypassSecurityTrustHtml('<b>Welcome</b>'); // fine
 ```
 
+### HTML built with a template literal
+
+`send`, `write` and `end` on a response are reported when a template literal puts an unescaped value into HTML. The
+response has to come from a parameter of the enclosing function, so a file stream or `process.stdout` is not reported.
+
+```ts
+app.get('/', (req, res) => {
+  res.send(`<h1>${req.query.name}</h1>`); // reported
+  res.send(`<h1>${escapeHtml(req.query.name)}</h1>`); // fine
+  res.send(`Hello ${req.query.name}`); // fine: no HTML in the text
+});
+```
+
+A helper of your own counts as an escaper when it is in the same file and writes `&lt;` or replaces every `<`. For an imported helper, add its
+name to `trustedSanitizers`.
+
 ## Examples
 
 ### ❌ Incorrect

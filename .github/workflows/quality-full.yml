@@ -326,6 +326,8 @@ jobs:
       - name: Run scripts/__tests__
         env:
           SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+          # One slow file holds up every PR. Make it faster, never raise this.
+          SCRIPT_TESTS_MAX_MS: 5000
         run: npm run --silent test:scripts
 
       # A lock nobody has broken is a lock nobody has tested.
@@ -667,7 +669,7 @@ jobs:
       # stale declaration that hid an error on a pull request turns main red.
       - name: Restore main's typecheck outputs (pull requests)
         if: github.event_name == 'pull_request'
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
           path: |
             packages/*/.tsbuildinfo
@@ -687,7 +689,7 @@ jobs:
           npm run typecheck
       - name: Save typecheck outputs for pull requests (main)
         if: github.ref == 'refs/heads/main'
-        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
           path: |
             packages/*/.tsbuildinfo

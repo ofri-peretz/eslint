@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-28",
   "totalPlugins": 33,
-  "totalRules": 775,
-  "oxlintCompatible": 775,
+  "totalRules": 801,
+  "oxlintCompatible": 801,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -406,7 +406,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 63,
+      "ruleCount": 89,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -493,7 +493,19 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/consistent-conditional-object-spread",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/consistent-date-clone",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-destructuring",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -511,6 +523,18 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/consistent-export-decorator-position",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-function-style",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/consistent-json-file-read",
           "portability": "compatible",
           "blockers": [],
@@ -518,6 +542,18 @@
         },
         {
           "name": "conventions/consistent-optional-chaining",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-template-literal-escape",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/consistent-tuple-labels",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -535,13 +571,49 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/default-export-style",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/dom-node-dataset",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/elseif-without-else",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "conventions/empty-brace-spaces",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/escape-case",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/expiring-todo-comments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/explicit-length-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/explicit-timer-delay",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -577,7 +649,37 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/iteration-fallback-style",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/max-union-size",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/name-replacements",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-array-reduce",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-asterisk-prefix-in-documentation-comments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-await-expression-member",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -613,13 +715,31 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-for-each",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-json-schema-tags",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-keyword-prefix",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-magic-numbers",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-manually-wrapped-comments",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -637,6 +757,12 @@
           "isTypeAware": true
         },
         {
+          "name": "conventions/no-null",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-raw-cross-property-href",
           "portability": "compatible",
           "blockers": [],
@@ -649,13 +775,43 @@
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-static-only-class",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-this-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-todo-tag",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
         },
         {
+          "name": "conventions/no-typeof-undefined",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "conventions/no-undefined-assignment",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-unreadable-array-destructuring",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-unreadable-for-of-expression",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -5039,23 +5195,40 @@
       "consistent-boolean-name",
       "consistent-class-member-order",
       "consistent-compound-words",
+      "consistent-conditional-object-spread",
       "consistent-date-clone",
+      "consistent-destructuring",
       "consistent-empty-array-spread",
       "consistent-existence-index-check",
+      "consistent-export-decorator-position",
+      "consistent-function-style",
       "consistent-json-file-read",
       "consistent-optional-chaining",
+      "consistent-template-literal-escape",
+      "consistent-tuple-labels",
       "custom-error-definition",
       "declarations-in-global-scope",
+      "default-export-style",
+      "dom-node-dataset",
       "elseif-without-else",
+      "empty-brace-spaces",
       "enforced-rule-in-prose",
+      "escape-case",
       "expiring-todo-comments",
+      "explicit-length-check",
+      "explicit-timer-delay",
       "file-header",
       "file-name-differ-from-class",
       "filename-case",
       "function-name",
       "guidance-budget",
       "id-match",
+      "iteration-fallback-style",
       "max-union-size",
+      "name-replacements",
+      "no-array-reduce",
+      "no-asterisk-prefix-in-documentation-comments",
+      "no-await-expression-member",
       "no-blanket-eslint-disable",
       "no-commented-code",
       "no-console-spaces",
@@ -5063,14 +5236,23 @@
       "no-duplicated-guidance",
       "no-empty-file",
       "no-fixme-tag",
+      "no-for-each",
       "no-json-schema-tags",
+      "no-keyword-prefix",
       "no-magic-numbers",
+      "no-manually-wrapped-comments",
       "no-nested-incdec",
       "no-non-function-verb-prefix",
+      "no-null",
       "no-raw-cross-property-href",
       "no-sonar-comments",
+      "no-static-only-class",
+      "no-this-assignment",
       "no-todo-tag",
+      "no-typeof-undefined",
       "no-undefined-assignment",
+      "no-unreadable-array-destructuring",
+      "no-unreadable-for-of-expression",
       "no-useless-re-export",
       "prefer-code-point",
       "prefer-dependency-version-strategy",

@@ -27,8 +27,8 @@
  * the workflow cases fail.
  */
 
-import { describe, it, expect, beforeEach, afterEach } from 'vitest';
-import { spawnSync } from 'node:child_process';
+import { describe, it, expect, beforeAll, afterAll } from 'vitest';
+import { execFile } from 'node:child_process';
 import {
   mkdtempSync,
   mkdirSync,
@@ -39,6 +39,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 
 const REPO_ROOT = resolve(__dirname, '..', '..');
 // `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
@@ -47,7 +48,11 @@ const TSX_LOADER = pathToFileURL(
 ).href;
 const SCRIPT = resolve(REPO_ROOT, 'scripts', 'ilb-regression-check.ts');
 
-let dir: string;
+const exec = promisify(execFile);
+
+let root: string;
+/** One results dir per case, so the cases can run side by side. */
+const resultsDir = () => mkdtempSync(join(root, 'r-'));
 
 function repo(name: string, activationRate = 50) {
   return {
@@ -62,11 +67,11 @@ function summary(repos: object[]) {
   return { date: '2026-01-01', aggregate: { avgDensityPerKloc: 1 }, repos };
 }
 
-function writeBaseline(repos: object[]) {
+function writeBaseline(dir: string, repos: object[]) {
   writeFileSync(join(dir, 'baseline.json'), JSON.stringify(summary(repos)));
 }
 
-function writeCurrent(repos: object[]) {
+function writeCurrent(dir: string, repos: object[]) {
   mkdirSync(join(dir, '2026-01-02'), { recursive: true });
   writeFileSync(
     join(dir, '2026-01-02', 'summary.json'),
@@ -74,57 +79,65 @@ function writeCurrent(repos: object[]) {
   );
 }
 
-const baselineRepos = () =>
+const baselineRepos = (dir: string) =>
   (
     JSON.parse(readFileSync(join(dir, 'baseline.json'), 'utf8')) as {
       repos: { repo: string }[];
     }
   ).repos.map((r) => r.repo);
 
-function run(...args: string[]): { out: string; status: number } {
-  const result = spawnSync(
-    process.execPath,
-    ['--import', TSX_LOADER, SCRIPT, '--results-dir', dir, ...args],
-    { cwd: REPO_ROOT, encoding: 'utf8' },
-  );
-  return {
-    out: `${result.stdout ?? ''}${result.stderr ?? ''}`,
-    status: result.status ?? 1,
-  };
+async function run(
+  dir: string,
+  ...args: string[]
+): Promise<{ out: string; status: number }> {
+  try {
+    const { stdout, stderr } = await exec(
+      process.execPath,
+      ['--import', TSX_LOADER, SCRIPT, '--results-dir', dir, ...args],
+      { cwd: REPO_ROOT, encoding: 'utf8' },
+    );
+    return { out: `${stdout}${stderr}`, status: 0 };
+  } catch (e) {
+    const x = e as { code?: number; stdout?: string; stderr?: string };
+    return { out: `${x.stdout ?? ''}${x.stderr ?? ''}`, status: x.code ?? -1 };
+  }
 }
 
-beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ilb-ratchet-'));
+beforeAll(() => {
+  root = mkdtempSync(join(tmpdir(), 'ilb-ratchet-'));
 });
-afterEach(() => {
-  rmSync(dir, { recursive: true, force: true });
+afterAll(() => {
+  rmSync(root, { recursive: true, force: true });
 });
 
-describe('ilb-regression-check --update-baseline is a one-way ratchet', () => {
-  it('refuses a run that covers fewer repos than the baseline', () => {
-    writeBaseline([repo('a'), repo('b'), repo('c')]);
-    writeCurrent([repo('a')]);
+describe.concurrent('ilb-regression-check --update-baseline is a one-way ratchet', () => {
+  it('refuses a run that covers fewer repos than the baseline', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a'), repo('b'), repo('c')]);
+    writeCurrent(dir, [repo('a')]);
 
-    const { out, status } = run('--update-baseline');
+    const { out, status } = await run(dir, '--update-baseline');
 
     expect(status).toBe(2);
     expect(out).toMatch(/Baseline NOT updated.*2 repo/);
-    expect(baselineRepos()).toEqual(['a', 'b', 'c']);
+    expect(baselineRepos(dir)).toEqual(['a', 'b', 'c']);
   });
 
-  it('counts a repo that failed in this run as not covered', () => {
-    writeBaseline([repo('a'), repo('b')]);
-    writeCurrent([repo('a'), { repo: 'b', success: false }]);
+  it('counts a repo that failed in this run as not covered', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a'), repo('b')]);
+    writeCurrent(dir, [repo('a'), { repo: 'b', success: false }]);
 
-    expect(run('--update-baseline').status).toBe(2);
-    expect(baselineRepos()).toEqual(['a', 'b']);
+    expect((await run(dir, '--update-baseline')).status).toBe(2);
+    expect(baselineRepos(dir)).toEqual(['a', 'b']);
   });
 
-  it('refuses a run that regresses past a hard threshold', () => {
-    writeBaseline([repo('a', 50), repo('b', 50)]);
-    writeCurrent([repo('a', 20), repo('b', 50)]);
+  it('refuses a run that regresses past a hard threshold', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a', 50), repo('b', 50)]);
+    writeCurrent(dir, [repo('a', 20), repo('b', 50)]);
 
-    const { out, status } = run('--update-baseline');
+    const { out, status } = await run(dir, '--update-baseline');
 
     expect(status).toBe(1);
     expect(out).toMatch(/activation dropped 30\.0pp/);
@@ -135,56 +148,80 @@ describe('ilb-regression-check --update-baseline is a one-way ratchet', () => {
     ).toBe(50);
   });
 
-  it('moves forward on a clean run that covers at least the baseline', () => {
-    writeBaseline([repo('a'), repo('b')]);
-    writeCurrent([repo('a', 60), repo('b'), repo('c')]);
+  it('moves forward on a clean run that covers at least the baseline', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a'), repo('b')]);
+    writeCurrent(dir, [repo('a', 60), repo('b'), repo('c')]);
 
-    expect(run('--update-baseline').status).toBe(0);
-    expect(baselineRepos()).toEqual(['a', 'b', 'c']);
+    expect((await run(dir, '--update-baseline')).status).toBe(0);
+    expect(baselineRepos(dir)).toEqual(['a', 'b', 'c']);
   });
 
-  it('takes an explicit override for each refusal', () => {
-    writeBaseline([repo('a', 50), repo('b')]);
-    writeCurrent([repo('a', 20)]);
+  it('takes an explicit override for each refusal', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a', 50), repo('b')]);
+    writeCurrent(dir, [repo('a', 20)]);
 
-    expect(run('--update-baseline', '--allow-shrink').status).toBe(1);
+    expect((await run(dir, '--update-baseline', '--allow-shrink')).status).toBe(
+      1,
+    );
     expect(
-      run('--update-baseline', '--allow-shrink', '--accept-regressions').status,
+      (
+        await run(
+          dir,
+          '--update-baseline',
+          '--allow-shrink',
+          '--accept-regressions',
+        )
+      ).status,
     ).toBe(0);
-    expect(baselineRepos()).toEqual(['a']);
+    expect(baselineRepos(dir)).toEqual(['a']);
   });
 
-  it('bootstraps when there is no baseline yet', () => {
-    writeCurrent([repo('a')]);
+  it('bootstraps when there is no baseline yet', async () => {
+    const dir = resultsDir();
+    writeCurrent(dir, [repo('a')]);
 
-    expect(run('--update-baseline').status).toBe(0);
-    expect(baselineRepos()).toEqual(['a']);
+    expect((await run(dir, '--update-baseline')).status).toBe(0);
+    expect(baselineRepos(dir)).toEqual(['a']);
   });
 });
 
-describe('ilb-regression-check --expect-repos refuses a summary this run did not write', () => {
-  it('fails when an expected repo is absent (stale committed summary)', () => {
-    writeBaseline([repo('a')]);
-    writeCurrent([repo('a')]);
+describe.concurrent('ilb-regression-check --expect-repos refuses a summary this run did not write', () => {
+  it('fails when an expected repo is absent (stale committed summary)', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a')]);
+    writeCurrent(dir, [repo('a')]);
 
-    const { out, status } = run('--expect-repos', 'sst,a', '--summary-only');
+    const { out, status } = await run(
+      dir,
+      '--expect-repos',
+      'sst,a',
+      '--summary-only',
+    );
 
     expect(status).toBe(2);
     expect(out).toMatch(/no successful result for: sst/);
   });
 
-  it('fails when an expected repo is present but failed', () => {
-    writeBaseline([repo('a')]);
-    writeCurrent([{ repo: 'sst', success: false }]);
+  it('fails when an expected repo is present but failed', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a')]);
+    writeCurrent(dir, [{ repo: 'sst', success: false }]);
 
-    expect(run('--expect-repos', 'sst', '--summary-only').status).toBe(2);
+    expect(
+      (await run(dir, '--expect-repos', 'sst', '--summary-only')).status,
+    ).toBe(2);
   });
 
-  it('passes when every expected repo succeeded', () => {
-    writeBaseline([repo('a')]);
-    writeCurrent([repo('sst'), repo('a')]);
+  it('passes when every expected repo succeeded', async () => {
+    const dir = resultsDir();
+    writeBaseline(dir, [repo('a')]);
+    writeCurrent(dir, [repo('sst'), repo('a')]);
 
-    expect(run('--expect-repos', 'sst,a', '--summary-only').status).toBe(0);
+    expect(
+      (await run(dir, '--expect-repos', 'sst,a', '--summary-only')).status,
+    ).toBe(0);
   });
 });
 

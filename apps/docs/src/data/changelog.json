@@ -1,9 +1,114 @@
 {
-  "releaseCount": 1954,
+  "releaseCount": 1960,
   "packageCount": 68,
-  "entryCount": 3942,
+  "entryCount": 3951,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.8.0",
+      "date": "2026-12-28T13:46:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.8.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.8.0",
+      "date": "2026-12-28T13:45:18Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-improper-sanitization` reports HTML built with a template literal",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.10.0",
+      "date": "2026-12-28T13:14:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.10.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.10.0",
+      "date": "2026-12-28T13:12:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "add `use-type-alias`, `catch-error-name`, `class-reference-in-static-methods`, `comma-spacing`, `comment-content`, `consistent-arrow-return-style`, `consistent-boolean-name`, `consistent-class-member-order`, `consistent-compound-words`",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add `consistent-conditional-object-spread`, `consistent-destructuring`, `consistent-export-decorator-position`, `consistent-function-style`, `consistent-template-literal-escape`, `consistent-tuple-labels`, `default-export-style`, `dom-node-dataset`, `empty-brace-spaces`, `escape-case`",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add `explicit-length-check`, `explicit-timer-delay`, `iteration-fallback-style`, `name-replacements`, `no-array-reduce`, `no-asterisk-prefix-in-documentation-comments`, `no-await-expression-member`, `no-for-each`",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add `no-keyword-prefix`, `no-manually-wrapped-comments`, `no-null`, `no-static-only-class`, `no-this-assignment`, `no-typeof-undefined`, `no-unreadable-array-destructuring`, `no-unreadable-for-of-expression`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.6.2",
+      "date": "2026-12-28T13:02:12Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.6.2`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.6.2",
+      "date": "2026-12-28T12:59:48Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-ssrf` now accepts a guard only when it checks the value being requested, before the call, in the same function. It no longer reports a literal scheme and host followed only by `encodeURIComponent`-wrapped request values.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-reliability",
       "short": "oxlint-plugin-reliability",
