@@ -31,6 +31,7 @@ import {
 } from 'vitest';
 import { execFileSync } from 'node:child_process';
 import {
+  cpSync,
   existsSync,
   mkdtempSync,
   readdirSync,
@@ -61,8 +62,14 @@ let url: string;
 let shaA: string; // tagged v1 (annotated)
 let shaB: string; // main HEAD
 let bench: string;
+let cloned: string; // a clone of origin, copied by each case that needs one
 
+// Every git here, the subject's included, runs without the machine's config and
+// without sample hooks: fewer files to write, and the same on every machine.
 beforeAll(() => {
+  vi.stubEnv('GIT_CONFIG_GLOBAL', '/dev/null');
+  vi.stubEnv('GIT_CONFIG_NOSYSTEM', '1');
+  vi.stubEnv('GIT_TEMPLATE_DIR', '');
   root = mkdtempSync(join(tmpdir(), 'ilb-clone-'));
   const origin = join(root, 'origin');
   git('init', '--quiet', '-b', 'main', origin);
@@ -78,9 +85,14 @@ beforeAll(() => {
   // GitHub serves any reachable SHA; a stock local repo has to be told to.
   git('-C', origin, 'config', 'uploadpack.allowAnySHA1InWant', 'true');
   url = `file://${origin}`;
+  cloned = join(root, 'cloned');
+  git('clone', '--quiet', url, cloned);
 });
 
-afterAll(() => rmSync(root, { recursive: true, force: true }));
+afterAll(() => {
+  vi.unstubAllEnvs();
+  rmSync(root, { recursive: true, force: true });
+});
 
 beforeEach(() => {
   bench = mkdtempSync(join(root, 'bench-'));
@@ -95,7 +107,7 @@ const leftovers = () => readdirSync(bench).filter((e) => e !== 'target');
 /** A pre-existing clone at `ref`, holding an untracked file nobody may delete. */
 function existingClone(ref: string): string {
   const dir = dirOf();
-  git('clone', '--quiet', url, dir);
+  cpSync(cloned, dir, { recursive: true });
   git('-C', dir, 'checkout', '--quiet', '--detach', ref);
   writeFileSync(join(dir, 'MINE.txt'), 'local work\n');
   return dir;
@@ -163,7 +175,7 @@ describe('cloneRepo never deletes a clone it cannot replace', () => {
     // (checkout carries an edit to a file both commits share). A marker in the
     // clone's own .git/config survives an in-place re-pin and nothing else.
     const dir = dirOf();
-    git('clone', '--quiet', url, dir);
+    cpSync(cloned, dir, { recursive: true });
     git('-C', dir, 'checkout', '--quiet', '--detach', shaB);
     git('-C', dir, 'config', 'ilb.marker', 'original');
 

@@ -11,7 +11,7 @@
  *
  * @provenBy {"file":"scripts/quality-rule-gap.mts","find":"if (version !== locked[dir].version)","replace":"if (false)"}
  */
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -29,38 +29,49 @@ const PLUGINS = ['unicorn', 'sonarjs', 'promise'].map(
 const MANIFEST = 'apps/docs/src/data/rules-manifest.json';
 
 let cwd: string;
+let runs = 0;
 const packages: Record<string, { version: string }> = {};
 
+/** Every run gets its own copy, so the four can run at the same time. */
 function run(lockedPackages: typeof packages) {
+  const own = path.join(cwd, `run-${++runs}`);
+  fs.cpSync(path.join(cwd, 'base'), own, { recursive: true });
   fs.writeFileSync(
-    path.join(cwd, 'package-lock.json'),
+    path.join(own, 'package-lock.json'),
     JSON.stringify({ packages: lockedPackages }),
   );
-  return spawnSync(
-    process.execPath,
-    [
-      '--import',
-      TSX_LOADER,
-      path.join(ROOT, 'scripts/quality-rule-gap.mts'),
-      '--summary',
-    ],
-    { cwd, encoding: 'utf8' },
+  return new Promise<{ status: unknown; stdout: string; stderr: string }>(
+    (resolve) => {
+      execFile(
+        process.execPath,
+        [
+          '--import',
+          TSX_LOADER,
+          path.join(ROOT, 'scripts/quality-rule-gap.mts'),
+          '--summary',
+        ],
+        { cwd: own },
+        (error, stdout, stderr) =>
+          resolve({ status: error ? error.code : 0, stdout, stderr }),
+      );
+    },
   );
 }
 
 beforeAll(() => {
   cwd = fs.mkdtempSync(path.join(os.tmpdir(), 'gap-list-'));
+  const base = path.join(cwd, 'base');
   for (const file of [
     MANIFEST,
     ...PLUGINS.map((p) => `node_modules/${p}/package.json`),
   ]) {
-    fs.mkdirSync(path.join(cwd, path.dirname(file)), { recursive: true });
-    fs.copyFileSync(path.join(ROOT, file), path.join(cwd, file));
+    fs.mkdirSync(path.join(base, path.dirname(file)), { recursive: true });
+    fs.copyFileSync(path.join(ROOT, file), path.join(base, file));
   }
   for (const p of PLUGINS) {
     const dir = `node_modules/${p}`;
     const { version } = JSON.parse(
-      fs.readFileSync(path.join(cwd, dir, 'package.json'), 'utf8'),
+      fs.readFileSync(path.join(base, dir, 'package.json'), 'utf8'),
     );
     packages[dir] = { version };
   }
@@ -68,9 +79,9 @@ beforeAll(() => {
 
 afterAll(() => fs.rmSync(cwd, { recursive: true, force: true }));
 
-describe('quality-rule-gap refuses an outdated competitor install', () => {
-  it('runs when every installed plugin is the locked version', () => {
-    const { status, stdout, stderr } = run(packages);
+describe.concurrent('quality-rule-gap refuses an outdated competitor install', () => {
+  it('runs when every installed plugin is the locked version', async () => {
+    const { status, stdout, stderr } = await run(packages);
     expect(stderr).toBe('');
     expect(status).toBe(0);
     expect(stdout).toContain('eslint-plugin-unicorn');
@@ -78,8 +89,8 @@ describe('quality-rule-gap refuses an outdated competitor install', () => {
 
   it.each(PLUGINS)(
     'stops when %s differs from package-lock.json',
-    (plugin) => {
-      const { status, stderr } = run({
+    async (plugin) => {
+      const { status, stderr } = await run({
         ...packages,
         [`node_modules/${plugin}`]: { version: '0.0.1' },
       });

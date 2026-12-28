@@ -326,6 +326,8 @@ jobs:
       - name: Run scripts/__tests__
         env:
           SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
+          # One slow file holds up every PR. Make it faster, never raise this.
+          SCRIPT_TESTS_MAX_MS: 5000
         run: npm run --silent test:scripts
 
       # A lock nobody has broken is a lock nobody has tested.
