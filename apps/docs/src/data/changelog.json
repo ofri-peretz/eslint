@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1958,
+  "releaseCount": 1960,
   "packageCount": 68,
-  "entryCount": 3949,
+  "entryCount": 3951,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-secure-coding",
+      "short": "oxlint-plugin-secure-coding",
+      "version": "6.8.0",
+      "date": "2026-12-28T13:46:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-secure-coding@6.8.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-secure-coding",
+      "short": "eslint-plugin-secure-coding",
+      "version": "6.8.0",
+      "date": "2026-12-28T13:45:18Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-improper-sanitization` reports HTML built with a template literal",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-conventions",
       "short": "oxlint-plugin-conventions",
