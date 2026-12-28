@@ -1,9 +1,74 @@
 {
-  "releaseCount": 1952,
+  "releaseCount": 1954,
   "packageCount": 68,
-  "entryCount": 3933,
+  "entryCount": 3942,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.17.0",
+      "date": "2026-12-28T11:32:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unhandled-promise` reports a promise in a `try` block that cannot catch it, matching eslint-plugin-sonarjs `no-try-promise`.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-array-sort-for-min-max`, `no-array-splice`, `no-async-iterator-callback`, `no-blob-to-file`, `no-break-in-nested-loop`, `no-canvas-to-image`, `no-collection-bracket-access`, `no-computed-property-existence-check`, `no-conflicting-constraints`, `no-declarations-before-early-exit`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "9 rules matching eslint-plugin-unicorn (`no-error-property-assignment`, `no-exports-in-scripts`, `no-for-loop`, `no-global-object-property-assignment`, `no-immediate-mutation`, `no-incomplete-accessor-override`, `no-incorrect-query-selector`, `no-incorrect-template-string-interpolation`, `no-invalid-argument-count`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-invalid-boolean-attribute-value`, `no-invalid-dom-token`, `no-invalid-fetch-options`, `no-invalid-file-input-accept`, `no-invalid-intl-options`, `no-invalid-property-descriptor`, `no-invalid-response-options`, `no-invalid-style-set-property`, `no-invalid-temporal-arithmetic`, `no-invalid-url-protocol-comparison`).",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.17.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.17.0",
+      "date": "2026-12-28T11:31:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unhandled-promise` reports a promise in a `try` block that cannot catch it, matching eslint-plugin-sonarjs `no-try-promise`.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-array-sort-for-min-max`, `no-array-splice`, `no-async-iterator-callback`, `no-blob-to-file`, `no-break-in-nested-loop`, `no-canvas-to-image`, `no-collection-bracket-access`, `no-computed-property-existence-check`, `no-conflicting-constraints`, `no-declarations-before-early-exit`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "9 rules matching eslint-plugin-unicorn (`no-error-property-assignment`, `no-exports-in-scripts`, `no-for-loop`, `no-global-object-property-assignment`, `no-immediate-mutation`, `no-incomplete-accessor-override`, `no-incorrect-query-selector`, `no-incorrect-template-string-interpolation`, `no-invalid-argument-count`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-invalid-boolean-attribute-value`, `no-invalid-dom-token`, `no-invalid-fetch-options`, `no-invalid-file-input-accept`, `no-invalid-intl-options`, `no-invalid-property-descriptor`, `no-invalid-response-options`, `no-invalid-style-set-property`, `no-invalid-temporal-arithmetic`, `no-invalid-url-protocol-comparison`).",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-mcp-sdk-security",
       "short": "oxlint-plugin-mcp-sdk-security",
