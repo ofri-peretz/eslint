@@ -37,6 +37,11 @@ export interface LazifyResult {
 const EAGER_IMPORT =
   /^(?:const|var) (\w+) = require\("(\.\/rules\/[^"]+)"\);\n/gm;
 
+/** Hoisted, so it can sit at the end of the file and be called above. */
+const LAZY_EXPORT = `
+function lazyExport(k, load) { Object.defineProperty(exports, k, { enumerable: true, configurable: true, get() { const v = load(); Object.defineProperty(exports, k, { value: v, enumerable: true }); return v; } }); }
+`;
+
 export function lazifyRuleBarrel(source: string): LazifyResult | null {
   const imports = [...source.matchAll(EAGER_IMPORT)];
   if (imports.length === 0) return null;
@@ -71,17 +76,24 @@ export function lazifyRuleBarrel(source: string): LazifyResult | null {
   // as a getter over the eager binding. Point that getter at the module
   // instead, so the binding's require can go too. On first read it swaps
   // itself for a plain data property: later reads cost what a constant does,
-  // not tsc's closure call. The names stay in tsc's `exports.a = … = void 0`
-  // line, which is what cjs-module-lexer reads for ESM named imports.
+  // not tsc's closure call.
+  //
+  // The getter is defined through a helper, so no `defineProperty(exports, "…"`
+  // names it in the text. Node finds ESM named exports by scanning that text,
+  // and before 24.15 it DROPS a name it sees defined by any getter other than
+  // tsc's exact one, even though tsc's `exports.a = … = void 0` line lists it.
+  // `npm run verify:esm-named-exports` probes the build on the oldest Nodes.
+  const beforeReexports = code;
   code = code.replace(
     /^Object\.defineProperty\(exports, "([\w$]+)", \{ enumerable: true, get: function \(\) \{ return (\w+)\.([\w$]+); \} \}\);$/gm,
     (whole, name: string, variable: string, exported: string) => {
       const from = byVar.get(variable);
       if (from === undefined) return whole;
       deferred.add(variable);
-      return `Object.defineProperty(exports, "${name}", { enumerable: true, configurable: true, get() { const v = require("${from}").${exported}; Object.defineProperty(exports, "${name}", { value: v, enumerable: true }); return v; } });`;
+      return `lazyExport("${name}", () => require("${from}").${exported});`;
     },
   );
+  if (code !== beforeReexports) code += LAZY_EXPORT;
 
   // Drop an eager require only once nothing else in the file mentions its
   // binding — `namespace_1.namespace` in a re-export, a config reaching a rule
