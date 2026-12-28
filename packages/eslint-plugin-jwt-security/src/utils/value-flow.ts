@@ -319,7 +319,8 @@ export function importSourceOf(
     // An ImportSpecifier / default / namespace binding hangs off its
     // ImportDeclaration; `import x = require('m')` is its own declaration.
     const declaration = def.parent as
-      TSESTree.ImportDeclaration | TSESTree.TSImportEqualsDeclaration;
+      | TSESTree.ImportDeclaration
+      | TSESTree.TSImportEqualsDeclaration;
     return declaration.type === AST_NODE_TYPES.ImportDeclaration
       ? String(declaration.source.value)
       : importEqualsSpecifier(declaration);

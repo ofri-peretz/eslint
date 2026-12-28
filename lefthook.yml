@@ -145,7 +145,7 @@ pre-commit:
       glob: '{packages/eslint-plugin-*/docs/rules/*.md,apps/docs/content/*/rules/*,.agent/type-awareness-scan.tsv,apps/docs/scripts/sync-rules-docs.ts}'
       run: perl -e 'alarm 120; exec @ARGV' -- npm run --silent sync:rules --workspace docs -- --check
     generated-data:
-      # Generators write these files unformatted; running prettier on one fails this test.
+      # Generators write these files unformatted; running the formatter on one fails this test.
       glob: 'apps/docs/src/data/*.json'
       run: cd apps/docs && perl -e 'alarm 120; exec @ARGV' -- npx --no vitest run src/__tests__/generated-data-write-lock.test.ts
     # No whole-branch test run here: CI runs the affected suites on every PR.

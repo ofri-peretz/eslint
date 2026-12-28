@@ -19,7 +19,7 @@
  */
 import fs from 'node:fs';
 import path from 'node:path';
-import prettier from 'prettier';
+import { formatFile } from './lib/format.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const PKG = path.join(ROOT, 'packages', 'oxlint-plugin-security');
@@ -218,10 +218,7 @@ const planned = new Map<string, string>([
 ]);
 const drift: string[] = [];
 for (const [file, raw] of planned) {
-  const content = await prettier.format(raw, {
-    ...(await prettier.resolveConfig(file)),
-    filepath: file,
-  });
+  const content = await formatFile(file, raw);
   const current = fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : null;
   if (current === content) continue;
   drift.push(path.relative(ROOT, file));

@@ -9,7 +9,7 @@
  * affect. Each input that can change a verdict has to bring the work back, and
  * a base that cannot be read has to fail, not pass as "nothing changed".
  *
- * @provenBy {"file":"scripts/lib/changed-since.ts","find":"if (prettierChanged || changed.some((f) => everyFile.test(f))) return null;","replace":""}
+ * @provenBy {"file":"scripts/lib/changed-since.ts","find":"if (formatterChanged || changed.some((f) => everyFile.test(f))) return null;","replace":""}
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"lock.subjects.includes(f) ||","replace":""}
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"(lists && listed(f)) ||","replace":""}
  * @provenBy {"file":"scripts/lib/changed-since.ts","find":"GENERIC.test(name) &&","replace":"false &&"}
@@ -29,7 +29,6 @@ import {
   changedSince,
   formatScope,
   lockedVersionChanged,
-  prettierKeyChanged,
   proofAffected,
   sourceWithImports,
 } from '../lib/changed-since.js';
@@ -37,7 +36,7 @@ import {
 const ROOT = path.resolve(__dirname, '../..');
 
 describe('formatScope', () => {
-  it('checks only the changed files prettier reads', () => {
+  it('checks only the changed files the formatter reads', () => {
     expect(formatScope(['a/b.ts', 'c.md', 'd.yml', 'e.png'], false)).toEqual([
       'a/b.ts',
       'c.md',
@@ -46,10 +45,8 @@ describe('formatScope', () => {
   });
 
   it.each([
-    '.prettierrc',
-    '.prettierrc.json',
-    'packages/x/prettier.config.mjs',
-    '.prettierignore',
+    '.oxfmtrc.json',
+    'packages/x/.oxfmtrc.jsonc',
     '.gitignore',
     'packages/x/.editorconfig',
     '.agent/format-drift-baseline.json',
@@ -59,7 +56,7 @@ describe('formatScope', () => {
     expect(formatScope(['a.ts', file], false)).toBeNull();
   });
 
-  it('checks everything when prettier itself changed', () => {
+  it('checks everything when the formatter itself changed', () => {
     expect(formatScope(['package-lock.json'], true)).toBeNull();
   });
 });
@@ -158,10 +155,10 @@ describe('reading a real history', () => {
     execFileSync('git', args, { cwd: repo, encoding: 'utf8' });
   const write = (file: string, value: unknown) =>
     fs.writeFileSync(path.join(repo, file), JSON.stringify(value));
-  const lockfile = (prettier: string, vitest: string) =>
+  const lockfile = (oxfmt: string, vitest: string) =>
     write('package-lock.json', {
       packages: {
-        'node_modules/prettier': { version: prettier },
+        'node_modules/oxfmt': { version: oxfmt },
         'node_modules/vitest': { version: vitest },
       },
     });
@@ -183,7 +180,7 @@ describe('reading a real history', () => {
     repo = fs.mkdtempSync(path.join(os.tmpdir(), 'changed-since-'));
     git('init', '-q');
     lockfile('3.0.0', '4.0.0');
-    write('package.json', { prettier: {} });
+    write('package.json', { private: true });
     write('plain.json', 1);
     write('gone.json', 2);
     write('old name.json', { a: 'long enough to be seen as a rename' });
@@ -209,15 +206,9 @@ describe('reading a real history', () => {
   });
 
   it('sees only the dependency whose locked version moved', () => {
-    expect(lockedVersionChanged('prettier', 'HEAD^1', repo)).toBe(true);
+    expect(lockedVersionChanged('oxfmt', 'HEAD^1', repo)).toBe(true);
     expect(lockedVersionChanged('vitest', 'HEAD^1', repo)).toBe(false);
     expect(() => lockedVersionChanged('absent', 'HEAD^1', repo)).toThrow();
-  });
-
-  it('sees prettier config leave a package.json', () => {
-    expect(prettierKeyChanged(['package.json'], 'HEAD^1', repo)).toBe(true);
-    expect(prettierKeyChanged(['package.json'], 'HEAD', repo)).toBe(false);
-    expect(prettierKeyChanged(['new/package.json'], 'HEAD', repo)).toBe(false);
   });
 });
 

@@ -147,6 +147,7 @@ describe('detect-non-literal-fs-filename', () => {
           // `let` can be reassigned between the binding and the call, so proving
           // its initializer constant proves nothing about the value read.
           {
+            name: 'reports a reassigned let path because its constant initializer no longer describes the value read',
             options: [{ reportUnresolvedPaths: true }],
             code: "let DIR = path.join(__dirname, 'data');\nDIR = req.query.dir;\nfs.readFileSync(DIR);",
             errors: [{ messageId: 'fsPathTraversal' }],

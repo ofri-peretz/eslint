@@ -119,7 +119,7 @@ const transport = new StreamableHTTPServerTransport({
   that returns a module-level singleton is missed.
 - **A server and transport built once inside a function and closed over by
   the route handler** (`function main() { … app.post('/mcp', () =>
-transport.handleRequest(…)) }`). Both are built in the same function, so the
+  transport.handleRequest(…)) }`). Both are built in the same function, so the
   rule cannot tell that `main` runs once.
 - **A class field** (`transport = new StreamableHTTPServerTransport(…)`) is
   evaluated per instance and is not treated as module level.

@@ -566,7 +566,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 - **🐛 Fix** — `identical-functions` stops calling private accessors identical
 
   `getDetectLocale() { return this.#detectLocale }` and `getExitProcess() { return
-this.#exitProcess }` were reported as "15 duplicates (100% similar)"; the public
+  this.#exitProcess }` were reported as "15 duplicates (100% similar)"; the public
   spelling of the same class was silent.
 
   The normaliser renames bindings to `VAR` but deliberately keeps member names —

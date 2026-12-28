@@ -45,7 +45,10 @@ import type { TSESLint, TSESTree } from '../types/estree/utils/index';
 
 /** A source whose messages are attacker-influenced, and which owns its own rule. */
 export type MessageSource =
-  'websocket' | 'worker' | 'filereader' | 'postmessage';
+  | 'websocket'
+  | 'worker'
+  | 'filereader'
+  | 'postmessage';
 
 /** Constructor name -> the source that owns handlers on it. */
 const CONSTRUCTORS: ReadonlyMap<string, MessageSource> = new Map([

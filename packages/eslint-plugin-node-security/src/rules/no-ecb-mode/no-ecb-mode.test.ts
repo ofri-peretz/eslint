@@ -81,6 +81,7 @@ describe('no-ecb-mode', () => {
         ],
       },
       {
+        name: 'reports an AES ECB cipher and offers GCM and CBC replacements',
         code: 'crypto.createCipheriv("aes-128-ecb", key, iv);',
         errors: [
           {

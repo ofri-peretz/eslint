@@ -8,7 +8,11 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
-  'className' | 'missingSuper' | 'missingName' | 'wrongName' | 'passMessage';
+  | 'className'
+  | 'missingSuper'
+  | 'missingName'
+  | 'wrongName'
+  | 'passMessage';
 type RuleOptions = [];
 
 const DOCS =

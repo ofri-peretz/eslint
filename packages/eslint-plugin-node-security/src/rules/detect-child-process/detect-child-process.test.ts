@@ -107,6 +107,7 @@ describe('detect-child-process', () => {
           // Shopify/cli tree-kill.ts had three of these, in a file whose comment
           // says it uses spawn precisely to avoid shell injection.
           {
+            name: 'allows execFile with an argument array and no shell because the URL is never parsed as a command',
             code: 'child_process.execFile("git", ["clone", repoUrl], { shell: false });',
           },
           {

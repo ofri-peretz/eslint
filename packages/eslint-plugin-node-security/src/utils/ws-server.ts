@@ -67,7 +67,8 @@ export function isWsServer(
 }
 
 export type ListenerFunction =
-  TSESTree.ArrowFunctionExpression | TSESTree.FunctionExpression;
+  | TSESTree.ArrowFunctionExpression
+  | TSESTree.FunctionExpression;
 
 /**
  * `emitter.on('<event>', fn)` with an inline function: returns the emitter and

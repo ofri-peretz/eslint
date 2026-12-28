@@ -16,7 +16,10 @@ import { createRule } from '@interlace/eslint-devkit';
 import { findAttribute, staticAttributeValue } from '../utils/jsx-static';
 
 type MessageIds =
-  'keyboardInaccessible' | 'addTabIndex' | 'addAriaRole' | 'useButton';
+  | 'keyboardInaccessible'
+  | 'addTabIndex'
+  | 'addAriaRole'
+  | 'useButton';
 
 export interface Options {
   /** Ignore in test files. Default: true */

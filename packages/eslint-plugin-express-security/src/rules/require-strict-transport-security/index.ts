@@ -48,7 +48,10 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
-  'hstsDisabled' | 'maxAgeTooShort' | 'subdomainsExcluded' | 'raiseMaxAge';
+  | 'hstsDisabled'
+  | 'maxAgeTooShort'
+  | 'subdomainsExcluded'
+  | 'raiseMaxAge';
 
 export interface Options {
   /**

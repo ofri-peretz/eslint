@@ -229,6 +229,7 @@ describe('no-hardcoded-credentials', () => {
           ],
         },
         {
+          name: 'reports an AWS access key id in source and suggests reading it from the environment',
           code: 'const key = "AKIAIOSFODNN7EXAMPLE";',
           errors: [
             {

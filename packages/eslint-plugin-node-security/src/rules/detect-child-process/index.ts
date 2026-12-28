@@ -53,7 +53,9 @@ import {
  * that fire.
  */
 type MessageIds =
-  'childProcessCommandInjection' | 'untrustedProgram' | 'argumentInjection';
+  | 'childProcessCommandInjection'
+  | 'untrustedProgram'
+  | 'argumentInjection';
 
 export interface Options {
   /** Allow exec() with literal strings. Default: false (stricter) */

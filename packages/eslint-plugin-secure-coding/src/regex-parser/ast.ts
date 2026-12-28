@@ -66,7 +66,8 @@ export type QuantifiableElement =
  * The type which includes all character class atom nodes.
  */
 export type CharacterClassElement =
-  ClassRangesCharacterClassElement | UnicodeSetsCharacterClassElement;
+  | ClassRangesCharacterClassElement
+  | UnicodeSetsCharacterClassElement;
 export type ClassRangesCharacterClassElement =
   | Character
   | CharacterClassRange
@@ -185,7 +186,8 @@ export interface Quantifier extends NodeBase {
  * E.g. `[ab]`, `[^ab]`
  */
 export type CharacterClass =
-  ClassRangesCharacterClass | UnicodeSetsCharacterClass;
+  | ClassRangesCharacterClass
+  | UnicodeSetsCharacterClass;
 interface BaseCharacterClass extends NodeBase {
   type: 'CharacterClass';
   parent:
@@ -266,7 +268,9 @@ export interface WordBoundaryAssertion extends NodeBase {
  * The character set.
  */
 export type CharacterSet =
-  AnyCharacterSet | EscapeCharacterSet | UnicodePropertyCharacterSet;
+  | AnyCharacterSet
+  | EscapeCharacterSet
+  | UnicodePropertyCharacterSet;
 /**
  * The dot.
  * E.g. `.`
@@ -296,7 +300,8 @@ export interface EscapeCharacterSet extends NodeBase {
  * E.g. `\p{ASCII}`, `\P{ASCII}`, `\p{Script=Hiragana}`
  */
 export type UnicodePropertyCharacterSet =
-  CharacterUnicodePropertyCharacterSet | StringsUnicodePropertyCharacterSet;
+  | CharacterUnicodePropertyCharacterSet
+  | StringsUnicodePropertyCharacterSet;
 interface BaseUnicodePropertyCharacterSet extends NodeBase {
   type: 'CharacterSet';
   parent:

@@ -44,7 +44,7 @@ Not every true positive is PR-worthy. Two recurring shapes that are _real_ but m
 be filed:
 
 - **Maintainer-run scripts.** `exec(\`git ${command}\`)`in a deploy script,`process.argv[2]`in a release script. Mechanically injection; no trust boundary, because the attacker is
-the person running the release. Seen in`add-to-calendar-button`and`ably-chat-js`.
+  the person running the release. Seen in`add-to-calendar-button`and`ably-chat-js`.
 - **Findings the repo already knows about.** Check for an existing `eslint-disable` on the
   line before writing a word. Telling someone their rule is noisy when they already
   disabled it reads as condescension.

@@ -59,6 +59,7 @@ ruleTester.run('detect-suspicious-dependencies', detectSuspiciousDependencies, {
       errors: [{ messageId: 'violationDetected' }],
     },
     {
+      name: 'reports an import of exprses because it is a typosquat spelling of express',
       code: "import e from 'exprses'",
       errors: [{ messageId: 'violationDetected' }],
     },

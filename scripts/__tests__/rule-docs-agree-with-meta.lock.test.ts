@@ -154,7 +154,8 @@ describe('rule docs agree with rule meta', () => {
 
   it('lock-file: the managers the doc names are exactly the schema enum', () => {
     const schema = nodeRules['lock-file']?.meta?.schema as
-      { properties?: { packageManager?: { enum?: string[] } } }[] | undefined;
+      | { properties?: { packageManager?: { enum?: string[] } } }[]
+      | undefined;
     const managers = (
       schema?.[0]?.properties?.packageManager?.enum ?? []
     ).filter((value) => value !== 'any');

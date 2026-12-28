@@ -28,7 +28,10 @@ import {
 } from '../../utils/cdk-construct';
 
 type MessageIds =
-  'publicBucket' | 'publicGrant' | 'insecureTransport' | 'noVersioning';
+  | 'publicBucket'
+  | 'publicGrant'
+  | 'insecureTransport'
+  | 'noVersioning';
 type RuleOptions = [];
 
 const ISSUES: Record<MessageIds, [string, string, string, number]> = {
