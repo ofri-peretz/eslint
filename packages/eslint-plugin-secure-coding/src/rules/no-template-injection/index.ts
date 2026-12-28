@@ -16,6 +16,8 @@
  *   Handlebars.compile(userTemplate)      — fires (the name states provenance)
  *   Handlebars.compile('<h1>{{t}}</h1>')  — silent (string literal)
  *   Handlebars.compile(content)           — silent (nothing says where it came from)
+ *   const { t } = req.body; ejs.render(t) — fires (a const is followed)
+ *   Handlebars.compile(readFileSync('a.hbs')) — silent (the code names the file)
  *
  * Covered engines: Handlebars, EJS, Pug/Jade, Mustache, Nunjucks, Swig,
  *   Dust, doT, Lodash/Underscore `template`, and their common aliases.
@@ -25,15 +27,20 @@ import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
   AST_NODE_TYPES,
   createRule,
+  followConst,
   formatLLMMessage,
+  isGlobalReference,
+  isStaticExpression,
   MessageIcons,
   unwrapTypeSyntax,
-  namesOneOf,
+  objectKeyName,
   propertyName,
   resolveModuleBinding,
+  variableOf,
 } from '@interlace/eslint-devkit';
 
 type MessageIds = 'templateInjection';
+type SourceCode = Readonly<TSESLint.SourceCode>;
 
 export interface Options {
   /**
@@ -242,7 +249,8 @@ const DEFAULT_REQUEST_PROPERTIES = [
  * `readFileSync` from `node:fs`, and `text`, `json`, `arrayBuffer`, `formData`
  * and `blob` — the complete Body-mixin read methods the WHATWG Fetch standard
  * defines on a `Response` or `Request`. Every one returns bytes the program did
- * not author, which is the fact being asserted; a consumer's domain cannot
+ * not author, which is the fact being asserted (a file the code names by a
+ * fixed path is the exception, see `isFixedFileRead`); a consumer's domain cannot
  * disagree about what `Response.json()` returns. Making the set editable would
  * let a consumer delete `json` and lose `Handlebars.compile(await res.json())`,
  * a taint root the rule was written for, or add an ordinary method and treat
@@ -257,6 +265,13 @@ const READER_METHODS: ReadonlySet<string> = new Set([
   'formData',
   'blob',
 ]);
+
+/**
+ * The readers above that open a file rather than a response body.
+ *
+ * @protocol-constant The two `node:fs` whole-file reads.
+ */
+const FILE_READERS: ReadonlySet<string> = new Set(['readFile', 'readFileSync']);
 
 /**
  * Words with which an author states that a value came from outside.
@@ -294,6 +309,106 @@ function nameStatesUntrusted(name: string, vocabulary: Vocabulary): boolean {
   return words.some((word) => vocabulary.untrustedNameWords.has(word));
 }
 
+/** What a walk needs, and where in the template argument it stands. */
+interface Look {
+  vocabulary: Vocabulary;
+  sourceCode: SourceCode;
+  /**
+   * `argument`: inside a call's arguments, where a const is not followed.
+   * `const`: past a const, where a name or an unproven file read is not enough.
+   */
+  at: 'template' | 'argument' | 'const';
+}
+
+/**
+ * The initializer a never-reassigned variable was set from, and the keys read
+ * out of it: `t` in `const { a: { t } } = x` is `x` at `a.t`.
+ */
+function declaredFrom(
+  id: TSESTree.Identifier,
+  sourceCode: SourceCode,
+): { init: TSESTree.Expression; keys: string[] } | null {
+  const variable = variableOf(id, sourceCode);
+  if (variable?.defs.length !== 1) return null;
+  const [definition] = variable.defs;
+  if (
+    definition.type !== 'Variable' ||
+    definition.node.init === null ||
+    variable.references.some((r) => r.isWrite() && r.init !== true)
+  ) {
+    return null;
+  }
+  const keys: string[] = [];
+  for (
+    let at: TSESTree.Node = definition.name;
+    at !== definition.node;
+    at = at.parent as TSESTree.Node
+  ) {
+    const key = at.type === AST_NODE_TYPES.Property ? objectKeyName(at) : null;
+    if (key !== null) keys.unshift(key);
+  }
+  return { init: definition.node.init, keys };
+}
+
+/** Is this path fixed in the code: a constant, or built from constants? */
+function isFixedPath(
+  node: TSESTree.Node,
+  sourceCode: SourceCode,
+  depth = 0,
+): boolean {
+  if (depth > 6) return false;
+  const path = followConst(node, sourceCode);
+  const scope = sourceCode.getScope(path);
+  if (isStaticExpression({ node: path, scope })) return true;
+  if (
+    path.type !== AST_NODE_TYPES.NewExpression &&
+    path.type !== AST_NODE_TYPES.CallExpression
+  ) {
+    return false;
+  }
+  const module = resolveModuleBinding(path.callee, scope)?.module;
+  const builds =
+    module === undefined
+      ? path.type === AST_NODE_TYPES.NewExpression &&
+        path.callee.type === AST_NODE_TYPES.Identifier &&
+        path.callee.name === 'URL' &&
+        isGlobalReference(path.callee, sourceCode)
+      : module === 'path' || module === 'url';
+  return (
+    builds && path.arguments.every((a) => isFixedPath(a, sourceCode, depth + 1))
+  );
+}
+
+/** Does this call read, through `node:fs`, a file whose path the code fixes? */
+function isFixedFileRead(
+  node: TSESTree.CallExpression,
+  sourceCode: SourceCode,
+): boolean {
+  const module = resolveModuleBinding(
+    node.callee,
+    sourceCode.getScope(node),
+  )?.module;
+  const [path] = node.arguments;
+  return (
+    (module === 'fs' || module === 'fs/promises') &&
+    path !== undefined &&
+    isFixedPath(path, sourceCode)
+  );
+}
+
+/** Did the project's author write this value, in the code or in a fixed file? */
+function isAuthored(
+  init: TSESTree.Expression,
+  sourceCode: SourceCode,
+): boolean {
+  const value = unwrapTypeSyntax(init);
+  const read =
+    value.type === AST_NODE_TYPES.AwaitExpression ? value.argument : value;
+  return read.type === AST_NODE_TYPES.CallExpression
+    ? isFixedFileRead(read, sourceCode)
+    : isStaticExpression({ node: read, scope: sourceCode.getScope(read) });
+}
+
 /**
  * Name the untrusted source reaching this expression, or return null.
  *
@@ -315,7 +430,7 @@ function nameStatesUntrusted(name: string, vocabulary: Vocabulary): boolean {
  */
 function untrustedSource(
   node: TSESTree.Node,
-  vocabulary: Vocabulary,
+  look: Look,
   depth = 0,
 ): string | null {
   if (depth > 6) return null;
@@ -326,15 +441,18 @@ function untrustedSource(
   // so a TypeScript handler MUST write the cast to compile. Every suite here
   // was written without one, which is why the gap survived review.
   const bare = unwrapTypeSyntax(node);
-  if (bare !== node) return untrustedSource(bare, vocabulary, depth + 1);
+  if (bare !== node) return untrustedSource(bare, look, depth + 1);
 
-  if (node.type === AST_NODE_TYPES.Identifier) {
-    return nameStatesUntrusted(node.name, vocabulary) ? node.name : null;
+  if (
+    node.type === AST_NODE_TYPES.Identifier ||
+    node.type === AST_NODE_TYPES.MemberExpression
+  ) {
+    return chainSource(node, [], look, depth);
   }
 
   if (node.type === AST_NODE_TYPES.TemplateLiteral) {
     for (const expression of node.expressions) {
-      const found = untrustedSource(expression, vocabulary, depth + 1);
+      const found = untrustedSource(expression, look, depth + 1);
       if (found !== null) return found;
     }
     return null;
@@ -342,13 +460,13 @@ function untrustedSource(
 
   if (node.type === AST_NODE_TYPES.BinaryExpression && node.operator === '+') {
     return (
-      untrustedSource(node.left as TSESTree.Node, vocabulary, depth + 1) ??
-      untrustedSource(node.right, vocabulary, depth + 1)
+      untrustedSource(node.left as TSESTree.Node, look, depth + 1) ??
+      untrustedSource(node.right, look, depth + 1)
     );
   }
 
   if (node.type === AST_NODE_TYPES.AwaitExpression) {
-    return untrustedSource(node.argument, vocabulary, depth + 1);
+    return untrustedSource(node.argument, look, depth + 1);
   }
 
   // `req.query.tpl ?? DEFAULT`, `req.query.tpl || DEFAULT` and
@@ -357,79 +475,117 @@ function untrustedSource(
   // `a` short-circuits, its value is falsy, and a falsy template is empty.
   if (node.type === AST_NODE_TYPES.LogicalExpression) {
     return node.operator === '&&'
-      ? untrustedSource(node.right, vocabulary, depth + 1)
-      : (untrustedSource(node.left, vocabulary, depth + 1) ??
-          untrustedSource(node.right, vocabulary, depth + 1));
+      ? untrustedSource(node.right, look, depth + 1)
+      : (untrustedSource(node.left, look, depth + 1) ??
+          untrustedSource(node.right, look, depth + 1));
   }
   if (node.type === AST_NODE_TYPES.ConditionalExpression) {
     return (
-      untrustedSource(node.consequent, vocabulary, depth + 1) ??
-      untrustedSource(node.alternate, vocabulary, depth + 1)
+      untrustedSource(node.consequent, look, depth + 1) ??
+      untrustedSource(node.alternate, look, depth + 1)
     );
   }
 
-  if (node.type === AST_NODE_TYPES.MemberExpression) {
-    // Walk to the root of `req.body.template` and judge the whole chain.
-    let root: TSESTree.Node = node;
-    const properties: string[] = [];
-    while (root.type === AST_NODE_TYPES.MemberExpression) {
-      // `req['body'].template` names the same chain `req.body.template` names.
-      // A segment keyed at runtime names nothing, and is skipped exactly as a
-      // non-Identifier property was — the chain is then judged on what is left,
-      // which is the pre-existing behaviour for that shape.
-      const segment = propertyName(root);
-      if (segment !== null) {
-        properties.unshift(segment);
-      }
-      root = root.object;
-    }
-    if (root.type !== AST_NODE_TYPES.Identifier) return null;
-    const chain = [root.name, ...properties].join('.');
-    if (
-      vocabulary.requestRoots.has(root.name) &&
-      properties.some((property) => vocabulary.requestProperties.has(property))
-    ) {
-      return chain;
-    }
-    if (root.name === 'process' && properties[0] === 'argv')
-      return 'process.argv';
-    return [root.name, ...properties].some((part) =>
-      nameStatesUntrusted(part, vocabulary),
-    )
-      ? chain
-      : null;
-  }
-
   if (node.type === AST_NODE_TYPES.CallExpression) {
-    const callee = node.callee;
-    // Reading a file or a response body yields bytes from outside the program.
-    // `has(null)` is false, which is the answer a runtime-keyed member should
-    // get — so the cast, not a `?? ''` sentinel whose empty-string arm no
-    // input can distinguish from the null one.
-    if (
-      callee.type === AST_NODE_TYPES.MemberExpression &&
-      namesOneOf(propertyName(callee), READER_METHODS)
-    ) {
-      // The membership test above resolved this name, so the same call is
-      // returned as-is: `string | null` is this resolver's contract, and the
-      // absent case stays a value rather than a cast.
-      return propertyName(callee);
-    }
-    if (
-      callee.type === AST_NODE_TYPES.Identifier &&
-      READER_METHODS.has(callee.name)
-    ) {
-      return callee.name;
+    const { callee } = node;
+    const reader =
+      callee.type === AST_NODE_TYPES.Identifier
+        ? callee.name
+        : callee.type === AST_NODE_TYPES.MemberExpression
+          ? propertyName(callee)
+          : null;
+    // Reading a file or a response body yields bytes from outside the program,
+    // unless the file is one the code itself names.
+    if (reader !== null && READER_METHODS.has(reader)) {
+      if (isFixedFileRead(node, look.sourceCode)) return null;
+      if (look.at !== 'const') return reader;
+      // Held in a const, `readFileSync(file)` is how build tools load their own
+      // templates and `$(el).text()` is a page element. An awaited body is a
+      // response; a file counts when the request names it.
+      if (!FILE_READERS.has(reader))
+        return node.parent.type === AST_NODE_TYPES.AwaitExpression
+          ? reader
+          : null;
+    } else if (look.at === 'const') {
+      // `const tpl = await loadTemplate(req.params.id)` holds a stored
+      // template the request picks, not text the request wrote.
+      return null;
     }
     for (const argument of node.arguments) {
       if (argument.type === AST_NODE_TYPES.SpreadElement) continue;
-      const found = untrustedSource(argument, vocabulary, depth + 1);
+      const found = untrustedSource(
+        argument,
+        look.at === 'const' ? look : { ...look, at: 'argument' },
+        depth + 1,
+      );
       if (found !== null) return found;
     }
-    return null;
   }
 
   return null;
+}
+
+/**
+ * Judge `root.a.b`, then the same chain rewritten through the declaration of
+ * its root: `t` from `const { t } = req.body` is `req.body.t`.
+ */
+function chainSource(
+  node: TSESTree.Node,
+  tail: readonly string[],
+  look: Look,
+  depth: number,
+): string | null {
+  if (depth > 6) return null;
+  const { vocabulary, sourceCode, at } = look;
+  const properties = [...tail];
+  let root = unwrapTypeSyntax(node);
+  while (root.type === AST_NODE_TYPES.MemberExpression) {
+    // `req['body'].template` names the same chain `req.body.template` names.
+    // A segment keyed at runtime names nothing and is skipped: the chain is
+    // judged on what is left.
+    const segment = propertyName(root);
+    if (segment !== null) properties.unshift(segment);
+    root = unwrapTypeSyntax(root.object);
+  }
+  if (root.type !== AST_NODE_TYPES.Identifier) {
+    return at === 'const' && properties.length === 0
+      ? untrustedSource(root, look, depth + 1)
+      : null;
+  }
+
+  const chain = [root.name, ...properties];
+  if (
+    vocabulary.requestRoots.has(root.name) &&
+    properties.some((property) => vocabulary.requestProperties.has(property))
+  ) {
+    return chain.join('.');
+  }
+  if (root.name === 'process' && properties[0] === 'argv')
+    return 'process.argv';
+
+  const declared = declaredFrom(root, sourceCode);
+  // What a const holds outranks what its name says.
+  if (
+    declared !== null &&
+    chain.length + declared.keys.length === 1 &&
+    isAuthored(declared.init, sourceCode)
+  ) {
+    return null;
+  }
+  // A name is the weakest evidence here, so it counts only at the call site.
+  if (
+    at !== 'const' &&
+    chain.some((part) => nameStatesUntrusted(part, vocabulary))
+  ) {
+    return chain.join('.');
+  }
+  if (declared === null || at === 'argument') return null;
+  return chainSource(
+    declared.init,
+    [...declared.keys, ...properties],
+    { ...look, at: 'const' },
+    depth + 1,
+  );
 }
 
 export const noTemplateInjection = createRule<RuleOptions, MessageIds>({
@@ -614,7 +770,14 @@ export const noTemplateInjection = createRule<RuleOptions, MessageIds>({
         // A string literal or a zero-expression template is static text:
         // `untrustedSource` has no branch that reads either, so it returns null.
         // Being dynamic is not being attacker-controlled. See untrustedSource.
-        if (untrustedSource(firstArg, vocabulary) === null) return;
+        if (
+          untrustedSource(firstArg, {
+            vocabulary,
+            sourceCode: context.sourceCode,
+            at: 'template',
+          }) === null
+        )
+          return;
 
         context.report({
           node: firstArg,

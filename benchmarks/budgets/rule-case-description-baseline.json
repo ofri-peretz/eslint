@@ -389,7 +389,7 @@
     "secure-coding/no-redos-vulnerable-regex": 39,
     "secure-coding/no-sensitive-data-exposure": 73,
     "secure-coding/no-sql-injection": 83,
-    "secure-coding/no-template-injection": 14,
+    "secure-coding/no-template-injection": 13,
     "secure-coding/no-unchecked-loop-condition": 101,
     "secure-coding/no-unlimited-resource-allocation": 94,
     "secure-coding/no-unsafe-deserialization": 95,

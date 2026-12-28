@@ -45,7 +45,10 @@ describe('no-template-injection', () => {
       // A method chosen at RUNTIME names no template API.
       { code: 'Handlebars[methodName](userTemplate)' },
       // Known engine + known method, but called with zero arguments
-      { code: 'Handlebars.compile()' },
+      {
+        name: 'a compile call with no arguments compiles no template',
+        code: 'Handlebars.compile()',
+      },
       {
         code: 'ejs.render()',
         name: 'ejs.render with no arguments renders no template',
