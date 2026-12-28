@@ -7,6 +7,7 @@ import {
   proofAffected,
   sourceWithImports,
 } from '../lib/changed-since.ts';
+import { slowTestLimit } from '../lib/slow-test-limit.ts';
 
 /**
  * Config for the workspace-level lock tests under scripts/__tests__/.
@@ -90,6 +91,8 @@ function unaffected(since: string | undefined): string[] {
   return skipped;
 }
 
+const MAX_MS = Number(process.env.SCRIPT_TESTS_MAX_MS ?? 0);
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -120,5 +123,13 @@ export default defineConfig({
       ...unaffected(process.env.SCRIPT_TESTS_SINCE),
     ],
     pool: 'vmThreads',
+    // Naming a reporter replaces Vitest's defaults, so they are repeated here.
+    ...(MAX_MS > 0 && {
+      reporters: [
+        'default',
+        ...(process.env.GITHUB_ACTIONS ? ['github-actions'] : []),
+        slowTestLimit(MAX_MS),
+      ],
+    }),
   },
 });

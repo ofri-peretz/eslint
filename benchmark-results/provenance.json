@@ -1,12 +1,42 @@
 {
-  "generatedAt": "2026-05-11T06:27:51.517Z",
+  "generatedAt": "2026-12-27T22:01:17.592Z",
   "summary": {
-    "totalSecurityRules": 207,
-    "rulesWithProvenance": 18,
-    "coveragePct": 9,
-    "rulesMissingProvenance": 189
+    "totalSecurityRules": 328,
+    "rulesWithProvenance": 3,
+    "coveragePct": 1,
+    "rulesMissingProvenance": 325
   },
   "rules": [
+    {
+      "ruleId": "anthropic-security/no-browser-api-key-exposure",
+      "plugin": "anthropic-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "anthropic-security/no-hardcoded-api-key",
+      "plugin": "anthropic-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "anthropic-security/no-untrusted-content-in-prompt",
+      "plugin": "anthropic-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
     {
       "ruleId": "browser-security/detect-mixed-content",
       "plugin": "browser-security",
@@ -19,6 +49,16 @@
     },
     {
       "ruleId": "browser-security/no-allow-arbitrary-loads",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "browser-security/no-angular-bypass-sanitization",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -78,6 +118,16 @@
       }
     },
     {
+      "ruleId": "browser-security/no-document-cookie",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "browser-security/no-dynamic-service-worker-url",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
@@ -118,16 +168,33 @@
       }
     },
     {
+      "ruleId": "browser-security/no-incomplete-url-sanitization",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "browser-security/no-ineffective-csp-directive",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "browser-security/no-innerhtml",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2024-27316",
-        "CVE-2023-26136"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {
@@ -142,6 +209,26 @@
     },
     {
       "ruleId": "browser-security/no-insecure-websocket",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "browser-security/no-invalid-sri-integrity",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "browser-security/no-javascript-url",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -204,12 +291,10 @@
       "ruleId": "browser-security/no-permissive-cors",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2024-21505"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {
@@ -323,6 +408,16 @@
       }
     },
     {
+      "ruleId": "browser-security/no-unsafe-dompurify-config",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "browser-security/no-unsafe-eval-csp",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
@@ -413,6 +508,16 @@
       }
     },
     {
+      "ruleId": "browser-security/require-css-escape",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "browser-security/require-https-only",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
@@ -443,6 +548,16 @@
       }
     },
     {
+      "ruleId": "browser-security/require-subresource-integrity",
+      "plugin": "browser-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "browser-security/require-url-validation",
       "plugin": "browser-security",
       "isSecurityPlugin": true,
@@ -463,8 +578,48 @@
       }
     },
     {
-      "ruleId": "crypto/no-hardcoded-crypto-key",
-      "plugin": "crypto",
+      "ruleId": "cli-floor/no-console-in-command",
+      "plugin": "cli-floor",
+      "isSecurityPlugin": false,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "cli-floor/no-prompt-without-flag",
+      "plugin": "cli-floor",
+      "isSecurityPlugin": false,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "cli-floor/require-command-description",
+      "plugin": "cli-floor",
+      "isSecurityPlugin": false,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "cli-floor/require-command-example",
+      "plugin": "cli-floor",
+      "isSecurityPlugin": false,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "drizzle-security/no-mass-assignment",
+      "plugin": "drizzle-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -473,8 +628,8 @@
       }
     },
     {
-      "ruleId": "crypto/no-key-reuse",
-      "plugin": "crypto",
+      "ruleId": "drizzle-security/no-raw-identifier-interpolation",
+      "plugin": "drizzle-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -483,8 +638,8 @@
       }
     },
     {
-      "ruleId": "crypto/no-math-random-crypto",
-      "plugin": "crypto",
+      "ruleId": "drizzle-security/no-unsafe-query",
+      "plugin": "drizzle-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -493,8 +648,8 @@
       }
     },
     {
-      "ruleId": "crypto/no-numeric-only-tokens",
-      "plugin": "crypto",
+      "ruleId": "drizzle-security/no-unscoped-mutation",
+      "plugin": "drizzle-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -503,68 +658,8 @@
       }
     },
     {
-      "ruleId": "crypto/no-predictable-salt",
-      "plugin": "crypto",
-      "isSecurityPlugin": true,
-      "cveExamples": [],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": false
-      }
-    },
-    {
-      "ruleId": "crypto/no-web-crypto-export",
-      "plugin": "crypto",
-      "isSecurityPlugin": true,
-      "cveExamples": [],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": false
-      }
-    },
-    {
-      "ruleId": "crypto/require-authenticated-encryption",
-      "plugin": "crypto",
-      "isSecurityPlugin": true,
-      "cveExamples": [],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": false
-      }
-    },
-    {
-      "ruleId": "crypto/require-key-length",
-      "plugin": "crypto",
-      "isSecurityPlugin": true,
-      "cveExamples": [],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": false
-      }
-    },
-    {
-      "ruleId": "crypto/require-random-iv",
-      "plugin": "crypto",
-      "isSecurityPlugin": true,
-      "cveExamples": [],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": false
-      }
-    },
-    {
-      "ruleId": "crypto/require-secure-pbkdf2-digest",
-      "plugin": "crypto",
-      "isSecurityPlugin": true,
-      "cveExamples": [],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": false
-      }
-    },
-    {
-      "ruleId": "crypto/require-sufficient-length",
-      "plugin": "crypto",
+      "ruleId": "express-security/no-client-controlled-authorization",
+      "plugin": "express-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -574,6 +669,26 @@
     },
     {
       "ruleId": "express-security/no-cors-credentials-wildcard",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-disabled-helmet-protections",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-error-details-in-response",
       "plugin": "express-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -613,7 +728,57 @@
       }
     },
     {
+      "ruleId": "express-security/no-host-header-in-links",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-idor-resource-access",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "express-security/no-insecure-cookie-options",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-missing-cors-check",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-missing-csrf-protection",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-missing-security-headers",
       "plugin": "express-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -626,12 +791,100 @@
       "ruleId": "express-security/no-permissive-cors",
       "plugin": "express-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2024-21505"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-permissive-trust-proxy",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-sensitive-data-in-query",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-session-cookies-on-static-assets",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-static-root-exposure",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-unsafe-csp-directives",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-user-controlled-redirect",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-user-controlled-render-locals",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/no-x-powered-by-header",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/require-case-insensitive-path-guard",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
       }
     },
     {
@@ -658,12 +911,20 @@
       "ruleId": "express-security/require-helmet",
       "plugin": "express-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2017-16614"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/require-query-type-guard",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
       }
     },
     {
@@ -677,8 +938,8 @@
       }
     },
     {
-      "ruleId": "jwt/no-algorithm-confusion",
-      "plugin": "jwt",
+      "ruleId": "express-security/require-route-authentication",
+      "plugin": "express-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -687,12 +948,221 @@
       }
     },
     {
-      "ruleId": "jwt/no-algorithm-none",
-      "plugin": "jwt",
+      "ruleId": "express-security/require-strict-transport-security",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/require-upload-size-limit",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "express-security/session-regeneration",
+      "plugin": "express-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "gemini-security/no-disabled-safety-settings",
+      "plugin": "gemini-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "gemini-security/no-hardcoded-api-key",
+      "plugin": "gemini-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "gemini-security/no-untrusted-content-in-prompt",
+      "plugin": "gemini-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/no-credential-metadata-logging",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/no-error-detail-leak",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/no-identity-from-metadata",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/no-insecure-channel-credentials",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/no-insecure-server-credentials",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/no-unbounded-message-size",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/no-unguarded-reflection",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "grpc-security/require-call-deadline",
+      "plugin": "grpc-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/no-algorithm-confusion",
+      "plugin": "jwt-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/no-algorithm-none",
+      "plugin": "jwt-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/no-decode-without-verify",
+      "plugin": "jwt-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/no-hardcoded-secret",
+      "plugin": "jwt-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/no-sensitive-payload",
+      "plugin": "jwt-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/no-timestamp-manipulation",
+      "plugin": "jwt-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/no-weak-secret",
+      "plugin": "jwt-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "jwt-security/require-algorithm-whitelist",
+      "plugin": "jwt-security",
       "isSecurityPlugin": true,
       "cveExamples": [
-        "CVE-2015-9235",
-        "CVE-2022-23529"
+        "CVE-2015-9235"
       ],
       "sources": {
         "fromRule": false,
@@ -700,8 +1170,8 @@
       }
     },
     {
-      "ruleId": "jwt/no-decode-without-verify",
-      "plugin": "jwt",
+      "ruleId": "jwt-security/require-audience-validation",
+      "plugin": "jwt-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -710,8 +1180,8 @@
       }
     },
     {
-      "ruleId": "jwt/no-hardcoded-secret",
-      "plugin": "jwt",
+      "ruleId": "jwt-security/require-expiration",
+      "plugin": "jwt-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -720,8 +1190,8 @@
       }
     },
     {
-      "ruleId": "jwt/no-sensitive-payload",
-      "plugin": "jwt",
+      "ruleId": "jwt-security/require-issued-at",
+      "plugin": "jwt-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -730,8 +1200,8 @@
       }
     },
     {
-      "ruleId": "jwt/no-timestamp-manipulation",
-      "plugin": "jwt",
+      "ruleId": "jwt-security/require-issuer-validation",
+      "plugin": "jwt-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -740,20 +1210,8 @@
       }
     },
     {
-      "ruleId": "jwt/no-weak-secret",
-      "plugin": "jwt",
-      "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2022-23529"
-      ],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": true
-      }
-    },
-    {
-      "ruleId": "jwt/require-algorithm-whitelist",
-      "plugin": "jwt",
+      "ruleId": "jwt-security/require-max-age",
+      "plugin": "jwt-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -762,8 +1220,8 @@
       }
     },
     {
-      "ruleId": "jwt/require-audience-validation",
-      "plugin": "jwt",
+      "ruleId": "knex-security/no-hardcoded-credentials",
+      "plugin": "knex-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -772,8 +1230,8 @@
       }
     },
     {
-      "ruleId": "jwt/require-expiration",
-      "plugin": "jwt",
+      "ruleId": "knex-security/no-mass-assignment",
+      "plugin": "knex-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -782,8 +1240,8 @@
       }
     },
     {
-      "ruleId": "jwt/require-issued-at",
-      "plugin": "jwt",
+      "ruleId": "knex-security/no-unsafe-query",
+      "plugin": "knex-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -792,8 +1250,8 @@
       }
     },
     {
-      "ruleId": "jwt/require-issuer-validation",
-      "plugin": "jwt",
+      "ruleId": "knex-security/no-unscoped-mutation",
+      "plugin": "knex-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -802,8 +1260,8 @@
       }
     },
     {
-      "ruleId": "jwt/require-max-age",
-      "plugin": "jwt",
+      "ruleId": "knex-security/require-tls",
+      "plugin": "knex-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -872,6 +1330,16 @@
       }
     },
     {
+      "ruleId": "lambda-security/no-open-admin-port",
+      "plugin": "lambda-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "lambda-security/no-overly-permissive-iam-policy",
       "plugin": "lambda-security",
       "isSecurityPlugin": true,
@@ -893,6 +1361,26 @@
     },
     {
       "ruleId": "lambda-security/no-permissive-cors-response",
+      "plugin": "lambda-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "lambda-security/no-public-api-gateway-method",
+      "plugin": "lambda-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "lambda-security/no-public-database-instance",
       "plugin": "lambda-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -942,8 +1430,198 @@
       }
     },
     {
+      "ruleId": "lambda-security/require-encrypted-messaging",
+      "plugin": "lambda-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "lambda-security/require-encrypted-storage",
+      "plugin": "lambda-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "lambda-security/require-secure-s3-bucket",
+      "plugin": "lambda-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "lambda-security/require-timeout-handling",
       "plugin": "lambda-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-code-injection-in-tool",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-command-injection-in-tool",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-credential-leak-in-tool",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-duplicate-tool-name",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-path-traversal-in-tool",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-predictable-session-id",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-shared-stateless-transport",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-sql-injection-in-tool",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-ssrf-in-tool",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-tool-description-injection",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-unchecked-authorization-url",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-untrusted-stdio-command",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-untrusted-tool-metadata-in-prompt",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/no-unvalidated-tool-args",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/require-http-transport-hardening",
+      "plugin": "mcp-sdk-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mcp-sdk-security/require-tool-input-schema",
+      "plugin": "mcp-sdk-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1035,13 +1713,10 @@
       "ruleId": "mongodb-security/no-unsafe-query",
       "plugin": "mongodb-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2019-10854",
-        "CVE-2024-29415"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {
@@ -1115,8 +1790,28 @@
       }
     },
     {
-      "ruleId": "nestjs-security/no-exposed-debug-endpoints",
-      "plugin": "nestjs-security",
+      "ruleId": "mysql-security/no-hardcoded-credentials",
+      "plugin": "mysql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mysql-security/no-unsafe-query",
+      "plugin": "mysql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "mysql-security/require-tls",
+      "plugin": "mysql-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1126,6 +1821,16 @@
     },
     {
       "ruleId": "nestjs-security/no-exposed-private-fields",
+      "plugin": "nestjs-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "nestjs-security/no-hybrid-app-config-loss",
       "plugin": "nestjs-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1145,7 +1850,37 @@
       }
     },
     {
-      "ruleId": "nestjs-security/require-class-validator",
+      "ruleId": "nestjs-security/no-permissive-cors",
+      "plugin": "nestjs-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "nestjs-security/no-res-bypass-serialization",
+      "plugin": "nestjs-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "nestjs-security/no-unguarded-swagger",
+      "plugin": "nestjs-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "nestjs-security/no-unsafe-multer-filename",
       "plugin": "nestjs-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1166,6 +1901,26 @@
     },
     {
       "ruleId": "nestjs-security/require-throttler",
+      "plugin": "nestjs-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "nestjs-security/require-upload-size-limit",
+      "plugin": "nestjs-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "nestjs-security/require-validation-pipe-whitelist",
       "plugin": "nestjs-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1295,6 +2050,26 @@
       }
     },
     {
+      "ruleId": "node-security/no-dynamic-algorithm-selection",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-dynamic-command-string",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "node-security/no-dynamic-dependency-loading",
       "plugin": "node-security",
       "isSecurityPlugin": true,
@@ -1325,6 +2100,36 @@
       }
     },
     {
+      "ruleId": "node-security/no-env-injection",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-hardcoded-tmp-path",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-insecure-http-parser",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "node-security/no-insecure-key-derivation",
       "plugin": "node-security",
       "isSecurityPlugin": true,
@@ -1345,7 +2150,47 @@
       }
     },
     {
-      "ruleId": "node-security/no-pii-in-logs",
+      "ruleId": "node-security/no-legacy-tls-version",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-math-random-crypto",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-modulo-biased-random",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-path-resolved-command",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-permissive-file-mode",
       "plugin": "node-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1375,16 +2220,33 @@
       }
     },
     {
+      "ruleId": "node-security/no-shell-injection",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-short-key-size",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "node-security/no-ssrf",
       "plugin": "node-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2018-3737",
-        "CVE-2024-21512"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {
@@ -1418,6 +2280,36 @@
       }
     },
     {
+      "ruleId": "node-security/no-unanchored-ws-origin-check",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-unbounded-decompression",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-unsafe-buffer-alloc",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "node-security/no-unsafe-dynamic-require",
       "plugin": "node-security",
       "isSecurityPlugin": true,
@@ -1429,6 +2321,16 @@
     },
     {
       "ruleId": "node-security/no-weak-cipher-algorithm",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/no-weak-dh-parameters",
       "plugin": "node-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1468,7 +2370,27 @@
       }
     },
     {
+      "ruleId": "node-security/require-aead-tag-verification",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "node-security/require-dependency-integrity",
+      "plugin": "node-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "node-security/require-emitter-error-handler",
       "plugin": "node-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1508,8 +2430,8 @@
       }
     },
     {
-      "ruleId": "pg/check-query-params",
-      "plugin": "pg",
+      "ruleId": "node-security/require-stream-error-handler",
+      "plugin": "node-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1518,8 +2440,8 @@
       }
     },
     {
-      "ruleId": "pg/no-batch-insert-loop",
-      "plugin": "pg",
+      "ruleId": "node-security/require-ws-message-authorization",
+      "plugin": "node-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1528,8 +2450,8 @@
       }
     },
     {
-      "ruleId": "pg/no-floating-query",
-      "plugin": "pg",
+      "ruleId": "openai-security/no-browser-api-key-exposure",
+      "plugin": "openai-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1538,32 +2460,8 @@
       }
     },
     {
-      "ruleId": "pg/no-hardcoded-credentials",
-      "plugin": "pg",
-      "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2018-9989"
-      ],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": true
-      }
-    },
-    {
-      "ruleId": "pg/no-insecure-ssl",
-      "plugin": "pg",
-      "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2020-7733"
-      ],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": true
-      }
-    },
-    {
-      "ruleId": "pg/no-missing-client-release",
-      "plugin": "pg",
+      "ruleId": "openai-security/no-hardcoded-api-key",
+      "plugin": "openai-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1572,8 +2470,8 @@
       }
     },
     {
-      "ruleId": "pg/no-select-all",
-      "plugin": "pg",
+      "ruleId": "openai-security/no-untrusted-content-in-prompt",
+      "plugin": "openai-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1582,20 +2480,8 @@
       }
     },
     {
-      "ruleId": "pg/no-transaction-on-pool",
-      "plugin": "pg",
-      "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2024-23645"
-      ],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": true
-      }
-    },
-    {
-      "ruleId": "pg/no-unsafe-copy-from",
-      "plugin": "pg",
+      "ruleId": "postgresql-security/check-query-params",
+      "plugin": "postgresql-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1604,21 +2490,8 @@
       }
     },
     {
-      "ruleId": "pg/no-unsafe-query",
-      "plugin": "pg",
-      "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2017-7536",
-        "CVE-2024-7340"
-      ],
-      "sources": {
-        "fromRule": false,
-        "fromSeed": true
-      }
-    },
-    {
-      "ruleId": "pg/no-unsafe-search-path",
-      "plugin": "pg",
+      "ruleId": "postgresql-security/no-batch-insert-loop",
+      "plugin": "postgresql-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1627,8 +2500,8 @@
       }
     },
     {
-      "ruleId": "pg/prefer-pool-query",
-      "plugin": "pg",
+      "ruleId": "postgresql-security/no-floating-query",
+      "plugin": "postgresql-security",
       "isSecurityPlugin": true,
       "cveExamples": [],
       "sources": {
@@ -1637,15 +2510,143 @@
       }
     },
     {
-      "ruleId": "pg/prevent-double-release",
-      "plugin": "pg",
+      "ruleId": "postgresql-security/no-hardcoded-credentials",
+      "plugin": "postgresql-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2019-15604"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/no-insecure-ssl",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/no-missing-client-release",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/no-select-all",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/no-transaction-on-pool",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/no-unsafe-copy-from",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/no-unsafe-query",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/no-unsafe-search-path",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/prefer-pool-query",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "postgresql-security/prevent-double-release",
+      "plugin": "postgresql-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "prisma-security/no-mass-assignment",
+      "plugin": "prisma-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "prisma-security/no-raw-identifier-interpolation",
+      "plugin": "prisma-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "prisma-security/no-unsafe-query",
+      "plugin": "prisma-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "prisma-security/no-unscoped-mutation",
+      "plugin": "prisma-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
       }
     },
     {
@@ -1663,8 +2664,10 @@
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
       "cveExamples": [
-        "CVE-2019-10744",
+        "CVE-2018-3721",
         "CVE-2018-16487",
+        "CVE-2019-10744",
+        "CVE-2019-10747",
         "CVE-2022-24999"
       ],
       "sources": {
@@ -1674,6 +2677,16 @@
     },
     {
       "ruleId": "secure-coding/detect-weak-password-validation",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "secure-coding/no-bidi-characters",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1693,7 +2706,27 @@
       }
     },
     {
+      "ruleId": "secure-coding/no-disabled-template-escaping",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "secure-coding/no-electron-security-issues",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "secure-coding/no-fail-open-auth",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1726,18 +2759,24 @@
       "ruleId": "secure-coding/no-hardcoded-credentials",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2018-9989",
-        "CVE-2021-3162",
-        "CVE-2022-1388"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {
       "ruleId": "secure-coding/no-hardcoded-session-tokens",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "secure-coding/no-homoglyph-identifiers",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1777,7 +2816,27 @@
       }
     },
     {
+      "ruleId": "secure-coding/no-invisible-characters",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "secure-coding/no-ldap-injection",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "secure-coding/no-log-injection",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1820,10 +2879,12 @@
       "ruleId": "secure-coding/no-redos-vulnerable-regex",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
-      "cveExamples": [],
+      "cveExamples": [
+        "CVE-2017-16114"
+      ],
       "sources": {
         "fromRule": false,
-        "fromSeed": false
+        "fromSeed": true
       }
     },
     {
@@ -1837,7 +2898,37 @@
       }
     },
     {
+      "ruleId": "secure-coding/no-sql-injection",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "secure-coding/no-template-injection",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "secure-coding/no-unchecked-loop-condition",
+      "plugin": "secure-coding",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "secure-coding/no-unguarded-uri-decode",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
       "cveExamples": [],
@@ -1860,13 +2951,10 @@
       "ruleId": "secure-coding/no-unsafe-deserialization",
       "plugin": "secure-coding",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2017-1002101",
-        "CVE-2019-7609"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {
@@ -1930,6 +3018,136 @@
       }
     },
     {
+      "ruleId": "sequelize-security/no-hardcoded-credentials",
+      "plugin": "sequelize-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "sequelize-security/no-mass-assignment",
+      "plugin": "sequelize-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "sequelize-security/no-unsafe-query",
+      "plugin": "sequelize-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "sequelize-security/require-tls",
+      "plugin": "sequelize-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "sqlite-security/no-unsafe-query",
+      "plugin": "sqlite-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "supabase-security/no-dynamic-rpc-name",
+      "plugin": "supabase-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "supabase-security/no-public-storage-bucket",
+      "plugin": "supabase-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "supabase-security/no-service-role-key-in-client",
+      "plugin": "supabase-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "supabase-security/require-auth-error-check",
+      "plugin": "supabase-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "typeorm-security/no-hardcoded-credentials",
+      "plugin": "typeorm-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "typeorm-security/no-mass-assignment",
+      "plugin": "typeorm-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "typeorm-security/no-unsafe-query",
+      "plugin": "typeorm-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
+      "ruleId": "typeorm-security/require-tls",
+      "plugin": "typeorm-security",
+      "isSecurityPlugin": true,
+      "cveExamples": [],
+      "sources": {
+        "fromRule": false,
+        "fromSeed": false
+      }
+    },
+    {
       "ruleId": "vercel-ai-security/no-dynamic-system-prompt",
       "plugin": "vercel-ai-security",
       "isSecurityPlugin": true,
@@ -1983,13 +3201,10 @@
       "ruleId": "vercel-ai-security/no-unsafe-output-handling",
       "plugin": "vercel-ai-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2024-21513",
-        "CVE-2024-46451"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {
@@ -2086,12 +3301,10 @@
       "ruleId": "vercel-ai-security/require-request-timeout",
       "plugin": "vercel-ai-security",
       "isSecurityPlugin": true,
-      "cveExamples": [
-        "CVE-2024-46451"
-      ],
+      "cveExamples": [],
       "sources": {
         "fromRule": false,
-        "fromSeed": true
+        "fromSeed": false
       }
     },
     {

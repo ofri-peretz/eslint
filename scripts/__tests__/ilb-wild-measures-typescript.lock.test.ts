@@ -35,11 +35,11 @@ import {
   describe,
   it,
   expect,
-  beforeEach,
-  afterEach,
-  onTestFinished,
+  beforeAll,
+  afterAll,
+  type TestContext,
 } from 'vitest';
-import { spawnSync } from 'node:child_process';
+import { execFile } from 'node:child_process';
 import {
   mkdtempSync,
   mkdirSync,
@@ -49,6 +49,8 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { promisify } from 'node:util';
 import {
   BENCHMARK_REPOS,
   buildWorkerScript,
@@ -61,28 +63,38 @@ import {
 } from '../lib/ilb-parse-health';
 
 const REPO_ROOT = resolve(__dirname, '..', '..');
-const TSX = join(REPO_ROOT, 'node_modules', '.bin', 'tsx');
-
-let dir: string;
-beforeEach(() => {
-  dir = mkdtempSync(join(tmpdir(), 'ilb-wild-ts-'));
-});
-afterEach(() => rmSync(dir, { recursive: true, force: true }));
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+).href;
+const exec = promisify(execFile);
+/** Rejects on a non-zero exit, with the child's stderr in the message. */
+const tsx = (args: string[]) =>
+  exec(process.execPath, ['--import', TSX_LOADER, ...args], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+  });
 
 /**
  * Lint `files` with the real config module, under tsx, from where the
  * generated worker runs (.bench-workers/) — the same module format and the
  * same dependency resolution. Returns the parse failures.
  */
-function lintLikeTheWorker(
+async function lintLikeTheWorker(
+  onTestFinished: TestContext['onTestFinished'],
   files: Record<string, string>,
   opts: { flow?: boolean } = {},
 ) {
+  const dir = mkdtempSync(join(tmpdir(), 'ilb-wild-ts-'));
+  onTestFinished(() => rmSync(dir, { recursive: true, force: true }));
   for (const [name, src] of Object.entries(files))
     writeFileSync(join(dir, name), src);
   const workers = join(REPO_ROOT, '.bench-workers');
   mkdirSync(workers, { recursive: true });
-  const probe = join(workers, `lock-probe-${process.pid}.ts`);
+  const probe = join(
+    workers,
+    `lock-probe-${process.pid}-${opts.flow ? 'flow' : 'ts'}.ts`,
+  );
   onTestFinished(() => rmSync(probe, { force: true }));
   writeFileSync(
     probe,
@@ -96,13 +108,15 @@ function lintLikeTheWorker(
      }
      main();`,
   );
-  const run = spawnSync(TSX, [probe], { cwd: REPO_ROOT, encoding: 'utf8' });
+  const run = await tsx([probe]);
   expect(run.stderr).toBe('');
   return JSON.parse(run.stdout) as { linted: number; fatal: string[] };
 }
 
-describe('the ILB-Wild worker parses what the corpus is written in', () => {
-  it('TypeScript: .ts/.tsx/.mts, under the CommonJS the worker runs as', () => {
+describe.concurrent('the ILB-Wild worker parses what the corpus is written in', () => {
+  it('TypeScript: .ts/.tsx/.mts, under the CommonJS the worker runs as', async ({
+    onTestFinished,
+  }) => {
     const files = {
       'decorated.ts': `
         import { Injectable } from '@nestjs/common';
@@ -121,10 +135,15 @@ describe('the ILB-Wild worker parses what the corpus is written in', () => {
       'esm.mts': `export const n: number = 1 satisfies number;`,
       'plain.js': `export const x = <div>jsx in js</div>;`,
     };
-    expect(lintLikeTheWorker(files)).toEqual({ linted: 4, fatal: [] });
+    expect(await lintLikeTheWorker(onTestFinished, files)).toEqual({
+      linted: 4,
+      fatal: [],
+    });
   });
 
-  it('Flow-typed .js (React), for a repo that opts in', () => {
+  it('Flow-typed .js (React), for a repo that opts in', async ({
+    onTestFinished,
+  }) => {
     const files = {
       'ReactDOMFB.js': `/** @flow */
         import type {ReactNodeList} from 'shared/ReactTypes';
@@ -132,7 +151,9 @@ describe('the ILB-Wild worker parses what the corpus is written in', () => {
           return {root: <div>{children}</div>};
         }`,
     };
-    expect(lintLikeTheWorker(files, { flow: true })).toEqual({
+    expect(
+      await lintLikeTheWorker(onTestFinished, files, { flow: true }),
+    ).toEqual({
       linted: 1,
       fatal: [],
     });
@@ -196,7 +217,7 @@ describe('a repo that did not parse is not a measurement', () => {
   });
 });
 
-describe('ilb-regression-check refuses results that did not parse', () => {
+describe.concurrent('ilb-regression-check refuses results that did not parse', () => {
   const SCRIPT = join(REPO_ROOT, 'scripts', 'ilb-regression-check.ts');
   const repo = (name: string, parseErrors: number) => ({
     repo: name,
@@ -210,15 +231,21 @@ describe('ilb-regression-check refuses results that did not parse', () => {
     aggregate: { avgDensityPerKloc: 1 },
     repos,
   });
-  const run = (...args: string[]) => {
-    const r = spawnSync(TSX, [SCRIPT, '--results-dir', dir, ...args], {
-      cwd: REPO_ROOT,
-      encoding: 'utf8',
-    });
-    return { out: `${r.stdout}${r.stderr}`, status: r.status };
+  let dir: string;
+  const run = async (...args: string[]) => {
+    try {
+      const r = await tsx([SCRIPT, '--results-dir', dir, ...args]);
+      return { out: `${r.stdout}${r.stderr}`, status: 0 };
+    } catch (e) {
+      const r = e as { code?: number; stdout: string; stderr: string };
+      return { out: `${r.stdout}${r.stderr}`, status: r.code };
+    }
   };
 
-  beforeEach(() => {
+  // Neither case writes here (the first asserts it), so they share one dir.
+  afterAll(() => rmSync(dir, { recursive: true, force: true }));
+  beforeAll(() => {
+    dir = mkdtempSync(join(tmpdir(), 'ilb-wild-ts-'));
     writeFileSync(
       join(dir, 'baseline.json'),
       JSON.stringify(summary([repo('a', 0)])),
@@ -230,8 +257,8 @@ describe('ilb-regression-check refuses results that did not parse', () => {
     );
   });
 
-  it('will not baseline it, even with every override', () => {
-    const { out, status } = run(
+  it('will not baseline it, even with every override', async () => {
+    const { out, status } = await run(
       '--update-baseline',
       '--allow-shrink',
       '--accept-regressions',
@@ -243,8 +270,12 @@ describe('ilb-regression-check refuses results that did not parse', () => {
     ).toHaveLength(1);
   });
 
-  it('does not count it toward --expect-repos', () => {
-    const { out, status } = run('--expect-repos', 'a,ts', '--summary-only');
+  it('does not count it toward --expect-repos', async () => {
+    const { out, status } = await run(
+      '--expect-repos',
+      'a,ts',
+      '--summary-only',
+    );
     expect(status).toBe(2);
     expect(out).toMatch(/no successful result for: ts/);
   });

@@ -18,7 +18,7 @@
 
 import fs from 'node:fs';
 import path from 'node:path';
-import { execSync, execFileSync } from 'node:child_process';
+import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { getToolchain } from '../../lib/toolchain.ts';
@@ -407,15 +407,29 @@ function buildOxlintConfig() {
 // ── Lint runners ──────────────────────────────────────────────────────
 
 function lintEslint(corpus, configPath) {
-  const cmd = `npx tsx ./node_modules/eslint/bin/eslint.js --no-error-on-unmatched-pattern --format json --config "${configPath}" "${corpus}"`;
   let raw = '';
   try {
-    raw = execSync(cmd, {
-      cwd: REPO_ROOT,
-      encoding: 'utf8',
-      stdio: ['ignore', 'pipe', 'pipe'],
-      maxBuffer: 64 * 1024 * 1024,
-    });
+    // `node --import tsx`: one process. `npx tsx` started three.
+    raw = execFileSync(
+      process.execPath,
+      [
+        '--import',
+        'tsx',
+        './node_modules/eslint/bin/eslint.js',
+        '--no-error-on-unmatched-pattern',
+        '--format',
+        'json',
+        '--config',
+        configPath,
+        corpus,
+      ],
+      {
+        cwd: REPO_ROOT,
+        encoding: 'utf8',
+        stdio: ['ignore', 'pipe', 'pipe'],
+        maxBuffer: 64 * 1024 * 1024,
+      },
+    );
   } catch (err) {
     raw = err.stdout?.toString() ?? '';
     if (!raw) throw err;

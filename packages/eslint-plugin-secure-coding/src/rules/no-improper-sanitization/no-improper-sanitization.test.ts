@@ -69,7 +69,10 @@ describe('no-improper-sanitization', () => {
           ] satisfies Block[],
           { status: 200 },
         );`,
-        `Response.json([{ text: "Invalid command 'error'" }] as Block[]);`,
+        {
+          name: 'a type assertion around a constant payload changes nothing',
+          code: `Response.json([{ text: "Invalid command 'error'" }] as Block[]);`,
+        },
         // A JSON primitive beside the string must not poison the payload.
         // Reported by review on the first pass of this fix: an `id` field is
         // the most common thing to sit next to a message, and a numeric

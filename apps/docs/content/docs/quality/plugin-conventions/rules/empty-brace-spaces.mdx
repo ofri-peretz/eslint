@@ -1,0 +1,54 @@
+---
+title: empty-brace-spaces
+description: "Empty braces hold no whitespace."
+tags: ['conventions']
+category: quality
+autofix: true
+type_aware: false
+type_aware_status: unaware
+---
+
+import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
+
+<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+
+This rule is part of [`eslint-plugin-conventions`](https://www.npmjs.com/package/eslint-plugin-conventions).
+
+## Quick Summary
+
+| Aspect       | Details                      |
+| ------------ | ---------------------------- |
+| **Severity** | Low                          |
+| **Auto-Fix** | Yes                          |
+| **Category** | Conventions                  |
+| **Same as**  | `unicorn/empty-brace-spaces` |
+
+## Examples
+
+### ❌ Incorrect
+
+```ts
+class A {}
+```
+
+### ✅ Correct
+
+```ts
+class A {}
+```
+
+## Options
+
+This rule has no options.
+
+<WhenNotToUse />
+
+<FalseNegativeCTA />
+
+## Known False Negatives
+
+- Braces that hold a comment are left alone.
+
+## When Not To Use It
+
+Turn it off if a formatter already owns this.

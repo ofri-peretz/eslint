@@ -34,6 +34,8 @@
  *
  * Run from the repo root:
  *   npx vitest run --config scripts/__tests__/vitest.config.mts scripts/__tests__/orphan-lockfile-lock.test.ts
+ *
+ * @provenBy {"file":"packages/eslint-plugin-mongodb-security/package.json","find":"\"mongodb\": \"^","replace":"\"mongodb\": \"6.0.0 ^"}
  */
 import { execFileSync } from 'node:child_process';
 import * as fs from 'node:fs';
@@ -47,7 +49,11 @@ const readJson = <T>(file: string): T =>
   JSON.parse(fs.readFileSync(path.join(REPO_ROOT, file), 'utf8')) as T;
 
 const trackedFiles = (): string[] =>
-  execFileSync('git', ['ls-files', '-z'], { cwd: REPO_ROOT, encoding: 'utf8' })
+  execFileSync('git', ['ls-files', '-z'], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    maxBuffer: 1 << 26,
+  })
     .split('\0')
     .filter(Boolean);
 

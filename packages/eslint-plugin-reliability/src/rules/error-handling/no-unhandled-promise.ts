@@ -16,11 +16,15 @@ import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
   AST_NODE_TYPES,
   formatLLMMessage,
+  getParserServices,
+  getTypeOfNode,
+  hasParserServices,
   MessageIcons,
   namesOneOf,
   propertyName,
 } from '@interlace/eslint-devkit';
 import { createRule } from '@interlace/eslint-devkit';
+import type * as ts from 'typescript';
 
 type MessageIds = 'unhandledPromise' | 'addCatch' | 'useTryCatch' | 'useAwait';
 
@@ -970,6 +974,34 @@ export function isPromiseHandled(node: TSESTree.Node): boolean {
   return false;
 }
 
+/**
+ * Is `node` inside the block of a `try` that has a `catch`, with no function in
+ * between? That `catch` reads as guarding the call, and cannot see a rejection.
+ */
+function isInCatchGuardedBlock(node: TSESTree.Node): boolean {
+  let current = node;
+  while (current.parent && !isFunctionBoundary(current.parent)) {
+    const parent: TSESTree.Node = current.parent;
+    if (
+      parent.type === AST_NODE_TYPES.TryStatement &&
+      parent.block === current &&
+      parent.handler
+    ) {
+      return true;
+    }
+    current = parent;
+  }
+  return false;
+}
+
+function isFunctionBoundary(node: TSESTree.Node): boolean {
+  return (
+    node.type === AST_NODE_TYPES.FunctionDeclaration ||
+    node.type === AST_NODE_TYPES.FunctionExpression ||
+    node.type === AST_NODE_TYPES.ArrowFunctionExpression
+  );
+}
+
 export const noUnhandledPromise = createRule<RuleOptions, MessageIds>({
   name: 'no-unhandled-promise',
   meta: {
@@ -1118,6 +1150,30 @@ export const noUnhandledPromise = createRule<RuleOptions, MessageIds>({
     // const sourceCode = context.sourceCode; // Not used
 
     /**
+     * The checker's evidence, asked only where a `catch` is being trusted: the
+     * call's type (or a member of its union) has a callable `then`. `any` has no
+     * properties, so it is never evidence.
+     */
+    function isTypedThenableInTry(node: TSESTree.CallExpression): boolean {
+      if (!hasParserServices(context) || !isInCatchGuardedBlock(node)) {
+        return false;
+      }
+      const services = getParserServices(context);
+      // `hasParserServices` already proved the program exists
+      const checker = (services.program as ts.Program).getTypeChecker();
+      const tsNode = services.esTreeNodeToTSNodeMap.get(node);
+      const type = getTypeOfNode(node, services);
+      return (type.isUnion() ? type.types : [type]).some((member) => {
+        const then = member.getProperty('then');
+        return (
+          then !== undefined &&
+          checker.getTypeOfSymbolAtLocation(then, tsNode).getCallSignatures()
+            .length > 0
+        );
+      });
+    }
+
+    /**
      * Check call expressions for unhandled promises
      */
     function checkCallExpression(node: TSESTree.CallExpression) {
@@ -1199,20 +1255,24 @@ export const noUnhandledPromise = createRule<RuleOptions, MessageIds>({
         }
       }
 
-      // Check if it's a promise-returning function
-      if (!isLikelyPromiseExpression(node)) {
-        return;
-      }
+      // A thenable by type inside a catch-guarded `try` needs no other evidence,
+      // and no method-name denylist: `repo.find()` can be a promise.
+      if (!isTypedThenableInTry(node)) {
+        // Check if it's a promise-returning function
+        if (!isLikelyPromiseExpression(node)) {
+          return;
+        }
 
-      // The denylist above says what is definitely NOT a promise; this asks
-      // whether the file shows anything that IS one.
-      if (
-        requirePromiseEvidence &&
-        !hasPromiseEvidence(node, promiseNames, (name) =>
-          resolveBinding(name, node),
-        )
-      ) {
-        return;
+        // The denylist above says what is definitely NOT a promise; this asks
+        // whether the file shows anything that IS one.
+        if (
+          requirePromiseEvidence &&
+          !hasPromiseEvidence(node, promiseNames, (name) =>
+            resolveBinding(name, node),
+          )
+        ) {
+          return;
+        }
       }
 
       // `f()` where `f` is declared in this file as an async function whose whole
