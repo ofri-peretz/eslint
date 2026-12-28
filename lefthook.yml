@@ -188,7 +188,7 @@ pre-push:
     # Chaining guarantees it sees a finished dist. `shim-drift` stays parallel —
     # it compares generated shim *source*, and never touches dist.
     # The suites do not run here. Quality (Full) runs the affected packages and their
-    # dependents on every PR, with the same 100% coverage limits, and its gate is required.
+    # dependents on every PR, and its gate is required. The daily run checks the 100% coverage limits.
     # Running them here as well held one of the machine's two test slots for up to 12 minutes
     # a push, and a push waited a median of 90 minutes for a slot (2026-12-25 to 12-27).
     # `lefthook-turbo-cache-race` locks both halves. For one package: `npm test -w <package>`.
