@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-21T17:38:26.403Z",
+  "generatedAt": "2026-12-28T18:38:13.267Z",
   "ghAvailable": true,
   "totalPeers": 17,
   "totalOurs": 32,
@@ -11,22 +11,22 @@
       "category": "security",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 5933741,
+        "weeklyDownloads": 4843569,
         "latestVersion": "4.2.1",
         "releaseCount12mo": 5,
         "medianReleaseIntervalDays": 64.7,
-        "daysSinceLastRelease": 52,
+        "daysSinceLastRelease": 59,
         "license": "Apache-2.0"
       },
       "gh_": {
         "stars": 2382,
-        "openIssues": 24,
+        "openIssues": 26,
         "contributors90d": 4,
         "defaultBranch": "main",
         "medianTimeToFirstResponseHours": 599.6,
         "ttfrSampleSize": 1
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -35,22 +35,22 @@
       "category": "security",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 416168,
+        "weeklyDownloads": 398840,
         "latestVersion": "2.3.3",
         "releaseCount12mo": 2,
         "medianReleaseIntervalDays": 19.2,
-        "daysSinceLastRelease": 295,
+        "daysSinceLastRelease": 302,
         "license": "MIT"
       },
       "gh_": {
         "stars": 169,
-        "openIssues": 7,
+        "openIssues": 9,
         "contributors90d": 0,
         "defaultBranch": "master",
         "medianTimeToFirstResponseHours": 47,
         "ttfrSampleSize": 7
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -59,22 +59,22 @@
       "category": "security",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 2125202,
+        "weeklyDownloads": 1727438,
         "latestVersion": "4.1.5",
         "releaseCount12mo": 1,
         "medianReleaseIntervalDays": 69.9,
-        "daysSinceLastRelease": 305,
+        "daysSinceLastRelease": 312,
         "license": "MPL-2.0"
       },
       "gh_": {
         "stars": 253,
-        "openIssues": 39,
+        "openIssues": 40,
         "contributors90d": 5,
         "defaultBranch": "main",
         "medianTimeToFirstResponseHours": 1776.4,
         "ttfrSampleSize": 1
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -83,11 +83,11 @@
       "category": "security",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 7242984,
+        "weeklyDownloads": 6559354,
         "latestVersion": "4.2.3",
         "releaseCount12mo": 11,
         "medianReleaseIntervalDays": 30.7,
-        "daysSinceLastRelease": 26,
+        "daysSinceLastRelease": 33,
         "license": "LGPL-3.0-only"
       },
       "gh_": {
@@ -98,7 +98,7 @@
         "medianTimeToFirstResponseHours": 461.6,
         "ttfrSampleSize": 2
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -107,22 +107,22 @@
       "category": "general",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 10120359,
+        "weeklyDownloads": 8663870,
         "latestVersion": "81.0.2",
         "releaseCount12mo": 23,
         "medianReleaseIntervalDays": 15.2,
-        "daysSinceLastRelease": 8,
+        "daysSinceLastRelease": 15,
         "license": "MIT"
       },
       "gh_": {
-        "stars": 5308,
-        "openIssues": 8,
+        "stars": 5309,
+        "openIssues": 7,
         "contributors90d": 1,
         "defaultBranch": "main",
-        "medianTimeToFirstResponseHours": 1.5,
-        "ttfrSampleSize": 3
+        "medianTimeToFirstResponseHours": 52.7,
+        "ttfrSampleSize": 4
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -131,22 +131,22 @@
       "category": "general",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 10476576,
+        "weeklyDownloads": 7759752,
         "latestVersion": "18.6.0",
         "releaseCount12mo": 13,
         "medianReleaseIntervalDays": 10.3,
-        "daysSinceLastRelease": 26,
+        "daysSinceLastRelease": 33,
         "license": "MIT"
       },
       "gh_": {
         "stars": 353,
-        "openIssues": 41,
+        "openIssues": 45,
         "contributors90d": 9,
         "defaultBranch": "master",
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -155,22 +155,22 @@
       "category": "general",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 8353319,
+        "weeklyDownloads": 6399608,
         "latestVersion": "7.3.0",
         "releaseCount12mo": 1,
         "medianReleaseIntervalDays": 17,
-        "daysSinceLastRelease": 238,
+        "daysSinceLastRelease": 245,
         "license": "ISC"
       },
       "gh_": {
         "stars": 1009,
-        "openIssues": 62,
+        "openIssues": 63,
         "contributors90d": 0,
         "defaultBranch": "main",
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -179,22 +179,22 @@
       "category": "general",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 4723371,
+        "weeklyDownloads": 4274751,
         "latestVersion": "5.14.0",
-        "releaseCount12mo": 19,
+        "releaseCount12mo": 18,
         "medianReleaseIntervalDays": 7.1,
-        "daysSinceLastRelease": 36,
+        "daysSinceLastRelease": 43,
         "license": "MIT"
       },
       "gh_": {
         "stars": 2947,
-        "openIssues": 7,
-        "contributors90d": 6,
+        "openIssues": 8,
+        "contributors90d": 8,
         "defaultBranch": "main",
         "medianTimeToFirstResponseHours": 7.2,
         "ttfrSampleSize": 3
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -203,22 +203,22 @@
       "category": "react",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 83401570,
+        "weeklyDownloads": 79882473,
         "latestVersion": "7.37.5",
         "releaseCount12mo": 0,
         "medianReleaseIntervalDays": 7.1,
-        "daysSinceLastRelease": 626,
+        "daysSinceLastRelease": 633,
         "license": "MIT"
       },
       "gh_": {
-        "stars": 9291,
-        "openIssues": 379,
-        "contributors90d": 5,
+        "stars": 9290,
+        "openIssues": 393,
+        "contributors90d": 4,
         "defaultBranch": "master",
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -227,11 +227,11 @@
       "category": "react",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 124710007,
+        "weeklyDownloads": 122296322,
         "latestVersion": "7.1.1",
-        "releaseCount12mo": 380,
+        "releaseCount12mo": 382,
         "medianReleaseIntervalDays": 0.1,
-        "daysSinceLastRelease": 3,
+        "daysSinceLastRelease": 6,
         "license": "MIT"
       },
       "gh_": {
@@ -242,7 +242,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -251,22 +251,22 @@
       "category": "react",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 66635250,
+        "weeklyDownloads": 65765293,
         "latestVersion": "6.10.2",
         "releaseCount12mo": 0,
         "medianReleaseIntervalDays": 3.8,
-        "daysSinceLastRelease": 786,
+        "daysSinceLastRelease": 793,
         "license": "MIT"
       },
       "gh_": {
-        "stars": 3633,
-        "openIssues": 152,
+        "stars": 3632,
+        "openIssues": 153,
         "contributors90d": 0,
         "defaultBranch": "main",
         "medianTimeToFirstResponseHours": 5.1,
         "ttfrSampleSize": 7
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -275,22 +275,22 @@
       "category": "imports",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 81633888,
+        "weeklyDownloads": 77644157,
         "latestVersion": "2.32.0",
         "releaseCount12mo": 0,
         "medianReleaseIntervalDays": 7,
-        "daysSinceLastRelease": 548,
+        "daysSinceLastRelease": 555,
         "license": "MIT"
       },
       "gh_": {
-        "stars": 5954,
-        "openIssues": 616,
+        "stars": 5957,
+        "openIssues": 634,
         "contributors90d": 0,
         "defaultBranch": "main",
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -299,11 +299,11 @@
       "category": "imports",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 13371215,
+        "weeklyDownloads": 10632498,
         "latestVersion": "4.4.1",
         "releaseCount12mo": 1,
         "medianReleaseIntervalDays": 38.9,
-        "daysSinceLastRelease": 315,
+        "daysSinceLastRelease": 322,
         "license": "MIT"
       },
       "gh_": {
@@ -314,7 +314,7 @@
         "medianTimeToFirstResponseHours": 3.3,
         "ttfrSampleSize": 5
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -323,11 +323,11 @@
       "category": "imports",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 9281025,
+        "weeklyDownloads": 7930047,
         "latestVersion": "14.0.0",
         "releaseCount12mo": 2,
         "medianReleaseIntervalDays": 46.9,
-        "daysSinceLastRelease": 157,
+        "daysSinceLastRelease": 164,
         "license": "MIT"
       },
       "gh_": {
@@ -338,7 +338,7 @@
         "medianTimeToFirstResponseHours": 4,
         "ttfrSampleSize": 9
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -347,22 +347,22 @@
       "category": "typescript",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 189774999,
-        "latestVersion": "8.77.0",
-        "releaseCount12mo": 601,
+        "weeklyDownloads": 181561374,
+        "latestVersion": "8.78.0",
+        "releaseCount12mo": 625,
         "medianReleaseIntervalDays": 0.1,
         "daysSinceLastRelease": 0,
         "license": "MIT"
       },
       "gh_": {
-        "stars": 16505,
-        "openIssues": 226,
-        "contributors90d": 30,
+        "stars": 16524,
+        "openIssues": 185,
+        "contributors90d": 33,
         "defaultBranch": "main",
-        "medianTimeToFirstResponseHours": 15.3,
-        "ttfrSampleSize": 4
+        "medianTimeToFirstResponseHours": 7.5,
+        "ttfrSampleSize": 1
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -371,22 +371,22 @@
       "category": "engine-stock",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 61317132,
-        "latestVersion": "1.98.0",
-        "releaseCount12mo": 64,
+        "weeklyDownloads": 59046899,
+        "latestVersion": "1.100.0",
+        "releaseCount12mo": 65,
         "medianReleaseIntervalDays": 5.9,
-        "daysSinceLastRelease": 7,
+        "daysSinceLastRelease": 0,
         "license": "MIT"
       },
       "gh_": {
-        "stars": 23954,
-        "openIssues": 1329,
-        "contributors90d": 7,
+        "stars": 24069,
+        "openIssues": 1417,
+        "contributors90d": 12,
         "defaultBranch": "main",
-        "medianTimeToFirstResponseHours": 0.2,
-        "ttfrSampleSize": 1
+        "medianTimeToFirstResponseHours": 0.1,
+        "ttfrSampleSize": 2
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -395,22 +395,22 @@
       "category": "engine-stock",
       "side": "peer",
       "npm_": {
-        "weeklyDownloads": 32801814,
-        "latestVersion": "2.6.11",
-        "releaseCount12mo": 50,
+        "weeklyDownloads": 33024371,
+        "latestVersion": "2.6.12",
+        "releaseCount12mo": 51,
         "medianReleaseIntervalDays": 5.9,
-        "daysSinceLastRelease": 9,
+        "daysSinceLastRelease": 5,
         "license": "MIT OR Apache-2.0"
       },
       "gh_": {
-        "stars": 26443,
-        "openIssues": 592,
-        "contributors90d": 21,
+        "stars": 26600,
+        "openIssues": 585,
+        "contributors90d": 19,
         "defaultBranch": "main",
-        "medianTimeToFirstResponseHours": 0.5,
-        "ttfrSampleSize": 2
+        "medianTimeToFirstResponseHours": 0.6,
+        "ttfrSampleSize": 4
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -419,22 +419,22 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 1049,
-        "latestVersion": "2.0.7",
-        "releaseCount12mo": 18,
-        "medianReleaseIntervalDays": 5.2,
-        "daysSinceLastRelease": 7,
+        "weeklyDownloads": 1596,
+        "latestVersion": "2.0.8",
+        "releaseCount12mo": 19,
+        "medianReleaseIntervalDays": 5.8,
+        "daysSinceLastRelease": 0,
         "license": "MIT"
       },
       "gh_": {
-        "stars": 21,
-        "openIssues": 8,
+        "stars": 22,
+        "openIssues": 32,
         "contributors90d": 2,
         "defaultBranch": "main",
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -443,11 +443,11 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 5451,
-        "latestVersion": "3.2.0",
-        "releaseCount12mo": 66,
-        "medianReleaseIntervalDays": 1,
-        "daysSinceLastRelease": 4,
+        "weeklyDownloads": 15140,
+        "latestVersion": "3.3.0",
+        "releaseCount12mo": 67,
+        "medianReleaseIntervalDays": 1.3,
+        "daysSinceLastRelease": 2,
         "license": "MIT"
       },
       "gh_": {
@@ -458,7 +458,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -467,224 +467,8 @@
       "category": "general",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 1470,
-        "latestVersion": "7.7.0",
-        "releaseCount12mo": 55,
-        "medianReleaseIntervalDays": 1.7,
-        "daysSinceLastRelease": 0,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-drizzle-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 6021,
-        "latestVersion": "2.0.5",
-        "releaseCount12mo": 24,
-        "medianReleaseIntervalDays": 1.4,
-        "daysSinceLastRelease": 25,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-express-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 2338,
-        "latestVersion": "4.6.0",
-        "releaseCount12mo": 60,
-        "medianReleaseIntervalDays": 1.1,
-        "daysSinceLastRelease": 0,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-gemini-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 1084,
-        "latestVersion": "2.0.6",
-        "releaseCount12mo": 18,
-        "medianReleaseIntervalDays": 5.2,
-        "daysSinceLastRelease": 7,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-grpc-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 260,
-        "latestVersion": "1.0.1",
-        "releaseCount12mo": 4,
-        "medianReleaseIntervalDays": 0.1,
-        "daysSinceLastRelease": 7,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-import-next",
-      "gh": null,
-      "category": "imports",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 3979,
-        "latestVersion": "4.2.5",
-        "releaseCount12mo": 81,
-        "medianReleaseIntervalDays": 0.9,
-        "daysSinceLastRelease": 0,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-jwt-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 2396,
-        "latestVersion": "4.1.3",
-        "releaseCount12mo": 41,
-        "medianReleaseIntervalDays": 1.6,
-        "daysSinceLastRelease": 4,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-knex-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 589,
-        "latestVersion": "2.0.5",
-        "releaseCount12mo": 25,
-        "medianReleaseIntervalDays": 1.9,
-        "daysSinceLastRelease": 25,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-lambda-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 1033,
-        "latestVersion": "3.0.10",
-        "releaseCount12mo": 47,
-        "medianReleaseIntervalDays": 1.4,
-        "daysSinceLastRelease": 22,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-maintainability",
-      "gh": null,
-      "category": "general",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 3306,
-        "latestVersion": "4.7.1",
+        "weeklyDownloads": 2983,
+        "latestVersion": "7.10.0",
         "releaseCount12mo": 59,
         "medianReleaseIntervalDays": 1.7,
         "daysSinceLastRelease": 0,
@@ -698,20 +482,20 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
-      "npm": "eslint-plugin-mcp-sdk-security",
+      "npm": "eslint-plugin-drizzle-security",
       "gh": null,
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 1010,
-        "latestVersion": "2.4.1",
-        "releaseCount12mo": 31,
-        "medianReleaseIntervalDays": 2.1,
-        "daysSinceLastRelease": 7,
+        "weeklyDownloads": 9019,
+        "latestVersion": "2.0.5",
+        "releaseCount12mo": 24,
+        "medianReleaseIntervalDays": 1.4,
+        "daysSinceLastRelease": 32,
         "license": "MIT"
       },
       "gh_": {
@@ -722,19 +506,43 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
-      "npm": "eslint-plugin-modernization",
+      "npm": "eslint-plugin-express-security",
       "gh": null,
-      "category": "general",
+      "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 1151,
-        "latestVersion": "4.3.0",
-        "releaseCount12mo": 38,
-        "medianReleaseIntervalDays": 1.9,
+        "weeklyDownloads": 2974,
+        "latestVersion": "4.7.0",
+        "releaseCount12mo": 61,
+        "medianReleaseIntervalDays": 1.1,
+        "daysSinceLastRelease": 4,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-gemini-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 1663,
+        "latestVersion": "2.0.7",
+        "releaseCount12mo": 19,
+        "medianReleaseIntervalDays": 5.8,
         "daysSinceLastRelease": 0,
         "license": "MIT"
       },
@@ -746,7 +554,199 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-grpc-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 65,
+        "latestVersion": "1.0.2",
+        "releaseCount12mo": 5,
+        "medianReleaseIntervalDays": 14.3,
+        "daysSinceLastRelease": 0,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-import-next",
+      "gh": null,
+      "category": "imports",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 4855,
+        "latestVersion": "4.2.7",
+        "releaseCount12mo": 83,
+        "medianReleaseIntervalDays": 0.9,
+        "daysSinceLastRelease": 0,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-jwt-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 2816,
+        "latestVersion": "4.1.4",
+        "releaseCount12mo": 42,
+        "medianReleaseIntervalDays": 1.6,
+        "daysSinceLastRelease": 0,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-knex-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 1284,
+        "latestVersion": "2.0.5",
+        "releaseCount12mo": 25,
+        "medianReleaseIntervalDays": 1.9,
+        "daysSinceLastRelease": 32,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-lambda-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 1985,
+        "latestVersion": "3.1.0",
+        "releaseCount12mo": 48,
+        "medianReleaseIntervalDays": 1.4,
+        "daysSinceLastRelease": 1,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-maintainability",
+      "gh": null,
+      "category": "general",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 4099,
+        "latestVersion": "4.8.0",
+        "releaseCount12mo": 63,
+        "medianReleaseIntervalDays": 1.7,
+        "daysSinceLastRelease": 1,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-mcp-sdk-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 2567,
+        "latestVersion": "2.4.4",
+        "releaseCount12mo": 34,
+        "medianReleaseIntervalDays": 2.1,
+        "daysSinceLastRelease": 0,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-modernization",
+      "gh": null,
+      "category": "general",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 2428,
+        "latestVersion": "4.5.0",
+        "releaseCount12mo": 41,
+        "medianReleaseIntervalDays": 2,
+        "daysSinceLastRelease": 0,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -755,10 +755,34 @@
       "category": "general",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 772,
+        "weeklyDownloads": 1592,
         "latestVersion": "3.0.5",
         "releaseCount12mo": 32,
         "medianReleaseIntervalDays": 1.9,
+        "daysSinceLastRelease": 36,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-mongodb-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 1846,
+        "latestVersion": "10.1.5",
+        "releaseCount12mo": 42,
+        "medianReleaseIntervalDays": 1.8,
         "daysSinceLastRelease": 29,
         "license": "MIT"
       },
@@ -770,31 +794,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-mongodb-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 1159,
-        "latestVersion": "10.1.5",
-        "releaseCount12mo": 42,
-        "medianReleaseIntervalDays": 1.8,
-        "daysSinceLastRelease": 22,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -803,11 +803,11 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 529,
+        "weeklyDownloads": 1273,
         "latestVersion": "2.0.5",
         "releaseCount12mo": 22,
         "medianReleaseIntervalDays": 1.9,
-        "daysSinceLastRelease": 25,
+        "daysSinceLastRelease": 32,
         "license": "MIT"
       },
       "gh_": {
@@ -818,7 +818,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -827,11 +827,11 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 1993,
+        "weeklyDownloads": 2874,
         "latestVersion": "4.8.0",
         "releaseCount12mo": 53,
         "medianReleaseIntervalDays": 0.9,
-        "daysSinceLastRelease": 7,
+        "daysSinceLastRelease": 14,
         "license": "MIT"
       },
       "gh_": {
@@ -842,7 +842,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -851,9 +851,9 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 20065,
-        "latestVersion": "6.6.0",
-        "releaseCount12mo": 99,
+        "weeklyDownloads": 18463,
+        "latestVersion": "6.6.3",
+        "releaseCount12mo": 102,
         "medianReleaseIntervalDays": 0.6,
         "daysSinceLastRelease": 0,
         "license": "MIT"
@@ -866,7 +866,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -875,10 +875,130 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 1130,
-        "latestVersion": "2.0.6",
-        "releaseCount12mo": 17,
+        "weeklyDownloads": 1354,
+        "latestVersion": "2.0.7",
+        "releaseCount12mo": 18,
         "medianReleaseIntervalDays": 5.8,
+        "daysSinceLastRelease": 0,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-operability",
+      "gh": null,
+      "category": "general",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 1824,
+        "latestVersion": "5.0.8",
+        "releaseCount12mo": 38,
+        "medianReleaseIntervalDays": 1.9,
+        "daysSinceLastRelease": 34,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-postgresql-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 1772,
+        "latestVersion": "3.0.11",
+        "releaseCount12mo": 35,
+        "medianReleaseIntervalDays": 1.4,
+        "daysSinceLastRelease": 11,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-prisma-security",
+      "gh": null,
+      "category": "security",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 1254,
+        "latestVersion": "2.0.5",
+        "releaseCount12mo": 24,
+        "medianReleaseIntervalDays": 1.4,
+        "daysSinceLastRelease": 32,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-react-a11y",
+      "gh": null,
+      "category": "react",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 3577,
+        "latestVersion": "3.2.1",
+        "releaseCount12mo": 40,
+        "medianReleaseIntervalDays": 1.7,
+        "daysSinceLastRelease": 32,
+        "license": "MIT"
+      },
+      "gh_": {
+        "stars": null,
+        "openIssues": null,
+        "contributors90d": null,
+        "defaultBranch": null,
+        "medianTimeToFirstResponseHours": null,
+        "ttfrSampleSize": 0
+      },
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
+      "errors": []
+    },
+    {
+      "npm": "eslint-plugin-react-features",
+      "gh": null,
+      "category": "react",
+      "side": "ours",
+      "npm_": {
+        "weeklyDownloads": 2564,
+        "latestVersion": "2.4.9",
+        "releaseCount12mo": 59,
+        "medianReleaseIntervalDays": 1.4,
         "daysSinceLastRelease": 7,
         "license": "MIT"
       },
@@ -890,127 +1010,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-operability",
-      "gh": null,
-      "category": "general",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 960,
-        "latestVersion": "5.0.8",
-        "releaseCount12mo": 38,
-        "medianReleaseIntervalDays": 1.9,
-        "daysSinceLastRelease": 27,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-postgresql-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 1511,
-        "latestVersion": "3.0.11",
-        "releaseCount12mo": 35,
-        "medianReleaseIntervalDays": 1.4,
-        "daysSinceLastRelease": 4,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-prisma-security",
-      "gh": null,
-      "category": "security",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 570,
-        "latestVersion": "2.0.5",
-        "releaseCount12mo": 24,
-        "medianReleaseIntervalDays": 1.4,
-        "daysSinceLastRelease": 25,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-react-a11y",
-      "gh": null,
-      "category": "react",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 3270,
-        "latestVersion": "3.2.1",
-        "releaseCount12mo": 40,
-        "medianReleaseIntervalDays": 1.7,
-        "daysSinceLastRelease": 25,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
-      "errors": []
-    },
-    {
-      "npm": "eslint-plugin-react-features",
-      "gh": null,
-      "category": "react",
-      "side": "ours",
-      "npm_": {
-        "weeklyDownloads": 2308,
-        "latestVersion": "2.4.9",
-        "releaseCount12mo": 59,
-        "medianReleaseIntervalDays": 1.4,
-        "daysSinceLastRelease": 0,
-        "license": "MIT"
-      },
-      "gh_": {
-        "stars": null,
-        "openIssues": null,
-        "contributors90d": null,
-        "defaultBranch": null,
-        "medianTimeToFirstResponseHours": null,
-        "ttfrSampleSize": 0
-      },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -1019,10 +1019,10 @@
       "category": "general",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 3989,
-        "latestVersion": "5.13.1",
-        "releaseCount12mo": 68,
-        "medianReleaseIntervalDays": 1.1,
+        "weeklyDownloads": 5109,
+        "latestVersion": "5.17.0",
+        "releaseCount12mo": 80,
+        "medianReleaseIntervalDays": 0.7,
         "daysSinceLastRelease": 0,
         "license": "MIT"
       },
@@ -1034,7 +1034,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -1043,9 +1043,9 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 8884,
-        "latestVersion": "6.6.0",
-        "releaseCount12mo": 114,
+        "weeklyDownloads": 12544,
+        "latestVersion": "6.8.0",
+        "releaseCount12mo": 116,
         "medianReleaseIntervalDays": 0.6,
         "daysSinceLastRelease": 0,
         "license": "MIT"
@@ -1058,7 +1058,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -1067,11 +1067,11 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 578,
+        "weeklyDownloads": 1265,
         "latestVersion": "2.0.5",
         "releaseCount12mo": 25,
         "medianReleaseIntervalDays": 1.9,
-        "daysSinceLastRelease": 25,
+        "daysSinceLastRelease": 32,
         "license": "MIT"
       },
       "gh_": {
@@ -1082,7 +1082,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -1091,11 +1091,11 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 884,
+        "weeklyDownloads": 1453,
         "latestVersion": "2.0.5",
         "releaseCount12mo": 21,
         "medianReleaseIntervalDays": 2,
-        "daysSinceLastRelease": 25,
+        "daysSinceLastRelease": 32,
         "license": "MIT"
       },
       "gh_": {
@@ -1106,7 +1106,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -1115,11 +1115,11 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 631,
-        "latestVersion": "2.0.7",
-        "releaseCount12mo": 10,
-        "medianReleaseIntervalDays": 5.2,
-        "daysSinceLastRelease": 7,
+        "weeklyDownloads": 1220,
+        "latestVersion": "2.0.8",
+        "releaseCount12mo": 11,
+        "medianReleaseIntervalDays": 8.3,
+        "daysSinceLastRelease": 0,
         "license": "MIT"
       },
       "gh_": {
@@ -1130,7 +1130,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -1139,11 +1139,11 @@
       "category": "security",
       "side": "ours",
       "npm_": {
-        "weeklyDownloads": 603,
+        "weeklyDownloads": 1589,
         "latestVersion": "2.0.5",
         "releaseCount12mo": 24,
         "medianReleaseIntervalDays": 1.9,
-        "daysSinceLastRelease": 25,
+        "daysSinceLastRelease": 32,
         "license": "MIT"
       },
       "gh_": {
@@ -1154,7 +1154,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": []
     },
     {
@@ -1164,10 +1164,10 @@
       "side": "ours",
       "npm_": {
         "weeklyDownloads": null,
-        "latestVersion": "3.0.8",
-        "releaseCount12mo": 44,
+        "latestVersion": "3.0.9",
+        "releaseCount12mo": 45,
         "medianReleaseIntervalDays": 1.2,
-        "daysSinceLastRelease": 7,
+        "daysSinceLastRelease": 0,
         "license": "MIT"
       },
       "gh_": {
@@ -1178,7 +1178,7 @@
         "medianTimeToFirstResponseHours": null,
         "ttfrSampleSize": 0
       },
-      "fetchedAt": "2026-12-21T17:38:26.403Z",
+      "fetchedAt": "2026-12-28T18:38:13.267Z",
       "errors": [
         "weekly downloads unavailable for eslint-plugin-vercel-ai-security: HTTP 429"
       ]
