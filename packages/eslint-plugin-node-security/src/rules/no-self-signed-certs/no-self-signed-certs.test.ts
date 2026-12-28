@@ -75,6 +75,7 @@ describe('no-self-signed-certs', () => {
         ],
       },
       {
+        name: 'reports rejectUnauthorized false in a standalone options object before any request uses it',
         code: 'const options = { rejectUnauthorized: false };',
         errors: [
           {

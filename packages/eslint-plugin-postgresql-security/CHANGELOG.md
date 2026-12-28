@@ -404,7 +404,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
   `no-transaction-on-pool` tracked the pool field and the query call by
   `property.name` in three places — the `this.pool` read, the `this.pool = new
-Pool()` binding, and the `.query('BEGIN')` sink.
+  Pool()` binding, and the `.query('BEGIN')` sink.
 
 - **🐛 Fix** — `c['release']()` is the same client release
 

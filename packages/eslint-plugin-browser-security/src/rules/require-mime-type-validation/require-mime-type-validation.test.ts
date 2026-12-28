@@ -107,6 +107,7 @@ ruleTester.run('require-mime-type-validation', requireMimeTypeValidation, {
       errors: [{ messageId: 'violationDetected' }],
     },
     {
+      name: 'reports a multer upload with no fileFilter because no MIME type is ever checked',
       code: `${MULTER}multer().single('avatar')`,
       errors: [{ messageId: 'violationDetected' }],
     },

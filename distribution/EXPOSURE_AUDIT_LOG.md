@@ -177,9 +177,10 @@ Using the model from `EXPOSURE_IMPACT_REVIEW.md`:
 ### 📊 Estimation Accuracy Check
 
 Compare previous review estimates to actual data:
-| Previous Estimate | Actual | Accuracy |
-|-------------------|--------|----------|
-| [metric] | [value] | [note] |
+
+| Previous Estimate | Actual  | Accuracy |
+| ----------------- | ------- | -------- |
+| [metric]          | [value] | [note]   |
 
 ### 📝 Notes for Next Review
 

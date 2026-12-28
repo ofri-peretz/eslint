@@ -20,7 +20,7 @@
  * oxlint users.
  *
  * Needs built `dist/` (oxlint loads real JS), so it runs after the build:
- * pre-push `build-and-test`, and the oxlint-parity workflow. A missing build
+ * pre-push `build-and-verify`, and the oxlint-parity workflow. A missing build
  * is a failure, never a skip.
  *
  * See docs/intents/oxlint-native-plugin-names/.

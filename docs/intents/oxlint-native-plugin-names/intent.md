@@ -153,7 +153,7 @@ this way, and no rule logic is copied to do it.
 - A lock test asserts that every published package's `eslint` peer is marked
   `optional`. It fails on `origin/main` before this change: 33 packages violate it.
 - After the aliases are published, `npm install oxlint-plugin-postgresql-security
---dry-run` in an empty project adds no `eslint` package.
+  --dry-run` in an empty project adds no `eslint` package.
 
 ## Decisions
 

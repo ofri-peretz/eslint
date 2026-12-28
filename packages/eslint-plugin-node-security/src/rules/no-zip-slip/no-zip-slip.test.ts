@@ -134,7 +134,10 @@ describe('no-zip-slip', () => {
           name: 'a traversal string assigned to a zipEntry variable is not an extraction',
           code: 'const zipEntry = "../config.json";',
         },
-        'const entry = "subdir/../../../root/.ssh/id_rsa";',
+        {
+          name: 'a traversal-looking string literal alone is not an extraction',
+          code: 'const entry = "subdir/../../../root/.ssh/id_rsa";',
+        },
         // Shopify/cli packages/cli/bin/bundle.js:28, verbatim shape.
         "const yogafile = glob.sync('../../node_modules/.pnpm/**/yoga.wasm')[0];",
         // okta/okta-auth-js samples/gulpfile.js:37, verbatim.
@@ -333,6 +336,7 @@ describe('no-zip-slip', () => {
       ],
       invalid: [
         {
+          name: 'reports extract on a receiver that the configured safeLibraries list does not cover',
           // Named for an archive, so the verb means what it says, and the
           // receiver is outside the configured safe list.
           code: 'unsafeZipLib.extract(file, dest);',

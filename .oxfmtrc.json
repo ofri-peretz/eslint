@@ -1,0 +1,23 @@
+{
+  "singleQuote": true,
+  "printWidth": 80,
+  "sortPackageJson": false,
+  "ignorePatterns": [
+    "/dist",
+    "/coverage",
+    "/.nx/cache",
+    "/.nx/workspace-data",
+    "/benchmarks/corpus-index.json",
+    "/apps/docs/src/data/headline-bench.json",
+    "/apps/docs/src/data/content-dates.json",
+    "/docs/oxlint-builtin-overlap.md",
+    "/packages/eslint-devkit/src/types/estree",
+    "/apps/docs/content/docs/**/rules/*.mdx",
+    "/.claude/hooks/guard-bash.mjs",
+    "/.claude/hooks/stop-after-3.mjs",
+    "/.claude/hooks/verify-before-stop.mjs",
+    "/.claude/hooks/worktree-sweep.mjs",
+    "/.claude/hooks/format-on-edit.mjs",
+    "/docs/intents/quality-rule-gap/gap-list.md"
+  ]
+}

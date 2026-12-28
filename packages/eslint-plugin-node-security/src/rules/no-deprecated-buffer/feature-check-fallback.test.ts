@@ -33,6 +33,101 @@ const reports = (code: string) => ({
   errors: [{ messageId: 'deprecatedBufferConstructor' as const }],
 });
 
+// no-deprecated-buffer: branches no other case separates
+ruleTester.run(
+  'mutation-regression: no-deprecated-buffer',
+  noDeprecatedBuffer,
+  {
+    valid: [],
+    invalid: [
+      {
+        name: 'a computed Buffer member is not a feature check',
+        code: 'function f(n, flag, k) { if (Buffer[from]) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'typeof alone is not a negated feature check',
+        code: 'function f(n, flag, k) { if (typeof Buffer.alloc) { return new Buffer(n); } return 1; }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'negating an unrelated flag is not a feature check',
+        code: 'function f(n, flag, k) { if (!flag) { return new Buffer(n); } return 1; }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'void before a Buffer member is not a typeof check',
+        code: "function f(n, flag, k) { if (void Buffer.alloc === 'function') { return 1; } else { return new Buffer(n); } }",
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'typeof on an unrelated global is not a feature check',
+        code: "function f(n, flag, k) { if (typeof window === 'function') { return 1; } else { return new Buffer(n); } }",
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: "comparing typeof to 'undefined' does not make the else legacy",
+        code: "function f(n, flag, k) { if (typeof Buffer.alloc === 'undefined') { return 1; } else { return new Buffer(n); } }",
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'a relational typeof test makes neither branch legacy',
+        code: "function f(n, flag, k) { if (typeof Buffer.alloc > 'function') { return new Buffer(n); } return 1; }",
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'an || with the inherited-static comparison is not the feature check',
+        code: 'function f(n, flag, k) { if (Buffer.from || Buffer.from !== Uint8Array.from) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'an === against Uint8Array.from is not the inherited-static check',
+        code: 'function f(n, flag, k) { if (Buffer.from && Buffer.from === Uint8Array.from) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'the second operand must test the same replacement API',
+        code: 'function f(n, flag, k) { if (Buffer.from && flag !== Uint8Array.from) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'comparing with a plain value is not the inherited-static check',
+        code: 'function f(n, flag, k) { if (Buffer.from && Buffer.from !== flag) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'comparing against Array.from is not the inherited-static check',
+        code: 'function f(n, flag, k) { if (Buffer.from && Buffer.from !== Array.from) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'comparing against a different Uint8Array static is not the check',
+        code: 'function f(n, flag, k) { if (Buffer.from && Buffer.from !== Uint8Array.of) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+      {
+        name: 'two unrelated operands are not a feature check',
+        code: 'function f(n, flag, k) { if (flag && flag !== Uint8Array[k]) { return 1; } else { return new Buffer(n); } }',
+        output: null,
+        errors: [{ messageId: 'deprecatedBufferConstructor' }],
+      },
+    ],
+  },
+);
+
 describe('no-deprecated-buffer — feature-check fallback', () => {
   ruleTester.run('feature-check-fallback', noDeprecatedBuffer, {
     valid: [

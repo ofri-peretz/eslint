@@ -15,13 +15,9 @@
     "outDir": "./dist/src",
     "tsBuildInfoFile": "./.tsbuildinfo",
     "declaration": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
-  "include": [
-    "src/**/*.ts"
-  ],
+  "include": ["src/**/*.ts"],
   "exclude": [
     "src/**/*.test.ts",
     "src/**/*.spec.ts",

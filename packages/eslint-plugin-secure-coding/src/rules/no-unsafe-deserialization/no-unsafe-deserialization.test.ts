@@ -208,6 +208,7 @@ describe('no-unsafe-deserialization', () => {
             errors: [{ messageId: 'unsafeDeserialization' }],
           },
           {
+            name: 'reports node-serialize unserialize because it can execute functions carried in the payload',
             code: 'const serialize = require("node-serialize"); serialize.unserialize(userInput);',
             errors: [{ messageId: 'unsafeDeserialization' }],
           },

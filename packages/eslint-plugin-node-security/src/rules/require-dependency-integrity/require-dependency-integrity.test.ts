@@ -88,6 +88,7 @@ ruleTester.run('require-dependency-integrity', requireDependencyIntegrity, {
       errors: [{ messageId: 'violationDetected' }],
     },
     {
+      name: 'reports a CDN stylesheet link that has no integrity attribute',
       code: 'const link = \'<link href="https://cdnjs.cloudflare.com/style.css">\'',
       errors: [{ messageId: 'violationDetected' }],
     },

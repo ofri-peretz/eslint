@@ -85,6 +85,7 @@ describe('no-ssrf', () => {
         },
         // needle.get with user-controlled endpoint
         {
+          name: 'reports needle.get on a URL from the query string because the caller picks the destination',
           code: 'import needle from "needle";\nneedle.get(req.query.url);',
           errors: [{ messageId: 'ssrfVulnerability' }],
         },

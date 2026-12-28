@@ -241,7 +241,8 @@ export const noUnreadableIife = createRule<RuleOptions, MessageIds>({
     function isModuleWrapper(
       call: TSESTree.CallExpression,
       functionNode:
-        TSESTree.FunctionExpression | TSESTree.ArrowFunctionExpression,
+        | TSESTree.FunctionExpression
+        | TSESTree.ArrowFunctionExpression,
     ): boolean {
       const statement = call.parent;
       if (
@@ -281,7 +282,8 @@ export const noUnreadableIife = createRule<RuleOptions, MessageIds>({
     function analyzeIIFE(
       node: TSESTree.CallExpression,
       functionNode:
-        TSESTree.FunctionExpression | TSESTree.ArrowFunctionExpression,
+        | TSESTree.FunctionExpression
+        | TSESTree.ArrowFunctionExpression,
     ) {
       // The classic Node module wrapper is the one IIFE everyone reads: the
       // whole file wrapped in `(function () { 'use strict'; ... module.exports =

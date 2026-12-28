@@ -16,6 +16,7 @@
  * @provenBy {"file":"scripts/ci-build.mts","find":"    process.env.DOCS_PRERENDER = 'on-demand';\n","replace":""}
  * @provenBy {"file":"apps/docs/turbo.json","find":", \"DOCS_PRERENDER\"","replace":""}
  * @provenBy {"file":"scripts/lint-publish-warnings.ts","find":"Math.min(limit, items.length)","replace":"1"}
+ * @provenBy {"file":"scripts/corpus-scan.ts","find":"availableParallelism(),","replace":"1,"}
  * @provenBy {"file":".github/workflows/evals.yml","find":"      - uses: ./.github/actions/setup\n        with:\n          turbo-cache: 'false'\n","replace":"      - run: npm ci\n"}
  */
 
@@ -177,5 +178,13 @@ describe('no pull request job installs from nothing', () => {
           .map(([name]) => `${f}:${name}`);
       });
     expect(offenders).toEqual([]);
+  });
+});
+
+describe('the corpus scan lints its repositories side by side', () => {
+  it('starts one scan per core', () => {
+    expect(read('scripts/corpus-scan.ts')).toMatch(
+      /await mapConcurrent\(\s*TARGETS,\s*availableParallelism\(\),/,
+    );
   });
 });

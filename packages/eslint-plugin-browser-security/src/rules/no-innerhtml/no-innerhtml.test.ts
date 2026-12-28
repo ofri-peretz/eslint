@@ -161,6 +161,7 @@ ruleTester.run('no-innerhtml', noInnerhtml, {
       errors: [{ messageId: 'dangerousInnerHTML' }],
     },
     {
+      name: 'reports document.writeln of a variable because the string is parsed as HTML',
       code: 'document.writeln(userInput)',
       errors: [{ messageId: 'dangerousInnerHTML' }],
     },

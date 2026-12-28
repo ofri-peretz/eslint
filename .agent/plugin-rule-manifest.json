@@ -323,12 +323,52 @@
       "detection": "structural-pattern",
       "confidence": "opt-in"
     },
+    "catch-error-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "class-name": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "enforcement"
     },
+    "class-reference-in-static-methods": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "comma-spacing": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "comment-content": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
     "comment-regex": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-arrow-return-style": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-boolean-name": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-class-member-order": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "consistent-compound-words": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -564,6 +604,11 @@
       "notes": "Markdown, guidance preset. `.claude/agents/*.md` frontmatter without a non-empty `model:` or `tools:`."
     },
     "too-many-break-or-continue-in-loop": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "opt-in"
+    },
+    "use-type-alias": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "opt-in"
@@ -1119,6 +1164,36 @@
     }
   },
   "eslint-plugin-lambda-security": {
+    "require-secure-s3-bucket": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-encrypted-messaging": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-open-admin-port": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "require-encrypted-storage": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-public-api-gateway-method": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
+    "no-public-database-instance": {
+      "environment": "lambda",
+      "detection": "structural-pattern",
+      "confidence": "enforcement"
+    },
     "no-env-logging": {
       "environment": "lambda",
       "detection": "structural-api",
@@ -1806,6 +1881,56 @@
       "confidence": "review-prompt"
     },
     "prefer-array-find": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-flat": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-flat-map": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-from-async": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-from-map": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-from-range": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-index-of": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-iterable-methods": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-last-methods": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-slice": {
+      "environment": "universal",
+      "detection": "structural-pattern",
+      "confidence": "review-prompt"
+    },
+    "prefer-array-some": {
       "environment": "universal",
       "detection": "structural-pattern",
       "confidence": "review-prompt"

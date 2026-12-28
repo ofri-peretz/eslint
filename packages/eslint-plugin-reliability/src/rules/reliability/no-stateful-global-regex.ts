@@ -37,7 +37,9 @@ type MessageIds = 'globalSticky' | 'loopCondition' | 'differentInputs';
 type RuleOptions = [];
 type Node = TSESTree.Node;
 type RegexNode =
-  TSESTree.RegExpLiteral | TSESTree.CallExpression | TSESTree.NewExpression;
+  | TSESTree.RegExpLiteral
+  | TSESTree.CallExpression
+  | TSESTree.NewExpression;
 
 const FUNCTION_TYPES = new Set<string>([
   AST_NODE_TYPES.FunctionDeclaration,

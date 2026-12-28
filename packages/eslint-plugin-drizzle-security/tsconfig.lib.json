@@ -13,15 +13,11 @@
     "emitDeclarationOnly": true,
     "outDir": "./dist/src",
     "declaration": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "rootDir": "./src",
     "tsBuildInfoFile": "./.tsbuildinfo"
   },
-  "include": [
-    "src/**/*.ts"
-  ],
+  "include": ["src/**/*.ts"],
   "exclude": [
     "vite.config.ts",
     "vite.config.mts",

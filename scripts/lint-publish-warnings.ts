@@ -74,7 +74,9 @@ export function filterWarnings(output: string): string[] {
 function isPublishable(pkgDir: string): boolean {
   const manifest = path.join(pkgDir, 'package.json');
   if (!fs.existsSync(manifest)) return false;
-  const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8')) as { private?: boolean };
+  const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8')) as {
+    private?: boolean;
+  };
   return pkg.private !== true;
 }
 
@@ -82,10 +84,14 @@ const execFileAsync = promisify(execFile);
 
 async function dryRun(pkgDir: string): Promise<string> {
   try {
-    const { stdout, stderr } = await execFileAsync('npm', ['publish', '--dry-run'], {
-      cwd: pkgDir,
-      encoding: 'utf8',
-    });
+    const { stdout, stderr } = await execFileAsync(
+      'npm',
+      ['publish', '--dry-run'],
+      {
+        cwd: pkgDir,
+        encoding: 'utf8',
+      },
+    );
     // npm writes warnings to stderr, on a successful exit too.
     return `${stdout}\n${stderr}`;
   } catch (error) {
@@ -108,7 +114,9 @@ export async function mapConcurrent<T, R>(
       results[i] = await fn(items[i]);
     }
   };
-  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  await Promise.all(
+    Array.from({ length: Math.min(limit, items.length) }, worker),
+  );
   return results;
 }
 
@@ -122,31 +130,48 @@ async function main(): Promise<void> {
 
   // Each dry-run is its own npm process packing its own directory, and they
   // were 80s end to end one after another.
-  const results = await mapConcurrent(dirs, os.availableParallelism(), async (dir) => ({
-    pkg: path.basename(dir),
-    warnings: filterWarnings(await dryRun(dir)),
-  }));
-  const findings: PackageWarnings[] = results.filter((r) => r.warnings.length > 0);
+  const results = await mapConcurrent(
+    dirs,
+    os.availableParallelism(),
+    async (dir) => ({
+      pkg: path.basename(dir),
+      warnings: filterWarnings(await dryRun(dir)),
+    }),
+  );
+  const findings: PackageWarnings[] = results.filter(
+    (r) => r.warnings.length > 0,
+  );
 
   if (findings.length === 0) {
     if (!quiet) {
-      console.log(`✅ ${dirs.length} publishable package(s) — no npm publish warnings.`);
+      console.log(
+        `✅ ${dirs.length} publishable package(s) — no npm publish warnings.`,
+      );
     }
     process.exit(0);
   }
 
-  console.error(`❌ ${findings.length} package(s) would publish with warnings:\n`);
+  console.error(
+    `❌ ${findings.length} package(s) would publish with warnings:\n`,
+  );
   for (const { pkg, warnings } of findings) {
     console.error(`  - ${pkg}`);
     for (const warning of warnings) console.error(`      ${warning}`);
   }
   console.error('');
-  console.error('  Most of these are fixable with `npm pkg fix` inside the package, but');
-  console.error('  read the warning first — npm auto-corrects on publish, so a warning');
-  console.error('  here means the metadata we ship is not the metadata we wrote.\n');
+  console.error(
+    '  Most of these are fixable with `npm pkg fix` inside the package, but',
+  );
+  console.error(
+    '  read the warning first — npm auto-corrects on publish, so a warning',
+  );
+  console.error(
+    '  here means the metadata we ship is not the metadata we wrote.\n',
+  );
   process.exit(1);
 }
 
 if (import.meta.url === url.pathToFileURL(process.argv[1] ?? '').href) {
-  await main();
+  // Not awaited: `tsx` loads the scripts that import this file as CommonJS.
+  void main();
 }

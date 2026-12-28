@@ -85,6 +85,7 @@ describe('no-insecure-http-parser', () => {
       },
       // LOCK: benchmarks/corpus/CWE-444/vulnerable/request-insecure-parser.js
       {
+        name: 'reports insecureHTTPParser true on an outgoing https request and suggests the strict parser',
         code: `const req = https.request({ host, path, method: 'GET', insecureHTTPParser: true }, onResponse);`,
         errors: [
           {

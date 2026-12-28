@@ -57,7 +57,10 @@ const dirs = (await readdir(packagesDir, { withFileTypes: true }))
 
 const compositeOnDisk: string[] = [];
 for (const dir of dirs) {
-  const libUrl = new URL(`../../packages/${dir}/tsconfig.lib.json`, import.meta.url);
+  const libUrl = new URL(
+    `../../packages/${dir}/tsconfig.lib.json`,
+    import.meta.url,
+  );
   let lib: { compilerOptions?: { composite?: boolean } };
   try {
     lib = JSON.parse(stripJsonc(await readFile(libUrl, 'utf8'))) as typeof lib;

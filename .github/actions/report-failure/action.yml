@@ -18,6 +18,9 @@ inputs:
   body:
     description: 'What broke and why it matters, in a sentence or two.'
     required: true
+  log:
+    description: 'A file whose end goes into the report, such as the output of the failing step.'
+    default: ''
   token:
     description: 'Token with issues:write.'
     required: true
@@ -26,8 +29,9 @@ runs:
   using: composite
   steps:
     # The shared action lists the failed jobs too, when the caller grants `actions: read`.
-    - uses: ofri-peretz/ts-monorepo-ci/report-failure@375b0712c456e0759867e04213ae990ba90d679a # main, 2026-12-24
+    - uses: ofri-peretz/ts-monorepo-ci/report-failure@f6a0ceaed48cf86d17f35303f5bed593951c0f6f # main, 2026-12-26
       with:
         title: ${{ inputs.title }}
         body: ${{ inputs.body }}
+        log: ${{ inputs.log }}
         token: ${{ inputs.token }}

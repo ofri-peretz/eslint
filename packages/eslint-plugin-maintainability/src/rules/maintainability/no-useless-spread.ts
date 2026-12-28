@@ -27,7 +27,10 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
-  'spreadLiteral' | 'spreadIterable' | 'spreadArguments' | 'cloneArray';
+  | 'spreadLiteral'
+  | 'spreadIterable'
+  | 'spreadArguments'
+  | 'cloneArray';
 type RuleOptions = [];
 
 const COLLECTIONS = new Set(['Map', 'WeakMap', 'Set', 'WeakSet']);

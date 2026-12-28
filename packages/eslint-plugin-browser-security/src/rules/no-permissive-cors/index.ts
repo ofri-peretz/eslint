@@ -193,7 +193,8 @@ export const noPermissiveCors = createRule<RuleOptions, MessageIds>({
         // A Property's parent is an ObjectExpression or an ObjectPattern, and
         // both carry `properties`.
         const entry = node.parent as
-          TSESTree.ObjectExpression | TSESTree.ObjectPattern;
+          | TSESTree.ObjectExpression
+          | TSESTree.ObjectPattern;
         const valueProperty = entry.properties.find(
           (p): p is TSESTree.Property =>
             p.type === AST_NODE_TYPES.Property && objectKeyName(p) === 'value',

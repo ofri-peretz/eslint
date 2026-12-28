@@ -5,6 +5,13 @@ All notable changes to `eslint-plugin-lambda-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.1.0
+
+### Minor Changes
+
+- **✨ Feature** — Add CDK checks: `require-encrypted-storage`, `no-public-api-gateway-method` and `no-public-database-instance`. `no-overly-permissive-iam-policy` now also reads CDK `PolicyStatement`s, including privilege escalation and public principals.
+- **✨ Feature** — Add CDK checks: `require-secure-s3-bucket`, `require-encrypted-messaging` and `no-open-admin-port`. `require-encrypted-storage` now covers RDS and SageMaker.
+
 ## 3.0.10
 
 ### Patch Changes
@@ -982,12 +989,12 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   generated lambda-ai-corpus handlers, even though source had already been fixed.
   This republishes the corrected build and locks it with a regression test.
   - **`no-error-swallowing`** no longer throws `RangeError: Maximum call stack size
-exceeded`. The old build walked the catch-block AST by hand and recursed through
+    exceeded`. The old build walked the catch-block AST by hand and recursed through
     the cyclic `node.parent` reference; source now uses `sourceCode.getText()` + a
     regex.
   - **`require-timeout-handling`**, **`no-missing-authorization-check`**, and
     **`no-unbounded-batch-processing`** no longer throw `Error: Unknown class name:
-exit`. They used a grouped `:exit` selector (`'A:exit, B:exit, C:exit'`); ESLint
+    exit`. They used a grouped `:exit` selector (`'A:exit, B:exit, C:exit'`); ESLint
     only strips the trailing `:exit`, so esquery received a bare `:exit`. Source now
     uses one listener key per node type.
   - `plugin.meta.version` is now read from `package.json` instead of a hardcoded

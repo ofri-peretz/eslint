@@ -16,7 +16,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawn } from 'node:child_process';
-import prettier from 'prettier';
+import { formatFile } from './lib/format.js';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const OUT = path.join(ROOT, '.agent', 'oxlint-runtime-survey.json');
@@ -125,10 +125,11 @@ const merged = requested.length
 const sorted = Object.fromEntries(
   Object.entries(merged).sort(([a], [b]) => a.localeCompare(b)),
 );
-// Through prettier, as lint-staged would, so the file does not drift.
+// Through the formatter, as lint-staged would, so the file does not drift.
 fs.writeFileSync(
   OUT,
-  await prettier.format(
+  await formatFile(
+    OUT,
     JSON.stringify(
       {
         command: 'npm run oxlint:runtimes:survey',
@@ -145,7 +146,6 @@ fs.writeFileSync(
       null,
       2,
     ) + '\n',
-    { ...(await prettier.resolveConfig(OUT)), filepath: OUT },
   ),
 );
 const all = Object.values(sorted) as { failed: number }[];

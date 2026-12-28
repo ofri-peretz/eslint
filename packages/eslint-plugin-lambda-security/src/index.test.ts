@@ -30,13 +30,19 @@ describe('eslint-plugin-lambda-security plugin interface', () => {
       'no-user-controlled-requests',
       'no-exposed-error-details',
       'no-exposed-debug-endpoints',
+      'require-encrypted-storage',
+      'no-public-api-gateway-method',
+      'no-public-database-instance',
+      'require-secure-s3-bucket',
+      'require-encrypted-messaging',
+      'no-open-admin-port',
     ]);
-    expect(ruleKeys.length).toBe(14);
+    expect(ruleKeys.length).toBe(20);
   });
 
   it('should export rules matching plugin.rules', () => {
     expect(rules).toBeDefined();
-    expect(Object.keys(rules).length).toBe(14);
+    expect(Object.keys(rules).length).toBe(20);
     expect(Object.keys(rules)).toContain('no-hardcoded-credentials-sdk');
     expect(Object.keys(rules)).toContain('no-env-logging');
   });
@@ -45,14 +51,16 @@ describe('eslint-plugin-lambda-security plugin interface', () => {
     it('should provide recommended configuration', () => {
       expect(configs.recommended).toBeDefined();
       expect(configs.recommended.plugins?.['lambda-security']).toBeDefined();
-      
+
       const recommendedRules = configs.recommended.rules || {};
-      Object.keys(recommendedRules).forEach(ruleName => {
+      Object.keys(recommendedRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^lambda-security\//);
       });
-      
-      expect(recommendedRules['lambda-security/no-hardcoded-credentials-sdk']).toBe('error');
-      
+
+      expect(
+        recommendedRules['lambda-security/no-hardcoded-credentials-sdk'],
+      ).toBe('error');
+
       // Verify recommended rules are configured
       expect(Object.keys(recommendedRules).length).toBeGreaterThan(0);
     });
@@ -60,14 +68,16 @@ describe('eslint-plugin-lambda-security plugin interface', () => {
     it('should provide strict configuration', () => {
       expect(configs.strict).toBeDefined();
       expect(configs.strict.plugins?.['lambda-security']).toBeDefined();
-      
+
       const strictRules = configs.strict.rules || {};
-      Object.keys(strictRules).forEach(ruleName => {
+      Object.keys(strictRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^lambda-security\//);
       });
-      
-      expect(strictRules['lambda-security/no-hardcoded-credentials-sdk']).toBe('error');
-      
+
+      expect(strictRules['lambda-security/no-hardcoded-credentials-sdk']).toBe(
+        'error',
+      );
+
       // Strict should include all rules
       expect(Object.keys(strictRules).length).toBe(Object.keys(rules).length);
     });
@@ -76,7 +86,7 @@ describe('eslint-plugin-lambda-security plugin interface', () => {
       const strictRules = Object.keys(configs.strict.rules || {});
       const pluginRules = Object.keys(plugin.rules || {});
 
-      strictRules.forEach(ruleName => {
+      strictRules.forEach((ruleName) => {
         const shortName = ruleName.replace('lambda-security/', '');
         expect(pluginRules).toContain(shortName);
       });
@@ -134,7 +144,7 @@ describe('regression: shipped configs lint without an esquery selector crash', (
       const results = await lint([configs[configName]]);
       expect(results).toHaveLength(1);
       // A fatal esquery/parse error surfaces as a message with no ruleId.
-      const fatal = results[0].messages.filter(m => m.fatal);
+      const fatal = results[0].messages.filter((m) => m.fatal);
       expect(fatal).toEqual([]);
     });
   }

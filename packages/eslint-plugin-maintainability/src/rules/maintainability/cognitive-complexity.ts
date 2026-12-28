@@ -20,7 +20,10 @@ import { extractFunctionSignature } from '@interlace/eslint-devkit';
  * Message IDs for cognitive complexity violations and suggestions
  */
 type MessageIds =
-  'highCognitiveComplexity' | 'extractMethod' | 'simplifyLogic' | 'useStrategy';
+  | 'highCognitiveComplexity'
+  | 'extractMethod'
+  | 'simplifyLogic'
+  | 'useStrategy';
 
 export interface Options {
   /** Maximum allowed cognitive complexity score. Default: 15 */

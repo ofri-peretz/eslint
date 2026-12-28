@@ -60,7 +60,8 @@ function escapedCharacters(
   ) {
     // `s.replace()` and `s.replace(a)` carry no pair, so both read as null.
     const [pattern, replacement] = current.arguments as (
-      TSESTree.Node | undefined
+      | TSESTree.Node
+      | undefined
     )[];
     const character = matchedCharacter(pattern);
     const entity = staticString(replacement);

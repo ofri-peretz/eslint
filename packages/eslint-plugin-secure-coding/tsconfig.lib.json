@@ -15,18 +15,14 @@
     "outDir": "./dist/src",
     "tsBuildInfoFile": "./.tsbuildinfo",
     "declaration": true,
-    "types": [
-      "node"
-    ]
+    "types": ["node"]
   },
   "references": [
     {
       "path": "../eslint-devkit/tsconfig.lib.json"
     }
   ],
-  "include": [
-    "src/**/*.ts"
-  ],
+  "include": ["src/**/*.ts"],
   "exclude": [
     "vite.config.ts",
     "vite.config.mts",

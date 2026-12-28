@@ -230,7 +230,7 @@ old code):
   `platform-fastify/adapters/fastify-adapter.ts`, which imports `@fastify/cors`.
 - **`mongodb-security/require-lean-queries` (5)**: the-mirror migrate-mongo
   scripts, `const assetsCollection = db.collection('assets');
-assetsCollection.find(…).toArray()`. `.lean()` is Mongoose-only. The rule
+  assetsCollection.find(…).toArray()`. `.lean()` is Mongoose-only. The rule
   already skipped the inline `db.collection('x').find()` but not a handle held
   in a variable; it now uses `isNativeCollectionReceiver`, which follows the
   bound handle the way the gate does.
