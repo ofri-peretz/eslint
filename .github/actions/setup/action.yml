@@ -136,7 +136,7 @@ runs:
     # repository's caches are close to GitHub's 10 GB limit, and that one evicted the ones jobs use.
     - name: Install dependencies
       if: inputs.install == 'true'
-      uses: ofri-peretz/ts-monorepo-ci/setup@c6a502788f5d17d42d974fc43a6375d9ff97e3fb # main, 2026-12-24
+      uses: ofri-peretz/ts-monorepo-ci/setup@42b2a0f63d9b803f487feebc87ef621c5112c33d # main, 2026-12-27
       with:
         node-version: ${{ inputs.node-version }}
         leave-out: ${{ steps.leave-out.outputs.paths }}

@@ -64,6 +64,7 @@ import { fileURLToPath } from 'node:url';
 import { copyCheckout, type Copy } from './lib/checkout-copy.js';
 import {
   changedSince,
+  installsChanged,
   proofAffected,
   report,
   sourceWithImports,
@@ -87,6 +88,7 @@ const ONLY = readFlag(process.argv, '--file');
  */
 const SINCE = readFlag(process.argv, '--since');
 const CHANGED = SINCE === undefined ? null : changedSince(SINCE, ROOT);
+const INSTALLS_MOVED = SINCE === undefined || installsChanged(SINCE, ROOT);
 let reused = 0;
 
 if (scopedUpdate(process.argv)) {
@@ -215,6 +217,7 @@ for (const lock of locks()) {
         subjects: lock.proofs.map((p) => p.file),
       },
       CHANGED,
+      INSTALLS_MOVED,
     );
   if (!affected) reused += 1;
 
