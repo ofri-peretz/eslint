@@ -40,6 +40,7 @@ describe('prefer-native-crypto', () => {
         errors: [{ messageId: 'preferNative' }],
       },
       {
+        name: 'reports a node-forge import because the built-in crypto module is preferred',
         code: 'import forge from "node-forge";',
         errors: [{ messageId: 'preferNative' }],
       },

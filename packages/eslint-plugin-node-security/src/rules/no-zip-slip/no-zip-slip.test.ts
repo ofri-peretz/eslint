@@ -336,6 +336,7 @@ describe('no-zip-slip', () => {
       ],
       invalid: [
         {
+          name: 'reports extract on a receiver that the configured safeLibraries list does not cover',
           // Named for an archive, so the verb means what it says, and the
           // receiver is outside the configured safe list.
           code: 'unsafeZipLib.extract(file, dest);',

@@ -13,7 +13,7 @@
  * which is why check-published-artifacts.ts used to forbid shipping any
  * AGENTS.md. It now forbids only one that lacks the generated marker below.
  */
-import { format, resolveConfig } from 'prettier';
+import { formatFile } from './format.js';
 
 import { AGENTS_MD_MARKER } from './agents-md-marker.ts';
 
@@ -305,6 +305,5 @@ export async function renderAgentsMd(
   out.push('');
 
   const raw = out.join('\n');
-  const config = (await resolveConfig(filepath)) ?? {};
-  return format(raw, { ...config, parser: 'markdown', filepath });
+  return formatFile(filepath, raw);
 }

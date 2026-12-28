@@ -272,6 +272,7 @@ ruleTester.run('no-data-in-temp-storage', noDataInTempStorage, {
       errors: [{ messageId: 'violationDetected' }],
     },
     {
+      name: 'reports a write under /var/tmp because that directory is shared temporary storage',
       code: "fs.writeFile('/var/tmp/auth.txt', data, cb)",
       errors: [{ messageId: 'violationDetected' }],
     },

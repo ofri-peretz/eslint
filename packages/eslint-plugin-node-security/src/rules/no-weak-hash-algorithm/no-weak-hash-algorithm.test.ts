@@ -164,6 +164,7 @@ describe('no-weak-hash-algorithm', () => {
       // selected, once at the call site whose name says what the value is for.
       // The exemption is for HMAC helpers only.
       {
+        name: 'reports SHA-1 both where a helper selects it and where the helper derives a session token',
         code: `
           function sha1(data) {
             return crypto.createHash("sha1").update(data).digest("hex");

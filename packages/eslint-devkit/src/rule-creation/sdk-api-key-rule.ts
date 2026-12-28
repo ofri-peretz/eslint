@@ -95,7 +95,9 @@ export const POSITIONAL_KEY_LABEL = 'The first argument';
  * prop — naming the wrong option whenever a later one was the offender.
  */
 export type KeyVerdict =
-  { kind: 'literal'; prop: string } | { kind: 'safe' } | { kind: 'unreadable' };
+  | { kind: 'literal'; prop: string }
+  | { kind: 'safe' }
+  | { kind: 'unreadable' };
 
 /**
  * Whether the client options literal carries an inline credential.

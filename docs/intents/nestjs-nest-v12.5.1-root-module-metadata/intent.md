@@ -81,7 +81,7 @@ That is no finding, but nothing pinned it.
 - `npm run mutation -- --plugin eslint-plugin-jwt-security --rules require-expiration`:
   0 survivors.
 - The nestjs-security lock `reads root-module metadata passed to
-NestFactory.create in main.ts` fails when `main.ts` is dropped from the scan.
+  NestFactory.create in main.ts` fails when `main.ts` is dropped from the scan.
 
 ## Open questions
 

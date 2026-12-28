@@ -54,7 +54,7 @@ Four further defects the corpus surfaced:
   were; `parseXml`, libxmljs2's real entry point and the API the rule's own fix
   text names, was not. `vulnerable/01`, `vulnerable/10`.
 - **Bare-identifier callees were never classified.** `import { parseXml } from
-'libxmljs2'` and `const parseDocument = libxmljs.parseXml` were both
+  'libxmljs2'` and `const parseDocument = libxmljs.parseXml` were both
   invisible. `vulnerable/02`, `vulnerable/12`.
 - **`new XMLHttpRequest()` was reported as an unsafe XML parser on sight.**
   XHR parses nothing; it has carried those letters since 1999 and is used to

@@ -145,11 +145,11 @@ pre-commit:
       glob: '{packages/eslint-plugin-*/docs/rules/*.md,apps/docs/content/*/rules/*,.agent/type-awareness-scan.tsv,apps/docs/scripts/sync-rules-docs.ts}'
       run: perl -e 'alarm 120; exec @ARGV' -- npm run --silent sync:rules --workspace docs -- --check
     generated-data:
-      # Generators write these files unformatted; running prettier on one fails this test.
+      # Generators write these files unformatted; running the formatter on one fails this test.
       glob: 'apps/docs/src/data/*.json'
       run: cd apps/docs && perl -e 'alarm 120; exec @ARGV' -- npx --no vitest run src/__tests__/generated-data-write-lock.test.ts
-    # No whole-branch test run here: `build-and-test` below runs the affected
-    # suites once per push, and CI runs them again. On every commit it cost 118s median, 331s p90
+    # No whole-branch test run here: CI runs the affected suites on every PR.
+    # On every commit it cost 118s median, 331s p90
     # (141 runs, 2026-12-17 to 12-23), docs suite included. `lefthook-turbo-cache-race` locks both halves.
 
 # Pre-push: mirrors CI's "promote" gate locally. Runs the full battery in
@@ -187,17 +187,12 @@ pre-push:
     # mid-write, prints nothing at all, and the push aborts with no explanation.
     # Chaining guarantees it sees a finished dist. `shim-drift` stays parallel —
     # it compares generated shim *source*, and never touches dist.
-    # Scoped to the packages affected vs origin/main, mirroring pre-commit's
-    # `tests-affected`. Whole-repo was 74 tasks; affected is 21. That gap only
-    # matters after a rebase — a rebase rewrites turbo's input hashes, so the
-    # cache goes cold and the whole-repo form rebuilt the world (minutes)
-    # instead of hitting cache (seconds). CI still runs the full graph, so
-    # nothing reaches main unverified.
+    # The suites do not run here. Quality (Full) runs the affected packages and their
+    # dependents on every PR, with the same 100% coverage limits, and its gate is required.
+    # Running them here as well held one of the machine's two test slots for up to 12 minutes
+    # a push, and a push waited a median of 90 minutes for a slot (2026-12-25 to 12-27).
+    # `lefthook-turbo-cache-race` locks both halves. For one package: `npm test -w <package>`.
     #
-    # The `git rev-parse` guard is the honesty check: with no origin/main to
-    # diff against (detached HEAD, fresh clone) we run EVERYTHING rather than
-    # silently scoping to nothing and reporting a green gate that verified
-    # zero tasks.
     # The watchdog is `perl alarm`, never a backgrounded `sleep`. A
     # `( sleep N; kill ) &` watchdog was tried and is a trap twice over: the
     # EXIT handler's own `kill` overwrites `$?`, so a wedged gate reports
@@ -207,35 +202,20 @@ pre-push:
     # replaces itself with the command: one process, no child to leak, and a
     # timeout surfaces as exit 142 (a FAILED gate, never a green one).
     #
-    # For `build-and-test` the limit is 1800, not 420. The alarm stops only `bash`:
+    # For `build-and-verify` the limit is 1800, not 420. The alarm stops only `bash`:
     # turbo keeps running and holds the pipe, so lefthook waits for it anyway and
     # then reports a failure. On 2026-12-24/25, 3 of 16 pushes ended that way after
     # 469 to 1241 s; in two of them every turbo task had passed.
-    build-and-test:
-      # Nothing outside these paths can change what `turbo run build test`
+    build-and-verify:
+      # Nothing outside these paths can change what `turbo run build`
       # produces, so a config-only or docs-only push does not pay for a build.
       glob: '{packages/**,apps/**,tools/**,scripts/**,turbo.json,package.json,package-lock.json,tsconfig*.json,vitest*.*}'
       # Kept on ONE line and chained with `&&` on purpose — see the
       # lefthook-turbo-cache-race lock, which pins exactly that shape so
       # `oxlint:shims:verify` can never read a half-written dist.
-      # `set -f` stops the unquoted $FILTER from glob-expanding `[origin/main]`.
-      # `build` is deliberately UNFILTERED while `test` is filtered.
-      #
-      # `oxlint:shims:verify` require()s `<pkg>/dist/src/index.js` for EVERY
-      # plugin, not just the affected ones. Under `--filter=...[origin/main]`
-      # the build produced dist for the 7 affected packages and the verify then
-      # failed on the other 9 with `Cannot find module …/dist/src/index.js` —
-      # a red gate that says nothing about the change. It reproduced 100% of
-      # the time in a fresh worktree, for any push not touching all 30 plugins.
-      #
-      # Filtering `test` is where the time actually goes (74 tasks → 21), and
-      # build is cache-hit in seconds once warm, so scoping only `test` keeps
-      # the speed win without handing the verify a half-built tree.
-      #
-      # Affected since the branch point, not against the tip of main: turbo
-      # compares two trees, so on a branch behind main `[origin/main]` also
-      # selected every package main had changed since. A push of two workflow
-      # files ran four other packages' suites for 736s (2026-12-26).
+      # The build is not scoped to the affected packages: `oxlint:shims:verify` require()s
+      # `<pkg>/dist/src/index.js` for EVERY plugin, so a scoped build in a fresh worktree
+      # failed the verify with `Cannot find module`. Once warm it is a cache hit in seconds.
       #
       # `lint:severity-consistency` reads the built dist too, so it rides the
       # same chain. It ran only in CI's conditional `Benchmark configs load`
@@ -248,7 +228,7 @@ pre-push:
       # (2026-12-20). No step after the build reads the docs build. CI still
       # builds and tests docs on every PR. `git diff --quiet` exits 1 on a
       # change and 128 when it cannot tell; both keep docs in.
-      run: perl -e 'alarm 1800; exec @ARGV' -- bash -c 'set -f; FILTER=; BASE=$(git merge-base origin/main HEAD 2>/dev/null) && FILTER=--filter=...[$BASE]; NODOCS=; git diff --quiet origin/main...HEAD -- apps/docs 2>/dev/null && NODOCS=--filter=!docs; npx --no turbo run build $NODOCS --output-logs=errors-only && npx --no turbo run test $FILTER $NODOCS --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
+      run: perl -e 'alarm 1800; exec @ARGV' -- bash -c 'NODOCS=; git diff --quiet origin/main...HEAD -- apps/docs 2>/dev/null && NODOCS=--filter=!docs; npx --no turbo run build $NODOCS --output-logs=errors-only && npm run --silent oxlint:shims:verify && npm run --silent oxlint:aliases:verify && npm run --silent lint:severity-consistency'
     # Only the markdown this push actually changes. `lint:md` walks 832 files
     # every time; a push that touches one .md paid for all of them.
     #

@@ -66,6 +66,7 @@ describe('no-static-iv', () => {
         },
         // Hex string pattern
         {
+          name: 'reports a hex string literal used as the IV because every encryption would reuse it',
           code: 'crypto.createCipheriv("aes-256-cbc", key, "0123456789abcdef");',
           errors: [{ messageId: 'staticIv' }],
         },

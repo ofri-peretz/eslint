@@ -111,8 +111,9 @@ function extractLinks(
     }
     if (inFenced) return;
     // Indented code blocks: 4+ spaces or a tab at line start, on a line that
-    // is not a list-item continuation, are code per CommonMark.
-    if (/^(    |\t)/.test(line)) return;
+    // is not a list-item continuation, are code per CommonMark. A line inside
+    // an open span is never one: it may hold the backtick that closes the span.
+    if (!inInlineCode && /^(    |\t)/.test(line)) return;
 
     let scannable = line;
     if (inInlineCode) {

@@ -22,7 +22,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import * as prettier from 'prettier';
+import { formatFile } from './lib/format.js';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -170,18 +170,11 @@ const merged: Inventory = {
 
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 /*
- * Prettier, not bare JSON.stringify. Prettier collapses a short array such as
+ * The formatter, not bare JSON.stringify. It collapses a short array such as
  * a one-sample `samples` onto a single line; stringify never does. Unformatted,
  * every refresh PR tripped `check:format-drift` on the one file it touches.
  */
-const config = await prettier.resolveConfig(OUT);
-fs.writeFileSync(
-  OUT,
-  await prettier.format(JSON.stringify(merged, null, 2), {
-    ...config,
-    filepath: OUT,
-  }),
-);
+fs.writeFileSync(OUT, await formatFile(OUT, JSON.stringify(merged, null, 2)));
 console.log(
   `\n  merged ${parts.length} shard(s): ${merged.reposScanned} repos, ` +
     `${merged.filesLinted} files, ${merged.withMaterial} rules with material, ` +

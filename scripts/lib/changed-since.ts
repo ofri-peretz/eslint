@@ -47,28 +47,14 @@ export function lockedVersionChanged(
   return version(ref) !== version('HEAD');
 }
 
-/** Whether a changed package.json holds prettier config, now or at `ref`. */
-export function prettierKeyChanged(
-  changed: string[],
-  ref: string,
-  cwd: string,
-): boolean {
-  const has = (rev: string, file: string): boolean =>
-    git(['ls-tree', '--name-only', rev, '--', file], cwd) !== '' &&
-    'prettier' in JSON.parse(git(['show', `${rev}:${file}`], cwd));
-  return changed
-    .filter((f) => /(^|\/)package\.json$/.test(f))
-    .some((f) => has(ref, f) || has('HEAD', f));
-}
-
 /** The files a format check must read, or null when it must read them all. */
 export function formatScope(
   changed: string[],
-  prettierChanged: boolean,
+  formatterChanged: boolean,
 ): string[] | null {
   const everyFile =
-    /(^|\/)(\.prettierrc(\..+)?|prettier\.config\..+|\.prettierignore|\.editorconfig|\.gitignore)$|^\.agent\/format-drift-baseline\.json$|^scripts\/(check-format-drift|lib\/changed-since)\.ts$/;
-  if (prettierChanged || changed.some((f) => everyFile.test(f))) return null;
+    /(^|\/)(\.oxfmtrc\.jsonc?|\.editorconfig|\.gitignore)$|^\.agent\/format-drift-baseline\.json$|^scripts\/(check-format-drift|lib\/changed-since)\.ts$/;
+  if (formatterChanged || changed.some((f) => everyFile.test(f))) return null;
   return changed.filter((f) =>
     /\.(ts|tsx|mts|cts|js|mjs|cjs|json|md)$/.test(f),
   );

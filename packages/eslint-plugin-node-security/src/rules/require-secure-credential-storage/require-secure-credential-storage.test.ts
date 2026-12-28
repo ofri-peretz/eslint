@@ -132,6 +132,7 @@ ruleTester.run(
     ],
     invalid: [
       {
+        name: 'reports an auth token written to localStorage, where any script on the page can read it',
         code: "localStorage.setItem('authToken', t)",
         errors: [{ messageId: 'violationDetected' }],
       },

@@ -56,7 +56,9 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
-  'caseSensitivePathGuard' | 'addToLowerCase' | 'addIgnoreCaseFlag';
+  | 'caseSensitivePathGuard'
+  | 'addToLowerCase'
+  | 'addIgnoreCaseFlag';
 
 export interface Options {
   /**

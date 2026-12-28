@@ -94,7 +94,8 @@ function declaredBuildInfos(pkgDir: string): string[] {
     const path = join(pkgDir, name);
     if (!existsSync(path)) continue;
     const options = readJsonc(path)['compilerOptions'] as
-      Record<string, unknown> | undefined;
+      | Record<string, unknown>
+      | undefined;
     if (options === undefined) continue;
 
     const file = options['tsBuildInfoFile'];

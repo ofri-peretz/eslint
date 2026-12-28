@@ -58,7 +58,8 @@ import {
 } from '../../utils/tool-registration';
 
 type MessageIds =
-  'statelessTransportAtModuleLevel' | 'sharedServerAcrossRequests';
+  | 'statelessTransportAtModuleLevel'
+  | 'sharedServerAcrossRequests';
 
 /** The SDK's Streamable HTTP server transports — the ones with a stateless mode. */
 // @vocabulary MCP SDK Streamable HTTP server transport exports (v1 + v2)

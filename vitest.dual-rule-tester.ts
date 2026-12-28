@@ -126,7 +126,8 @@ function convertCase(
     parserOptions: {
       ...((defaults?.parserOptions as Dict | undefined) ?? {}),
       ...(((item.languageOptions as Dict | undefined)?.parserOptions as
-        Dict | undefined) ?? {}),
+        | Dict
+        | undefined) ?? {}),
     },
   } as Dict;
   if (isTypeAware(merged)) return null;

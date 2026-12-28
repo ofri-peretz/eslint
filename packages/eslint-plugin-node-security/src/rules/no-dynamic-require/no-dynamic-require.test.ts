@@ -129,6 +129,7 @@ describe('no-dynamic-require', () => {
         // The option is set but matches nothing — the report survives, so an
         // empty-ish allowlist cannot silently disable the rule.
         {
+          name: 'reports a dynamic require that matches none of the allowPatterns, so the option does not silence the rule',
           code: 'const mod = require(config.pluginPath);',
           options: [{ allowPatterns: ['^themes/'] }],
           errors: [{ messageId: 'dynamicRequire' }],

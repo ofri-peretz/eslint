@@ -96,7 +96,8 @@ export const defaultPropsMatchPropTypes = createRule<[Options], MessageIds>({
       PropertyDefinition(node: TSESTree.PropertyDefinition) {
         // A class body's parent is always its class.
         const cls = node.parent.parent as
-          TSESTree.ClassDeclaration | TSESTree.ClassExpression;
+          | TSESTree.ClassDeclaration
+          | TSESTree.ClassExpression;
         if (!node.static) return;
         const owner = cls.id ? cls.id.name : cls;
         // `static propTypes`, `static 'propTypes'`, `static ['propTypes']`

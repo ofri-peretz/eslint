@@ -199,6 +199,7 @@ describe('no-env-injection', () => {
         errors: [{ messageId: 'envKeyInjection' }],
       },
       {
+        name: 'reports a process.env key taken from the query because the caller picks which variable is overwritten',
         code: `function h(request) { process.env[request.query.name] = '1'; }`,
         errors: [{ messageId: 'envKeyInjection' }],
       },

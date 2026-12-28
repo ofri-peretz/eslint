@@ -177,7 +177,8 @@ export const noArrayCallbackExtraParams = createRule<RuleOptions, MessageIds>({
       const signatures = getTypeOfNode(cb, services).getCallSignatures();
       if (signatures.length !== 1) return false;
       const decl = signatures[0].getParameters()[1]?.valueDeclaration as
-        ts.ParameterDeclaration | undefined;
+        | ts.ParameterDeclaration
+        | undefined;
       if (!decl || !checker.isOptionalParameter(decl)) return false;
       const declared = checker.getTypeAtLocation(decl);
       // `unknown` becomes `{}` once null and undefined are removed, so ask first

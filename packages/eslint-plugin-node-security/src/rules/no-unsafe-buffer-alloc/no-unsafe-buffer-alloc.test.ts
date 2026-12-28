@@ -142,6 +142,7 @@ describe('no-unsafe-buffer-alloc', () => {
         ],
       },
       {
+        name: 'reports Buffer.allocUnsafe because it returns uninitialised memory, and suggests Buffer.alloc',
         code: 'Buffer.allocUnsafe(userSize)',
         errors: [
           {

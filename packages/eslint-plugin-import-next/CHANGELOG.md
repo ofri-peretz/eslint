@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-import-next` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.2.6
+
+### Patch Changes
+
+- **🐛 Fix** — `no-relative-packages` runs faster on large repositories: it looks for each `package.json` once instead of once per directory below it. Its findings are unchanged.
+
 ## 4.2.5
 
 ### Patch Changes

@@ -37,7 +37,7 @@ and name `Infinity` as the way to lift a limit. Read at the v12.5.0 tag,
 - lines 92-160, `applyDefaultLimits`: defaults the field-name limits and, new in
   this release, `parts` (1000). Still nothing for `fileSize`.
 - the commit's own test: `mergeMulterOptions({ limits: { fileSize: 1024 } },
-{ limits: { fileSize: Infinity } })` gives `{ fileSize: Infinity }`.
+  { limits: { fileSize: Infinity } })` gives `{ fileSize: Infinity }`.
 
 The rule asked only whether the key `fileSize` was present. Seven fixtures, run
 against the rule on `origin/main`, each expected to report and each silent:
