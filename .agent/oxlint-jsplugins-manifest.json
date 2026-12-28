@@ -1,12 +1,12 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-27",
+  "generatedAt": "2026-12-28",
   "totalPlugins": 33,
   "totalRules": 775,
-  "oxlintCompatible": 774,
+  "oxlintCompatible": 775,
   "oxlintPartial": 0,
-  "oxlintBlocked": 1,
+  "oxlintBlocked": 0,
   "plugins": [
     {
       "package": "eslint-plugin-anthropic-security",
@@ -4241,10 +4241,8 @@
         },
         {
           "name": "reliability/no-invalid-temporal-arithmetic",
-          "portability": "incompatible",
-          "blockers": [
-            "Type-aware (requires TS, no parserServices in oxlint)"
-          ],
+          "portability": "compatible",
+          "blockers": [],
           "isTypeAware": true
         },
         {

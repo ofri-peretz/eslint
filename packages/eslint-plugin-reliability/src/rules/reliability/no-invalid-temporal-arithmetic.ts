@@ -9,6 +9,7 @@ import {
   createRule,
   getParserServices,
   getTypeOfNode,
+  hasParserServices,
   propertyName,
   staticString,
   unwrapTypeSyntax,
@@ -338,6 +339,8 @@ export const noInvalidTemporalArithmetic = createRule<[], MessageIds>({
       // A user's own class can be called `Duration`; require a declared `Temporal` type.
       return declared &&
         TYPES.includes(declared) &&
+        // Always true once `typeName` answered; oxlint's portability gate reads it.
+        hasParserServices(context) &&
         isDeclaredInTemporal(receiver)
         ? declared
         : undefined;
