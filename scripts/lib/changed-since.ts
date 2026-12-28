@@ -47,6 +47,24 @@ export function lockedVersionChanged(
   return version(ref) !== version('HEAD');
 }
 
+/**
+ * Whether the lockfile installs anything else than at `ref`. A release writes
+ * its own packages' new versions there and moves no installed package.
+ */
+export function installsChanged(ref: string, cwd: string): boolean {
+  const installed = (rev: string): string => {
+    const lock = JSON.parse(git(['show', `${rev}:package-lock.json`], cwd)) as {
+      packages: Record<string, unknown>;
+    };
+    return JSON.stringify(
+      Object.entries(lock.packages).filter(([p]) =>
+        p.includes('node_modules/'),
+      ),
+    );
+  };
+  return installed(ref) !== installed('HEAD');
+}
+
 /** The files a format check must read, or null when it must read them all. */
 export function formatScope(
   changed: string[],
@@ -126,6 +144,7 @@ function namesFile(text: string, file: string): boolean {
 export function proofAffected(
   lock: { rel: string; src: string; imports: string; subjects: string[] },
   changed: string[],
+  installsMoved = true,
 ): boolean {
   const lists = /readdir|globSync|ls-files|ls-tree/.test(lock.src);
   const listed = (file: string): boolean => {
@@ -142,9 +161,8 @@ export function proofAffected(
       (lists && listed(f)) ||
       // By name, not path: a lock may import `../name.js` or join the segments.
       namesFile(lock.imports, f) ||
-      /^package-lock\.json$|^scripts\/(prove-locks\.mts$|lib\/|__tests__\/vitest\.config)/.test(
-        f,
-      ),
+      (installsMoved && f === 'package-lock.json') ||
+      /^scripts\/(prove-locks\.mts$|lib\/|__tests__\/vitest\.config)/.test(f),
   );
 }
 

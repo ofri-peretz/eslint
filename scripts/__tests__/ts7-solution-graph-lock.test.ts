@@ -1,7 +1,7 @@
 /**
  * TS7 whole-graph typecheck lock.
  *
- * `tsconfig.solution.json` (repo root) is the single entry point `tsgo --build`
+ * `tsconfig.solution.json` (repo root) is the single entry point `tsrs --build`
  * compiles for the whole-graph typecheck — the thing that makes TypeScript 7
  * faster here than 21 per-package invocations (see .agent/TS7_MIGRATION_PLAN.md
  * and the `typecheck` script in the root package.json).
@@ -9,7 +9,7 @@
  * The invariant this locks: the solution must reference EVERY composite
  * plugin-graph package's `tsconfig.lib.json`. A package that adds a composite
  * lib config but isn't wired into the solution silently escapes the typecheck
- * gate (`turbo run typecheck` no longer drives the gate). tsgo self-catches a
+ * gate (`turbo run typecheck` no longer drives the gate). tsrs self-catches a
  * *dangling* reference (removed package → "referenced project not found") and a
  * missing dependency edge (a plugin config-interlace imports but doesn't
  * reference → TS2307 in the build). This test closes the remaining gap: a new
@@ -18,6 +18,11 @@
  * `@interlace/ui` (packages/ui) is intentionally excluded: it is a
  * bundler-resolution, `noEmit`, no-workspace-deps React package that keeps its
  * own `tsc --noEmit` typecheck (run via `npm run typecheck` after the graph).
+ *
+ * tsrs's fast mode does not promise the same result for every program, so only
+ * pull requests use it: main runs the default mode and catches a difference.
+ *
+ * @provenBy {"file": ".github/workflows/quality-full.yml", "find": "[ \"$GITHUB_EVENT_NAME\" != pull_request ] || export TSRS_FAST=1", "replace": "export TSRS_FAST=1"}
  */
 
 import { readFile, readdir } from 'node:fs/promises';
@@ -93,4 +98,18 @@ describe('tsconfig.solution.json is the complete whole-graph typecheck entry', (
       ).resolves.toBeTypeOf('string');
     }
   });
+});
+
+it('uses the fast type-check mode on pull requests only', async () => {
+  const workflow = await readFile(
+    new URL('../../.github/workflows/quality-full.yml', import.meta.url),
+    'utf8',
+  );
+  const uses = workflow
+    .split('\n')
+    .filter((line) => line.includes('TSRS_FAST'))
+    .map((line) => line.trim());
+  expect(uses).toEqual([
+    '[ "$GITHUB_EVENT_NAME" != pull_request ] || export TSRS_FAST=1',
+  ]);
 });

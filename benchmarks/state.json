@@ -301,7 +301,7 @@
             "title": "ILB-Provenance (CVE links)",
             "status": "Shipped",
             "shipped": "2026-05-09",
-            "evidence": "scripts/ilb-provenance.mjs + benchmarks/lib/mappings/cve-examples.json (seeded with 14 rule families \u00d7 multiple CVEs each) \u00b7 npm run ilb:provenance \u00b7 8/207 security rules covered today (4%); CI gate via npm run ilb:provenance:check; coverage grows as rule-level cveExamples annotations land"
+            "evidence": "scripts/ilb-provenance.ts + benchmarks/lib/mappings/cve-examples.json \u00b7 npm run ilb:provenance \u00b7 3/328 security rules covered (1%, 7 CVEs), far from the 80% target. CORRECTED 2026-12-27: the earlier 8/207 (4%) and later 18/207 (9%) rested on rule/CVE pairs where most CVEs described another bug or the rule did not exist; scripts/__tests__/cve-claims-are-real.lock.test.ts now checks each pair. npm run ilb:provenance:check fails while any security rule has no CVE, so ilb:smoke runs it as warning-only"
           }
         ]
       },
@@ -396,7 +396,7 @@
             "title": "Layer-1 metric-movement fixes",
             "status": "Shipped",
             "shipped": "2026-05-09",
-            "evidence": "(a) pg/no-transaction-on-pool + pg/prevent-double-release + node-security/no-dynamic-require: CWE annotations + cweJustification added \u2192 cwe-coverage-check now passes. (b) cve-examples.json expanded ~3\u00d7 (8 entries \u2192 30+ rules covered). (c) ILB-Discover BM25 retriever rewritten with name-weighting + query-side phrase-map expansion \u2192 R@1 17% \u2192 34% (2\u00d7), R@5 37% \u2192 46%. (d) Smoke gate: 0 required failures (was 1)."
+            "evidence": "(a) pg/no-transaction-on-pool + pg/prevent-double-release + node-security/no-dynamic-require: CWE annotations + cweJustification added \u2192 cwe-coverage-check now passes. (b) cve-examples.json expanded ~3\u00d7 \u2014 WITHDRAWN 2026-12-27: most of the added CVEs described another bug; 3 rules are covered, see item 2.6. (c) ILB-Discover BM25 retriever rewritten with name-weighting + query-side phrase-map expansion \u2192 R@1 17% \u2192 34% (2\u00d7), R@5 37% \u2192 46%. (d) Smoke gate: 0 required failures (was 1)."
           },
           {
             "id": "T2.A",

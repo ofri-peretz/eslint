@@ -7,8 +7,9 @@
 /**
  * `.claude/hooks/guard-bash.mjs` replaced two prose rules in CLAUDE.md: never skip
  * git hooks, never hand-roll CI polling loops. Once the sentence is gone the hook is
- * the only thing holding the rule, so it is pinned here in both directions, through
- * the same stdin/stdout contract Claude Code uses.
+ * the only thing holding the rule, so it is pinned here in both directions: the
+ * hand-written cases through the same stdin/stdout contract Claude Code uses, the hook's own
+ * case list by calling its functions.
  *
  * The quiet cases matter as much as the loud ones: a commit message that mentions
  * `--no-verify` must pass, or the hook blocks every commit that documents it.
@@ -100,39 +101,48 @@ describe.concurrent('guard-bash hook', () => {
   });
 });
 
-// Every case the hook's own `--self-test` carries also runs here, through stdin/stdout,
-// so a case added to the hook is locked by CI without editing this file.
-const CASES = JSON.parse(
-  spawnSync(
-    process.execPath,
-    [
-      '--input-type=module',
-      '-e',
-      `import { CASES } from ${JSON.stringify(pathToFileURL(HOOK).href)}; process.stdout.write(JSON.stringify(CASES));`,
-    ],
-    { encoding: 'utf8' },
-  ).stdout,
-) as {
-  deny: string[];
-  allow: string[];
-  ask: string[];
-  hooked: [string, Record<string, unknown>, boolean][];
-};
+type Verdict = { decision: string } | null;
+interface Hook {
+  CASES: {
+    deny: string[];
+    allow: string[];
+    ask: string[];
+    hooked: [string, Record<string, unknown>, boolean][];
+  };
+  decide: (command: string, ask: string[]) => Verdict;
+  decideCommitMessage: (command: string, dir: string) => Verdict;
+  decideHooked: (command: string, bash: Record<string, unknown>) => Verdict;
+}
 
-describe.concurrent('guard-bash hook: its own self-test cases', () => {
-  it.each(CASES.deny)('denies %j', async (command) => {
-    expect(await decision(command)).toBe('deny');
+// Every case the hook's own `--self-test` carries also runs here, so a case added to the hook
+// is locked by CI without editing this file. These call the hook's functions in the order its
+// main block does: one Node process per case cost seconds. The block above goes through stdin.
+describe('guard-bash hook: its own self-test cases', async () => {
+  const hook = (await import(pathToFileURL(HOOK).href)) as Hook;
+  const { CASES } = hook;
+  const verdict = (
+    command: string,
+    bash: Record<string, unknown> = { timeout: 600_000 },
+  ): string | null =>
+    (
+      hook.decide(command, []) ??
+      hook.decideCommitMessage(command, BARE) ??
+      hook.decideHooked(command, bash)
+    )?.decision ?? null;
+
+  it.each(CASES.deny)('denies %j', (command) => {
+    expect(verdict(command)).toBe('deny');
   });
-  it.each(CASES.allow)('allows %j', async (command) => {
-    expect(await decision(command)).toBeNull();
+  it.each(CASES.allow)('allows %j', (command) => {
+    expect(verdict(command)).toBeNull();
   });
-  it.each(CASES.ask)('asks a person before %j', async (command) => {
-    expect(await decision(command)).toBe('ask');
+  it.each(CASES.ask)('asks a person before %j', (command) => {
+    expect(verdict(command)).toBe('ask');
   });
   it.each(CASES.hooked)(
     'a hooked git call %j with %j is denied: %s',
-    async (command, bash, denied) => {
-      expect(await decision(command, bash)).toBe(denied ? 'deny' : null);
+    (command, bash, denied) => {
+      expect(verdict(command, bash)).toBe(denied ? 'deny' : null);
     },
   );
 });

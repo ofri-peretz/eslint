@@ -1,6 +1,6 @@
 {
   "name": "eslint-plugin-gemini-security",
-  "version": "2.0.6",
+  "version": "2.0.7",
   "description": "ESLint Gemini SDK security rules — catches safety thresholds set to BLOCK_NONE, hardcoded API keys, and system instructions assembled from untrusted input.",
   "type": "commonjs",
   "sideEffects": false,
@@ -84,7 +84,7 @@
     "build": "tsx ../../scripts/build-package.ts",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "typecheck": "tsgo -p tsconfig.lib.json --noEmit"
+    "typecheck": "tsrs -p tsconfig.lib.json --noEmit"
   },
   "interlace": {
     "surface": {

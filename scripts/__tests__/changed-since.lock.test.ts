@@ -18,6 +18,10 @@
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"        if: github.event_name != 'pull_request'\n        run: npm run --silent check:format-drift","replace":"        if: false\n        run: npm run --silent check:format-drift"}
  * @provenBy {"file":".github/workflows/quality-full.yml","find":"check:lock-proofs ${{ github.event_name == 'pull_request' && '-- --since=HEAD^1' || '' }}","replace":"check:lock-proofs -- --since=HEAD^1"}
  * @provenBy {"file":"scripts/check-format-drift.ts","find":"? [] : changedSince(SINCE, ROOT)","replace":"? [] : ['gone.ts']"}
+ * @provenBy {"file":".github/workflows/quality-full.yml","find":"SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}","replace":"SCRIPT_TESTS_SINCE: HEAD^1"}
+ * @provenBy {"file":"scripts/lib/changed-since.ts","find":"p.includes('node_modules/'),","replace":"true,"}
+ * @provenBy {"file":"scripts/lib/changed-since.ts","find":"(installsMoved && f","replace":"(!installsMoved && f"}
+ * @provenBy {"file":"scripts/prove-locks.mts","find":"      INSTALLS_MOVED,","replace":""}
  * @provenBy {"file":"scripts/prove-locks.mts","find":"CHANGED === null ||","replace":"CHANGED !== undefined ||"}
  */
 import { execFileSync, spawnSync } from 'node:child_process';
@@ -28,6 +32,7 @@ import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import {
   changedSince,
   formatScope,
+  installsChanged,
   lockedVersionChanged,
   proofAffected,
   sourceWithImports,
@@ -82,6 +87,13 @@ describe('proofAffected', () => {
     'scripts/__tests__/vitest.config.mts',
   ])('proves the lock again when %s changed', (file) => {
     expect(proofAffected(lock, ['README.md', file])).toBe(true);
+  });
+
+  it('skips it when the lockfile moved no installed package', () => {
+    const release = ['package-lock.json', 'packages/jwt/CHANGELOG.md'];
+    expect(proofAffected(lock, release, false)).toBe(false);
+    const names = { ...lock, imports: "read('package-lock.json')" };
+    expect(proofAffected(names, release, false)).toBe(true);
   });
 
   it('skips it when the diff touches none of them', () => {
@@ -155,9 +167,10 @@ describe('reading a real history', () => {
     execFileSync('git', args, { cwd: repo, encoding: 'utf8' });
   const write = (file: string, value: unknown) =>
     fs.writeFileSync(path.join(repo, file), JSON.stringify(value));
-  const lockfile = (oxfmt: string, vitest: string) =>
+  const lockfile = (oxfmt: string, vitest: string, own = '1.0.0') =>
     write('package-lock.json', {
       packages: {
+        'packages/own': { version: own },
         'node_modules/oxfmt': { version: oxfmt },
         'node_modules/vitest': { version: vitest },
       },
@@ -210,6 +223,14 @@ describe('reading a real history', () => {
     expect(lockedVersionChanged('vitest', 'HEAD^1', repo)).toBe(false);
     expect(() => lockedVersionChanged('absent', 'HEAD^1', repo)).toThrow();
   });
+
+  it('tells a release from a change to what is installed', () => {
+    expect(installsChanged('HEAD^1', repo)).toBe(true);
+    lockfile('3.0.1', '4.0.0', '1.0.1');
+    commit();
+    expect(installsChanged('HEAD^1', repo)).toBe(false);
+    expect(() => installsChanged('no-such-ref', repo)).toThrow();
+  });
 });
 
 describe('the scope', () => {
@@ -234,7 +255,9 @@ describe('the scope', () => {
     // Read, not run: the prover runs this test, and cannot run inside itself.
     expect(
       fs.readFileSync(path.join(ROOT, 'scripts/prove-locks.mts'), 'utf8'),
-    ).toMatch(/CHANGED === null \|\|\s+proofAffected\(/);
+    ).toMatch(
+      /CHANGED === null \|\|\s+proofAffected\([^;]+CHANGED,\s+INSTALLS_MOVED,\s+\);/,
+    );
   });
 
   it('fails on a base that does not exist', () => {
@@ -258,6 +281,24 @@ describe('the scope', () => {
     expect(job('quality-full.yml', 'scripts-tests')).toContain(
       "        if: github.event_name != 'pull_request'\n        run: npm run --silent check:format-drift\n",
     );
+  });
+
+  it('scopes the script tests on pull requests only', () => {
+    expect(job('quality-full.yml', 'scripts-tests')).toContain(
+      "SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}\n",
+    );
+  });
+
+  it('skips a fixture test only when its script exists to be matched', () => {
+    const config = fs.readFileSync(
+      path.join(ROOT, 'scripts/__tests__/vitest.config.mts'),
+      'utf8',
+    );
+    const listed = [...config.matchAll(/^ {2}'?([\w-]+)'?: '([^']+)',$/gm)];
+    expect(listed.length).toBeGreaterThan(0);
+    for (const [, name, subject] of listed)
+      for (const file of [`scripts/__tests__/${name}.test.ts`, subject])
+        expect(fs.existsSync(path.join(ROOT, file)), file).toBe(true);
   });
 
   it('scopes the lock proofs on pull requests only', () => {

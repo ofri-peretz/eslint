@@ -47,7 +47,11 @@ const readJson = <T>(file: string): T =>
   JSON.parse(fs.readFileSync(path.join(REPO_ROOT, file), 'utf8')) as T;
 
 const trackedFiles = (): string[] =>
-  execFileSync('git', ['ls-files', '-z'], { cwd: REPO_ROOT, encoding: 'utf8' })
+  execFileSync('git', ['ls-files', '-z'], {
+    cwd: REPO_ROOT,
+    encoding: 'utf8',
+    maxBuffer: 1 << 26,
+  })
     .split('\0')
     .filter(Boolean);
 
@@ -56,11 +60,15 @@ const trackedFiles = (): string[] =>
  * `workspaces` globs against what is actually on disk.
  */
 const workspaceMembers = (): string[] => {
-  const { workspaces = [] } = readJson<{ workspaces?: string[] }>('package.json');
+  const { workspaces = [] } = readJson<{ workspaces?: string[] }>(
+    'package.json',
+  );
 
   return workspaces.flatMap((glob) => {
     if (!glob.endsWith('/*')) {
-      return fs.existsSync(path.join(REPO_ROOT, glob, 'package.json')) ? [glob] : [];
+      return fs.existsSync(path.join(REPO_ROOT, glob, 'package.json'))
+        ? [glob]
+        : [];
     }
     const parent = glob.slice(0, -2);
     const dir = path.join(REPO_ROOT, parent);
@@ -85,9 +93,10 @@ describe('lockfile hygiene', () => {
     // rigs that are installed on their own and therefore maintained — the
     // weekly benchmark runs `npm ci` in one of them. Only a lockfile sitting
     // beside a member's own package.json is unreachable by npm.
+    const tracked = new Set(trackedFiles());
     const orphans = members
       .map((member) => `${member}/package-lock.json`)
-      .filter((file) => trackedFiles().includes(file));
+      .filter((file) => tracked.has(file));
 
     // Assert the list, not a count: the failure names the file to delete.
     expect(orphans).toEqual([]);

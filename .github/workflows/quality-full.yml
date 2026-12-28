@@ -324,6 +324,8 @@ jobs:
           fetch-depth: 2 # HEAD^1 of a pull request's merge commit is its base
       - uses: ./.github/actions/setup
       - name: Run scripts/__tests__
+        env:
+          SCRIPT_TESTS_SINCE: ${{ github.event_name == 'pull_request' && 'HEAD^1' || '' }}
         run: npm run --silent test:scripts
 
       # A lock nobody has broken is a lock nobody has tested.
@@ -604,6 +606,11 @@ jobs:
       # tarball and is ~2.5min — too slow for every push, kept for pre-release.
       - name: Runtime dependency check (published packages must be requirable)
         run: npm run verify:runtime-deps
+      # `import { rule } from 'eslint-plugin-x'` on the LOWEST Node each
+      # package's `engines` admits. This job's own Node reads named exports with
+      # a newer scanner that hides the failure.
+      - name: Named ESM exports on the lowest supported Node
+        run: npm run verify:esm-named-exports
       # Packaging lock that reads devkit's own dist/. It lives here, not in the
       # unit suite, so `test` does not have to dependOn `build` — a unit test
       # should never wait on a compile. Same invariant as the step above,
@@ -636,7 +643,7 @@ jobs:
         run: npm run test:documented-options
 
   typecheck:
-    name: Typecheck (whole-graph tsgo)
+    name: Typecheck (whole-graph tsrs)
     # No `needs: gate`: it starts with the push. It also runs where the gate would
     # have skipped it as not heavy; with the cache below that costs about 30s.
     if: github.event.pull_request.draft != true || contains(github.event.pull_request.labels.*.name, 'run-full-ci')
@@ -645,7 +652,7 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          # Typecheck reads no git history — it is `tsgo --build` over the
+          # Typecheck reads no git history — it is `tsrs --build` over the
           # solution plus `tsc --noEmit` for @interlace/ui, both file-based.
           # A full clone was pure cost.
           fetch-depth: 1
@@ -655,7 +662,7 @@ jobs:
           turbo-cache: 'false'
           turbo-remote-cache: 'true'
       # The last main commit's build info AND the declarations it describes, so
-      # tsgo checks only the projects a pull request changes (ADR 0003: both or
+      # tsrs checks only the projects a pull request changes (ADR 0003: both or
       # neither). Main never restores: every push there checks from nothing, so a
       # stale declaration that hid an error on a pull request turns main red.
       - name: Restore main's typecheck outputs (pull requests)
@@ -665,15 +672,19 @@ jobs:
           path: |
             packages/*/.tsbuildinfo
             packages/*/dist/src
-          key: tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
+          key: tsrs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
           restore-keys: |
-            tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-
-      - name: Typecheck (whole-graph tsgo / TS7 native)
-        # One `tsgo --build tsconfig.solution.json` over the full plugin graph
+            tsrs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-
+      - name: Typecheck (whole-graph tsrs)
+        # One `tsrs --build tsconfig.solution.json` over the full plugin graph
         # (+ @interlace/ui). A single whole-graph build is what makes TS7 faster
-        # here; per-package tsgo pays Go startup 21× and loses to TS6.
+        # here; per-package runs pay the startup 21×.
+        # Pull requests use tsrs's fast mode; main runs the default mode, and a
+        # difference there fails the job and opens an issue.
         # typescript-eslint stays on typescript@6.0.3. See TS7_MIGRATION_PLAN.md.
-        run: npm run typecheck
+        run: |
+          [ "$GITHUB_EVENT_NAME" != pull_request ] || export TSRS_FAST=1
+          npm run typecheck
       - name: Save typecheck outputs for pull requests (main)
         if: github.ref == 'refs/heads/main'
         uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
@@ -681,7 +692,7 @@ jobs:
           path: |
             packages/*/.tsbuildinfo
             packages/*/dist/src
-          key: tsgo-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
+          key: tsrs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
 
   portability:
     name: Portability Audit
@@ -819,7 +830,7 @@ jobs:
           echo "| Unit tests (web)    | $(icon "$R_TEST_WEB") $R_TEST_WEB       | \`docs\` + \`@interlace/ui\` — 1 shard, full deps |"
             echo "| Script/config locks | $(icon "$R_SCRIPTS") $R_SCRIPTS         | \`scripts/__tests__\` — outside every workspace |"
             echo "| Build               | $(icon "$R_BUILD") $R_BUILD             | \`turbo run build\`, 4 shards, affected-filtered |"
-            echo "| Typecheck           | $(icon "$R_TYPECHECK") $R_TYPECHECK     | \`tsgo --build\` whole-graph (TS7 native) |"
+            echo "| Typecheck           | $(icon "$R_TYPECHECK") $R_TYPECHECK     | \`tsrs --build\` whole-graph |"
             echo "| Rule portability    | $(icon "$R_PORTABILITY") $R_PORTABILITY | oxlint/Biome/typescript-go compatibility |"
             echo ""
             echo "_Run \`npm run ci:local\` to mirror these gates locally before promoting a PR._"

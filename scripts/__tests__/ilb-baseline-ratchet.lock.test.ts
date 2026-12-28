@@ -38,8 +38,13 @@ import {
 } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const REPO_ROOT = resolve(__dirname, '..', '..');
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+).href;
 const SCRIPT = resolve(REPO_ROOT, 'scripts', 'ilb-regression-check.ts');
 
 let dir: string;
@@ -77,14 +82,11 @@ const baselineRepos = () =>
   ).repos.map((r) => r.repo);
 
 function run(...args: string[]): { out: string; status: number } {
-  const result = spawnSync('tsx', [SCRIPT, '--results-dir', dir, ...args], {
-    cwd: REPO_ROOT,
-    encoding: 'utf8',
-    env: {
-      ...process.env,
-      PATH: `${join(REPO_ROOT, 'node_modules', '.bin')}:${process.env.PATH ?? ''}`,
-    },
-  });
+  const result = spawnSync(
+    process.execPath,
+    ['--import', TSX_LOADER, SCRIPT, '--results-dir', dir, ...args],
+    { cwd: REPO_ROOT, encoding: 'utf8' },
+  );
   return {
     out: `${result.stdout ?? ''}${result.stderr ?? ''}`,
     status: result.status ?? 1,

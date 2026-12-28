@@ -1,6 +1,12 @@
-import { defineConfig } from 'vitest/config';
+import { configDefaults, defineConfig } from 'vitest/config';
 import { resolve } from 'path';
 import { existsSync, readdirSync } from 'node:fs';
+import {
+  changedSince,
+  installsChanged,
+  proofAffected,
+  sourceWithImports,
+} from '../lib/changed-since.ts';
 
 /**
  * Config for the workspace-level lock tests under scripts/__tests__/.
@@ -38,6 +44,52 @@ const PLUGIN_ALIASES = Object.fromEntries(
     .filter(([, source]) => existsSync(source)),
 );
 
+const ROOT = resolve(__dirname, '../..');
+
+/**
+ * Slow tests that run one script or hook against a temp directory, and that
+ * script. Nothing else in the repo can change their result, so a pull request
+ * (SCRIPT_TESTS_SINCE) runs them only when it can. `main` runs them all.
+ * A test that reads the repo itself does not belong here.
+ */
+const FIXTURE_TESTS = {
+  'check-changeset-coverage': 'scripts/check-changeset-coverage.ts',
+  'check-intent': 'scripts/check-intent.ts',
+  'check-new-rule-cases': 'scripts/check-new-rule-cases.ts',
+  'check-release-liveness': 'scripts/check-release-liveness.ts',
+  'guard-bash-hook': '.claude/hooks/guard-bash.mjs',
+  'stop-after-3-hook': '.claude/hooks/stop-after-3.mjs',
+};
+
+function unaffected(since: string | undefined): string[] {
+  if (!since) return [];
+  const changed = changedSince(since, ROOT);
+  const installsMoved = installsChanged(since, ROOT);
+  const skipped = Object.entries(FIXTURE_TESTS)
+    .map(([name, subject]) => ({
+      rel: `scripts/__tests__/${name}.test.ts`,
+      subject,
+    }))
+    .filter(
+      ({ rel, subject }) =>
+        !proofAffected(
+          {
+            rel,
+            src: '',
+            imports:
+              sourceWithImports(rel, ROOT) + sourceWithImports(subject, ROOT),
+            subjects: [subject],
+          },
+          changed,
+          installsMoved,
+        ),
+    )
+    .map(({ rel }) => rel);
+  if (skipped.length > 0)
+    console.log(`::notice::Not run, unchanged: ${skipped.join(' ')}`);
+  return skipped;
+}
+
 export default defineConfig({
   resolve: {
     alias: {
@@ -48,7 +100,7 @@ export default defineConfig({
       ),
     },
   },
-  root: resolve(__dirname, '../..'),
+  root: ROOT,
   test: {
     // Repo-wide floor: pre-push runs 47 turbo tasks concurrently, so I/O-bound
     // tests are routinely starved. Vitest's 5s default is tuned for unit tests on
@@ -63,6 +115,10 @@ export default defineConfig({
     environment: 'node',
     watch: false,
     include: ['scripts/__tests__/**/*.test.ts'],
+    exclude: [
+      ...configDefaults.exclude,
+      ...unaffected(process.env.SCRIPT_TESTS_SINCE),
+    ],
     pool: 'vmThreads',
   },
 });

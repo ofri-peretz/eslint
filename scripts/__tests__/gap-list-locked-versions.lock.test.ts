@@ -15,9 +15,14 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
+import { pathToFileURL } from 'node:url';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
 const ROOT = path.resolve(__dirname, '../..');
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  path.join(ROOT, 'node_modules/tsx/dist/loader.mjs'),
+).href;
 const PLUGINS = ['unicorn', 'sonarjs', 'promise'].map(
   (p) => `eslint-plugin-${p}`,
 );
@@ -32,8 +37,13 @@ function run(lockedPackages: typeof packages) {
     JSON.stringify({ packages: lockedPackages }),
   );
   return spawnSync(
-    path.join(ROOT, 'node_modules/.bin/tsx'),
-    [path.join(ROOT, 'scripts/quality-rule-gap.mts'), '--summary'],
+    process.execPath,
+    [
+      '--import',
+      TSX_LOADER,
+      path.join(ROOT, 'scripts/quality-rule-gap.mts'),
+      '--summary',
+    ],
     { cwd, encoding: 'utf8' },
   );
 }

@@ -25,11 +25,16 @@ import { execFileSync, spawnSync } from 'node:child_process';
 import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 import { ruleIds } from '../check-new-rule-cases.ts';
 
 const SCRIPT = resolve(__dirname, '..', 'check-new-rule-cases.ts');
 const REPO_ROOT = resolve(__dirname, '..', '..');
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  join(REPO_ROOT, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+).href;
 
 let repo: string;
 
@@ -73,14 +78,11 @@ function run(...args: string[]): { out: string; status: number } {
   const env = { ...process.env };
   delete env.GIT_DIR;
   delete env.GIT_WORK_TREE;
-  const result = spawnSync('tsx', [SCRIPT, ...args], {
-    cwd: repo,
-    encoding: 'utf8',
-    env: {
-      ...env,
-      PATH: `${join(REPO_ROOT, 'node_modules', '.bin')}:${env.PATH ?? ''}`,
-    },
-  });
+  const result = spawnSync(
+    process.execPath,
+    ['--import', TSX_LOADER, SCRIPT, ...args],
+    { cwd: repo, encoding: 'utf8', env },
+  );
   return {
     out: `${result.stdout ?? ''}${result.stderr ?? ''}`,
     status: result.status ?? 1,

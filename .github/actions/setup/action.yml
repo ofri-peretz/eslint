@@ -136,7 +136,7 @@ runs:
     # repository's caches are close to GitHub's 10 GB limit, and that one evicted the ones jobs use.
     - name: Install dependencies
       if: inputs.install == 'true'
-      uses: ofri-peretz/ts-monorepo-ci/setup@c6a502788f5d17d42d974fc43a6375d9ff97e3fb # main, 2026-12-24
+      uses: ofri-peretz/ts-monorepo-ci/setup@42b2a0f63d9b803f487feebc87ef621c5112c33d # main, 2026-12-27
       with:
         node-version: ${{ inputs.node-version }}
         leave-out: ${{ steps.leave-out.outputs.paths }}
@@ -308,18 +308,18 @@ runs:
         restore-keys: |
           playwright-${{ runner.os }}-
 
-    # `npm run typecheck` is one `tsgo --build tsconfig.solution.json` over the
+    # `npm run typecheck` is one `tsrs --build tsconfig.solution.json` over the
     # whole plugin graph. That runs *outside* Turbo, and the `typecheck` task
     # declared `outputs: []`, so nothing preserved its incremental state and
     # every CI run retypechecked all 21 projects from scratch — a measured 81s
     # on PR #356, identical whether or not anything changed.
     #
-    # `tsgo --build` is incremental: each composite project writes
+    # `tsrs --build` is incremental: each composite project writes
     # `<pkg>/.tsbuildinfo` (see tsBuildInfoFile in each tsconfig.lib.json) and
     # skips projects whose inputs are unchanged. Persisting those files is what
     # makes the incrementality real across runs.
     #
-    # Keyed on the sources tsgo actually reads, so a source change invalidates
+    # Keyed on the sources tsrs actually reads, so a source change invalidates
     # it; the restore-key fallback still gives a partial graph to build on.
     # There is deliberately NO TypeScript incremental cache here.
     #
@@ -329,7 +329,7 @@ runs:
     # a 10 GB budget, where GitHub LRU-evicts entries and a perfectly good
     # `restore-keys` prefix ends up with nothing to fall back to.
     #
-    # Splitting them is incoherent. `tsgo --build` reads the buildinfo, concludes
+    # Splitting them is incoherent. `tsrs --build` reads the buildinfo, concludes
     # every project is up to date, and skips emitting -- so the `.d.ts` files
     # downstream projects reference are never written. Reproduced exactly on
     # 2026-09-01 by keeping the 31 buildinfo files and deleting dist:
@@ -341,7 +341,7 @@ runs:
     # That surfaced as a type error in code nobody had touched, which is the
     # expensive kind of wrong: it reads as a real defect in a real file.
     # The step's own comment claimed "a stale buildinfo is safe by construction
-    # -- tsgo re-checks every project whose inputs no longer match". That is
+    # -- tsrs re-checks every project whose inputs no longer match". That is
     # true of stale *inputs* and false of absent *outputs*.
     #
     # So: buildinfo and its outputs are one unit, and the unit is too big to

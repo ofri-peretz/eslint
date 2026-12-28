@@ -13,7 +13,7 @@
  * which is exactly why it never got fixed. A warning that is never enforced is
  * a warning that is always present.
  *
- * How it works: runs `npm publish --dry-run` in each publishable workspace and
+ * How it works: runs `npm publish --dry-run` over every publishable workspace and
  * fails on any `npm warn` line. Nothing is published — `--dry-run` only packs
  * and reports.
  *
@@ -48,6 +48,8 @@ const PACKAGES_DIR = path.join(REPO_ROOT, 'packages');
 const BENIGN = [
   /^npm warn publish Skipping workspace .+, marked as private$/,
   /^npm warn publish$/,
+  // Our own flag, see `groupWarnings`.
+  /^npm warn using --force Recommended protections disabled\.$/,
   // Emitted by every `--dry-run` in an unauthenticated shell, which is what CI
   // is: the job holds no npm token, by design, because nothing here publishes.
   // It is a statement about the session, not about the package — and without
@@ -74,9 +76,7 @@ export function filterWarnings(output: string): string[] {
 function isPublishable(pkgDir: string): boolean {
   const manifest = path.join(pkgDir, 'package.json');
   if (!fs.existsSync(manifest)) return false;
-  const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8')) as {
-    private?: boolean;
-  };
+  const pkg = JSON.parse(fs.readFileSync(manifest, 'utf8')) as { private?: boolean };
   return pkg.private !== true;
 }
 
@@ -84,19 +84,35 @@ const execFileAsync = promisify(execFile);
 
 async function dryRun(pkgDir: string): Promise<string> {
   try {
-    const { stdout, stderr } = await execFileAsync(
-      'npm',
-      ['publish', '--dry-run'],
-      {
-        cwd: pkgDir,
-        encoding: 'utf8',
-      },
-    );
+    const { stdout, stderr } = await execFileAsync('npm', ['publish', '--dry-run'], {
+      cwd: pkgDir,
+      encoding: 'utf8',
+    });
     // npm writes warnings to stderr, on a successful exit too.
     return `${stdout}\n${stderr}`;
   } catch (error) {
     const err = error as { stdout?: string; stderr?: string };
     return `${err.stdout ?? ''}\n${err.stderr ?? ''}`;
+  }
+}
+
+/**
+ * One npm process for a group of packages. npm's own start-up was most of the time.
+ * `--force` only skips the "already published" check, which would stop the group at its first package.
+ * `undefined` when npm did not finish every package: silence is then not a pass.
+ */
+async function groupWarnings(dirs: readonly string[]): Promise<string[] | undefined> {
+  const workspaces = dirs.flatMap((dir) => ['--workspace', path.relative(REPO_ROOT, dir)]);
+  try {
+    const { stdout, stderr } = await execFileAsync(
+      'npm',
+      ['publish', '--dry-run', '--force', '--loglevel=warn', ...workspaces],
+      { cwd: REPO_ROOT, encoding: 'utf8' },
+    );
+    const packed = stdout.split('\n').filter((line) => line.startsWith('+ ')).length;
+    return packed === dirs.length ? filterWarnings(`${stdout}\n${stderr}`) : undefined;
+  } catch {
+    return undefined;
   }
 }
 
@@ -114,9 +130,7 @@ export async function mapConcurrent<T, R>(
       results[i] = await fn(items[i]);
     }
   };
-  await Promise.all(
-    Array.from({ length: Math.min(limit, items.length) }, worker),
-  );
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
   return results;
 }
 
@@ -128,46 +142,35 @@ async function main(): Promise<void> {
     .filter((dir) => fs.statSync(dir).isDirectory())
     .filter(isPublishable);
 
-  // Each dry-run is its own npm process packing its own directory, and they
-  // were 80s end to end one after another.
-  const results = await mapConcurrent(
-    dirs,
-    os.availableParallelism(),
-    async (dir) => ({
-      pkg: path.basename(dir),
-      warnings: filterWarnings(await dryRun(dir)),
-    }),
+  const cores = os.availableParallelism();
+  const groups = Array.from({ length: Math.min(cores, dirs.length) }, (_, i) =>
+    dirs.filter((_dir, j) => j % cores === i),
   );
-  const findings: PackageWarnings[] = results.filter(
-    (r) => r.warnings.length > 0,
-  );
+  const outcomes = await mapConcurrent(groups, cores, groupWarnings);
+  // A group that warned or stopped early is checked again one package at a time, to name the package.
+  const suspects = groups.filter((_, i) => outcomes[i]?.length !== 0).flat();
+  const results = await mapConcurrent(suspects, cores, async (dir) => ({
+    pkg: path.basename(dir),
+    warnings: filterWarnings(await dryRun(dir)),
+  }));
+  const findings: PackageWarnings[] = results.filter((r) => r.warnings.length > 0);
 
   if (findings.length === 0) {
     if (!quiet) {
-      console.log(
-        `✅ ${dirs.length} publishable package(s) — no npm publish warnings.`,
-      );
+      console.log(`✅ ${dirs.length} publishable package(s) — no npm publish warnings.`);
     }
     process.exit(0);
   }
 
-  console.error(
-    `❌ ${findings.length} package(s) would publish with warnings:\n`,
-  );
+  console.error(`❌ ${findings.length} package(s) would publish with warnings:\n`);
   for (const { pkg, warnings } of findings) {
     console.error(`  - ${pkg}`);
     for (const warning of warnings) console.error(`      ${warning}`);
   }
   console.error('');
-  console.error(
-    '  Most of these are fixable with `npm pkg fix` inside the package, but',
-  );
-  console.error(
-    '  read the warning first — npm auto-corrects on publish, so a warning',
-  );
-  console.error(
-    '  here means the metadata we ship is not the metadata we wrote.\n',
-  );
+  console.error('  Most of these are fixable with `npm pkg fix` inside the package, but');
+  console.error('  read the warning first — npm auto-corrects on publish, so a warning');
+  console.error('  here means the metadata we ship is not the metadata we wrote.\n');
   process.exit(1);
 }
 

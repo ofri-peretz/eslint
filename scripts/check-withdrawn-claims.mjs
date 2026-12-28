@@ -100,12 +100,18 @@ const PATTERNS = [
  */
 const ALLOWLIST = new Map([
   ['CLAIMS.md', 'the registry documenting the withdrawal itself'],
-  ['distribution/PUBLISHING_QUEUE.md', 'log of already-published article titles (marked †)'],
+  [
+    'distribution/PUBLISHING_QUEUE.md',
+    'log of already-published article titles (marked †)',
+  ],
   [
     'apps/docs/src/data/articles.json',
     'generated mirror of the Dev.to API — fix upstream on Dev.to, not here',
   ],
-  ['scripts/check-withdrawn-claims.mjs', 'this file — the patterns and their test fixtures'],
+  [
+    'scripts/check-withdrawn-claims.mjs',
+    'this file — the patterns and their test fixtures',
+  ],
 ]);
 
 /**
@@ -131,7 +137,10 @@ function normalize(line) {
 }
 
 function trackedFiles() {
-  return execFileSync('git', ['ls-files', '-z'], { encoding: 'utf8' })
+  return execFileSync('git', ['ls-files', '-z'], {
+    encoding: 'utf8',
+    maxBuffer: 1 << 26,
+  })
     .split('\0')
     .filter((f) => f && TEXT_FILE.test(f) && !ALLOWLIST.has(f));
 }
@@ -156,13 +165,22 @@ function scan(files) {
         // Guard on !onThisLine && !onNextLine so a self-contained claim on the
         // next line is reported once, at its own index, not twice.
         const wrapped =
-          !onThisLine && next !== '' && !regex.test(next) && regex.test(`${norm[i]} ${next}`);
+          !onThisLine &&
+          next !== '' &&
+          !regex.test(next) &&
+          regex.test(`${norm[i]} ${next}`);
         if (!onThisLine && !wrapped) continue;
 
         // A historical claim sitting next to its own correction is fine.
         if (CORRECTION_MARKER.test(lines[i])) continue;
 
-        hits.push({ file, line: i + 1, id, replacement, text: lines[i].trim() });
+        hits.push({
+          file,
+          line: i + 1,
+          id,
+          replacement,
+          text: lines[i].trim(),
+        });
       }
     }
   }
@@ -209,51 +227,60 @@ function selftest() {
     'p95 budget per rule is 0.4s',
   ];
   // Claim split across two Markdown lines — caught via the pair window.
-  const badPair = ['Cycle detection is now', '100x faster than the official plugin'];
+  const badPair = [
+    'Cycle detection is now',
+    '100x faster than the official plugin',
+  ];
   // Same, for the sub-second arms. The pair window is generic, but without
   // these the wrapped-line path is only ever exercised for the 100x pattern.
-  const badPairSubSecond = ['eslint-plugin-import lint run completes in', '0.4s'];
+  const badPairSubSecond = [
+    'eslint-plugin-import lint run completes in',
+    '0.4s',
+  ];
   const badPairTransition = ['Cut the suite from 45s', 'to 0.4s in production'];
 
   const matches = (s) => PATTERNS.some((p) => p.regex.test(normalize(s)));
 
   for (const s of bad) assert.equal(matches(s), true, `should flag: ${s}`);
-  for (const s of good) assert.equal(matches(s), false, `should NOT flag: ${s}`);
+  for (const s of good)
+    assert.equal(matches(s), false, `should NOT flag: ${s}`);
   assert.equal(
     matches(goodReversed),
     false,
-    'value-first phrasing about another tool must not be flagged'
+    'value-first phrasing about another tool must not be flagged',
   );
 
   assert.equal(
     matches(badPair.join(' ')),
     true,
-    'should flag a claim wrapped across two lines'
+    'should flag a claim wrapped across two lines',
   );
   assert.equal(
     matches(badPairSubSecond.join(' ')),
     true,
-    'should flag a sub-second claim wrapped across two lines'
+    'should flag a sub-second claim wrapped across two lines',
   );
   assert.equal(
     matches(badPairTransition.join(' ')),
     true,
-    'should flag an Ns -> 0.Xs transition wrapped across two lines'
+    'should flag an Ns -> 0.Xs transition wrapped across two lines',
   );
   assert.equal(
-    CORRECTION_MARKER.test('- **Performance**: faster. _(Corrected 2026-08-02: originally read "up to 100x faster")_'),
+    CORRECTION_MARKER.test(
+      '- **Performance**: faster. _(Corrected 2026-08-02: originally read "up to 100x faster")_',
+    ),
     true,
-    'correction marker should exempt a documented historical claim'
+    'correction marker should exempt a documented historical claim',
   );
   assert.equal(
     CORRECTION_MARKER.test('- **Performance**: now 100x faster.'),
     false,
-    'correction marker must not exempt an ordinary claim'
+    'correction marker must not exempt an ordinary claim',
   );
 
   console.log(
     `✅ selftest passed (${bad.length} flagged, ${good.length} ignored, ` +
-      '3 wrapped-line, 2 correction-marker)'
+      '3 wrapped-line, 2 correction-marker)',
   );
 }
 
@@ -269,7 +296,9 @@ if (hits.length === 0) {
   process.exit(0);
 }
 
-console.error(`\n❌ ${hits.length} withdrawn claim(s) found — see CLAIMS.md § Withdrawn claims:\n`);
+console.error(
+  `\n❌ ${hits.length} withdrawn claim(s) found — see CLAIMS.md § Withdrawn claims:\n`,
+);
 for (const h of hits) {
   console.error(`  ${h.file}:${h.line}  [${h.id}]`);
   console.error(`    ${h.text}`);
@@ -277,6 +306,6 @@ for (const h of hits) {
 }
 console.error(
   'If a hit is a legitimate use of the number, add the path to ALLOWLIST in\n' +
-    'scripts/check-withdrawn-claims.mjs with a one-line reason.\n'
+    'scripts/check-withdrawn-claims.mjs with a one-line reason.\n',
 );
 process.exit(1);
