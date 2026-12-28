@@ -14,7 +14,7 @@
     "sync-devto": "tsx scripts/sync-devto-cache.ts",
     "sync:agents": "tsx ../../scripts/sync-agents.ts",
     "start": "next start",
-    "types:check": "fumadocs-mdx && next typegen && tsgo --noEmit",
+    "types:check": "fumadocs-mdx && next typegen && tsrs --noEmit",
     "postinstall": "fumadocs-mdx",
     "lint": "eslint",
     "test": "vitest run",

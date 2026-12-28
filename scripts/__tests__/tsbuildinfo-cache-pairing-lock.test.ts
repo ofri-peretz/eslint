@@ -13,7 +13,7 @@
  * budget, where GitHub LRU-evicts and `restore-keys` has nothing to fall back
  * to.
  *
- * But splitting them is incoherent. `tsgo --build` reads the buildinfo,
+ * But splitting them is incoherent. `tsrs --build` reads the buildinfo,
  * concludes every project is up to date, and skips emitting — so the `.d.ts`
  * files downstream projects reference are never written:
  *
@@ -65,7 +65,7 @@ describe('tsbuildinfo and dist are cached together or not at all', () => {
     expect(
       cachesBuildinfo === cachesDist,
       cachesBuildinfo
-        ? 'packages/*/.tsbuildinfo is cached without packages/*/dist. tsgo --build will ' +
+        ? 'packages/*/.tsbuildinfo is cached without packages/*/dist. tsrs --build will ' +
             'trust the buildinfo, skip emit, and downstream projects will fail to resolve ' +
             'their .d.ts — surfacing as TS2307/TS7006 in files nobody changed.'
         : 'packages/*/dist is cached without packages/*/.tsbuildinfo.',
