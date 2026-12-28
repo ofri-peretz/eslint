@@ -385,8 +385,8 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-export-from': 'partial:conventions/prefer-export-from',
   'unicorn/custom-error-definition':
     'partial:conventions/custom-error-definition',
-  'sonarjs/no-try-promise': 'partial:reliability/no-unhandled-promise',
-  'sonarjs/null-dereference': 'partial:reliability/no-missing-null-checks',
+  'sonarjs/no-try-promise': 'covered:reliability/no-unhandled-promise',
+  'sonarjs/null-dereference': 'covered:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':
     'partial:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-all-resources-accessible':
@@ -590,10 +590,10 @@ const MAP: Record<string, string> = {
   'sonarjs/constructor-for-side-effects': 'core:no-new',
   'sonarjs/no-dead-store': 'core:no-useless-assignment',
   // ── promise ──
-  'promise/catch-or-return': 'partial:reliability/no-unhandled-promise',
+  'promise/catch-or-return': 'covered:reliability/no-unhandled-promise',
   'promise/no-return-wrap': 'covered:maintainability/no-redundant-promise-wrap',
   'promise/no-multiple-resolved':
-    'partial:reliability/no-double-promise-settle',
+    'covered:reliability/no-double-promise-settle',
   'promise/always-return': 'covered:reliability/require-then-return',
   'promise/no-nesting': 'covered:reliability/no-nested-then',
   'promise/no-return-in-finally':
@@ -605,6 +605,69 @@ const MAP: Record<string, string> = {
   'promise/valid-params': 'covered:reliability/valid-promise-method-args',
   'promise/no-native':
     'skipped:flags `Promise` used without a polyfill import, a pre-ES2015 check: every supported runtime ships a native Promise',
+  'unicorn/no-array-sort-for-min-max':
+    'covered:reliability/no-array-sort-for-min-max',
+  'unicorn/no-array-splice': 'covered:reliability/no-array-splice',
+  // partial: `.values()`, `.entries()` and `.matchAll()` on an unknown receiver may return an array, so only a proven iterator is reported.
+  'unicorn/no-async-iterator-callback':
+    'partial:reliability/no-async-iterator-callback',
+  'unicorn/no-blob-to-file': 'covered:reliability/no-blob-to-file',
+  'unicorn/no-break-in-nested-loop':
+    'covered:reliability/no-break-in-nested-loop',
+  // partial: a `toDataURL()` receiver is reported only when proven to be a canvas; charts and signature pads have the method too.
+  'unicorn/no-canvas-to-image': 'partial:reliability/no-canvas-to-image',
+  // partial: a computed key is left alone when one of its branches may name a real method.
+  'unicorn/no-collection-bracket-access':
+    'partial:reliability/no-collection-bracket-access',
+  // partial: a string literal stays a string whatever a JSDoc comment claims.
+  'unicorn/no-computed-property-existence-check':
+    'partial:reliability/no-computed-property-existence-check',
+  'unicorn/no-conflicting-constraints':
+    'covered:reliability/no-conflicting-constraints',
+  'unicorn/no-declarations-before-early-exit':
+    'covered:reliability/no-declarations-before-early-exit',
+  'unicorn/no-error-property-assignment':
+    'covered:reliability/no-error-property-assignment',
+  'unicorn/no-exports-in-scripts': 'covered:reliability/no-exports-in-scripts',
+  // partial: loops over values with no `Symbol.iterator`, or that call, tag or delete `items[i]`, cannot become `for…of` safely.
+  'unicorn/no-for-loop': 'partial:reliability/no-for-loop',
+  'unicorn/no-global-object-property-assignment':
+    'covered:reliability/no-global-object-property-assignment',
+  // partial: no fix is offered where folding the write into the initializer would change what runs (another binding, a condition, an accessor).
+  'unicorn/no-immediate-mutation': 'partial:reliability/no-immediate-mutation',
+  'unicorn/no-incomplete-accessor-override':
+    'covered:reliability/no-incomplete-accessor-override',
+  'unicorn/no-incorrect-query-selector':
+    'covered:reliability/no-incorrect-query-selector',
+  // partial: an undeclared `{name}` may be a URI template or an ICU message.
+  'unicorn/no-incorrect-template-string-interpolation':
+    'partial:reliability/no-incorrect-template-string-interpolation',
+  'unicorn/no-invalid-argument-count':
+    'covered:reliability/no-invalid-argument-count',
+  // partial: uppercase spellings such as `DISABLED` behave the same in HTML.
+  'unicorn/no-invalid-boolean-attribute-value':
+    'partial:reliability/no-invalid-boolean-attribute-value',
+  'unicorn/no-invalid-dom-token': 'covered:reliability/no-invalid-dom-token',
+  'unicorn/no-invalid-fetch-options':
+    'covered:reliability/no-invalid-fetch-options',
+  // partial: only values that select nothing are reported, not case, spacing or duplicate variants; HTML files are not checked.
+  'unicorn/no-invalid-file-input-accept':
+    'partial:reliability/no-invalid-file-input-accept',
+  'unicorn/no-invalid-intl-options':
+    'covered:reliability/no-invalid-intl-options',
+  // partial: an `as const satisfies` descriptor behind a non-null assertion is not followed.
+  'unicorn/no-invalid-property-descriptor':
+    'partial:reliability/no-invalid-property-descriptor',
+  'unicorn/no-invalid-response-options':
+    'covered:reliability/no-invalid-response-options',
+  'unicorn/no-invalid-style-set-property':
+    'covered:reliability/no-invalid-style-set-property',
+  // partial: a generic call written in a `.js` file parses as comparisons.
+  'unicorn/no-invalid-temporal-arithmetic':
+    'partial:reliability/no-invalid-temporal-arithmetic',
+  // partial: a function that redeclares the `URL` type is not followed.
+  'unicorn/no-invalid-url-protocol-comparison':
+    'partial:reliability/no-invalid-url-protocol-comparison',
 };
 // Test-runner and AWS CDK rules are matched by pattern, not listed one by one.
 const FRAMEWORK_PATTERNS: [RegExp, string][] = [

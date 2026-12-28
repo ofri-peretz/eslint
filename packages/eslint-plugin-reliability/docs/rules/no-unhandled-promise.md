@@ -104,6 +104,20 @@ holding the value (assigning it, `Promise.all([...])`). A `try` block catches a
 rejection only through an `await` inside it: `try { save(); } catch {}` has left
 the block by the time `save()` rejects, and is reported.
 
+With type information (`parserOptions.projectService`), a call inside a `try` block that has a `catch` is also reported when its type is a promise or other thenable, even if the function is imported and nothing in the file shows it:
+
+```ts
+import { save } from './store'; // returns Promise<void>
+
+try {
+  save(); // reported: the catch cannot see a rejection
+} catch (error) {
+  log(error);
+}
+```
+
+Without type information, or for a value typed `any`, the file's own evidence decides as before.
+
 ## Examples
 
 ### ❌ Incorrect

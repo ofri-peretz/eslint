@@ -1,9 +1,344 @@
 {
-  "releaseCount": 1934,
+  "releaseCount": 1954,
   "packageCount": 68,
-  "entryCount": 3915,
+  "entryCount": 3942,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-reliability",
+      "short": "oxlint-plugin-reliability",
+      "version": "5.17.0",
+      "date": "2026-12-28T11:32:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unhandled-promise` reports a promise in a `try` block that cannot catch it, matching eslint-plugin-sonarjs `no-try-promise`.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-array-sort-for-min-max`, `no-array-splice`, `no-async-iterator-callback`, `no-blob-to-file`, `no-break-in-nested-loop`, `no-canvas-to-image`, `no-collection-bracket-access`, `no-computed-property-existence-check`, `no-conflicting-constraints`, `no-declarations-before-early-exit`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "9 rules matching eslint-plugin-unicorn (`no-error-property-assignment`, `no-exports-in-scripts`, `no-for-loop`, `no-global-object-property-assignment`, `no-immediate-mutation`, `no-incomplete-accessor-override`, `no-incorrect-query-selector`, `no-incorrect-template-string-interpolation`, `no-invalid-argument-count`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-invalid-boolean-attribute-value`, `no-invalid-dom-token`, `no-invalid-fetch-options`, `no-invalid-file-input-accept`, `no-invalid-intl-options`, `no-invalid-property-descriptor`, `no-invalid-response-options`, `no-invalid-style-set-property`, `no-invalid-temporal-arithmetic`, `no-invalid-url-protocol-comparison`).",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-reliability@5.17.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-reliability",
+      "short": "eslint-plugin-reliability",
+      "version": "5.17.0",
+      "date": "2026-12-28T11:31:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-unhandled-promise` reports a promise in a `try` block that cannot catch it, matching eslint-plugin-sonarjs `no-try-promise`.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-array-sort-for-min-max`, `no-array-splice`, `no-async-iterator-callback`, `no-blob-to-file`, `no-break-in-nested-loop`, `no-canvas-to-image`, `no-collection-bracket-access`, `no-computed-property-existence-check`, `no-conflicting-constraints`, `no-declarations-before-early-exit`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "9 rules matching eslint-plugin-unicorn (`no-error-property-assignment`, `no-exports-in-scripts`, `no-for-loop`, `no-global-object-property-assignment`, `no-immediate-mutation`, `no-incomplete-accessor-override`, `no-incorrect-query-selector`, `no-incorrect-template-string-interpolation`, `no-invalid-argument-count`).",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "10 rules matching eslint-plugin-unicorn (`no-invalid-boolean-attribute-value`, `no-invalid-dom-token`, `no-invalid-fetch-options`, `no-invalid-file-input-accept`, `no-invalid-intl-options`, `no-invalid-property-descriptor`, `no-invalid-response-options`, `no-invalid-style-set-property`, `no-invalid-temporal-arithmetic`, `no-invalid-url-protocol-comparison`).",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-mcp-sdk-security",
+      "short": "oxlint-plugin-mcp-sdk-security",
+      "version": "2.4.4",
+      "date": "2026-12-28T09:25:19Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-mcp-sdk-security@2.4.4`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-supabase-security",
+      "short": "oxlint-plugin-supabase-security",
+      "version": "2.0.8",
+      "date": "2026-12-28T09:22:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-supabase-security@2.0.8`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-vercel-ai-security",
+      "short": "oxlint-plugin-vercel-ai-security",
+      "version": "3.0.9",
+      "date": "2026-12-28T09:22:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-vercel-ai-security@3.0.9`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-import-next",
+      "short": "oxlint-plugin-import-next",
+      "version": "4.2.7",
+      "date": "2026-12-28T09:21:20Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-openai-security",
+      "short": "oxlint-plugin-openai-security",
+      "version": "2.0.7",
+      "date": "2026-12-28T09:20:34Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-openai-security@2.0.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-anthropic-security",
+      "short": "oxlint-plugin-anthropic-security",
+      "version": "2.0.8",
+      "date": "2026-12-28T09:19:41Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-anthropic-security@2.0.8`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-gemini-security",
+      "short": "oxlint-plugin-gemini-security",
+      "version": "2.0.7",
+      "date": "2026-12-28T09:19:34Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-gemini-security@2.0.7`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-grpc-security",
+      "short": "oxlint-plugin-grpc-security",
+      "version": "1.0.2",
+      "date": "2026-12-28T09:19:31Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-grpc-security@1.0.2`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-jwt-security",
+      "short": "oxlint-plugin-jwt-security",
+      "version": "4.1.4",
+      "date": "2026-12-28T09:19:16Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-jwt-security@4.1.4`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-import-next",
+      "short": "eslint-plugin-import-next",
+      "version": "4.2.7",
+      "date": "2026-12-28T09:18:57Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-vercel-ai-security",
+      "short": "eslint-plugin-vercel-ai-security",
+      "version": "3.0.9",
+      "date": "2026-12-28T09:18:21Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-openai-security",
+      "short": "eslint-plugin-openai-security",
+      "version": "2.0.7",
+      "date": "2026-12-28T09:18:04Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-gemini-security",
+      "short": "eslint-plugin-gemini-security",
+      "version": "2.0.7",
+      "date": "2026-12-28T09:17:55Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-mcp-sdk-security",
+      "short": "eslint-plugin-mcp-sdk-security",
+      "version": "2.4.4",
+      "date": "2026-12-28T09:17:52Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-anthropic-security",
+      "short": "eslint-plugin-anthropic-security",
+      "version": "2.0.8",
+      "date": "2026-12-28T09:17:51Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-grpc-security",
+      "short": "eslint-plugin-grpc-security",
+      "version": "1.0.2",
+      "date": "2026-12-28T09:17:43Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-supabase-security",
+      "short": "eslint-plugin-supabase-security",
+      "version": "2.0.8",
+      "date": "2026-12-28T09:17:27Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-jwt-security",
+      "short": "eslint-plugin-jwt-security",
+      "version": "4.1.4",
+      "date": "2026-12-28T09:16:52Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "named imports work again on Node before 24.15",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-import-next",
       "short": "oxlint-plugin-import-next",

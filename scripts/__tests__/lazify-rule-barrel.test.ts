@@ -93,8 +93,10 @@ describe('lazifyRuleBarrel', () => {
     expect(result?.deferred).toBe(1);
     expect(result?.code).not.toContain(`const a_1 =`);
     expect(result?.code).toContain(
-      `Object.defineProperty(exports, "ruleA", { enumerable: true, configurable: true, get() { const v = require("./rules/a").ruleA; Object.defineProperty(exports, "ruleA", { value: v, enumerable: true }); return v; } });`,
+      `lazyExport("ruleA", () => require("./rules/a").ruleA);`,
     );
+    // Node < 24.15 drops a name it can read in a non-tsc getter definition.
+    expect(result?.code).not.toContain(`defineProperty(exports, "ruleA"`);
   });
 
   it('runs the deferred re-export: one load, then a plain value', () => {
