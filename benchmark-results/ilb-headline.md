@@ -2,19 +2,19 @@
 
 > Time to lint **shadcn-ui** (`apps/**/*.{js,jsx,ts,tsx,mjs,cjs}`) from scratch with each stack's recommended preset. Median of 5 runs after a discarded warmup.
 
-- **Generated**: 2026-12-21T20:09:28.363Z · **ESLint**: v9.39.4 · **oxlint**: 1.63.0 · **Node**: v24.24.0
+- **Generated**: 2026-12-28T21:23:59.378Z · **ESLint**: v9.39.4 · **oxlint**: 1.63.0 · **Node**: v24.24.0
 
 ```text
-          Interlace (ESLint)  ██████████████████████ 1.85s
-  Community plugins (ESLint)  ████████████████████████████████████████ 3.35s
-             oxlint (native)  █████████████ 1.10s
+          Interlace (ESLint)  ██████████████████████ 1.35s
+  Community plugins (ESLint)  ████████████████████████████████████████ 2.48s
+             oxlint (native)  █████████████ 828ms
 ```
 
 | Stack                      | Cold (median) | Spread (min–max) | Warm (median) | Findings | Files |
 | :------------------------- | ------------: | ---------------: | ------------: | -------: | ----: |
-| Interlace (ESLint)         |         1.85s |      1.84s–1.89s |         891ms |      694 |  3844 |
-| Community plugins (ESLint) |         3.35s |      3.33s–3.37s |         1.01s |       19 |  3844 |
-| oxlint (native)            |         1.10s |      1.10s–1.12s |         1.11s |    48516 |  3850 |
+| Interlace (ESLint)         |         1.35s |      1.31s–1.47s |         696ms |      694 |  3844 |
+| Community plugins (ESLint) |         2.48s |      2.32s–2.54s |         743ms |       19 |  3844 |
+| oxlint (native)            |         828ms |      791ms–835ms |         796ms |    48516 |  3850 |
 
 ## How to read this
 
