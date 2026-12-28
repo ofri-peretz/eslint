@@ -695,6 +695,13 @@ jobs:
             packages/*/.tsbuildinfo
             packages/*/dist/src
           key: tsrs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
+      # After the graph check: it emits the plugin declarations these two read.
+      # devkit's also need the vendored types that only its own build copies.
+      - name: Typecheck scripts/ and the benchmark runners
+        run: |
+          npx turbo run build --filter=@interlace/eslint-devkit
+          npm run typecheck:scripts
+          npm run typecheck:benchmarks
 
   portability:
     name: Portability Audit
