@@ -12,7 +12,6 @@ import type { TSESLint, TSESTree } from '@interlace/eslint-devkit';
 import {
   AST_NODE_TYPES,
   isModuleBinding,
-  objectKeyName,
   propertyName,
   unwrapTypeSyntax,
 } from '@interlace/eslint-devkit';
@@ -21,6 +20,7 @@ import {
   constLiteralOf,
   findVariable,
 } from '../../utils/provenance';
+import { destructuredPath, webRequestField } from '../../utils/web-request';
 
 type Carries = (node: TSESTree.Node) => boolean;
 
@@ -98,20 +98,6 @@ function containsInFlow(
   );
 }
 
-/** The property names a destructuring takes to reach this binding. */
-function destructuredPath(name: TSESTree.Node): string[] {
-  const path: string[] = [];
-  let current: TSESTree.Node | undefined = name.parent;
-  while (current && current.type !== AST_NODE_TYPES.VariableDeclarator) {
-    if (current.type === AST_NODE_TYPES.Property) {
-      // An unreadable key is its own field: never the same as another one.
-      path.unshift(objectKeyName(current) ?? `[${current.range[0]}]`);
-    }
-    current = current.parent;
-  }
-  return path;
-}
-
 export function makeIsGuarded(
   sourceCode: TSESLint.SourceCode,
   carries: Carries,
@@ -158,6 +144,13 @@ export function makeIsGuarded(
       case AST_NODE_TYPES.CallExpression:
       case AST_NODE_TYPES.NewExpression: {
         const { callee } = bare;
+        // `q.get('u')` is its own field of `q`, as `q.u` would be.
+        const field = webRequestField(sourceCode, bare);
+        if (field !== undefined) {
+          return next((callee as TSESTree.MemberExpression).object).map(
+            (key) => `${key}.${field}`,
+          );
+        }
         const method =
           callee.type === AST_NODE_TYPES.MemberExpression
             ? propertyName(callee)
@@ -204,7 +197,8 @@ export function makeIsGuarded(
     const mentions = (node: TSESTree.Node): boolean => {
       if (
         node.type === AST_NODE_TYPES.Identifier ||
-        node.type === AST_NODE_TYPES.MemberExpression
+        node.type === AST_NODE_TYPES.MemberExpression ||
+        webRequestField(sourceCode, node) !== undefined
       ) {
         const own = keys(node, false);
         // A key, or any path it is a property of, is one of the value's.

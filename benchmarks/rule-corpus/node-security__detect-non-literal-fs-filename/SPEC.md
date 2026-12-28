@@ -93,6 +93,10 @@ request root.
   separator. A guard that does not hold is a finding, not a suppression.
 - **A8** the `fs/promises` API and `fs.promises.*`
 - **A9** a function PARAMETER at a module boundary: `export function read(p) { fs.readFileSync(p) }`
+- **A10** a web `Request` in a route handler (2026-12-28):
+  `new URL(request.url).searchParams.get('f')`, `request.nextUrl.searchParams.get('f')`,
+  `(await request.json()).file`. The parameter is the evidence:
+  `new URL(CONFIG.base).searchParams` and `await response.json()` stay silent
 
 ### B. Sinks that must be covered
 

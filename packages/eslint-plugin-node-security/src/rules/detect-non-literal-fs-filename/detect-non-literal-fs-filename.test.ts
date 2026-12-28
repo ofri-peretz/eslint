@@ -56,6 +56,7 @@ describe('detect-non-literal-fs-filename', () => {
         },
         // Guard clause validation - path validated with startsWith() before use
         {
+          name: 'a basename joined to a fixed folder and checked with startsWith is safe',
           code: `
             const SAFE_DIR = path.resolve(__dirname, 'uploads');
             function safeReadFile(userFilename) {
