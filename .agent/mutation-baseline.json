@@ -2567,9 +2567,9 @@
           "timeout": 1
         },
         "prefer-array-flat": {
-          "score": 76.2,
-          "killed": 119,
-          "survived": 37,
+          "score": 93.9,
+          "killed": 172,
+          "survived": 11,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2595,9 +2595,9 @@
           "timeout": 0
         },
         "prefer-array-from-range": {
-          "score": 79.5,
-          "killed": 101,
-          "survived": 26,
+          "score": 94,
+          "killed": 110,
+          "survived": 7,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2636,6 +2636,20 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "prefer-at": {
+          "score": 89.6,
+          "killed": 302,
+          "survived": 35,
+          "noCoverage": 0,
+          "timeout": 2
+        },
+        "prefer-await": {
+          "score": 73.1,
+          "killed": 96,
+          "survived": 36,
+          "noCoverage": 0,
+          "timeout": 2
+        },
         "prefer-bigint-literals": {
           "score": 80.5,
           "killed": 54,
@@ -2643,12 +2657,68 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "prefer-blob-reading-methods": {
+          "score": 96.9,
+          "killed": 32,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-block-statement-over-iife": {
+          "score": 86.5,
+          "killed": 167,
+          "survived": 20,
+          "noCoverage": 6,
+          "timeout": 1
+        },
+        "prefer-boolean-return": {
+          "score": 76.3,
+          "killed": 169,
+          "survived": 53,
+          "noCoverage": 0,
+          "timeout": 2
+        },
+        "prefer-classlist-toggle": {
+          "score": 86.4,
+          "killed": 351,
+          "survived": 55,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-combined-guards": {
+          "score": 83.9,
+          "killed": 301,
+          "survived": 59,
+          "noCoverage": 0,
+          "timeout": 7
+        },
+        "prefer-continue": {
+          "score": 83.5,
+          "killed": 226,
+          "survived": 45,
+          "noCoverage": 1,
+          "timeout": 8
+        },
         "prefer-date-now": {
           "score": 85.5,
           "killed": 59,
           "survived": 10,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "prefer-default-parameters": {
+          "score": 84.6,
+          "killed": 695,
+          "survived": 129,
+          "noCoverage": 0,
+          "timeout": 15
+        },
+        "prefer-direct-iteration": {
+          "score": 80.4,
+          "killed": 232,
+          "survived": 57,
+          "noCoverage": 0,
+          "timeout": 2
         },
         "prefer-math-trunc": {
           "score": 87.2,
@@ -2701,7 +2771,6 @@
         }
       },
       "pending": [
-        "prefer-at",
         "prefer-event-target",
         "prefer-promise-shorthand",
         "prefer-template-literal",
