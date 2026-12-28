@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1932,
+  "releaseCount": 1934,
   "packageCount": 68,
-  "entryCount": 3913,
+  "entryCount": 3915,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-import-next",
+      "short": "oxlint-plugin-import-next",
+      "version": "4.2.6",
+      "date": "2026-12-28T02:59:14Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.2.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-import-next",
+      "short": "eslint-plugin-import-next",
+      "version": "4.2.6",
+      "date": "2026-12-28T02:55:44Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-relative-packages` runs faster on large repositories: it looks for each `package.json` once instead of once per directory below it. Its findings are unchanged.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-mcp-sdk-security",
       "short": "oxlint-plugin-mcp-sdk-security",
