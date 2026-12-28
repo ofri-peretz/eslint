@@ -28,6 +28,7 @@ import {
   propertyName,
 } from '@interlace/eslint-devkit';
 import { bindingInit } from '../../utils/provenance';
+import { isEncodedBehindFixedOrigin, makeIsGuarded } from './guards';
 
 type MessageIds = 'ssrfVulnerability';
 
@@ -114,20 +115,6 @@ const HTTP_CLIENT_MODULES = [
   'undici',
   'needle',
 ] as const;
-
-// Function names that indicate URL validation
-const VALIDATION_FUNCTION_NAMES = new Set([
-  'validateUrl',
-  'validateURL',
-  'isValidUrl',
-  'isSafeUrl',
-  'isAllowed',
-  'isValidURL',
-  'checkUrl',
-  'checkURL',
-  'sanitizeUrl',
-  'sanitizeURL',
-]);
 
 // Substrings in identifier names that suggest user input
 const USER_INPUT_SUBSTRINGS = [
@@ -223,6 +210,9 @@ function makeCarriesUntrustedUrl(
   sourceCode: TSESLint.SourceCode,
   reportUnresolvedUrls: boolean,
 ): (node: TSESTree.Node) => boolean {
+  const isEncoded = (node: TSESTree.Node): boolean =>
+    isEncodedBehindFixedOrigin(sourceCode, node, (part) => carries(part, 0));
+
   const carries = (node: TSESTree.Node, depth: number): boolean => {
     if (depth > 6) return false;
 
@@ -252,8 +242,9 @@ function makeCarriesUntrustedUrl(
         );
 
       case AST_NODE_TYPES.TemplateLiteral:
-        return node.expressions.some((expression) =>
-          carries(expression, depth + 1),
+        return (
+          !isEncoded(node) &&
+          node.expressions.some((expression) => carries(expression, depth + 1))
         );
 
       // `new URL(userUrl)` / `String(req.query.url)` — inspect the arguments.
@@ -264,8 +255,9 @@ function makeCarriesUntrustedUrl(
       // `'https://host' + userPath`
       case AST_NODE_TYPES.BinaryExpression:
         return (
-          carries(node.left as TSESTree.Node, depth + 1) ||
-          carries(node.right, depth + 1)
+          !isEncoded(node) &&
+          (carries(node.left as TSESTree.Node, depth + 1) ||
+            carries(node.right, depth + 1))
         );
 
       // `http.request({ url: x, host: y })` — every field is judged by the
@@ -285,145 +277,6 @@ function makeCarriesUntrustedUrl(
     }
   };
   return (node: TSESTree.Node) => carries(node, 0);
-}
-
-/**
- * AST-based check: does this node contain a validation pattern?
- * Walks the node tree looking for known validation constructs.
- */
-function nodeContainsValidation(node: TSESTree.Node): boolean {
-  // new URL(x) — URL constructor (parsing/validation)
-  if (
-    node.type === AST_NODE_TYPES.NewExpression &&
-    node.callee.type === AST_NODE_TYPES.Identifier &&
-    node.callee.name === 'URL'
-  ) {
-    return true;
-  }
-
-  // validateUrl(x), isValidUrl(x), etc.
-  if (
-    node.type === AST_NODE_TYPES.CallExpression &&
-    node.callee.type === AST_NODE_TYPES.Identifier &&
-    VALIDATION_FUNCTION_NAMES.has(node.callee.name)
-  ) {
-    return true;
-  }
-
-  // arr.includes(x), set.has(x), x.startsWith('...'), regex.test(x)
-  if (
-    node.type === AST_NODE_TYPES.CallExpression &&
-    node.callee.type === AST_NODE_TYPES.MemberExpression
-  ) {
-    // `allowed['includes'](x)` is the same check; a `#private` method is not.
-    const method = propertyName(node.callee);
-    if (
-      method === 'includes' ||
-      method === 'has' ||
-      method === 'startsWith' ||
-      method === 'test' ||
-      method === 'some'
-    ) {
-      return true;
-    }
-  }
-
-  // hostname === '...' or host === '...'
-  if (
-    node.type === AST_NODE_TYPES.BinaryExpression &&
-    (node.operator === '===' || node.operator === '==') &&
-    ((node.left.type === AST_NODE_TYPES.MemberExpression &&
-      (propertyName(node.left) === 'hostname' ||
-        propertyName(node.left) === 'host')) ||
-      (node.right.type === AST_NODE_TYPES.MemberExpression &&
-        (propertyName(node.right) === 'hostname' ||
-          propertyName(node.right) === 'host')))
-  ) {
-    return true;
-  }
-
-  // throw new Error(...) — guard clause
-  if (node.type === AST_NODE_TYPES.ThrowStatement) {
-    return true;
-  }
-
-  // Keys to skip: non-child properties that cause circular refs or aren't AST children
-  const SKIP_KEYS = new Set([
-    'parent',
-    'range',
-    'loc',
-    'tokens',
-    'comments',
-    'start',
-    'end',
-  ]);
-
-  // Recurse into child nodes
-  for (const key of Object.keys(node)) {
-    if (SKIP_KEYS.has(key)) continue;
-    const value = (node as unknown as Record<string, unknown>)[key];
-    if (
-      value &&
-      typeof value === 'object' &&
-      'type' in (value as Record<string, unknown>)
-    ) {
-      if (nodeContainsValidation(value as TSESTree.Node)) return true;
-    }
-    if (Array.isArray(value)) {
-      for (const item of value) {
-        if (item && typeof item === 'object' && 'type' in item) {
-          if (nodeContainsValidation(item as TSESTree.Node)) return true;
-        }
-      }
-    }
-  }
-
-  return false;
-}
-
-/**
- * Check if there is URL validation before the HTTP call using AST walking
- */
-function hasValidationBefore(node: TSESTree.CallExpression): boolean {
-  // Walk up to find the containing block. The walk starts AT the call, so a
-  // call that is itself a ternary branch sees the ternary as its parent.
-  let current: TSESTree.Node | undefined = node;
-  while (current) {
-    const parent: TSESTree.Node | undefined = (
-      current as TSESTree.Node & { parent?: TSESTree.Node }
-    ).parent;
-    if (!parent) break;
-
-    if (
-      parent.type === AST_NODE_TYPES.BlockStatement ||
-      parent.type === AST_NODE_TYPES.Program
-    ) {
-      const body = parent.body;
-      const idx = body.indexOf(current as TSESTree.Statement);
-
-      // Check previous sibling statements for validation patterns
-      for (let i = idx - 1; i >= 0 && i >= idx - 10; i--) {
-        if (nodeContainsValidation(body[i])) {
-          return true;
-        }
-      }
-    }
-
-    // Inside an if-block or a ternary whose condition contains validation —
-    // `ALLOWED.has(u) ? fetch(u) : null` guards exactly like the if form.
-    if (
-      parent.type === AST_NODE_TYPES.IfStatement ||
-      parent.type === AST_NODE_TYPES.ConditionalExpression
-    ) {
-      if (nodeContainsValidation(parent.test)) {
-        return true;
-      }
-    }
-
-    current = parent;
-  }
-
-  return false;
 }
 
 export const noSsrf = createRule<RuleOptions, MessageIds>({
@@ -476,6 +329,7 @@ export const noSsrf = createRule<RuleOptions, MessageIds>({
     currentOptions,
   ) {
     let carriesUntrustedUrl: (node: TSESTree.Node) => boolean;
+    let isGuarded: ReturnType<typeof makeIsGuarded>;
 
     return {
       before() {
@@ -486,6 +340,7 @@ export const noSsrf = createRule<RuleOptions, MessageIds>({
           context.sourceCode,
           reportUnresolvedUrls,
         );
+        isGuarded = makeIsGuarded(context.sourceCode, carriesUntrustedUrl);
 
         const filename = context.filename;
         const isTestFile = allowInTests && isTestFilePath(filename);
@@ -528,15 +383,15 @@ export const noSsrf = createRule<RuleOptions, MessageIds>({
         // Static URLs — fetch('https://api.example.com'), fetch(`https://…`) —
         // carry nothing untrusted and fall out at the evidence gate below.
 
-        // Check if there is URL validation before this call
-        if (hasValidationBefore(node)) {
-          return;
-        }
-
         // Require evidence that untrusted data reaches the URL. Applies to
         // every argument shape — an options object or a template literal used
         // to bypass this gate entirely and report unconditionally.
         if (!carriesUntrustedUrl(urlArg as TSESTree.Node)) {
+          return;
+        }
+
+        // A check on this value, before this call, in this function
+        if (isGuarded(node, urlArg as TSESTree.Node)) {
           return;
         }
 
