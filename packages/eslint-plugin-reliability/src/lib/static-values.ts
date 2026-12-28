@@ -431,6 +431,7 @@ export function annotationOf(
 ): TSESTree.TypeNode | undefined {
   if (node.type !== AST_NODE_TYPES.Identifier) return undefined;
   const name = variableOf(node, sc)?.defs[0]?.name as
-    TSESTree.Identifier | undefined;
+    | TSESTree.Identifier
+    | undefined;
   return name?.typeAnnotation?.typeAnnotation;
 }

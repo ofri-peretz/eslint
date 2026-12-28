@@ -27,7 +27,12 @@ import {
 } from '../../lib/static-values';
 
 type MessageIds =
-  'ignored' | 'unknown' | 'invalid' | 'misspelled' | 'required' | 'conflicting';
+  | 'ignored'
+  | 'unknown'
+  | 'invalid'
+  | 'misspelled'
+  | 'required'
+  | 'conflicting';
 /** Allowed strings, a `[min, max]` range, a pattern, or anything. */
 type Definition = readonly string[] | readonly [number, number] | RegExp | null;
 const NAME = 'no-invalid-intl-options';

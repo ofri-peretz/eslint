@@ -19,7 +19,11 @@ import {
 import { followDeclaredConst } from '../../lib/static-values';
 
 type MessageIds =
-  'firstMatch' | 'idSelector' | 'lengthCheck' | 'allNullish' | 'oneUndefined';
+  | 'firstMatch'
+  | 'idSelector'
+  | 'lengthCheck'
+  | 'allNullish'
+  | 'oneUndefined';
 type RuleOptions = [];
 const DOC =
   'https://github.com/ofri-peretz/eslint/blob/main/packages/eslint-plugin-reliability/docs/rules/no-incorrect-query-selector.md';
