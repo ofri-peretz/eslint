@@ -68,7 +68,8 @@ import { envOf, valueAt } from './value-follow';
 
 /** Message ids every rule built by this factory reports. */
 export type RequireTlsMessageIds =
-  'tlsDisabled' | 'certificateValidationDisabled';
+  | 'tlsDisabled'
+  | 'certificateValidationDisabled';
 
 export interface RequireTlsRuleConfig {
   /**

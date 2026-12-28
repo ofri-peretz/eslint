@@ -294,7 +294,7 @@ function isMissingPath(error: unknown): boolean {
 }
 
 /**
- * The canonical form: structural normalisation, then Prettier.
+ * The canonical form: structural normalisation, then oxfmt.
  *
  * `normalize()` fixes *structure* — the H1, the ordering, the preamble. It
  * says nothing about how the markdown inside each entry is written, and that
@@ -308,7 +308,7 @@ function isMissingPath(error: unknown): boolean {
  * `--check` compares against this same function — makes that property
  * enforceable rather than something that currently happens to hold.
  *
- * Prettier v3's API is async, which is the only reason this is not folded into
+ * oxfmt's API is async, which is the only reason this is not folded into
  * `normalize()` itself; the structural half stays sync so it can be unit
  * tested directly.
  */
@@ -318,16 +318,13 @@ export async function canonical(
 ): Promise<string> {
   const structural = normalize(content, pkgName);
   try {
-    const prettier = await import('prettier');
-    return await prettier.format(structural, {
-      ...(await prettier.resolveConfig('CHANGELOG.md')),
-      parser: 'markdown',
-    });
+    const { formatFile } = await import('./lib/format.js');
+    return await formatFile('CHANGELOG.md', structural);
   } catch (error) {
     // Never let a formatter problem block a release: an unformatted changelog
     // is a cosmetic loss, a failed `changeset version` is a stuck release.
     console.warn(
-      `⚠️  Prettier unavailable (${(error as Error).message}); wrote structurally-normalized markdown only.`,
+      `⚠️  oxfmt unavailable (${(error as Error).message}); wrote structurally-normalized markdown only.`,
     );
     return structural;
   }

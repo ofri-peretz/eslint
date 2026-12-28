@@ -13,6 +13,12 @@ import { describe, it, expect } from 'vitest';
 import { filterWarnings } from '../lint-publish-warnings.js';
 
 describe('filterWarnings', () => {
+  it('ignores npm confirming --force, and only that exact line', () => {
+    const benign = 'npm warn using --force Recommended protections disabled.';
+    expect(filterWarnings(benign)).toEqual([]);
+    expect(filterWarnings(`${benign} Also: a real problem`)).toHaveLength(1);
+  });
+
   it('reports the repository.url normalisation that shipped unnoticed for months', () => {
     const output = [
       'npm warn publish npm auto-corrected some errors in your package.json when publishing.',

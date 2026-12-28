@@ -108,6 +108,7 @@ ruleTester.run('no-permissive-cors', noPermissiveCors, {
     // `origin: true` reflects the request Origin header — every origin, and
     // unlike `'*'` it still works with credentials. Only `'*'` was caught.
     {
+      name: 'reports cors origin true because it reflects every requesting origin back',
       code: 'cors({ origin: true })',
       errors: [{ messageId: 'violationDetected' }],
     },

@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: 15f6387e44cf
-    head: bd051027cf8c
+    base: bd051027cf8c
+    head: f39435ab41d8
     reason: >-
-      The CDK safe fixtures are new. import-next/no-namespace reports
-      `import * as ec2 from 'aws-cdk-lib/aws-ec2'` at
-      CWE-284/safe/cdk-office-ssh.ts:1, which is the import shape it exists to report.
+      Prettier is no longer installed here (oxfmt replaced it), so `import prettier from 'prettier'`
+      at by-rule/import-next/max-dependencies/safe/case-02.js:17 is now reported by
+      import-next/no-unresolved instead of import-next/no-extraneous-dependencies.

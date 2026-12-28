@@ -66,6 +66,7 @@ describe('require-aead-tag-verification', () => {
       // Streamed: pipe()/end() run _flush, which performs the tag check and
       // emits 'error'. Demanding a literal .final() here reports correct code.
       {
+        name: 'allows a piped GCM decipher with no final call because the stream flush verifies the tag',
         code: `
           const decipher = crypto.createDecipheriv('aes-256-gcm', key, iv);
           decipher.setAuthTag(tag);

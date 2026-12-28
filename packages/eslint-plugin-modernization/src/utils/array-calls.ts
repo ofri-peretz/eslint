@@ -80,7 +80,8 @@ export function hasSideEffects(node: TSESTree.Node): boolean {
 }
 
 export type InlineFunction =
-  TSESTree.ArrowFunctionExpression | TSESTree.FunctionExpression;
+  | TSESTree.ArrowFunctionExpression
+  | TSESTree.FunctionExpression;
 
 /** A synchronous inline function expression, or null. */
 export function inlineFunction(

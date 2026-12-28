@@ -635,7 +635,8 @@ export function withCanonicalDocsUrls<
       pluginSlug,
       name,
       descriptor.value as
-        TSESLint.RuleModule<string, readonly unknown[]> | undefined,
+        | TSESLint.RuleModule<string, readonly unknown[]>
+        | undefined,
     );
   }
   return rules;

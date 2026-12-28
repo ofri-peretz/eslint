@@ -55,7 +55,8 @@ import {
 
 /** Message ids every rule built by this factory reports. */
 export type UnscopedMutationMessageIds =
-  'unscopedMutation' | 'explicitTruncate';
+  | 'unscopedMutation'
+  | 'explicitTruncate';
 
 export interface UnscopedMutationRuleConfig {
   /**
@@ -114,7 +115,9 @@ export interface UnscopedMutationRuleConfig {
    * and `db.delete(users)` are the same program when neither name resolves.
    */
   readonly distinctiveShape?:
-    'model-accessor' | 'table-call' | 'table-argument';
+    | 'model-accessor'
+    | 'table-call'
+    | 'table-argument';
   /**
    * Exported function names that make a module a migration or seed for this
    * driver — Knex's `up` / `down` / `seed`. A full-table backfill inside one

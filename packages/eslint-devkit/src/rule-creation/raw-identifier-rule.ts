@@ -74,7 +74,8 @@ import {
  * ternary — reaching for an escaper there is overkill and reads as noise.
  */
 export type RawIdentifierMessageIds =
-  'identifierInterpolation' | 'sortDirectionInterpolation';
+  | 'identifierInterpolation'
+  | 'sortDirectionInterpolation';
 
 export interface RawIdentifierRuleConfig {
   /**

@@ -22,7 +22,8 @@ export interface Options {
 export type RuleOptions = [Options?];
 
 type ImportNode =
-  TSESTree.ImportDeclaration | TSESTree.TSImportEqualsDeclaration;
+  | TSESTree.ImportDeclaration
+  | TSESTree.TSImportEqualsDeclaration;
 
 /** A node whose body runs later, or not at the top level: `require()` in one is not an import. */
 const NESTING = new Set([

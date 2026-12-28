@@ -381,7 +381,7 @@ the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
   behind every gate in this ecosystem.
 
   A locally bound `require` is not module loading: `function f(require) {
-require('ai') }` does not open the gate. Shadowing is **lexical**, propagated
+  require('ai') }` does not open the gate. Shadowing is **lexical**, propagated
   down the walk, so `const ai = require('ai'); function wrap(require) {}` still
   reports — the file-wide flag that regressed express/postgres in [#483](https://github.com/ofri-peretz/eslint/issues/483) is not
   repeated here. The probe is cached per `Program`, so nineteen rules cost one AST

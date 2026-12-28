@@ -128,6 +128,7 @@ describe('no-dynamic-command-string', () => {
       },
       // sh -c with concatenation, absolute path spelling
       {
+        name: 'reports concatenated input passed to -c when the shell is named by its absolute path',
         code: `execFile('/bin/sh', ['-c', 'rm -rf ' + target]);`,
         errors: [{ messageId: 'shellFlagInjection' as const }],
       },

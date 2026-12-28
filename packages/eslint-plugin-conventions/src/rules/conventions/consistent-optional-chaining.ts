@@ -8,7 +8,10 @@ import {
 } from '@interlace/eslint-devkit';
 
 type MessageIds =
-  'unnecessary' | 'inconsistent' | 'removeOptional' | 'addOptional';
+  | 'unnecessary'
+  | 'inconsistent'
+  | 'removeOptional'
+  | 'addOptional';
 type RuleOptions = [];
 
 const DOCS =

@@ -78,7 +78,8 @@ export const preferArrayFromAsync = createRule<RuleOptions, MessageIds>({
         if (parent.type !== 'Program' && parent.type !== 'BlockStatement')
           return;
         const prev = parent.body[parent.body.indexOf(node as never) - 1] as
-          TSESTree.Node | undefined;
+          | TSESTree.Node
+          | undefined;
         const [decl] =
           prev?.type === 'VariableDeclaration' ? prev.declarations : [];
         if (

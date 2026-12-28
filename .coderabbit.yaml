@@ -33,7 +33,7 @@ reviews:
     - path: '**'
       instructions: >-
         Programs already judge every PR here: oxlint and eslint (including this repo's own
-        security plugins), tsgo typecheck, vitest, CodeQL, oxmutate mutation testing, changeset
+        security plugins), tsrs typecheck, vitest, CodeQL, oxmutate mutation testing, changeset
         coverage, the fix-carries-a-test gate, markdownlint, workflow lint and format drift.
         Report nothing one of them would report. Report logic bugs, rule false positives or
         negatives, security reasoning across files, and doc claims the code does not back.

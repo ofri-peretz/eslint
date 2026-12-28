@@ -467,7 +467,8 @@ export const jsxKey = createRule<RuleOptions, MessageIds>({
     /** Does a `key` follow a `{...spread}` among these attributes? */
     function isKeyAfterSpread(
       attributes: readonly (
-        TSESTree.JSXAttribute | TSESTree.JSXSpreadAttribute
+        | TSESTree.JSXAttribute
+        | TSESTree.JSXSpreadAttribute
       )[],
     ): boolean {
       let spreadSeen = false;

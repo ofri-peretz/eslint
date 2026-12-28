@@ -61,7 +61,8 @@ import {
  * to be rebuilt, or — better — split so the secret never sits in the string.
  */
 export type HardcodedCredentialsMessageIds =
-  'hardcodedPassword' | 'credentialsInUrl';
+  | 'hardcodedPassword'
+  | 'credentialsInUrl';
 
 export interface HardcodedCredentialsRuleConfig {
   /**

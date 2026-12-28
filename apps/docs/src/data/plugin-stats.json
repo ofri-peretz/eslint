@@ -189,7 +189,7 @@
       "rules": 59,
       "description": "ESLint import rules — eslint-plugin-import replacement for ESLint 10 (and 8, 9): same import/* rule names and settings (node, typescript and custom-alias resolvers), passes 95% of its own test cases",
       "category": "architecture",
-      "version": "4.2.5",
+      "version": "4.2.6",
       "published": true
     },
     {
@@ -268,5 +268,5 @@
   "totalRules": 768,
   "totalPlugins": 32,
   "allPluginsCount": 33,
-  "generatedAt": "2026-12-27"
+  "generatedAt": "2026-12-28"
 }

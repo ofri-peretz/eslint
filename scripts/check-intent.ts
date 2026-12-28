@@ -214,7 +214,8 @@ export function parseFrontmatter(text: string): {
 function knownCaseIds(): Set<string> {
   try {
     const parsed = JSON.parse(readFileSync(REGISTRY, 'utf8')) as
-      { cases?: Array<{ id: string }> } | Array<{ id: string }>;
+      | { cases?: Array<{ id: string }> }
+      | Array<{ id: string }>;
     const cases = Array.isArray(parsed) ? parsed : (parsed.cases ?? []);
     return new Set(cases.map((c) => c.id));
   } catch {

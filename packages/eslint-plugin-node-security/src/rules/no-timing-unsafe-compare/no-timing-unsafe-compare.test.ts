@@ -555,6 +555,7 @@ if ((pick())(presented, storedToken) === 0) { ok(); }`,
           // The canonical CWE-208: attacker-supplied signature verified against a
           // server-held secret. Untrusted on the left, secret on the right.
           {
+            name: 'reports a request header compared to a computed HMAC with === because timing leaks the match',
             code: `app.post('/hook', (req, res) => {
                    if (req.headers['x-signature'] === computedHmac) accept();
                  });`,

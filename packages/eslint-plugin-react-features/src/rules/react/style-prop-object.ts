@@ -79,7 +79,8 @@ export const stylePropObject = createRule<Options, MessageIds>({
     /** `style={styles}` where `const styles = 'color: red'`. */
     function checkIdentifier(node: TSESTree.Identifier): void {
       const declaration = resolve(node)?.defs[0]?.node as
-        { init?: TSESTree.Node | null } | undefined;
+        | { init?: TSESTree.Node | null }
+        | undefined;
       if (declaration?.init && isNonNullaryLiteral(declaration.init)) {
         context.report({ node, messageId: 'stylePropNotObject' });
       }

@@ -71,7 +71,8 @@ type RuleOptions = [Options?];
 
 /** Function-ish nodes that can serve as a `filename` handler. */
 type FunctionNode =
-  TSESTree.FunctionExpression | TSESTree.ArrowFunctionExpression;
+  | TSESTree.FunctionExpression
+  | TSESTree.ArrowFunctionExpression;
 
 function isFunctionNode(node: TSESTree.Node): node is FunctionNode {
   return (

@@ -34,7 +34,9 @@ import { fromBackChannel } from '../../utils/provenance';
 import type { NoDecodeWithoutVerifyOptions } from '../../types';
 
 type MessageIds =
-  'decodeWithoutVerify' | 'jwtDecodeLibrary' | 'useVerifyInstead';
+  | 'decodeWithoutVerify'
+  | 'jwtDecodeLibrary'
+  | 'useVerifyInstead';
 
 type RuleOptions = [NoDecodeWithoutVerifyOptions?];
 

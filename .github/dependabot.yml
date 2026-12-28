@@ -78,8 +78,8 @@ updates:
       # checker through typescript-eslint, so adopting TS 7 today would
       # disable type-aware linting rather than upgrade it.
       #
-      # TS 7 work already proceeds through `@typescript/native-preview`, which
-      # provides the `tsgo` binary used by `typecheck:graph` — the two live
+      # TS 7 work already proceeds through `tsrs`, the Rust port, which
+      # provides the `tsrs` binary used by `typecheck:graph` — the two live
       # side by side. This pin is only for the copy typescript-eslint resolves.
       #
       # Lift this when typescript-eslint ships a TS7-capable release.

@@ -533,7 +533,8 @@ const YARGS_CHAIN: ReadonlySet<string> = new Set([
  * command's builder was handed (whose `.example()` belongs to that command).
  */
 type YargsOwner =
-  { kind: 'root' } | { kind: 'builder'; command: TSESTree.CallExpression };
+  | { kind: 'root' }
+  | { kind: 'builder'; command: TSESTree.CallExpression };
 
 /** Filled by the model: builder function → the `.command()` call it builds. */
 type BuilderIndex = Map<FunctionNode, TSESTree.CallExpression>;

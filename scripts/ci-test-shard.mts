@@ -613,10 +613,13 @@ for (const task of ['test:coverage', 'test'] as const) {
   // `dot` is the cheapest reporter: one character per file instead of a line
   // per file across 742 files, with failures still printed in full. This is
   // output volume only — no assertion is skipped.
-  // Coverage is off in every vitest config now (`coverage.enabled: false`), so
-  // plain `vitest run` does not instrument. `test:coverage` passes `--coverage`
-  // on the CLI, which overrides the config — that is how the daily codecov job
-  // still collects it. No flag needed here.
+  // Most vitest configs set `coverage.enabled: true`, so a plain `vitest run`
+  // instruments every file. Pull requests turn that off here; the daily codecov
+  // job sets CI_TEST_SHARD_COVERAGE=1 and still enforces the thresholds.
+  const flags = [
+    '--reporter=dot',
+    ...(wantCoverage ? [] : ['--coverage.enabled=false']),
+  ];
   // A sliced package needs its OWN invocation: `--shard` after `--` reaches
   // every package in the command, so batching a slice with whole packages
   // would silently run only a fraction of each of them — a green check over
@@ -633,7 +636,7 @@ for (const task of ['test:coverage', 'test'] as const) {
       task,
       ...whole.map(spec),
       '--',
-      '--reporter=dot',
+      ...flags,
     ]);
   }
   for (const p of sliced) {
@@ -644,7 +647,7 @@ for (const task of ['test:coverage', 'test'] as const) {
       task,
       spec(p),
       '--',
-      '--reporter=dot',
+      ...flags,
       `--shard=${i}/${n}`,
     ]);
   }

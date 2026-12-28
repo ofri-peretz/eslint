@@ -788,7 +788,8 @@ export const noUnsafeDeserialization = createRule<RuleOptions, MessageIds>({
         'fromBuffer',
       ]);
       let current: TSESTree.Node | undefined = node.parent as
-        TSESTree.Node | undefined;
+        | TSESTree.Node
+        | undefined;
       while (current) {
         if (
           current.type === 'FunctionDeclaration' ||

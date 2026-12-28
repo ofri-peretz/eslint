@@ -48,7 +48,7 @@ silences have **five different causes**:
    failed, `runtime-and-parity`, has none. The _file_ mentions
    `report-failure`, so any scan of the file passes.
 2. `integration-health` — the step's `if:` tested `inputs.create-issue !=
-false`. On a `schedule` run `inputs.*` is empty and GitHub coerces `''` to
+   false`. On a `schedule` run `inputs.*` is empty and GitHub coerces `''` to
    false, so it fired only on manual dispatch: only when someone was already
    watching. Found reactively and fixed in #754; the fix is not yet on `main`.
 3. `eslint-version-matrix` — `fail-fast: true` with the report step inside the
@@ -184,7 +184,7 @@ Shipped. Evidence against the success criteria:
   locked: the lock no longer counts a report step inside a fail-fast matrix leg
   as coverage. Sabotage proof: deleting eslint-version-matrix's aggregate
   `report` job fails the lock (`job(s) matrix can fail with nobody reporting
-it`); the previous lock passed that shape.
+  it`); the previous lock passed that shape.
 - **C5.** The original eight failures are fixed or explained. Each is green on
   its latest scheduled run, or has an open issue (#1327, #1213, #1474).
 - `report-failure`'s header no longer claims it reopens issues. It comments on

@@ -89,7 +89,10 @@ import {
 import { findVariable } from '../../utils/provenance';
 
 type MessageIds =
-  'unsafeAlloc' | 'unsafeAllocSlow' | 'useSafeAlloc' | 'unboundedAllocation';
+  | 'unsafeAlloc'
+  | 'unsafeAllocSlow'
+  | 'useSafeAlloc'
+  | 'unboundedAllocation';
 
 /** The two uninitialized-memory allocators on `Buffer`. */
 const UNSAFE_ALLOCATORS = new Set(['allocUnsafe', 'allocUnsafeSlow']);
