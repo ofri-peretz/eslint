@@ -28,8 +28,13 @@ import { describe, it, expect } from 'vitest';
 import { spawnSync } from 'node:child_process';
 import { readFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
+import { pathToFileURL } from 'node:url';
 
 const ROOT = resolve(__dirname, '..', '..');
+// `node --import <tsx loader>`: one process per run; the `tsx` CLI starts a second one.
+const TSX_LOADER = pathToFileURL(
+  join(ROOT, 'node_modules', 'tsx', 'dist', 'loader.mjs'),
+).href;
 
 /** How many rules the gate INSPECTED. Zero means it saw nothing at all. */
 function inspected(): number {
@@ -47,8 +52,13 @@ let cachedOutput: string | null = null;
 function gateOutput(): string {
   if (cachedOutput !== null) return cachedOutput;
   const result = spawnSync(
-    'tsx',
-    [join(ROOT, 'scripts', 'check-name-vocabulary.ts'), '--list'],
+    process.execPath,
+    [
+      '--import',
+      TSX_LOADER,
+      join(ROOT, 'scripts', 'check-name-vocabulary.ts'),
+      '--list',
+    ],
     {
       cwd: ROOT,
       encoding: 'utf8',
