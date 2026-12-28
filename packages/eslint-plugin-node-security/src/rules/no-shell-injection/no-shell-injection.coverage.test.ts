@@ -30,7 +30,7 @@ describe('no-shell-injection coverage gaps', () => {
         code: "cp['exec'](cmd + ' -la');",
       },
       // No arguments → firstArg undefined guard
-      { code: 'exec();' },
+      { name: 'exec called with no command', code: 'exec();' },
       // Spread first argument → SpreadElement guard
       { code: 'exec(...args);' },
     ],

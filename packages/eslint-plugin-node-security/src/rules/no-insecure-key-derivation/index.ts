@@ -28,6 +28,7 @@ import {
   constInitializerOf,
   resolveConstantString,
 } from '../../utils/const-value';
+import { promisifiedFunction } from '../../utils/promisified-function';
 
 type SourceCode = TSESLint.SourceCode;
 
@@ -186,16 +187,6 @@ function objectPropertyValue(
   return null;
 }
 
-/** `util.promisify(...)`, resolved through the module binding rather than the name. */
-function isPromisifyCall(
-  sourceCode: SourceCode,
-  node: TSESTree.Node,
-): node is TSESTree.CallExpression {
-  if (node.type !== AST_NODE_TYPES.CallExpression) return false;
-  const binding = resolveModuleBinding(node.callee, sourceCode.getScope(node));
-  return binding?.module === 'util' && binding.path.at(-1) === 'promisify';
-}
-
 /**
  * Does this callee run PBKDF2?
  *
@@ -210,7 +201,7 @@ function isPromisifyCall(
  *
  * The last two were the majority of modern Node code and both were silent.
  *
- * `seen` holds the promisify initializers already followed, so a binding that
+ * `seen` holds the promisified functions already followed, so a binding that
  * names itself (`const kdf = promisify(kdf)`) ends instead of recursing.
  */
 function isPbkdf2Callee(
@@ -236,24 +227,10 @@ function isPbkdf2Callee(
   if (binding !== undefined && PBKDF2_EXPORTS.has(binding.path.at(-1) ?? ''))
     return true;
 
-  if (callee.type === AST_NODE_TYPES.CallExpression) {
-    return (
-      isPromisifyCall(sourceCode, callee) &&
-      callee.arguments.length > 0 &&
-      isPbkdf2Callee(sourceCode, callee.arguments[0], seen)
-    );
-  }
-  if (callee.type === AST_NODE_TYPES.Identifier) {
-    const init = constInitializerOf(sourceCode, callee);
-    if (init === null || seen.has(init)) return false;
-    seen.add(init);
-    return (
-      isPromisifyCall(sourceCode, init) &&
-      init.arguments.length > 0 &&
-      isPbkdf2Callee(sourceCode, init.arguments[0], seen)
-    );
-  }
-  return false;
+  const wrapped = promisifiedFunction(sourceCode, callee);
+  if (wrapped === null || seen.has(wrapped)) return false;
+  seen.add(wrapped);
+  return isPbkdf2Callee(sourceCode, wrapped, seen);
 }
 
 // `useScrypt` and `useArgon2` used to sit here too, as INFO messages with no

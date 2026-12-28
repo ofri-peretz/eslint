@@ -101,6 +101,7 @@ describe('no-insecure-key-derivation', () => {
         ],
       },
       {
+        name: 'the bare pbkdf2 spelling at 1,000 iterations',
         code: 'pbkdf2(password, salt, 1000, 32, "sha256", callback);',
         errors: [
           {

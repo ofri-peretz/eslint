@@ -70,6 +70,7 @@ describe('detect-child-process', () => {
           errors: [{ messageId: 'childProcessCommandInjection' }],
         },
         {
+          name: 'execSync with an interpolated command',
           code: 'child_process.execSync(`npm install ${packageName}`);',
           options: UNRESOLVED,
           errors: [{ messageId: 'childProcessCommandInjection' }],
