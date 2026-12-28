@@ -84,6 +84,12 @@ export interface SqlFragmentSink {
    * object is never a sink.
    */
   readonly requireDriverReceiver?: boolean;
+  /**
+   * A name no other library uses (`$queryRawUnsafe`). The name itself is the
+   * evidence, so it reports without an import of the plugin's modules and
+   * whatever package the receiver comes from.
+   */
+  readonly uniqueToDriver?: boolean;
 }
 
 export interface SqlInjectionRuleConfig {
@@ -179,7 +185,8 @@ export interface SqlInjectionRuleConfig {
    * `secure-coding/no-sql-injection` does not own (anything but `query` /
    * `execute`) also reports in a file that reaches the driver only through a
    * RELATIVE import, when its receiver is read from disk and proven to be the
-   * driver's — `import prisma from './lib/prisma'; prisma.$queryRawUnsafe(…)`.
+   * driver's — `import knex from './lib/db'; knex.whereRaw(…)`. A fragment
+   * sink marked `uniqueToDriver` needs no import at all.
    *
    * Matched against the specifier's package root, so `'mysql2/promise'`
    * matches `'mysql2'` and `'@prisma/client/edge'` matches `'@prisma/client'`.
@@ -301,6 +308,7 @@ export function createSqlInjectionRule(
       name: spec.name,
       arg: spec.arg ?? 0,
       requireDriverReceiver: spec.requireDriverReceiver ?? false,
+      uniqueToDriver: spec.uniqueToDriver ?? false,
     });
   }
   const fragmentFunctions = new Set(config.fragmentFunctions ?? []);
@@ -685,10 +693,11 @@ export function createSqlInjectionRule(
           );
           // A method of another library that shares the name: `/re/.exec`,
           // `cp.exec`, `new Map().get`, a GraphQL client's `query`.
-          if (receiver === 'foreign') return;
+          if (receiver === 'foreign' && !fragment?.uniqueToDriver) return;
           if (fragment?.requireDriverReceiver && receiver !== 'ours') return;
           if (
             !ownsFile &&
+            !fragment?.uniqueToDriver &&
             !(receiver === 'ours' && !PARTITION_SHARED_SINKS.has(calleeName))
           ) {
             return;

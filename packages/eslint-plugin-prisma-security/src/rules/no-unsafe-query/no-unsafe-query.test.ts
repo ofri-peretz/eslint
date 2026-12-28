@@ -161,3 +161,49 @@ describe('fidelity 2026-11', () => {
     ],
   });
 });
+
+describe('the client comes from a file or package the rule cannot read', () => {
+  const h = (call: string) =>
+    `const prisma = require('./db');\nexports.h = (req) => prisma.${call};`;
+  ruleTester.run('no Prisma import', noUnsafeQuery, {
+    valid: [
+      {
+        name: 'OK: $queryRawUnsafe with a bound value, no Prisma import',
+        code: h(
+          "$queryRawUnsafe('SELECT * FROM u WHERE id = $1', req.query.id)",
+        ),
+      },
+      {
+        name: 'OK: $executeRawUnsafe with a bound value, no Prisma import',
+        code: h(
+          "$executeRawUnsafe('DELETE FROM u WHERE id = $1', req.query.id)",
+        ),
+      },
+      {
+        name: 'OK: another method keeps the import gate',
+        code: h('raw(`SELECT * FROM u WHERE id = ${req.query.id}`)'),
+      },
+    ],
+    invalid: [
+      {
+        name: 'FN: $queryRawUnsafe with a request value, no Prisma import',
+        code: h(
+          '$queryRawUnsafe(`SELECT * FROM u WHERE id = ${req.query.id}`)',
+        ),
+        errors: [{ messageId: 'unsafeTemplateLiteral' }],
+      },
+      {
+        name: 'FN: $executeRawUnsafe with a request value, no Prisma import',
+        code: h(
+          '$executeRawUnsafe(`DELETE FROM u WHERE id = ${req.query.id}`)',
+        ),
+        errors: [{ messageId: 'unsafeTemplateLiteral' }],
+      },
+      {
+        name: "FN: the client from the workspace's own db package",
+        code: "import { prisma } from '@acme/db';\nexport const h = (req) => prisma.$queryRawUnsafe(`SELECT * FROM u WHERE id = ${req.query.id}`);",
+        errors: [{ messageId: 'unsafeTemplateLiteral' }],
+      },
+    ],
+  });
+});
