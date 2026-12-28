@@ -12,7 +12,7 @@ jobs:
     permissions:
       contents: write
       pull-requests: write
-    uses: ringosec/scan/.github/workflows/fix.yml@5b40b5de7db7d4a64437c12a99470bd6e461a5fa
+    uses: ringosec/scan/.github/workflows/fix.yml@bd01f682c1a7b5d43382ce79035b40479d02bfc4
     with:
       dry-run: true
       test-command: npm run build && npm test
