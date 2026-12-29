@@ -5,7 +5,7 @@
       "rules": 54,
       "description": "ESLint browser security and XSS rules — detects DOM XSS, postMessage abuse, tokens in localStorage, insecure cookies, clickjacking, mixed content, and CSP gaps",
       "category": "security",
-      "version": "3.3.0",
+      "version": "3.4.0",
       "published": true
     },
     {
@@ -189,7 +189,7 @@
       "rules": 62,
       "description": "ESLint import rules — eslint-plugin-import replacement for ESLint 10 (and 8, 9): same import/* rule names and settings (node, typescript and custom-alias resolvers), passes 95% of its own test cases",
       "category": "architecture",
-      "version": "4.2.7",
+      "version": "4.3.0",
       "published": true
     },
     {
@@ -205,7 +205,7 @@
       "rules": 90,
       "description": "ESLint conventions rules for team code — enforces filename case, magic-number bans, commented-out code, expiring TODOs, and deprecated-API usage",
       "category": "quality",
-      "version": "7.10.0",
+      "version": "7.11.0",
       "published": true
     },
     {
@@ -253,7 +253,7 @@
       "rules": 76,
       "description": "ESLint React hooks and JSX rules — prop-types, JSX correctness, render performance, and class-to-hooks migration for modern React codebases",
       "category": "react",
-      "version": "2.4.9",
+      "version": "2.5.0",
       "published": true
     },
     {
@@ -261,7 +261,7 @@
       "rules": 44,
       "description": "ESLint React a11y rules for React accessibility — WCAG 2.1 rules for ARIA, alt text, keyboard interaction, and focus management, with auto-fixes",
       "category": "react",
-      "version": "3.2.1",
+      "version": "3.3.0",
       "published": true
     }
   ],

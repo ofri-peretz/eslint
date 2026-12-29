@@ -1,9 +1,174 @@
 {
-  "releaseCount": 1979,
+  "releaseCount": 1989,
   "packageCount": 68,
-  "entryCount": 3971,
+  "entryCount": 3984,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-import-next",
+      "short": "oxlint-plugin-import-next",
+      "version": "4.3.0",
+      "date": "2026-12-29T06:49:00Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-import-next@4.3.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-react-features",
+      "short": "oxlint-plugin-react-features",
+      "version": "2.5.0",
+      "date": "2026-12-29T06:48:55Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-react-features@2.5.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-conventions",
+      "short": "oxlint-plugin-conventions",
+      "version": "7.11.0",
+      "date": "2026-12-29T06:48:08Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-conventions@7.11.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-browser-security",
+      "short": "oxlint-plugin-browser-security",
+      "version": "3.4.0",
+      "date": "2026-12-29T06:47:57Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-browser-security@3.4.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "oxlint-plugin-react-a11y",
+      "short": "oxlint-plugin-react-a11y",
+      "version": "3.3.0",
+      "date": "2026-12-29T06:47:57Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-react-a11y@3.3.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-react-a11y",
+      "short": "eslint-plugin-react-a11y",
+      "version": "3.3.0",
+      "date": "2026-12-29T06:46:29Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `no-layout-table`, `no-headerless-table`, `no-broken-header-reference` and `no-conflicting-link-text` (in `recommended` and `wcag-a`). `alt-text` no longer accepts `<object>` inner content that does not render or is hidden.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-import-next",
+      "short": "eslint-plugin-import-next",
+      "version": "4.3.0",
+      "date": "2026-12-29T06:46:28Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-deprecated` accepts `checkUsages: true` (off by default): with type information it reports every use TypeScript marks as deprecated.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "`no-full-package-import` now reports default imports of `rambda` and `validator` with the built-in list (this adds findings), and `blockedPackages` entries accept `imports: ['default' | 'namespace']`.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "Add `prefer-module`, `import-style` and `prefer-native-lodash-alternative`, covering `unicorn/prefer-module`, `unicorn/import-style` and `sonarjs/prefer-native-lodash-alternative`. None is enabled in a preset.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-react-features",
+      "short": "eslint-plugin-react-features",
+      "version": "2.5.0",
+      "date": "2026-12-29T06:46:28Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add eight rules: `no-leaked-number-render`, `require-readonly-props` (both need type information), `require-memoize-cache-key`, `no-debounce-in-render`, `no-state-set-during-render`, `no-unguarded-mutation-in-updated-hook`, `no-generated-jsx-key` and `no-set-state-to-current-value`.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-browser-security",
+      "short": "eslint-plugin-browser-security",
+      "version": "3.4.0",
+      "date": "2026-12-29T06:46:27Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`no-unsafe-dompurify-config` now also reports `SAFE_FOR_XML: false`, `<meta>` and `<link>` in `ADD_TAGS`/`ALLOWED_TAGS`, URL attributes in `ADD_URI_SAFE_ATTR` and an `ALLOWED_URI_REGEXP` that is not anchored with `^`, and follows purifiers called as `createDOMPurify(window).sanitize(...)`, assigned after declaration or destructured from an instance. New `strict` option (off by default) also reports form, style, SVG and MathML tags, `WHOLE_DOCUMENT: true` and `RETURN_TRUSTED_TYPE: false`. Expect new findings on upgrade.",
+          "pr": null
+        },
+        {
+          "kind": "fix",
+          "title": "`no-disabled-certificate-validation` now reports a `checkServerIdentity` whose only `return` of a value sits in a nested function: that value never reaches TLS, so every certificate is accepted.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-conventions",
+      "short": "eslint-plugin-conventions",
+      "version": "7.11.0",
+      "date": "2026-12-29T06:46:26Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "Add `no-empty-link-text`.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-lambda-security",
       "short": "oxlint-plugin-lambda-security",
