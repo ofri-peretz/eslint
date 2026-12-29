@@ -269,7 +269,7 @@
     "maintainability/no-useless-spread": "Sampled 2026-12-28 on the pinned corpus: all 3 read: a spread of a literal or of a fresh array.",
     "maintainability/no-selector-parameter": "Sampled 2026-12-28 on the pinned corpus: read: a boolean `reset` parameter picks the branch.",
     "maintainability/no-useless-switch-case": "Sampled 2026-12-28 on the pinned corpus: read: a `case` that falls through to `default`.",
-    "modernization/prefer-regexp-test": "27. `.match()`/`.search()` used only as a yes/no answer, in Shopify/cli, okta-auth-js, okta-signin-widget, paypal-checkout-components, ioredis and twilio-node (e.g. `if (url.match(/\\/v1\\/keys$/))`, `request.originalUrl.search(/\\?/) >= 0`). New rule from quality-gap wave W47, first measured by the PR CI scan; hand-read findings are correct. Re-measure with `corpus-scan --update` after release."
+    "modernization/prefer-regexp-test": "27 in the CI scan. Sampled 2026-12-29: n=41, every non-minified hit of a local probe of this rule alone over the cached pinned corpus (a wider file set than the scan's): Shopify/cli 23, okta-signin-widget 10, okta-auth-js 5, paypal-checkout-components 1, ioredis 1, twilio-node 1. All 41 are `.match()`/`.search()` on a string whose result is only tested (`if`, `!`, `||`, a ternary test, `>= 0`), so `RegExp#test` answers the same question, e.g. `if (url.match(/.*\\/v1\\/keys$/))`, `request.originalUrl.search(/\\?/) >= 0`. New rule from quality-gap wave W47. Re-measure with `corpus-scan --update` after release."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,
