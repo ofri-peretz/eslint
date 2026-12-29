@@ -46,6 +46,8 @@ Unlimited resource allocation can cause denial of service by exhausting system r
 - Overwhelm network resources
 - Cause system-wide resource starvation
 
+Reading a file is not reported when the request only chooses its path: that picks which file is read, not how big it is. A path the request can steer is a path traversal question, which `node-security/no-arbitrary-file-access` covers. Writes to a request-named file are still reported.
+
 ### Why This Matters
 
 | Issue                    | Impact              | Solution                 |
