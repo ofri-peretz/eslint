@@ -5,6 +5,12 @@ All notable changes to `@interlace/eslint-devkit` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.6.0
+
+### Minor Changes
+
+- **✨ Feature** — `prisma-security/no-unsafe-query` now checks `$queryRawUnsafe` and `$executeRawUnsafe` in files that never import Prisma, such as a route that gets its client from `require('./db')` or a workspace package. Only Prisma has those names. `createSqlInjectionRule` gains `uniqueToDriver` on a fragment sink for this.
+
 ## 2.5.7
 
 ### Patch Changes
