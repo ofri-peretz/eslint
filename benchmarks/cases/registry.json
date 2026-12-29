@@ -13289,6 +13289,475 @@
     },
     {
       "id": "ILB-0528",
+      "added": "2026-12-26",
+      "title": "Flags: interpolating a literal into a template literal",
+      "rationale": "unicorn/no-useless-template-literals covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = `id-${'a'}`;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-template-literals",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-template-literals.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0529",
+      "added": "2026-12-26",
+      "title": "Flags: constructing a `Set` around `Set` methods",
+      "rationale": "unicorn/no-useless-set-construction covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new Set(new Set(a).union(b));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-set-construction",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-set-construction.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0530",
+      "added": "2026-12-26",
+      "title": "Flags: local variables and functions that are never read",
+      "rationale": "sonarjs/no-unused-vars covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f() { const a = 1; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-vars",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-vars.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0531",
+      "added": "2026-12-26",
+      "title": "Flags: assigned values that are never read",
+      "rationale": "sonarjs/no-dead-store covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function h() { let a = f(); a = g(); return a; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-dead-store",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-dead-store.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0532",
+      "added": "2026-12-26",
+      "title": "Flags: imports that are never used",
+      "rationale": "sonarjs/unused-import covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { a } from 'm';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/unused-import",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/unused-import.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0533",
+      "added": "2026-12-26",
+      "title": "Flags: concatenating two string literals on one line",
+      "rationale": "unicorn/no-useless-concat covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = 'a' + 'b';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-concat",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-concat.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0534",
+      "added": "2026-12-26",
+      "title": "Flags: `else` after a branch that always exits",
+      "rationale": "unicorn/no-useless-else covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(x) { if (x) { return 1; } else { run(); } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-else",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-else.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0535",
+      "added": "2026-12-26",
+      "title": "Flags: methods that only forward `...args` to the same `super` method",
+      "rationale": "unicorn/no-useless-override covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { run(...args: string[]) { return args.length; } }\nclass B extends A { run(...args: string[]) { return super.run(...args); } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-override",
+          "expect": "report",
+          "typed": true,
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-override.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0536",
+      "added": "2026-12-26",
+      "title": "Flags: `switch` statements with too few cases",
+      "rationale": "sonarjs/no-small-switch covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "switch (x) { case 1: one(); break; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-small-switch",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-small-switch.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0537",
+      "added": "2026-12-26",
+      "title": "Flags: `undefined` in the type of an optional property",
+      "rationale": "sonarjs/no-redundant-optional covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "interface A { a?: string | undefined }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-optional",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-optional.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0538",
+      "added": "2026-12-26",
+      "title": "Flags: empty cases that only fall through to `default`",
+      "rationale": "unicorn/no-useless-switch-case covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "switch (x) { case a: default: run(); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-switch-case",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-switch-case.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0539",
+      "added": "2026-12-26",
+      "title": "Flags breaking: a maximum number of lines of code per file",
+      "rationale": "sonarjs/max-lines covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = 1;\nconst b = 2;\nconst c = 3;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-lines",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-lines.test.ts",
+          "options": [
+            {
+              "maximum": 2
+            }
+          ]
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0540",
+      "added": "2026-12-26",
+      "title": "Flags breaking: a maximum number of lines of code per function",
+      "rationale": "sonarjs/max-lines-per-function covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f() {\n  one();\n  two();\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-lines-per-function",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-lines-per-function.test.ts",
+          "options": [
+            {
+              "maximum": 3
+            }
+          ]
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0541",
+      "added": "2026-12-26",
+      "title": "Flags: function parameters that are never read",
+      "rationale": "sonarjs/no-unused-function-argument covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a, b) { return a; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-function-argument",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-function-argument.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0542",
+      "added": "2026-12-26",
+      "title": "Flags: spreads that only build a throwaway copy",
+      "rationale": "unicorn/no-useless-spread covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [...[1, 2], 3];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-spread",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-spread.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0543",
+      "added": "2026-12-26",
+      "title": "Require a function to always return the same type",
+      "rationale": "sonarjs/function-return-type covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(x: boolean) { if (x) return \"a\"; return 1; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/function-return-type",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/function-return-type.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0544",
+      "added": "2026-12-26",
+      "title": "Flags: an `any` return type when the returned type is known",
+      "rationale": "sonarjs/no-return-type-any covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(): any { return \"a\"; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-return-type-any",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-return-type-any.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0545",
+      "added": "2026-12-26",
+      "title": "Flags: a boolean parameter that selects between two behaviours",
+      "rationale": "sonarjs/no-selector-parameter covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function save(draft: boolean) { if (draft) a(); else b(); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-selector-parameter",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-selector-parameter.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0546",
+      "added": "2026-12-26",
+      "title": "Flags: intersection members that change nothing",
+      "rationale": "sonarjs/no-useless-intersection covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "type A = string & any;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-intersection",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-intersection.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0547",
       "added": "2026-12-27",
       "title": "Flags: assertions outside a test case or hook",
       "rationale": "An assertion at module or suite level runs while tests are being collected: a failure takes down the whole file or is reported against no test. sonarjs/assertions-in-test-cases covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13312,7 +13781,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0529",
+      "id": "ILB-0548",
       "added": "2026-12-27",
       "title": "Flags: every test case to assert something",
       "rationale": "A test without an assertion passes whatever the code does. sonarjs/assertions-in-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13336,7 +13805,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0530",
+      "id": "ILB-0549",
       "added": "2026-12-27",
       "title": "Flags: async assertions to be awaited or returned",
       "rationale": "A promise assertion that is not awaited or returned can fail after the test has already passed. sonarjs/async-test-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13360,7 +13829,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0531",
+      "id": "ILB-0550",
       "added": "2026-12-27",
       "title": "Flags: chai assertions that can succeed for more than one reason",
       "rationale": "A negated or compound chai assertion such as `.not.include()` with several conditions can pass for a reason other than the one the test meant. sonarjs/chai-determinate-assertion covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13384,7 +13853,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0532",
+      "id": "ILB-0551",
       "added": "2026-12-27",
       "title": "Flags: asserting several conditions in one boolean assertion",
       "rationale": "`expect(a && b).to.be.true` hides which condition failed. sonarjs/composite-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13408,7 +13877,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0533",
+      "id": "ILB-0552",
       "added": "2026-12-27",
       "title": "Flags: Mocha timeouts above the largest timer delay",
       "rationale": "A delay above 2147483647 ms overflows the timer and silently disables the timeout. sonarjs/disabled-timeout covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13432,7 +13901,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0534",
+      "id": "ILB-0553",
       "added": "2026-12-27",
       "title": "Flags: skipping a test with an early return",
       "rationale": "A test that returns early is reported as passed although it checked nothing. sonarjs/explicit-test-skip covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13456,7 +13925,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0535",
+      "id": "ILB-0554",
       "added": "2026-12-27",
       "title": "Flags: assert.ok() instead of calling node:assert directly",
       "rationale": "`assert(x)` and `assert.ok(x)` do the same thing; the explicit name says what is checked. unicorn/consistent-assert covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13480,7 +13949,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0536",
+      "id": "ILB-0555",
       "added": "2026-12-27",
       "title": "Flags: Prefer RegExp#test() over match, search and exec when only existence is used",
       "rationale": "`match`, `search` and `exec` build a result only to be read as a boolean; `test` states the intent and allocates nothing. unicorn/prefer-regexp-test covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13504,7 +13973,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0537",
+      "id": "ILB-0556",
       "added": "2026-12-27",
       "title": "Flags: lifecycle hooks before the test cases of their suite",
       "rationale": "A hook declared between tests reads as if it applied only to the tests below it; it applies to all of them. sonarjs/hooks-before-test-cases covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13528,7 +13997,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0538",
+      "id": "ILB-0557",
       "added": "2026-12-27",
       "title": "Flags: passing the expected value where the actual value goes",
       "rationale": "Swapped arguments make the failure message claim the opposite of what happened. sonarjs/inverted-assertion-arguments covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13552,7 +14021,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0539",
+      "id": "ILB-0558",
       "added": "2026-12-27",
       "title": "Flags: code after the done() callback of a test",
       "rationale": "Code after `done()` runs after the runner has moved on, so its failures land on another test or nowhere. sonarjs/no-code-after-done covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13576,7 +14045,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0540",
+      "id": "ILB-0559",
       "added": "2026-12-27",
       "title": "Flags: debugging commands in UI tests",
       "rationale": "A left-over pause or debug call stops an unattended run. sonarjs/no-debug-commands-in-ui-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13600,7 +14069,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0541",
+      "id": "ILB-0560",
       "added": "2026-12-27",
       "title": "Flags: duplicate rows in a parameterized test",
       "rationale": "A repeated row runs the same test twice and usually means a case was meant to differ. sonarjs/no-duplicate-parameterized-test-case covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13624,7 +14093,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0542",
+      "id": "ILB-0561",
       "added": "2026-12-27",
       "title": "Flags: parameterized tests with no cases",
       "rationale": "A table with no rows declares no tests, and the suite stays green. sonarjs/no-empty-parameterized-test-dataset covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13648,7 +14117,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0543",
+      "id": "ILB-0562",
       "added": "2026-12-27",
       "title": "Flags: duplicate test titles within a suite",
       "rationale": "Two tests with one title cannot be told apart in a report. sonarjs/no-duplicate-test-title covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13672,7 +14141,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0544",
+      "id": "ILB-0563",
       "added": "2026-12-27",
       "title": "Flags: test files without a test",
       "rationale": "A test file without tests looks like coverage that is not there. sonarjs/no-empty-test-file covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13697,7 +14166,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0545",
+      "id": "ILB-0564",
       "added": "2026-12-27",
       "title": "Flags: empty test and suite titles",
       "rationale": "A blank title leaves a failure report with nothing to say. sonarjs/no-empty-test-title covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13721,7 +14190,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0546",
+      "id": "ILB-0565",
       "added": "2026-12-27",
       "title": "Flags: focused (.only) tests and suites",
       "rationale": "A committed `.only` silently skips the rest of the suite. sonarjs/no-exclusive-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13745,7 +14214,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0547",
+      "id": "ILB-0566",
       "added": "2026-12-27",
       "title": "Flags: fixed-duration waits in UI tests",
       "rationale": "A fixed sleep is slow when it is long enough and flaky when it is not. sonarjs/no-fixed-wait-in-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13769,7 +14238,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0548",
+      "id": "ILB-0567",
       "added": "2026-12-27",
       "title": "Flags: forced UI interactions in browser tests",
       "rationale": "`force: true` clicks what a user could not, so the test passes on a broken page. sonarjs/no-forced-browser-interaction covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13793,7 +14262,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0549",
+      "id": "ILB-0568",
       "added": "2026-12-27",
       "title": "Flags: equality assertions between incompatible types (needs type information)",
       "rationale": "Comparing values of types that can never be equal gives an assertion with a fixed result. Needs type information. sonarjs/no-incompatible-assertion-types covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13818,7 +14287,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0550",
+      "id": "ILB-0569",
       "added": "2026-12-27",
       "title": "Flags: assertions that are never completed",
       "rationale": "`expect(x)` without a matcher, or a matcher that is never called, checks nothing. sonarjs/no-incomplete-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13842,7 +14311,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0551",
+      "id": "ILB-0570",
       "added": "2026-12-27",
       "title": "Flags: interpolation in inline snapshots",
       "rationale": "An interpolated inline snapshot cannot be updated by the runner and no longer pins a value. sonarjs/no-interpolation-in-inline-snapshots covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13866,7 +14335,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0552",
+      "id": "ILB-0571",
       "added": "2026-12-27",
       "title": "Flags: mixing async functions and done callbacks in tests",
       "rationale": "A test that is both `async` and takes `done` has two ways to finish; runners reject or mis-time it. sonarjs/no-mixed-completion-style covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13890,7 +14359,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0553",
+      "id": "ILB-0572",
       "added": "2026-12-27",
       "title": "Flags: networkidle waits in Playwright tests",
       "rationale": "`networkidle` waits for silence, not for the page to be ready, and is a common source of flakiness. sonarjs/no-networkidle-wait covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13914,7 +14383,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0554",
+      "id": "ILB-0573",
       "added": "2026-12-27",
       "title": "Flags: assertions whose arguments repeat each other",
       "rationale": "Comparing an expression with itself always passes, or hides a typo. sonarjs/no-same-argument-assert covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13938,7 +14407,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0555",
+      "id": "ILB-0574",
       "added": "2026-12-27",
       "title": "Flags: skipping tests without an explanation",
       "rationale": "A skip with no reason is never picked up again. sonarjs/no-skipped-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13962,7 +14431,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0556",
+      "id": "ILB-0575",
       "added": "2026-12-27",
       "title": "Flags: assertions that always have the same result",
       "rationale": "An assertion on a literal passes or fails regardless of the code under test. sonarjs/no-trivial-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13986,7 +14455,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0557",
+      "id": "ILB-0576",
       "added": "2026-12-27",
       "title": "Flags: copy-pasted tests that differ only in values to be parameterized",
       "rationale": "Copied tests that differ only in values drift apart; a table keeps the logic once. sonarjs/parameterized-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14010,7 +14479,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0558",
+      "id": "ILB-0577",
       "added": "2026-12-27",
       "title": "Flags: non-retrying assertions after Cypress DOM queries",
       "rationale": "`.then()` runs once, so the assertion inside it is not retried the way `.should()` is. sonarjs/prefer-cypress-should covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14034,7 +14503,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0559",
+      "id": "ILB-0578",
       "added": "2026-12-27",
       "title": "Flags: the dedicated matcher where one exists",
       "rationale": "A dedicated matcher prints the value that failed instead of `expected false to be true`. sonarjs/prefer-specific-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14058,7 +14527,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0560",
+      "id": "ILB-0579",
       "added": "2026-12-27",
       "title": "Flags: configuring retries for flaky tests",
       "rationale": "Retries turn a flaky test into a passing one and hide the defect. sonarjs/stable-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14082,7 +14551,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0561",
+      "id": "ILB-0580",
       "added": "2026-12-27",
       "title": "Flags: synchronous exception assertions that cannot see the exception",
       "rationale": "A synchronous throw assertion around an async function, or around a value instead of a function, cannot see the exception. sonarjs/synchronous-exception-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14107,7 +14576,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0562",
+      "id": "ILB-0581",
       "added": "2026-12-27",
       "title": "Flags: async suite callbacks",
       "rationale": "Runners do not await a suite callback, so tests declared after an `await` are never registered. sonarjs/synchronous-suite-callback covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14131,7 +14600,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0563",
+      "id": "ILB-0582",
       "added": "2026-12-27",
       "title": "Flags: exception tests that accept any error",
       "rationale": "`toThrow()` with no argument accepts any error, including a typo in the test. sonarjs/test-check-exception covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14155,7 +14624,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0564",
+      "id": "ILB-0583",
       "added": "2026-12-27",
       "title": "Flags: queryBy* queries when waiting for an element to disappear",
       "rationale": "`getBy*` and `findBy*` throw before the removal can be observed. sonarjs/testing-library-prefer-query-by-disappearance covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14179,7 +14648,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0565",
+      "id": "ILB-0584",
       "added": "2026-12-27",
       "title": "Flags: getBy* to assert presence and queryBy* to assert absence",
       "rationale": "`queryBy*` returns null and `getBy*` throws, so each only suits one direction of a presence assertion. sonarjs/testing-library-query-assertion covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -14203,7 +14672,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0566",
+      "id": "ILB-0585",
       "added": "2026-12-27",
       "title": "Flags: vi.mock() at module scope",
       "rationale": "`vi.mock()` is hoisted to the top of the file, so a nested call runs at a different time than it reads. sonarjs/vitest-mock-at-module-scope covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

@@ -16,13 +16,13 @@ Move functions to the highest possible scope. This rule is part of [`eslint-plug
 
 ## Quick Summary
 
-| Aspect         | Details                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| **Severity**   | Warning (code quality)                                               |
-| **Auto-Fix**   | ❌ No (requires manual move)                                         |
-| **Category**   | Quality |
-| **ESLint MCP** | ✅ Optimized for ESLint MCP integration                              |
-| **Best For**   | Performance optimization, code organization                          |
+| Aspect         | Details                                     |
+| -------------- | ------------------------------------------- |
+| **Severity**   | Warning (code quality)                      |
+| **Auto-Fix**   | ❌ No (requires manual move)                |
+| **Category**   | Quality                                     |
+| **ESLint MCP** | ✅ Optimized for ESLint MCP integration     |
+| **Best For**   | Performance optimization, code organization |
 
 ## Rule Details
 
@@ -47,17 +47,17 @@ is its own, so using it does not tie the helper to the enclosing scope.
 
 ## Configuration
 
-| Option                | Type      | Default | Description                                                          |
-| --------------------- | --------- | ------- | -------------------------------------------------------------------- |
+| Option                | Type      | Default | Description                                                                    |
+| --------------------- | --------- | ------- | ------------------------------------------------------------------------------ |
 | `checkArrowFunctions` | `boolean` | `true`  | Check arrow helpers; `false` checks only function declarations and expressions |
 
 ### Why This Matters
 
-| Issue                     | Impact                          | Solution                  |
-| ------------------------- | ------------------------------- | ------------------------- |
-| ⚡ **Performance**        | Recreated on each call          | Move to outer scope       |
-| 📖 **Readability**        | Deep nesting                    | Flatten structure         |
-| 🧪 **Testability**        | Hard to test nested functions   | Extract for testing       |
+| Issue              | Impact                        | Solution            |
+| ------------------ | ----------------------------- | ------------------- |
+| ⚡ **Performance** | Recreated on each call        | Move to outer scope |
+| 📖 **Readability** | Deep nesting                  | Flatten structure   |
+| 🧪 **Testability** | Hard to test nested functions | Extract for testing |
 
 ## Examples
 
@@ -69,7 +69,7 @@ function outer() {
   function helper(x: number) {
     return x * 2;
   }
-  
+
   return [1, 2, 3].map(helper);
 }
 ```
@@ -88,7 +88,8 @@ function outer() {
 
 // Or when closure is needed (correct nesting)
 function createMultiplier(factor: number) {
-  return function multiply(x: number) {  // Uses factor from parent
+  return function multiply(x: number) {
+    // Uses factor from parent
     return x * factor;
   };
 }
@@ -113,6 +114,7 @@ function createMultiplier(factor: number) {
 ## Further Reading
 
 - **[Closures - MDN](https://developer.mozilla.org/en-US/docs/Web/JavaScript/Closures)** - JavaScript closures
+
 <WhenNotToUse />
 
 <FalseNegativeCTA />

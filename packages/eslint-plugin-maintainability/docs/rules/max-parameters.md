@@ -1,6 +1,6 @@
 ---
 title: max-parameters
-description: "Report functions that take more parameters than a caller can pass correctly."
+description: 'Report functions that take more parameters than a caller can pass correctly.'
 tags: ['quality', 'maintainability']
 category: quality
 autofix: suggestions
@@ -9,6 +9,7 @@ autofix: suggestions
 > **Keywords:** max parameters, max params, long parameter list, ESLint rule, JavaScript, TypeScript, SonarQube RSPEC-107
 
 <!-- @rule-summary -->
+
 Report a function that takes more than `max` parameters. A long positional parameter list is easy to call with arguments in the wrong order.
 <!-- @/rule-summary -->
 
@@ -16,12 +17,12 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ## Quick Summary
 
-| Aspect          | Details                                              |
-| --------------- | ---------------------------------------------------- |
-| **Severity**    | Error (code quality)                                 |
-| **Auto-Fix**    | ❌ No                                                |
-| **Category**    | Quality                                              |
-| **Suggestions** | 💡 Use an object parameter, extract a class, split   |
+| Aspect          | Details                                            |
+| --------------- | -------------------------------------------------- |
+| **Severity**    | Error (code quality)                               |
+| **Auto-Fix**    | ❌ No                                              |
+| **Category**    | Quality                                            |
+| **Suggestions** | 💡 Use an object parameter, extract a class, split |
 
 ## Rule Details
 
@@ -39,10 +40,10 @@ arrow-function class property.
 
 ## Configuration
 
-| Option                    | Type      | Default | Description                                                                 |
-| ------------------------- | --------- | ------- | --------------------------------------------------------------------------- |
-| `max`                     | `number`  | `4`     | Most parameters a function may take                                         |
-| `ignoreConstructors`      | `boolean` | `false` | Skip class constructors (their arity often comes from dependency injection) |
+| Option                    | Type      | Default | Description                                                                                |
+| ------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------ |
+| `max`                     | `number`  | `4`     | Most parameters a function may take                                                        |
+| `ignoreConstructors`      | `boolean` | `false` | Skip class constructors (their arity often comes from dependency injection)                |
 | `ignoreOverriddenMethods` | `boolean` | `false` | Skip methods and arrow properties marked `override` (the base class decides the signature) |
 
 With `ignoreConstructors`, a function declaration whose name starts with an
@@ -53,10 +54,17 @@ uppercase letter (an ES5 constructor function) is skipped as well.
 ### ❌ Incorrect
 
 ```typescript
-function createUser(name: string, email: string, age: number, role: Role, team: Team) {}
+function createUser(
+  name: string,
+  email: string,
+  age: number,
+  role: Role,
+  team: Team,
+) {}
 
 class Cart {
-  total = (a: number, b: number, c: number, d: number, e: number) => a + b + c + d + e;
+  total = (a: number, b: number, c: number, d: number, e: number) =>
+    a + b + c + d + e;
 }
 ```
 
@@ -66,7 +74,13 @@ class Cart {
 function createUser({ name, email, age, role, team }: NewUser) {}
 
 // `this` is not a parameter a caller passes
-function onClick(this: HTMLElement, a: number, b: number, c: number, d: number) {}
+function onClick(
+  this: HTMLElement,
+  a: number,
+  b: number,
+  c: number,
+  d: number,
+) {}
 
 // With { ignoreOverriddenMethods: true }
 class Admin extends User {
@@ -81,7 +95,10 @@ class Admin extends User {
 export default [
   {
     rules: {
-      'maintainability/max-parameters': ['error', { max: 5, ignoreConstructors: true }],
+      'maintainability/max-parameters': [
+        'error',
+        { max: 5, ignoreConstructors: true },
+      ],
     },
   },
 ];
@@ -105,5 +122,11 @@ signature, an overload signature or a function type has no body to refactor.
 
 ```typescript
 // ❌ NOT DETECTED
-declare function legacy(a: number, b: number, c: number, d: number, e: number): void;
+declare function legacy(
+  a: number,
+  b: number,
+  c: number,
+  d: number,
+  e: number,
+): void;
 ```

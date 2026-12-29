@@ -8,8 +8,8 @@ autofix: suggestions
 
 > **Keywords:** code duplication, DRY principle, CWE-1104, ESLint rule, duplicate code, refactoring, SonarQube, auto-fix, LLM-optimized, code quality
 
-
 <!-- @rule-summary -->
+
 Detects duplicate function implementations with DRY refactoring suggestions
 <!-- @/rule-summary -->
 
@@ -24,7 +24,7 @@ Detects duplicate function implementations with DRY refactoring suggestions. Thi
 | **CWE Reference** | CWE-1104 (Code Duplication)                    |
 | **Severity**      | Medium (code quality)                          |
 | **Auto-Fix**      | ⚠️ Suggests fixes (manual application)         |
-| **Category**   | Quality |
+| **Category**      | Quality                                        |
 | **ESLint MCP**    | ✅ Optimized for ESLint MCP integration        |
 | **Best For**      | Large codebases, teams refactoring legacy code |
 
@@ -70,12 +70,12 @@ flowchart TD
 
 ## Configuration
 
-| Option                | Type      | Default | Description                               |
-| --------------------- | --------- | ------- | ----------------------------------------- |
-| `minLines`            | `number`  | `3`     | Minimum lines to consider for duplication |
-| `similarityThreshold` | `number`  | `0.9`   | Similarity threshold (0.5-1.0)            |
-| `ignoreTestFiles`     | `boolean` | `true`  | Ignore test files (`*.test.*`, `*.spec.*`, test directories) |
-| `ignoreGeneratedFiles` | `boolean` | `true` | Ignore files whose leading comment declares them generated (`@generated`) |
+| Option                 | Type      | Default | Description                                                               |
+| ---------------------- | --------- | ------- | ------------------------------------------------------------------------- |
+| `minLines`             | `number`  | `3`     | Minimum lines to consider for duplication                                 |
+| `similarityThreshold`  | `number`  | `0.9`   | Similarity threshold (0.5-1.0)                                            |
+| `ignoreTestFiles`      | `boolean` | `true`  | Ignore test files (`*.test.*`, `*.spec.*`, test directories)              |
+| `ignoreGeneratedFiles` | `boolean` | `true`  | Ignore files whose leading comment declares them generated (`@generated`) |
 
 Functions are compared within one file, as implementations: whitespace, line
 breaks and comments are layout, so a reformatted copy matches its original

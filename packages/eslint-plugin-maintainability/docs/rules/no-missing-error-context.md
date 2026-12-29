@@ -1,6 +1,6 @@
 ---
 title: no-missing-error-context
-description: "Report a thrown value the code proves carries no message, or no stack trace when that is required."
+description: 'Report a thrown value the code proves carries no message, or no stack trace when that is required.'
 tags: ['quality', 'maintainability', 'error-handling']
 category: quality
 autofix: suggestions
@@ -9,6 +9,7 @@ autofix: suggestions
 > **Keywords:** no missing error context, throw, error message, stack trace, error-handling, ESLint rule, SonarQube RSPEC-1128
 
 <!-- @rule-summary -->
+
 Report a `throw` whose value the code proves carries no message (and, with `requireStackTrace`, one that is not an Error and so has no stack).
 <!-- @/rule-summary -->
 
@@ -16,12 +17,12 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ## Quick Summary
 
-| Aspect          | Details                                    |
-| --------------- | ------------------------------------------ |
-| **Severity**    | Error (code quality)                       |
-| **Auto-Fix**    | ❌ No                                      |
-| **Category**    | Error-handling                             |
-| **Suggestions** | ✅ Add a message, throw an Error instance  |
+| Aspect          | Details                                   |
+| --------------- | ----------------------------------------- |
+| **Severity**    | Error (code quality)                      |
+| **Auto-Fix**    | ❌ No                                     |
+| **Category**    | Error-handling                            |
+| **Suggestions** | ✅ Add a message, throw an Error instance |
 
 ## Rule Details
 
@@ -48,11 +49,11 @@ whether its name ends in "Error".
 
 ## Configuration
 
-| Option              | Type      | Default | Description                                   |
-| ------------------- | --------- | ------- | --------------------------------------------- |
-| `requireMessage`    | `boolean` | `true`  | Report thrown values with no message          |
-| `requireStackTrace` | `boolean` | `false` | Report thrown values that are not Errors      |
-| `ignoreInTests`     | `boolean` | `true`  | Skip `*.test.*` / `*.spec.*` files            |
+| Option              | Type      | Default | Description                              |
+| ------------------- | --------- | ------- | ---------------------------------------- |
+| `requireMessage`    | `boolean` | `true`  | Report thrown values with no message     |
+| `requireStackTrace` | `boolean` | `false` | Report thrown values that are not Errors |
+| `ignoreInTests`     | `boolean` | `true`  | Skip `*.test.*` / `*.spec.*` files       |
 
 ## Examples
 
@@ -99,7 +100,10 @@ try {
 export default [
   {
     rules: {
-      'maintainability/no-missing-error-context': ['error', { requireStackTrace: true }],
+      'maintainability/no-missing-error-context': [
+        'error',
+        { requireStackTrace: true },
+      ],
     },
   },
 ];

@@ -8,8 +8,8 @@ autofix: suggestions
 
 > **Keywords:** cognitive complexity, code complexity, SonarQube, ESLint rule, code maintainability, refactoring, code quality, auto-fix, LLM-optimized
 
-
 <!-- @rule-summary -->
+
 Enforces a maximum cognitive complexity threshold with refactoring guidance
 <!-- @/rule-summary -->
 
@@ -23,7 +23,7 @@ Enforces a maximum cognitive complexity threshold with refactoring guidance. Thi
 | -------------- | ------------------------------------------------------------------ |
 | **Severity**   | Warning (code quality)                                             |
 | **Auto-Fix**   | ⚠️ Suggests fixes (manual application)                             |
-| **Category**   | Quality |
+| **Category**   | Quality                                                            |
 | **ESLint MCP** | ✅ Optimized for ESLint MCP integration                            |
 | **Best For**   | All projects, especially large codebases requiring maintainability |
 
@@ -77,14 +77,14 @@ flowchart TD
 
 ### Complexity Factors
 
-| Factor            | Weight         | Example                        |
-| ----------------- | -------------- | ------------------------------ |
-| Conditionals      | +1             | `if`, `else if`, `else`, `? :`, `??` |
-| Loops             | +1             | `for`, `while`, `do-while`     |
-| Switches          | +1 per case    | `switch` statement cases       |
-| Nesting           | +nesting level | Nested `if` inside `for`       |
-| Logical Operators | +1             | `&&`, `\|\|` (sequence breaks) |
-| Catch blocks      | +1             | `catch` in try-catch           |
+| Factor            | Weight         | Example                                                                                      |
+| ----------------- | -------------- | -------------------------------------------------------------------------------------------- |
+| Conditionals      | +1             | `if`, `else if`, `else`, `? :`, `??`                                                         |
+| Loops             | +1             | `for`, `while`, `do-while`                                                                   |
+| Switches          | +1 per case    | `switch` statement cases                                                                     |
+| Nesting           | +nesting level | Nested `if` inside `for`                                                                     |
+| Logical Operators | +1             | `&&`, `\|\|` (sequence breaks)                                                               |
+| Catch blocks      | +1             | `catch` in try-catch                                                                         |
 | Recursion         | +1             | A call that reaches the function's own binding (a local that shares its name does not count) |
 
 ## Error Message Format

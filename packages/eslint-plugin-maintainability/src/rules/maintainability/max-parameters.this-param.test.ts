@@ -32,8 +32,14 @@ const count = (code: string): number =>
       [
         {
           files: ['**/*.ts'],
-          languageOptions: { parser: tsParser as never, ecmaVersion: 2022, sourceType: 'module' },
-          plugins: { m: { rules: { 'max-parameters': maxParameters as never } } },
+          languageOptions: {
+            parser: tsParser as never,
+            ecmaVersion: 2022,
+            sourceType: 'module',
+          },
+          plugins: {
+            m: { rules: { 'max-parameters': maxParameters as never } },
+          },
           rules: { 'm/max-parameters': 'error' },
         },
       ],

@@ -2441,12 +2441,47 @@
     },
     "maintainability": {
       "rules": {
+        "utils/code-lines": {
+          "score": 100,
+          "killed": 16,
+          "survived": 0,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "maintainability/function-return-type": {
+          "score": 76.8,
+          "killed": 73,
+          "survived": 20,
+          "noCoverage": 2,
+          "timeout": 0
+        },
+        "maintainability/max-lines": {
+          "score": 88.8,
+          "killed": 16,
+          "survived": 2,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/max-lines-per-function": {
+          "score": 84.7,
+          "killed": 61,
+          "survived": 11,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "maintainability/max-nested-calls": {
           "score": 100,
           "killed": 27,
           "survived": 0,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "maintainability/no-dead-store": {
+          "score": 83.8,
+          "killed": 218,
+          "survived": 43,
+          "noCoverage": 0,
+          "timeout": 6
         },
         "maintainability/no-intermediate-array-in-for-of": {
           "score": 88.8,
@@ -2476,10 +2511,38 @@
           "noCoverage": 0,
           "timeout": 6
         },
+        "maintainability/no-redundant-optional": {
+          "score": 100,
+          "killed": 24,
+          "survived": 0,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "maintainability/no-repeated-call-wrappers": {
           "score": 96.1,
           "killed": 101,
           "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-return-type-any": {
+          "score": 97.5,
+          "killed": 40,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-selector-parameter": {
+          "score": 91.6,
+          "killed": 88,
+          "survived": 8,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-small-switch": {
+          "score": 86.4,
+          "killed": 32,
+          "survived": 5,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2588,6 +2651,13 @@
           "noCoverage": 0,
           "timeout": 3
         },
+        "maintainability/no-unused-function-argument": {
+          "score": 85.7,
+          "killed": 54,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "maintainability/no-unused-iterator-helper": {
           "score": 84.7,
           "killed": 141,
@@ -2599,6 +2669,13 @@
           "score": 87.7,
           "killed": 86,
           "survived": 12,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-unused-vars": {
+          "score": 76.3,
+          "killed": 87,
+          "survived": 27,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2630,10 +2707,24 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "maintainability/no-useless-concat": {
+          "score": 84.8,
+          "killed": 56,
+          "survived": 10,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "maintainability/no-useless-delete-check": {
           "score": 88,
           "killed": 184,
           "survived": 25,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-else": {
+          "score": 93,
+          "killed": 241,
+          "survived": 18,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2648,6 +2739,13 @@
           "score": 96.2,
           "killed": 26,
           "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-intersection": {
+          "score": 89.1,
+          "killed": 74,
+          "survived": 9,
           "noCoverage": 0,
           "timeout": 0
         },
@@ -2672,9 +2770,51 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "maintainability/no-useless-override": {
+          "score": 88.9,
+          "killed": 232,
+          "survived": 29,
+          "noCoverage": 0,
+          "timeout": 1
+        },
         "maintainability/no-useless-recursion": {
           "score": 92.6,
           "killed": 88,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-set-construction": {
+          "score": 93.1,
+          "killed": 231,
+          "survived": 17,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "maintainability/no-useless-spread": {
+          "score": 85,
+          "killed": 323,
+          "survived": 57,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-switch-case": {
+          "score": 83,
+          "killed": 83,
+          "survived": 17,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "maintainability/no-useless-template-literals": {
+          "score": 87.6,
+          "killed": 85,
+          "survived": 11,
+          "noCoverage": 1,
+          "timeout": 0
+        },
+        "maintainability/unused-import": {
+          "score": 83.3,
+          "killed": 35,
           "survived": 7,
           "noCoverage": 0,
           "timeout": 0

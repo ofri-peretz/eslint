@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-29",
   "totalPlugins": 34,
-  "totalRules": 865,
-  "oxlintCompatible": 862,
+  "totalRules": 884,
+  "oxlintCompatible": 881,
   "oxlintPartial": 0,
   "oxlintBlocked": 3,
   "plugins": [
@@ -1909,7 +1909,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 62,
+      "ruleCount": 81,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1954,7 +1954,25 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/function-return-type",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
           "name": "maintainability/identical-functions",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/max-lines-per-function",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/max-lines",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1979,6 +1997,12 @@
         },
         {
           "name": "maintainability/nested-complexity-hotspots",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-dead-store",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -2074,6 +2098,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-redundant-optional",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
           "name": "maintainability/no-redundant-promise-wrap",
           "portability": "compatible",
           "blockers": [],
@@ -2086,6 +2116,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-return-type-any",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
           "name": "maintainability/no-same-line-if",
           "portability": "compatible",
           "blockers": [],
@@ -2093,6 +2129,18 @@
         },
         {
           "name": "maintainability/no-same-value-returns",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-selector-parameter",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "maintainability/no-small-switch",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -2194,6 +2242,12 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-unused-function-argument",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-unused-iterator-helper",
           "portability": "compatible",
           "blockers": [],
@@ -2201,6 +2255,12 @@
         },
         {
           "name": "maintainability/no-unused-properties",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-unused-vars",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -2230,7 +2290,19 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-useless-concat",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "maintainability/no-useless-delete-check",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-else",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -2246,6 +2318,12 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-intersection",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "maintainability/no-useless-iterator-to-array",
@@ -2266,10 +2344,40 @@
           "isTypeAware": false
         },
         {
+          "name": "maintainability/no-useless-override",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
           "name": "maintainability/no-useless-recursion",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-set-construction",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-spread",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-switch-case",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/no-useless-template-literals",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "maintainability/prefer-direct-boolean-return",
@@ -2279,6 +2387,12 @@
         },
         {
           "name": "maintainability/prefer-merged-if",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "maintainability/unused-import",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -5842,16 +5956,21 @@
       "consistent-function-scoping",
       "error-message",
       "expression-complexity",
+      "function-return-type",
       "identical-functions",
       "maintainability/cognitive-complexity",
       "maintainability/consistent-function-scoping",
       "maintainability/error-message",
       "maintainability/expression-complexity",
+      "maintainability/function-return-type",
       "maintainability/identical-functions",
+      "maintainability/max-lines",
+      "maintainability/max-lines-per-function",
       "maintainability/max-nested-calls",
       "maintainability/max-parameters",
       "maintainability/max-switch-cases",
       "maintainability/nested-complexity-hotspots",
+      "maintainability/no-dead-store",
       "maintainability/no-duplicate-string",
       "maintainability/no-intermediate-array-in-for-of",
       "maintainability/no-lonely-if",
@@ -5868,11 +5987,15 @@
       "maintainability/no-redundant-boolean",
       "maintainability/no-redundant-comparison",
       "maintainability/no-redundant-jump",
+      "maintainability/no-redundant-optional",
       "maintainability/no-redundant-promise-wrap",
       "maintainability/no-repeated-call-wrappers",
+      "maintainability/no-return-type-any",
       "maintainability/no-same-line-if",
       "maintainability/no-same-value-returns",
+      "maintainability/no-selector-parameter",
       "maintainability/no-silent-errors",
+      "maintainability/no-small-switch",
       "maintainability/no-unhandled-promise",
       "maintainability/no-unnecessary-array-flat-depth",
       "maintainability/no-unnecessary-array-flat-map",
@@ -5890,25 +6013,39 @@
       "maintainability/no-unnecessary-string-trim",
       "maintainability/no-unreadable-iife",
       "maintainability/no-unused-builtin-method-return",
+      "maintainability/no-unused-function-argument",
       "maintainability/no-unused-iterator-helper",
       "maintainability/no-unused-properties",
+      "maintainability/no-unused-vars",
       "maintainability/no-useless-boolean-cast",
       "maintainability/no-useless-coercion",
       "maintainability/no-useless-collection-argument",
       "maintainability/no-useless-compound-assignment",
+      "maintainability/no-useless-concat",
       "maintainability/no-useless-delete-check",
+      "maintainability/no-useless-else",
       "maintainability/no-useless-error-capture-stack-trace",
       "maintainability/no-useless-fallback-in-spread",
+      "maintainability/no-useless-intersection",
       "maintainability/no-useless-iterator-to-array",
       "maintainability/no-useless-length-check",
       "maintainability/no-useless-logical-operand",
+      "maintainability/no-useless-override",
       "maintainability/no-useless-recursion",
+      "maintainability/no-useless-set-construction",
+      "maintainability/no-useless-spread",
+      "maintainability/no-useless-switch-case",
+      "maintainability/no-useless-template-literals",
       "maintainability/prefer-direct-boolean-return",
       "maintainability/prefer-merged-if",
+      "maintainability/unused-import",
+      "max-lines",
+      "max-lines-per-function",
       "max-nested-calls",
       "max-parameters",
       "max-switch-cases",
       "nested-complexity-hotspots",
+      "no-dead-store",
       "no-duplicate-string",
       "no-intermediate-array-in-for-of",
       "no-lonely-if",
@@ -5925,11 +6062,15 @@
       "no-redundant-boolean",
       "no-redundant-comparison",
       "no-redundant-jump",
+      "no-redundant-optional",
       "no-redundant-promise-wrap",
       "no-repeated-call-wrappers",
+      "no-return-type-any",
       "no-same-line-if",
       "no-same-value-returns",
+      "no-selector-parameter",
       "no-silent-errors",
+      "no-small-switch",
       "no-unhandled-promise",
       "no-unnecessary-array-flat-depth",
       "no-unnecessary-array-flat-map",
@@ -5947,21 +6088,32 @@
       "no-unnecessary-string-trim",
       "no-unreadable-iife",
       "no-unused-builtin-method-return",
+      "no-unused-function-argument",
       "no-unused-iterator-helper",
       "no-unused-properties",
+      "no-unused-vars",
       "no-useless-boolean-cast",
       "no-useless-coercion",
       "no-useless-collection-argument",
       "no-useless-compound-assignment",
+      "no-useless-concat",
       "no-useless-delete-check",
+      "no-useless-else",
       "no-useless-error-capture-stack-trace",
       "no-useless-fallback-in-spread",
+      "no-useless-intersection",
       "no-useless-iterator-to-array",
       "no-useless-length-check",
       "no-useless-logical-operand",
+      "no-useless-override",
       "no-useless-recursion",
+      "no-useless-set-construction",
+      "no-useless-spread",
+      "no-useless-switch-case",
+      "no-useless-template-literals",
       "prefer-direct-boolean-return",
-      "prefer-merged-if"
+      "prefer-merged-if",
+      "unused-import"
     ],
     "mcp-sdk-security": [
       "no-code-injection-in-tool",
@@ -6018,7 +6170,6 @@
       "prefer-math-trunc",
       "prefer-promise-shorthand",
       "prefer-reflect-apply",
-      "prefer-regexp-test",
       "prefer-string-slice",
       "prefer-string-trim-start-end",
       "prefer-template-literal",
@@ -6630,46 +6781,6 @@
       "no-public-storage-bucket",
       "no-service-role-key-in-client",
       "require-auth-error-check"
-    ],
-    "test-quality": [
-      "no-assertion-in-cypress-then",
-      "no-assertion-outside-test",
-      "no-async-suite-callback",
-      "no-async-test-with-done",
-      "no-bare-assert-call",
-      "no-code-after-done",
-      "no-compound-assertion",
-      "no-duplicate-parameterized-test-case",
-      "no-duplicate-test-title",
-      "no-early-return-test-skip",
-      "no-empty-parameterized-test-dataset",
-      "no-empty-test-file",
-      "no-empty-test-title",
-      "no-exclusive-tests",
-      "no-fixed-wait",
-      "no-forced-ui-interaction",
-      "no-incompatible-assertion-types",
-      "no-incomplete-assertion",
-      "no-indeterminate-chai-assertion",
-      "no-interpolated-inline-snapshot",
-      "no-invalid-disappearance-query",
-      "no-inverted-assertion-arguments",
-      "no-mismatched-presence-query",
-      "no-nested-vitest-mock",
-      "no-networkidle-wait",
-      "no-oversized-mocha-timeout",
-      "no-self-comparison-assertion",
-      "no-test-retries",
-      "no-trivial-assertion",
-      "no-ui-test-debug-command",
-      "no-unawaited-async-assertion",
-      "no-unexplained-test-skip",
-      "no-unspecific-exception-assertion",
-      "no-unthrowable-exception-assertion",
-      "prefer-parameterized-tests",
-      "prefer-specific-assertion",
-      "require-hooks-before-test-cases",
-      "require-test-assertion"
     ],
     "typeorm-security": [
       "no-hardcoded-credentials",

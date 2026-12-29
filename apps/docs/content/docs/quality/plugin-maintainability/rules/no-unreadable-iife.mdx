@@ -16,13 +16,13 @@ Disallow unreadable IIFE (Immediately Invoked Function Expression) patterns. Thi
 
 ## Quick Summary
 
-| Aspect         | Details                                                              |
-| -------------- | -------------------------------------------------------------------- |
-| **Severity**   | Warning (code quality)                                               |
-| **Auto-Fix**   | ❌ No (requires refactoring)                                         |
-| **Category**   | Quality |
-| **ESLint MCP** | ✅ Optimized for ESLint MCP integration                              |
-| **Best For**   | Code readability, avoiding confusing patterns                        |
+| Aspect         | Details                                       |
+| -------------- | --------------------------------------------- |
+| **Severity**   | Warning (code quality)                        |
+| **Auto-Fix**   | ❌ No (requires refactoring)                  |
+| **Category**   | Quality                                       |
+| **ESLint MCP** | ✅ Optimized for ESLint MCP integration       |
+| **Best For**   | Code readability, avoiding confusing patterns |
 
 ## Rule Details
 
@@ -42,10 +42,10 @@ standard pattern.
 
 ## Configuration
 
-| Option               | Type      | Default | Description                                                                 |
-| -------------------- | --------- | ------- | --------------------------------------------------------------------------- |
-| `maxStatements`      | `number`  | `3`     | Most statements the IIFE body may hold                                      |
-| `maxDepth`           | `number`  | `2`     | Deepest control-flow nesting allowed inside the IIFE                        |
+| Option               | Type      | Default | Description                                                                                                     |
+| -------------------- | --------- | ------- | --------------------------------------------------------------------------------------------------------------- |
+| `maxStatements`      | `number`  | `3`     | Most statements the IIFE body may hold                                                                          |
+| `maxDepth`           | `number`  | `2`     | Deepest control-flow nesting allowed inside the IIFE                                                            |
 | `allowReturningIIFE` | `boolean` | `true`  | An IIFE that returns a value is a scoped initializer: its statement count is not checked (its nesting still is) |
 
 ## Examples
