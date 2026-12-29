@@ -133,6 +133,22 @@ flowchart TD
 ```
 
 
+## Express file responses
+
+`res.sendFile` and `res.download` read a file too, so a request value in their
+path is reported. The response is recognised by its position (the handler
+parameter right after the request), not by its name.
+
+```javascript
+res.sendFile(path.join(__dirname, 'files', req.query.f)); // reported
+res.download('files/' + req.query.f); // reported
+
+res.sendFile(req.query.f, { root: FILES_DIR }); // silent — Express confines it to root
+res.sendFile(path.join(FILES_DIR, path.basename(req.query.f))); // silent
+```
+
+`root` is honoured by `download` in Express 4 and 5.
+
 ## Error Message Format
 
 The rule provides **LLM-optimized error messages** (Compact 2-line format) with actionable security guidance:

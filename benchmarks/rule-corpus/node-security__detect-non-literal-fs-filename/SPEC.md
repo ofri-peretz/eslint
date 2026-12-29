@@ -101,6 +101,11 @@ request root.
 `rmdir`, `mkdir`, `readdir`, `stat`, `lstat`, `copyFile`, `rename`, `truncate`,
 `realpath`, `access`, plus the `fs/promises` and `fs.promises` spellings of each.
 
+`res.sendFile` and `res.download` are sinks too, when the path holds a value of
+the request parameter just before `res`. Not findings: the `root` option (Express
+confines the path to it), `path.basename()`, a constant, and `sendFile` on
+anything that is not that parameter.
+
 ---
 
 ## 3. FALSE POSITIVES — must NOT report
