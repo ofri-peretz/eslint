@@ -501,16 +501,10 @@ describe('no-weak-hash-algorithm', () => {
       },
       // Invalid: Direct md5() function call (lines 83-85, 205-221)
       {
+        name: 'a bare md5 helper given a password',
         code: 'md5(password);',
         options: UNCLASSIFIED,
-        errors: [
-          {
-            messageId: 'weakHashAlgorithm',
-            suggestions: [
-              { messageId: 'useSha256', output: 'sha256(password);' },
-            ],
-          },
-        ],
+        errors: [{ messageId: 'weakPasswordHash', suggestions: [] }],
       },
       // Invalid: Direct md4() function call
       {
@@ -814,26 +808,9 @@ describe('no-weak-hash-algorithm', () => {
         // Hashing a password with MD5 is the shape CWE-327 is about, and it is
         // visible from the argument alone.
         {
+          name: 'a password hashed with MD5 and stored under a neutral name',
           code: `const digest = crypto.createHash('md5').update(password).digest('hex');`,
-          errors: [
-            {
-              messageId: 'weakHashAlgorithm',
-              suggestions: [
-                {
-                  messageId: 'useSha256',
-                  output: `const digest = crypto.createHash("sha256").update(password).digest('hex');`,
-                },
-                {
-                  messageId: 'useSha512',
-                  output: `const digest = crypto.createHash("sha512").update(password).digest('hex');`,
-                },
-                {
-                  messageId: 'useSha3',
-                  output: `const digest = crypto.createHash("sha3-256").update(password).digest('hex');`,
-                },
-              ],
-            },
-          ],
+          errors: [{ messageId: 'weakPasswordHash', suggestions: [] }],
         },
         // Visible from what the digest is STORED as.
         {
@@ -913,18 +890,9 @@ describe('no-weak-hash-algorithm', () => {
         },
         // The hashed input read as a MEMBER rather than a bare identifier.
         {
+          name: 'a bare md5 helper given a user password',
           code: `const d = md5(user.password);`,
-          errors: [
-            {
-              messageId: 'weakHashAlgorithm',
-              suggestions: [
-                {
-                  messageId: 'useSha256',
-                  output: `const d = sha256(user.password);`,
-                },
-              ],
-            },
-          ],
+          errors: [{ messageId: 'weakPasswordHash', suggestions: [] }],
         },
         // The enclosing function is an object-literal method.
         {
@@ -1107,6 +1075,13 @@ const weak = (code: string, algorithm = 'md5') => ({
   })),
 });
 
+/** A password report: its own advice, and no algorithm swap offered. */
+const weakPassword = (algorithm = 'MD5') => ({
+  messageId: 'weakPasswordHash' as const,
+  data: { algorithm },
+  suggestions: [],
+});
+
 ruleTester.run('mutation-guided edges', noWeakHashAlgorithm, {
   valid: [
     {
@@ -1154,14 +1129,14 @@ ruleTester.run('mutation-guided edges', noWeakHashAlgorithm, {
       name: 'a password hash in a test path is reported without allowInTests',
       code: PASSWORD_MD5,
       filename: 'test/auth.test.ts',
-      errors: [weak(PASSWORD_MD5)],
+      errors: [weakPassword()],
     },
     {
       name: 'a password hash outside a test path is reported even with allowInTests',
       code: PASSWORD_MD5,
       filename: 'src/auth.ts',
       options: [{ allowInTests: true }],
-      errors: [weak(PASSWORD_MD5)],
+      errors: [weakPassword()],
     },
     {
       name: 'a digest assigned to a signature variable is a security use',
@@ -1191,23 +1166,18 @@ ruleTester.run('mutation-guided edges', noWeakHashAlgorithm, {
     {
       name: 'a digest compared to a variable is not stored under that name',
       code: COMPARED_TO_ETAG,
-      errors: [weak(COMPARED_TO_ETAG)],
+      errors: [weakPassword()],
     },
     {
       name: 'a numeric object key names nothing, so the password input decides',
       code: NUMERIC_KEY,
-      errors: [weak(NUMERIC_KEY)],
+      errors: [weakPassword()],
     },
     {
       name: 'an additional weak algorithm is reported under its own name',
       code: PASSWORD_WHIRLPOOL,
       options: [{ additionalWeakAlgorithms: ['whirlpool'] }],
-      errors: [
-        {
-          ...weak(PASSWORD_WHIRLPOOL, 'whirlpool'),
-          data: { algorithm: 'WHIRLPOOL', replacement: 'sha256' },
-        },
-      ],
+      errors: [weakPassword('WHIRLPOOL')],
     },
     {
       name: 'a local digest helper that calls other functions is still not an HMAC',
@@ -1245,22 +1215,9 @@ ruleTester.run(
         code: `const d = crypto.createHash('sha-1').update(password).digest('hex');`,
         errors: [
           {
-            messageId: 'weakHashAlgorithm',
-            data: { algorithm: 'SHA-1', replacement: 'sha256' },
-            suggestions: [
-              {
-                messageId: 'useSha256',
-                output: `const d = crypto.createHash("sha256").update(password).digest('hex');`,
-              },
-              {
-                messageId: 'useSha512',
-                output: `const d = crypto.createHash("sha512").update(password).digest('hex');`,
-              },
-              {
-                messageId: 'useSha3',
-                output: `const d = crypto.createHash("sha3-256").update(password).digest('hex');`,
-              },
-            ],
+            messageId: 'weakPasswordHash',
+            data: { algorithm: 'SHA-1' },
+            suggestions: [],
           },
         ],
       },
@@ -1269,22 +1226,9 @@ ruleTester.run(
         code: `const d = crypto.createHash('SHA-1').update(password).digest('hex');`,
         errors: [
           {
-            messageId: 'weakHashAlgorithm',
-            data: { algorithm: 'SHA-1', replacement: 'sha256' },
-            suggestions: [
-              {
-                messageId: 'useSha256',
-                output: `const d = crypto.createHash("sha256").update(password).digest('hex');`,
-              },
-              {
-                messageId: 'useSha512',
-                output: `const d = crypto.createHash("sha512").update(password).digest('hex');`,
-              },
-              {
-                messageId: 'useSha3',
-                output: `const d = crypto.createHash("sha3-256").update(password).digest('hex');`,
-              },
-            ],
+            messageId: 'weakPasswordHash',
+            data: { algorithm: 'SHA-1' },
+            suggestions: [],
           },
         ],
       },

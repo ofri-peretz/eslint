@@ -24,7 +24,12 @@ import {
 import { makeNameTest } from '../../utils/names';
 import { resolveConstantString } from '../../utils/const-value';
 
-type MessageIds = 'weakHashAlgorithm' | 'useSha256' | 'useSha512' | 'useSha3';
+type MessageIds =
+  | 'weakHashAlgorithm'
+  | 'weakPasswordHash'
+  | 'useSha256'
+  | 'useSha512'
+  | 'useSha3';
 
 export interface Options {
   /** Additional weak algorithms to detect. Default: [] */
@@ -401,6 +406,29 @@ function hashInputNames(node: TSESTree.CallExpression): string[] {
   return names;
 }
 
+/**
+ * Does this name a password itself? `passwordResetToken` names a token, and a
+ * fast hash is the right one for a random token.
+ */
+function isPasswordName(name: string | null): boolean {
+  return (
+    name !== null && /passw(?:or)?d/i.test(name) && !/token|reset/i.test(name)
+  );
+}
+
+/**
+ * Is a password being hashed here? Reads the same places `hasSecurityUse` does.
+ */
+function hashesPassword(node: TSESTree.CallExpression): boolean {
+  const stored = assignedName(node);
+  return (
+    [stored, comparedName(node), ...hashInputNames(node)].some(
+      isPasswordName,
+    ) ||
+    (stored === null && isPasswordName(enclosingFunctionName(node)))
+  );
+}
+
 /** The name of the nearest enclosing function, however it was declared. */
 function enclosingFunctionName(node: TSESTree.Node): string | null {
   let current: TSESTree.Node | undefined = node.parent;
@@ -489,6 +517,19 @@ export const noWeakHashAlgorithm = createRule<RuleOptions, MessageIds>({
         fix: 'Replace with {{replacement}}: crypto.createHash("{{replacement}}").update(data). If this hash is an identifier rather than a security control — an EVALSHA key, an ETag, a cache key — store it under one of the nonCryptographicNames instead.',
         documentationLink:
           'https://owasp.org/www-community/vulnerabilities/Weak_Cryptography',
+      }),
+      // No SHA-2 here and no suggestion: any fast hash is wrong for a password,
+      // and swapping the algorithm would silence the rule on code still broken.
+      weakPasswordHash: formatLLMMessage({
+        icon: MessageIcons.SECURITY,
+        issueName: 'Weak password hash',
+        cwe: 'CWE-327',
+        description:
+          'Password hashed with {{algorithm}}. {{algorithm}} is fast, so stolen hashes can be guessed offline.',
+        severity: 'HIGH',
+        fix: 'Use a slow, salted hash: crypto.scrypt(password, salt, 64, callback) with a new crypto.randomBytes(16) salt for each password, or argon2. Compare with crypto.timingSafeEqual. SHA-256 is also too fast for passwords.',
+        documentationLink:
+          'https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html',
       }),
       useSha256: formatLLMMessage({
         icon: MessageIcons.INFO,
@@ -747,6 +788,14 @@ export const noWeakHashAlgorithm = createRule<RuleOptions, MessageIds>({
       );
     }
 
+    function reportPassword(node: TSESTree.Node, weak: WeakHashPattern) {
+      context.report({
+        node,
+        messageId: 'weakPasswordHash',
+        data: { algorithm: weak.name },
+      });
+    }
+
     /** Is a `sha256` callable wherever this weak helper is? */
     function canCallSha256(callee: TSESTree.Node): boolean {
       const scope = context.sourceCode.getScope(callee);
@@ -809,6 +858,10 @@ export const noWeakHashAlgorithm = createRule<RuleOptions, MessageIds>({
             funcName,
             additionalWeakAlgorithms,
           ) as WeakHashPattern;
+          if (hashesPassword(node)) {
+            reportPassword(node, weakPattern);
+            return;
+          }
           context.report({
             node,
             messageId: 'weakHashAlgorithm',
@@ -854,6 +907,10 @@ export const noWeakHashAlgorithm = createRule<RuleOptions, MessageIds>({
         // Report at the call site the reader is looking at; fix at the
         // declaration that decides the value.
         const target = resolved.source;
+        if (hashesPassword(node)) {
+          reportPassword(arg, weakPattern);
+          continue;
+        }
         context.report({
           node: arg,
           messageId: 'weakHashAlgorithm',
