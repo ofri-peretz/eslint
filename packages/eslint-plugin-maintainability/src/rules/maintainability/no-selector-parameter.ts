@@ -54,11 +54,8 @@ export const noSelectorParameter = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    const services = hasParserServices(context)
-      ? getParserServices(context)
-      : undefined;
-
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let services: ReturnType<typeof getParserServices> | undefined;
     function isBoolean(
       name: TSESTree.Identifier,
       value?: TSESTree.Expression,
@@ -139,6 +136,11 @@ export const noSelectorParameter = createRule<RuleOptions, MessageIds>({
       }
     }
     return {
+      before() {
+        services = hasParserServices(context)
+          ? getParserServices(context)
+          : undefined;
+      },
       FunctionDeclaration: check,
       FunctionExpression: check,
       ArrowFunctionExpression: check,

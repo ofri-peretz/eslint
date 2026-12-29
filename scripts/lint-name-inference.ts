@@ -321,6 +321,24 @@ interface RegistryEntry {
  * about it.
  */
 const REGISTERED: RegistryEntry[] = [
+  {
+    file: 'eslint-plugin-maintainability/src/rules/maintainability/no-dead-store.ts',
+    direction: 'suppress',
+    reason:
+      'A leading `_` is the written convention for "declared but deliberately unused" (TypeScript `noUnusedParameters`, typescript-eslint `argsIgnorePattern`). The spelling is the author opting out, not a type inferred from a name.',
+  },
+  {
+    file: 'eslint-plugin-maintainability/src/rules/maintainability/no-unused-function-argument.ts',
+    direction: 'suppress',
+    reason:
+      'A leading `_` is the written convention for "declared but deliberately unused" (TypeScript `noUnusedParameters`, typescript-eslint `argsIgnorePattern`). The spelling is the author opting out, not a type inferred from a name.',
+  },
+  {
+    file: 'eslint-plugin-maintainability/src/rules/maintainability/no-unused-vars.ts',
+    direction: 'suppress',
+    reason:
+      'A leading `_` is the written convention for "declared but deliberately unused" (TypeScript `noUnusedParameters`, typescript-eslint `argsIgnorePattern`). The spelling is the author opting out, not a type inferred from a name.',
+  },
   // ═══════════════════════════════════════════════════════════════════════
   // Surfaced when `startsWith`/`endsWith` joined SUBSTRING_METHODS. A prefix or
   // suffix test is a name deciding a type just as much as `includes` is; the

@@ -52,7 +52,6 @@ export const noUselessElse = createRule<RuleOptions, MessageIds>({
       !node.optional &&
       node.callee.type === AST_NODE_TYPES.MemberExpression &&
       !node.callee.optional &&
-      !node.callee.computed &&
       node.callee.object.type === AST_NODE_TYPES.Identifier &&
       node.callee.object.name === 'process' &&
       propertyName(node.callee) === 'exit' &&

@@ -53,11 +53,10 @@ export const functionReturnType = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    if (!hasParserServices(context)) return {};
-    const services = getParserServices(context);
-    const checker = (services.program as ts.Program).getTypeChecker();
-    const stack: TSESTree.Expression[][] = [];
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let services: ReturnType<typeof getParserServices>;
+    let checker: ts.TypeChecker;
+    let stack: TSESTree.Expression[][];
     const NULLISH =
       ts.TypeFlags.Null | ts.TypeFlags.Undefined | ts.TypeFlags.Void;
 
@@ -100,7 +99,11 @@ export const functionReturnType = createRule<RuleOptions, MessageIds>({
         raw.types.some((t) => t.flags & ts.TypeFlags.StringLike)
       )
         return;
-      if (signature.getJsDocTags().some((tag) => /^returns?$/.test(tag.name)))
+      if (
+        signature
+          .getJsDocTags()
+          .some((tag) => tag.name === 'returns' || tag.name === 'return')
+      )
         return;
       if (
         distinct(
@@ -124,6 +127,13 @@ export const functionReturnType = createRule<RuleOptions, MessageIds>({
       stack.push([]);
     };
     return {
+      before() {
+        if (!hasParserServices(context)) return false;
+        services = getParserServices(context);
+        checker = (services.program as ts.Program).getTypeChecker();
+        stack = [];
+        return undefined;
+      },
       FunctionDeclaration: enter,
       FunctionExpression: enter,
       ArrowFunctionExpression: enter,

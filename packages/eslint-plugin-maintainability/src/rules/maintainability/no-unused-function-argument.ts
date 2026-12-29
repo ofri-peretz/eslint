@@ -58,7 +58,7 @@ export const noUnusedFunctionArgument = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
     function check(node: FunctionNode): void {
       const { parent } = node;
       if (parent.type === AST_NODE_TYPES.Property && parent.kind === 'set')

@@ -53,17 +53,15 @@ export const noReturnTypeAny = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    if (!hasParserServices(context)) return {};
-    const services = getParserServices(context);
-    const stack: (TSESTree.Expression | null)[][] = [];
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let services: ReturnType<typeof getParserServices>;
+    let checker: ts.TypeChecker;
+    let stack: (TSESTree.Expression | null)[][];
     const PRIMITIVE =
       ts.TypeFlags.BooleanLike |
       ts.TypeFlags.NumberLike |
       ts.TypeFlags.StringLike |
       ts.TypeFlags.EnumLike;
-    const checker = (services.program as ts.Program).getTypeChecker();
-
     function exit(node: FunctionNode): void {
       const returns = stack.pop()!;
       const annotation = node.returnType?.typeAnnotation;
@@ -91,6 +89,13 @@ export const noReturnTypeAny = createRule<RuleOptions, MessageIds>({
       stack.push([]);
     };
     return {
+      before() {
+        if (!hasParserServices(context)) return false;
+        services = getParserServices(context);
+        checker = (services.program as ts.Program).getTypeChecker();
+        stack = [];
+        return undefined;
+      },
       FunctionDeclaration: enter,
       FunctionExpression: enter,
       ArrowFunctionExpression: enter,

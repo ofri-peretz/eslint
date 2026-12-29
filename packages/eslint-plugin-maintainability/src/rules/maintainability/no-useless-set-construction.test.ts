@@ -175,6 +175,11 @@ ruleTester.run('no-useless-set-construction', noUselessSetConstruction, {
   ],
   invalid: [
     {
+      name: 'reports a set method spelled as a string subscript',
+      code: sets + "new Set(a['union'](b));",
+      errors: [useless('union')],
+    },
+    {
       name: 'reports: a union of one kind',
       code: 'function f(s: Set<number> | ReadonlySet<string>) { new Set(s.union(s)); }',
       errors: [useless('union')],

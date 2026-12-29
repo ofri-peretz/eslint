@@ -53,10 +53,12 @@ export const maxLines = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    const maximum = context.options[0]?.maximum ?? DEFAULT_MAXIMUM;
-
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let maximum: number;
     return {
+      before() {
+        maximum = context.options[0]?.maximum ?? DEFAULT_MAXIMUM;
+      },
       'Program:exit'(program: TSESTree.Program) {
         const count = codeLineCount(context.sourceCode, {
           start: { line: 1, column: 0 },

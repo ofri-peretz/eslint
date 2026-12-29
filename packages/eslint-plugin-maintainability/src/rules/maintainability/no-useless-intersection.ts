@@ -49,10 +49,8 @@ export const noUselessIntersection = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    const services = hasParserServices(context)
-      ? getParserServices(context)
-      : undefined;
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let services: ReturnType<typeof getParserServices> | undefined;
     const USELESS = new Set([
       AST_NODE_TYPES.TSNullKeyword,
       AST_NODE_TYPES.TSUndefinedKeyword,
@@ -86,6 +84,11 @@ export const noUselessIntersection = createRule<RuleOptions, MessageIds>({
       );
     }
     return {
+      before() {
+        services = hasParserServices(context)
+          ? getParserServices(context)
+          : undefined;
+      },
       TSIntersectionType(node: TSESTree.TSIntersectionType) {
         const swallows = node.types.find(
           (type) =>

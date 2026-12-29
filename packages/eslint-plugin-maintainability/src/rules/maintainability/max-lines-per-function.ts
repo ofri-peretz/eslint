@@ -74,11 +74,10 @@ export const maxLinesPerFunction = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    const maximum = context.options[0]?.maximum ?? DEFAULT_MAXIMUM;
-    const stack: FunctionNode[] = [];
-    const returnsJsx = new Set<FunctionNode>();
-
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let maximum: number;
+    let stack: FunctionNode[];
+    let returnsJsx: Set<FunctionNode>;
     function exit(node: FunctionNode): void {
       stack.pop();
       if (isIife(node)) return;
@@ -110,6 +109,11 @@ export const maxLinesPerFunction = createRule<RuleOptions, MessageIds>({
     };
 
     return {
+      before() {
+        maximum = context.options[0]?.maximum ?? DEFAULT_MAXIMUM;
+        stack = [];
+        returnsJsx = new Set();
+      },
       FunctionDeclaration: enter,
       FunctionExpression: enter,
       ArrowFunctionExpression: enter,

@@ -213,6 +213,12 @@ ruleTester.run('no-useless-override', noUselessOverride, {
   ],
   invalid: [
     {
+      name: 'reports a well-known symbol spelled as a string subscript',
+      code: "class B extends A { [Symbol['iterator']](...args) { return super[Symbol.iterator](...args); } }",
+      filename: 'a.js',
+      errors: [{ messageId: 'uselessOverride' }],
+    },
+    {
       name: 'reports: a template key',
       code: 'class B extends A { [`run`](...args) { return super.run(...args); } }',
       errors: [{ messageId: 'uselessOverride' }],

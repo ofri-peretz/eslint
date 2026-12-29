@@ -116,7 +116,20 @@
     "modernization/prefer-boolean-return": 21,
     "modernization/prefer-continue": 14,
     "modernization/prefer-direct-iteration": 7,
-    "modernization/prefer-block-statement-over-iife": 2
+    "modernization/prefer-block-statement-over-iife": 2,
+    "maintainability/no-useless-else": 212,
+    "maintainability/no-small-switch": 17,
+    "maintainability/no-unused-function-argument": 924,
+    "maintainability/no-dead-store": 5,
+    "maintainability/max-lines-per-function": 244,
+    "maintainability/no-useless-template-literals": 16,
+    "maintainability/no-redundant-optional": 98,
+    "maintainability/unused-import": 192,
+    "maintainability/no-unused-vars": 7,
+    "maintainability/max-lines": 20,
+    "maintainability/no-useless-spread": 3,
+    "maintainability/no-selector-parameter": 1,
+    "maintainability/no-useless-switch-case": 1
   },
   "triage": {
     "browser-security/no-eval": "okta-signin-widget scripts/buildtools/commands/generate-phone-codes.js: axios.get(METADATA_URI).then(({data}) => { ... eval(data) }). Evaluating a payload fetched over the network — the strongest true positive in this batch. A build script, so it is their risk to accept, but the rule is exactly right.",
@@ -241,7 +254,20 @@
     "modernization/prefer-boolean-return": "21. Branches that only return true or false. New rule from quality-gap wave W20; unicorn 81.0.2 run over the same corpus reports the same locations. Re-measure with `corpus-scan --update` after release.",
     "modernization/prefer-continue": "14. Loop bodies wrapped in one `if`. New rule from quality-gap wave W20; unicorn 81.0.2 run over the same corpus reports the same locations. Re-measure with `corpus-scan --update` after release.",
     "modernization/prefer-direct-iteration": "7. Redundant `.entries()` calls. New rule from quality-gap wave W20; unicorn 81.0.2 run over the same corpus reports the same locations. Re-measure with `corpus-scan --update` after release.",
-    "modernization/prefer-block-statement-over-iife": "2. IIFEs that only `throw`. New rule from quality-gap wave W20; unicorn 81.0.2 run over the same corpus reports the same locations. Re-measure with `corpus-scan --update` after release."
+    "modernization/prefer-block-statement-over-iife": "2. IIFEs that only `throw`. New rule from quality-gap wave W20; unicorn 81.0.2 run over the same corpus reports the same locations. Re-measure with `corpus-scan --update` after release.",
+    "maintainability/no-useless-else": "Sampled 2026-12-28 on the pinned corpus: an `else` after a branch that always leaves. True by construction of the control flow; all 5 sampled hold.",
+    "maintainability/no-small-switch": "Sampled 2026-12-28 on the pinned corpus: switches with too few cases to need a switch; a count, all 5 sampled hold.",
+    "maintainability/no-unused-function-argument": "Sampled 2026-12-28 on the pinned corpus: mostly generated twilio-node list methods and msw `(req, res, ctx)` handlers. sonarjs S1172 reports the same shapes (leading, rest-sibling and computed-method parameters), checked by running it.",
+    "maintainability/no-dead-store": "Sampled 2026-12-28 on the pinned corpus: all 5 read; each value is overwritten or never read on every path.",
+    "maintainability/max-lines-per-function": "Sampled 2026-12-28 on the pinned corpus: functions over the line limit, mostly generated twilio-node factories. A measurement, not a judgement.",
+    "maintainability/no-useless-template-literals": "Sampled 2026-12-28 on the pinned corpus: a template wrapping one string and nothing else; 5 sampled hold.",
+    "maintainability/no-redundant-optional": "Sampled 2026-12-28 on the pinned corpus: `x?: T | undefined`, redundant unless `exactOptionalPropertyTypes` is on; 5 sampled hold.",
+    "maintainability/unused-import": "Sampled 2026-12-28 on the pinned corpus: 90 are `h` from preact in okta-signin-widget src/v3, which compiles with `jsx: react-jsx`, so the binding is unused. The other samples hold.",
+    "maintainability/no-unused-vars": "Sampled 2026-12-28 on the pinned corpus: declared and never read; sampled ones hold.",
+    "maintainability/max-lines": "Sampled 2026-12-28 on the pinned corpus: files over the line limit, generated twilio-node resources and test data.",
+    "maintainability/no-useless-spread": "Sampled 2026-12-28 on the pinned corpus: all 3 read: a spread of a literal or of a fresh array.",
+    "maintainability/no-selector-parameter": "Sampled 2026-12-28 on the pinned corpus: read: a boolean `reset` parameter picks the branch.",
+    "maintainability/no-useless-switch-case": "Sampled 2026-12-28 on the pinned corpus: read: a `case` that falls through to `default`."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,

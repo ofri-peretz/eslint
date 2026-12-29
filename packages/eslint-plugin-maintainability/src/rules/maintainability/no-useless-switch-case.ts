@@ -85,10 +85,12 @@ export const noUselessSwitchCase = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    const isTypeScript = TS_FILE.test(context.physicalFilename);
-
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let isTypeScript: boolean;
     return {
+      before() {
+        isTypeScript = TS_FILE.test(context.physicalFilename);
+      },
       SwitchStatement(statement: TSESTree.SwitchStatement) {
         const { cases } = statement;
         if (cases.length < 2 || cases[cases.length - 1].test !== null) return;

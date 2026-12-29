@@ -42,6 +42,11 @@ ruleTester.run('no-useless-else', noUselessElse, {
   ],
   invalid: [
     {
+      name: 'reports an exit spelled as a string subscript',
+      code: "function f(x) { if (x) { process['exit'](1); } else { run(); } }",
+      errors: [{ messageId: 'uselessElse' }],
+    },
+    {
       name: 'reports: function f() { if (a) return 1; else { const x = 2; return x; } }',
       code: 'function f() { if (a) return 1; else { const x = 2; return x; } }',
       errors: [{ messageId: 'uselessElse' }],
@@ -88,7 +93,6 @@ ruleTester.run('no-useless-else completion of the branch', noUselessElse, {
       'x ? process.exit() : 1;',
       'process.exit?.();',
       'process?.exit();',
-      'process["exit"]();',
       'o.exit();',
       'process.on();',
       'if (false) return;',

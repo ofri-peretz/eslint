@@ -114,14 +114,13 @@ export const noDeadStore = createRule<RuleOptions, MessageIds>({
   },
   defaultOptions: [],
 
-  create(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
-    const references = new Map<TSESTree.Node, TSESLint.Scope.Reference>();
-    const tracked = new Map<Variable, boolean>();
-    const operations = new Map<Segment, Operation[]>();
-    const segments = new Set<Segment>();
-    const paths: Set<Segment>[] = [];
-    let usesEval = false;
-
+  createOnce(context: TSESLint.RuleContext<MessageIds, RuleOptions>) {
+    let references: Map<TSESTree.Node, TSESLint.Scope.Reference>;
+    let tracked: Map<Variable, boolean>;
+    let operations: Map<Segment, Operation[]>;
+    let segments: Set<Segment>;
+    let paths: Set<Segment>[];
+    let usesEval: boolean;
     /** A local that only its own function reads and writes. */
     function isTracked(variable: Variable): boolean {
       let result = tracked.get(variable);
@@ -245,6 +244,14 @@ export const noDeadStore = createRule<RuleOptions, MessageIds>({
     };
 
     return {
+      before() {
+        references = new Map();
+        tracked = new Map();
+        operations = new Map();
+        segments = new Set();
+        paths = [];
+        usesEval = false;
+      },
       onCodePathStart() {
         paths.push(new Set());
       },

@@ -71,7 +71,7 @@ export const noUselessOverride = createRule<RuleOptions, MessageIds>({
           : undefined;
       if (
         key.type === AST_NODE_TYPES.MemberExpression &&
-        !key.computed &&
+        propertyName(key) !== null &&
         key.object.type === AST_NODE_TYPES.Identifier &&
         key.object.name === 'Symbol' &&
         isGlobalReference(key.object, context.sourceCode)

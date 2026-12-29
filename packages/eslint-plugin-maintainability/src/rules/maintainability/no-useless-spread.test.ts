@@ -45,6 +45,50 @@ ruleTester.run('no-useless-spread', noUselessSpread, {
       code: 'const a = [...Int8Array.from(x).slice()];',
     },
     {
+      name: 'silent: Uint8Array',
+      code: 'const a = [...Uint8Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: Uint8ClampedArray',
+      code: 'const a = [...Uint8ClampedArray.from(x).slice()];',
+    },
+    {
+      name: 'silent: Int16Array',
+      code: 'const a = [...Int16Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: Uint16Array',
+      code: 'const a = [...Uint16Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: Int32Array',
+      code: 'const a = [...Int32Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: Uint32Array',
+      code: 'const a = [...Uint32Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: Float16Array',
+      code: 'const a = [...Float16Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: Float32Array',
+      code: 'const a = [...Float32Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: Float64Array',
+      code: 'const a = [...Float64Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: BigInt64Array',
+      code: 'const a = [...BigInt64Array.from(x).slice()];',
+    },
+    {
+      name: 'silent: BigUint64Array',
+      code: 'const a = [...BigUint64Array.from(x).slice()];',
+    },
+    {
       name: 'silent: a call on an instance',
       code: 'const a = [...new Foo().bar().slice()];',
     },

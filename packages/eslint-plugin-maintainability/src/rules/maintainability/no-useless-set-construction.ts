@@ -51,8 +51,7 @@ function methodCall(
     node.optional ||
     node.arguments.length !== arity ||
     node.callee.type !== AST_NODE_TYPES.MemberExpression ||
-    node.callee.optional ||
-    node.callee.computed
+    node.callee.optional
   )
     return undefined;
   const method = propertyName(node.callee);
