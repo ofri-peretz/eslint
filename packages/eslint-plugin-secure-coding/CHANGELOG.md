@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-secure-coding` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.9.1
+
+### Patch Changes
+
+- **🐛 Fix** — `no-unlimited-resource-allocation` no longer reports a file read for its path
+
+  A request value in the path of `fs.readFile` or `fs.readFileSync` picks which file is read, not how big it is. `node-security/no-arbitrary-file-access` covers paths a request can steer. Writes, buffers, uploads and decompression are still reported.
+
 ## 6.9.0
 
 ### Minor Changes
