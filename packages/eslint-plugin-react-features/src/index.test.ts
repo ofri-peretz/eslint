@@ -12,13 +12,13 @@ describe('eslint-plugin-react-features plugin interface', () => {
   it('should export all react-features rules (both flat and categorized)', () => {
     expect(plugin.rules).toBeDefined();
     const ruleKeys = Object.keys(plugin.rules || {});
-    
+
     // Flat names - core rules
     expect(ruleKeys).toContain('jsx-key');
     expect(ruleKeys).toContain('no-unnecessary-rerenders');
     expect(ruleKeys).toContain('no-direct-mutation-state');
     expect(ruleKeys).toContain('require-optimization');
-    
+
     // Categorized names
     expect(ruleKeys).toContain('react/jsx-key');
     expect(ruleKeys).toContain('performance/no-unnecessary-rerenders');
@@ -32,7 +32,7 @@ describe('eslint-plugin-react-features plugin interface', () => {
     // (R5/R6/R8/R18/R19 + no-default-test-id, no-wrapper-sub-component,
     // no-kind-prop-discriminator) were added and registered under both
     // flat and `component-api/` namespaces.
-    expect(ruleKeys.length).toBe(136);
+    expect(ruleKeys.length).toBe(152);
   });
 
   it('should export rules matching plugin.rules', () => {
@@ -49,7 +49,7 @@ describe('eslint-plugin-react-features plugin interface', () => {
       expect(configs.recommended.plugins?.['react-features']).toBeDefined();
 
       const recommendedRules = configs.recommended.rules || {};
-      Object.keys(recommendedRules).forEach(ruleName => {
+      Object.keys(recommendedRules).forEach((ruleName) => {
         expect(ruleName).toMatch(/^react-features\//);
       });
 
@@ -63,7 +63,7 @@ describe('eslint-plugin-react-features plugin interface', () => {
       const recommendedRules = Object.keys(configs.recommended.rules || {});
       const pluginRules = Object.keys(plugin.rules || {});
 
-      recommendedRules.forEach(ruleName => {
+      recommendedRules.forEach((ruleName) => {
         const shortName = ruleName.replace('react-features/', '');
         expect(pluginRules).toContain(shortName);
       });

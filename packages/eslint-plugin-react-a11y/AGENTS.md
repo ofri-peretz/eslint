@@ -32,9 +32,9 @@ Each preset is one flat config object: put it in the array as an element, do not
 | Preset        | Rules | Errors | Warnings |
 | ------------- | ----- | ------ | -------- |
 | `flagship`    | 1     | 1      | 0        |
-| `recommended` | 37    | 17     | 20       |
-| `strict`      | 37    | 37     | 0        |
-| `wcag-a`      | 16    | 16     | 0        |
+| `recommended` | 41    | 17     | 24       |
+| `strict`      | 41    | 41     | 0        |
+| `wcag-a`      | 20    | 20     | 0        |
 | `wcag-aa`     | 24    | 24     | 0        |
 
 ### `flagship`
@@ -45,12 +45,12 @@ Each preset is one flat config object: put it in the array as an element, do not
 
 ### `recommended`
 
-37 rules:
+41 rules:
 
 README.md describes each rule.
 
 - error: `alt-text`, `anchor-has-content`, `aria-props`, `aria-role`, `aria-unsupported-elements`, `role-has-required-aria-props`, `role-supports-aria-props`, `html-has-lang`, `lang`, `heading-has-content`, `iframe-has-title`, `no-distracting-elements`, `scope`, `no-aria-hidden-on-focusable`, `click-events-have-key-events`, `no-keyboard-inaccessible-elements`, `interactive-supports-focus`
-- warn: `no-noninteractive-element-interactions`, `no-static-element-interactions`, `anchor-is-valid`, `anchor-ambiguous-text`, `autocomplete-valid`, `control-has-associated-label`, `label-has-associated-control`, `media-has-caption`, `mouse-events-have-key-events`, `no-access-key`, `no-autofocus`, `no-redundant-roles`, `tabindex-no-positive`, `aria-activedescendant-has-tabindex`, `img-redundant-alt`, `no-missing-aria-labels`, `prefer-tag-over-role`, `no-interactive-element-to-noninteractive-role`, `no-noninteractive-element-to-interactive-role`, `no-noninteractive-tabindex`
+- warn: `no-noninteractive-element-interactions`, `no-static-element-interactions`, `anchor-is-valid`, `anchor-ambiguous-text`, `autocomplete-valid`, `control-has-associated-label`, `label-has-associated-control`, `media-has-caption`, `no-layout-table`, `no-headerless-table`, `no-broken-header-reference`, `no-conflicting-link-text`, `mouse-events-have-key-events`, `no-access-key`, `no-autofocus`, `no-redundant-roles`, `tabindex-no-positive`, `aria-activedescendant-has-tabindex`, `img-redundant-alt`, `no-missing-aria-labels`, `prefer-tag-over-role`, `no-interactive-element-to-noninteractive-role`, `no-noninteractive-element-to-interactive-role`, `no-noninteractive-tabindex`
 
 ### `strict`
 
@@ -58,11 +58,11 @@ Same rules as `recommended`.
 
 ### `wcag-a`
 
-16 rules:
+20 rules:
 
 README.md describes each rule.
 
-- error: `alt-text`, `heading-has-content`, `scope`, `role-has-required-aria-props`, `click-events-have-key-events`, `no-keyboard-inaccessible-elements`, `interactive-supports-focus`, `anchor-has-content`, `html-has-lang`, `lang`, `aria-props`, `aria-role`, `aria-unsupported-elements`, `role-supports-aria-props`, `iframe-has-title`, `no-distracting-elements`
+- error: `alt-text`, `heading-has-content`, `scope`, `no-layout-table`, `no-headerless-table`, `no-broken-header-reference`, `role-has-required-aria-props`, `click-events-have-key-events`, `no-keyboard-inaccessible-elements`, `interactive-supports-focus`, `anchor-has-content`, `no-conflicting-link-text`, `html-has-lang`, `lang`, `aria-props`, `aria-role`, `aria-unsupported-elements`, `role-supports-aria-props`, `iframe-has-title`, `no-distracting-elements`
 
 ### `wcag-aa`
 

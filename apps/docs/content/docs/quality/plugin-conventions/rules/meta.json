@@ -57,6 +57,7 @@
     "no-deprecated-api",
     "no-duplicated-guidance",
     "no-empty-file",
+    "no-empty-link-text",
     "no-fixme-tag",
     "no-for-each",
     "no-json-schema-tags",

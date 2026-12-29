@@ -58,6 +58,7 @@ import { publicStaticReadonly } from './rules/conventions/public-static-readonly
 import { shorthandPropertyGrouping } from './rules/conventions/shorthand-property-grouping';
 import { tooManyBreakOrContinueInLoop } from './rules/conventions/too-many-break-or-continue-in-loop';
 import { useTypeAlias } from './rules/conventions/use-type-alias';
+import { noEmptyLinkText } from './rules/conventions/no-empty-link-text';
 import { catchErrorName } from './rules/conventions/catch-error-name';
 import { classReferenceInStaticMethods } from './rules/conventions/class-reference-in-static-methods';
 import { commaSpacing } from './rules/conventions/comma-spacing';
@@ -184,6 +185,7 @@ export const rules = {
   'no-typeof-undefined': noTypeofUndefined,
   'no-unreadable-array-destructuring': noUnreadableArrayDestructuring,
   'no-unreadable-for-of-expression': noUnreadableForOfExpression,
+  'no-empty-link-text': noEmptyLinkText,
   // Guidance placement — Markdown rules over agent guidance files (@eslint/markdown).
   'guidance-budget': guidanceBudget,
   'enforced-rule-in-prose': enforcedRuleInProse,

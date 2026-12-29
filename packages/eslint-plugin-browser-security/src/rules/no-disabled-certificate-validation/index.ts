@@ -113,6 +113,7 @@ export const noDisabledCertificateValidation = createRule<
     let identityChecks: {
       /** The `checkServerIdentity: fn` property, or `x.checkServerIdentity = fn`. */
       property: TSESTree.Property | TSESTree.AssignmentExpression;
+      implementation: TSESTree.Node;
       canReportMismatch: boolean;
     }[];
     function report(node: TSESTree.Node) {
@@ -146,7 +147,11 @@ export const noDisabledCertificateValidation = createRule<
         return;
       }
 
-      identityChecks.push({ property: node, canReportMismatch: false });
+      identityChecks.push({
+        property: node,
+        implementation,
+        canReportMismatch: false,
+      });
     }
 
     function exitImplementation(
@@ -197,6 +202,12 @@ export const noDisabledCertificateValidation = createRule<
       ReturnStatement(node: TSESTree.ReturnStatement) {
         const open = identityChecks[identityChecks.length - 1];
         if (open === undefined) return;
+        // A nested function's `return` answers its own caller, not TLS.
+        let owner: TSESTree.Node = node.parent;
+        while (!/Function(Declaration|Expression)$/.test(owner.type)) {
+          owner = owner.parent!;
+        }
+        if (owner !== open.implementation) return;
         if (node.argument !== null && !isDefinitelyNotError(node.argument)) {
           open.canReportMismatch = true;
         }

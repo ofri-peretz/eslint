@@ -59,6 +59,7 @@ ruleTester.run(
       },
       // Throwing is reporting.
       {
+        name: 'a checkServerIdentity that throws can still report a mismatch',
         code: "tls.connect({ checkServerIdentity: function (h, c) { throw new Error('nope'); } })",
       },
       // A named reference is opaque — guessing would be reporting without evidence.

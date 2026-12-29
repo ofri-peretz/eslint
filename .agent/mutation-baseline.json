@@ -2052,6 +2052,13 @@
           "noCoverage": 0,
           "timeout": 0
         },
+        "conventions/no-empty-link-text": {
+          "score": 80,
+          "killed": 24,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
         "conventions/no-for-each": {
           "score": 92.8,
           "killed": 26,
@@ -2252,7 +2259,29 @@
       ]
     },
     "import-next": {
-      "rules": {},
+      "rules": {
+        "import-style": {
+          "score": 90.3,
+          "killed": 251,
+          "survived": 27,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "prefer-module": {
+          "score": 89.3,
+          "killed": 59,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "prefer-native-lodash-alternative": {
+          "score": 86.7,
+          "killed": 221,
+          "survived": 34,
+          "noCoverage": 0,
+          "timeout": 1
+        }
+      },
       "pending": [
         "consistent-type-specifier-style",
         "default",
@@ -2382,6 +2411,13 @@
           "survived": 20,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "utils/cdk-construct": {
+          "score": 88.8,
+          "killed": 48,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
         }
       },
       "pending": [
@@ -2398,7 +2434,6 @@
         "no-unvalidated-event-body",
         "no-user-controlled-requests",
         "require-timeout-handling",
-        "utils/cdk-construct",
         "utils/handler-params",
         "utils/lambda-evidence",
         "utils/response-position"
@@ -3003,7 +3038,50 @@
       ]
     },
     "react-a11y": {
-      "rules": {},
+      "rules": {
+        "no-broken-header-reference": {
+          "score": 94.1,
+          "killed": 64,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-conflicting-link-text": {
+          "score": 84.7,
+          "killed": 295,
+          "survived": 54,
+          "noCoverage": 0,
+          "timeout": 4
+        },
+        "no-headerless-table": {
+          "score": 91.1,
+          "killed": 72,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "no-layout-table": {
+          "score": 95,
+          "killed": 19,
+          "survived": 1,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "utils/table-grid": {
+          "score": 91.5,
+          "killed": 133,
+          "survived": 13,
+          "noCoverage": 0,
+          "timeout": 7
+        },
+        "utils/visibility": {
+          "score": 94.3,
+          "killed": 50,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        }
+      },
       "pending": [
         "accessible-emoji",
         "alt-text",
@@ -3050,7 +3128,71 @@
       ]
     },
     "react-features": {
-      "rules": {},
+      "rules": {
+        "react/no-debounce-in-render": {
+          "score": 88,
+          "killed": 190,
+          "survived": 26,
+          "noCoverage": 0,
+          "timeout": 1
+        },
+        "react/no-generated-jsx-key": {
+          "score": 89.4,
+          "killed": 76,
+          "survived": 9,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "react/no-leaked-number-render": {
+          "score": 89.8,
+          "killed": 62,
+          "survived": 7,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "react/no-set-state-to-current-value": {
+          "score": 86.2,
+          "killed": 25,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "react/no-state-set-during-render": {
+          "score": 94.6,
+          "killed": 71,
+          "survived": 4,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "react/no-unguarded-mutation-in-updated-hook": {
+          "score": 90.6,
+          "killed": 203,
+          "survived": 21,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "react/require-memoize-cache-key": {
+          "score": 90.9,
+          "killed": 60,
+          "survived": 6,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "react/require-readonly-props": {
+          "score": 96.8,
+          "killed": 92,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
+        },
+        "utils/render-scope": {
+          "score": 93.5,
+          "killed": 71,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 1
+        }
+      },
       "pending": [
         "component-api/no-arbitrary-token-class",
         "component-api/no-default-test-id",

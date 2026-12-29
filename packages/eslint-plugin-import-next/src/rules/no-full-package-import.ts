@@ -35,6 +35,11 @@ interface BlockedPackage {
   suggestion: string;
   /** Example of correct import */
   example?: string;
+  /**
+   * Which whole-package bindings to report: `default`, `namespace` (which
+   * includes `require()`). Both when omitted.
+   */
+  imports?: ('default' | 'namespace')[];
 }
 
 /**
@@ -65,6 +70,18 @@ const DEFAULT_BLOCKED_PACKAGES: BlockedPackage[] = [
     name: 'rxjs',
     suggestion: 'Use named imports from rxjs',
     example: "import { Observable, map } from 'rxjs';",
+  },
+  {
+    name: 'rambda',
+    suggestion: 'Use named imports from rambda',
+    example: "import { map } from 'rambda';",
+    imports: ['default'],
+  },
+  {
+    name: 'validator',
+    suggestion: 'Use subpath imports like validator/lib/isEmail',
+    example: "import isEmail from 'validator/lib/isEmail';",
+    imports: ['default'],
   },
   {
     name: 'ramda',
@@ -162,6 +179,10 @@ export const noFullPackageImport = createRule<RuleOptions, MessageIds>({
                 name: { type: 'string' },
                 suggestion: { type: 'string' },
                 example: { type: 'string' },
+                imports: {
+                  type: 'array',
+                  items: { type: 'string', enum: ['default', 'namespace'] },
+                },
               },
               required: ['name', 'suggestion'],
             },
@@ -190,7 +211,7 @@ export const noFullPackageImport = createRule<RuleOptions, MessageIds>({
       const blocked = blockedPackages.find((b) =>
         isFullPackageImport(importPath, b.name),
       );
-      if (!blocked) return;
+      if (!blocked || blocked.imports?.includes('namespace') === false) return;
       context.report({
         node,
         messageId: 'fullPackageImport',
@@ -221,7 +242,11 @@ export const noFullPackageImport = createRule<RuleOptions, MessageIds>({
 
           // Only flag namespace or default imports from full package path
           // Named imports might be tree-shakeable depending on the package
-          if (hasNamespaceImport(node) || hasDefaultImport(node)) {
+          const { imports = ['default', 'namespace'] } = blocked;
+          if (
+            (imports.includes('namespace') && hasNamespaceImport(node)) ||
+            (imports.includes('default') && hasDefaultImport(node))
+          ) {
             context.report({
               node,
               messageId: 'fullPackageImport',

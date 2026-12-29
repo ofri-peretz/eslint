@@ -5,7 +5,8 @@
 //     `role="presentation"` with no alt (ARIA in HTML: write `alt=""`).
 //   - `<area>` and `<input type="image">`: an `alt`, as for img.
 //   - `<object>`: a `title`, `aria-label`, `aria-labelledby` or text content
-//     (it has no alt attribute, so these are its only names).
+//     (it has no alt attribute, so these are its only names). Content that renders
+//     nothing or is hidden is no text.
 // On `<img>`, `aria-label` / `aria-labelledby` stand in for alt only when
 // `allowAriaLabel` / `allowAriaLabelledby` (default false) say so; on area
 // and input-image they always name the element (judgment: silent). `<input>` of another type, or a type the file cannot see, has no image.
@@ -18,6 +19,8 @@ module alt_text {
             | ImgAriaLabel | ImgAriaLabelledby | AreaAriaLabel | AreaAriaLabelledby
             | InputAriaLabel | InputAriaLabelledby
             | ObjTitle | ObjAriaLabel | ObjAriaLabelledby | ObjText | ObjBare
+            | ObjUndef | ObjEmptyFragment | ObjHiddenChild | ObjAriaHiddenChild | ObjDisplayNone
+            | ObjElementChild | ObjExprChild
             | AreaAlt | AreaNoAlt | InputImageAlt | InputImageNoAlt | InputTextNoAlt | InputDynType
             | ImageCompNoAlt | ImageCompAlt | MemberImageNoAlt | EmbedCompBare
   type Opt = Default | AllowLabel | AllowLabelledby | Named
@@ -30,7 +33,8 @@ module alt_text {
   pure def reports(c: Case, o: Opt): bool =
     if (labelCase(c)) not(labelOk(c, o))
     else if (Set(ImageCompNoAlt, EmbedCompBare).contains(c)) o == Named
-    else Set(ImgAltUndef, ImgNoAlt, ImgPresentation, ObjBare, AreaNoAlt, InputImageNoAlt).contains(c)
+    else Set(ImgAltUndef, ImgNoAlt, ImgPresentation, ObjBare, AreaNoAlt, InputImageNoAlt,
+             ObjUndef, ObjEmptyFragment, ObjHiddenChild, ObjAriaHiddenChild, ObjDisplayNone).contains(c)
 
   var focus: Focus
   var kase: Case
@@ -47,7 +51,8 @@ module alt_text {
                 else Set(ImgAltText, ImgAltEmpty, ImgAltDyn, ImgAltUndef, ImgNoAlt, ImgPresentation,
                          ObjTitle, ObjAriaLabel, ObjAriaLabelledby, ObjText, ObjBare, AreaAlt,
                          AreaNoAlt, InputImageAlt, InputImageNoAlt, InputTextNoAlt,
-                         InputDynType)).oneOf()
+                         InputDynType, ObjUndef, ObjEmptyFragment, ObjHiddenChild, ObjAriaHiddenChild, ObjDisplayNone,
+                         ObjElementChild, ObjExprChild)).oneOf()
     nondet o = (if (fo == Labels) Set(Default, AllowLabel, AllowLabelledby)
                 else if (fo == Comps) Set(Default, Named)
                 else Set(Default)).oneOf()
