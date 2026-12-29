@@ -1,9 +1,54 @@
 {
-  "releaseCount": 1989,
+  "releaseCount": 1991,
   "packageCount": 68,
-  "entryCount": 3984,
+  "entryCount": 3989,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-maintainability",
+      "short": "oxlint-plugin-maintainability",
+      "version": "4.9.0",
+      "date": "2026-12-29T07:37:47Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "twenty maintainability rules close gaps against eslint-plugin-unicorn: `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add 19 rules covering `eslint-plugin-unicorn` and `eslint-plugin-sonarjs` checks: `no-useless-switch-case`, `max-lines`, `max-lines-per-function`, `no-unused-function-argument`, `no-useless-spread`, `no-useless-template-literals`, `no-useless-set-construction`, `no-unused-vars`, `no-dead-store`, `unused-import`, `no-useless-concat`, `no-useless-else`, `no-useless-override`, `no-small-switch`, `no-redundant-optional`, `function-return-type`, `no-return-type-any`, `no-selector-parameter`, `no-useless-intersection`.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-maintainability@4.9.0`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-maintainability",
+      "short": "eslint-plugin-maintainability",
+      "version": "4.9.0",
+      "date": "2026-12-29T07:32:16Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "twenty maintainability rules close gaps against eslint-plugin-unicorn: `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`.",
+          "pr": null
+        },
+        {
+          "kind": "feature",
+          "title": "add 19 rules covering `eslint-plugin-unicorn` and `eslint-plugin-sonarjs` checks: `no-useless-switch-case`, `max-lines`, `max-lines-per-function`, `no-unused-function-argument`, `no-useless-spread`, `no-useless-template-literals`, `no-useless-set-construction`, `no-unused-vars`, `no-dead-store`, `unused-import`, `no-useless-concat`, `no-useless-else`, `no-useless-override`, `no-small-switch`, `no-redundant-optional`, `function-return-type`, `no-return-type-any`, `no-selector-parameter`, `no-useless-intersection`.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-import-next",
       "short": "oxlint-plugin-import-next",
