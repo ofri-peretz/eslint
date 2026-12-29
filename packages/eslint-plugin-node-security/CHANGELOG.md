@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.6.4
+
+### Patch Changes
+
+- **🐛 Fix** — `no-weak-hash-algorithm` no longer recommends SHA-256 for a password.
+
+  A password hashed with MD5 or SHA-1 now gets its own message: use `crypto.scrypt` or argon2 with a random salt, and compare with `crypto.timingSafeEqual`. It offers no SHA-2 suggestion. What the rule reports is unchanged, and other hashes keep their message and suggestions.
+
 ## 6.6.3
 
 ### Patch Changes
