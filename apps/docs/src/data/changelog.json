@@ -1,9 +1,59 @@
 {
-  "releaseCount": 1972,
+  "releaseCount": 1975,
   "packageCount": 68,
-  "entryCount": 3963,
+  "entryCount": 3967,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-prisma-security",
+      "short": "oxlint-plugin-prisma-security",
+      "version": "2.0.6",
+      "date": "2026-12-29T02:20:09Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-prisma-security@2.0.6`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "@interlace/eslint-devkit",
+      "short": "eslint-devkit",
+      "version": "2.6.0",
+      "date": "2026-12-29T02:18:41Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "feature",
+          "title": "`prisma-security/no-unsafe-query` now checks `$queryRawUnsafe` and `$executeRawUnsafe` in files that never import Prisma, such as a route that gets its client from `require('./db')` or a workspace package. Only Prisma has those names. `createSqlInjectionRule` gains `uniqueToDriver` on a fragment sink for this.",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-prisma-security",
+      "short": "eslint-plugin-prisma-security",
+      "version": "2.0.6",
+      "date": "2026-12-29T02:18:33Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`prisma-security/no-unsafe-query` now checks `$queryRawUnsafe` and `$executeRawUnsafe` in files that never import Prisma, such as a route that gets its client from `require('./db')` or a workspace package. Only Prisma has those names. `createSqlInjectionRule` gains `uniqueToDriver` on a fragment sink for this.",
+          "pr": null
+        },
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `@interlace/eslint-devkit@2.6.0`",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-secure-coding",
       "short": "oxlint-plugin-secure-coding",
