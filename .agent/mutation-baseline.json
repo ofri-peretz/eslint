@@ -3066,6 +3066,20 @@
           "survived": 1,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "utils/table-grid": {
+          "score": 91.5,
+          "killed": 133,
+          "survived": 13,
+          "noCoverage": 0,
+          "timeout": 7
+        },
+        "utils/visibility": {
+          "score": 94.3,
+          "killed": 50,
+          "survived": 3,
+          "noCoverage": 0,
+          "timeout": 0
         }
       },
       "pending": [
@@ -3170,6 +3184,13 @@
           "survived": 3,
           "noCoverage": 0,
           "timeout": 0
+        },
+        "utils/render-scope": {
+          "score": 93.5,
+          "killed": 71,
+          "survived": 5,
+          "noCoverage": 0,
+          "timeout": 1
         }
       },
       "pending": [
