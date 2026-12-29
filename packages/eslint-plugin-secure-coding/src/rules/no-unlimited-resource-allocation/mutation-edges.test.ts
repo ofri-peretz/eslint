@@ -182,8 +182,8 @@ describe('no-unlimited-resource-allocation (mutation edges)', () => {
           code: 'const upload = multer({ limits: { ...defaults, fileSize: 1e6 } });',
         },
         {
-          name: 'a readFile method on a non-fs object is not an fs read',
-          code: 'storage.readFile(req.params.key);',
+          name: 'a writeFile method on a non-fs object is not an fs write',
+          code: 'storage.writeFile(req.params.key, data);',
         },
         {
           name: 'a decompression limit among other options bounds the stream',
@@ -211,7 +211,7 @@ describe('no-unlimited-resource-allocation (mutation edges)', () => {
         },
         {
           name: 'a request value in a later template slot taints the path',
-          code: 'fs.readFileSync(`${dir}/${req.params.name}`);',
+          code: 'fs.writeFileSync(`${dir}/${req.params.name}`, data);',
           errors: fileOps,
         },
         {

@@ -43,6 +43,12 @@ This rule detects:
 - `rejectUnauthorized: false` in TLS/HTTPS options
 - `process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0'`
 
+The environment variable has its own message, because it reaches further: it
+turns validation off for every TLS connection the process makes, including those
+made by dependencies. Delete the line. If a service uses a private certificate
+authority, set [`NODE_EXTRA_CA_CERTS`](https://nodejs.org/api/cli.html#node_extra_ca_certsfile)
+to its PEM file before Node starts; Node reads it only at startup.
+
 ## Why This Matters
 
 | Risk                     | Impact                                  | Solution                      |

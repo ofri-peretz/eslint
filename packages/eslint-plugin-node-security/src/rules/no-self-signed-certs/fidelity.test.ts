@@ -44,12 +44,12 @@ export const agent = new https.Agent({ rejectUnauthorized: verifyPeer });`,
       {
         name: 'NODE_TLS_REJECT_UNAUTHORIZED set to 0 as any is reported',
         code: `process.env.NODE_TLS_REJECT_UNAUTHORIZED = 0 as any;`,
-        errors: [{ messageId: 'insecureTls' }],
+        errors: [{ messageId: 'insecureTlsEnv' }],
       },
       {
         name: 'NODE_TLS_REJECT_UNAUTHORIZED set to 0 as unknown as string is reported',
         code: `process.env.NODE_TLS_REJECT_UNAUTHORIZED = 0 as unknown as string;`,
-        errors: [{ messageId: 'insecureTls' }],
+        errors: [{ messageId: 'insecureTlsEnv' }],
       },
       {
         name: 'rejectUnauthorized through a const false is reported',

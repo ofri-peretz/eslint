@@ -101,14 +101,14 @@ describe('no-unlimited-resource-allocation', () => {
           // Static path construction - should NOT be flagged as unlimited resource
           {
             name: 'a path built only from __dirname and literals is a fixed file',
-            code: `import path from 'path'; fs.readFileSync(path.join(__dirname, 'data', 'users.json'));`,
+            code: `import path from 'path'; fs.writeFileSync(path.join(__dirname, 'data', 'users.json'), text);`,
           },
           // Same static path construction, but using `path.resolve` instead of
           // `path.join` - exercises the `pathArg.callee.property.name === 'resolve'`
           // side of that binary-expr (only `'join'` was previously exercised).
           {
-            name: 'a read of a path resolved from __dirname and literals is not request-sized',
-            code: `import path from 'path'; fs.readFileSync(path.resolve(__dirname, 'data', 'users.json'));`,
+            name: 'a write to a path resolved from __dirname and literals is not request-sized',
+            code: `import path from 'path'; fs.writeFileSync(path.resolve(__dirname, 'data', 'users.json'), text);`,
           },
           // Buffer.alloc with a spread element as its (only) argument -
           // exercises the true side of `sizeArg.type === 'SpreadElement'` in
@@ -141,17 +141,19 @@ describe('no-unlimited-resource-allocation', () => {
           {
             code: `const buf = Buffer.alloc();`,
           },
-          // `fs.readFile()` called with zero arguments - exercises the false
+          // `fs.writeFile()` called with zero arguments - exercises the false
           // side of `args.length > 0` in the fs-operations handler.
           {
-            code: `fs.readFile();`,
+            name: 'a write call without arguments has no path to judge',
+            code: `fs.writeFile();`,
           },
           // `path.join()` (zero args) inside an fs call - exercises the false
           // side of `pathArgs.length > 0` in the static-path-construction
           // safety check (falls through to the normal untrusted-input check,
           // but `path.join()` itself isn't user input so nothing is reported).
           {
-            code: `fs.readFile(path.join(), callback);`,
+            name: 'a write to an empty joined path carries no request value',
+            code: `fs.writeFile(path.join(), text, callback);`,
           },
           // `Array(x, y)` called with two arguments (not exactly one) -
           // exercises the false side of `args.length === 1` in the
@@ -292,10 +294,51 @@ describe('no-unlimited-resource-allocation', () => {
       'invalid - unlimited file operations',
       noUnlimitedResourceAllocation,
       {
-        valid: [],
+        // A request value in the path of a read picks WHICH file is read, not how
+        // big it is. That is path traversal (CWE-22), which
+        // node-security/detect-non-literal-fs-filename reports.
+        valid: [
+          {
+            name: 'a read of a request-named file inside a fixed folder is not request-sized',
+            code: `fs.readFileSync(path.join(__dirname, 'f', path.basename(req.params.name)));`,
+          },
+          {
+            name: 'a read behind a containment check is not request-sized',
+            code: `
+            app.get('/f', (req, res) => {
+              const p = path.resolve(ROOT, req.query.n);
+              if (!p.startsWith(ROOT + path.sep)) return res.sendStatus(403);
+              res.send(fs.readFileSync(p));
+            });
+          `,
+          },
+          {
+            name: 'an asynchronous read of a request path is not request-sized',
+            code: 'fs.readFile(req.query.file, callback);',
+          },
+        ],
         invalid: [
           {
-            code: 'fs.readFile(req.query.file, callback);',
+            name: 'a write of the request body to a request-named file is reported',
+            code: 'fs.writeFile(path.join(DIR, req.params.name), req.body, callback);',
+            errors: [
+              {
+                messageId: 'unlimitedFileOperations',
+              },
+            ],
+          },
+          {
+            name: 'a buffer sized by the request is reported beside a silent read',
+            code: 'fs.readFileSync(req.query.file); Buffer.alloc(req.query.size);',
+            errors: [
+              {
+                messageId: 'userControlledResourceSize',
+              },
+            ],
+          },
+          {
+            name: 'a write to a request-named file is reported',
+            code: 'fs.writeFile(req.query.file, data, callback);',
             errors: [
               {
                 messageId: 'unlimitedFileOperations',
@@ -507,13 +550,13 @@ describe('no-unlimited-resource-allocation', () => {
             const upload = multer({ dest: "./uploads" });
           `,
           },
-          // @safe annotation on an fs read/write call whose path is user
+          // @safe annotation on an fs write call whose path is user
           // input - exercises the safetyChecker.isSafe() early-return on the
           // unlimitedFileOperations (fs) path.
           {
             code: `
             /** @safe */
-            fs.readFile(req.query.file, callback);
+            fs.writeFile(req.query.file, data, callback);
           `,
           },
           // @safe annotation on an Array(userInput) call expression -
