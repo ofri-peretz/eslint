@@ -26,13 +26,14 @@ export const noUnsafeQuery = createSqlInjectionRule({
       confidence: 'high',
     },
   },
-  // Only files importing Prisma's $queryRawUnsafe/$executeRawUnsafe.
-  // Method names alone are shared across drivers; the import is the evidence.
+  // Evidence for `raw`, a name other drivers share. The two `$…RawUnsafe`
+  // names are Prisma's alone, so they need no import: most apps create the
+  // client in one file and use it from the others.
   modules: ['@prisma/client', 'prisma'],
   methods: [],
   fragmentMethods: [
-    '$queryRawUnsafe',
-    '$executeRawUnsafe',
+    { name: '$queryRawUnsafe', uniqueToDriver: true },
+    { name: '$executeRawUnsafe', uniqueToDriver: true },
     // `Prisma.raw(text)` splices text into a `Prisma.sql` / `$queryRaw`
     // template unescaped. Only on the driver's own `Prisma` namespace.
     { name: 'raw', requireDriverReceiver: true },
