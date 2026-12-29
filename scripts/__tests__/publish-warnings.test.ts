@@ -33,7 +33,8 @@ describe('filterWarnings', () => {
   });
 
   it('ignores npm confirming it skipped a private workspace', () => {
-    const output = 'npm warn publish Skipping workspace @interlace/ui, marked as private';
+    const output =
+      'npm warn publish Skipping workspace @interlace/ui, marked as private';
     expect(filterWarnings(output)).toEqual([]);
   });
 
@@ -48,12 +49,15 @@ describe('filterWarnings', () => {
 
   it('does NOT swallow an unfamiliar warning — new types must fail, not pass', () => {
     const output = 'npm warn publish some future warning we have never seen';
-    expect(filterWarnings(output)).toEqual(['npm warn publish some future warning we have never seen']);
+    expect(filterWarnings(output)).toEqual([
+      'npm warn publish some future warning we have never seen',
+    ]);
   });
 
   it('matches the private-workspace allowlist exactly, not by keyword', () => {
     // Same words, different claim — must still be reported.
-    const output = 'npm warn publish Skipping workspace @interlace/ui because the tarball is empty';
+    const output =
+      'npm warn publish Skipping workspace @interlace/ui because the tarball is empty';
     expect(filterWarnings(output)).toHaveLength(1);
   });
 
@@ -80,11 +84,14 @@ describe('filterWarnings', () => {
   it('matches the auth notice exactly, not by keyword', () => {
     // Same opening words, different claim — a genuine auth *failure* during a
     // real publish must not be swallowed by the dry-run allowance.
-    const output = 'npm warn publish This command requires you to be logged in to a private registry';
+    const output =
+      'npm warn publish This command requires you to be logged in to a private registry';
     expect(filterWarnings(output)).toHaveLength(1);
   });
 
   it('returns nothing for clean output', () => {
-    expect(filterWarnings('npm notice Publishing to https://registry.npmjs.org/')).toEqual([]);
+    expect(
+      filterWarnings('npm notice Publishing to https://registry.npmjs.org/'),
+    ).toEqual([]);
   });
 });

@@ -20,7 +20,10 @@ import { extractFunctionSignature } from '@interlace/eslint-devkit';
  * Message IDs for cognitive complexity violations and suggestions
  */
 type MessageIds =
-  'highCognitiveComplexity' | 'extractMethod' | 'simplifyLogic' | 'useStrategy';
+  | 'highCognitiveComplexity'
+  | 'extractMethod'
+  | 'simplifyLogic'
+  | 'useStrategy';
 
 export interface Options {
   /** Maximum allowed cognitive complexity score. Default: 15 */
@@ -194,7 +197,6 @@ export const cognitiveComplexity = createRule<RuleOptions, MessageIds>({
         catches: 0,
         recursion: 0,
       };
-
 
       function traverse(n: TSESTree.Node, currentNesting: number) {
         // A nested function is scored as its own function, not as part of this one. The

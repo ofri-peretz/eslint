@@ -52,18 +52,33 @@ suite('consistent-function-scoping — the shapes real code produces', () => {
         name: 'FP: a test block',
         code: 'test("createEmitUpdate sends messages", async () => { const y = 2; });',
       },
-      { name: 'an it block', code: 'it("does the thing", () => { const z = 3; });' },
-      { name: 'a beforeEach hook', code: 'beforeEach(() => { const s = setup(); });' },
+      {
+        name: 'an it block',
+        code: 'it("does the thing", () => { const z = 3; });',
+      },
+      {
+        name: 'a beforeEach hook',
+        code: 'beforeEach(() => { const s = setup(); });',
+      },
       { name: 'an afterAll hook', code: 'afterAll(() => { teardown(); });' },
       // Already at the top scope, so there is nowhere to move it. These were
       // valid only by accident before the `parent`-walk fix: the direct-parent
       // check misses them, because their parent is a VariableDeclarator.
       { name: 'a module-level arrow', code: 'const pick = ({ a }) => a;' },
-      { name: 'a module-level function expression', code: 'const doubler = function (x) { return x * 2; };' },
-      { name: 'an exported module-level arrow', code: 'export const pick = ({ a }) => a;' },
+      {
+        name: 'a module-level function expression',
+        code: 'const doubler = function (x) { return x * 2; };',
+      },
+      {
+        name: 'an exported module-level arrow',
+        code: 'export const pick = ({ a }) => a;',
+      },
       // No host list to configure: an argument is never reported, so a house
       // DSL nobody could have enumerated is covered for free.
-      { name: 'a benchmark DSL nobody has heard of', code: 'bench("throughput", () => { work(); });' },
+      {
+        name: 'a benchmark DSL nobody has heard of',
+        code: 'bench("throughput", () => { work(); });',
+      },
       {
         // @source telepat-io/otto extension/src/background.ts:217
         // @found real-source scan

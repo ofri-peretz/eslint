@@ -1,6 +1,6 @@
 ---
 title: nested-complexity-hotspots
-description: "Report control structures nested deeper than a readable limit."
+description: 'Report control structures nested deeper than a readable limit.'
 tags: ['quality', 'maintainability']
 category: quality
 autofix: suggestions
@@ -9,6 +9,7 @@ autofix: suggestions
 > **Keywords:** nesting depth, max depth, nested if, nested loops, arrow code, ESLint rule, JavaScript, TypeScript
 
 <!-- @rule-summary -->
+
 Report a control structure nested more than `maxDepth` levels deep. Deep nesting forces a reader to hold every enclosing condition in mind at once.
 <!-- @/rule-summary -->
 
@@ -16,12 +17,12 @@ This rule is part of [`eslint-plugin-maintainability`](https://www.npmjs.com/pac
 
 ## Quick Summary
 
-| Aspect          | Details                                                  |
-| --------------- | -------------------------------------------------------- |
-| **Severity**    | Error (code quality)                                     |
-| **Auto-Fix**    | ❌ No                                                    |
-| **Category**    | Quality                                                  |
-| **Suggestions** | 💡 Early return, guard clauses, extract method           |
+| Aspect          | Details                                        |
+| --------------- | ---------------------------------------------- |
+| **Severity**    | Error (code quality)                           |
+| **Auto-Fix**    | ❌ No                                          |
+| **Category**    | Quality                                        |
+| **Suggestions** | 💡 Early return, guard clauses, extract method |
 
 ## Rule Details
 
@@ -39,10 +40,10 @@ An `else if` is a link of a flat chain, not a nested level: a long
 
 ## Configuration
 
-| Option              | Type      | Default | Description                                         |
-| ------------------- | --------- | ------- | --------------------------------------------------- |
-| `maxDepth`          | `number`  | `4`     | Deepest nesting allowed                             |
-| `countConditionals` | `boolean` | `true`  | Report `if` and `switch` structures                 |
+| Option              | Type      | Default | Description                                                          |
+| ------------------- | --------- | ------- | -------------------------------------------------------------------- |
+| `maxDepth`          | `number`  | `4`     | Deepest nesting allowed                                              |
+| `countConditionals` | `boolean` | `true`  | Report `if` and `switch` structures                                  |
 | `countLoops`        | `boolean` | `true`  | Report `for`, `for...of`, `for...in`, `while` and `do...while` loops |
 
 A kind turned off is not reported; it still adds a level to the structures

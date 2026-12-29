@@ -4,9 +4,7 @@
     "outDir": "./dist/src",
     "declaration": true,
     "module": "Node16",
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "composite": true,
     // Declarations only. The .js this pass used to emit was thrown away:
     // build-package.ts recompiles with --removeComments into a scratch dir and
@@ -19,14 +17,8 @@
     "rootDir": "./src",
     "tsBuildInfoFile": "./.tsbuildinfo"
   },
-  "include": [
-    "src/**/*.ts"
-  ],
-  "exclude": [
-    "vitest.config.mts",
-    "src/**/*.spec.ts",
-    "src/**/*.test.ts"
-  ],
+  "include": ["src/**/*.ts"],
+  "exclude": ["vitest.config.mts", "src/**/*.spec.ts", "src/**/*.test.ts"],
   "references": [
     {
       "path": "../eslint-devkit/tsconfig.lib.json"

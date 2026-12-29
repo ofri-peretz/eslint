@@ -128,69 +128,113 @@ describe('no-unreadable-iife', () => {
       {
         name: 'a multi-statement IIFE inline',
         code: `(() => { const a = 1; const b = 2; const c = 3; const d = 4; })();`,
-        errors: [{
-          messageId: 'unreadableIIFE',
-          suggestions: [
-            { messageId: 'suggestNamedFunction', output: `// TODO: Extract complex IIFE to named function\n(() => { const a = 1; const b = 2; const c = 3; const d = 4; })();` },
-            { messageId: 'suggestBlockScope', output: `// TODO: Consider using block scope { const x = ...; }\n(() => { const a = 1; const b = 2; const c = 3; const d = 4; })();` },
-          ],
-        }],
+        errors: [
+          {
+            messageId: 'unreadableIIFE',
+            suggestions: [
+              {
+                messageId: 'suggestNamedFunction',
+                output: `// TODO: Extract complex IIFE to named function\n(() => { const a = 1; const b = 2; const c = 3; const d = 4; })();`,
+              },
+              {
+                messageId: 'suggestBlockScope',
+                output: `// TODO: Consider using block scope { const x = ...; }\n(() => { const a = 1; const b = 2; const c = 3; const d = 4; })();`,
+              },
+            ],
+          },
+        ],
       },
       // Too many parameters (>2) + too many statements
       {
         code: `((a, b, c) => { const x = a + b + c; const y = x * 2; const z = y + 1; const w = z * 3; })();`,
-        errors: [{
-          messageId: 'unreadableIIFE',
-          suggestions: [
-            { messageId: 'suggestNamedFunction', output: `// TODO: Extract complex IIFE to named function\n((a, b, c) => { const x = a + b + c; const y = x * 2; const z = y + 1; const w = z * 3; })();` },
-            { messageId: 'suggestBlockScope', output: `// TODO: Consider using block scope { const x = ...; }\n((a, b, c) => { const x = a + b + c; const y = x * 2; const z = y + 1; const w = z * 3; })();` },
-          ],
-        }],
+        errors: [
+          {
+            messageId: 'unreadableIIFE',
+            suggestions: [
+              {
+                messageId: 'suggestNamedFunction',
+                output: `// TODO: Extract complex IIFE to named function\n((a, b, c) => { const x = a + b + c; const y = x * 2; const z = y + 1; const w = z * 3; })();`,
+              },
+              {
+                messageId: 'suggestBlockScope',
+                output: `// TODO: Consider using block scope { const x = ...; }\n((a, b, c) => { const x = a + b + c; const y = x * 2; const z = y + 1; const w = z * 3; })();`,
+              },
+            ],
+          },
+        ],
       },
       // Complex unary IIFE (!function)
       {
         code: `!function() { const a = 1; const b = 2; const c = 3; const d = 4; }();`,
-        errors: [{
-          messageId: 'unreadableIIFE',
-          suggestions: [
-            { messageId: 'suggestNamedFunction', output: `!// TODO: Extract complex IIFE to named function\nfunction() { const a = 1; const b = 2; const c = 3; const d = 4; }();` },
-            { messageId: 'suggestBlockScope', output: `!// TODO: Consider using block scope { const x = ...; }\nfunction() { const a = 1; const b = 2; const c = 3; const d = 4; }();` },
-          ],
-        }],
+        errors: [
+          {
+            messageId: 'unreadableIIFE',
+            suggestions: [
+              {
+                messageId: 'suggestNamedFunction',
+                output: `!// TODO: Extract complex IIFE to named function\nfunction() { const a = 1; const b = 2; const c = 3; const d = 4; }();`,
+              },
+              {
+                messageId: 'suggestBlockScope',
+                output: `!// TODO: Consider using block scope { const x = ...; }\nfunction() { const a = 1; const b = 2; const c = 3; const d = 4; }();`,
+              },
+            ],
+          },
+        ],
       },
       // Complex function expression IIFE
       {
         code: `(function() { const a = 1; const b = 2; const c = 3; const d = 4; })();`,
-        errors: [{
-          messageId: 'unreadableIIFE',
-          suggestions: [
-            { messageId: 'suggestNamedFunction', output: `// TODO: Extract complex IIFE to named function\n(function() { const a = 1; const b = 2; const c = 3; const d = 4; })();` },
-            { messageId: 'suggestBlockScope', output: `// TODO: Consider using block scope { const x = ...; }\n(function() { const a = 1; const b = 2; const c = 3; const d = 4; })();` },
-          ],
-        }],
+        errors: [
+          {
+            messageId: 'unreadableIIFE',
+            suggestions: [
+              {
+                messageId: 'suggestNamedFunction',
+                output: `// TODO: Extract complex IIFE to named function\n(function() { const a = 1; const b = 2; const c = 3; const d = 4; })();`,
+              },
+              {
+                messageId: 'suggestBlockScope',
+                output: `// TODO: Consider using block scope { const x = ...; }\n(function() { const a = 1; const b = 2; const c = 3; const d = 4; })();`,
+              },
+            ],
+          },
+        ],
       },
       // Custom maxStatements: 1 makes 2-statement IIFEs invalid
       {
         code: `(() => { const a = 1; const b = 2; })();`,
         options: [{ maxStatements: 1 }],
-        errors: [{
-          messageId: 'unreadableIIFE',
-          suggestions: [
-            { messageId: 'suggestNamedFunction', output: `// TODO: Extract complex IIFE to named function\n(() => { const a = 1; const b = 2; })();` },
-            { messageId: 'suggestBlockScope', output: `// TODO: Consider using block scope { const x = ...; }\n(() => { const a = 1; const b = 2; })();` },
-          ],
-        }],
+        errors: [
+          {
+            messageId: 'unreadableIIFE',
+            suggestions: [
+              {
+                messageId: 'suggestNamedFunction',
+                output: `// TODO: Extract complex IIFE to named function\n(() => { const a = 1; const b = 2; })();`,
+              },
+              {
+                messageId: 'suggestBlockScope',
+                output: `// TODO: Consider using block scope { const x = ...; }\n(() => { const a = 1; const b = 2; })();`,
+              },
+            ],
+          },
+        ],
       },
       {
         name: 'a returning IIFE over maxStatements, allowReturningIIFE: false',
         code: `const v = (() => { const a = read(); const b = read(); use(a); use(b); return a + b; })();`,
         options: [{ allowReturningIIFE: false }],
-        errors: iifeError(`const v = (() => { const a = read(); const b = read(); use(a); use(b); return a + b; })();`),
+        errors: iifeError(
+          `const v = (() => { const a = read(); const b = read(); use(a); use(b); return a + b; })();`,
+        ),
       },
       {
         name: 'a returning IIFE nested past maxDepth',
         code: `const v = (() => { if (ready()) { for (const x of list()) { if (x) return x; } } return 0; })();`,
-        errors: iifeError(`const v = (() => { if (ready()) { for (const x of list()) { if (x) return x; } } return 0; })();`),
+        errors: iifeError(
+          `const v = (() => { if (ready()) { for (const x of list()) { if (x) return x; } } return 0; })();`,
+        ),
       },
       {
         name: 'an IIFE invoked through .call',
@@ -200,7 +244,9 @@ describe('no-unreadable-iife', () => {
       {
         name: 'an IIFE invoked through .apply',
         code: `(function () { a(); b(); c(); d(); }).apply(this, []);`,
-        errors: iifeError(`(function () { a(); b(); c(); d(); }).apply(this, []);`),
+        errors: iifeError(
+          `(function () { a(); b(); c(); d(); }).apply(this, []);`,
+        ),
       },
       {
         name: "an IIFE invoked through ['call']",

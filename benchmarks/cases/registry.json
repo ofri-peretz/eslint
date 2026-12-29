@@ -13286,6 +13286,475 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0528",
+      "added": "2026-12-26",
+      "title": "Flags: interpolating a literal into a template literal",
+      "rationale": "unicorn/no-useless-template-literals covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = `id-${'a'}`;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-template-literals",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-template-literals.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0529",
+      "added": "2026-12-26",
+      "title": "Flags: constructing a `Set` around `Set` methods",
+      "rationale": "unicorn/no-useless-set-construction covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new Set(new Set(a).union(b));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-set-construction",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-set-construction.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0530",
+      "added": "2026-12-26",
+      "title": "Flags: local variables and functions that are never read",
+      "rationale": "sonarjs/no-unused-vars covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f() { const a = 1; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-vars",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-vars.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0531",
+      "added": "2026-12-26",
+      "title": "Flags: assigned values that are never read",
+      "rationale": "sonarjs/no-dead-store covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function h() { let a = f(); a = g(); return a; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-dead-store",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-dead-store.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0532",
+      "added": "2026-12-26",
+      "title": "Flags: imports that are never used",
+      "rationale": "sonarjs/unused-import covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { a } from 'm';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/unused-import",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/unused-import.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0533",
+      "added": "2026-12-26",
+      "title": "Flags: concatenating two string literals on one line",
+      "rationale": "unicorn/no-useless-concat covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = 'a' + 'b';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-concat",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-concat.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0534",
+      "added": "2026-12-26",
+      "title": "Flags: `else` after a branch that always exits",
+      "rationale": "unicorn/no-useless-else covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(x) { if (x) { return 1; } else { run(); } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-else",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-else.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0535",
+      "added": "2026-12-26",
+      "title": "Flags: methods that only forward `...args` to the same `super` method",
+      "rationale": "unicorn/no-useless-override covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { run(...args: string[]) { return args.length; } }\nclass B extends A { run(...args: string[]) { return super.run(...args); } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-override",
+          "expect": "report",
+          "typed": true,
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-override.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0536",
+      "added": "2026-12-26",
+      "title": "Flags: `switch` statements with too few cases",
+      "rationale": "sonarjs/no-small-switch covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "switch (x) { case 1: one(); break; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-small-switch",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-small-switch.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0537",
+      "added": "2026-12-26",
+      "title": "Flags: `undefined` in the type of an optional property",
+      "rationale": "sonarjs/no-redundant-optional covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "interface A { a?: string | undefined }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-optional",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-optional.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0538",
+      "added": "2026-12-26",
+      "title": "Flags: empty cases that only fall through to `default`",
+      "rationale": "unicorn/no-useless-switch-case covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "switch (x) { case a: default: run(); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-switch-case",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-switch-case.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0539",
+      "added": "2026-12-26",
+      "title": "Flags breaking: a maximum number of lines of code per file",
+      "rationale": "sonarjs/max-lines covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = 1;\nconst b = 2;\nconst c = 3;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-lines",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-lines.test.ts",
+          "options": [
+            {
+              "maximum": 2
+            }
+          ]
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0540",
+      "added": "2026-12-26",
+      "title": "Flags breaking: a maximum number of lines of code per function",
+      "rationale": "sonarjs/max-lines-per-function covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f() {\n  one();\n  two();\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/max-lines-per-function",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/max-lines-per-function.test.ts",
+          "options": [
+            {
+              "maximum": 3
+            }
+          ]
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0541",
+      "added": "2026-12-26",
+      "title": "Flags: function parameters that are never read",
+      "rationale": "sonarjs/no-unused-function-argument covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(a, b) { return a; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-function-argument",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-function-argument.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0542",
+      "added": "2026-12-26",
+      "title": "Flags: spreads that only build a throwaway copy",
+      "rationale": "unicorn/no-useless-spread covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const a = [...[1, 2], 3];\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-spread",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-spread.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0543",
+      "added": "2026-12-26",
+      "title": "Require a function to always return the same type",
+      "rationale": "sonarjs/function-return-type covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(x: boolean) { if (x) return \"a\"; return 1; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/function-return-type",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/function-return-type.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0544",
+      "added": "2026-12-26",
+      "title": "Flags: an `any` return type when the returned type is known",
+      "rationale": "sonarjs/no-return-type-any covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function f(): any { return \"a\"; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-return-type-any",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-return-type-any.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0545",
+      "added": "2026-12-26",
+      "title": "Flags: a boolean parameter that selects between two behaviours",
+      "rationale": "sonarjs/no-selector-parameter covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function save(draft: boolean) { if (draft) a(); else b(); }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-selector-parameter",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-selector-parameter.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0546",
+      "added": "2026-12-26",
+      "title": "Flags: intersection members that change nothing",
+      "rationale": "sonarjs/no-useless-intersection covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "type A = string & any;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-intersection",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-intersection.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

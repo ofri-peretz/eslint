@@ -3,9 +3,7 @@
   "compilerOptions": {
     "outDir": "./dist/src",
     "declaration": true,
-    "types": [
-      "node"
-    ],
+    "types": ["node"],
     "composite": true,
     // Declarations only. The .js this pass used to emit was thrown away:
     // build-package.ts recompiles with --removeComments into a scratch dir and
@@ -18,9 +16,7 @@
     "rootDir": "./src",
     "tsBuildInfoFile": "./.tsbuildinfo"
   },
-  "include": [
-    "src/**/*.ts"
-  ],
+  "include": ["src/**/*.ts"],
   "exclude": [
     "jest.config.ts",
     "jest.config.cts",

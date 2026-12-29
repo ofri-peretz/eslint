@@ -94,6 +94,23 @@ const MAP: Record<string, string> = {
     'covered:maintainability/no-useless-length-check',
   'unicorn/no-useless-logical-operand':
     'covered:maintainability/no-useless-logical-operand',
+  'unicorn/no-useless-switch-case':
+    'covered:maintainability/no-useless-switch-case',
+  'unicorn/no-useless-spread': 'covered:maintainability/no-useless-spread',
+  'unicorn/no-useless-template-literals':
+    'covered:maintainability/no-useless-template-literals',
+  'unicorn/no-useless-set-construction':
+    'covered:maintainability/no-useless-set-construction',
+  'sonarjs/no-small-switch': 'covered:maintainability/no-small-switch',
+  'sonarjs/no-redundant-optional':
+    'covered:maintainability/no-redundant-optional',
+  'sonarjs/function-return-type':
+    'covered:maintainability/function-return-type',
+  'sonarjs/no-return-type-any': 'covered:maintainability/no-return-type-any',
+  'sonarjs/no-selector-parameter':
+    'covered:maintainability/no-selector-parameter',
+  'sonarjs/no-useless-intersection':
+    'covered:maintainability/no-useless-intersection',
   'unicorn/no-useless-recursion':
     'covered:maintainability/no-useless-recursion',
   'unicorn/no-instanceof-builtins': 'partial:modernization/no-instanceof-array',
@@ -215,11 +232,11 @@ const MAP: Record<string, string> = {
   'unicorn/logical-assignment-operators': 'core:logical-assignment-operators',
   'unicorn/operator-assignment': 'core:operator-assignment',
   'unicorn/no-negated-condition': 'core:no-negated-condition',
-  'unicorn/no-useless-concat': 'core:no-useless-concat',
-  'unicorn/no-useless-else': 'core:no-else-return',
+  'unicorn/no-useless-concat': 'covered:maintainability/no-useless-concat',
+  'unicorn/no-useless-else': 'covered:maintainability/no-useless-else',
   'unicorn/prefer-else-if': 'core:no-lonely-if',
   'unicorn/no-this-outside-of-class': 'core:no-invalid-this',
-  'unicorn/no-useless-override': 'core:no-useless-constructor (partly)',
+  'unicorn/no-useless-override': 'covered:maintainability/no-useless-override',
   'unicorn/prefer-optional-catch-binding': 'core:no-unused-vars caughtErrors',
   'unicorn/no-chained-comparison':
     'core:no-constant-binary-expression (partly)',
@@ -407,16 +424,19 @@ const MAP: Record<string, string> = {
     'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-public-access':
     'covered:lambda-security/no-overly-permissive-iam-policy',
-  'sonarjs/unused-import': 'core:no-unused-vars',
-  'sonarjs/no-useless-catch': 'core:no-useless-catch',
+  'sonarjs/unused-import': 'covered:maintainability/unused-import',
+  'sonarjs/no-useless-catch':
+    'skipped:ESLint core no-useless-catch matches 10/10 upstream cases',
   'sonarjs/void-use': 'core:no-void',
-  'sonarjs/max-lines': 'core:max-lines',
-  'sonarjs/max-lines-per-function': 'core:max-lines-per-function',
+  'sonarjs/max-lines': 'covered:maintainability/max-lines',
+  'sonarjs/max-lines-per-function':
+    'covered:maintainability/max-lines-per-function',
   'sonarjs/function-name': 'covered:conventions/function-name',
   'sonarjs/class-name': 'covered:conventions/class-name',
   'sonarjs/variable-name': 'covered:conventions/variable-name',
-  'sonarjs/no-unused-vars': 'core:no-unused-vars',
-  'sonarjs/no-unused-function-argument': 'core:no-unused-vars args',
+  'sonarjs/no-unused-vars': 'covered:maintainability/no-unused-vars',
+  'sonarjs/no-unused-function-argument':
+    'covered:maintainability/no-unused-function-argument',
   'sonarjs/no-fallthrough': 'core:no-fallthrough',
   'sonarjs/no-labels': 'core:no-labels',
   'sonarjs/label-position': 'core:no-labels',
@@ -606,7 +626,7 @@ const MAP: Record<string, string> = {
   'sonarjs/session-regeneration':
     'covered:express-security/session-regeneration',
   'sonarjs/constructor-for-side-effects': 'core:no-new',
-  'sonarjs/no-dead-store': 'core:no-useless-assignment',
+  'sonarjs/no-dead-store': 'covered:maintainability/no-dead-store',
   'sonarjs/dompurify-unsafe-config':
     'covered:browser-security/no-unsafe-dompurify-config',
   'sonarjs/prefer-read-only-props':

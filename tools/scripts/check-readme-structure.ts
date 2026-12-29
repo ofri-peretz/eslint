@@ -262,7 +262,8 @@ function checkPlugin(pkg: string): Violation | null {
     for (const row of dataRows) {
       // 🧠 is the 6th data cell (index 5 after stripping the leading + trailing
       // empties produced by `|`-split).
-      const cells = row.split('|').slice(1, -1).map((c) => c.trim());
+      // `\|` is a literal pipe inside a cell, not a column break.
+      const cells = row.split(/(?<!\\)\|/).slice(1, -1).map((c) => c.trim());
       const brain = cells[5];
       if (!brain || !/^(🟢|🟡|🟠)$/.test(brain)) {
         const ruleMatch = row.match(/\[([a-z0-9-]+)\]/);
