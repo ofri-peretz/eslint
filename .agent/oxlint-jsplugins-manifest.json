@@ -1,12 +1,12 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-28",
-  "totalPlugins": 33,
-  "totalRules": 810,
-  "oxlintCompatible": 810,
+  "generatedAt": "2026-12-29",
+  "totalPlugins": 34,
+  "totalRules": 849,
+  "oxlintCompatible": 846,
   "oxlintPartial": 0,
-  "oxlintBlocked": 0,
+  "oxlintBlocked": 3,
   "plugins": [
     {
       "package": "eslint-plugin-anthropic-security",
@@ -2371,7 +2371,7 @@
       "short": "modernization",
       "shim": "tools/oxlint-plugins/interlace-modernization.cjs",
       "subpath": "eslint-plugin-modernization/oxlint",
-      "ruleCount": 42,
+      "ruleCount": 43,
       "rules": [
         {
           "name": "new-for-builtins",
@@ -2588,6 +2588,15 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "prefer-regexp-test",
+          "portability": "incompatible",
+          "blockers": [
+            "Type-aware (requires TS, no parserServices in oxlint)",
+            "TS↔ESTree bridge (no type bridge in oxlint)"
+          ],
+          "isTypeAware": true
         },
         {
           "name": "prefer-string-slice",
@@ -5006,6 +5015,249 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-test-quality",
+      "short": "test-quality",
+      "shim": "tools/oxlint-plugins/interlace-test-quality.cjs",
+      "subpath": "eslint-plugin-test-quality/oxlint",
+      "ruleCount": 38,
+      "rules": [
+        {
+          "name": "no-assertion-in-cypress-then",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-assertion-outside-test",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-async-suite-callback",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-async-test-with-done",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-bare-assert-call",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-code-after-done",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-compound-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-duplicate-parameterized-test-case",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-duplicate-test-title",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-early-return-test-skip",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-empty-parameterized-test-dataset",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-empty-test-file",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-empty-test-title",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-exclusive-tests",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-fixed-wait",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-forced-ui-interaction",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-incompatible-assertion-types",
+          "portability": "incompatible",
+          "blockers": [
+            "Type-aware (requires TS, no parserServices in oxlint)",
+            "TS↔ESTree bridge (no type bridge in oxlint)"
+          ],
+          "isTypeAware": true
+        },
+        {
+          "name": "no-incomplete-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-indeterminate-chai-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-interpolated-inline-snapshot",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-invalid-disappearance-query",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-inverted-assertion-arguments",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-mismatched-presence-query",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-nested-vitest-mock",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-networkidle-wait",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-oversized-mocha-timeout",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-self-comparison-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-test-retries",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-trivial-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-ui-test-debug-command",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-unawaited-async-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-unexplained-test-skip",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-unspecific-exception-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-unthrowable-exception-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
+        },
+        {
+          "name": "prefer-parameterized-tests",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-specific-assertion",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-hooks-before-test-cases",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "require-test-assertion",
+          "portability": "incompatible",
+          "blockers": [
+            "Type-aware (requires TS, no parserServices in oxlint)",
+            "TS↔ESTree bridge (no type bridge in oxlint)"
+          ],
+          "isTypeAware": true
         }
       ]
     },

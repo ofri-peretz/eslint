@@ -66,7 +66,7 @@ const target = new EventTarget();
 
 ## Covered natively by oxlint
 
-oxlint already ships 3 of these 42 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
+oxlint already ships 3 of these 43 rules as built-ins. Enable the built-in instead: it is the same check, runs natively, and running both would report every finding twice. Each rule carries the mapping as `meta.interop.nativeEquivalent`.
 
 | This plugin                         | oxlint built-in               |
 | :---------------------------------- | :---------------------------- |
@@ -74,7 +74,7 @@ oxlint already ships 3 of these 42 rules as built-ins. Enable the built-in inste
 | `modernization/prefer-at`           | `unicorn/prefer-at`           |
 | `modernization/prefer-event-target` | `unicorn/prefer-event-target` |
 
-What this package adds to oxlint is the other 39: every rule in the table below that is not listed here.
+What this package adds to oxlint is the other 40: every rule in the table below that is not listed here.
 
 - **Why** — a linter nobody reads protects nothing. We would rather miss a finding
   than spend your attention on one that was never real.
@@ -188,6 +188,7 @@ Install [`eslint-plugin-modernization`](https://www.npmjs.com/package/eslint-plu
 | [prefer-math-trunc](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-math-trunc?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                                 |     |       |      | Prefer `Math.trunc()` over bitwise tricks that truncate a number.                                              | 🟢  |     | ⚠️  |     |     |     |
 | [prefer-promise-shorthand](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-promise-shorthand?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                   |     |       |      | Prefer `Promise.resolve()` / `Promise.reject()` over a `new Promise` that only settles once.                   | 🟢  |     | ⚠️  | 🔧  |     |     |
 | [prefer-reflect-apply](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-reflect-apply?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                           |     |       |      | Prefer `Reflect.apply()` over `Function#apply()`.                                                              | 🟢  |     | ⚠️  | 🔧  |     |     |
+| [prefer-regexp-test](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-regexp-test?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                               |     |       |      | Prefer RegExp#test() over match, search and exec when only existence is used                                   | 🟡  |     | ⚠️  | 🔧  |     |     |
 | [prefer-string-slice](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-string-slice?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                             |     |       |      | Prefer `slice()` over the deprecated `substr()` and the inconsistent `substring()`.                            | 🟢  |     | ⚠️  | 🔧  |     |     |
 | [prefer-string-trim-start-end](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-string-trim-start-end?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)           |     |       |      | Prefer `trimStart()` and `trimEnd()` over the legacy `trimLeft()` and `trimRight()`.                           | 🟢  |     | ⚠️  | 🔧  |     |     |
 | [prefer-template-literal](https://eslint.interlace.tools/docs/quality/plugin-modernization/rules/prefer-template-literal?utm_source=github&utm_medium=referral&utm_campaign=oxlint-plugin-modernization)                     |     |       |      | Prefer template literals over string concatenation with runtime values                                         | 🟢  |     | ⚠️  |     |     |     |
@@ -242,6 +243,7 @@ Part of the **Interlace ESLint ecosystem** — AI-native rules with LLM-optimize
 | [`eslint-plugin-react-a11y`](https://www.npmjs.com/package/eslint-plugin-react-a11y)           |      [![downloads](https://img.shields.io/npm/dt/eslint-plugin-react-a11y.svg?style=flat-square)](https://www.npmjs.com/package/eslint-plugin-react-a11y)      | React accessibility / WCAG.               |
 | [`eslint-plugin-react-features`](https://www.npmjs.com/package/eslint-plugin-react-features)   |  [![downloads](https://img.shields.io/npm/dt/eslint-plugin-react-features.svg?style=flat-square)](https://www.npmjs.com/package/eslint-plugin-react-features)  | React best practices and optimization.    |
 | [`eslint-plugin-reliability`](https://www.npmjs.com/package/eslint-plugin-reliability)         |     [![downloads](https://img.shields.io/npm/dt/eslint-plugin-reliability.svg?style=flat-square)](https://www.npmjs.com/package/eslint-plugin-reliability)     | Runtime stability and error safety.       |
+| [`eslint-plugin-test-quality`](https://www.npmjs.com/package/eslint-plugin-test-quality)       |    [![downloads](https://img.shields.io/npm/dt/eslint-plugin-test-quality.svg?style=flat-square)](https://www.npmjs.com/package/eslint-plugin-test-quality)    | Tests that can actually fail.             |
 
 <!-- AUTO-GENERATED:ECOSYSTEM_TABLE:END -->
 

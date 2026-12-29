@@ -261,6 +261,7 @@ jobs:
           --filter='eslint-plugin-secure-coding...'
           --filter='eslint-plugin-node-security...'
           --filter='eslint-plugin-maintainability...'
+          --filter='eslint-plugin-test-quality...'
           --filter='eslint-plugin-reliability...'
           --filter='eslint-plugin-conventions...'
           --filter='eslint-plugin-operability...'

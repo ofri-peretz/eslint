@@ -55,6 +55,9 @@
       "path": "../../packages/eslint-plugin-maintainability/tsconfig.lib.json"
     },
     {
+      "path": "../../packages/eslint-plugin-test-quality/tsconfig.lib.json"
+    },
+    {
       "path": "../../packages/eslint-plugin-mcp-sdk-security/tsconfig.lib.json"
     },
     {

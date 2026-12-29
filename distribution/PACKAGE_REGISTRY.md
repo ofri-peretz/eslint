@@ -24,6 +24,7 @@
 | **eslint-plugin-import-next**        | `2.3.0` | 61    | Drop-in eslint-plugin-import replacement; 3.1x faster end-to-end with `no-cycle` on | [📦](https://npmjs.com/package/eslint-plugin-import-next)        |
 | **eslint-plugin-conventions**       | `4.0.1` | 9     | Team disciplinary patterns and conventions                   | [📦](https://npmjs.com/package/eslint-plugin-conventions)        |
 | **eslint-plugin-maintainability**   | `3.0.0` | 8     | Reducing cognitive load and reading ease                     | [📦](https://npmjs.com/package/eslint-plugin-maintainability)    |
+| **eslint-plugin-test-quality**      | `0.0.0` | 38    | Test assertions, flakiness and test-framework misuse (unpublished) | [📦](https://npmjs.com/package/eslint-plugin-test-quality) |
 | **eslint-plugin-reliability**       | `3.0.1` | 8     | Runtime stability and fault tolerance                        | [📦](https://npmjs.com/package/eslint-plugin-reliability)        |
 | **eslint-plugin-modularity**        | `2.0.1` | 7     | Architecture, DDD, and module isolation                      | [📦](https://npmjs.com/package/eslint-plugin-modularity)         |
 | **eslint-plugin-operability**       | `3.0.2` | 6     | Production behavior and log quality                          | [📦](https://npmjs.com/package/eslint-plugin-operability)        |

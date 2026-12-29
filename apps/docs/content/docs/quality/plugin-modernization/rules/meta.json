@@ -39,6 +39,7 @@
     "prefer-math-trunc",
     "prefer-promise-shorthand",
     "prefer-reflect-apply",
+    "prefer-regexp-test",
     "prefer-string-slice",
     "prefer-string-trim-start-end",
     "prefer-template-literal",

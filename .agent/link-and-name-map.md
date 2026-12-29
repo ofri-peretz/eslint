@@ -5,7 +5,7 @@
 > plugin list in this repo has drifted at least once; this one is derived so
 > that when it disagrees with a source file, the source file is what changes.
 
-Covers 32 plugins.
+Covers 33 plugins.
 
 ## The eight identifiers a plugin has
 
@@ -57,6 +57,7 @@ rule id an adopter copies out of a preset names the plugin key they register.
 | `eslint-plugin-sequelize-security` | 2.0.5 | `sequelize-security/` | — | `plugin-sequelize-security` | security | `sequelize` | ✅ | ✅ | ✅ |
 | `eslint-plugin-sqlite-security` | 2.0.5 | `sqlite-security/` | — | `plugin-sqlite-security` | security | `sqlite` | ✅ | ✅ | ✅ |
 | `eslint-plugin-supabase-security` | 2.0.8 | `supabase-security/` | — | `plugin-supabase-security` | security | `—` | ✅ | ✅ | ✅ |
+| `eslint-plugin-test-quality` | 0.0.0 | `test-quality/` | — | `plugin-test-quality` | quality | `—` | ✅ | ✅ | ✅ |
 | `eslint-plugin-typeorm-security` | 2.0.5 | `typeorm-security/` | — | `plugin-typeorm-security` | security | `typeorm` | ✅ | ✅ | ✅ |
 | `eslint-plugin-vercel-ai-security` | 3.0.9 | `vercel-ai-security/` | — | `plugin-vercel-ai-security` | security | `vercel` | ✅ | ✅ | ✅ |
 

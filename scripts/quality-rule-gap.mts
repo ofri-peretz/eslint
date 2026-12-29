@@ -36,6 +36,67 @@ const OUT = path.join(ROOT, 'docs/intents/quality-rule-gap/gap-list.md');
 // `<status>:<our rule ids | reason>`; unlisted rules fall to name match, the
 // competitor's requiresTypeChecking flag, then `missing`.
 const MAP: Record<string, string> = {
+  'sonarjs/vitest-mock-at-module-scope':
+    'covered:test-quality/no-nested-vitest-mock',
+  'sonarjs/testing-library-query-assertion':
+    'covered:test-quality/no-mismatched-presence-query',
+  'sonarjs/testing-library-prefer-query-by-disappearance':
+    'covered:test-quality/no-invalid-disappearance-query',
+  'sonarjs/test-check-exception':
+    'covered:test-quality/no-unspecific-exception-assertion',
+  'sonarjs/synchronous-suite-callback':
+    'covered:test-quality/no-async-suite-callback',
+  'sonarjs/synchronous-exception-assertions':
+    'covered:test-quality/no-unthrowable-exception-assertion',
+  'sonarjs/stable-tests': 'covered:test-quality/no-test-retries',
+  'sonarjs/prefer-specific-assertions':
+    'covered:test-quality/prefer-specific-assertion',
+  'sonarjs/prefer-cypress-should':
+    'covered:test-quality/no-assertion-in-cypress-then',
+  'sonarjs/parameterized-tests':
+    'covered:test-quality/prefer-parameterized-tests',
+  'sonarjs/no-trivial-assertions': 'covered:test-quality/no-trivial-assertion',
+  'sonarjs/no-skipped-tests': 'covered:test-quality/no-unexplained-test-skip',
+  'sonarjs/no-same-argument-assert':
+    'covered:test-quality/no-self-comparison-assertion',
+  'sonarjs/no-networkidle-wait': 'covered:test-quality/no-networkidle-wait',
+  'sonarjs/no-interpolation-in-inline-snapshots':
+    'covered:test-quality/no-interpolated-inline-snapshot',
+  'sonarjs/no-incomplete-assertions':
+    'covered:test-quality/no-incomplete-assertion',
+  'sonarjs/no-incompatible-assertion-types':
+    'covered:test-quality/no-incompatible-assertion-types',
+  'sonarjs/no-forced-browser-interaction':
+    'covered:test-quality/no-forced-ui-interaction',
+  'sonarjs/no-fixed-wait-in-tests': 'covered:test-quality/no-fixed-wait',
+  'sonarjs/no-exclusive-tests': 'covered:test-quality/no-exclusive-tests',
+  'sonarjs/no-empty-test-title': 'covered:test-quality/no-empty-test-title',
+  'sonarjs/no-empty-test-file': 'covered:test-quality/no-empty-test-file',
+  'sonarjs/no-duplicate-test-title':
+    'covered:test-quality/no-duplicate-test-title',
+  'sonarjs/no-empty-parameterized-test-dataset':
+    'covered:test-quality/no-empty-parameterized-test-dataset',
+  'sonarjs/no-duplicate-parameterized-test-case':
+    'covered:test-quality/no-duplicate-parameterized-test-case',
+  'sonarjs/no-debug-commands-in-ui-tests':
+    'covered:test-quality/no-ui-test-debug-command',
+  'sonarjs/no-code-after-done': 'covered:test-quality/no-code-after-done',
+  'sonarjs/inverted-assertion-arguments':
+    'covered:test-quality/no-inverted-assertion-arguments',
+  'sonarjs/hooks-before-test-cases':
+    'covered:test-quality/require-hooks-before-test-cases',
+  'unicorn/prefer-regexp-test': 'covered:modernization/prefer-regexp-test',
+  'sonarjs/explicit-test-skip':
+    'covered:test-quality/no-early-return-test-skip',
+  'sonarjs/disabled-timeout': 'covered:test-quality/no-oversized-mocha-timeout',
+  'sonarjs/composite-assertions': 'covered:test-quality/no-compound-assertion',
+  'sonarjs/chai-determinate-assertion':
+    'covered:test-quality/no-indeterminate-chai-assertion',
+  'sonarjs/async-test-assertions':
+    'covered:test-quality/no-unawaited-async-assertion',
+  'sonarjs/assertions-in-tests': 'covered:test-quality/require-test-assertion',
+  'sonarjs/assertions-in-test-cases':
+    'covered:test-quality/no-assertion-outside-test',
   // ── unicorn ──
   'unicorn/no-redundant-comparison':
     'covered:maintainability/no-redundant-comparison',
@@ -559,7 +620,7 @@ const MAP: Record<string, string> = {
   'unicorn/prefer-switch': 'style:preference',
   'unicorn/prefer-then-catch': 'style:preference',
   'unicorn/explicit-timer-delay': 'covered:conventions/explicit-timer-delay',
-  'unicorn/consistent-assert': 'style:import shape',
+  'unicorn/consistent-assert': 'covered:test-quality/no-bare-assert-call',
   'unicorn/no-this-assignment': 'covered:conventions/no-this-assignment',
   'unicorn/prefer-simple-condition-first': 'style:operand order',
   'unicorn/no-typeof-undefined': 'covered:conventions/no-typeof-undefined',
@@ -598,7 +659,8 @@ const MAP: Record<string, string> = {
   'sonarjs/object-alt-content': 'framework:JSX a11y',
   'sonarjs/table-header': 'framework:JSX a11y',
   'sonarjs/table-header-reference': 'framework:JSX a11y',
-  'sonarjs/no-mixed-completion-style': 'framework:test runner',
+  'sonarjs/no-mixed-completion-style':
+    'covered:test-quality/no-async-test-with-done',
   'sonarjs/no-session-cookies-on-static-assets':
     'covered:express-security/no-session-cookies-on-static-assets',
   'sonarjs/session-regeneration':

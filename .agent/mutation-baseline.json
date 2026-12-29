@@ -2956,7 +2956,8 @@
         "prefer-event-target",
         "prefer-promise-shorthand",
         "prefer-template-literal",
-        "prefer-while"
+        "prefer-while",
+        "modernization/prefer-regexp-test"
       ]
     },
     "modularity": {
@@ -3532,6 +3533,53 @@
         "no-mass-assignment",
         "no-unsafe-query",
         "require-tls"
+      ]
+    },
+    "test-quality": {
+      "rules": {},
+      "pending": [
+        "test-quality/no-assertion-in-cypress-then",
+        "test-quality/no-assertion-outside-test",
+        "test-quality/no-async-suite-callback",
+        "test-quality/no-async-test-with-done",
+        "test-quality/no-bare-assert-call",
+        "test-quality/no-code-after-done",
+        "test-quality/no-compound-assertion",
+        "test-quality/no-duplicate-parameterized-test-case",
+        "test-quality/no-duplicate-test-title",
+        "test-quality/no-early-return-test-skip",
+        "test-quality/no-empty-parameterized-test-dataset",
+        "test-quality/no-empty-test-file",
+        "test-quality/no-empty-test-title",
+        "test-quality/no-exclusive-tests",
+        "test-quality/no-fixed-wait",
+        "test-quality/no-forced-ui-interaction",
+        "test-quality/no-incompatible-assertion-types",
+        "test-quality/no-incomplete-assertion",
+        "test-quality/no-indeterminate-chai-assertion",
+        "test-quality/no-interpolated-inline-snapshot",
+        "test-quality/no-invalid-disappearance-query",
+        "test-quality/no-inverted-assertion-arguments",
+        "test-quality/no-mismatched-presence-query",
+        "test-quality/no-nested-vitest-mock",
+        "test-quality/no-networkidle-wait",
+        "test-quality/no-oversized-mocha-timeout",
+        "test-quality/no-self-comparison-assertion",
+        "test-quality/no-test-retries",
+        "test-quality/no-trivial-assertion",
+        "test-quality/no-ui-test-debug-command",
+        "test-quality/no-unawaited-async-assertion",
+        "test-quality/no-unexplained-test-skip",
+        "test-quality/no-unspecific-exception-assertion",
+        "test-quality/no-unthrowable-exception-assertion",
+        "test-quality/prefer-parameterized-tests",
+        "test-quality/prefer-specific-assertion",
+        "test-quality/require-hooks-before-test-cases",
+        "test-quality/require-test-assertion",
+        "utils/assertions",
+        "utils/comparison",
+        "utils/test-ast",
+        "utils/testing-library"
       ]
     }
   }

@@ -38,6 +38,7 @@
     ["eslint-plugin-sequelize-security", "oxlint-plugin-sequelize-security"],
     ["eslint-plugin-sqlite-security", "oxlint-plugin-sqlite-security"],
     ["eslint-plugin-supabase-security", "oxlint-plugin-supabase-security"],
+    ["eslint-plugin-test-quality", "oxlint-plugin-test-quality"],
     ["eslint-plugin-typeorm-security", "oxlint-plugin-typeorm-security"],
     ["eslint-plugin-vercel-ai-security", "oxlint-plugin-vercel-ai-security"]
   ],

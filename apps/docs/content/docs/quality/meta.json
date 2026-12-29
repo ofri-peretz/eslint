@@ -10,6 +10,7 @@
         "plugin-import-next",
         "---Code Quality---",
         "plugin-maintainability",
+        "plugin-test-quality",
         "plugin-reliability",
         "plugin-modularity",
         "plugin-operability",

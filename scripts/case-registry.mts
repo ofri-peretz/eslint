@@ -40,6 +40,7 @@
  *   npx tsx scripts/case-registry.mts --update  # accept a new verified set
  */
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import markdown from '@eslint/markdown';
@@ -79,6 +80,8 @@ type Coverage = {
   options?: unknown[];
   /** Test-file paths change verdicts in rules with an `allowInTests` escape. */
   filename?: string;
+  /** Lint with type information: the rule says nothing without it. */
+  typed?: boolean;
   /** The RuleTester file that pins this, so the claim has a home in the suite. */
   evidence?: string;
 };
@@ -228,6 +231,46 @@ async function ruleFor(qualified: string): Promise<unknown | null> {
   return pluginCache.get(pkg)?.[name] ?? null;
 }
 
+/** `code` as the only file of a strict TypeScript project, so types resolve. */
+function typedReports(
+  rule: unknown,
+  name: string,
+  code: string,
+  options: unknown[],
+): number | null {
+  const dir = fs.realpathSync(
+    fs.mkdtempSync(path.join(os.tmpdir(), 'case-typed-')),
+  );
+  try {
+    fs.writeFileSync(
+      path.join(dir, 'tsconfig.json'),
+      '{"compilerOptions":{"strict":true},"include":["case.ts"]}',
+    );
+    fs.writeFileSync(path.join(dir, 'case.ts'), code);
+    const messages = new Linter({ cwd: dir }).verify(
+      code,
+      [
+        {
+          files: ['**/*.ts'],
+          plugins: { p: { rules: { [name]: rule } } as never },
+          languageOptions: {
+            parser: tsparser as never,
+            parserOptions: {
+              project: './tsconfig.json',
+              tsconfigRootDir: dir,
+            },
+          },
+          rules: { [`p/${name}`]: ['error', ...options] as never },
+        },
+      ],
+      path.join(dir, 'case.ts'),
+    );
+    return messages.some((m) => m.ruleId === null) ? null : messages.length;
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true });
+  }
+}
+
 /**
  * Reports, or `null` when the harness could not perform the run.
  *
@@ -363,13 +406,15 @@ for (const entry of registry.cases) {
     const reports =
       rule === null
         ? null
-        : reportsFor(
-            rule,
-            name,
-            entry.code,
-            claim.options ?? [],
-            claim.filename,
-          );
+        : claim.typed
+          ? typedReports(rule, name, entry.code, claim.options ?? [])
+          : reportsFor(
+              rule,
+              name,
+              entry.code,
+              claim.options ?? [],
+              claim.filename,
+            );
     const ok =
       reports === null
         ? false

@@ -53,6 +53,7 @@ import { configs as lambdaConfigs } from 'eslint-plugin-lambda-security';
 import { configs as nestjsConfigs } from 'eslint-plugin-nestjs-security';
 import { configs as conventionsConfigs } from 'eslint-plugin-conventions';
 import { configs as maintainabilityConfigs } from 'eslint-plugin-maintainability';
+import { configs as testQualityConfigs } from 'eslint-plugin-test-quality';
 import { configs as reliabilityConfigs } from 'eslint-plugin-reliability';
 import { configs as operabilityConfigs } from 'eslint-plugin-operability';
 import { configs as modularityConfigs } from 'eslint-plugin-modularity';
@@ -106,6 +107,7 @@ export const quality: readonly FlatConfig[] = [
   (importNextConfigs as ConfigMap)['recommended']!,
   (conventionsConfigs as ConfigMap)['recommended']!,
   (maintainabilityConfigs as ConfigMap)['recommended']!,
+  (testQualityConfigs as ConfigMap)['recommended']!,
   (reliabilityConfigs as ConfigMap)['recommended']!,
   (operabilityConfigs as ConfigMap)['recommended']!,
   (modularityConfigs as ConfigMap)['recommended']!,
