@@ -25,7 +25,7 @@ import {
 } from '@interlace/eslint-devkit';
 import { constInitializerOf } from '../../utils/const-value';
 
-type MessageIds = 'insecureTls' | 'enableValidation';
+type MessageIds = 'insecureTls' | 'insecureTlsEnv' | 'enableValidation';
 
 export interface Options {
   /** Allow in test/development files. Default: false */
@@ -57,6 +57,17 @@ export const noSelfSignedCerts = createRule<RuleOptions, MessageIds>({
         fix: 'Remove rejectUnauthorized: false or set it to true',
         documentationLink:
           'https://cheatsheetseries.owasp.org/cheatsheets/Transport_Layer_Security_Cheat_Sheet.html',
+      }),
+      insecureTlsEnv: formatLLMMessage({
+        icon: MessageIcons.SECURITY,
+        issueName: 'TLS certificate validation disabled for the whole process',
+        cwe: 'CWE-295',
+        description:
+          'NODE_TLS_REJECT_UNAUTHORIZED=0 turns off certificate validation for every TLS connection this process makes, dependencies included, enabling man-in-the-middle attacks',
+        severity: 'HIGH',
+        fix: 'Delete this line. For a private certificate authority, set NODE_EXTRA_CA_CERTS to its PEM file before Node starts',
+        documentationLink:
+          'https://nodejs.org/api/cli.html#node_extra_ca_certsfile',
       }),
       enableValidation: formatLLMMessage({
         icon: MessageIcons.INFO,
@@ -160,7 +171,7 @@ export const noSelfSignedCerts = createRule<RuleOptions, MessageIds>({
         ) {
           context.report({
             node,
-            messageId: 'insecureTls',
+            messageId: 'insecureTlsEnv',
           });
         }
       }
