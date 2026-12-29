@@ -25,7 +25,7 @@ Detects usage of weak hash algorithms (MD5, MD4, SHA-1, RIPEMD) in Node.js crypt
 | ----------------- | -------------------------------------------------------------------------- |
 | **CWE Reference** | [CWE-327](https://cwe.mitre.org/data/definitions/327.html) (Broken Crypto) |
 | **Severity**      | High (security vulnerability)                                              |
-| **Auto-Fix**      | 💡 Suggests fixes (SHA-256, SHA-512, SHA-3)                                |
+| **Auto-Fix**      | 💡 Suggests fixes (SHA-256, SHA-512, SHA-3), except for passwords          |
 | **Category**      | Security                                                                   |
 | **ESLint MCP**    | ✅ Optimized for ESLint MCP integration                                    |
 | **Best For**      | Node.js applications using crypto.createHash()                             |
@@ -123,6 +123,34 @@ const sha512Hash = crypto.createHash('sha512').update(data).digest('hex');
 const sha3Hash = crypto.createHash('sha3-256').update(data).digest('hex');
 ```
 
+### Passwords
+
+SHA-256 is the wrong replacement when the hashed value is a password. Every
+SHA-2 and SHA-3 hash is fast, so stolen hashes can be guessed offline. A
+password finding therefore gives different advice and offers no suggestion: use
+a slow hash with a new random salt for each password.
+
+```typescript
+import crypto from 'node:crypto';
+import { promisify } from 'node:util';
+
+const scrypt = promisify(crypto.scrypt);
+
+async function hashPassword(password) {
+  const salt = crypto.randomBytes(16);
+  const key = await scrypt(password, salt, 64);
+  return `${salt.toString('hex')}:${key.toString('hex')}`;
+}
+
+async function verifyPassword(password, stored) {
+  const [salt, key] = stored.split(':').map((part) => Buffer.from(part, 'hex'));
+  return crypto.timingSafeEqual(key, await scrypt(password, salt, 64));
+}
+```
+
+A name that also says `token` or `reset`, such as `passwordResetToken`, is
+treated as a token and keeps the general advice.
+
 ## Security Impact
 
 | Vulnerability       | CWE | OWASP    | CVSS       | Impact                         |
@@ -145,7 +173,7 @@ const sha3Hash = crypto.createHash('sha3-256').update(data).digest('hex');
 ### Phase 2: Replacement
 
 ```javascript
-// Replace MD5/SHA-1 with SHA-256
+// Replace MD5/SHA-1 with SHA-256 (for passwords, see "Passwords" above)
 crypto.createHash('md5'); // ❌ Before
 crypto.createHash('sha256'); // ✅ After
 

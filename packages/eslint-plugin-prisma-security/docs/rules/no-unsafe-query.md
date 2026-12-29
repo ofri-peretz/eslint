@@ -72,10 +72,9 @@ await prisma.$queryRaw`SELECT * FROM User WHERE email = ${email}`;
 - Values are followed within the file, and through RELATIVE imports read from
   disk. A path alias (`@/lib/db`) is not resolved, so a handle imported through
   one is judged by the call's own shape.
-- A file that reaches the driver only through a relative module is checked for
-  the sinks `secure-coding/no-sql-injection` does not cover; `query()` /
-  `execute()` in such a file belong to that rule, so the line is never
-  reported twice.
+- `$queryRawUnsafe` and `$executeRawUnsafe` are names only Prisma has, so they
+  are checked in every file, whether or not it imports Prisma. `Prisma.raw` is
+  checked only when it is proven to be Prisma's.
 
 ## What is reported, and what is not (2026-10 review)
 

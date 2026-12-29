@@ -6,7 +6,10 @@
 
 /**
  * Regression lock: no rule in this plugin reports in a file that does not use
- * @prisma/client.
+ * @prisma/client, except `no-unsafe-query` on `$queryRawUnsafe` and
+ * `$executeRawUnsafe`. No other driver has those names, so they cannot cause
+ * the double reports below, and the gate hid them wherever the client is
+ * imported from the app's own db file.
  *
  * `createSqlInjectionRule` discriminated on method name alone until the corpus
  * sweep found 1,142 lines where two or more SQL plugins reported the same CWE.
@@ -27,15 +30,18 @@ import plugin from './index';
 const RULES = Object.keys(plugin.rules);
 
 /** The SDK import that is the whole difference between the two halves below. */
-const SDK = "import { PrismaClient } from '@prisma/client';";
+const SDK = "import { Prisma } from '@prisma/client';";
 
 /**
- * A real violation of `no-unsafe-query`. It appears twice on purpose: once
- * without the import (must be silent) and once with it (must report). One
- * fixture proving both directions is what stops this suite passing with the
- * gate shut on everything.
+ * A real violation of `no-unsafe-query` through `raw`, a name knex and drizzle
+ * use too. It appears twice on purpose: once without the import (must be
+ * silent) and once with it (must report). One fixture proving both directions
+ * is what stops this suite passing with the gate shut on everything.
  */
-const VIOLATION = `prisma.$queryRawUnsafe('SELECT * FROM users WHERE id = ' + id);`;
+const VIOLATION = `Prisma.raw('SELECT * FROM users WHERE id = ' + id);`;
+
+/** The exception: a call only Prisma has, reported with or without the import. */
+const PRISMA_ONLY = `prisma.$queryRawUnsafe('SELECT * FROM users WHERE id = ' + id);`;
 
 /** Files that use no @prisma/client at all. */
 const NON_SDK_SOURCES: ReadonlyArray<readonly [string, string]> = [
@@ -97,11 +103,19 @@ describe('@prisma/client module gate', () => {
 
   describe('positive control — the gate must open for real @prisma/client code', () => {
     it('the same violation reports once the file imports the SDK', () => {
-      expect(lint(`${SDK}\n${VIOLATION}`, 'no-unsafe-query').length).toBeGreaterThan(0);
+      expect(
+        lint(`${SDK}\n${VIOLATION}`, 'no-unsafe-query').length,
+      ).toBeGreaterThan(0);
     });
 
     it('and is silent with the import removed', () => {
       expect(lint(VIOLATION, 'no-unsafe-query')).toHaveLength(0);
+    });
+
+    it('a method only Prisma has reports with no import, from that rule alone', () => {
+      expect(
+        RULES.filter((rule) => lint(PRISMA_ONLY, rule).length > 0),
+      ).toEqual(['no-unsafe-query']);
     });
   });
 });

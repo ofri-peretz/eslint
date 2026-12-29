@@ -1167,22 +1167,22 @@ export const noUnlimitedResourceAllocation = createRule<
           return;
         }
 
-        // Check for fs operations
+        // Check for fs writes. A read is left out: a request value in its path
+        // picks which file is read, not how big it is. That is path traversal
+        // (CWE-22), which node-security/no-arbitrary-file-access reports.
         if (
           callee.type === 'MemberExpression' &&
           callee.object.type === 'Identifier' &&
           callee.object.name === 'fs' &&
           // @vocabulary Node fs API
-          ['readFile', 'writeFile', 'readFileSync', 'writeFileSync'].includes(
-            propertyName(callee) ?? '',
-          )
+          ['writeFile', 'writeFileSync'].includes(propertyName(callee) ?? '')
         ) {
           const args = node.arguments;
           if (args.length > 0) {
-            // Check if file path comes from user input (potential for large files)
+            // Check if file path comes from user input
             const pathArg = args[0];
 
-            // A path nothing can steer cannot open a file of attacker-chosen size.
+            // A path nothing can steer cannot fill files of an attacker's choosing.
             // This was a bespoke `path.join(__dirname, ...literals)` special case, so
             // `path.resolve`, a `const` holding the path, and
             // `require.resolve('eslint/package.json')` all fell through to the
