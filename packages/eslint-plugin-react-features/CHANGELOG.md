@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-react-features` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.5.0
+
+### Minor Changes
+
+- **✨ Feature** — Add eight rules: `no-leaked-number-render`, `require-readonly-props` (both need type information), `require-memoize-cache-key`, `no-debounce-in-render`, `no-state-set-during-render`, `no-unguarded-mutation-in-updated-hook`, `no-generated-jsx-key` and `no-set-state-to-current-value`.
+
 ## 2.4.9
 
 ### Patch Changes
