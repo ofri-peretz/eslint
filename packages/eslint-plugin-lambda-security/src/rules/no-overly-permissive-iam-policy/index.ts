@@ -45,7 +45,7 @@ type RuleOptions = [Options?];
 const POLICY_PROPERTIES = new Set(['Resource', 'Action', 'Principal']);
 
 /**
- * @protocol-constant these are the IAM actions AWS documents as letting a principal grant itself or another principal more access; the list is AWS's, not a project vocabulary.
+ * @protocol-constant these are the IAM actions AWS documents as letting a principal grant itself or another principal more access; the list is AWS's, not a project vocabulary. The non-IAM ones run or change compute that carries a role.
  */
 const ESCALATION_ACTIONS = new Set([
   'iam:passrole',
@@ -62,7 +62,22 @@ const ESCALATION_ACTIONS = new Set([
   'iam:setdefaultpolicyversion',
   'iam:addusertogroup',
   'iam:updateassumerolepolicy',
+  'sts:assumerole',
+  'cloudformation:createstack',
+  'datapipeline:createpipeline',
+  'datapipeline:putpipelinedefinition',
+  'ec2:runinstances',
+  'glue:createdevendpoint',
+  'glue:updatedevendpoint',
+  'lambda:addpermission',
+  'lambda:createeventsourcemapping',
+  'lambda:createfunction',
+  'lambda:invokefunction',
+  'lambda:updatefunctioncode',
 ]);
+
+/** Every role, user or group of an account: `arn:aws:iam::123:role/*`. */
+const EVERY_IDENTITY = /^arn:[^:]*:[^:]*:[^:]*:[^:]*:(?:role|user|group)\/\*$/;
 
 /** CDK principals that are everyone, whatever the account. */
 const PUBLIC_PRINCIPALS = new Set(['AnyPrincipal', 'StarPrincipal']);
@@ -201,12 +216,14 @@ export const noOverlyPermissiveIamPolicy = createRule<RuleOptions, MessageIds>({
         : [value];
     }
 
-    /** Whether any resource in the value is a dangerous wildcard. */
-    function wildcardResource(value: TSESTree.Node | undefined): boolean {
-      if (!value) return false;
+    /** Whether any resource is a dangerous wildcard or every identity. */
+    function everyResource(value: TSESTree.Node): boolean {
       return actionStrings(value).some((element) => {
         const text = staticString(element);
-        return text !== null && isDangerousWildcard(text);
+        return (
+          text !== null &&
+          (isDangerousWildcard(text) || EVERY_IDENTITY.test(text))
+        );
       });
     }
 
@@ -214,15 +231,20 @@ export const noOverlyPermissiveIamPolicy = createRule<RuleOptions, MessageIds>({
     function checkEscalation(
       actions: TSESTree.Node | undefined,
       resources: TSESTree.Node | undefined,
+      narrowed: boolean,
     ): void {
-      if (!actions || !wildcardResource(resources)) return;
+      if (!actions || !resources || !everyResource(resources)) return;
       for (const element of actionStrings(actions)) {
         const text = staticString(element);
-        if (text !== null && ESCALATION_ACTIONS.has(text.toLowerCase())) {
+        const action = text?.toLowerCase();
+        // A condition or a named principal narrows who can use a service
+        // action; an IAM one rewrites access whoever holds it.
+        if (narrowed && !action?.startsWith('iam:')) continue;
+        if (action !== undefined && ESCALATION_ACTIONS.has(action)) {
           context.report({
             node: element,
             messageId: 'privilegeEscalation',
-            data: { action: text },
+            data: { action: text as string },
           });
         }
       }
@@ -235,6 +257,10 @@ export const noOverlyPermissiveIamPolicy = createRule<RuleOptions, MessageIds>({
       checkEscalation(
         propValue(statement, 'Action'),
         propValue(statement, 'Resource'),
+        Boolean(
+          propValue(statement, 'Condition') ??
+          propValue(statement, 'Principal'),
+        ),
       );
     }
 
@@ -285,8 +311,12 @@ export const noOverlyPermissiveIamPolicy = createRule<RuleOptions, MessageIds>({
       const resources = propValue(props, 'resources');
       if (actions) checkWildcards(actions, actions, 'Action');
       if (resources) checkWildcards(resources, resources, 'Resource');
-      checkEscalation(actions, resources);
       const principals = propValue(props, 'principals');
+      checkEscalation(
+        actions,
+        resources,
+        Boolean(propValue(props, 'conditions') ?? principals),
+      );
       if (principals?.type === AST_NODE_TYPES.ArrayExpression) {
         for (const principal of principals.elements) {
           if (principal && isPublicPrincipal(principal, scope)) {

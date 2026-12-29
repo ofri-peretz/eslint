@@ -400,13 +400,13 @@ const MAP: Record<string, string> = {
   'sonarjs/no-try-promise': 'covered:reliability/no-unhandled-promise',
   'sonarjs/null-dereference': 'covered:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-all-resources-accessible':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-privilege-escalation':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-public-access':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/unused-import': 'core:no-unused-vars',
   'sonarjs/no-useless-catch': 'core:no-useless-catch',
   'sonarjs/void-use': 'core:no-void',
