@@ -172,8 +172,90 @@ ruleTester.run('no-useless-set-construction', noUselessSetConstruction, {
       name: 'silent: selected["union"](new Set(other));',
       code: 'selected["union"](new Set(other));',
     },
+    {
+      name: 'silent: an optional method call',
+      code: `${sets}new Set(a.union?.(b));`,
+    },
+    {
+      name: 'silent: copying a union into a Map',
+      code: `${sets}new Map(a.union(b));`,
+    },
+    {
+      name: 'silent: copying a map keys iterator before calling union',
+      code: `${sets}new Set(m.keys()).union(b);`,
+    },
+    {
+      name: 'silent: a copy passed to an ordinary function',
+      code: `${sets}save(new Set(a));`,
+    },
+    {
+      name: 'silent: a copy used as a property key',
+      code: `${sets}lookup[new Set(a)];`,
+    },
+    {
+      name: 'silent: a set method read but not called',
+      code: `${sets}new Set(a).union;`,
+    },
+    {
+      name: 'silent: a weak set element type',
+      code: 'function f(s: WeakSet<Set<number>>) { const [x] = s; new Set(x.union(x)); }',
+    },
+    {
+      name: 'silent: an element of a type whose name only starts with Set',
+      code: 'function f(s: SetLike<Set<number>>) { const [x] = s; new Set(x.union(x)); }',
+    },
+    {
+      name: 'silent: an element of a type whose name only ends with Array',
+      code: 'function f(s: MyArray<Set<number>>) { const [x] = s; new Set(x.union(x)); }',
+    },
+    {
+      name: 'silent: an ambient constant without a value or type',
+      code: 'declare const a; new Set(a.union(a));',
+    },
+    {
+      name: 'silent: a binding declared twice',
+      code: 'var a = new Set(); var a = []; new Set(a.union(a));',
+    },
+    {
+      name: 'silent: a union type where only some members are sets',
+      code: 'function f(s: Set<number> | Set<string> | number[]) { new Set(s.union(s)); }',
+    },
+    {
+      name: 'silent: a copy before a method given an iterable',
+      code: 'function f(a: Set<number>, o: Iterable<number>) { new Set(a).union(o); }',
+    },
+    {
+      name: 'silent: a copy before a method given another class instance',
+      code: `${sets}const o = new Foo(); new Set(a).union(o);`,
+    },
+    {
+      name: 'silent: a copy before a method given a call that could mutate the set',
+      code: `${sets}new Set(a).union(b.union(m));`,
+    },
+    {
+      name: 'silent: a chain of set methods on an unknown value',
+      code: 'new Set(x.union(y).union(z));',
+    },
+    {
+      name: 'silent: converting the keys of an unknown value',
+      code: `${sets}a.union(new Set(list.keys()));`,
+    },
+    {
+      name: 'silent: a set method given two arguments',
+      code: `${sets}new Set(a.union(b, a));`,
+    },
   ],
   invalid: [
+    {
+      name: 'reports a ternary that yields the same set on both sides',
+      code: `${sets}new Set((x ? a : a).union(b));`,
+      errors: [useless('union')],
+    },
+    {
+      name: 'reports a copy before a method given a ternary of sets',
+      code: `${sets}new Set(a).union(x ? a : b);`,
+      errors: [useless('union')],
+    },
     {
       name: 'reports a set method spelled as a string subscript',
       code: sets + "new Set(a['union'](b));",

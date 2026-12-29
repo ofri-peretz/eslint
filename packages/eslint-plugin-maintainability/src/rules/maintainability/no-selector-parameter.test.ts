@@ -63,6 +63,18 @@ ruleTester.run('no-selector-parameter', noSelectorParameter, {
       name: 'allows a ternary that only picks between two values',
       code: 'function f(a: boolean) { return a ? 1 : 2; }',
     },
+    {
+      name: 'allows a branch followed by more work',
+      code: 'function f(a: boolean) { if (a) h(); else i(); g(); }',
+    },
+    {
+      name: 'allows a typeof test on a boolean parameter',
+      code: 'function f(a: boolean) { if (typeof a) h(); else i(); }',
+    },
+    {
+      name: 'allows a branch on a string beside an unused boolean parameter',
+      code: 'function f(a: boolean, b: string) { if (b) h(); else i(); }',
+    },
   ],
   invalid: [
     {
@@ -78,6 +90,21 @@ ruleTester.run('no-selector-parameter', noSelectorParameter, {
     {
       name: 'reports a negated boolean default that picks between two calls',
       code: 'function f(a = true) { return !a ? h() : i(); }',
+      errors: [{ messageId: 'selector' }],
+    },
+    {
+      name: 'reports an arrow function assigned to a variable',
+      code: 'const f = (a: boolean) => { if (a) h(); else i(); };',
+      errors: [{ messageId: 'selector' }],
+    },
+    {
+      name: 'reports a ternary where only one branch does work',
+      code: 'function f(a: boolean) { return a ? h() : null; }',
+      errors: [{ messageId: 'selector' }],
+    },
+    {
+      name: 'reports a parameter typed with a boolean alias',
+      code: 'type Flag = boolean; function f(a: Flag) { if (a) h(); else i(); }',
       errors: [{ messageId: 'selector' }],
     },
   ],

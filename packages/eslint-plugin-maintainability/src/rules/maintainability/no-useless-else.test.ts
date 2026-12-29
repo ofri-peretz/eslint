@@ -115,6 +115,11 @@ ruleTester.run('no-useless-else completion of the branch', noUselessElse, {
       'switch (x) { case 1: break; default: return; }',
       'switch (x) { case 1: return; default: g(); }',
       'class C {}',
+      'x + y;',
+      'if (y) g(); else return;',
+      'do { continue; } while (x);',
+      'l: do { continue l; } while (x);',
+      'try { if (x) return g(); return; } catch {}',
     ].map((branch) => ({
       name: `silent: the branch can fall through: ${branch}`,
       code: wrap(branch),
@@ -165,6 +170,9 @@ ruleTester.run('no-useless-else completion of the branch', noUselessElse, {
       'switch (x) { default: return; }',
       'switch (x) { case 1: default: throw x; }',
       'switch (process.exit()) {}',
+      '[1, process.exit()];',
+      'const z = process.exit(), w = 1;',
+      'try { if (x) return; return; } catch {}',
     ].map((branch) => ({
       name: `reports: the branch always leaves: ${branch}`,
       code: wrap(branch),

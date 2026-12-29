@@ -1,10 +1,10 @@
 {
   "command": "npm run oxlint:shims",
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
-  "generatedAt": "2026-12-28",
+  "generatedAt": "2026-12-29",
   "totalPlugins": 33,
-  "totalRules": 830,
-  "oxlintCompatible": 830,
+  "totalRules": 829,
+  "oxlintCompatible": 829,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -1885,7 +1885,7 @@
       "short": "maintainability",
       "shim": "tools/oxlint-plugins/interlace-maintainability.cjs",
       "subpath": "eslint-plugin-maintainability/oxlint",
-      "ruleCount": 82,
+      "ruleCount": 81,
       "rules": [
         {
           "name": "error-handling/error-message",
@@ -1907,12 +1907,6 @@
         },
         {
           "name": "error-handling/no-unhandled-promise",
-          "portability": "compatible",
-          "blockers": [],
-          "isTypeAware": false
-        },
-        {
-          "name": "maintainability/code-lines",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false

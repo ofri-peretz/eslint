@@ -16,7 +16,7 @@ import {
   formatLLMMessage,
   MessageIcons,
 } from '@interlace/eslint-devkit';
-import { codeLineCount } from './code-lines';
+import { codeLineCount } from '../../utils/code-lines';
 
 type MessageIds = 'maxLinesPerFunction';
 type RuleOptions = [{ maximum?: number }?];

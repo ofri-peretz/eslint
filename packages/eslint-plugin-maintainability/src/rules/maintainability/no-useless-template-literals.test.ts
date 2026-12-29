@@ -57,6 +57,21 @@ ruleTester.run('no-useless-template-literals', noUselessTemplateLiterals, {
       name: 'silent: const t = `${value}` as const;',
       code: 'const t = `${value}` as const;',
     },
+    { name: 'allows a variable after a prefix', code: 'const u = `id-${id}`;' },
+    { name: 'allows two variables', code: 'const u = `${a}${b}`;' },
+    {
+      name: 'allows interpolating a bitwise not of a number',
+      code: 'const a = `v${~1}`;',
+    },
+    {
+      name: 'allows interpolating a negated string',
+      code: "const a = `v${-'1'}`;",
+    },
+    ...['a.ts', 'a.tsx', 'a.mts', 'a.cts'].map((filename) => ({
+      name: `silent: ${filename} without type information`,
+      code: 'const t = `${value}`;',
+      filename,
+    })),
   ],
   invalid: [
     {
@@ -69,6 +84,18 @@ ruleTester.run('no-useless-template-literals', noUselessTemplateLiterals, {
       name: 'reports an interpolated string literal',
       code: "const a = `${'b'}`;",
       errors: [useless],
+    },
+    {
+      name: 'reports a JavaScript file whose name merely contains .ts',
+      code: 'const t = `${value}`;',
+      filename: 'a.ts.js',
+      errors: [{ messageId: 'useString' }],
+    },
+    {
+      name: 'reports a single value under an assertion other than const',
+      code: 'const t = `${value}` as string;',
+      filename: 'a.js',
+      errors: [{ messageId: 'useString' }],
     },
     {
       name: 'reports each interpolated number, boolean and null literal',
@@ -106,6 +133,14 @@ new RuleTester({
       {
         name: 'silent: a number is expected, so a string would not fit',
         code: 'declare function g(n: number): void; declare const s: string; g(`${s}`);',
+      },
+      {
+        name: 'silent: a const assertion keeps the template type',
+        code: 'declare const s: string; const t = `${s}` as const;',
+      },
+      {
+        name: 'silent: an angle-bracket const assertion',
+        code: 'declare const s: string; const t = <const>`${s}`;',
       },
     ],
     invalid: [

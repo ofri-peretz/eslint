@@ -210,8 +210,85 @@ ruleTester.run('no-useless-override', noUselessOverride, {
       name: 'silent: TypeScript without type information',
       code: 'class B extends A { f(...args) { return super.f(...args); } }',
     },
+    {
+      name: 'silent: an async forwarder',
+      code: 'class B extends A { async run(...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a generator forwarder',
+      code: 'class B extends A { *run(...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: an annotated return type',
+      code: 'class B extends A { run(...args): void { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a type parameter',
+      code: 'class B extends A { run<T>(...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: an accessibility modifier',
+      code: 'class B extends A { public run(...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: an optional method',
+      code: 'class B extends A { run?(...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a decorated method',
+      code: 'class B extends A { @log run(...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a decorated parameter',
+      code: 'class B extends A { run(@log ...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a shadowed `Symbol` key',
+      code: 'const Symbol = registry; class B extends A { [Symbol.iterator](...args) { return super[Symbol.iterator](...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a computed Symbol member only running it can name',
+      code: 'class B extends A { [Symbol[kind]](...args) { return super[Symbol[kind]](...args); } }',
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a computed const key that names another parent method',
+      code: "const run = 'start'; class B extends A { [run](...args) { return super.run(...args); } }",
+      filename: 'a.js',
+    },
+    {
+      name: 'silent: a function declaration used as a key',
+      code: 'function k() {} class B extends A { [k](...args) { return super.run(...args); } }',
+      filename: 'a.js',
+    },
+    ...['a.tsx', 'a.mts', 'a.cts'].map((filename) => ({
+      name: `silent: ${filename} without type information`,
+      code: 'class B extends A { run(...args) { return super.run(...args); } }',
+      filename,
+    })),
   ],
   invalid: [
+    {
+      name: 'reports a JavaScript file whose name merely contains .ts',
+      code: 'class B extends A { run(...args) { return super.run(...args); } }',
+      filename: 'a.ts.js',
+      errors: [{ messageId: 'uselessOverride' }],
+    },
+    {
+      name: 'reports beside a computed field, which is not a method definition',
+      code: 'class B extends A { [x()] = 1; run(...args) { return super.run(...args); } }',
+      filename: 'a.js',
+      errors: [{ messageId: 'uselessOverride' }],
+    },
     {
       name: 'reports a well-known symbol spelled as a string subscript',
       code: "class B extends A { [Symbol['iterator']](...args) { return super[Symbol.iterator](...args); } }",

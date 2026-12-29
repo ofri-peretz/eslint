@@ -51,6 +51,22 @@ ruleTester.run('no-return-type-any', noReturnTypeAny, {
       name: 'allows any on a function with a bare return',
       code: 'function f(a: boolean): any { if (a) return; return 1; }',
     },
+    {
+      name: 'allows any on an arrow function with a block body',
+      code: 'const f = (): any => { return 1; };',
+    },
+    {
+      name: 'allows a function with an inferred return type',
+      code: 'function f() { return 1; }',
+    },
+    {
+      name: 'ignores a return outside any function',
+      code: 'return 1;',
+    },
+    {
+      name: 'allows any on a function mixing a number and a boolean',
+      code: 'function f(a: boolean): any { if (a) return 1; return a; }',
+    },
   ],
   invalid: [
     {
@@ -68,5 +84,34 @@ ruleTester.run('no-return-type-any', noReturnTypeAny, {
       code: 'function f(): any { return 1; return 2; }',
       errors: [{ messageId: 'anyReturn' }],
     },
+    {
+      name: 'reports any on a function returning a comparison',
+      code: 'function f(n: number): any { return n > 0; }',
+      errors: [{ messageId: 'anyReturn' }],
+    },
+    {
+      name: 'reports any on a function returning an enum member',
+      code: 'enum Color { Red, Blue } function f(c: Color): any { return c; }',
+      errors: [{ messageId: 'anyReturn' }],
+    },
+    {
+      name: 'does not count the returns of nested callbacks',
+      code: "function f(xs: number[]): any { xs.map((x) => { return 'a'; }); xs.forEach(function (x) { return 'b'; }); return 1; }",
+      errors: [{ messageId: 'anyReturn' }],
+    },
   ],
 });
+
+new RuleTester({ languageOptions: { parser } }).run(
+  'no-return-type-any without type information',
+  noReturnTypeAny,
+  {
+    valid: [
+      {
+        name: 'stays silent when the returned type cannot be checked',
+        code: 'function f(): any { return 1; }',
+      },
+    ],
+    invalid: [],
+  },
+);
