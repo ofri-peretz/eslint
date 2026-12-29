@@ -421,13 +421,13 @@ const MAP: Record<string, string> = {
   'sonarjs/no-try-promise': 'covered:reliability/no-unhandled-promise',
   'sonarjs/null-dereference': 'covered:reliability/no-missing-null-checks',
   'sonarjs/aws-iam-all-privileges':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-all-resources-accessible':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-privilege-escalation':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/aws-iam-public-access':
-    'partial:lambda-security/no-overly-permissive-iam-policy',
+    'covered:lambda-security/no-overly-permissive-iam-policy',
   'sonarjs/unused-import': 'covered:maintainability/unused-import',
   'sonarjs/no-useless-catch':
     'skipped:ESLint core no-useless-catch matches 10/10 upstream cases',
