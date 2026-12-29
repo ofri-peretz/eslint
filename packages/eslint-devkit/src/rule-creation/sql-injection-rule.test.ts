@@ -605,5 +605,45 @@ describe('createSqlInjectionRule', () => {
         },
       ],
     });
+
+    const named = createSqlInjectionRule({
+      meta: {
+        type: 'problem',
+        docs: {
+          description: 'test rule (named sinks)',
+          url: 'https://example.test/named',
+          cwe: 'CWE-89',
+          cvss: 9.8,
+          confidence: 'high',
+        },
+      },
+      methods: [],
+      fragmentMethods: [
+        'rawShared',
+        { name: '$rawOnlyOurs', uniqueToDriver: true },
+      ],
+      modules: ['test-sdk'],
+      requireSqlKeywords: false,
+      fix: 'Use parameterized queries ($1, $2).',
+      documentationLink: 'https://example.test/docs',
+    });
+    const call = (name: string) =>
+      `import { db } from '@acme/db';\ndb.${name}('SELECT * FROM t WHERE id = ' + id);`;
+
+    ruleTester.run('gate (name unique to the driver)', named, {
+      valid: [
+        {
+          name: 'a shared sink name still needs the driver import',
+          code: call('rawShared'),
+        },
+      ],
+      invalid: [
+        {
+          name: 'a sink name only this driver has needs no driver import',
+          code: call('$rawOnlyOurs'),
+          errors: [{ messageId: 'noUnsafeQuery' }],
+        },
+      ],
+    });
   });
 });

@@ -127,6 +127,7 @@ import {
   namesOneOf,
   propertyName,
   resolveModuleBinding,
+  objectKeyName,
   staticString,
   unwrapTypeSyntax,
 } from '@interlace/eslint-devkit';
@@ -387,6 +388,9 @@ export const generateRefactoringSteps = (operation: FSOperation): string => {
  * Drop-in replacements that expose the same filesystem surface as `fs`.
  * `node:` prefixes are stripped by the resolver before this map is consulted.
  */
+/** The response methods that read a file. @vocabulary Express response API */
+const RESPONSE_FILE_METHODS = new Set(['sendFile', 'download']);
+
 /** The `path` functions that build a path from parts. @vocabulary Node path API */
 const PATH_BUILDERS = new Set(['join', 'resolve']);
 
@@ -1432,6 +1436,83 @@ export const detectNonLiteralFsFilename = createRule<RuleOptions, MessageIds>({
     };
 
     /**
+     * The request parameter this receiver answers: `res` in `(req, res) => …`.
+     * Decided by position — the parameter right after a request root — so the
+     * response's own name is never read. `res.status(200)` is still `res`.
+     */
+    const answeredRequest = (node: TSESTree.Node): string | undefined => {
+      let receiver = node;
+      while (
+        receiver.type === AST_NODE_TYPES.CallExpression &&
+        receiver.callee.type === AST_NODE_TYPES.MemberExpression
+      ) {
+        receiver = receiver.callee.object;
+      }
+      if (receiver.type !== AST_NODE_TYPES.Identifier) return undefined;
+      const def = resolvedVariable(receiver)?.defs[0];
+      if (def?.type !== 'Parameter') return undefined;
+      const { params } = def.node as TSESTree.FunctionLike;
+      const request =
+        params[params.indexOf(def.name as TSESTree.Parameter) - 1];
+      return request?.type === AST_NODE_TYPES.Identifier &&
+        taintRoots.has(request.name)
+        ? request.name
+        : undefined;
+    };
+
+    /** `{ root }`, written inline or held in a `const`. */
+    const hasRootOption = (argument: TSESTree.Node): boolean => {
+      const options =
+        argument.type === AST_NODE_TYPES.Identifier
+          ? constBindingInit(argument)
+          : argument;
+      return (
+        options?.type === AST_NODE_TYPES.ObjectExpression &&
+        options.properties.some(
+          (p) =>
+            p.type === AST_NODE_TYPES.Property && objectKeyName(p) === 'root',
+        )
+      );
+    };
+
+    /**
+     * `res.sendFile(path)` / `res.download(path)`: Express reads that file. With
+     * `root` it refuses a path that leaves the folder, in both methods.
+     */
+    const checkResponseSend = (node: TSESTree.CallExpression) => {
+      const { callee } = node;
+      if (
+        callee.type !== AST_NODE_TYPES.MemberExpression ||
+        !namesOneOf(propertyName(callee), RESPONSE_FILE_METHODS)
+      ) {
+        return;
+      }
+      const [pathNode, ...rest] = node.arguments;
+      const request = answeredRequest(callee.object);
+      if (!request || !pathNode || rest.some((a) => hasRootOption(a))) return;
+
+      // Only this handler's request counts, used whole or composed.
+      const everyRoot = taintRoots;
+      taintRoots = new Set([request]);
+      const steerable =
+        !hasPathValidation(pathNode) && readsTaintSource(pathNode);
+      taintRoots = everyRoot;
+      if (!steerable) return;
+
+      context.report({
+        node,
+        messageId: 'fsPathTraversal',
+        data: {
+          riskLevel: determineRiskLevel(
+            FS_OPERATIONS[0],
+            context.sourceCode.getText(pathNode),
+          ),
+          safePattern: 'Pass { root: SAFE_DIR }, or path.basename(userInput)',
+        },
+      });
+    };
+
+    /**
      * Check fs method calls for path traversal vulnerabilities
      */
     const checkFsCall = (node: TSESTree.CallExpression) => {
@@ -1446,7 +1527,7 @@ export const detectNonLiteralFsFilename = createRule<RuleOptions, MessageIds>({
         resolveModuleBinding(node.callee, scope, {
           equivalents: FS_MODULE_EQUIVALENTS,
         }) ?? undeclaredFsBinding(node.callee, scope);
-      if (binding?.module !== 'fs') return;
+      if (binding?.module !== 'fs') return checkResponseSend(node);
       const [first, second] = binding.path;
       const methodName =
         binding.path.length === 1

@@ -5,6 +5,13 @@ All notable changes to `eslint-plugin-prisma-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 2.0.6
+
+### Patch Changes
+
+- **🐛 Fix** — `prisma-security/no-unsafe-query` now checks `$queryRawUnsafe` and `$executeRawUnsafe` in files that never import Prisma, such as a route that gets its client from `require('./db')` or a workspace package. Only Prisma has those names. `createSqlInjectionRule` gains `uniqueToDriver` on a fragment sink for this.
+- **🔗 Dependencies** — updated workspace dependencies: `@interlace/eslint-devkit@2.6.0`
+
 ## 2.0.5
 
 ### Patch Changes

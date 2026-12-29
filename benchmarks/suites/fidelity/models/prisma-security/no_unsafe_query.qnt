@@ -11,8 +11,9 @@
 // `$queryRaw` / `$executeRaw` / `Prisma.sql` templates, which parameterize
 // every interpolation. The quoted sink `prisma['$queryRawUnsafe']` and a
 // `$transaction` callback handle (unannotated, typed
-// `Prisma.TransactionClient`, or annotated `any`) are the same sink. A file that never imports
-// Prisma is not judged.
+// `Prisma.TransactionClient`, or annotated `any`) are the same sink. The two
+// `*RawUnsafe` names are Prisma's alone, so they are judged in a file that never
+// imports Prisma too; `Prisma.raw` needs the import.
 module no_unsafe_query {
   type Client = Named | Renamed | Require | Default | Bracket | Tx | TxTyped | TxAny | NoImport
   type Sink = QueryRawUnsafe | ExecuteRawUnsafe | PrismaRaw | QueryRawTagged | SqlTagged
@@ -49,7 +50,8 @@ module no_unsafe_query {
     else true
 
   pure def reports(c: Client, k: Sink, s: Shape): bool =
-    c != NoImport and not(tagged(k)) and unsafeText(s)
+    (c != NoImport or k == QueryRawUnsafe or k == ExecuteRawUnsafe) and
+      not(tagged(k)) and unsafeText(s)
 
   var client: Client
   var sink: Sink

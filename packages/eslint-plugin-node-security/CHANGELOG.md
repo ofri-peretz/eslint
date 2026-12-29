@@ -5,6 +5,17 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.7.0
+
+### Minor Changes
+
+- **✨ Feature** — `detect-non-literal-fs-filename` reports `res.sendFile` and `res.download` with a request path
+
+  `res.sendFile(path.join(__dirname, 'files', req.query.f))` and `res.download('files/' + req.query.f)` let a
+  visitor read files outside the folder, and are now reported like the same path given to `fs.readFile`.
+  It stays silent with the `root` option, `path.basename()`, a constant path, and for `sendFile` on anything
+  that is not the handler's response parameter.
+
 ## 6.6.5
 
 ### Patch Changes
