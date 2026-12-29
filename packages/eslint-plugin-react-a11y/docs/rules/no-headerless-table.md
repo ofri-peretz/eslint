@@ -6,7 +6,7 @@ category: accessibility
 autofix: false
 ---
 
-> **WCAG:** [1.3.1 Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html)
+> **WCAG:** [WCAG 1.3.1 Info and Relationships (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/info-and-relationships.html)
 
 <!-- @rule-summary -->
 

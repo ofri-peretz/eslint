@@ -6,7 +6,7 @@ category: accessibility
 autofix: false
 ---
 
-> **WCAG:** [2.4.4 Link Purpose (In Context) (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html)
+> **WCAG:** [WCAG 2.4.4 Link Purpose (In Context) (Level A)](https://www.w3.org/WAI/WCAG21/Understanding/link-purpose-in-context.html)
 
 <!-- @rule-summary -->
 

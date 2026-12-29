@@ -79,6 +79,8 @@ type Coverage = {
   options?: unknown[];
   /** Test-file paths change verdicts in rules with an `allowInTests` escape. */
   filename?: string;
+  /** The rule reads type information: lint through the plugin package's TypeScript project. */
+  typed?: boolean;
   /** The RuleTester file that pins this, so the claim has a home in the suite. */
   evidence?: string;
 };
@@ -243,7 +245,9 @@ function reportsFor(
   code: string,
   options: unknown[] = [],
   filename = 'case.tsx',
+  typedRoot?: string,
 ): number | null {
+  if (typedRoot !== undefined) filename = 'src/case.tsx';
   // A Markdown claim (the guidance rules read CLAUDE.md, AGENTS.md and skills) is linted as
   // Markdown, the language its rule declares; everything else is TypeScript.
   const plugins = { p: { rules: { [name]: rule } } as never };
@@ -255,7 +259,19 @@ function reportsFor(
         rules: { [`p/${name}`]: ['error', ...options] as never },
       }
     : null;
-  const messages = linter.verify(
+  const project =
+    typedRoot === undefined
+      ? {}
+      : {
+          tsconfigRootDir: typedRoot,
+          projectService: {
+            allowDefaultProject: ['src/*.tsx'],
+            defaultProject: 'tsconfig.json',
+          },
+        };
+  const messages = (
+    typedRoot === undefined ? linter : new Linter({ cwd: typedRoot })
+  ).verify(
     code,
     config
       ? [config]
@@ -272,6 +288,7 @@ function reportsFor(
                 ecmaVersion: 2022,
                 sourceType: 'module',
                 ecmaFeatures: { jsx: true },
+                ...project,
               },
             },
             rules: { [`p/${name}`]: ['error', ...options] as never },
@@ -369,6 +386,13 @@ for (const entry of registry.cases) {
             entry.code,
             claim.options ?? [],
             claim.filename,
+            claim.typed
+              ? path.join(
+                  ROOT,
+                  'packages',
+                  `eslint-plugin-${claim.rule.split('/')[0]}`,
+                )
+              : undefined,
           );
     const ok =
       reports === null

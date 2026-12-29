@@ -13236,6 +13236,56 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0526",
+      "added": "2026-12-28",
+      "title": "An array length rendered as a bare 0",
+      "rationale": "React renders 0 when the left side of && is an empty length. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function C({ items }: { items: string[] }) {\n  return <div>{items.length && <span />}</div>;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/no-leaked-number-render",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/no-leaked-number-render.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0527",
+      "added": "2026-12-28",
+      "title": "Component props that are not read-only",
+      "rationale": "Props belong to the parent, so the type should say the component cannot write them. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "interface Props { name: string }\nexport function Hello(props: Props) {\n  return <p>{props.name}</p>;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/require-readonly-props",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/require-readonly-props.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
     }
   ]
 }
