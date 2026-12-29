@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: f39435ab41d8
-    head: 90fe053e69d6
+    base: 90fe053e69d6
+    head: 0b3221fbeb47
     reason: >-
-      The new modernization/prefer-await rule reports the `.then()` chain at
-      CWE-697/safe/typeof-compared-with-loose-equality.js:178. That file is safe for CWE-697; the
-      chain is still one.
+      secure-coding/no-unlimited-resource-allocation no longer reports a file read for its path:
+      CWE-022/vulnerable/path-join-user.js:9 and readfile-concat.js:8. The path picks which file is
+      read, not its size. Both stay reported as path traversal.

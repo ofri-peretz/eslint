@@ -828,18 +828,20 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
       }
     };
 
-    /** The one declaration a name resolves to, if there is exactly one. */
-    const soleDefinition = (id: TSESTree.Identifier) => {
+    /** The variable a name resolves to, if it is declared exactly once. */
+    const soleVariable = (id: TSESTree.Identifier) => {
       let scope: TSESLint.Scope.Scope | null = sourceCode.getScope(id);
       while (scope) {
         const variable = scope.set.get(id.name);
         if (variable) {
-          return variable.defs.length === 1 ? variable.defs[0] : undefined;
+          return variable.defs.length === 1 ? variable : undefined;
         }
         scope = scope.upper;
       }
       return undefined;
     };
+    const soleDefinition = (id: TSESTree.Identifier) =>
+      soleVariable(id)?.defs[0];
 
     /**
      * Is this a function of this file that writes `&lt;` or replaces every `<`?
@@ -1064,11 +1066,35 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
     const HTML_TAG = /<\/?[a-z][a-z0-9-]*(?=[\s/>]|$)/i;
 
     /**
-     * The `res.send(…)`, `res.write(…)` or `res.end(…)` whose text this template
-     * is part of. The receiver has to start at a function parameter: that is how
-     * a handler gets its response, and it leaves out the terminal and the files
-     * and sockets a module opened itself.
+     * `res.send(…)`, `res.write(…)` or `res.end(…)`. The receiver has to start at
+     * a function parameter: that is how a handler gets its response, and it
+     * leaves out the terminal and the files and sockets a module opened itself.
      */
+    const isResponseCall = (call: TSESTree.CallExpression): boolean => {
+      if (
+        call.callee.type !== AST_NODE_TYPES.MemberExpression ||
+        // @vocabulary Express and node:http response API
+        !namesOneOf(propertyName(call.callee), ['send', 'write', 'end'])
+      ) {
+        return false;
+      }
+      let receiver: TSESTree.Node = call.callee;
+      for (;;) {
+        if (receiver.type === AST_NODE_TYPES.MemberExpression) {
+          receiver = receiver.object;
+        } else if (receiver.type === AST_NODE_TYPES.CallExpression) {
+          receiver = receiver.callee;
+        } else {
+          break;
+        }
+      }
+      return (
+        receiver.type === AST_NODE_TYPES.Identifier &&
+        soleDefinition(receiver)?.type === 'Parameter'
+      );
+    };
+
+    /** The response call whose text this template is part of. */
     const responseCall = (
       template: TSESTree.TemplateLiteral,
     ): TSESTree.CallExpression | undefined => {
@@ -1087,29 +1113,112 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
         current = parent;
         parent = current.parent as TSESTree.Node;
       }
-      if (
-        parent.type !== AST_NODE_TYPES.CallExpression ||
-        parent.arguments[0] !== current ||
-        parent.callee.type !== AST_NODE_TYPES.MemberExpression ||
-        // @vocabulary Express and node:http response API
-        !namesOneOf(propertyName(parent.callee), ['send', 'write', 'end'])
-      ) {
-        return undefined;
-      }
-      let receiver: TSESTree.Node = parent.callee;
-      for (;;) {
-        if (receiver.type === AST_NODE_TYPES.MemberExpression) {
-          receiver = receiver.object;
-        } else if (receiver.type === AST_NODE_TYPES.CallExpression) {
-          receiver = receiver.callee;
-        } else {
-          break;
-        }
-      }
-      return receiver.type === AST_NODE_TYPES.Identifier &&
-        soleDefinition(receiver)?.type === 'Parameter'
+      return parent.type === AST_NODE_TYPES.CallExpression &&
+        parent.arguments[0] === current &&
+        isResponseCall(parent)
         ? parent
         : undefined;
+    };
+
+    const contains = (outer: TSESTree.Node, inner: TSESTree.Node): boolean =>
+      outer.range[0] <= inner.range[0] && inner.range[1] <= outer.range[1];
+
+    /**
+     * What a local variable can hold where `use` reads it. An assignment that
+     * always runs before the read replaces the earlier ones; `+=` and one made
+     * in a branch, a loop or a callback adds to them.
+     */
+    const valuesAt = (
+      variable: TSESLint.Scope.Variable,
+      use: TSESTree.Identifier,
+    ): TSESTree.Node[] => {
+      let values: TSESTree.Node[] = [];
+      for (const { identifier, writeExpr } of variable.references) {
+        if (
+          !writeExpr ||
+          identifier.range[0] >= use.range[0] ||
+          // `h = h + x`: the `h` on the right is still the earlier text.
+          contains(writeExpr, use)
+        ) {
+          continue;
+        }
+        const write = writeExpr.parent as TSESTree.Node;
+        const block =
+          write.type === AST_NODE_TYPES.VariableDeclarator ||
+          (write.type === AST_NODE_TYPES.AssignmentExpression &&
+            write.operator === '=')
+            ? write.parent.parent
+            : undefined;
+        if (
+          block?.type === AST_NODE_TYPES.BlockStatement &&
+          contains(block, use)
+        ) {
+          values = [];
+        }
+        values.push(writeExpr);
+      }
+      return values;
+    };
+
+    /**
+     * Does the text sent by `call` hold a tag the author typed, and a value that
+     * nothing escaped? Local variables are followed to what was joined in them.
+     */
+    const sendsUnescapedHtml = (
+      call: TSESTree.CallExpression,
+      text: TSESTree.Node,
+    ): boolean => {
+      let tag = false;
+      let unescaped = false;
+      const seen = new Set<TSESTree.Node>();
+      const pending = [text];
+      for (let part = pending.pop(); part; part = pending.pop()) {
+        if (seen.has(part) || safetyChecker.isSafe(part, context)) continue;
+        seen.add(part);
+        if (part.type === AST_NODE_TYPES.Literal) {
+          tag ||= HTML_TAG.test(String(part.value));
+        } else if (part.type === AST_NODE_TYPES.TemplateLiteral) {
+          tag ||= part.quasis.some(({ value }) => HTML_TAG.test(value.raw));
+          pending.push(...part.expressions);
+        } else if (
+          part.type === AST_NODE_TYPES.LogicalExpression ||
+          (part.type === AST_NODE_TYPES.BinaryExpression &&
+            part.operator === '+')
+        ) {
+          pending.push(part.left, part.right);
+        } else if (part.type === AST_NODE_TYPES.ConditionalExpression) {
+          pending.push(part.consequent, part.alternate);
+        } else if (
+          part.type === AST_NODE_TYPES.TSAsExpression ||
+          part.type === AST_NODE_TYPES.TSNonNullExpression
+        ) {
+          pending.push(part.expression);
+        } else {
+          const variable =
+            part.type === AST_NODE_TYPES.Identifier
+              ? soleVariable(part)
+              : undefined;
+          const definition = variable?.defs[0];
+          if (
+            variable &&
+            definition?.type === 'Variable' &&
+            // Text built once when the module loads comes from no request.
+            variable.scope.type !== 'module' &&
+            variable.scope.type !== 'global'
+          ) {
+            pending.push(...valuesAt(variable, part as TSESTree.Identifier));
+          } else if (
+            // Where a parameter comes from is up to the caller.
+            !(
+              definition?.type === 'Parameter' &&
+              contains(definition.node, call)
+            )
+          ) {
+            unescaped ||= !isSafeText(part);
+          }
+        }
+      }
+      return tag && unescaped;
     };
 
     /** Calls already reported, so one call gives one finding. */
@@ -1282,6 +1391,25 @@ export const noImproperSanitization = createRule<RuleOptions, MessageIds>({
             }
           }
         }
+      },
+
+      /** `const h = '<p>' + name; res.send(h)`, and `res.end('<p>' + name)`. */
+      'CallExpression:exit'(node: TSESTree.CallExpression) {
+        const [text] = node.arguments;
+        if (
+          text === undefined ||
+          reportedTemplates.has(node) ||
+          reportedLiterals.has(node) ||
+          !isResponseCall(node) ||
+          !sendsUnescapedHtml(node, text)
+        ) {
+          return;
+        }
+        context.report({
+          node: text,
+          messageId: 'unsafeReplaceSanitization',
+          data: { filePath: filename, line: String(text.loc.start.line) },
+        });
       },
 
       /** `` res.send(`<h1>${name}</h1>`) ``: HTML built around an unescaped value. */

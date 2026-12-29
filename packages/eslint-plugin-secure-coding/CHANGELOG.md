@@ -5,6 +5,25 @@ All notable changes to `eslint-plugin-secure-coding` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.9.1
+
+### Patch Changes
+
+- **🐛 Fix** — `no-unlimited-resource-allocation` no longer reports a file read for its path
+
+  A request value in the path of `fs.readFile` or `fs.readFileSync` picks which file is read, not how big it is. `node-security/no-arbitrary-file-access` covers paths a request can steer. Writes, buffers, uploads and decompression are still reported.
+
+## 6.9.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-improper-sanitization` reports HTML built in a variable or sent with `res.end`
+
+  `const h = '<p>' + req.query.q; res.send(h)` and `res.end('<p>' + req.query.q)` are now reported the way
+  `res.send('<p>' + req.query.q)` already was. A local variable is followed through `+=`, branches and
+  callbacks to `send`, `write` or `end`. A call that is already reported gets no extra report. It stays silent
+  when the value is escaped before or while it is joined, when the text holds no HTML, and for a bare parameter.
+
 ## 6.8.0
 
 ### Minor Changes
