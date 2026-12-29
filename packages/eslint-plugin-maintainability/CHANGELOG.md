@@ -5,6 +5,13 @@ All notable changes to `eslint-plugin-maintainability` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.9.0
+
+### Minor Changes
+
+- **✨ Feature** — twenty maintainability rules close gaps against eslint-plugin-unicorn: `no-unnecessary-nested-ternary`, `no-unnecessary-parameters`, `no-unnecessary-polyfills`, `no-unnecessary-slice-end`, `no-unnecessary-splice`, `no-unnecessary-string-trim`, `no-unused-builtin-method-return`, `no-unused-iterator-helper`, `no-unused-properties`, `no-useless-boolean-cast`, `no-useless-coercion`, `no-useless-collection-argument`, `no-useless-compound-assignment`, `no-useless-delete-check`, `no-useless-error-capture-stack-trace`, `no-useless-fallback-in-spread`, `no-useless-iterator-to-array`, `no-useless-length-check`, `no-useless-logical-operand`, `no-useless-recursion`.
+- **✨ Feature** — add 19 rules covering `eslint-plugin-unicorn` and `eslint-plugin-sonarjs` checks: `no-useless-switch-case`, `max-lines`, `max-lines-per-function`, `no-unused-function-argument`, `no-useless-spread`, `no-useless-template-literals`, `no-useless-set-construction`, `no-unused-vars`, `no-dead-store`, `unused-import`, `no-useless-concat`, `no-useless-else`, `no-useless-override`, `no-small-switch`, `no-redundant-optional`, `function-return-type`, `no-return-type-any`, `no-selector-parameter`, `no-useless-intersection`.
+
 ## 4.8.0
 
 ### Minor Changes
