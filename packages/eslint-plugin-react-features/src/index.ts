@@ -96,6 +96,16 @@ import { noArbitraryTokenClass } from './rules/component-api/no-arbitrary-token-
 import { noKindPropDiscriminator } from './rules/component-api/no-kind-prop-discriminator';
 import { noWrapperSubComponent } from './rules/component-api/no-wrapper-sub-component';
 
+// Render and state rules
+import { noLeakedNumberRender } from './rules/react/no-leaked-number-render';
+import { requireReadonlyProps } from './rules/react/require-readonly-props';
+import { requireMemoizeCacheKey } from './rules/react/require-memoize-cache-key';
+import { noDebounceInRender } from './rules/react/no-debounce-in-render';
+import { noStateSetDuringRender } from './rules/react/no-state-set-during-render';
+import { noUnguardedMutationInUpdatedHook } from './rules/react/no-unguarded-mutation-in-updated-hook';
+import { noGeneratedJsxKey } from './rules/react/no-generated-jsx-key';
+import { noSetStateToCurrentValue } from './rules/react/no-set-state-to-current-value';
+
 export const rules = {
   // Flat names
   'required-attributes': requiredAttributes,
@@ -139,7 +149,7 @@ export const rules = {
   'state-in-constructor': stateInConstructor,
   'static-property-placement': staticPropertyPlacement,
   'hooks-exhaustive-deps': hooksExhaustiveDeps,
-  
+
   // Security and bug prevention
   'jsx-no-target-blank': jsxNoTargetBlank,
   'jsx-no-script-url': jsxNoScriptUrl,
@@ -155,16 +165,25 @@ export const rules = {
   'style-prop-object': stylePropObject,
   'jsx-pascal-case': jsxPascalCase,
   'forbid-foreign-prop-types': forbidForeignPropTypes,
-  
+
   // Deprecated API rules
   'no-find-dom-node': noFindDomNode,
   'no-unsafe': noUnsafe,
   'void-dom-elements-no-children': voidDomElementsNoChildren,
-  
+
   'react-class-to-hooks': reactClassToHooks,
   'no-unnecessary-rerenders': noUnnecessaryRerenders,
   'react-render-optimization': reactRenderOptimization,
   'react-no-inline-functions': reactNoInlineFunctions,
+
+  'no-leaked-number-render': noLeakedNumberRender,
+  'require-readonly-props': requireReadonlyProps,
+  'require-memoize-cache-key': requireMemoizeCacheKey,
+  'no-debounce-in-render': noDebounceInRender,
+  'no-state-set-during-render': noStateSetDuringRender,
+  'no-unguarded-mutation-in-updated-hook': noUnguardedMutationInUpdatedHook,
+  'no-generated-jsx-key': noGeneratedJsxKey,
+  'no-set-state-to-current-value': noSetStateToCurrentValue,
 
   // Component-API (flat)
   'no-default-test-id': noDefaultTestId,
@@ -188,7 +207,8 @@ export const rules = {
   'react/no-danger': noDanger,
   'react/no-string-refs': noStringRefs,
   'react/no-unknown-property': noUnknownProperty,
-  'react/checked-requires-onchange-or-readonly': checkedRequiresOnchangeOrReadonly,
+  'react/checked-requires-onchange-or-readonly':
+    checkedRequiresOnchangeOrReadonly,
   'react/default-props-match-prop-types': defaultPropsMatchPropTypes,
   'react/display-name': displayName,
   'react/jsx-handler-names': jsxHandlerNames,
@@ -204,7 +224,8 @@ export const rules = {
   'react/no-multi-comp': noMultiComp,
   'react/no-namespace': noNamespace,
   'react/no-object-type-as-default-prop': noObjectTypeAsDefaultProp,
-  'react/no-redundant-should-component-update': noRedundantShouldComponentUpdate,
+  'react/no-redundant-should-component-update':
+    noRedundantShouldComponentUpdate,
   'react/no-render-return-value': noRenderReturnValue,
   'react/no-typos': noTypos,
   'react/no-unescaped-entities': noUnescapedEntities,
@@ -245,6 +266,16 @@ export const rules = {
   'performance/react-render-optimization': reactRenderOptimization,
   'performance/react-no-inline-functions': reactNoInlineFunctions,
 
+  'react/no-leaked-number-render': noLeakedNumberRender,
+  'react/require-readonly-props': requireReadonlyProps,
+  'react/require-memoize-cache-key': requireMemoizeCacheKey,
+  'react/no-debounce-in-render': noDebounceInRender,
+  'react/no-state-set-during-render': noStateSetDuringRender,
+  'react/no-unguarded-mutation-in-updated-hook':
+    noUnguardedMutationInUpdatedHook,
+  'react/no-generated-jsx-key': noGeneratedJsxKey,
+  'react/no-set-state-to-current-value': noSetStateToCurrentValue,
+
   // Component-API (categorized) — interlace-component skill R5/R6/R8/R11/R12/R18/R19
   'component-api/no-default-test-id': noDefaultTestId,
   'component-api/require-data-slot': requireDataSlot,
@@ -266,11 +297,10 @@ export const rules = {
  */
 withCanonicalDocsUrls('plugin-react-features', rules);
 
-
 export const plugin = {
   meta: {
     name: 'eslint-plugin-react-features',
-    version: '2.4.9',
+    version: '2.5.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -352,37 +382,107 @@ const OFF = 0 as const;
 
 /** Non-deprecated rule names of eslint-plugin-react 7.37.5 (lib/rules). */
 const UPSTREAM_ACTIVE_RULES = new Set([
-  'boolean-prop-naming', 'button-has-type', 'checked-requires-onchange-or-readonly',
-  'default-props-match-prop-types', 'destructuring-assignment', 'display-name',
-  'forbid-component-props', 'forbid-dom-props', 'forbid-elements',
-  'forbid-foreign-prop-types', 'forbid-prop-types', 'forward-ref-uses-ref',
-  'function-component-definition', 'hook-use-state', 'iframe-missing-sandbox',
-  'jsx-boolean-value', 'jsx-child-element-spacing', 'jsx-closing-bracket-location',
-  'jsx-closing-tag-location', 'jsx-curly-brace-presence', 'jsx-curly-newline',
-  'jsx-curly-spacing', 'jsx-equals-spacing', 'jsx-filename-extension',
-  'jsx-first-prop-new-line', 'jsx-fragments', 'jsx-handler-names', 'jsx-indent-props',
-  'jsx-indent', 'jsx-key', 'jsx-max-depth', 'jsx-max-props-per-line', 'jsx-newline',
-  'jsx-no-bind', 'jsx-no-comment-textnodes', 'jsx-no-constructed-context-values',
-  'jsx-no-duplicate-props', 'jsx-no-leaked-render', 'jsx-no-literals',
-  'jsx-no-script-url', 'jsx-no-target-blank', 'jsx-no-undef', 'jsx-no-useless-fragment',
-  'jsx-one-expression-per-line', 'jsx-pascal-case', 'jsx-props-no-multi-spaces',
-  'jsx-props-no-spread-multi', 'jsx-props-no-spreading', 'jsx-sort-props',
-  'jsx-tag-spacing', 'jsx-uses-react', 'jsx-uses-vars', 'jsx-wrap-multilines',
-  'no-access-state-in-setstate', 'no-adjacent-inline-elements', 'no-array-index-key',
-  'no-arrow-function-lifecycle', 'no-children-prop', 'no-danger-with-children',
-  'no-danger', 'no-deprecated', 'no-did-mount-set-state', 'no-did-update-set-state',
-  'no-direct-mutation-state', 'no-find-dom-node', 'no-invalid-html-attribute',
-  'no-is-mounted', 'no-multi-comp', 'no-namespace', 'no-object-type-as-default-prop',
-  'no-redundant-should-component-update', 'no-render-return-value', 'no-set-state',
-  'no-string-refs', 'no-this-in-sfc', 'no-typos', 'no-unescaped-entities',
-  'no-unknown-property', 'no-unsafe', 'no-unstable-nested-components',
-  'no-unused-class-component-methods', 'no-unused-prop-types', 'no-unused-state',
-  'no-will-update-set-state', 'prefer-es6-class', 'prefer-exact-props',
-  'prefer-read-only-props', 'prefer-stateless-function', 'prop-types',
-  'react-in-jsx-scope', 'require-default-props', 'require-optimization',
-  'require-render-return', 'self-closing-comp', 'sort-comp', 'sort-default-props',
-  'sort-prop-types', 'state-in-constructor', 'static-property-placement',
-  'style-prop-object', 'void-dom-elements-no-children',
+  'boolean-prop-naming',
+  'button-has-type',
+  'checked-requires-onchange-or-readonly',
+  'default-props-match-prop-types',
+  'destructuring-assignment',
+  'display-name',
+  'forbid-component-props',
+  'forbid-dom-props',
+  'forbid-elements',
+  'forbid-foreign-prop-types',
+  'forbid-prop-types',
+  'forward-ref-uses-ref',
+  'function-component-definition',
+  'hook-use-state',
+  'iframe-missing-sandbox',
+  'jsx-boolean-value',
+  'jsx-child-element-spacing',
+  'jsx-closing-bracket-location',
+  'jsx-closing-tag-location',
+  'jsx-curly-brace-presence',
+  'jsx-curly-newline',
+  'jsx-curly-spacing',
+  'jsx-equals-spacing',
+  'jsx-filename-extension',
+  'jsx-first-prop-new-line',
+  'jsx-fragments',
+  'jsx-handler-names',
+  'jsx-indent-props',
+  'jsx-indent',
+  'jsx-key',
+  'jsx-max-depth',
+  'jsx-max-props-per-line',
+  'jsx-newline',
+  'jsx-no-bind',
+  'jsx-no-comment-textnodes',
+  'jsx-no-constructed-context-values',
+  'jsx-no-duplicate-props',
+  'jsx-no-leaked-render',
+  'jsx-no-literals',
+  'jsx-no-script-url',
+  'jsx-no-target-blank',
+  'jsx-no-undef',
+  'jsx-no-useless-fragment',
+  'jsx-one-expression-per-line',
+  'jsx-pascal-case',
+  'jsx-props-no-multi-spaces',
+  'jsx-props-no-spread-multi',
+  'jsx-props-no-spreading',
+  'jsx-sort-props',
+  'jsx-tag-spacing',
+  'jsx-uses-react',
+  'jsx-uses-vars',
+  'jsx-wrap-multilines',
+  'no-access-state-in-setstate',
+  'no-adjacent-inline-elements',
+  'no-array-index-key',
+  'no-arrow-function-lifecycle',
+  'no-children-prop',
+  'no-danger-with-children',
+  'no-danger',
+  'no-deprecated',
+  'no-did-mount-set-state',
+  'no-did-update-set-state',
+  'no-direct-mutation-state',
+  'no-find-dom-node',
+  'no-invalid-html-attribute',
+  'no-is-mounted',
+  'no-multi-comp',
+  'no-namespace',
+  'no-object-type-as-default-prop',
+  'no-redundant-should-component-update',
+  'no-render-return-value',
+  'no-set-state',
+  'no-string-refs',
+  'no-this-in-sfc',
+  'no-typos',
+  'no-unescaped-entities',
+  'no-unknown-property',
+  'no-unsafe',
+  'no-unstable-nested-components',
+  'no-unused-class-component-methods',
+  'no-unused-prop-types',
+  'no-unused-state',
+  'no-will-update-set-state',
+  'prefer-es6-class',
+  'prefer-exact-props',
+  'prefer-read-only-props',
+  'prefer-stateless-function',
+  'prop-types',
+  'react-in-jsx-scope',
+  'require-default-props',
+  'require-optimization',
+  'require-render-return',
+  'self-closing-comp',
+  'sort-comp',
+  'sort-default-props',
+  'sort-prop-types',
+  'state-in-constructor',
+  'static-property-placement',
+  'style-prop-object',
+  'void-dom-elements-no-children',
 ]);
 
 const jsxParserOptions = { ecmaFeatures: { jsx: true } };
@@ -457,7 +557,9 @@ const aliasFlat = {
   'jsx-runtime': {
     plugins: { react: plugin },
     rules: aliasLegacy['jsx-runtime'].rules,
-    languageOptions: { parserOptions: aliasLegacy['jsx-runtime'].parserOptions },
+    languageOptions: {
+      parserOptions: aliasLegacy['jsx-runtime'].parserOptions,
+    },
   },
 };
 
@@ -476,7 +578,10 @@ const installedAsReact = isInstalledAsReact(__dirname);
 const enumerableConfigs = {
   ...nativeConfigs,
   ...(installedAsReact
-    ? { recommended: aliasLegacy.recommended as unknown as typeof nativeConfigs.recommended }
+    ? {
+        recommended:
+          aliasLegacy.recommended as unknown as typeof nativeConfigs.recommended,
+      }
     : {}),
 };
 

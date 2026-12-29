@@ -48,19 +48,56 @@ const OPTS = {
   CustomMarker: { deprecationMarkers: ['@obsolete'] },
 };
 
+/** A member of a module that is not itself deprecated, and one use of it. */
+const API = src([
+  // TypeScript reads a doc comment only when it starts its own line.
+  'export class Api {',
+  '  /** @deprecated */',
+  '  old() {}',
+  '  fresh() {}',
+  '  /** @deprecated */',
+  '  size = 1;',
+  '}',
+  '/** @deprecated */ export function load(a: string): void;',
+  'export function load(a: number): void;',
+  'export function load(_a: unknown) {}',
+  '/** @deprecated */ export const gone = 1;',
+]);
+const MEMBER = {
+  Method: ["import { Api } from './api';", 'new Api().old();'],
+  PlainMethod: ["import { Api } from './api';", 'new Api().fresh();'],
+  Property: [
+    "import { Api } from './api';",
+    'export const v = new Api().size;',
+  ],
+  Overload: ["import { load } from './api';", "load('a');"],
+  OtherOverload: ["import { load } from './api';", 'load(1);'],
+  Global: ["export const v = escape('a b');"],
+  Reexport: ["export { gone } from './api';"],
+};
+
 const declFile = (mark) =>
   src(mark === 'Decorator' ? [DECORATOR] : [], DECL[mark]);
 
 module.exports = {
   rule: 'no-deprecated',
   typed: true,
-  domain: 4 * 4 * 5 * 5,
-  traces: 3200,
-  key: keyOf('where', 'mark', 'usage', 'opts'),
-  config: (s) => OPTS[tag(s.opts)],
+  domain: (4 * 4 * 5 * 5 + 7) * 2,
+  traces: 40000,
+  key: keyOf('member', 'checkUsages', 'where', 'mark', 'usage', 'opts'),
+  config: (s) =>
+    s.checkUsages
+      ? { ...OPTS[tag(s.opts)], checkUsages: true }
+      : OPTS[tag(s.opts)],
   files: (s) =>
-    tag(s.where) === 'Local' ? {} : { 'src/dep.ts': declFile(tag(s.mark)) },
+    tag(s.member) !== 'NoMember'
+      ? { 'src/api.ts': API }
+      : tag(s.where) === 'Local'
+        ? {}
+        : { 'src/dep.ts': declFile(tag(s.mark)) },
   code: (s) => {
+    if (tag(s.member) !== 'NoMember')
+      return src(MEMBER[tag(s.member)], ['export {};']);
     const where = tag(s.where);
     return src(
       IMPORT[where],

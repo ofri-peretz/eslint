@@ -12841,7 +12841,695 @@
       "peers": []
     },
     {
+      "id": "ILB-0509",
+      "added": "2026-12-27",
+      "title": "A number left of && in JSX is rendered as text",
+      "rationale": "An empty list shows a stray 0. Constructed from the rule's own docs; not observed in a third-party repository. The rule needs type information, which the registry harness does not provide; the RuleTester suite holds the claim.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "declare const items: string[];\nexport const A = () => <div>{items.length && <ul />}</div>;\n",
+      "kind": "defect",
+      "coverage": [],
+      "peers": []
+    },
+    {
+      "id": "ILB-0510",
+      "added": "2026-12-27",
+      "title": "A component can assign to its props without a type error",
+      "rationale": "Writable props let a mutation through the type check. Constructed from the rule's own docs; not observed in a third-party repository. The rule needs type information, which the registry harness does not provide; the RuleTester suite holds the claim.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "type Props = { name: string };\nexport function Hello(props: Props) {\n  return <p>{props.name}</p>;\n}\n",
+      "kind": "defect",
+      "coverage": [],
+      "peers": []
+    },
+    {
+      "id": "ILB-0511",
+      "added": "2026-12-27",
+      "title": "memoize without a resolver returns results for the wrong arguments",
+      "rationale": "The second call with the same first argument gets the first call's answer. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import memoize from 'lodash/memoize';\nexport const price = memoize((id, currency) => id + currency);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/require-memoize-cache-key",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/require-memoize-cache-key.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0512",
+      "added": "2026-12-27",
+      "title": "debounce created during render never debounces",
+      "rationale": "Each render starts a new timer. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import debounce from 'lodash/debounce';\nexport function Search({ query }) {\n  const onChange = debounce(query, 300);\n  return <input onChange={onChange} />;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/no-debounce-in-render",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/no-debounce-in-render.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0513",
+      "added": "2026-12-27",
+      "title": "A state setter in the component body loops the render",
+      "rationale": "The component never finishes rendering. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { useState } from 'react';\nexport function Counter() {\n  const [count, setCount] = useState(0);\n  setCount(count + 1);\n  return <p>{count}</p>;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/no-state-set-during-render",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/no-state-set-during-render.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0514",
+      "added": "2026-12-27",
+      "title": "Unguarded mutation in onUpdated loops",
+      "rationale": "Each update causes the next one. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { ref, onUpdated } from 'vue';\nconst renders = ref(0);\nonUpdated(() => {\n  renders.value++;\n});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/no-unguarded-mutation-in-updated-hook",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/no-unguarded-mutation-in-updated-hook.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0515",
+      "added": "2026-12-27",
+      "title": "A random key remounts the element on every render",
+      "rationale": "Inputs lose focus and state on each render. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export const List = ({ items }) => <ul>{items.map((i) => <li key={Math.random()}>{i}</li>)}</ul>;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/no-generated-jsx-key",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/no-generated-jsx-key.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0516",
+      "added": "2026-12-27",
+      "title": "Setting state to its current value does nothing",
+      "rationale": "The intended update never happens. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { useState } from 'react';\nexport function useName() {\n  const [name, setName] = useState('');\n  return (next) => setName(name);\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/no-set-state-to-current-value",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/no-set-state-to-current-value.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0517",
+      "added": "2026-12-27",
+      "title": "Table used for layout",
+      "rationale": "A presentational table used as a layout grid. (WCAG 1.3.1). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function Layout() {\n  return (\n    <table role=\"presentation\">\n      <tr><td>Menu</td><td>Page</td></tr>\n    </table>\n  );\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-a11y/no-layout-table",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-a11y/src/tests/no-layout-table.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0518",
+      "added": "2026-12-27",
+      "title": "Data table without headers",
+      "rationale": "A screen reader reads each cell with no column name. (WCAG 1.3.1). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function People() {\n  return (\n    <table>\n      <tbody>\n        <tr><td>Ada</td><td>36</td></tr>\n      </tbody>\n    </table>\n  );\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-a11y/no-headerless-table",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-a11y/src/tests/no-headerless-table.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
       "id": "ILB-0519",
+      "added": "2026-12-27",
+      "title": "headers attribute names no header",
+      "rationale": "A mistyped id leaves the cell without its header. (WCAG 1.3.1). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function People() {\n  return (\n    <table>\n      <tr><th id=\"name\">Name</th></tr>\n      <tr><td headers=\"nmae\">Ada</td></tr>\n    </table>\n  );\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-a11y/no-broken-header-reference",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-a11y/src/tests/no-broken-header-reference.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0520",
+      "added": "2026-12-27",
+      "title": "Same link text, different destinations",
+      "rationale": "A list of links read aloud cannot be told apart. (WCAG 2.4.4). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function Plans() {\n  return (\n    <nav>\n      <a href=\"/plans/basic\">View plans</a>\n      <a href=\"/plans/pro\">View plans</a>\n    </nav>\n  );\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-a11y/no-conflicting-link-text",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-a11y/src/tests/no-conflicting-link-text.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0521",
+      "added": "2026-12-27",
+      "title": "Object fallback hidden from screen readers",
+      "rationale": "The only fallback content is aria-hidden, so the object has no alternative. (WCAG 1.1.1). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function Chart() {\n  return (\n    <object data=\"chart.svg\">\n      <span aria-hidden=\"true\">Chart</span>\n    </object>\n  );\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-a11y/alt-text",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-a11y/src/tests/alt-text.object-content.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0522",
+      "added": "2026-12-27",
+      "title": "Markdown link with no text",
+      "rationale": "A badge link with empty alt text has no name. (WCAG 2.4.4). Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "# Project\n\n[![](./badge.svg)](https://example.com/build)\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "conventions/no-empty-link-text",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-conventions/src/tests/conventions/no-empty-link-text.test.ts",
+          "filename": "README.md"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0523",
+      "added": "2026-12-27",
+      "title": "A use strict directive in an ES module",
+      "rationale": "CommonJS syntax has no place in an ES module. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "'use strict';\nexport const a = 1;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "import-next/prefer-module",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-import-next/src/tests/prefer-module.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0524",
+      "added": "2026-12-27",
+      "title": "Default import of util, which takes named imports",
+      "rationale": "One import style per module keeps usages searchable. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import util from 'util';\nexport const show = util.inspect;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "import-next/import-style",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-import-next/src/tests/import-style.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0525",
+      "added": "2026-12-27",
+      "title": "lodash map on an array literal",
+      "rationale": "A native array method does the same without the dependency. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import _ from 'lodash';\nexport const doubled = _.map([1, 2, 3], (n) => n * 2);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "import-next/prefer-native-lodash-alternative",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-import-next/src/tests/prefer-native-lodash-alternative.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0526",
+      "added": "2026-12-28",
+      "title": "An array length rendered as a bare 0",
+      "rationale": "React renders 0 when the left side of && is an empty length. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "export function C({ items }: { items: string[] }) {\n  return <div>{items.length && <span />}</div>;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/no-leaked-number-render",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/no-leaked-number-render.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0527",
+      "added": "2026-12-28",
+      "title": "Component props that are not read-only",
+      "rationale": "Props belong to the parent, so the type should say the component cannot write them. Constructed from the rule's own docs; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "interface Props { name: string }\nexport function Hello(props: Props) {\n  return <p>{props.name}</p>;\n}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "react-features/require-readonly-props",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-react-features/src/tests/react/require-readonly-props.test.ts",
+          "typed": true
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0528",
+      "added": "2026-12-26",
+      "title": "Flags: interpolating a literal into a template literal",
+      "rationale": "unicorn/no-useless-template-literals covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = `id-${'a'}`;\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-template-literals",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-template-literals.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0529",
+      "added": "2026-12-26",
+      "title": "Flags: constructing a `Set` around `Set` methods",
+      "rationale": "unicorn/no-useless-set-construction covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const c = new Set(new Set(a).union(b));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-set-construction",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-set-construction.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0530",
+      "added": "2026-12-26",
+      "title": "Flags: local variables and functions that are never read",
+      "rationale": "sonarjs/no-unused-vars covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f() { const a = 1; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-unused-vars",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-vars.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0531",
+      "added": "2026-12-26",
+      "title": "Flags: assigned values that are never read",
+      "rationale": "sonarjs/no-dead-store covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function h() { let a = f(); a = g(); return a; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-dead-store",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-dead-store.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0532",
+      "added": "2026-12-26",
+      "title": "Flags: imports that are never used",
+      "rationale": "sonarjs/unused-import covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { a } from 'm';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/unused-import",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/unused-import.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0533",
+      "added": "2026-12-26",
+      "title": "Flags: concatenating two string literals on one line",
+      "rationale": "unicorn/no-useless-concat covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "const s = 'a' + 'b';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-concat",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-concat.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0534",
+      "added": "2026-12-26",
+      "title": "Flags: `else` after a branch that always exits",
+      "rationale": "unicorn/no-useless-else covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "function f(x) { if (x) { return 1; } else { run(); } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-else",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-else.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0535",
+      "added": "2026-12-26",
+      "title": "Flags: methods that only forward `...args` to the same `super` method",
+      "rationale": "unicorn/no-useless-override covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "class A { run(...args: string[]) { return args.length; } }\nclass B extends A { run(...args: string[]) { return super.run(...args); } }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-useless-override",
+          "expect": "report",
+          "typed": true,
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-override.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0536",
+      "added": "2026-12-26",
+      "title": "Flags: `switch` statements with too few cases",
+      "rationale": "sonarjs/no-small-switch covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "switch (x) { case 1: one(); break; }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-small-switch",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-small-switch.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0537",
+      "added": "2026-12-26",
+      "title": "Flags: `undefined` in the type of an optional property",
+      "rationale": "sonarjs/no-redundant-optional covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "interface A { a?: string | undefined }\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "maintainability/no-redundant-optional",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-optional.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0538",
       "added": "2026-12-26",
       "title": "Flags: empty cases that only fall through to `default`",
       "rationale": "unicorn/no-useless-switch-case covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12865,7 +13553,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0520",
+      "id": "ILB-0539",
       "added": "2026-12-26",
       "title": "Flags breaking: a maximum number of lines of code per file",
       "rationale": "sonarjs/max-lines covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12894,7 +13582,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0521",
+      "id": "ILB-0540",
       "added": "2026-12-26",
       "title": "Flags breaking: a maximum number of lines of code per function",
       "rationale": "sonarjs/max-lines-per-function covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12923,7 +13611,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0522",
+      "id": "ILB-0541",
       "added": "2026-12-26",
       "title": "Flags: function parameters that are never read",
       "rationale": "sonarjs/no-unused-function-argument covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12947,7 +13635,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0523",
+      "id": "ILB-0542",
       "added": "2026-12-26",
       "title": "Flags: spreads that only build a throwaway copy",
       "rationale": "unicorn/no-useless-spread covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -12971,248 +13659,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0509",
-      "added": "2026-12-26",
-      "title": "Flags: interpolating a literal into a template literal",
-      "rationale": "unicorn/no-useless-template-literals covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "const s = `id-${'a'}`;\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-useless-template-literals",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-template-literals.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0510",
-      "added": "2026-12-26",
-      "title": "Flags: constructing a `Set` around `Set` methods",
-      "rationale": "unicorn/no-useless-set-construction covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "const c = new Set(new Set(a).union(b));\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-useless-set-construction",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-set-construction.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0511",
-      "added": "2026-12-26",
-      "title": "Flags: local variables and functions that are never read",
-      "rationale": "sonarjs/no-unused-vars covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "function f() { const a = 1; }\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-unused-vars",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-unused-vars.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0512",
-      "added": "2026-12-26",
-      "title": "Flags: assigned values that are never read",
-      "rationale": "sonarjs/no-dead-store covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "function h() { let a = f(); a = g(); return a; }\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-dead-store",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-dead-store.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0513",
-      "added": "2026-12-26",
-      "title": "Flags: imports that are never used",
-      "rationale": "sonarjs/unused-import covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "import { a } from 'm';\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/unused-import",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/unused-import.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0514",
-      "added": "2026-12-26",
-      "title": "Flags: concatenating two string literals on one line",
-      "rationale": "unicorn/no-useless-concat covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "const s = 'a' + 'b';\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-useless-concat",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-concat.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0515",
-      "added": "2026-12-26",
-      "title": "Flags: `else` after a branch that always exits",
-      "rationale": "unicorn/no-useless-else covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "function f(x) { if (x) { return 1; } else { run(); } }\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-useless-else",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-else.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0516",
-      "added": "2026-12-26",
-      "title": "Flags: methods that only forward `...args` to the same `super` method",
-      "rationale": "unicorn/no-useless-override covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "class A { run(...args: string[]) { return args.length; } }\nclass B extends A { run(...args: string[]) { return super.run(...args); } }\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-useless-override",
-          "expect": "report",
-          "typed": true,
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-useless-override.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0517",
-      "added": "2026-12-26",
-      "title": "Flags: `switch` statements with too few cases",
-      "rationale": "sonarjs/no-small-switch covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "switch (x) { case 1: one(); break; }\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-small-switch",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-small-switch.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0518",
-      "added": "2026-12-26",
-      "title": "Flags: `undefined` in the type of an optional property",
-      "rationale": "sonarjs/no-redundant-optional covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
-      "cwe": null,
-      "severity": {
-        "cvss": null,
-        "vector": null,
-        "source": null
-      },
-      "references": [],
-      "occurrences": [],
-      "code": "interface A { a?: string | undefined }\n",
-      "kind": "defect",
-      "coverage": [
-        {
-          "rule": "maintainability/no-redundant-optional",
-          "expect": "report",
-          "evidence": "packages/eslint-plugin-maintainability/src/rules/maintainability/no-redundant-optional.test.ts"
-        }
-      ],
-      "peers": []
-    },
-    {
-      "id": "ILB-0524",
+      "id": "ILB-0543",
       "added": "2026-12-26",
       "title": "Require a function to always return the same type",
       "rationale": "sonarjs/function-return-type covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13237,7 +13684,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0525",
+      "id": "ILB-0544",
       "added": "2026-12-26",
       "title": "Flags: an `any` return type when the returned type is known",
       "rationale": "sonarjs/no-return-type-any covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13262,7 +13709,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0526",
+      "id": "ILB-0545",
       "added": "2026-12-26",
       "title": "Flags: a boolean parameter that selects between two behaviours",
       "rationale": "sonarjs/no-selector-parameter covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
@@ -13286,7 +13733,7 @@
       "peers": []
     },
     {
-      "id": "ILB-0527",
+      "id": "ILB-0546",
       "added": "2026-12-26",
       "title": "Flags: intersection members that change nothing",
       "rationale": "sonarjs/no-useless-intersection covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",

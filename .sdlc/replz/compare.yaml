@@ -22,3 +22,10 @@ approved:
       secure-coding/no-unlimited-resource-allocation no longer reports a file read for its path:
       CWE-022/vulnerable/path-join-user.js:9 and readfile-concat.js:8. The path picks which file is
       read, not its size. Both stay reported as path traversal.
+  - input: corpus.txt
+    base: 0b3221fbeb47
+    head: c88eb3607b72
+    reason: >-
+      The rules added in waves W53 to W56 report on corpus files written for other rules. First
+      example: import-next/prefer-module on the top-level return in
+      browser-security/no-unencrypted-transmission/safe/case-01.js, which is CommonJS syntax.

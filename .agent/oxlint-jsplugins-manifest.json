@@ -3,8 +3,8 @@
   "generatedBy": "scripts/generate-oxlint-shims.mjs",
   "generatedAt": "2026-12-29",
   "totalPlugins": 33,
-  "totalRules": 829,
-  "oxlintCompatible": 829,
+  "totalRules": 845,
+  "oxlintCompatible": 845,
   "oxlintPartial": 0,
   "oxlintBlocked": 0,
   "plugins": [
@@ -406,7 +406,7 @@
       "short": "conventions",
       "shim": "tools/oxlint-plugins/interlace-conventions.cjs",
       "subpath": "eslint-plugin-conventions/oxlint",
-      "ruleCount": 89,
+      "ruleCount": 90,
       "rules": [
         {
           "name": "conventions/analytics-event-naming",
@@ -704,6 +704,12 @@
         },
         {
           "name": "conventions/no-empty-file",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "conventions/no-empty-link-text",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1267,7 +1273,7 @@
       "short": "import-next",
       "shim": "tools/oxlint-plugins/interlace-import-next.cjs",
       "subpath": "eslint-plugin-import-next/oxlint",
-      "ruleCount": 59,
+      "ruleCount": 62,
       "rules": [
         {
           "name": "consistent-type-specifier-style",
@@ -1337,6 +1343,12 @@
         },
         {
           "name": "group-exports",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "import-style",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -1598,6 +1610,18 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "prefer-module",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "prefer-native-lodash-alternative",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "prefer-node-protocol",
@@ -3511,7 +3535,7 @@
       "short": "react-a11y",
       "shim": "tools/oxlint-plugins/interlace-react-a11y.cjs",
       "subpath": "eslint-plugin-react-a11y/oxlint",
-      "ruleCount": 40,
+      "ruleCount": 44,
       "rules": [
         {
           "name": "accessible-emoji",
@@ -3664,7 +3688,25 @@
           "isTypeAware": false
         },
         {
+          "name": "no-broken-header-reference",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-conflicting-link-text",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "no-distracting-elements",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-headerless-table",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3677,6 +3719,12 @@
         },
         {
           "name": "no-keyboard-inaccessible-elements",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "no-layout-table",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -3760,7 +3808,7 @@
       "short": "react-features",
       "shim": "tools/oxlint-plugins/interlace-react-features.cjs",
       "subpath": "eslint-plugin-react-features/oxlint",
-      "ruleCount": 68,
+      "ruleCount": 76,
       "rules": [
         {
           "name": "component-api/no-arbitrary-token-class",
@@ -3979,6 +4027,12 @@
           "isTypeAware": false
         },
         {
+          "name": "react/no-debounce-in-render",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "react/no-deprecated",
           "portability": "compatible",
           "blockers": [],
@@ -4009,6 +4063,12 @@
           "isTypeAware": false
         },
         {
+          "name": "react/no-generated-jsx-key",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "react/no-invalid-html-attribute",
           "portability": "compatible",
           "blockers": [],
@@ -4019,6 +4079,12 @@
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "react/no-leaked-number-render",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "react/no-multi-comp",
@@ -4051,7 +4117,19 @@
           "isTypeAware": false
         },
         {
+          "name": "react/no-set-state-to-current-value",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "react/no-set-state",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "react/no-state-set-during-render",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4076,6 +4154,12 @@
         },
         {
           "name": "react/no-unescaped-entities",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
+          "name": "react/no-unguarded-mutation-in-updated-hook",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
@@ -4123,10 +4207,22 @@
           "isTypeAware": false
         },
         {
+          "name": "react/require-memoize-cache-key",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": false
+        },
+        {
           "name": "react/require-optimization",
           "portability": "compatible",
           "blockers": [],
           "isTypeAware": false
+        },
+        {
+          "name": "react/require-readonly-props",
+          "portability": "compatible",
+          "blockers": [],
+          "isTypeAware": true
         },
         {
           "name": "react/require-render-return",
@@ -5403,6 +5499,7 @@
       "no-deprecated-api",
       "no-duplicated-guidance",
       "no-empty-file",
+      "no-empty-link-text",
       "no-fixme-tag",
       "no-for-each",
       "no-json-schema-tags",
@@ -5507,6 +5604,7 @@
       "extensions",
       "first",
       "group-exports",
+      "import-style",
       "imports-first",
       "max-dependencies",
       "named",
@@ -5550,6 +5648,8 @@
       "prefer-default-export",
       "prefer-direct-import",
       "prefer-modern-api",
+      "prefer-module",
+      "prefer-native-lodash-alternative",
       "prefer-node-protocol",
       "prefer-tree-shakeable-imports",
       "require-import-approval",
@@ -5604,21 +5704,16 @@
       "consistent-function-scoping",
       "error-message",
       "expression-complexity",
-      "function-return-type",
       "identical-functions",
       "maintainability/cognitive-complexity",
       "maintainability/consistent-function-scoping",
       "maintainability/error-message",
       "maintainability/expression-complexity",
-      "maintainability/function-return-type",
       "maintainability/identical-functions",
-      "maintainability/max-lines",
-      "maintainability/max-lines-per-function",
       "maintainability/max-nested-calls",
       "maintainability/max-parameters",
       "maintainability/max-switch-cases",
       "maintainability/nested-complexity-hotspots",
-      "maintainability/no-dead-store",
       "maintainability/no-duplicate-string",
       "maintainability/no-intermediate-array-in-for-of",
       "maintainability/no-lonely-if",
@@ -5635,15 +5730,11 @@
       "maintainability/no-redundant-boolean",
       "maintainability/no-redundant-comparison",
       "maintainability/no-redundant-jump",
-      "maintainability/no-redundant-optional",
       "maintainability/no-redundant-promise-wrap",
       "maintainability/no-repeated-call-wrappers",
-      "maintainability/no-return-type-any",
       "maintainability/no-same-line-if",
       "maintainability/no-same-value-returns",
-      "maintainability/no-selector-parameter",
       "maintainability/no-silent-errors",
-      "maintainability/no-small-switch",
       "maintainability/no-unhandled-promise",
       "maintainability/no-unnecessary-array-flat-depth",
       "maintainability/no-unnecessary-array-flat-map",
@@ -5661,39 +5752,25 @@
       "maintainability/no-unnecessary-string-trim",
       "maintainability/no-unreadable-iife",
       "maintainability/no-unused-builtin-method-return",
-      "maintainability/no-unused-function-argument",
       "maintainability/no-unused-iterator-helper",
       "maintainability/no-unused-properties",
-      "maintainability/no-unused-vars",
       "maintainability/no-useless-boolean-cast",
       "maintainability/no-useless-coercion",
       "maintainability/no-useless-collection-argument",
       "maintainability/no-useless-compound-assignment",
-      "maintainability/no-useless-concat",
       "maintainability/no-useless-delete-check",
-      "maintainability/no-useless-else",
       "maintainability/no-useless-error-capture-stack-trace",
       "maintainability/no-useless-fallback-in-spread",
-      "maintainability/no-useless-intersection",
       "maintainability/no-useless-iterator-to-array",
       "maintainability/no-useless-length-check",
       "maintainability/no-useless-logical-operand",
-      "maintainability/no-useless-override",
       "maintainability/no-useless-recursion",
-      "maintainability/no-useless-set-construction",
-      "maintainability/no-useless-spread",
-      "maintainability/no-useless-switch-case",
-      "maintainability/no-useless-template-literals",
       "maintainability/prefer-direct-boolean-return",
       "maintainability/prefer-merged-if",
-      "maintainability/unused-import",
-      "max-lines",
-      "max-lines-per-function",
       "max-nested-calls",
       "max-parameters",
       "max-switch-cases",
       "nested-complexity-hotspots",
-      "no-dead-store",
       "no-duplicate-string",
       "no-intermediate-array-in-for-of",
       "no-lonely-if",
@@ -5710,15 +5787,11 @@
       "no-redundant-boolean",
       "no-redundant-comparison",
       "no-redundant-jump",
-      "no-redundant-optional",
       "no-redundant-promise-wrap",
       "no-repeated-call-wrappers",
-      "no-return-type-any",
       "no-same-line-if",
       "no-same-value-returns",
-      "no-selector-parameter",
       "no-silent-errors",
-      "no-small-switch",
       "no-unhandled-promise",
       "no-unnecessary-array-flat-depth",
       "no-unnecessary-array-flat-map",
@@ -5736,32 +5809,21 @@
       "no-unnecessary-string-trim",
       "no-unreadable-iife",
       "no-unused-builtin-method-return",
-      "no-unused-function-argument",
       "no-unused-iterator-helper",
       "no-unused-properties",
-      "no-unused-vars",
       "no-useless-boolean-cast",
       "no-useless-coercion",
       "no-useless-collection-argument",
       "no-useless-compound-assignment",
-      "no-useless-concat",
       "no-useless-delete-check",
-      "no-useless-else",
       "no-useless-error-capture-stack-trace",
       "no-useless-fallback-in-spread",
-      "no-useless-intersection",
       "no-useless-iterator-to-array",
       "no-useless-length-check",
       "no-useless-logical-operand",
-      "no-useless-override",
       "no-useless-recursion",
-      "no-useless-set-construction",
-      "no-useless-spread",
-      "no-useless-switch-case",
-      "no-useless-template-literals",
       "prefer-direct-boolean-return",
-      "prefer-merged-if",
-      "unused-import"
+      "prefer-merged-if"
     ],
     "mcp-sdk-security": [
       "no-code-injection-in-tool",
@@ -5989,9 +6051,13 @@
       "no-access-key",
       "no-aria-hidden-on-focusable",
       "no-autofocus",
+      "no-broken-header-reference",
+      "no-conflicting-link-text",
       "no-distracting-elements",
+      "no-headerless-table",
       "no-interactive-element-to-noninteractive-role",
       "no-keyboard-inaccessible-elements",
+      "no-layout-table",
       "no-missing-aria-labels",
       "no-noninteractive-element-interactions",
       "no-noninteractive-element-to-interactive-role",
@@ -6040,17 +6106,20 @@
       "no-children-prop",
       "no-danger",
       "no-danger-with-children",
+      "no-debounce-in-render",
       "no-default-test-id",
       "no-deprecated",
       "no-did-mount-set-state",
       "no-did-update-set-state",
       "no-direct-mutation-state",
       "no-find-dom-node",
+      "no-generated-jsx-key",
       "no-inline-style",
       "no-invalid-html-attribute",
       "no-is-mounted",
       "no-is-prefix-prop",
       "no-kind-prop-discriminator",
+      "no-leaked-number-render",
       "no-multi-comp",
       "no-namespace",
       "no-object-type-as-default-prop",
@@ -6058,10 +6127,13 @@
       "no-redundant-should-component-update",
       "no-render-return-value",
       "no-set-state",
+      "no-set-state-to-current-value",
+      "no-state-set-during-render",
       "no-string-refs",
       "no-this-in-sfc",
       "no-typos",
       "no-unescaped-entities",
+      "no-unguarded-mutation-in-updated-hook",
       "no-unknown-property",
       "no-unnecessary-rerenders",
       "no-unsafe",
@@ -6100,23 +6172,29 @@
       "react/no-children-prop",
       "react/no-danger",
       "react/no-danger-with-children",
+      "react/no-debounce-in-render",
       "react/no-deprecated",
       "react/no-did-mount-set-state",
       "react/no-did-update-set-state",
       "react/no-direct-mutation-state",
       "react/no-find-dom-node",
+      "react/no-generated-jsx-key",
       "react/no-invalid-html-attribute",
       "react/no-is-mounted",
+      "react/no-leaked-number-render",
       "react/no-multi-comp",
       "react/no-namespace",
       "react/no-object-type-as-default-prop",
       "react/no-redundant-should-component-update",
       "react/no-render-return-value",
       "react/no-set-state",
+      "react/no-set-state-to-current-value",
+      "react/no-state-set-during-render",
       "react/no-string-refs",
       "react/no-this-in-sfc",
       "react/no-typos",
       "react/no-unescaped-entities",
+      "react/no-unguarded-mutation-in-updated-hook",
       "react/no-unknown-property",
       "react/no-unsafe",
       "react/prefer-es6-class",
@@ -6124,7 +6202,9 @@
       "react/prop-types",
       "react/react-in-jsx-scope",
       "react/require-default-props",
+      "react/require-memoize-cache-key",
       "react/require-optimization",
+      "react/require-readonly-props",
       "react/require-render-return",
       "react/required-attributes",
       "react/sort-comp",
@@ -6134,7 +6214,9 @@
       "react/void-dom-elements-no-children",
       "require-data-slot",
       "require-default-props",
+      "require-memoize-cache-key",
       "require-optimization",
+      "require-readonly-props",
       "require-render-return",
       "required-attributes",
       "sort-comp",

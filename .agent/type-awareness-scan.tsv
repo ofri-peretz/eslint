@@ -128,7 +128,7 @@ import-next	consistent-type-specifier-style	unaware
 import-next	no-relative-packages	unaware	
 import-next	no-unresolved	unaware	
 import-next	no-unused-modules	unaware	
-import-next	no-deprecated	unaware	
+import-next	no-deprecated	optional	checkUsages reads TypeScript deprecation diagnostics when parser services exist
 import-next	no-relative-parent-imports	unaware	
 import-next	no-named-as-default-member	unaware	
 import-next	no-mutable-exports	unaware	
@@ -831,3 +831,19 @@ reliability	no-invalid-response-options	unaware
 reliability	no-invalid-style-set-property	unaware	
 reliability	no-invalid-temporal-arithmetic	aware	
 reliability	no-invalid-url-protocol-comparison	unaware	
+react-features	no-leaked-number-render	aware	
+react-features	require-readonly-props	aware	
+react-features	require-memoize-cache-key	unaware	
+react-features	no-debounce-in-render	unaware	
+react-features	no-state-set-during-render	unaware	
+react-features	no-unguarded-mutation-in-updated-hook	unaware	
+react-features	no-generated-jsx-key	unaware	
+react-features	no-set-state-to-current-value	unaware	
+react-a11y	no-layout-table	unaware	
+react-a11y	no-headerless-table	unaware	
+react-a11y	no-broken-header-reference	unaware	
+react-a11y	no-conflicting-link-text	unaware	
+conventions	no-empty-link-text	unaware	
+import-next	prefer-module	unaware	
+import-next	import-style	unaware	
+import-next	prefer-native-lodash-alternative	optional	  hasParserServices,

@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-react-a11y` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.3.0
+
+### Minor Changes
+
+- **✨ Feature** — Add `no-layout-table`, `no-headerless-table`, `no-broken-header-reference` and `no-conflicting-link-text` (in `recommended` and `wcag-a`). `alt-text` no longer accepts `<object>` inner content that does not render or is hidden.
+
 ## 3.2.1
 
 ### Patch Changes

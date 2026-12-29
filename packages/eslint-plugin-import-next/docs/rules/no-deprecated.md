@@ -44,6 +44,22 @@ const config = { OldClient: true };
 const build = (OldClient: () => void) => OldClient();
 ```
 
+## Checking every use (`checkUsages`)
+
+`checkUsages: true` (default `false`) needs type information (`parserOptions.projectService`). It reports every use TypeScript itself marks as deprecated, the same set an editor strikes through: methods and properties, a deprecated overload, globals such as `escape()`, and re-exports. Without type information the option does nothing. It is off by default because it can add many findings on the first run.
+
+```js
+'import-next/no-deprecated': ['error', { checkUsages: true }]
+```
+
+```ts
+interface Api {
+  /** @deprecated */ old(): void;
+}
+declare const api: Api;
+api.old(); // ❌ reported with checkUsages
+```
+
 ## Options
 
 ```json
@@ -63,9 +79,7 @@ const build = (OldClient: () => void) => OldClient();
         "items": {
           "type": "string"
         },
-        "default": [
-          "@deprecated"
-        ],
+        "default": ["@deprecated"],
         "description": "Custom deprecation markers to look for in comments"
       },
       "checkJSDoc": {
@@ -77,6 +91,11 @@ const build = (OldClient: () => void) => OldClient();
         "type": "boolean",
         "default": true,
         "description": "Check for @deprecated decorator in TypeScript"
+      },
+      "checkUsages": {
+        "type": "boolean",
+        "default": false,
+        "description": "With type information, report every use TypeScript marks as deprecated"
       }
     },
     "additionalProperties": false

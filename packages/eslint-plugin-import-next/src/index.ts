@@ -43,6 +43,9 @@ import { noUselessPathSegments } from './rules/no-useless-path-segments';
 // Module System Rules
 import { noAmd } from './rules/no-amd';
 import { noCommonjs } from './rules/no-commonjs';
+import { preferModule } from './rules/prefer-module';
+import { importStyle } from './rules/import-style';
+import { preferNativeLodashAlternative } from './rules/prefer-native-lodash-alternative';
 import { noNodejsModules } from './rules/no-nodejs-modules';
 import { noImportModuleExports } from './rules/no-import-module-exports';
 import { unambiguous } from './rules/unambiguous';
@@ -124,6 +127,9 @@ export const rules = {
   // Module System Rules
   'no-amd': noAmd,
   'no-commonjs': noCommonjs,
+  'prefer-module': preferModule,
+  'import-style': importStyle,
+  'prefer-native-lodash-alternative': preferNativeLodashAlternative,
   'no-nodejs-modules': noNodejsModules,
   'no-import-module-exports': noImportModuleExports,
   unambiguous: unambiguous,
@@ -199,7 +205,7 @@ withCanonicalDocsUrls('plugin-import-next', rules);
 const base = {
   meta: {
     name: 'eslint-plugin-import-next',
-    version: '4.2.7',
+    version: '4.3.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
