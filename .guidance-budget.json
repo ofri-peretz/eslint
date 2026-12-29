@@ -12,7 +12,7 @@
     "bytes": 6723
   },
   "packages/eslint-plugin-conventions/AGENTS.md": {
-    "bytes": 4948
+    "bytes": 4970
   },
   "packages/eslint-plugin-drizzle-security/AGENTS.md": {
     "bytes": 4634
@@ -27,7 +27,7 @@
     "bytes": 4879
   },
   "packages/eslint-plugin-import-next/AGENTS.md": {
-    "bytes": 8799,
+    "bytes": 8868,
     "lines": 186
   },
   "packages/eslint-plugin-jwt-security/AGENTS.md": {
@@ -70,10 +70,10 @@
     "bytes": 4625
   },
   "packages/eslint-plugin-react-a11y/AGENTS.md": {
-    "bytes": 4142
+    "bytes": 4342
   },
   "packages/eslint-plugin-react-features/AGENTS.md": {
-    "bytes": 4881
+    "bytes": 5116
   },
   "packages/eslint-plugin-reliability/AGENTS.md": {
     "bytes": 4664

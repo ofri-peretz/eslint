@@ -1,13 +1,13 @@
 ---
 title: no-deprecated
 description: "Forbid imported names marked with @deprecated documentation tag"
-type_aware: false
-type_aware_status: unaware
+type_aware: true
+type_aware_status: optional
 ---
 
 import { FalseNegativeCTA, WhenNotToUse, RuleBadges } from "@/components/RuleComponents";
 
-<RuleBadges typeAware={false} typeAwareStatus="unaware" />
+<RuleBadges typeAware={true} typeAwareStatus="optional" />
 
 💼 This rule is enabled in the following configs: `recommended`, `typescript`.
 💡 This rule is manually fixable by editor suggestions.
@@ -49,6 +49,22 @@ const config = { OldClient: true };
 const build = (OldClient: () => void) => OldClient();
 ```
 
+## Checking every use (`checkUsages`)
+
+`checkUsages: true` (default `false`) needs type information (`parserOptions.projectService`). It reports every use TypeScript itself marks as deprecated, the same set an editor strikes through: methods and properties, a deprecated overload, globals such as `escape()`, and re-exports. Without type information the option does nothing. It is off by default because it can add many findings on the first run.
+
+```js
+'import-next/no-deprecated': ['error', { checkUsages: true }]
+```
+
+```ts
+interface Api {
+  /** @deprecated */ old(): void;
+}
+declare const api: Api;
+api.old(); // ❌ reported with checkUsages
+```
+
 ## Options
 
 ```json
@@ -68,9 +84,7 @@ const build = (OldClient: () => void) => OldClient();
         "items": {
           "type": "string"
         },
-        "default": [
-          "@deprecated"
-        ],
+        "default": ["@deprecated"],
         "description": "Custom deprecation markers to look for in comments"
       },
       "checkJSDoc": {
@@ -82,6 +96,11 @@ const build = (OldClient: () => void) => OldClient();
         "type": "boolean",
         "default": true,
         "description": "Check for @deprecated decorator in TypeScript"
+      },
+      "checkUsages": {
+        "type": "boolean",
+        "default": false,
+        "description": "With type information, report every use TypeScript marks as deprecated"
       }
     },
     "additionalProperties": false

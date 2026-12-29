@@ -49,7 +49,9 @@ export function runtimesFor(
   evidence: Evidence,
   key: string,
 ): { runtimes: Runtimes; reason: string } {
-  const [pkg, rule] = key.split('/');
+  // The scan lists a namespaced rule (`react/x`) by its own name.
+  const [pkg, ...path] = key.split('/');
+  const rule = path.at(-1);
   const short = pkg.replace(/^eslint-plugin-/, '');
   const aware = evidence.typeAware.get(`${short}/${rule}`);
   if (aware !== undefined) {

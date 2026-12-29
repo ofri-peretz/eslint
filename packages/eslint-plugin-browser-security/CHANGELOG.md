@@ -5,6 +5,16 @@ All notable changes to `eslint-plugin-browser-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 3.4.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-unsafe-dompurify-config` now also reports `SAFE_FOR_XML: false`, `<meta>` and `<link>` in `ADD_TAGS`/`ALLOWED_TAGS`, URL attributes in `ADD_URI_SAFE_ATTR` and an `ALLOWED_URI_REGEXP` that is not anchored with `^`, and follows purifiers called as `createDOMPurify(window).sanitize(...)`, assigned after declaration or destructured from an instance. New `strict` option (off by default) also reports form, style, SVG and MathML tags, `WHOLE_DOCUMENT: true` and `RETURN_TRUSTED_TYPE: false`. Expect new findings on upgrade.
+
+### Patch Changes
+
+- **🐛 Fix** — `no-disabled-certificate-validation` now reports a `checkServerIdentity` whose only `return` of a value sits in a nested function: that value never reaches TLS, so every certificate is accepted.
+
 ## 3.3.0
 
 ### Minor Changes

@@ -6,6 +6,8 @@ const SPEC = {
   Subpath: 'big/sub',
   PrefixTwin: 'bigger',
   ScopedExact: '@big/icons',
+  Rambda: 'rambda',
+  Validator: 'validator',
 };
 
 const line = (form, spec) => {
@@ -15,7 +17,19 @@ const line = (form, spec) => {
   return importOf(form, spec);
 };
 
+const only = (imports) => ({
+  blockedPackages: ['big', '@big/icons'].map((name) => ({
+    name,
+    suggestion: 'Use subpaths',
+    imports,
+  })),
+});
+
 const CONFIG = {
+  Builtin: undefined,
+  DefaultOnly: only(['default']),
+  NamespaceOnly: only(['namespace']),
+  BothForms: only(['default', 'namespace']),
   Configured: {
     blockedPackages: [
       { name: 'big', suggestion: 'Use subpath imports' },
@@ -27,8 +41,8 @@ const CONFIG = {
 
 module.exports = {
   rule: 'no-full-package-import',
-  domain: 12 * 4 * 2,
-  traces: 800,
+  domain: 12 * 6 * 6,
+  traces: 4000,
   key: keyOf('form', 'spec', 'config'),
   config: (s) => CONFIG[tag(s.config)],
   code: (s) => src(line(tag(s.form), SPEC[tag(s.spec)])),

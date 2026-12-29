@@ -8,23 +8,34 @@
 // nothing), side-effect imports, re-exports by name or `export *`, a subpath
 // (`pkg/sub`, the recommended form), a different package sharing a prefix.
 //
-// Left out: candidate for change (fires on a guess). The default
+// `blockedPackages[].imports` narrows an entry to 'default' or 'namespace'
+// (which includes require()); both when omitted. With no options, `rambda` and
+// `validator` are listed for the default import only.
+//
+// Left out: candidate for change (fires on a guess). The rest of the default
 // `blockedPackages` is a built-in list of packages the rule judges large
 // (lodash, moment, rxjs, aws-sdk, ...): an opinion list, not something the
-// code proves. The model samples configured lists only.
+// code proves.
 // Left out (judgment): `import('pkg')`, `export * as ns from 'pkg'` and
 // `const { a } = require('pkg')` - whether the bundler keeps the whole
 // package depends on how the binding is used later.
 module no_full_package_import {
   type Form = Default | Namespace | Named | Renamed | TypeOnly | TypeDefault | DefaultAndNamed
     | SideEffect | ExportNamed | ExportAll | Require | ImportEquals
-  type Spec = Exact | Subpath | PrefixTwin | ScopedExact
+  type Spec = Exact | Subpath | PrefixTwin | ScopedExact | Rambda | Validator
   // blockedPackages: [big, @big/icons] / [].
-  type Config = Configured | Empty
+  type Config = Configured | Empty | Builtin | DefaultOnly | NamespaceOnly | BothForms
 
   pure def reports(f: Form, s: Spec, c: Config): bool =
-    c == Configured and Set(Exact, ScopedExact).contains(s)
-      and Set(Default, Namespace, DefaultAndNamed, Require, ImportEquals).contains(f)
+    {
+      pure val asDefault = Set(Default, DefaultAndNamed).contains(f)
+      pure val asNamespace = Set(Namespace, Require, ImportEquals).contains(f)
+      pure val listed = Set(Exact, ScopedExact).contains(s)
+      if (c == Builtin) asDefault and Set(Rambda, Validator).contains(s)
+      else if (c == DefaultOnly) listed and asDefault
+      else if (c == NamespaceOnly) listed and asNamespace
+      else (c == Configured or c == BothForms) and listed and (asDefault or asNamespace)
+    }
 
   var form: Form
   var spec: Spec
@@ -34,8 +45,8 @@ module no_full_package_import {
   action step = {
     nondet f = Set(Default, Namespace, Named, Renamed, TypeOnly, TypeDefault, DefaultAndNamed,
       SideEffect, ExportNamed, ExportAll, Require, ImportEquals).oneOf()
-    nondet s = Set(Exact, Subpath, PrefixTwin, ScopedExact).oneOf()
-    nondet c = Set(Configured, Empty).oneOf()
+    nondet s = Set(Exact, Subpath, PrefixTwin, ScopedExact, Rambda, Validator).oneOf()
+    nondet c = Set(Configured, Empty, Builtin, DefaultOnly, NamespaceOnly, BothForms).oneOf()
     all { form' = f, spec' = s, config' = c, verdict' = reports(f, s, c) }
   }
 

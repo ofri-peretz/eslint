@@ -128,7 +128,7 @@ import-next	consistent-type-specifier-style	unaware
 import-next	no-relative-packages	unaware	
 import-next	no-unresolved	unaware	
 import-next	no-unused-modules	unaware	
-import-next	no-deprecated	unaware	
+import-next	no-deprecated	optional	checkUsages reads TypeScript deprecation diagnostics when parser services exist
 import-next	no-relative-parent-imports	unaware	
 import-next	no-named-as-default-member	unaware	
 import-next	no-mutable-exports	unaware	
@@ -190,6 +190,7 @@ maintainability	consistent-function-scoping	unaware
 modernization	no-instanceof-array	unaware	
 modernization	prefer-at	unaware	
 modernization	prefer-event-target	unaware	
+modernization	prefer-regexp-test	optional	reads parserServices
 modularity	enforce-naming	unaware	
 modularity	enforce-rest-conventions	unaware	
 modularity	ddd-anemic-domain-model	unaware	
@@ -403,6 +404,44 @@ secure-coding	no-hardcoded-credentials	unaware
 secure-coding	require-secure-defaults	unaware	
 secure-coding	require-backend-authorization	unaware	
 secure-coding	no-directive-injection	unaware	
+test-quality	no-assertion-in-cypress-then	unaware	
+test-quality	no-assertion-outside-test	unaware	
+test-quality	no-async-suite-callback	unaware	
+test-quality	no-async-test-with-done	unaware	
+test-quality	no-bare-assert-call	unaware	
+test-quality	no-code-after-done	unaware	
+test-quality	no-compound-assertion	unaware	
+test-quality	no-duplicate-parameterized-test-case	unaware	
+test-quality	no-duplicate-test-title	unaware	
+test-quality	no-early-return-test-skip	unaware	
+test-quality	no-empty-parameterized-test-dataset	unaware	
+test-quality	no-empty-test-file	unaware	
+test-quality	no-empty-test-title	unaware	
+test-quality	no-exclusive-tests	unaware	
+test-quality	no-fixed-wait	unaware	
+test-quality	no-forced-ui-interaction	unaware	
+test-quality	no-incompatible-assertion-types	aware	reads parserServices
+test-quality	no-incomplete-assertion	unaware	
+test-quality	no-indeterminate-chai-assertion	unaware	
+test-quality	no-interpolated-inline-snapshot	unaware	
+test-quality	no-invalid-disappearance-query	unaware	
+test-quality	no-inverted-assertion-arguments	unaware	
+test-quality	no-mismatched-presence-query	unaware	
+test-quality	no-nested-vitest-mock	unaware	
+test-quality	no-networkidle-wait	unaware	
+test-quality	no-oversized-mocha-timeout	unaware	
+test-quality	no-self-comparison-assertion	unaware	
+test-quality	no-test-retries	unaware	
+test-quality	no-trivial-assertion	unaware	
+test-quality	no-ui-test-debug-command	unaware	
+test-quality	no-unawaited-async-assertion	unaware	
+test-quality	no-unexplained-test-skip	unaware	
+test-quality	no-unspecific-exception-assertion	unaware	
+test-quality	no-unthrowable-exception-assertion	optional	reads parserServices
+test-quality	prefer-parameterized-tests	unaware	
+test-quality	prefer-specific-assertion	unaware	
+test-quality	require-hooks-before-test-cases	unaware	
+test-quality	require-test-assertion	optional	reads parserServices
 vercel-ai-security	require-abort-signal	unaware	
 vercel-ai-security	require-embedding-validation	unaware	
 vercel-ai-security	no-training-data-exposure	unaware	
@@ -812,42 +851,19 @@ reliability	no-invalid-response-options	unaware
 reliability	no-invalid-style-set-property	unaware	
 reliability	no-invalid-temporal-arithmetic	aware	
 reliability	no-invalid-url-protocol-comparison	unaware	
-test-quality	no-assertion-in-cypress-then	unaware	
-test-quality	no-assertion-outside-test	unaware	
-test-quality	no-async-suite-callback	unaware	
-test-quality	no-async-test-with-done	unaware	
-test-quality	no-bare-assert-call	unaware	
-test-quality	no-code-after-done	unaware	
-test-quality	no-compound-assertion	unaware	
-test-quality	no-duplicate-parameterized-test-case	unaware	
-test-quality	no-duplicate-test-title	unaware	
-test-quality	no-early-return-test-skip	unaware	
-test-quality	no-empty-parameterized-test-dataset	unaware	
-test-quality	no-empty-test-file	unaware	
-test-quality	no-empty-test-title	unaware	
-test-quality	no-exclusive-tests	unaware	
-test-quality	no-fixed-wait	unaware	
-test-quality	no-forced-ui-interaction	unaware	
-test-quality	no-incompatible-assertion-types	aware	reads parserServices
-test-quality	no-incomplete-assertion	unaware	
-test-quality	no-indeterminate-chai-assertion	unaware	
-test-quality	no-interpolated-inline-snapshot	unaware	
-test-quality	no-invalid-disappearance-query	unaware	
-test-quality	no-inverted-assertion-arguments	unaware	
-test-quality	no-mismatched-presence-query	unaware	
-test-quality	no-nested-vitest-mock	unaware	
-test-quality	no-networkidle-wait	unaware	
-test-quality	no-oversized-mocha-timeout	unaware	
-test-quality	no-self-comparison-assertion	unaware	
-test-quality	no-test-retries	unaware	
-test-quality	no-trivial-assertion	unaware	
-test-quality	no-ui-test-debug-command	unaware	
-test-quality	no-unawaited-async-assertion	unaware	
-test-quality	no-unexplained-test-skip	unaware	
-test-quality	no-unspecific-exception-assertion	unaware	
-test-quality	no-unthrowable-exception-assertion	optional	reads parserServices
-test-quality	prefer-parameterized-tests	unaware	
-test-quality	prefer-specific-assertion	unaware	
-test-quality	require-hooks-before-test-cases	unaware	
-test-quality	require-test-assertion	optional	reads parserServices
-modernization	prefer-regexp-test	optional	reads parserServices
+react-features	no-leaked-number-render	aware	
+react-features	require-readonly-props	aware	
+react-features	require-memoize-cache-key	unaware	
+react-features	no-debounce-in-render	unaware	
+react-features	no-state-set-during-render	unaware	
+react-features	no-unguarded-mutation-in-updated-hook	unaware	
+react-features	no-generated-jsx-key	unaware	
+react-features	no-set-state-to-current-value	unaware	
+react-a11y	no-layout-table	unaware	
+react-a11y	no-headerless-table	unaware	
+react-a11y	no-broken-header-reference	unaware	
+react-a11y	no-conflicting-link-text	unaware	
+conventions	no-empty-link-text	unaware	
+import-next	prefer-module	unaware	
+import-next	import-style	unaware	
+import-next	prefer-native-lodash-alternative	optional	  hasParserServices,

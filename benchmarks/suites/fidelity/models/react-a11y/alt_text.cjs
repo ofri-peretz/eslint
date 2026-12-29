@@ -26,6 +26,15 @@ const CASE = {
     '<object data="chart.svg" aria-labelledby="chart-title" />',
   ObjText: () => '<object data="chart.svg">Sales chart</object>',
   ObjBare: () => '<object data="chart.svg" />',
+  ObjUndef: () => '<object data="chart.svg">{undefined}</object>',
+  ObjEmptyFragment: () => '<object data="chart.svg"><></></object>',
+  ObjHiddenChild: () => '<object data="chart.svg"><p hidden>Sales</p></object>',
+  ObjAriaHiddenChild: () =>
+    '<object data="chart.svg"><p aria-hidden="true">Sales</p></object>',
+  ObjDisplayNone: () =>
+    '<object data="chart.svg"><p style={{ display: \'none\' }}>Sales</p></object>',
+  ObjElementChild: () => '<object data="chart.svg"><p>Sales chart</p></object>',
+  ObjExprChild: () => '<object data="chart.svg">{caption}</object>',
   AreaAlt: () =>
     '<map name="m"><area href="/a" shape="rect" coords="0,0,1,1" alt="Home" /></map>',
   AreaNoAlt: () =>
@@ -48,9 +57,9 @@ const OPT = {
 
 module.exports = {
   rule: 'alt-text',
-  // Spellings 2 x 4; Labels 6 x 3; Elements 17; Comps 4 x 2.
-  domain: 8 + 18 + 17 + 8,
-  traces: 1200,
+  // Spellings 2 x 4; Labels 6 x 3; Elements 24; Comps 4 x 2.
+  domain: 8 + 18 + 24 + 8,
+  traces: 2000,
   filename: FILE,
   key: (s) =>
     ['focus', 'kase', 'opt', 'spelling']

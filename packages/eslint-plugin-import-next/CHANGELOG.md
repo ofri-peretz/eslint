@@ -5,6 +5,14 @@ All notable changes to `eslint-plugin-import-next` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 4.3.0
+
+### Minor Changes
+
+- **✨ Feature** — `no-deprecated` accepts `checkUsages: true` (off by default): with type information it reports every use TypeScript marks as deprecated.
+- **✨ Feature** — `no-full-package-import` now reports default imports of `rambda` and `validator` with the built-in list (this adds findings), and `blockedPackages` entries accept `imports: ['default' | 'namespace']`.
+- **✨ Feature** — Add `prefer-module`, `import-style` and `prefer-native-lodash-alternative`, covering `unicorn/prefer-module`, `unicorn/import-style` and `sonarjs/prefer-native-lodash-alternative`. None is enabled in a preset.
+
 ## 4.2.7
 
 ### Patch Changes

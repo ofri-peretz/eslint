@@ -1,8 +1,8 @@
 const { tag } = require('../../lib.cjs');
 
 module.exports = {
-  domain: 42, // 14 patterns x 3 import styles
-  traces: 700,
+  domain: 51, // 17 patterns x 3 import styles
+  traces: 900,
   rule: 'no-disabled-certificate-validation',
   key: (s) => `${tag(s.pattern)}|${tag(s.imp)}`,
   config: () => undefined,
@@ -33,6 +33,12 @@ module.exports = {
         "request({ url: 'https://api.example.com', strictSSL: true });",
       CheckServerIdentityNoop:
         'const agent = new https.Agent({ checkServerIdentity: () => undefined });',
+      IdentityNestedReturn:
+        'const agent = new https.Agent({ checkServerIdentity: (host, cert) => { [cert].forEach(function (c) { return new Error(host); }); } });',
+      IdentityDelegates:
+        'const agent = new https.Agent({ checkServerIdentity: (host, cert) => { return tls.checkServerIdentity(host, cert); } });',
+      IdentityPins:
+        "const agent = new https.Agent({ checkServerIdentity: (host, cert) => { if (cert.fingerprint256 !== pin) return new Error('pin'); } });",
       EnvTls0: "process.env.NODE_TLS_REJECT_UNAUTHORIZED = '0';",
       EnvTls1: "process.env.NODE_TLS_REJECT_UNAUTHORIZED = '1';",
       EnvBracket0: "process.env['NODE_TLS_REJECT_UNAUTHORIZED'] = '0';",
