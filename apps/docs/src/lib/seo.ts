@@ -58,6 +58,7 @@ export const PLUGIN_SEARCH_TITLES: Record<string, string> = {
   'grpc-security': 'gRPC reflection, identity, plaintext, logging, deadlines',
   'supabase-security': 'Supabase service_role key, RPC and storage checks',
   'typeorm-security': 'SQL injection in TypeORM raw queries',
+  'test-quality': 'tests that cannot fail, skipped tests and flaky waits',
   'vercel-ai-security': 'Vercel AI SDK prompt injection and tool safety',
 };
 

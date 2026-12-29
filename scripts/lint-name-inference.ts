@@ -483,6 +483,61 @@ const REGISTERED: RegistryEntry[] = [
       'Only withholds a report: a push inside a `forEach`/`xForEach(list, fn)` callback returns into an iterator that drops the value (`deepForEach(children, c => tabs.push(c))`, seen in an outside repo). A misnamed helper can only hide a finding, never raise one; resolving every helper to its definition is not possible across files.',
   },
 
+  {
+    file: 'eslint-plugin-test-quality/src/rules/no-async-suite-callback.ts',
+    direction: 'suppress',
+    reason:
+      '`x` prefix is read on a call already resolved to a runner function (xdescribe); it only withholds a report on a skipped suite.',
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/rules/no-compound-assertion.ts',
+    direction: 'report',
+    reason:
+      "`isX` marks a predicate only as an operand inside an assertion's own condition, to name its subject; the report is the compound assertion, which the assertion binding proves.",
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/rules/no-empty-test-file.ts',
+    direction: 'suppress',
+    reason:
+      'Spellings of test declarations (`it`, `xit`, `ruleTester.run`) only count a file as having a test, so a wrong match can only withhold a report.',
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/rules/no-exclusive-tests.ts',
+    direction: 'suppress',
+    reason:
+      'An anchored, exact alternation of runner globals, not a substring; it narrows which `.only` is reported.',
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/rules/no-indeterminate-chai-assertion.ts',
+    direction: 'report',
+    reason:
+      '`includes`/`indexOf` are array membership over the words of a chai chain, not substrings of a name.',
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/rules/no-unexplained-test-skip.ts',
+    direction: 'report',
+    reason:
+      "`x` prefix is read on a call already resolved to a runner function (xit, xdescribe, xtest), where it is the runner's own skip spelling.",
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/rules/require-hooks-before-test-cases.ts',
+    direction: 'report',
+    reason:
+      '`after` prefix is read on a call already resolved to a runner hook (after, afterEach, afterAll).',
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/rules/require-test-assertion.ts',
+    direction: 'suppress',
+    reason:
+      '`x` prefix is read on a call already resolved to a runner function; it only withholds a report on a skipped test.',
+  },
+  {
+    file: 'eslint-plugin-test-quality/src/utils/comparison.ts',
+    direction: 'report',
+    reason:
+      '`includes` is array membership over chai chain words, and `eql` is a method already in CHAI_COMPARISONS.',
+  },
+
   // --- Real debt: a name deciding a type. ---
   {
     file: 'eslint-plugin-maintainability/src/rules/error-handling/no-missing-error-context.ts',

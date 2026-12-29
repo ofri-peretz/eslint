@@ -63,7 +63,7 @@ const PLUGIN_NAMES = [
   // listed until their deprecations age out
   'eslint-plugin-postgresql-security',
   'eslint-plugin-jwt-security',
-  // quality (8)
+  // quality (9)
   'eslint-plugin-conventions',
   'eslint-plugin-import-next',
   'eslint-plugin-maintainability',
@@ -71,6 +71,7 @@ const PLUGIN_NAMES = [
   'eslint-plugin-modularity',
   'eslint-plugin-operability',
   'eslint-plugin-modernization',
+  'eslint-plugin-test-quality',
   // react (2)
   'eslint-plugin-react-a11y',
   'eslint-plugin-react-features',

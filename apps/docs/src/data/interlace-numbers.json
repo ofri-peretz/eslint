@@ -2,15 +2,15 @@
   "schemaVersion": 1,
   "source": "https://github.com/ofri-peretz/eslint — apps/docs/scripts/sync-plugin-stats.ts",
   "plugins": {
-    "total": 32,
+    "total": 33,
     "security": 23,
-    "quality": 7,
+    "quality": 8,
     "react": 2
   },
   "rules": {
-    "total": 841,
+    "total": 880,
     "security": 328,
-    "quality": 393,
+    "quality": 432,
     "react": 120
   },
   "generatedAt": "2026-12-29"

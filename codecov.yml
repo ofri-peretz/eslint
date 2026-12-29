@@ -64,6 +64,9 @@ flags:
   eslint-plugin-maintainability:
     paths: [packages/eslint-plugin-maintainability/]
     carryforward: false
+  eslint-plugin-test-quality:
+    paths: [packages/eslint-plugin-test-quality/]
+    carryforward: false
   eslint-plugin-modernization:
     paths: [packages/eslint-plugin-modernization/]
     carryforward: false
@@ -408,6 +411,16 @@ component_management:
       name: 'eslint-plugin-maintainability'
       paths:
         - packages/eslint-plugin-maintainability/**
+      statuses:
+        - type: project
+          target: 100%
+        - type: patch
+          target: 100%
+
+    - component_id: eslint-plugin-test-quality
+      name: 'eslint-plugin-test-quality'
+      paths:
+        - packages/eslint-plugin-test-quality/**
       statuses:
         - type: project
           target: 100%

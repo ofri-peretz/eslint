@@ -1,68 +1,117 @@
 {
-  "command": "npx tsx scripts/audit-rule-portability.ts --update",
-  "recordedAt": "2026-07-18",
+  "command": "npm run audit:portability:baseline",
+  "recordedAt": "2026-12-29",
   "tolerancePct": 1,
-  "totalRules": 405,
-  "typeAware": 4,
-  "oxlintReady": 405,
-  "oxlintBlocked": 0,
-  "fixDegraded": 75,
+  "totalRules": 865,
+  "typeAware": 30,
+  "oxlintReady": 862,
+  "oxlintBlocked": 3,
+  "fixDegraded": 156,
   "perPlugin": {
+    "eslint-plugin-anthropic-security": {
+      "ruleCount": 3,
+      "ready": 3,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
     "eslint-plugin-browser-security": {
-      "ruleCount": 45,
-      "ready": 45,
-      "blocked": 0,
-      "fixDegraded": 6,
-      "typeAware": 0
-    },
-    "eslint-plugin-conventions": {
-      "ruleCount": 15,
-      "ready": 15,
-      "blocked": 0,
-      "fixDegraded": 8,
-      "typeAware": 0
-    },
-    "eslint-plugin-express-security": {
-      "ruleCount": 13,
-      "ready": 13,
+      "ruleCount": 54,
+      "ready": 54,
       "blocked": 0,
       "fixDegraded": 4,
       "typeAware": 0
     },
-    "eslint-plugin-import-next": {
-      "ruleCount": 55,
-      "ready": 55,
+    "eslint-plugin-cli-floor": {
+      "ruleCount": 4,
+      "ready": 4,
       "blocked": 0,
-      "fixDegraded": 20,
-      "typeAware": 3
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
+    "eslint-plugin-conventions": {
+      "ruleCount": 90,
+      "ready": 90,
+      "blocked": 0,
+      "fixDegraded": 17,
+      "typeAware": 1
+    },
+    "eslint-plugin-drizzle-security": {
+      "ruleCount": 4,
+      "ready": 4,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
+    "eslint-plugin-express-security": {
+      "ruleCount": 32,
+      "ready": 32,
+      "blocked": 0,
+      "fixDegraded": 10,
+      "typeAware": 0
+    },
+    "eslint-plugin-gemini-security": {
+      "ruleCount": 3,
+      "ready": 3,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
+    "eslint-plugin-grpc-security": {
+      "ruleCount": 8,
+      "ready": 8,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
+    "eslint-plugin-import-next": {
+      "ruleCount": 62,
+      "ready": 62,
+      "blocked": 0,
+      "fixDegraded": 23,
+      "typeAware": 5
     },
     "eslint-plugin-jwt-security": {
       "ruleCount": 13,
       "ready": 13,
       "blocked": 0,
+      "fixDegraded": 1,
+      "typeAware": 0
+    },
+    "eslint-plugin-knex-security": {
+      "ruleCount": 5,
+      "ready": 5,
+      "blocked": 0,
       "fixDegraded": 0,
       "typeAware": 0
     },
     "eslint-plugin-lambda-security": {
-      "ruleCount": 14,
-      "ready": 14,
+      "ruleCount": 20,
+      "ready": 20,
       "blocked": 0,
       "fixDegraded": 2,
       "typeAware": 0
     },
     "eslint-plugin-maintainability": {
-      "ruleCount": 12,
-      "ready": 12,
+      "ruleCount": 62,
+      "ready": 62,
       "blocked": 0,
       "fixDegraded": 4,
       "typeAware": 0
     },
-    "eslint-plugin-modernization": {
-      "ruleCount": 4,
-      "ready": 4,
+    "eslint-plugin-mcp-sdk-security": {
+      "ruleCount": 16,
+      "ready": 16,
       "blocked": 0,
-      "fixDegraded": 3,
+      "fixDegraded": 0,
       "typeAware": 0
+    },
+    "eslint-plugin-modernization": {
+      "ruleCount": 43,
+      "ready": 42,
+      "blocked": 1,
+      "fixDegraded": 30,
+      "typeAware": 8
     },
     "eslint-plugin-modularity": {
       "ruleCount": 6,
@@ -75,21 +124,35 @@
       "ruleCount": 16,
       "ready": 16,
       "blocked": 0,
-      "fixDegraded": 1,
+      "fixDegraded": 5,
       "typeAware": 0
     },
-    "eslint-plugin-nestjs-security": {
-      "ruleCount": 6,
-      "ready": 6,
+    "eslint-plugin-mysql-security": {
+      "ruleCount": 3,
+      "ready": 3,
       "blocked": 0,
       "fixDegraded": 0,
       "typeAware": 0
     },
-    "eslint-plugin-node-security": {
-      "ruleCount": 34,
-      "ready": 34,
+    "eslint-plugin-nestjs-security": {
+      "ruleCount": 11,
+      "ready": 11,
       "blocked": 0,
-      "fixDegraded": 8,
+      "fixDegraded": 0,
+      "typeAware": 1
+    },
+    "eslint-plugin-node-security": {
+      "ruleCount": 52,
+      "ready": 52,
+      "blocked": 0,
+      "fixDegraded": 11,
+      "typeAware": 0
+    },
+    "eslint-plugin-openai-security": {
+      "ruleCount": 3,
+      "ready": 3,
+      "blocked": 0,
+      "fixDegraded": 0,
       "typeAware": 0
     },
     "eslint-plugin-operability": {
@@ -106,33 +169,75 @@
       "fixDegraded": 0,
       "typeAware": 0
     },
+    "eslint-plugin-prisma-security": {
+      "ruleCount": 4,
+      "ready": 4,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
     "eslint-plugin-react-a11y": {
-      "ruleCount": 37,
-      "ready": 37,
+      "ruleCount": 44,
+      "ready": 44,
       "blocked": 0,
       "fixDegraded": 1,
       "typeAware": 0
     },
     "eslint-plugin-react-features": {
-      "ruleCount": 61,
-      "ready": 61,
+      "ruleCount": 76,
+      "ready": 76,
       "blocked": 0,
-      "fixDegraded": 8,
-      "typeAware": 0
+      "fixDegraded": 11,
+      "typeAware": 2
     },
     "eslint-plugin-reliability": {
-      "ruleCount": 9,
-      "ready": 9,
+      "ruleCount": 106,
+      "ready": 106,
       "blocked": 0,
-      "fixDegraded": 2,
-      "typeAware": 0
+      "fixDegraded": 14,
+      "typeAware": 10
     },
     "eslint-plugin-secure-coding": {
-      "ruleCount": 27,
-      "ready": 27,
+      "ruleCount": 36,
+      "ready": 36,
       "blocked": 0,
-      "fixDegraded": 5,
-      "typeAware": 1
+      "fixDegraded": 7,
+      "typeAware": 0
+    },
+    "eslint-plugin-sequelize-security": {
+      "ruleCount": 4,
+      "ready": 4,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
+    "eslint-plugin-sqlite-security": {
+      "ruleCount": 1,
+      "ready": 1,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
+    "eslint-plugin-supabase-security": {
+      "ruleCount": 4,
+      "ready": 4,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
+    },
+    "eslint-plugin-test-quality": {
+      "ruleCount": 38,
+      "ready": 36,
+      "blocked": 2,
+      "fixDegraded": 13,
+      "typeAware": 3
+    },
+    "eslint-plugin-typeorm-security": {
+      "ruleCount": 4,
+      "ready": 4,
+      "blocked": 0,
+      "fixDegraded": 0,
+      "typeAware": 0
     },
     "eslint-plugin-vercel-ai-security": {
       "ruleCount": 19,

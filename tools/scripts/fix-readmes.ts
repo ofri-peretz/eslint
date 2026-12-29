@@ -126,6 +126,8 @@ const DESCRIPTIONS: Record<string, string> = {
     'Project conventions: naming, file structure, and code style consistency.',
   'eslint-plugin-maintainability':
     'Maintainability rules — complexity ceilings, dead code, and readability guardrails.',
+  'eslint-plugin-test-quality':
+    'Test quality rules — assertions that cannot fail, skipped and focused tests, flaky waits.',
   'eslint-plugin-modernization':
     'Modernization rules — prefer modern ES idioms over legacy patterns.',
   'eslint-plugin-modularity':

@@ -190,6 +190,7 @@ maintainability	consistent-function-scoping	unaware
 modernization	no-instanceof-array	unaware	
 modernization	prefer-at	unaware	
 modernization	prefer-event-target	unaware	
+modernization	prefer-regexp-test	optional	reads parserServices
 modularity	enforce-naming	unaware	
 modularity	enforce-rest-conventions	unaware	
 modularity	ddd-anemic-domain-model	unaware	
@@ -403,6 +404,44 @@ secure-coding	no-hardcoded-credentials	unaware
 secure-coding	require-secure-defaults	unaware	
 secure-coding	require-backend-authorization	unaware	
 secure-coding	no-directive-injection	unaware	
+test-quality	no-assertion-in-cypress-then	unaware	
+test-quality	no-assertion-outside-test	unaware	
+test-quality	no-async-suite-callback	unaware	
+test-quality	no-async-test-with-done	unaware	
+test-quality	no-bare-assert-call	unaware	
+test-quality	no-code-after-done	unaware	
+test-quality	no-compound-assertion	unaware	
+test-quality	no-duplicate-parameterized-test-case	unaware	
+test-quality	no-duplicate-test-title	unaware	
+test-quality	no-early-return-test-skip	unaware	
+test-quality	no-empty-parameterized-test-dataset	unaware	
+test-quality	no-empty-test-file	unaware	
+test-quality	no-empty-test-title	unaware	
+test-quality	no-exclusive-tests	unaware	
+test-quality	no-fixed-wait	unaware	
+test-quality	no-forced-ui-interaction	unaware	
+test-quality	no-incompatible-assertion-types	aware	reads parserServices
+test-quality	no-incomplete-assertion	unaware	
+test-quality	no-indeterminate-chai-assertion	unaware	
+test-quality	no-interpolated-inline-snapshot	unaware	
+test-quality	no-invalid-disappearance-query	unaware	
+test-quality	no-inverted-assertion-arguments	unaware	
+test-quality	no-mismatched-presence-query	unaware	
+test-quality	no-nested-vitest-mock	unaware	
+test-quality	no-networkidle-wait	unaware	
+test-quality	no-oversized-mocha-timeout	unaware	
+test-quality	no-self-comparison-assertion	unaware	
+test-quality	no-test-retries	unaware	
+test-quality	no-trivial-assertion	unaware	
+test-quality	no-ui-test-debug-command	unaware	
+test-quality	no-unawaited-async-assertion	unaware	
+test-quality	no-unexplained-test-skip	unaware	
+test-quality	no-unspecific-exception-assertion	unaware	
+test-quality	no-unthrowable-exception-assertion	optional	reads parserServices
+test-quality	prefer-parameterized-tests	unaware	
+test-quality	prefer-specific-assertion	unaware	
+test-quality	require-hooks-before-test-cases	unaware	
+test-quality	require-test-assertion	optional	reads parserServices
 vercel-ai-security	require-abort-signal	unaware	
 vercel-ai-security	require-embedding-validation	unaware	
 vercel-ai-security	no-training-data-exposure	unaware	

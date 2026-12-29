@@ -1,0 +1,6 @@
+{
+  "title": "Plugin: test-quality",
+  "icon": "Layers",
+  "defaultOpen": false,
+  "pages": ["index", "changelog", "rules"]
+}

@@ -553,6 +553,7 @@ const PLUGIN_DOCS_CATEGORY: Readonly<Record<string, 'security' | 'quality'>> = {
   'plugin-operability': 'quality',
   'plugin-react-a11y': 'quality',
   'plugin-react-features': 'quality',
+  'plugin-test-quality': 'quality',
   'plugin-reliability': 'quality',
 };
 

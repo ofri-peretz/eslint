@@ -5,8 +5,8 @@
 Every published rule's own `RuleTester` suite also runs on oxlint's `RuleTester`
 (`oxlint/plugins-dev`, through `vitest.dual-rule-tester.ts`). A rule declares `oxlint` in
 `meta.interop.runtimes` only when every one of its cases passes there and it is not
-type-aware. Measured on oxlint `1.96.0`: **775 of 1114**
-rules (69.5%) run on both engines. The 339 below run on ESLint only.
+type-aware. Measured on oxlint `1.96.0`: **775 of 1153**
+rules (67.2%) run on both engines. The 378 below run on ESLint only.
 In oxlint or Vite+ they still load, but nothing guarantees they report the same findings.
 
 This is the evidence for whether oxlint can replace ESLint as the engine for our plugins.
@@ -41,7 +41,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | lambda-security     |         20 / 20 |    100% |     734 / 734 |    100% |
 | maintainability     |        84 / 162 |   51.8% |   2904 / 2904 |    100% |
 | mcp-sdk-security    |         11 / 16 |   68.7% |   1046 / 1052 |   99.4% |
-| modernization       |          4 / 42 |    9.5% |     187 / 187 |    100% |
+| modernization       |          4 / 43 |    9.3% |     187 / 187 |    100% |
 | modularity          |           4 / 6 |   66.6% |     193 / 209 |   92.3% |
 | mongodb-security    |         16 / 16 |    100% |     796 / 796 |    100% |
 | mysql-security      |           3 / 3 |    100% |       68 / 68 |    100% |
@@ -58,19 +58,20 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | sequelize-security  |           4 / 4 |    100% |       70 / 70 |    100% |
 | sqlite-security     |           1 / 1 |    100% |       30 / 30 |    100% |
 | supabase-security   |           4 / 4 |    100% |     138 / 138 |    100% |
+| test-quality        |          0 / 38 |      0% |         0 / 0 |       – |
 | typeorm-security    |           4 / 4 |    100% |       67 / 67 |    100% |
 | vercel-ai-security  |         18 / 19 |   94.7% |     675 / 680 |   99.2% |
-| **all**             |      775 / 1114 |   69.5% | 42318 / 42412 |   99.7% |
+| **all**             |      775 / 1153 |   67.2% | 42318 / 42412 |   99.7% |
 
 ## Why the rest are ESLint-only
 
 | Cause                                 | Class             | Rules |
 | :------------------------------------ | :---------------- | ----: |
-| Needs type info (`parserServices`)    | `type-info`       |    29 |
+| Needs type info (`parserServices`)    | `type-info`       |    33 |
 | oxc's AST shape differs               | `ast-shape`       |     2 |
 | Unsupported or different API          | `unsupported-api` |     6 |
 | Test translation only, not the engine | `harness`         |     4 |
-| No RuleTester cases to measure        | `unmeasured`      |   296 |
+| No RuleTester cases to measure        | `unmeasured`      |   331 |
 
 | Rule                                                       | Class             | Why it is ESLint-only                                                                                                                                                                                                              |
 | :--------------------------------------------------------- | :---------------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
@@ -278,6 +279,7 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `modernization/prefer-math-trunc`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-promise-shorthand`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-reflect-apply`                       | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `modernization/prefer-regexp-test`                         | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (reads parserServices).                                                                                                                                |
 | `modernization/prefer-string-slice`                        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-string-trim-start-end`               | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `modernization/prefer-type-guard`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
@@ -412,4 +414,42 @@ oxlint (type-aware cases and input oxc cannot parse are not run).
 | `reliability/require-then-return`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `reliability/valid-promise-method-args`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
 | `secure-coding/detect-object-injection`                    | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (hasParserServices).                                                                                                                                   |
+| `test-quality/no-assertion-in-cypress-then`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-assertion-outside-test`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-async-suite-callback`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-async-test-with-done`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-bare-assert-call`                         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-code-after-done`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-compound-assertion`                       | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-duplicate-parameterized-test-case`        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-duplicate-test-title`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-early-return-test-skip`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-empty-parameterized-test-dataset`         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-empty-test-file`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-empty-test-title`                         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-exclusive-tests`                          | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-fixed-wait`                               | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-forced-ui-interaction`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-incompatible-assertion-types`             | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (reads parserServices).                                                                                                                                |
+| `test-quality/no-incomplete-assertion`                     | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-indeterminate-chai-assertion`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-interpolated-inline-snapshot`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-invalid-disappearance-query`              | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-inverted-assertion-arguments`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-mismatched-presence-query`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-nested-vitest-mock`                       | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-networkidle-wait`                         | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-oversized-mocha-timeout`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-self-comparison-assertion`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-test-retries`                             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-trivial-assertion`                        | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-ui-test-debug-command`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-unawaited-async-assertion`                | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-unexplained-test-skip`                    | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-unspecific-exception-assertion`           | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/no-unthrowable-exception-assertion`          | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (reads parserServices).                                                                                                                                |
+| `test-quality/prefer-parameterized-tests`                  | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/prefer-specific-assertion`                   | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/require-hooks-before-test-cases`             | `unmeasured`      | No RuleTester cases to measure it on oxlint with.                                                                                                                                                                                  |
+| `test-quality/require-test-assertion`                      | `type-info`       | Type-aware: reads TypeScript parser services, which oxlint does not provide (reads parserServices).                                                                                                                                |
 | `vercel-ai-security/no-unsafe-output-handling`             | `ast-shape`       | `annotation !== undefined` misses oxc's `null` and the rule throws (`utils/sdk.ts:443`); a `!= null` fix. 5 of 84 cases fail.                                                                                                      |

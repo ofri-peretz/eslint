@@ -53,11 +53,12 @@ describe('eslint-plugin-modernization plugin interface', () => {
       'throw-new-error',
       'prefer-bigint-literals',
       'prefer-reflect-apply',
+      'prefer-regexp-test',
       'new-for-builtins',
       'no-new-array',
       'prefer-math-trunc',
     ]);
-    expect(ruleKeys.length).toBe(42);
+    expect(ruleKeys.length).toBe(43);
   });
 
   describe('configurations', () => {

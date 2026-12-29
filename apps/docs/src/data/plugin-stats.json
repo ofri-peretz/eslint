@@ -218,10 +218,18 @@
     },
     {
       "name": "eslint-plugin-modernization",
-      "rules": 42,
-      "description": "ESLint modernization rules for JavaScript — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget, Array.isArray)",
+      "rules": 43,
+      "description": "ESLint modernization rules — auto-fixes legacy patterns to ES2022+ (Array.at, template literals, EventTarget)",
       "category": "quality",
       "version": "4.5.0",
+      "published": true
+    },
+    {
+      "name": "eslint-plugin-test-quality",
+      "rules": 38,
+      "description": "ESLint test quality rules: assertions that cannot fail, skipped and focused tests, flaky waits, and Testing Library, Cypress and Playwright misuse",
+      "category": "quality",
+      "version": "0.0.0",
       "published": true
     },
     {
@@ -265,8 +273,8 @@
       "published": true
     }
   ],
-  "totalRules": 841,
-  "totalPlugins": 32,
-  "allPluginsCount": 33,
+  "totalRules": 880,
+  "totalPlugins": 33,
+  "allPluginsCount": 34,
   "generatedAt": "2026-12-29"
 }

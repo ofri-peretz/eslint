@@ -83,6 +83,7 @@ const PLUGINS = [
   'eslint-plugin-import-next',
   'eslint-plugin-conventions',
   'eslint-plugin-maintainability',
+  'eslint-plugin-test-quality',
   'eslint-plugin-modernization',
   'eslint-plugin-operability',
   'eslint-plugin-modularity',

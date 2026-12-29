@@ -135,6 +135,7 @@ const UNIVERSAL_PLUGINS = [
   'eslint-plugin-secure-coding',
   'eslint-plugin-node-security',
   'eslint-plugin-maintainability',
+  'eslint-plugin-test-quality',
   'eslint-plugin-reliability',
   'eslint-plugin-modernization',
   'eslint-plugin-conventions',

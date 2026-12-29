@@ -129,7 +129,8 @@
     "maintainability/max-lines": 20,
     "maintainability/no-useless-spread": 3,
     "maintainability/no-selector-parameter": 1,
-    "maintainability/no-useless-switch-case": 1
+    "maintainability/no-useless-switch-case": 1,
+    "modernization/prefer-regexp-test": 27
   },
   "triage": {
     "browser-security/no-eval": "okta-signin-widget scripts/buildtools/commands/generate-phone-codes.js: axios.get(METADATA_URI).then(({data}) => { ... eval(data) }). Evaluating a payload fetched over the network — the strongest true positive in this batch. A build script, so it is their risk to accept, but the rule is exactly right.",
@@ -267,7 +268,8 @@
     "maintainability/max-lines": "Sampled 2026-12-28 on the pinned corpus: files over the line limit, generated twilio-node resources and test data.",
     "maintainability/no-useless-spread": "Sampled 2026-12-28 on the pinned corpus: all 3 read: a spread of a literal or of a fresh array.",
     "maintainability/no-selector-parameter": "Sampled 2026-12-28 on the pinned corpus: read: a boolean `reset` parameter picks the branch.",
-    "maintainability/no-useless-switch-case": "Sampled 2026-12-28 on the pinned corpus: read: a `case` that falls through to `default`."
+    "maintainability/no-useless-switch-case": "Sampled 2026-12-28 on the pinned corpus: read: a `case` that falls through to `default`.",
+    "modernization/prefer-regexp-test": "27 in the CI scan. Sampled 2026-12-29: n=41, every non-minified hit of a local probe of this rule alone over the cached pinned corpus (a wider file set than the scan's): Shopify/cli 23, okta-signin-widget 10, okta-auth-js 5, paypal-checkout-components 1, ioredis 1, twilio-node 1. All 41 are `.match()`/`.search()` on a string whose result is only tested (`if`, `!`, `||`, a ternary test, `>= 0`), so `RegExp#test` answers the same question, e.g. `if (url.match(/.*\\/v1\\/keys$/))`, `request.originalUrl.search(/\\?/) >= 0`. New rule from quality-gap wave W47. Re-measure with `corpus-scan --update` after release."
   },
   "unparsed": {
     "okta/okta-auth-js": 20,

@@ -186,6 +186,14 @@ export const PLUGINS: PluginInfo[] = [
     docsPath: 'packages/eslint-plugin-maintainability/docs/rules',
   },
   {
+    name: 'test-quality',
+    packageName: 'eslint-plugin-test-quality',
+    displayName: 'Test Quality',
+    category: 'quality',
+    description: 'Test assertion, flakiness and test-framework rules',
+    docsPath: 'packages/eslint-plugin-test-quality/docs/rules',
+  },
+  {
     name: 'import-next',
     packageName: 'eslint-plugin-import-next',
     displayName: 'Import/Next',

@@ -13755,6 +13755,945 @@
         }
       ],
       "peers": []
+    },
+    {
+      "id": "ILB-0547",
+      "added": "2026-12-27",
+      "title": "Flags: assertions outside a test case or hook",
+      "rationale": "An assertion at module or suite level runs while tests are being collected: a failure takes down the whole file or is reported against no test. sonarjs/assertions-in-test-cases covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, assert } from 'chai';\nexpect(x).to.equal(1);\nit('a', () => {});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-assertion-outside-test",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-assertion-outside-test.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0548",
+      "added": "2026-12-27",
+      "title": "Flags: every test case to assert something",
+      "rationale": "A test without an assertion passes whatever the code does. sonarjs/assertions-in-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nit('a', () => { f(); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/require-test-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/require-test-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0549",
+      "added": "2026-12-27",
+      "title": "Flags: async assertions to be awaited or returned",
+      "rationale": "A promise assertion that is not awaited or returned can fail after the test has already passed. sonarjs/async-test-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\nit('a', async () => { expect(f()).rejects.toThrow(); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-unawaited-async-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-unawaited-async-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0550",
+      "added": "2026-12-27",
+      "title": "Flags: chai assertions that can succeed for more than one reason",
+      "rationale": "A negated or compound chai assertion such as `.not.include()` with several conditions can pass for a reason other than the one the test meant. sonarjs/chai-determinate-assertion covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, assert } from 'chai';\nexpect(f).to.not.throw(TypeError);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-indeterminate-chai-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-indeterminate-chai-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0551",
+      "added": "2026-12-27",
+      "title": "Flags: asserting several conditions in one boolean assertion",
+      "rationale": "`expect(a && b).to.be.true` hides which condition failed. sonarjs/composite-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import assert from 'node:assert';\nassert.ok(a > 0 && b > 0);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-compound-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-compound-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0552",
+      "added": "2026-12-27",
+      "title": "Flags: Mocha timeouts above the largest timer delay",
+      "rationale": "A delay above 2147483647 ms overflows the timer and silently disables the timeout. sonarjs/disabled-timeout covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "describe('s', function () { this.timeout(2147483648); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-oversized-mocha-timeout",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-oversized-mocha-timeout.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0553",
+      "added": "2026-12-27",
+      "title": "Flags: skipping a test with an early return",
+      "rationale": "A test that returns early is reported as passed although it checked nothing. sonarjs/explicit-test-skip covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\nit('a', () => { if (!process.env.CI) return; expect(x).toBe(1); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-early-return-test-skip",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-early-return-test-skip.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0554",
+      "added": "2026-12-27",
+      "title": "Flags: assert.ok() instead of calling node:assert directly",
+      "rationale": "`assert(x)` and `assert.ok(x)` do the same thing; the explicit name says what is checked. unicorn/consistent-assert covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import assert from 'node:assert';\nassert(value);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-bare-assert-call",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-bare-assert-call.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0555",
+      "added": "2026-12-27",
+      "title": "Flags: Prefer RegExp#test() over match, search and exec when only existence is used",
+      "rationale": "`match`, `search` and `exec` build a result only to be read as a boolean; `test` states the intent and allocates nothing. unicorn/prefer-regexp-test covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "if (s.match(/a/)) {}\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "modernization/prefer-regexp-test",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-modernization/src/tests/prefer-regexp-test.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0556",
+      "added": "2026-12-27",
+      "title": "Flags: lifecycle hooks before the test cases of their suite",
+      "rationale": "A hook declared between tests reads as if it applied only to the tests below it; it applies to all of them. sonarjs/hooks-before-test-cases covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\ndescribe('s', () => { it('a', () => {}); beforeEach(() => {}); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/require-hooks-before-test-cases",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/require-hooks-before-test-cases.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0557",
+      "added": "2026-12-27",
+      "title": "Flags: passing the expected value where the actual value goes",
+      "rationale": "Swapped arguments make the failure message claim the opposite of what happened. sonarjs/inverted-assertion-arguments covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, assert } from 'chai';\nit('a', () => { assert.equal(1, f()); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-inverted-assertion-arguments",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-inverted-assertion-arguments.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0558",
+      "added": "2026-12-27",
+      "title": "Flags: code after the done() callback of a test",
+      "rationale": "Code after `done()` runs after the runner has moved on, so its failures land on another test or nowhere. sonarjs/no-code-after-done covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "it('a', (done) => { done(); expect(x).to.equal(1); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-code-after-done",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-code-after-done.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0559",
+      "added": "2026-12-27",
+      "title": "Flags: debugging commands in UI tests",
+      "rationale": "A left-over pause or debug call stops an unattended run. sonarjs/no-debug-commands-in-ui-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "cy.pause();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-ui-test-debug-command",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-ui-test-debug-command.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0560",
+      "added": "2026-12-27",
+      "title": "Flags: duplicate rows in a parameterized test",
+      "rationale": "A repeated row runs the same test twice and usually means a case was meant to differ. sonarjs/no-duplicate-parameterized-test-case covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\nit.each([[1, 2], [1, 2]])('%s', (a, b) => {});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-duplicate-parameterized-test-case",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-duplicate-parameterized-test-case.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0561",
+      "added": "2026-12-27",
+      "title": "Flags: parameterized tests with no cases",
+      "rationale": "A table with no rows declares no tests, and the suite stays green. sonarjs/no-empty-parameterized-test-dataset covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\nit.each([])('%s', (a) => {});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-empty-parameterized-test-dataset",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-empty-parameterized-test-dataset.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0562",
+      "added": "2026-12-27",
+      "title": "Flags: duplicate test titles within a suite",
+      "rationale": "Two tests with one title cannot be told apart in a report. sonarjs/no-duplicate-test-title covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\ndescribe('x', () => { it('a', () => {}); it('a', () => {}); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-duplicate-test-title",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-duplicate-test-title.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0563",
+      "added": "2026-12-27",
+      "title": "Flags: test files without a test",
+      "rationale": "A test file without tests looks like coverage that is not there. sonarjs/no-empty-test-file covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { sum } from './sum';\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-empty-test-file",
+          "expect": "report",
+          "filename": "sum.test.ts",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-empty-test-file.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0564",
+      "added": "2026-12-27",
+      "title": "Flags: empty test and suite titles",
+      "rationale": "A blank title leaves a failure report with nothing to say. sonarjs/no-empty-test-title covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\nit('', () => {});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-empty-test-title",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-empty-test-title.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0565",
+      "added": "2026-12-27",
+      "title": "Flags: focused (.only) tests and suites",
+      "rationale": "A committed `.only` silently skips the rest of the suite. sonarjs/no-exclusive-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\nit.only('a', () => {});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-exclusive-tests",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-exclusive-tests.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0566",
+      "added": "2026-12-27",
+      "title": "Flags: fixed-duration waits in UI tests",
+      "rationale": "A fixed sleep is slow when it is long enough and flaky when it is not. sonarjs/no-fixed-wait-in-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "cy.wait(5000);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-fixed-wait",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-fixed-wait.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0567",
+      "added": "2026-12-27",
+      "title": "Flags: forced UI interactions in browser tests",
+      "rationale": "`force: true` clicks what a user could not, so the test passes on a broken page. sonarjs/no-forced-browser-interaction covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "cy.get('a').click({ force: true });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-forced-ui-interaction",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-forced-ui-interaction.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0568",
+      "added": "2026-12-27",
+      "title": "Flags: equality assertions between incompatible types (needs type information)",
+      "rationale": "Comparing values of types that can never be equal gives an assertion with a fixed result. Needs type information. sonarjs/no-incompatible-assertion-types covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nconst n: number = 1;\nexpect(n).toBe('1');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-incompatible-assertion-types",
+          "expect": "report",
+          "typed": true,
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-incompatible-assertion-types.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0569",
+      "added": "2026-12-27",
+      "title": "Flags: assertions that are never completed",
+      "rationale": "`expect(x)` without a matcher, or a matcher that is never called, checks nothing. sonarjs/no-incomplete-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nexpect(x);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-incomplete-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-incomplete-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0570",
+      "added": "2026-12-27",
+      "title": "Flags: interpolation in inline snapshots",
+      "rationale": "An interpolated inline snapshot cannot be updated by the runner and no longer pins a value. sonarjs/no-interpolation-in-inline-snapshots covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nexpect(x).toMatchInlineSnapshot(`${y}`);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-interpolated-inline-snapshot",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-interpolated-inline-snapshot.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0571",
+      "added": "2026-12-27",
+      "title": "Flags: mixing async functions and done callbacks in tests",
+      "rationale": "A test that is both `async` and takes `done` has two ways to finish; runners reject or mis-time it. sonarjs/no-mixed-completion-style covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "it('a', async (done) => { await f(); done(); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-async-test-with-done",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-async-test-with-done.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0572",
+      "added": "2026-12-27",
+      "title": "Flags: networkidle waits in Playwright tests",
+      "rationale": "`networkidle` waits for silence, not for the page to be ready, and is a common source of flakiness. sonarjs/no-networkidle-wait covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { test, expect } from '@playwright/test';\nawait page.waitForLoadState('networkidle');\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-networkidle-wait",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-networkidle-wait.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0573",
+      "added": "2026-12-27",
+      "title": "Flags: assertions whose arguments repeat each other",
+      "rationale": "Comparing an expression with itself always passes, or hides a typo. sonarjs/no-same-argument-assert covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, assert } from 'chai';\nassert.equal(a.id, a.id);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-self-comparison-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-self-comparison-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0574",
+      "added": "2026-12-27",
+      "title": "Flags: skipping tests without an explanation",
+      "rationale": "A skip with no reason is never picked up again. sonarjs/no-skipped-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nit.skip('a', () => {});\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-unexplained-test-skip",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-unexplained-test-skip.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0575",
+      "added": "2026-12-27",
+      "title": "Flags: assertions that always have the same result",
+      "rationale": "An assertion on a literal passes or fails regardless of the code under test. sonarjs/no-trivial-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nexpect(true).toBe(true);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-trivial-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-trivial-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0576",
+      "added": "2026-12-27",
+      "title": "Flags: copy-pasted tests that differ only in values to be parameterized",
+      "rationale": "Copied tests that differ only in values drift apart; a table keeps the logic once. sonarjs/parameterized-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nit('a', () => { const r = f(1); expect(r).toBe(true); });\nit('b', () => { const r = f(2); expect(r).toBe(true); });\nit('c', () => { const r = f(3); expect(r).toBe(true); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/prefer-parameterized-tests",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/prefer-parameterized-tests.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0577",
+      "added": "2026-12-27",
+      "title": "Flags: non-retrying assertions after Cypress DOM queries",
+      "rationale": "`.then()` runs once, so the assertion inside it is not retried the way `.should()` is. sonarjs/prefer-cypress-should covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "cy.get('a').then(($a) => { expect($a.text()).to.equal('x'); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-assertion-in-cypress-then",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-assertion-in-cypress-then.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0578",
+      "added": "2026-12-27",
+      "title": "Flags: the dedicated matcher where one exists",
+      "rationale": "A dedicated matcher prints the value that failed instead of `expected false to be true`. sonarjs/prefer-specific-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\nexpect(x).toBe(null);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/prefer-specific-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/prefer-specific-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0579",
+      "added": "2026-12-27",
+      "title": "Flags: configuring retries for flaky tests",
+      "rationale": "Retries turn a flaky test into a passing one and hide the defect. sonarjs/stable-tests covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "jest.retryTimes(3);\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-test-retries",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-test-retries.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0580",
+      "added": "2026-12-27",
+      "title": "Flags: synchronous exception assertions that cannot see the exception",
+      "rationale": "A synchronous throw assertion around an async function, or around a value instead of a function, cannot see the exception. sonarjs/synchronous-exception-assertions covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test } from '@jest/globals';\ndeclare function f(): number;\nexpect(f()).toThrow();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-unthrowable-exception-assertion",
+          "expect": "report",
+          "typed": true,
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-unthrowable-exception-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0581",
+      "added": "2026-12-27",
+      "title": "Flags: async suite callbacks",
+      "rationale": "Runners do not await a suite callback, so tests declared after an `await` are never registered. sonarjs/synchronous-suite-callback covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "describe('s', async () => { it('a', () => {}); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-async-suite-callback",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-async-suite-callback.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0582",
+      "added": "2026-12-27",
+      "title": "Flags: exception tests that accept any error",
+      "rationale": "`toThrow()` with no argument accepts any error, including a typo in the test. sonarjs/test-check-exception covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, assert } from 'chai';\nit('a', () => { expect(f).to.throw(); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-unspecific-exception-assertion",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-unspecific-exception-assertion.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0583",
+      "added": "2026-12-27",
+      "title": "Flags: queryBy* queries when waiting for an element to disappear",
+      "rationale": "`getBy*` and `findBy*` throw before the removal can be observed. sonarjs/testing-library-prefer-query-by-disappearance covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { screen, waitFor, waitForElementToBeRemoved } from '@testing-library/react';\nawait waitForElementToBeRemoved(() => screen.getByText('a'));\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-invalid-disappearance-query",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-invalid-disappearance-query.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0584",
+      "added": "2026-12-27",
+      "title": "Flags: getBy* to assert presence and queryBy* to assert absence",
+      "rationale": "`queryBy*` returns null and `getBy*` throws, so each only suits one direction of a presence assertion. sonarjs/testing-library-query-assertion covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { screen, waitFor, waitForElementToBeRemoved } from '@testing-library/react';\nexpect(screen.queryByText('a')).toBeInTheDocument();\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-mismatched-presence-query",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-mismatched-presence-query.test.ts"
+        }
+      ],
+      "peers": []
+    },
+    {
+      "id": "ILB-0585",
+      "added": "2026-12-27",
+      "title": "Flags: vi.mock() at module scope",
+      "rationale": "`vi.mock()` is hoisted to the top of the file, so a nested call runs at a different time than it reads. sonarjs/vitest-mock-at-module-scope covers this shape. Constructed from docs/intents/quality-rule-gap; not observed in a third-party repository.",
+      "cwe": null,
+      "severity": {
+        "cvss": null,
+        "vector": null,
+        "source": null
+      },
+      "references": [],
+      "occurrences": [],
+      "code": "import { expect, it, describe, test, vi, beforeEach, afterEach, beforeAll, afterAll } from 'vitest';\nit('a', () => { vi.mock('./a'); });\n",
+      "kind": "defect",
+      "coverage": [
+        {
+          "rule": "test-quality/no-nested-vitest-mock",
+          "expect": "report",
+          "evidence": "packages/eslint-plugin-test-quality/src/tests/no-nested-vitest-mock.test.ts"
+        }
+      ],
+      "peers": []
     }
   ]
 }

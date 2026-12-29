@@ -213,6 +213,12 @@ export const PLUGINS: PluginEntry[] = [
     description: 'Structural integrity and DDD patterns',
   },
   {
+    slug: 'test-quality',
+    package: 'eslint-plugin-test-quality',
+    pillar: 'quality',
+    description: 'Tests that can actually fail',
+  },
+  {
     slug: 'operability',
     package: 'eslint-plugin-operability',
     pillar: 'quality',

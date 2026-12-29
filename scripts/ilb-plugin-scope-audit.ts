@@ -117,6 +117,7 @@ const PLUGIN_ALLOWED_ENVIRONMENTS: Record<string, string[]> = {
   // Quality plugins — all universal
   'eslint-plugin-conventions': ['universal', 'node'],
   'eslint-plugin-maintainability': ['universal'],
+  'eslint-plugin-test-quality': ['universal'],
   'eslint-plugin-reliability': ['universal'],
   'eslint-plugin-modernization': ['universal'],
   'eslint-plugin-modularity': ['universal'],

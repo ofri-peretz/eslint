@@ -26,6 +26,7 @@
     { "path": "./packages/eslint-plugin-import-next/tsconfig.lib.json" },
     { "path": "./packages/eslint-plugin-lambda-security/tsconfig.lib.json" },
     { "path": "./packages/eslint-plugin-maintainability/tsconfig.lib.json" },
+    { "path": "./packages/eslint-plugin-test-quality/tsconfig.lib.json" },
     { "path": "./packages/eslint-plugin-modernization/tsconfig.lib.json" },
     { "path": "./packages/eslint-plugin-modularity/tsconfig.lib.json" },
     { "path": "./packages/eslint-plugin-mongodb-security/tsconfig.lib.json" },

@@ -43,6 +43,7 @@ import { preferStringSlice } from './rules/prefer-string-slice';
 import { throwNewError } from './rules/throw-new-error';
 import { preferBigintLiterals } from './rules/prefer-bigint-literals';
 import { preferReflectApply } from './rules/prefer-reflect-apply';
+import { preferRegexpTest } from './rules/prefer-regexp-test';
 import { newForBuiltins } from './rules/new-for-builtins';
 import { noNewArray } from './rules/no-new-array';
 import { preferMathTrunc } from './rules/prefer-math-trunc';
@@ -95,6 +96,7 @@ export const rules: Record<
   'throw-new-error': throwNewError,
   'prefer-bigint-literals': preferBigintLiterals,
   'prefer-reflect-apply': preferReflectApply,
+  'prefer-regexp-test': preferRegexpTest,
   'new-for-builtins': newForBuiltins,
   'no-new-array': noNewArray,
   'prefer-math-trunc': preferMathTrunc,
@@ -132,6 +134,7 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   'modernization/no-global-this': 'warn',
   'modernization/prefer-promise-shorthand': 'warn',
   'modernization/prefer-while': 'warn',
+  'modernization/prefer-regexp-test': 'warn',
   'modernization/prefer-type-guard': 'warn',
   'modernization/prefer-abort-signal-any': 'warn',
   'modernization/prefer-abort-signal-timeout': 'warn',

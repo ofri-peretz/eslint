@@ -19,8 +19,8 @@ describe('Plugin Content Module', () => {
   // ===========================================================================
   describe('PLUGINS Registry', () => {
     describe('Plugin Count', () => {
-      it('should have 19 total plugins', () => {
-        expect(PLUGINS).toHaveLength(19);
+      it('should have 20 total plugins', () => {
+        expect(PLUGINS).toHaveLength(20);
       });
 
       it('should have 11 security plugins', () => {
@@ -28,9 +28,9 @@ describe('Plugin Content Module', () => {
         expect(securityPlugins).toHaveLength(11);
       });
 
-      it('should have 8 quality plugins', () => {
+      it('should have 9 quality plugins', () => {
         const qualityPlugins = PLUGINS.filter(p => p.category === 'quality');
-        expect(qualityPlugins).toHaveLength(8);
+        expect(qualityPlugins).toHaveLength(9);
       });
     });
 
@@ -103,6 +103,7 @@ describe('Plugin Content Module', () => {
         'reliability',
         'operability',
         'maintainability',
+        'test-quality',
         'import-next',
         'react-features',
       ];
@@ -198,9 +199,9 @@ describe('Plugin Content Module', () => {
       expect(plugins).toHaveLength(11);
     });
 
-    it('should return exactly 8 quality plugins', () => {
+    it('should return exactly 9 quality plugins', () => {
       const plugins = getPluginsByCategory('quality');
-      expect(plugins).toHaveLength(8);
+      expect(plugins).toHaveLength(9);
     });
 
     it('security + quality should equal total plugins', () => {

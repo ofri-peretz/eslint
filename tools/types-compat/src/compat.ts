@@ -56,6 +56,7 @@ import { plugin as p29 } from '../../../packages/eslint-plugin-supabase-security
 import { plugin as p30 } from '../../../packages/eslint-plugin-typeorm-security/src/index';
 import { plugin as p31 } from '../../../packages/eslint-plugin-vercel-ai-security/src/index';
 import { plugin as p32 } from '../../../packages/eslint-plugin-grpc-security/src/index';
+import { plugin as p33 } from '../../../packages/eslint-plugin-test-quality/src/index';
 
 export const plugins: TSESLint.FlatConfig.Plugin[] = [
   p0,
@@ -91,4 +92,5 @@ export const plugins: TSESLint.FlatConfig.Plugin[] = [
   p30,
   p31,
   p32,
+  p33,
 ];

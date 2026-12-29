@@ -1,0 +1,6 @@
+---
+'eslint-plugin-test-quality': minor
+'oxlint-plugin-test-quality': minor
+---
+
+feat: new plugin with 38 rules covering the `eslint-plugin-sonarjs` and `eslint-plugin-unicorn` test checks: `no-assertion-outside-test`, `require-test-assertion`, `no-unawaited-async-assertion`, `no-indeterminate-chai-assertion`, `no-compound-assertion`, `no-oversized-mocha-timeout`, `no-early-return-test-skip`, `no-bare-assert-call`, `require-hooks-before-test-cases`, `no-inverted-assertion-arguments`, `no-code-after-done`, `no-ui-test-debug-command`, `no-duplicate-parameterized-test-case`, `no-empty-parameterized-test-dataset`, `no-duplicate-test-title`, `no-empty-test-file`, `no-empty-test-title`, `no-exclusive-tests`, `no-fixed-wait`, `no-forced-ui-interaction`, `no-incompatible-assertion-types`, `no-incomplete-assertion`, `no-interpolated-inline-snapshot`, `no-async-test-with-done`, `no-networkidle-wait`, `no-self-comparison-assertion`, `no-unexplained-test-skip`, `no-trivial-assertion`, `prefer-parameterized-tests`, `no-assertion-in-cypress-then`, `prefer-specific-assertion`, `no-test-retries`, `no-unthrowable-exception-assertion`, `no-async-suite-callback`, `no-unspecific-exception-assertion`, `no-invalid-disappearance-query`, `no-mismatched-presence-query`, `no-nested-vitest-mock`.
