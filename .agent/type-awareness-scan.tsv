@@ -774,6 +774,15 @@ reliability	no-node-modules-path-import	unaware
 reliability	no-redundant-truthiness-check	unaware
 reliability	no-stateful-global-regex	unaware
 reliability	no-redundant-type-alias	unaware
+modernization	prefer-blob-reading-methods	unaware	
+modernization	prefer-block-statement-over-iife	unaware	
+modernization	prefer-boolean-return	unaware	
+modernization	prefer-classlist-toggle	unaware	
+modernization	prefer-combined-guards	unaware	
+modernization	prefer-continue	unaware	
+modernization	prefer-default-parameters	optional	
+modernization	prefer-direct-iteration	optional	
+modernization	prefer-await	optional	
 reliability	no-array-sort-for-min-max	aware	
 reliability	no-array-splice	aware	
 reliability	no-async-iterator-callback	aware	

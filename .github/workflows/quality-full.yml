@@ -669,7 +669,7 @@ jobs:
       # stale declaration that hid an error on a pull request turns main red.
       - name: Restore main's typecheck outputs (pull requests)
         if: github.event_name == 'pull_request'
-        uses: actions/cache/restore@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
           path: |
             packages/*/.tsbuildinfo
@@ -689,12 +689,19 @@ jobs:
           npm run typecheck
       - name: Save typecheck outputs for pull requests (main)
         if: github.ref == 'refs/heads/main'
-        uses: actions/cache/save@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
         with:
           path: |
             packages/*/.tsbuildinfo
             packages/*/dist/src
           key: tsrs-${{ runner.os }}-${{ hashFiles('package-lock.json', 'packages/*/package.json') }}-${{ github.sha }}
+      # After the graph check: it emits the plugin declarations these two read.
+      # devkit's also need the vendored types that only its own build copies.
+      - name: Typecheck scripts/ and the benchmark runners
+        run: |
+          npx turbo run build --filter=@interlace/eslint-devkit
+          npm run typecheck:scripts
+          npm run typecheck:benchmarks
 
   portability:
     name: Portability Audit

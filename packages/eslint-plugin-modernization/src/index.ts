@@ -18,6 +18,15 @@ import { preferAddEventListener } from './rules/prefer-add-event-listener';
 import { preferAddEventListenerOptions } from './rules/prefer-add-event-listener-options';
 import { preferAggregateError } from './rules/prefer-aggregate-error';
 import { preferArrayFind } from './rules/prefer-array-find';
+import { preferAwait } from './rules/prefer-await';
+import { preferDirectIteration } from './rules/prefer-direct-iteration';
+import { preferDefaultParameters } from './rules/prefer-default-parameters';
+import { preferContinue } from './rules/prefer-continue';
+import { preferCombinedGuards } from './rules/prefer-combined-guards';
+import { preferClasslistToggle } from './rules/prefer-classlist-toggle';
+import { preferBooleanReturn } from './rules/prefer-boolean-return';
+import { preferBlockStatementOverIife } from './rules/prefer-block-statement-over-iife';
+import { preferBlobReadingMethods } from './rules/prefer-blob-reading-methods';
 import { preferArraySome } from './rules/prefer-array-some';
 import { preferArraySlice } from './rules/prefer-array-slice';
 import { preferArrayLastMethods } from './rules/prefer-array-last-methods';
@@ -61,6 +70,15 @@ export const rules: Record<
   'prefer-add-event-listener-options': preferAddEventListenerOptions,
   'prefer-aggregate-error': preferAggregateError,
   'prefer-array-find': preferArrayFind,
+  'prefer-await': preferAwait,
+  'prefer-direct-iteration': preferDirectIteration,
+  'prefer-default-parameters': preferDefaultParameters,
+  'prefer-continue': preferContinue,
+  'prefer-combined-guards': preferCombinedGuards,
+  'prefer-classlist-toggle': preferClasslistToggle,
+  'prefer-boolean-return': preferBooleanReturn,
+  'prefer-block-statement-over-iife': preferBlockStatementOverIife,
+  'prefer-blob-reading-methods': preferBlobReadingMethods,
   'prefer-array-some': preferArraySome,
   'prefer-array-slice': preferArraySlice,
   'prefer-array-last-methods': preferArrayLastMethods,
@@ -98,7 +116,7 @@ withCanonicalDocsUrls('plugin-modernization', rules);
 export const plugin: TSESLint.FlatConfig.Plugin = {
   meta: {
     name: 'eslint-plugin-modernization',
-    version: '4.4.0',
+    version: '4.5.0',
   },
   rules,
 } satisfies TSESLint.FlatConfig.Plugin;
@@ -121,6 +139,15 @@ const recommendedRules: Record<string, TSESLint.FlatConfig.RuleEntry> = {
   'modernization/prefer-add-event-listener-options': 'warn',
   'modernization/prefer-aggregate-error': 'warn',
   'modernization/prefer-array-find': 'warn',
+  'modernization/prefer-await': 'warn',
+  'modernization/prefer-direct-iteration': 'warn',
+  'modernization/prefer-default-parameters': 'warn',
+  'modernization/prefer-continue': 'warn',
+  'modernization/prefer-combined-guards': 'warn',
+  'modernization/prefer-classlist-toggle': 'warn',
+  'modernization/prefer-boolean-return': 'warn',
+  'modernization/prefer-block-statement-over-iife': 'warn',
+  'modernization/prefer-blob-reading-methods': 'warn',
   'modernization/prefer-array-some': 'warn',
   'modernization/prefer-array-slice': 'warn',
   'modernization/prefer-array-last-methods': 'warn',

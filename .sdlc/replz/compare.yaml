@@ -16,9 +16,9 @@ normalize:
   - '\(node:\d+\)'
 approved:
   - input: corpus.txt
-    base: bd051027cf8c
-    head: f39435ab41d8
+    base: f39435ab41d8
+    head: 90fe053e69d6
     reason: >-
-      Prettier is no longer installed here (oxfmt replaced it), so `import prettier from 'prettier'`
-      at by-rule/import-next/max-dependencies/safe/case-02.js:17 is now reported by
-      import-next/no-unresolved instead of import-next/no-extraneous-dependencies.
+      The new modernization/prefer-await rule reports the `.then()` chain at
+      CWE-697/safe/typeof-compared-with-loose-equality.js:178. That file is safe for CWE-697; the
+      chain is still one.
