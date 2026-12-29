@@ -51,6 +51,7 @@ import {
 } from '@interlace/eslint-devkit';
 
 import { makeIsLiteralConstant } from '../../utils/constant-folding';
+import { promisifiedFunction } from '../../utils/promisified-function';
 import { findVariable } from '../../utils/provenance';
 
 type MessageIds = 'shellInjection';
@@ -294,9 +295,14 @@ export const noShellInjection = createRule<RuleOptions, MessageIds>({
         // spelled `run`. The export the callee resolves to names the function;
         // its local spelling does not. Same doctrine as the rest of this
         // ecosystem: a rule decides on a resolved binding, never on a spelling.
+        //
+        // `promisify(exec)` runs the same shell, so the wrapped function is
+        // the one to resolve.
+        const called =
+          promisifiedFunction(context.sourceCode, callee) ?? callee;
         const binding = resolveModuleBinding(
-          callee,
-          context.sourceCode.getScope(node),
+          called,
+          context.sourceCode.getScope(called),
         );
         const resolved =
           binding?.module === 'child_process' && binding.path.length === 1

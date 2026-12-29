@@ -41,6 +41,13 @@ execSync(`npm install ${packageName}`);
 ```
 
 ```js
+const run = require('util').promisify(require('child_process').exec);
+
+// promisify only drops the callback. This is still exec, and still a shell.
+await run(`git clone ${repoUrl}`);
+```
+
+```js
 // A shell is a shell even when you asked for spawn.
 spawn(`tar -xzf ${archivePath}`, { shell: true });
 ```

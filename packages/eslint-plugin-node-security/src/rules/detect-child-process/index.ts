@@ -35,6 +35,8 @@ import {
   constInitializerOf,
   resolveConstantString,
 } from '../../utils/const-value';
+import { exportName } from '../../utils/node-call';
+import { promisifiedFunction } from '../../utils/promisified-function';
 
 /**
  * `strategyValidate`, `strategySanitize` and `strategyRestrict` used to sit
@@ -1121,6 +1123,20 @@ export const detectChildProcess = createRule<RuleOptions, MessageIds>({
         if (resolvesToChildProcess(node.callee, null)) {
           return { method: node.callee.name, calleeNode: node.callee };
         }
+      }
+
+      // `promisify(exec)` runs the same shell as exec. Only exec: the other
+      // methods take an argument array, and promisify(execFile) is the safe form.
+      const wrapped = promisifiedFunction(context.sourceCode, node.callee);
+      if (
+        wrapped !== null &&
+        exportName(
+          wrapped,
+          context.sourceCode.getScope(wrapped),
+          'child_process',
+        ) === 'exec'
+      ) {
+        return { method: 'exec', calleeNode: node.callee };
       }
 
       return null;
