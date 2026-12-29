@@ -167,6 +167,11 @@
       "tarball": 12,
       "files": 12
     },
+    "eslint-plugin-test-quality": {
+      "unpacked": 154,
+      "tarball": 36,
+      "files": 51
+    },
     "eslint-plugin-typeorm-security": {
       "unpacked": 32,
       "tarball": 9,
@@ -325,6 +330,11 @@
     "oxlint-plugin-supabase-security": {
       "unpacked": 11,
       "tarball": 4,
+      "files": 5
+    },
+    "oxlint-plugin-test-quality": {
+      "unpacked": 34,
+      "tarball": 6,
       "files": 5
     },
     "oxlint-plugin-typeorm-security": {

@@ -70,6 +70,10 @@ const openaiSecurityModule =
   await import('./packages/eslint-plugin-openai-security/src/index.ts');
 const sqliteSecurityModule =
   await import('./packages/eslint-plugin-sqlite-security/src/index.ts');
+// Like cli-floor: registered so its rules are exercised by their by-rule
+// fixtures; the rules gate on test-framework calls.
+const testQualityModule =
+  await import('./packages/eslint-plugin-test-quality/src/index.ts');
 
 // Normalize default/named exports
 const normalize = (m) => m.default || m;
@@ -101,6 +105,7 @@ const geminiSecurity = normalize(geminiSecurityModule);
 const mysqlSecurity = normalize(mysqlSecurityModule);
 const openaiSecurity = normalize(openaiSecurityModule);
 const sqliteSecurity = normalize(sqliteSecurityModule);
+const testQuality = normalize(testQualityModule);
 
 function allRulesError(pluginName, plugin) {
   const rules = {};
@@ -161,6 +166,7 @@ export default [
       'mysql-security': mysqlSecurity,
       'openai-security': openaiSecurity,
       'sqlite-security': sqliteSecurity,
+      'test-quality': testQuality,
     },
     rules: {
       ...allRulesError('secure-coding', secureCoding),
@@ -191,6 +197,20 @@ export default [
       ...allRulesError('mysql-security', mysqlSecurity),
       ...allRulesError('openai-security', openaiSecurity),
       ...allRulesError('sqlite-security', sqliteSecurity),
+      ...allRulesError('test-quality', testQuality),
+    },
+  },
+  {
+    // This rule reports only with type information, so its fixtures get a program.
+    files: [
+      'benchmarks/corpus/by-rule/test-quality/no-incompatible-assertion-types/**/*.ts',
+    ],
+    languageOptions: {
+      parserOptions: {
+        project:
+          './benchmarks/corpus/by-rule/test-quality/no-incompatible-assertion-types/tsconfig.json',
+        tsconfigRootDir: import.meta.dirname,
+      },
     },
   },
 ];

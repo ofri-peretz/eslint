@@ -11,10 +11,6 @@
       "types": "./dist/src/index.d.ts",
       "default": "./dist/src/index.js"
     },
-    "./types": {
-      "types": "./src/types/index.d.ts",
-      "default": "./src/types/index.js"
-    },
     "./oxlint": {
       "types": "./dist/src/oxlint.d.ts",
       "default": "./dist/src/oxlint.js"
@@ -59,14 +55,10 @@
     "node": ">=22.13.0"
   },
   "peerDependencies": {
-    "eslint": "^8.40.0 || ^9.0.0 || ^10.0.0",
-    "typescript": "^4.8.4 || ^5.0.0 || ^6.0.0"
+    "eslint": "^8.40.0 || ^9.0.0 || ^10.0.0"
   },
   "peerDependenciesMeta": {
     "eslint": {
-      "optional": true
-    },
-    "typescript": {
       "optional": true
     }
   },

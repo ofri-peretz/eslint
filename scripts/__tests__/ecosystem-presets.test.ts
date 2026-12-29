@@ -169,9 +169,10 @@ describe('quality preset', () => {
     'operability',
     'modularity',
     'modernization',
+    'test-quality',
   ] as const;
 
-  it('composes recommended preset from all 7 quality plugins', () => {
+  it('composes recommended preset from all 8 quality plugins', () => {
     const keys = allPluginKeysOf(quality).sort();
     expect(keys).toEqual([...EXPECTED_QUALITY_PLUGINS].sort());
   });
@@ -203,14 +204,14 @@ describe('react preset', () => {
 // ---------------------------------------------------------------------------
 
 describe('recommended preset', () => {
-  it('is the concatenation of security + quality + react (21 keys, no duplicates)', () => {
+  it('is the concatenation of security + quality + react (22 keys, no duplicates)', () => {
     expect(recommended).toHaveLength(security.length + quality.length + react.length);
 
     const keys = allPluginKeysOf(recommended);
     const unique = new Set(keys);
     expect(unique.size, 'a plugin appears twice in recommended').toBe(keys.length);
-    // 19 plugins + the `jwt` and `pg` deprecated aliases.
-    expect(unique.size).toBe(21);
+    // 20 plugins + the `jwt` and `pg` deprecated aliases.
+    expect(unique.size).toBe(22);
   });
 });
 
