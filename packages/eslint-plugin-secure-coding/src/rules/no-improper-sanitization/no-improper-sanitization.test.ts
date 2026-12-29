@@ -56,7 +56,10 @@ describe('no-improper-sanitization', () => {
         ]);`,
         // The same shape one level shallower, and with the apostrophe inside
         // quotes rather than as a contraction.
-        `res.json({ error: { message: "Failed to validate metadata: metadata should have valid property 'region'" } });`,
+        {
+          name: 'quotes inside a constant JSON error message are not markup',
+          code: `res.json({ error: { message: "Failed to validate metadata: metadata should have valid property 'region'" } });`,
+        },
         // `satisfies` is transparent. The ArrayExpression fix shipped with a
         // unit test using a BARE array, which passed while the real file — the
         // same payload with `satisfies Block[]` on it — still reported twice.
