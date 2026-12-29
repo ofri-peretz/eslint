@@ -2406,6 +2406,13 @@
     },
     "maintainability": {
       "rules": {
+        "maintainability/code-lines": {
+          "score": 100,
+          "killed": 16,
+          "survived": 0,
+          "noCoverage": 0,
+          "timeout": 1
+        },
         "maintainability/function-return-type": {
           "score": 76.4,
           "killed": 68,
