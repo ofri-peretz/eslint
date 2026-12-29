@@ -1,9 +1,39 @@
 {
-  "releaseCount": 1968,
+  "releaseCount": 1970,
   "packageCount": 68,
-  "entryCount": 3959,
+  "entryCount": 3961,
   "oldestYear": 2024,
   "releases": [
+    {
+      "package": "oxlint-plugin-node-security",
+      "short": "oxlint-plugin-node-security",
+      "version": "6.6.5",
+      "date": "2026-12-29T01:02:41Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "deps",
+          "title": "updated workspace dependencies: `eslint-plugin-node-security@6.6.5`",
+          "pr": null
+        }
+      ]
+    },
+    {
+      "package": "eslint-plugin-node-security",
+      "short": "eslint-plugin-node-security",
+      "version": "6.6.5",
+      "date": "2026-12-29T01:00:46Z",
+      "isApp": false,
+      "isPrivate": false,
+      "entries": [
+        {
+          "kind": "fix",
+          "title": "`no-self-signed-certs` now explains `NODE_TLS_REJECT_UNAUTHORIZED = '0'` in its own words: it turns certificate validation off for the whole process, and `NODE_EXTRA_CA_CERTS` is the way to trust a private certificate authority. What is reported does not change.",
+          "pr": null
+        }
+      ]
+    },
     {
       "package": "oxlint-plugin-node-security",
       "short": "oxlint-plugin-node-security",
