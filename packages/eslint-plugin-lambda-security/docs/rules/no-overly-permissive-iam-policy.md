@@ -51,6 +51,12 @@ CDK code is read too: a `new iam.PolicyStatement()` from `aws-cdk-lib` that
 allows every action or resource, grants to everyone, or allows a privilege
 escalation action (such as `iam:PassRole`) on every resource is reported.
 
+Privilege escalation actions are the IAM ones that change access, plus the
+service ones that run or change compute carrying a role (`sts:AssumeRole`,
+`lambda:UpdateFunctionCode`, `ec2:RunInstances` and others). "Every resource"
+includes every role, user or group of an account (`…:role/*`). A service action
+is not reported when the statement has a `Condition` or a `Principal`.
+
 A `Deny` statement on `'*'` restricts rather than grants — it is the standard
 "deny everything" policy an authorizer returns — and is not reported.
 
