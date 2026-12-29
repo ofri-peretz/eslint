@@ -5,6 +5,12 @@ All notable changes to `eslint-plugin-node-security` are documented here.
 Entries below `## <version>` are generated from [changesets](https://github.com/changesets/changesets);
 the format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and [SemVer](https://semver.org/spec/v2.0.0.html).
 
+## 6.6.5
+
+### Patch Changes
+
+- **🐛 Fix** — `no-self-signed-certs` now explains `NODE_TLS_REJECT_UNAUTHORIZED = '0'` in its own words: it turns certificate validation off for the whole process, and `NODE_EXTRA_CA_CERTS` is the way to trust a private certificate authority. What is reported does not change.
+
 ## 6.6.4
 
 ### Patch Changes
