@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-12-02T03:58:36.369Z",
+  "generatedAt": "2027-01-01T15:42:51.043Z",
   "summary": {
-    "distinctCwes": 121,
-    "totalRules": 309,
+    "distinctCwes": 123,
+    "totalRules": 332,
     "unmappedRules": 12,
     "top25Covered": 20,
     "top25Gaps": 5
@@ -59,6 +59,7 @@
     },
     "CWE-74": {
       "rules": [
+        "browser-security/require-css-escape",
         "vercel-ai-security/no-dynamic-system-prompt",
         "vercel-ai-security/require-rag-content-validation",
         "vercel-ai-security/require-validated-prompt"
@@ -86,10 +87,13 @@
     },
     "CWE-79": {
       "rules": [
+        "browser-security/no-angular-bypass-sanitization",
         "browser-security/no-filereader-innerhtml",
         "browser-security/no-innerhtml",
+        "browser-security/no-javascript-url",
         "browser-security/no-postmessage-innerhtml",
         "browser-security/no-unescaped-url-parameter",
+        "browser-security/no-unsafe-dompurify-config",
         "browser-security/no-unsafe-inline-csp",
         "browser-security/no-websocket-innerhtml",
         "browser-security/no-worker-message-innerhtml",
@@ -223,6 +227,7 @@
     "CWE-200": {
       "rules": [
         "express-security/no-graphql-introspection-production",
+        "express-security/no-x-powered-by-header",
         "jwt-security/no-sensitive-payload",
         "mcp-sdk-security/no-credential-leak-in-tool",
         "mongodb-security/no-select-sensitive-fields",
@@ -266,6 +271,7 @@
     },
     "CWE-269": {
       "rules": [
+        "lambda-security/no-overly-permissive-iam-policy",
         "secure-coding/no-privilege-escalation"
       ],
       "top25": true,
@@ -275,6 +281,9 @@
       "rules": [
         "drizzle-security/no-unscoped-mutation",
         "knex-security/no-unscoped-mutation",
+        "lambda-security/no-open-admin-port",
+        "lambda-security/no-public-database-instance",
+        "lambda-security/require-secure-s3-bucket",
         "mongodb-security/no-bypass-middleware",
         "prisma-security/no-unscoped-mutation"
       ],
@@ -322,6 +331,7 @@
       "rules": [
         "express-security/require-route-authentication",
         "grpc-security/no-unguarded-reflection",
+        "lambda-security/no-public-api-gateway-method",
         "mcp-sdk-security/require-http-transport-hardening",
         "nestjs-security/require-guards"
       ],
@@ -331,7 +341,9 @@
     "CWE-311": {
       "rules": [
         "browser-security/detect-mixed-content",
-        "express-security/no-unsafe-csp-directives"
+        "express-security/no-unsafe-csp-directives",
+        "lambda-security/require-encrypted-messaging",
+        "lambda-security/require-encrypted-storage"
       ],
       "top25": false,
       "owaspTop10": false
@@ -367,6 +379,7 @@
     "CWE-326": {
       "rules": [
         "jwt-security/no-weak-secret",
+        "node-security/no-short-key-size",
         "node-security/no-weak-dh-parameters"
       ],
       "top25": false,
@@ -378,6 +391,7 @@
         "node-security/no-dynamic-algorithm-selection",
         "node-security/no-ecb-mode",
         "node-security/no-insecure-rsa-padding",
+        "node-security/no-legacy-tls-version",
         "node-security/no-sha1-hash",
         "node-security/no-weak-cipher-algorithm",
         "node-security/no-weak-hash-algorithm",
@@ -452,6 +466,14 @@
       "top25": true,
       "owaspTop10": true
     },
+    "CWE-353": {
+      "rules": [
+        "browser-security/no-invalid-sri-integrity",
+        "browser-security/require-subresource-integrity"
+      ],
+      "top25": false,
+      "owaspTop10": false
+    },
     "CWE-359": {
       "rules": [
         "browser-security/no-sensitive-data-in-analytics",
@@ -472,7 +494,15 @@
     },
     "CWE-377": {
       "rules": [
-        "node-security/no-data-in-temp-storage"
+        "node-security/no-data-in-temp-storage",
+        "node-security/no-hardcoded-tmp-path"
+      ],
+      "top25": false,
+      "owaspTop10": false
+    },
+    "CWE-384": {
+      "rules": [
+        "express-security/session-regeneration"
       ],
       "top25": false,
       "owaspTop10": false
@@ -541,6 +571,7 @@
     },
     "CWE-426": {
       "rules": [
+        "node-security/no-path-resolved-command",
         "postgresql-security/no-unsafe-search-path"
       ],
       "top25": false,
@@ -614,7 +645,8 @@
     },
     "CWE-524": {
       "rules": [
-        "browser-security/no-sensitive-data-in-cache"
+        "browser-security/no-sensitive-data-in-cache",
+        "express-security/no-session-cookies-on-static-assets"
       ],
       "top25": false,
       "owaspTop10": false
@@ -750,6 +782,7 @@
     },
     "CWE-693": {
       "rules": [
+        "browser-security/no-ineffective-csp-directive",
         "browser-security/no-missing-security-headers",
         "express-security/no-disabled-helmet-protections",
         "express-security/no-missing-security-headers",
@@ -783,6 +816,7 @@
     "CWE-732": {
       "rules": [
         "lambda-security/no-overly-permissive-iam-policy",
+        "node-security/no-permissive-file-mode",
         "supabase-security/no-public-storage-bucket"
       ],
       "top25": false,
@@ -805,6 +839,7 @@
     "CWE-770": {
       "rules": [
         "express-security/require-rate-limiting",
+        "express-security/require-upload-size-limit",
         "grpc-security/no-unbounded-message-size",
         "lambda-security/no-unbounded-batch-processing",
         "nestjs-security/require-throttler",
@@ -973,6 +1008,7 @@
     "CWE-1004": {
       "rules": [
         "browser-security/no-cookie-auth-tokens",
+        "browser-security/no-document-cookie",
         "browser-security/no-sensitive-cookie-js"
       ],
       "top25": false,

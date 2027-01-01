@@ -1,13 +1,183 @@
 {
-  "generatedAt": "2026-12-02T03:58:37.367Z",
+  "generatedAt": "2027-01-01T15:42:52.266Z",
   "summary": {
-    "qualityRules": 76,
-    "mapped": 3,
-    "coveragePct": 4
+    "qualityRules": 590,
+    "mapped": 4,
+    "coveragePct": 1
   },
   "rules": [
     {
       "ruleId": "conventions/conventions/analytics-event-naming",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/arrow-function-convention.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/arrow-function-convention",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/bool-param-default.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/bool-param-default",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/call-argument-line.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/call-argument-line",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/catch-error-name.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/catch-error-name",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/class-name.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/class-name",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/class-reference-in-static-methods.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/class-reference-in-static-methods",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/comma-spacing.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/comma-spacing",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/comment-content.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/comment-content",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/comment-regex.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/comment-regex",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-arrow-return-style.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-arrow-return-style",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-boolean-name.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-boolean-name",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-class-member-order.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-class-member-order",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-compound-words.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-compound-words",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-conditional-object-spread.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-conditional-object-spread",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-date-clone.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-date-clone",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-destructuring.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-destructuring",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-empty-array-spread.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-empty-array-spread",
       "plugin": "conventions",
       "mappings": []
     },
@@ -17,12 +187,272 @@
       "mappings": []
     },
     {
+      "ruleId": "conventions/conventions/consistent-export-decorator-position.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-export-decorator-position",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-function-style.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-function-style",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-json-file-read.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-json-file-read",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-optional-chaining.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-optional-chaining",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-template-literal-escape.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-template-literal-escape",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-tuple-labels.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/consistent-tuple-labels",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/custom-error-definition.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/custom-error-definition",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/declarations-in-global-scope.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/declarations-in-global-scope",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/default-export-style.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/default-export-style",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/dom-node-dataset.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/dom-node-dataset",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/elseif-without-else.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/elseif-without-else",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/empty-brace-spaces.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/empty-brace-spaces",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/escape-case.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/escape-case",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
       "ruleId": "conventions/conventions/expiring-todo-comments",
       "plugin": "conventions",
       "mappings": []
     },
     {
+      "ruleId": "conventions/conventions/explicit-length-check.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/explicit-length-check",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/explicit-timer-delay.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/explicit-timer-delay",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/file-header.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/file-header",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/file-name-differ-from-class.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/file-name-differ-from-class",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
       "ruleId": "conventions/conventions/filename-case",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/function-name.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/function-name",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/id-match.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/id-match",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/iteration-fallback-style.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/iteration-fallback-style",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/max-union-size.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/max-union-size",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/name-replacements.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/name-replacements",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-array-reduce.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-array-reduce",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-asterisk-prefix-in-documentation-comments.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-asterisk-prefix-in-documentation-comments",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-await-expression-member.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-await-expression-member",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-blanket-eslint-disable.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-blanket-eslint-disable",
       "plugin": "conventions",
       "mappings": []
     },
@@ -37,6 +467,41 @@
       "mappings": []
     },
     {
+      "ruleId": "conventions/conventions/no-empty-file.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-empty-file",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-empty-link-text",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-fixme-tag.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-fixme-tag",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-for-each.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-for-each",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
       "ruleId": "conventions/conventions/no-json-schema-tags.test",
       "plugin": "conventions",
       "mappings": []
@@ -47,12 +512,157 @@
       "mappings": []
     },
     {
+      "ruleId": "conventions/conventions/no-keyword-prefix.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-keyword-prefix",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
       "ruleId": "conventions/conventions/no-magic-numbers",
       "plugin": "conventions",
       "mappings": []
     },
     {
+      "ruleId": "conventions/conventions/no-manually-wrapped-comments.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-manually-wrapped-comments",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-nested-incdec.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-nested-incdec",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-non-function-verb-prefix.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-non-function-verb-prefix",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-non-function-verb-prefix.typed.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-null.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-null",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
       "ruleId": "conventions/conventions/no-raw-cross-property-href",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-sonar-comments.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-sonar-comments",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-static-only-class.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-static-only-class",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-this-assignment.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-this-assignment",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-todo-tag.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-todo-tag",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-typeof-undefined.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-typeof-undefined",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-undefined-assignment.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-undefined-assignment",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-unreadable-array-destructuring.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-unreadable-array-destructuring",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-unreadable-for-of-expression.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-unreadable-for-of-expression",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-useless-re-export.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/no-useless-re-export",
       "plugin": "conventions",
       "mappings": []
     },
@@ -77,7 +687,87 @@
       "mappings": []
     },
     {
+      "ruleId": "conventions/conventions/prefer-export-from.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/prefer-export-from",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/prefer-object-literal.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/prefer-object-literal",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/public-static-readonly.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/public-static-readonly",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
       "ruleId": "conventions/conventions/require-data-testid",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/require-module-attributes.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/require-module-attributes",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/require-module-specifiers.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/require-module-specifiers",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/shorthand-property-grouping.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/shorthand-property-grouping",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/too-many-break-or-continue-in-loop.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/too-many-break-or-continue-in-loop",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/use-type-alias.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/use-type-alias",
       "plugin": "conventions",
       "mappings": []
     },
@@ -88,6 +778,16 @@
     },
     {
       "ruleId": "conventions/conventions/utm-taxonomy",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/variable-name.test",
+      "plugin": "conventions",
+      "mappings": []
+    },
+    {
+      "ruleId": "conventions/conventions/variable-name",
       "plugin": "conventions",
       "mappings": []
     },
@@ -162,7 +862,62 @@
       "mappings": []
     },
     {
+      "ruleId": "maintainability/maintainability/expression-complexity.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/expression-complexity",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/function-return-type.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/function-return-type",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
       "ruleId": "maintainability/maintainability/identical-functions",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/max-lines-per-function.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/max-lines-per-function",
+      "plugin": "maintainability",
+      "mappings": [
+        {
+          "characteristic": "Maintainability",
+          "subCharacteristic": "Modifiability"
+        }
+      ]
+    },
+    {
+      "ruleId": "maintainability/maintainability/max-lines.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/max-lines",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/max-nested-calls.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/max-nested-calls",
       "plugin": "maintainability",
       "mappings": []
     },
@@ -177,7 +932,47 @@
       "mappings": []
     },
     {
+      "ruleId": "maintainability/maintainability/max-switch-cases.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/max-switch-cases",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
       "ruleId": "maintainability/maintainability/nested-complexity-hotspots",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-dead-store.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-dead-store",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-duplicate-string.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-duplicate-string",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-intermediate-array-in-for-of.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-intermediate-array-in-for-of",
       "plugin": "maintainability",
       "mappings": []
     },
@@ -187,7 +982,337 @@
       "mappings": []
     },
     {
+      "ruleId": "maintainability/maintainability/no-misleading-unbraced-body.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-misleading-unbraced-body",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-negated-comparison.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-negated-comparison",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-assignment.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-assignment",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-functions.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-functions",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-switch.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-switch",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-template-literals.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-nested-template-literals",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
       "ruleId": "maintainability/maintainability/no-nested-ternary",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-outer-scope-in-isolated-function.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-outer-scope-in-isolated-function",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-assignment.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-assignment",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-boolean.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-boolean",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-comparison.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-comparison",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-jump.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-jump",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-optional.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-optional",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-promise-wrap.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-redundant-promise-wrap",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-repeated-call-wrappers.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-repeated-call-wrappers",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-return-type-any.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-return-type-any",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-same-line-if.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-same-line-if",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-same-value-returns.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-same-value-returns",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-selector-parameter.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-selector-parameter",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-small-switch.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-small-switch",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-array-flat-depth.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-array-flat-depth",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-array-flat-map.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-array-flat-map",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-array-splice-count.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-array-splice-count",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-await.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-await",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-boolean-comparison.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-boolean-comparison",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-default-arguments.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-default-arguments",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-fetch-options.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-fetch-options",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-global-this.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-global-this",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-nested-ternary.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-nested-ternary",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-parameters.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-parameters",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-polyfills.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-polyfills",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-slice-end.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-slice-end",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-splice.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-splice",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-string-trim.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unnecessary-string-trim",
       "plugin": "maintainability",
       "mappings": []
     },
@@ -197,7 +1322,372 @@
       "mappings": []
     },
     {
+      "ruleId": "maintainability/maintainability/no-unused-builtin-method-return.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-builtin-method-return",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-function-argument.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-function-argument",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-iterator-helper.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-iterator-helper",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-properties.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-properties",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-vars.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-unused-vars",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-boolean-cast.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-boolean-cast",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-coercion.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-coercion",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-collection-argument.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-collection-argument",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-compound-assignment.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-compound-assignment",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-concat.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-concat",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-delete-check.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-delete-check",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-else.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-else",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-error-capture-stack-trace.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-error-capture-stack-trace",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-fallback-in-spread.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-fallback-in-spread",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-intersection.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-intersection",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-iterator-to-array.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-iterator-to-array",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-length-check.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-length-check",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-logical-operand.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-logical-operand",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-override.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-override",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-recursion.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-recursion",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-set-construction.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-set-construction",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-spread.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-spread",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-switch-case.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-switch-case",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-template-literals.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/no-useless-template-literals",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/prefer-direct-boolean-return.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/prefer-direct-boolean-return",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/prefer-merged-if.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/prefer-merged-if",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/unused-import.test",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "maintainability/maintainability/unused-import",
+      "plugin": "maintainability",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/new-for-builtins",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/no-global-this",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
       "ruleId": "modernization/no-instanceof-array",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/no-new-array",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-abort-signal-any",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-abort-signal-timeout",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-add-event-listener-options",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-add-event-listener",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-aggregate-error",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-find",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-flat-map",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-flat",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-from-async",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-from-map",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-from-range",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-index-of",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-iterable-methods",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-last-methods",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-slice",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-array-some",
       "plugin": "modernization",
       "mappings": []
     },
@@ -212,12 +1702,92 @@
       "mappings": []
     },
     {
+      "ruleId": "modernization/prefer-await",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-bigint-literals",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-blob-reading-methods",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-block-statement-over-iife",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-boolean-return",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-classlist-toggle",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-combined-guards",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-continue",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-date-now",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-default-parameters",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-direct-iteration",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
       "ruleId": "modernization/prefer-event-target.no-autofix.test",
       "plugin": "modernization",
       "mappings": []
     },
     {
       "ruleId": "modernization/prefer-event-target",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-math-trunc",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-promise-shorthand",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-reflect-apply",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-string-slice",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-string-trim-start-end",
       "plugin": "modernization",
       "mappings": []
     },
@@ -230,6 +1800,21 @@
           "subCharacteristic": "Modifiability"
         }
       ]
+    },
+    {
+      "ruleId": "modernization/prefer-type-guard",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/prefer-while",
+      "plugin": "modernization",
+      "mappings": []
+    },
+    {
+      "ruleId": "modernization/throw-new-error",
+      "plugin": "modernization",
+      "mappings": []
     },
     {
       "ruleId": "modularity/ddd-anemic-domain-model.dto-suffix.test",
@@ -327,7 +1912,17 @@
       "mappings": []
     },
     {
+      "ruleId": "reliability/error-handling/no-unhandled-promise.catch-or-return.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
       "ruleId": "reliability/error-handling/no-unhandled-promise.executor-resolve.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/error-handling/no-unhandled-promise.returns-promise.test",
       "plugin": "reliability",
       "mappings": []
     },
@@ -352,7 +1947,627 @@
       "mappings": []
     },
     {
+      "ruleId": "reliability/error-handling/no-unhandled-promise.void.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/callback-names.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/consistent-new-call.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/consistent-new-call",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-accessor-recursion.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-accessor-recursion",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-accidental-bitwise-operator.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-accidental-bitwise-operator",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-all-identical-branches.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-all-identical-branches",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-always-zero-arithmetic.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-always-zero-arithmetic",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-callback-extra-params.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-callback-extra-params",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-concat-in-loop.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-concat-in-loop",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-push-result.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-push-result",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-sort-for-min-max.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-sort-for-min-max",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-splice.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-array-splice",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-async-finally-callback.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-async-finally-callback",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-async-iterator-callback.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-async-iterator-callback",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
       "ruleId": "reliability/reliability/no-await-in-loop",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-await-in-promise-combinator.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-await-in-promise-combinator",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-blob-to-file.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-blob-to-file",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-boolean-sort-comparator.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-boolean-sort-comparator",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-break-in-nested-loop.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-break-in-nested-loop",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-callback-in-promise.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-callback-in-promise",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-canvas-to-image.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-canvas-to-image",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-collection-bracket-access.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-collection-bracket-access",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-combinable-comparison.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-combinable-comparison",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-combined-case-values.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-combined-case-values",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-computed-property-existence-check.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-computed-property-existence-check",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-conflicting-constraints.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-conflicting-constraints",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-confusing-array-splice.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-confusing-array-splice",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-confusing-array-with.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-confusing-array-with",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-declarations-before-early-exit.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-declarations-before-early-exit",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-double-promise-settle.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-double-promise-settle",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-duplicate-branch-body.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-duplicate-branch-body",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-duplicate-set-entry.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-duplicate-set-entry",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-duplicate-type-constituent.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-duplicate-type-constituent",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-empty-collection-read.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-empty-collection-read",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-equality-loop-exit.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-equality-loop-exit",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-error-property-assignment.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-error-property-assignment",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-exports-in-scripts.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-exports-in-scripts",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-extra-arguments.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-extra-arguments",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-finally-callback-return.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-finally-callback-return",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-float-equality.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-float-equality",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-for-loop.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-for-loop",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-future-reserved-word.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-future-reserved-word",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-global-object-property-assignment.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-global-object-property-assignment",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-hardcoded-ip-address.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-hardcoded-ip-address",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-identical-operands.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-identical-operands",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-ignored-array-this-argument.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-ignored-array-this-argument",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-immediate-mutation.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-immediate-mutation",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-impossible-char-comparison.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-impossible-char-comparison",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-impossible-length-comparison.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-impossible-length-comparison",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-incomplete-accessor-override.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-incomplete-accessor-override",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-incorrect-query-selector.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-incorrect-query-selector",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-incorrect-template-string-interpolation.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-incorrect-template-string-interpolation",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-inline-listener-removal.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-inline-listener-removal",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-argument-count.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-argument-count",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-boolean-attribute-value.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-boolean-attribute-value",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-dom-token.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-dom-token",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-fetch-options.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-fetch-options",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-file-input-accept.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-file-input-accept",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-intl-options.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-intl-options",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-property-descriptor.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-property-descriptor",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-response-options.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-response-options",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-style-set-property.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-style-set-property",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-temporal-arithmetic.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-temporal-arithmetic",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-url-protocol-comparison.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-invalid-url-protocol-comparison",
       "plugin": "reliability",
       "mappings": []
     },
@@ -367,12 +2582,242 @@
       "mappings": []
     },
     {
+      "ruleId": "reliability/reliability/no-label-in-switch.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-label-in-switch",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-literal-call.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-literal-call",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-loop-counter-reassignment.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-loop-counter-reassignment",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-mismatched-loop-counter.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-mismatched-loop-counter",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
       "ruleId": "reliability/reliability/no-missing-null-checks.computed-chain.test",
       "plugin": "reliability",
       "mappings": []
     },
     {
+      "ruleId": "reliability/reliability/no-missing-null-checks.proven-nullish.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-missing-null-checks.split.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
       "ruleId": "reliability/reliability/no-missing-null-checks",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-negated-equality-operand.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-negated-equality-operand",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-nested-then.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-nested-then",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-new-promise-static.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-new-promise-static",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-new-promise.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-new-promise",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-node-modules-path-import.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-node-modules-path-import",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-nonstandard-promise-method.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-nonstandard-promise-method",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-overwritten-element.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-overwritten-element",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-overwritten-increment.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-overwritten-increment",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-promise-in-callback.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-promise-in-callback",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-redundant-truthiness-check.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-redundant-truthiness-check",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-redundant-type-alias.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-redundant-type-alias",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-repeated-compound-target.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-repeated-compound-target",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-shared-array-mutation.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-shared-array-mutation",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-shared-fill-reference.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-shared-fill-reference",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-single-promise-combinator.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-single-promise-combinator",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-stateful-global-regex.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-stateful-global-regex",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-then-property.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-then-property",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-transposed-assignment-operator.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-transposed-assignment-operator",
       "plugin": "reliability",
       "mappings": []
     },
@@ -392,12 +2837,142 @@
       "mappings": []
     },
     {
+      "ruleId": "reliability/reliability/no-unclosed-spawn-log-fd.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-unclosed-spawn-log-fd",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
       "ruleId": "reliability/reliability/no-unsafe-type-narrowing",
       "plugin": "reliability",
       "mappings": []
     },
     {
+      "ruleId": "reliability/reliability/no-unthrown-error.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-unthrown-error",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-void-result-use.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-void-result-use",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-write-only-collection.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-write-only-collection",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-xor-as-power.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/no-xor-as-power",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/prefer-await-to-callbacks.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/prefer-await-to-callbacks",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/prefer-await-to-then.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/prefer-await-to-then",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/prefer-catch.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/prefer-catch",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/promise-executor-param-names.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/promise-executor-param-names",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/require-join-separator.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/require-join-separator",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
       "ruleId": "reliability/reliability/require-network-timeout",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/require-then-return.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/require-then-return",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/require-to-fixed-digits.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/require-to-fixed-digits",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/valid-promise-method-args.test",
+      "plugin": "reliability",
+      "mappings": []
+    },
+    {
+      "ruleId": "reliability/reliability/valid-promise-method-args",
       "plugin": "reliability",
       "mappings": []
     }
